@@ -4,12 +4,12 @@
 >
 > **Visual showcase (Spanish):** [https://coystan.github.io/lean-mexican-law/](https://coystan.github.io/lean-mexican-law/) (built from [docs/index.html](docs/index.html))
 
-A machine-checked **Level-1 structural index of 587 Mexican laws and state codes** (including per-fracción repeal checking across 9,022 fraction citations and a Level-1.5 abolished-organs audit) paired with **eight Level-2/3 formal statutory proof modules** — Mexico's **2027 workweek reform**, the **2026 ISR tariff & Subsidio al Empleo tax cliff**, **2026 real net payroll (ISR + IMSS)**, **RESICO cliffs & 2027 `$5M` cap**, **2026 Aguinaldo UMA drift, Vacaciones Dignas & PTU cap**, **LFT severance (`prima de antigüedad` 15-year cliff, ZLFN border-zone tax crossover & 12-month back-pay cap)**, **CPEUM Art. 54 congressional seat caps**, and the **Federal Tax Code's infraction–sanction map** — plus **127 official-source-verified live statutory defects** and a zero-dependency interactive editorial page ([docs/index.html](docs/index.html)).
+A machine-checked **Level-1 structural index of 587 Mexican laws and state codes** (including per-fracción repeal checking across 9,022 fraction citations, a Level-0 official DOF vs. SCJN compilation audit, and a Level-1.5 abolished-organs audit) paired with **ten formal Lean 4 proof modules** — **eight Level-2/3 statutory modules** (2027 workweek reform, 2026 ISR & Subsidio cliff, 2026 real net payroll ISR + IMSS, RESICO cliffs & 2027 `$5M` cap, 2026 Aguinaldo UMA drift / Vacaciones Dignas / PTU cap, LFT severance 15-year cliff & ZLFN tax crossover, CPEUM Art. 54 seat caps, CFF Art. 81/82 infraction–sanction map) plus **two Level-3.5 SCJN jurisprudence-vs.-statute modules** (`P./J. 90/99` *"error de salto"* constitutional test, `2a./J. 165/2016` LFT Art. 48 simple vs. compound back-pay interest, and `2a./J. 30/2021` ISSSTE 10-UMA pension cap) — plus **127 official-source-verified live statutory defects** and a zero-dependency interactive editorial page ([docs/index.html](docs/index.html)).
 
 - **587 texts**: 462 federal laws, codes and regulations + 125 state codes
 - **208,151 articles**, **18,076 transitorios**, **188,039 fracciones** (with **1,737 individually repealed fracciones** tracked), **27,749 incisos**
 - **50,141 article citations** + **9,022 fracción-level checks** verified by the **Lean 4.36.0 kernel** (core Lean only, no Mathlib, zero `sorry`, zero `native_decide`)
-- **596 Lean modules** (`MxLaw.Basic`, `MxLaw.Jornada2027`, `MxLaw.IsrTarifas`, `MxLaw.ImssNomina2026`, `MxLaw.Resico`, `MxLaw.AguinaldoPtu2026`, `MxLaw.LiquidacionLft`, `MxLaw.Art54Pluris`, `MxLaw.CffArt81_82`, and 587 per-law modules)
+- **598 Lean modules** (`MxLaw.Basic`, 8 Level-2/3 statutory modules, 2 Level-3.5 SCJN jurisprudence modules, and 587 per-law modules)
 
 ---
 
@@ -138,6 +138,31 @@ Key machine-checked theorems (8 total):
 
 ---
 
+## 2B. Beyond Statutory Text: SCJN Jurisprudence & Level-0 Official Provenance (Level 3.5 & Level 0)
+
+Unlike Sections 1–2 (which verify statutory text and formulas as written), these two modules and the Level-0 audit explicitly cross into the boundary where **Supreme Court jurisprudence reshapes statutory arithmetic** and where **official gazette promulgation diverges from consolidated repositories**. Lean proves the exact mathematical consequences of each judicial reading; deciding legal validity remains a human judicial (Level-4) act.
+
+### I. SCJN "Error de Salto" Doctrine (`MxLaw/ErrorDeSaltoScjn.lean`)
+Imports `MxLaw.IsrTarifas`, `MxLaw.ImssNomina2026`, and `MxLaw.Resico` directly and tests them against a single formal specification of **SCJN Pleno Jurisprudencia `P./J. 90/99`** (Registro digital `193366`, CPEUM Art. 31 fr. IV — plus `P./J. 109/99` Reg. `192849` and `P./J. 10/2003` Reg. `184291`):
+
+Key machine-checked theorems (8 total):
+- `no_jump_error_iff_not_has_jump`: formal equivalence between `SatisfiesNoJumpError net lo` (`∀ x < y, net x ≤ net y`) and `¬ HasJumpError net lo`.
+- `pure_art96_satisfies_on_clean_range_and_unique_rounding_micro_cliff`: pure LISR Art. 96 passes across all 8 lower bracket boundaries up to `$141,880.66/mo` (9 of 10 boundaries overall), failing *solely* by `-$0.01` at `$141,880.66 → $141,880.67` due to SAT's 2-decimal `cuota fija` rounding.
+- `subsidio_empleo_2026_has_jump_error`, `imss_nomina_2026_has_two_distinct_jump_errors`, `resico_violates_no_jump_error_all_years`: constructive `HasJumpError` proofs on Subsidio (`-$535.64`), IMSS LSS Art. 36 (`-$235.52`) + Subsidio (`-$535.64`), and RESICO monthly (`-$1,041.66`) / annual (`-$12,499.99`) for both `2026` and `2027`.
+- `marginal_bracket_structure_prevents_jump_error` & `whole_base_rate_jump_forces_jump_error`: **universal design theorems** proving every exact marginal-excess tariff (`r₁, r₂ < 100%`) is mathematically immune to `error de salto`, whereas *any* whole-base rate jump where `(r₂ - r₁) × t > 10000` necessarily violates monotonicity. *(Level-4 caveat: proving a mathematical jump does not itself declare an opt-in regime or tax subsidy unconstitutional; courts evaluate holistic proportionality.)*
+
+### J. Binding SCJN Labor & Pension Precedent vs. Literal Text (`MxLaw/JurisprudenciaLaboral.lean`)
+Formalizes two landmark Segunda Sala jurisprudencias where judicial interpretation dramatically changes the statutory formula (8 theorems total):
+- **LFT Art. 48 (`2a./J. 165/2016 (10a.)`, Reg. `2013286` + `2a./J. 28/2016`, Reg. `2011180`):** compares SCJN's binding simple-interest reading (`2%/mo` on 15 months' salary) against literal monthly compounding of `"capitalizable al momento del pago"` (`art48_readings_agree_up_to_13_months`, `art48_compound_ge_simple`, `art48_scjn_vs_compound_witnesses_15k`: at `$15,000/mo`, gap grows from `+$6,354.36` at 24m to `+$28,898.25` at 36m and **`+$141,090.44` at 60m**). `art48_compound_overtakes_uncapped_at_month_118` proves that at **month 118**, literal monthly compounding (`$1,790,693.98`) actually overtakes pre-2012 uncapped full salary (`$1,770,000.00`), mathematically vindicating SCJN's rationale.
+- **ISSSTE 10-UMA Pension Cap (`2a./J. 30/2021 (10a.)`, CT `200/2020`, Reg. `2023299`):** compares binding `10 UMAs` (`$35,193.00/mo` in 2026) against the statutory text's literal `10 salarios mínimos` (`$94,512.00/mo`), proving a **`-$59,319.00/mo` (`-62.76%`, `-$711,828/yr`, `-$14,236,560` over 20 years)** reduction for all pensionable salaries `≥ 10 SMG` (`issste_2026_cap_divergence`, `issste_uma_cap_universal_impact`).
+
+### K. Level-0 Official Provenance Audit (`reviews/level0_dof_audit.json`)
+Verifies official gazette fidelity against consolidated texts:
+- **Direct DOF-to-SCJN cotejo:** `11/11` substantive clauses and `11/11` transitorios from SHA-256-pinned DOF decrees (`2026-03-03` CPEUM 123-A, código `5781417`; `2026-05-01` LFT, código `5786537`) match SCJN consolidated text word-for-word — while flagging the **vacatio legis trap** where SCJN overwrote LFT Arts. 59 (`"cuarenta horas"`) and 66 (`"doce horas"`) immediately while keeping the active 2026–2029 gradual schedules solely in `decree:55` transitories.
+- **Corpus-wide Level-0 forensics across 587 laws:** **`3,597` articles across `352` laws (`60.0%`)** preserve verbatim official gazette typos marked `(SIC)`; **`6,195` articles across `140` laws** carry SCJN `N. DE E.` editorial warnings; `268` editions are from 2025–2026 while `188` predate 2020 (oldest: 1927), alongside documented compilation cases (Zacatecas `"II (SIC)."`, Campeche `"Artículo. 219 Quáter.-"`, LISR Art. 113-E premature `$5M` overwrite before `2027-01-01`, Sinaloa 1975 edition).
+
+---
+
 ## 3. Level-1 Structural Verification Across All 587 Texts
 
 `lake build` proves four kernel-checked theorems per law (`MxLaw/Gen/L_<law_id>.lean`), backed by **6 inductive soundness and completeness meta-theorems** in [MxLaw/Basic.lean](MxLaw/Basic.lean):
@@ -185,14 +210,14 @@ AI verdicts live in `reviews/ai_review_*.csv`; rows remain `unverified` until ch
 # Regenerate all 587 L1 modules, faults/*.csv and summary.json (stdlib only, deterministic)
 python3 tools/generate.py
 
-# Build all 596 Lean 4.36.0 modules (size-tiered for laptop RAM)
+# Build all 598 Lean 4.36.0 modules (size-tiered for laptop RAM)
 ./tools/build_all.sh
 
 # Rebuild the zero-dependency Spanish showcase page (docs/index.html, GitHub Pages ready)
 python3 tools/build_site.py
 ```
 
-**Measured build:** All **596 modules** (`Build completed successfully`, `1196 jobs`) compile cleanly on Lean 4.36.0 with zero errors, zero warnings, zero `sorry`, and zero `native_decide` (full cold 592-module build: **54 min 20 s** / `3,260 s` in ultra-low-RAM mode `./tools/build_all.sh 1 1 2`; incremental addition of `MxLaw.AguinaldoPtu2026` + `MxLaw.LiquidacionLft` + root `MxLaw`: **6.8 s**; largest single module `L_puebla_codigo_civil`: 1.65 GB peak RSS / 35.7 s).
+**Measured build:** All **598 modules** (`Build completed successfully`, `1200 jobs`) compile cleanly on Lean 4.36.0 with zero errors, zero warnings, zero `sorry`, and zero `native_decide` (full cold 592-module build: **54 min 20 s** / `3,260 s` in ultra-low-RAM mode `./tools/build_all.sh 1 1 2`; incremental addition of `MxLaw.ErrorDeSaltoScjn` + `MxLaw.JurisprudenciaLaboral` + root `MxLaw`: **4.1 s**; largest single module `L_puebla_codigo_civil`: 1.65 GB peak RSS / 35.7 s).
 
 **Mutation tests (verified non-vacuous):** Dropping a repealed fracción (`mut_a` on `L_cpeum`: Art. 79 → Art. 95 fr. II), altering a repealed article (`mut_b`), claiming an existing key is absent (`mut_c`), altering a missing fracción (`mut_d` on `RISAT` Art. 31 → Art. 12 fr. XLV), or faking a duplicate article (`mut_e`) are all rejected by Lean's `decide +kernel`.
 

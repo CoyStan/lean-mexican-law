@@ -1,8 +1,9 @@
 # Deterministically builds docs/index.html (GitHub Pages ready): a Spanish, reader-first page of
 # confirmed findings and formal proofs from Mexican Law in Lean 4. Stdlib only, zero mock data.
 # Every number on the page comes from summary.json, data/laws.csv, reviews/official_verifications.json,
-# reviews/zombie_organs_audit.json or the eight formal Lean modules; a changed field or count crashes
-# the build instead of drifting.
+# reviews/zombie_organs_audit.json, reviews/level0_dof_audit.json or the ten formal Lean modules (eight
+# statutory analyses and two of SCJN jurisprudence); a changed field or count crashes the build instead
+# of drifting.
 import csv
 import html
 import json
@@ -1414,16 +1415,486 @@ LIQ_SUBTITLE = f"Salarios caídos en un juicio de {bp_months} meses, con un suel
 assert "2012 Reform" in liq_src
 
 # ---------------------------------------------------------------------------------------------
+# Apartado especial («Frontera judicial y origen oficial»), bloque A: the «error de salto» criterion
+# of SCJN P./J. 90/99 against the four regimes above, parsed from MxLaw/ErrorDeSaltoScjn.lean
+# (pure_art96_satisfies_on_clean_range_and_unique_rounding_micro_cliff, subsidio_empleo_2026_has_jump_error,
+# imss_nomina_2026_has_two_distinct_jump_errors, resico_violates_no_jump_error_all_years,
+# marginal_bracket_structure_prevents_jump_error, whole_base_rate_jump_forces_jump_error).
+# The module only restates drops proved in IsrTarifas, ImssNomina2026 and Resico, so every witness
+# below is rebuilt from the models of Hallazgos 3 and 4.
+# ---------------------------------------------------------------------------------------------
+
+salto_src = (root / "MxLaw/ErrorDeSaltoScjn.lean").read_text("utf8")
+for needle in (
+    "- **CPEUM Art. 31 fr. IV** (*principios de proporcionalidad y equidad tributarias*).",
+    "- **SCJN Pleno Jurisprudencia `P./J. 90/99`** (Registro digital `193366`, Novena Época):",
+    "SON VIOLATORIAS DE LOS PRINCIPIOS DE\n  PROPORCIONALIDAD Y EQUIDAD TRIBUTARIOS.»*",
+    "def SatisfiesNoJumpError (net : Nat → Nat) (lo : Nat) : Prop :=\n  ∀ x y : Nat, lo ≤ x → x < y → net x ≤ net y\n",
+    "def HasJumpError (net : Nat → Nat) (lo : Nat) : Prop :=\n  ∃ x y : Nat, lo ≤ x ∧ x < y ∧ net y < net x\n",
+    "theorem no_jump_error_iff_not_has_jump",
+    "theorem pure_art96_satisfies_on_clean_range_and_unique_rounding_micro_cliff",
+    "theorem subsidio_empleo_2026_has_jump_error",
+    "theorem imss_nomina_2026_has_two_distinct_jump_errors",
+    "theorem resico_violates_no_jump_error_all_years (yr : MxLaw.Resico.ResicoYear) :",
+    "def exactMarginalNetScaled (t r₁ r₂ g : Nat) : Nat :=\n  if g ≤ t then 10000 * g - r₁ * g\n  else 10000 * g - (r₁ * t + r₂ * (g - t))\n",
+    "def wholeBaseNetScaled (t r₁ r₂ g : Nat) : Nat :=\n  if g ≤ t then 10000 * g - r₁ * g\n  else 10000 * g - r₂ * g\n",
+    "theorem marginal_bracket_structure_prevents_jump_error (t r₁ r₂ : Nat)\n    (hr₁ : r₁ < 10000) (hr₂ : r₂ < 10000) :\n"
+    "    SatisfiesNoJumpError (exactMarginalNetScaled t r₁ r₂) 0 := by",
+    "theorem whole_base_rate_jump_forces_jump_error (t r₁ r₂ : Nat)\n    (hr : r₁ < r₂) (hr₂ : r₂ ≤ 10000) (hgap : 10000 < (r₂ - r₁) * t) :\n"
+    "    HasJumpError (wholeBaseNetScaled t r₁ r₂) 0 := by",
+    "refine ⟨t, t + 1, Nat.zero_le t, Nat.lt_succ_self t, ?_⟩",
+    "is a **judicial (Level-4) judgment**, not an automated legal advice\ndetermination.",
+):
+    assert needle in salto_src, needle
+SALTO_TESIS, SALTO_REGISTRO = "P./J. 90/99", "193366"
+(rt_m_threshold, rt_m_drop), (rt_a_threshold, rt_a_drop) = ((resico_top[p]["threshold"], resico_top[p]["drop"]) for p in ("monthly", "annual"))
+
+
+def net_art96(g):
+    return g - isr_tariff(g)
+
+
+# LISR art. 96 alone: of the ten changes of bracket, only the ninth loses a centavo
+art96_boundaries = [b["upper"] for b in isr_brackets[:-1]]
+art96_drops = [net_art96(g) - net_art96(g + 1) for g in art96_boundaries]
+assert [d > 0 for d in art96_drops] == [i == 8 for i in range(10)], art96_drops
+assert art96_drops[8] == 1 and art96_boundaries[8] == micro_lo and all(b["bps"] < 10000 for b in isr_brackets)
+art96_clean = sum(d <= 0 for d in art96_drops)
+assert art96_clean == 9
+for statement in (
+    f"MxLaw.IsrTarifas.netPayArt96 {micro_lo} = {net_art96(micro_lo)}",
+    f"MxLaw.IsrTarifas.netPayArt96 {micro_hi} = {net_art96(micro_hi)}",
+    f"MxLaw.IsrTarifas.netPayArt96 {micro_lo} - MxLaw.IsrTarifas.netPayArt96 {micro_hi} = {art96_drops[8]}",
+    f"(∀ x y : Nat, 1 ≤ x → x < y → y ≤ {micro_lo} →\n      MxLaw.IsrTarifas.netPayArt96 x ≤ MxLaw.IsrTarifas.netPayArt96 y)",
+    f"MxLaw.IsrTarifas.netPayArt96 y < MxLaw.IsrTarifas.netPayArt96 x →\n      x = {micro_lo} ∧ y = {micro_hi})",
+    f"(1 ≤ {subsidy_limit} ∧ {subsidy_limit} < {step_gross} ∧",
+    f"MxLaw.IsrTarifas.netPayWithSubsidy {subsidy_limit} - MxLaw.IsrTarifas.netPayWithSubsidy {step_gross} = {cliff_drop}",
+    f"(1 ≤ {smg_monthly} ∧ {smg_monthly} < {smg_step} ∧",
+    f"MxLaw.ImssNomina2026.realNetPayMonthly {smg_monthly} - MxLaw.ImssNomina2026.realNetPayMonthly {smg_step} = {imss_drop1}",
+    f"MxLaw.ImssNomina2026.realNetPayMonthly {subsidy_limit} - MxLaw.ImssNomina2026.realNetPayMonthly {step_gross} = {imss_drop2}",
+    f"1 ≤ {rt_m_threshold} ∧ {rt_m_threshold} < {rt_m_threshold + 1} ∧",
+    f"MxLaw.Resico.resicoMonthlyNet yr {rt_m_threshold} - MxLaw.Resico.resicoMonthlyNet yr {rt_m_threshold + 1} = {rt_m_drop}",
+    f"1 ≤ {rt_a_threshold} ∧ {rt_a_threshold} < {rt_a_threshold + 1} ∧",
+    f"MxLaw.Resico.resicoAnnualNet yr {rt_a_threshold} - MxLaw.Resico.resicoAnnualNet yr {rt_a_threshold + 1} = {rt_a_drop}",
+):
+    assert has_statement(salto_src, statement), statement
+assert "For both `ResicoYear.y2026` and `ResicoYear.y2027`" in salto_src and sorted(resico_ceiling) == [2026, 2027]
+
+
+def marginal_net_scaled(t, r1, r2, g):
+    return 10000 * g - r1 * g if g <= t else 10000 * g - (r1 * t + r2 * (g - t))
+
+
+def whole_base_net_scaled(t, r1, r2, g):
+    return 10000 * g - r1 * g if g <= t else 10000 * g - r2 * g
+
+
+# Each of the eight RESICO steps meets the hypotheses of whole_base_rate_jump_forces_jump_error, and the
+# same threshold and rates under a marginal tariff do not lose income (marginal_bracket_structure_prevents_jump_error).
+resico_steps_checked = 0
+for period, bands in resico_bands.items():
+    for (t, r1), r2 in zip(bands, [b for _, b in bands[1:]] + [resico_top_bps]):
+        assert r1 < r2 <= 10000 and 10000 < (r2 - r1) * t, (period, t)
+        assert whole_base_net_scaled(t, r1, r2, t + 1) < whole_base_net_scaled(t, r1, r2, t), (period, t)
+        assert marginal_net_scaled(t, r1, r2, t) <= marginal_net_scaled(t, r1, r2, t + 1), (period, t)
+        resico_steps_checked += 1
+assert resico_steps_checked == 8
+
+SALTO_LOG_TENTHS = 62
+salto_rows = [
+    {
+        "group": {"text": "Tarifa marginal: la tasa nueva solo grava el excedente", "small": "Tarifa marginal, sobre el excedente", "tint": "sage"},
+        "name": "ISR puro, artículo 96", "design": "sin subsidio ni cuotas",
+        "lo": micro_lo, "drop": art96_drops[8],
+        "steps": {"n": len(art96_boundaries), "bad": 8, "text": f"{art96_clean} de {len(art96_boundaries)} cambios de renglón sin salto; el único es un redondeo de la cuota fija",
+                  "small": f"{art96_clean} de {len(art96_boundaries)} sin salto"},
+    },
+    {
+        "group": {"text": "Monto o tasa que cambia sobre el total", "small": "Monto o tasa sobre el total", "tint": "rose"},
+        "name": "Nómina con cuota del IMSS", "design": "artículo 36 de la Ley del Seguro Social: por encima del salario mínimo, la cuota obrera se cobra completa",
+        "lo": smg_monthly, "drop": imss_drop1,
+    },
+    {"name": "Subsidio al empleo 2026", "design": "descuento fijo que desaparece completo", "lo": subsidy_limit, "drop": cliff_drop},
+    {"name": "RESICO, pago mensual", "design": f"la tasa pasa de {resico_cliffs['monthly'][-1]['from']} a {resico_cliffs['monthly'][-1]['to']} sobre el ingreso total", "lo": rt_m_threshold, "drop": rt_m_drop},
+    {"name": "RESICO, cálculo anual", "design": f"la tasa pasa de {resico_cliffs['annual'][-1]['from']} a {resico_cliffs['annual'][-1]['to']} sobre el ingreso total", "lo": rt_a_threshold, "drop": rt_a_drop},
+]
+assert [(money(r["lo"]), money(r["lo"] + 1), "−" + money(r["drop"])) for r in salto_rows] == [
+    ("$141,880.66", "$141,880.67", "−$0.01"), ("$9,451.20", "$9,451.21", "−$235.52"), ("$11,492.66", "$11,492.67", "−$535.64"),
+    ("$208,333.33", "$208,333.34", "−$1,041.66"), ("$2,500,000.00", "$2,500,000.01", "−$12,499.99")]
+assert [r["drop"] for r in salto_rows] == [1, 23552, 53564, 104166, 1249999]
+# the log scale starts at one centavo and ends just past the largest drop
+assert max(r["drop"] for r in salto_rows) ** 10 < 10 ** SALTO_LOG_TENTHS < (10 * max(r["drop"] for r in salto_rows)) ** 10
+salto_chart = {
+    "log_tenths": SALTO_LOG_TENTHS,
+    "ticks": [{"k": k, "text": money(10**k) if k < 2 else pesos(10**k)} for k in range(SALTO_LOG_TENTHS // 10 + 1)],
+    "rows": [
+        {**{k: r[k] for k in ("name", "design", "drop") if k in r}, "group": r.get("group"), "steps": r.get("steps"),
+         "value": "−" + money(r["drop"]), "witness": f"de {money(r['lo'])} a {money(r['lo'] + 1)}", "witness_small": f"{money(r['lo'])} → {money(r['lo'] + 1)}"}
+        for r in salto_rows
+    ],
+}
+SALTO_ARIA = (
+    "Caída del ingreso neto por un centavo más de ingreso, en escala logarítmica. "
+    + spanish_list([f"{r['name']}: {money(r['drop'])}" for r in salto_rows]) + "."
+)
+
+# ---------------------------------------------------------------------------------------------
+# Apartado especial, bloque B: binding labour and social-security jurisprudence against the literal
+# text, parsed from MxLaw/JurisprudenciaLaboral.lean (art48_readings_agree_up_to_13_months,
+# art48_compound_ge_simple, art48_scjn_vs_compound_witnesses_15k,
+# art48_compound_overtakes_uncapped_at_month_118, issste_2026_cap_divergence,
+# issste_uma_cap_universal_impact). The model below mirrors the Lean definitions in integer centavos.
+# ---------------------------------------------------------------------------------------------
+
+juris_src = (root / "MxLaw/JurisprudenciaLaboral.lean").read_text("utf8")
+juris_flat = re.sub(r"\s+", " ", juris_src)
+assert tuple(lean_nat(juris_src, name) for name in ("uma2026", "smgGeneral2026", "smgZlfn2026")) == (uma, smg, smg_zlfn)
+for needle in (
+    "def backPayScjnSimple (monthlySal months : Nat) : Centavos :=\n  if months ≤ 12 then months * monthlySal\n"
+    "  else 12 * monthlySal + ((months - 12) * 15 * monthlySal * 2) / 100\n",
+    "def compoundMonthly (base : Centavos) : Nat → Centavos\n  | 0 => base\n  | k + 1 =>\n      let prev := compoundMonthly base k\n"
+    "      prev + (prev * 2) / 100\n",
+    "def backPayLiteralCompound (monthlySal months : Nat) : Centavos :=\n  if months ≤ 12 then months * monthlySal\n  else\n"
+    "    let base0 := 15 * monthlySal\n    12 * monthlySal + (compoundMonthly base0 (months - 12) - base0)\n",
+    "def backPayUncapped (monthlySal months : Nat) : Centavos :=\n  months * monthlySal\n",
+    "theorem art48_readings_agree_up_to_13_months :\n    ∀ sal m : Nat, m ≤ 13 → backPayScjnSimple sal m = backPayLiteralCompound sal m := by",
+    "theorem art48_compound_ge_simple :\n    ∀ pesos m : Nat,\n      backPayScjnSimple (100 * pesos) m ≤ backPayLiteralCompound (100 * pesos) m := by",
+    "theorem art48_scjn_vs_compound_witnesses_15k", "theorem art48_compound_overtakes_uncapped_at_month_118",
+    "def isssteCapDailyUma : Centavos := 10 * uma2026\n", "def isssteCapDailySmg : Centavos := 10 * smgGeneral2026\n",
+    "def issstePensionDailyUma (dailyWage : Centavos) : Centavos := min dailyWage isssteCapDailyUma\n",
+    "def issstePensionDailySmg (dailyWage : Centavos) : Centavos := min dailyWage isssteCapDailySmg\n",
+    "theorem issste_2026_cap_divergence", "theorem issste_uma_cap_universal_impact",
+    "(w ≤ isssteCapDailyUma → issstePensionDailyUma w = issstePensionDailySmg w) ∧",
+    "(isssteCapDailyUma < w → issstePensionDailyUma w < issstePensionDailySmg w) ∧",
+):
+    assert needle in juris_src, needle
+for needle in (
+    "**Statutory text (reformed DOF `2012-11-30`):**",
+    "**SCJN Segunda Sala Jurisprudencia `2a./J. 28/2016 (10a.)` (Registro digital `2011180`):**",
+    "**SCJN Segunda Sala Jurisprudencia `2a./J. 165/2016 (10a.)` (Registro digital `2013286`):**",
+    "does **not** mean monthly compound interest",
+    "**SCJN Segunda Sala Jurisprudencia `2a./J. 30/2021 (10a.)` (Contradicción de Tesis `200/2020`, Registro digital `2023299`):**",
+    "DEBE CUANTIFICARSE CON BASE EN EL VALOR DE LA UNIDAD DE MEDIDA Y ACTUALIZACIÓN (UMA) Y NO EN EL SALARIO MÍNIMO.",
+    "Constitutional UMA de-indexation reform (DOF `2016-01-27`)",
+    "does not calculate individual case awards",
+):
+    assert needle in juris_flat, needle
+
+
+def bp_simple(salary, months):
+    return months * salary if months <= 12 else 12 * salary + (months - 12) * 15 * salary * 2 // 100
+
+
+def compound_monthly(base, k):
+    for _ in range(k):
+        base += base * 2 // 100
+    return base
+
+
+def bp_compound(salary, months):
+    if months <= 12:
+        return months * salary
+    base0 = 15 * salary
+    return 12 * salary + (compound_monthly(base0, months - 12) - base0)
+
+
+def bp_uncapped(salary, months):
+    return months * salary
+
+
+JL_SALARY, JL_M0, JL_M1, JL_CROSS, JL_FIVE_YEARS = bp_salary, 12, 120, 118, 60
+JL_PICKS = [24, 36, 60, 118]
+assert JL_SALARY == 1500000 and JL_SALARY % 100 == 0
+jl = {m: {"simple": bp_simple(JL_SALARY, m), "compound": bp_compound(JL_SALARY, m), "uncapped": bp_uncapped(JL_SALARY, m)} for m in range(JL_M1 + 1)}
+for m in (24, 36, 60):
+    for statement in (
+        f"backPayScjnSimple {JL_SALARY} {m} = {jl[m]['simple']}",
+        f"backPayLiteralCompound {JL_SALARY} {m} = {jl[m]['compound']}",
+        f"backPayLiteralCompound {JL_SALARY} {m} - backPayScjnSimple {JL_SALARY} {m} = {jl[m]['compound'] - jl[m]['simple']}",
+        f"backPayUncapped {JL_SALARY} {m} = {jl[m]['uncapped']}",
+    ):
+        assert has_statement(juris_src, statement), statement
+for statement in (
+    f"backPayLiteralCompound {JL_SALARY} {JL_CROSS - 1} = {jl[JL_CROSS - 1]['compound']}",
+    f"backPayUncapped {JL_SALARY} {JL_CROSS - 1} = {jl[JL_CROSS - 1]['uncapped']}",
+    f"backPayLiteralCompound {JL_SALARY} {JL_CROSS - 1} ≤ backPayUncapped {JL_SALARY} {JL_CROSS - 1}",
+    f"backPayLiteralCompound {JL_SALARY} {JL_CROSS} = {jl[JL_CROSS]['compound']}",
+    f"backPayUncapped {JL_SALARY} {JL_CROSS} = {jl[JL_CROSS]['uncapped']}",
+    f"backPayUncapped {JL_SALARY} {JL_CROSS} < backPayLiteralCompound {JL_SALARY} {JL_CROSS}",
+    f"backPayLiteralCompound {JL_SALARY} {JL_CROSS} - backPayUncapped {JL_SALARY} {JL_CROSS} = {jl[JL_CROSS]['compound'] - jl[JL_CROSS]['uncapped']}",
+    f"backPayScjnSimple {JL_SALARY} {JL_CROSS} = {jl[JL_CROSS]['simple']}",
+):
+    assert has_statement(juris_src, statement), statement
+# the universally quantified statements, re-checked month by month at this salary
+assert all(jl[m]["simple"] == jl[m]["compound"] for m in range(14)) and jl[14]["simple"] < jl[14]["compound"]
+assert all(jl[m]["simple"] <= jl[m]["compound"] for m in jl) and all(jl[m]["simple"] == back_pay(JL_SALARY, m) for m in jl)
+assert all(jl[m]["compound"] <= jl[m]["uncapped"] for m in range(JL_CROSS)) and all(jl[m]["compound"] > jl[m]["uncapped"] for m in range(JL_CROSS, JL_M1 + 1))
+assert jl[JL_M0]["simple"] == jl[JL_M0]["compound"] == jl[JL_M0]["uncapped"] == bp_base
+jl_cross_gap = jl[JL_CROSS]["compound"] - jl[JL_CROSS]["uncapped"]
+jl_five_gap = jl[JL_FIVE_YEARS]["compound"] - jl[JL_FIVE_YEARS]["simple"]
+assert [money(jl[m][k]) for k in ("uncapped", "compound", "simple") for m in (12, 24, 36, 60, 118)] == [
+    "$180,000.00", "$360,000.00", "$540,000.00", "$900,000.00", "$1,770,000.00",
+    "$180,000.00", "$240,354.36", "$316,898.25", "$537,090.44", "$1,790,693.98",
+    "$180,000.00", "$234,000.00", "$288,000.00", "$396,000.00", "$657,000.00"]
+assert (money(jl_five_gap), money(jl_cross_gap)) == ("$141,090.44", "$20,693.98")
+JL_Y1, JL_YSTEP = 200000000, 50000000
+assert max(v for row in jl.values() for v in row.values()) < JL_Y1
+
+issste_uma, issste_smg = 10 * uma, 10 * smg
+issste_gap = issste_smg - issste_uma
+ISSSTE_MONTH, ISSSTE_YEAR, ISSSTE_YEARS = 30, 360, 20
+issste_days = ISSSTE_YEAR * ISSSTE_YEARS
+for statement in (
+    f"isssteCapDailyUma = {issste_uma}",
+    f"isssteCapDailySmg = {issste_smg}",
+    f"isssteCapDailySmg - isssteCapDailyUma = {issste_gap}",
+    f"{ISSSTE_MONTH} * isssteCapDailyUma = {ISSSTE_MONTH * issste_uma}",
+    f"{ISSSTE_MONTH} * isssteCapDailySmg = {ISSSTE_MONTH * issste_smg}",
+    f"{ISSSTE_MONTH} * isssteCapDailySmg - {ISSSTE_MONTH} * isssteCapDailyUma = {ISSSTE_MONTH * issste_gap}",
+    f"{ISSSTE_YEAR} * (isssteCapDailySmg - isssteCapDailyUma) = {ISSSTE_YEAR * issste_gap}",
+    f"{issste_days} * isssteCapDailyUma = {issste_days * issste_uma}",
+    f"{issste_days} * isssteCapDailySmg = {issste_days * issste_smg}",
+    f"{issste_days} * isssteCapDailySmg - {issste_days} * isssteCapDailyUma = {issste_days * issste_gap}",
+    f"(isssteCapDailySmg ≤ w → issstePensionDailySmg w - issstePensionDailyUma w = {issste_gap})",
+):
+    assert has_statement(juris_src, statement), statement
+assert "(62 * isssteCapDailySmg < 100 * (isssteCapDailySmg - isssteCapDailyUma) ∧\n     100 * (isssteCapDailySmg - isssteCapDailyUma) < 63 * isssteCapDailySmg)" in juris_src
+assert 62 * issste_smg < 100 * issste_gap < 63 * issste_smg
+# issste_uma_cap_universal_impact, re-checked centavo by centavo up to twice the literal cap
+for w in range(2 * issste_smg + 1):
+    by_uma, by_smg = min(w, issste_uma), min(w, issste_smg)
+    assert (by_uma == by_smg) if w <= issste_uma else (by_uma < by_smg), w
+    assert w < issste_smg or by_smg - by_uma == issste_gap, w
+issste_m_uma, issste_m_smg, issste_m_gap = (ISSSTE_MONTH * v for v in (issste_uma, issste_smg, issste_gap))
+issste_pct_tenths = (1000 * issste_gap + issste_smg // 2) // issste_smg
+ISSSTE_PCT = f"{issste_pct_tenths // 10}.{issste_pct_tenths % 10}"
+issste_total_gap = issste_days * issste_gap
+ISSSTE_GAP_MILLIONS = f"{(issste_total_gap // 100 + 5000) // 10**6}.{(issste_total_gap // 100 + 5000) // 10**4 % 100:02d}"
+assert [pesos(v) for v in (issste_m_smg, issste_m_uma, issste_m_gap, issste_days * issste_smg, issste_days * issste_uma, issste_total_gap)] == [
+    "$94,512", "$35,193", "$59,319", "$22,682,880", "$8,446,320", "$14,236,560"]
+assert (ISSSTE_PCT, ISSSTE_GAP_MILLIONS, money(issste_uma), money(issste_smg), money(issste_gap)) == ("62.8", "14.24", "$1,173.10", "$3,150.40", "$1,977.30")
+ISSSTE_SCALE = 10000000
+assert issste_m_smg < ISSSTE_SCALE
+
+jl_picks = {}
+for m in JL_PICKS:
+    v, gap = jl[m], jl[m]["compound"] - jl[m]["simple"]
+    assert m % 12 == 0 or m == JL_CROSS
+    span = f"{m // 12} años" if m % 12 == 0 else f"{m} meses"
+    jl_picks[str(m)] = {
+        "pill": f"{m} meses", "m": m, "uncapped": money(v["uncapped"]), "compound": money(v["compound"]), "simple": money(v["simple"]),
+        "gap": "+" + money(gap), "gap_u": f"de más con la lectura compuesta, a los {span} de juicio",
+    }
+JL_DEFAULT_PICK = str(JL_FIVE_YEARS)
+juris_views = {
+    "interes": {
+        "tab": "Intereses art. 48 LFT (2a./J. 165/2016)",
+        "title": f"Salarios vencidos acumulados según los meses que dura el juicio, con un sueldo de {pesos(JL_SALARY)} al mes",
+        "note": (
+            "Pesos. Hasta el mes 12 las tres reglas pagan el salario completo. Después, el artículo 48 de la Ley Federal del Trabajo "
+            "paga intereses de 2% mensual sobre 15 meses de salario, «capitalizable al momento del pago». La jurisprudencia 2a./J. 28/2016 "
+            f"(registro digital 2011180) validó el tope de 12 meses y la 2a./J. 165/2016 (registro digital 2013286) fijó que el interés es simple."
+        ),
+        "callout": (
+            "<strong>Capitalizar cada mes haría que el tope pagara más que no tener tope.</strong> Leída como interés compuesto mensual, la "
+            f"frase «capitalizable al momento del pago» rebasa en el mes {JL_CROSS} al salario completo sin tope: {money(jl[JL_CROSS]['compound'])} "
+            f"frente a {money(jl[JL_CROSS]['uncapped'])}, {money(jl_cross_gap)} de más. La reforma de 2012 buscaba limitar esos pagos; con el interés "
+            f"simple que fijó la Segunda Sala, el mismo juicio suma {money(jl[JL_CROSS]['simple'])}."
+        ),
+        "aria": (
+            f"Tres curvas del mes {JL_M0} al {JL_M1}. Sin tope, el salario acumulado crece en línea recta hasta {money(jl[JL_CROSS]['uncapped'])} en el mes {JL_CROSS}. "
+            f"Con interés compuesto mensual crece cada vez más rápido: {money(jl[JL_FIVE_YEARS]['compound'])} en el mes {JL_FIVE_YEARS} y {money(jl[JL_CROSS]['compound'])} en el mes {JL_CROSS}, "
+            f"donde rebasa a la línea sin tope. Con interés simple llega a {money(jl[JL_FIVE_YEARS]['simple'])} en el mes {JL_FIVE_YEARS} y a {money(jl[JL_CROSS]['simple'])} en el mes {JL_CROSS}."
+        ),
+        "chart": {
+            "m0": JL_M0, "m1": JL_M1, "mstep": 12, "y1": JL_Y1, "ystep": JL_YSTEP,
+            "simple": [jl[m]["simple"] for m in range(JL_M0, JL_M1 + 1)],
+            "compound": [jl[m]["compound"] for m in range(JL_M0, JL_M1 + 1)],
+            "uncapped": [jl[m]["uncapped"] for m in range(JL_M0, JL_M1 + 1)],
+            "five": {"m": JL_FIVE_YEARS, "text": f"+{money(jl_five_gap)} a 5 años (mes {JL_FIVE_YEARS})", "small": f"+{money(jl_five_gap)} (mes {JL_FIVE_YEARS})"},
+            "cross": {
+                "m": JL_CROSS, "text": f"Mes {JL_CROSS}: el compuesto rebasa el salario sin tope",
+                "sub": f"{money(jl[JL_CROSS]['compound'])} frente a {money(jl[JL_CROSS]['uncapped'])}: +{money(jl_cross_gap)}",
+                "small": [f"Mes {JL_CROSS}: el compuesto", "rebasa el salario sin tope"],
+            },
+            "names": {
+                "uncapped": "Sin tope (antes de 2012)",
+                "compound": "Compuesto mensual: lectura literal rechazada",
+                "simple": "Interés simple: jurisprudencia 2a./J. 165/2016",
+            },
+        },
+        "picks": jl_picks,
+    },
+    "issste": {
+        "tab": "Pensión ISSSTE en UMA (2a./J. 30/2021)",
+        "title": "Tope mensual de una pensión del ISSSTE en 2026, según la unidad con que se mida",
+        "note": (
+            f"Pesos de 2026, por meses de {ISSSTE_MONTH} días: UMA diaria de {money(uma)} (INEGI) y salario mínimo general de {money(smg)} (CONASAMI). "
+            "Aplica a la Ley del ISSSTE abrogada y al régimen del artículo décimo transitorio de la ley vigente. Jurisprudencia 2a./J. 30/2021, "
+            "contradicción de tesis 200/2020, registro digital 2023299."
+        ),
+        "callout": (
+            f"<strong>Una palabra del texto vale {pesos(issste_m_gap)} al mes.</strong> La ley fija el tope en «diez veces el salario mínimo»: "
+            f"{pesos(issste_m_smg)} al mes en 2026. La Segunda Sala resolvió que debe medirse en UMA: {pesos(issste_m_uma)}, {ISSSTE_PCT}% menos. "
+            f"El cambio solo alcanza a las pensiones superiores a {money(issste_uma)} diarios (10 UMA); por debajo de esa cifra, las dos lecturas pagan lo mismo."
+        ),
+        "aria": (
+            f"Dos barras. Con el texto literal de diez salarios mínimos, el tope es de {pesos(issste_m_smg)} al mes. Con la jurisprudencia, de diez UMA, "
+            f"es de {pesos(issste_m_uma)} al mes: {pesos(issste_m_gap)} menos, {ISSSTE_PCT} por ciento."
+        ),
+        "chart": {
+            "seed": 733, "max": ISSSTE_SCALE, "step": 2000000,
+            "rows": [
+                {
+                    "title": [["Texto literal", None, True], [f"{pesos(issste_m_smg)} al mes", None, True], ["tope de 10 salarios mínimos", None, False]],
+                    "segs": [[0, issste_m_smg, "stone"]],
+                    "below": [[f"{pesos(issste_days * issste_smg)} en {ISSSTE_YEARS} años", None, False]],
+                },
+                {
+                    "title": [["Jurisprudencia", None, True], [f"{pesos(issste_m_uma)} al mes", "sage", True], ["tope de 10 UMA", None, False]],
+                    "segs": [[0, issste_m_uma, "sage"]],
+                    "below": [[f"{pesos(issste_days * issste_uma)} en {ISSSTE_YEARS} años", None, False]],
+                    "bracket": {"a": issste_m_uma, "b": issste_m_smg, "text": f"−{pesos(issste_m_gap)} al mes (−{ISSSTE_PCT}%)", "small": f"−{pesos(issste_m_gap)} (−{ISSSTE_PCT}%)"},
+                },
+            ],
+        },
+    },
+}
+JURIS_DEFAULT = "interes"
+
+# ---------------------------------------------------------------------------------------------
+# Apartado especial, bloque C: provenance of the texts (reviews/level0_dof_audit.json). Two pinned
+# DOF decrees compared clause by clause with the consolidated text, and the editorial marks,
+# edition dates and documented divergences of the 587 captures.
+# ---------------------------------------------------------------------------------------------
+
+level0 = json.loads((root / "reviews/level0_dof_audit.json").read_text("utf8"))
+assert level0["laws_scanned"] == summary["laws"]
+l0_dof, l0_corpus = level0["dof_to_scjn_verification"], level0["corpus_level0_forensics"]
+l0_decrees = {d["dof_codigo"]: d["dof_date"] for d in l0_dof["pinned_decrees"]}
+assert l0_decrees == {"5781417": "2026-03-03", "5786537": "2026-05-01"}, l0_decrees
+assert all(re.fullmatch(r"[0-9a-f]{64}", d["sha256"]) and d["title"].startswith("DECRETO por el que se reforman") for d in l0_dof["pinned_decrees"])
+l0_clauses = l0_dof["clauses"]
+assert len(l0_clauses) == l0_dof["substantive_clauses_checked"] == l0_dof["substantive_clauses_exact_match"] == 11
+assert all(c["exact_match"] is True and l0_decrees[c["dof_codigo"]] == c["dof_date"] and c["law_id"] in laws for c in l0_clauses)
+assert sorted({c["law_id"] for c in l0_clauses}) == ["cpeum", "reforma-laboral"]
+assert l0_dof["transitional_articles_checked"] == l0_dof["transitional_articles_exact_match"] == 11
+l0_trap = l0_dof["vacatio_legis_trap"]
+assert l0_trap["law_id"] == "reforma-laboral" and l0_trap["articles"] == ["article:59", "article:66"]
+assert laws["reforma-laboral"]["short_title"] == "Ley Federal del Trabajo"
+# the gradual schedules named by the audit are the ones Hallazgo 2 parses from Jornada2027.lean
+l0_schedule = "->".join(str(ordinary[y]) for y in years) + " h and " + "->".join(str(cuarto[y]) for y in years) + " h"
+assert l0_schedule == "48->46->44->42->40 h and 9->9->10->11->12 h" and f"({l0_schedule})" in l0_trap["finding"]
+for needle in ("Art. 59 ('cuarenta horas')", "Art. 66 ('doce horas')", "immediately upon publication (2026-05-01)", "transitories Segundo and Cuarto"):
+    assert needle in l0_trap["finding"], needle
+assert (ordinary[2030], literal_66) == (40, 12)
+
+L0_SIC, L0_SIC_LAWS, L0_NDE, L0_NDE_LAWS = (l0_corpus[k] for k in ("sic_articles", "sic_laws", "nde_articles", "nde_laws"))
+L0_RECENT, L0_OLD = l0_corpus["editions_2025_2026"], l0_corpus["editions_pre_2020"]
+assert (L0_SIC, L0_SIC_LAWS, L0_NDE, L0_NDE_LAWS, L0_RECENT, L0_OLD) == (3597, 352, 6195, 140, 268, 188)
+assert l0_corpus["sic_share_pct"] == 60.0 and (1000 * L0_SIC_LAWS + summary["laws"] // 2) // summary["laws"] == 600
+L0_SIC_PCT = 60
+for rows, key, total in ((l0_corpus["top_sic_laws"], "articles_with_sic", L0_SIC), (l0_corpus["top_nde_laws"], "articles_with_nde", L0_NDE)):
+    assert all(r["law_id"] in laws for r in rows) and [r[key] for r in rows] == sorted((r[key] for r in rows), reverse=True) and sum(r[key] for r in rows) < total
+# edition dates are those of data/laws.csv
+edition_years = [int(r["edition_published_at"][:4]) for r in laws.values()]
+assert sum(y in (2025, 2026) for y in edition_years) == L0_RECENT and sum(y < 2020 for y in edition_years) == L0_OLD
+l0_oldest = l0_corpus["oldest_editions"][0]
+assert l0_oldest["edition_published_at"] == min(r["edition_published_at"] for r in laws.values()) == laws[l0_oldest["law_id"]]["edition_published_at"]
+L0_OLDEST_YEAR, L0_OLDEST_TITLE = int(l0_oldest["edition_published_at"][:4]), l0_oldest["title"]
+assert (L0_OLDEST_YEAR, L0_OLDEST_TITLE) == (1927, "Ley de Reclamaciones por Daños Provenientes de la Revolución")
+
+
+def spanish_date(iso):
+    y, m, d = (int(part) for part in iso.split("-"))
+    return f"{d} de {MONTHS[m - 1]} de {y}"
+
+
+l0_cases = {d["id"]: d for d in level0["documented_level0_divergences"]}
+assert [(d["id"], d["kind"], d["law_id"]) for d in level0["documented_level0_divergences"]] == [
+    ("zacatecas_cf_272_sic", "official_gazette_typo", "zacatecas-codigo-fiscal"),
+    ("campeche_cp_219_quater_dot", "compilation_formatting_glitch", "campeche-codigo-penal"),
+    ("lisr_2026_11_13_vacatio", "premature_consolidation_overwrite", "lisr"),
+    ("sinaloa_cc_1975_lag", "stale_state_capture", "sinaloa-codigo-civil"),
+]
+assert all(d["law_id"] in laws for d in l0_cases.values())
+for case, needles in (
+    ("zacatecas_cf_272_sic", ("'II (SIC).'", "fracción III", "'artículo 272 fracción III'", "Art. 272 (cited by Art. 271)")),
+    ("campeche_cp_219_quater_dot", ("'Artículo. 219 Quáter.-'", "broke automated article splitting", "P.O. 2019-06-10")),
+    ("lisr_2026_11_13_vacatio", ("cinco millones de pesos", "2027-01-01", "Artículo Segundo", "DOF 2026-11-13")),
+    ("sinaloa_cc_1975_lag", ("2013 Código Familiar", "corpus_gap", "capture 1975-08-15", "Art. 625")),
+):
+    for needle in needles:
+        assert needle in l0_cases[case]["summary"] + " " + l0_cases[case]["provision"], (case, needle)
+l0_lisr_dof, l0_lisr_eff = re.fullmatch(r".*\(DOF (\d{4}-\d{2}-\d{2}), effective (\d{4}-\d{2}-\d{2})\)", l0_cases["lisr_2026_11_13_vacatio"]["provision"]).groups()
+assert spanish_date(l0_lisr_dof) == RESICO_DOF_DATE and laws["lisr"]["edition_published_at"] == l0_lisr_dof and pesos(resico_ceiling[2027]) == "$5,000,000"
+assert laws["sinaloa-codigo-civil"]["edition_published_at"] == "1975-08-15"
+l0_dates = [spanish_date(d) for d in sorted(l0_decrees.values())]
+assert l0_dates == ["3 de marzo de 2026", "1 de mayo de 2026"]
+L0_CODES = spanish_list(sorted(l0_decrees))
+
+level0_cards = [
+    {
+        "tag": "Trampa de vigencia", "place": "Federal",
+        "headline": "La Ley Federal del Trabajo consolidada ya dice «cuarenta horas», pero esa cifra todavía no rige",
+        "body": (
+            f"Desde el {spanish_date(l0_decrees['5786537'])}, los artículos 59 y 66 del texto consolidado dicen «cuarenta horas» de jornada y «doce horas» "
+            f"extra. El calendario que obliga de {years[0]} a {years[-2]} —{spanish_list([str(ordinary[y]) for y in years[:-1]])} horas de jornada; "
+            f"{spanish_list([str(cuarto[y]) for y in years[:-1]])} horas extra— está solo en los transitorios Segundo y Cuarto del decreto."
+        ),
+        "where": "Ley Federal del Trabajo, artículos 59 y 66, y transitorios del decreto de reforma",
+        "lesson": f"Leer el artículo consolidado sin los transitorios da la regla equivocada para {years[0]}–{years[-2]}.",
+    },
+    {
+        "tag": "Errata oficial «(SIC)»", "place": laws["zacatecas-codigo-fiscal"]["jurisdiction"],
+        "headline": "Un numeral repetido en el periódico oficial dejó rota una cita del Código Fiscal de Zacatecas",
+        "body": (
+            "El artículo 272 se publicó con «II (SIC).» en el lugar que corresponde a la fracción III. La Suprema Corte conservó la errata tal como "
+            "se imprimió, y la remisión del artículo 271 al «artículo 272 fracción III» quedó sin destino."
+        ),
+        "where": f"{laws['zacatecas-codigo-fiscal']['short_title']}, artículos 271 y 272",
+        "lesson": "La errata nació en la publicación oficial; el texto consolidado la reproduce con fidelidad.",
+    },
+    {
+        "tag": "Reforma adelantada", "place": "Federal",
+        "headline": "La Ley del ISR consolidada ya muestra el tope de $5 millones en RESICO antes de que entre en vigor",
+        "body": (
+            f"Tras el decreto del {spanish_date(l0_lisr_dof)}, el texto consolidado sustituyó de inmediato el artículo 113-E por «cinco millones de pesos», "
+            f"aunque ese tope entra en vigor el {spanish_date(l0_lisr_eff)}. Además, el bloque del decreto en el texto consolidado arranca en el Artículo Segundo, "
+            "sin reproducir el transitorio de entrada en vigor."
+        ),
+        "where": f"{laws['lisr']['short_title']}, artículo 113-E y decreto del {spanish_date(l0_lisr_dof)}",
+        "lesson": "El texto consolidado puede adelantarse a la vigencia real igual que puede atrasarse.",
+    },
+    {
+        "tag": "Punto intruso y edición histórica", "place": spanish_list([laws["campeche-codigo-penal"]["jurisdiction"], laws["sinaloa-codigo-civil"]["jurisdiction"]]),
+        "headline": "Un punto de más ocultó un artículo vigente, y una captura de 1975 obligó a descartar un falso defecto",
+        "body": (
+            "En el Código Penal de Campeche, el encabezado «Artículo. 219 Quáter.-» rompió la división automática del texto: el artículo parecía "
+            "no existir hasta cotejarlo con el Periódico Oficial del 10 de junio de 2019. En Sinaloa, la captura del Código Civil es de 1975, "
+            "anterior al Código Familiar de 2013: lo registramos como hueco del corpus, no como error de la ley."
+        ),
+        "where": "Código Penal de Campeche, artículo 219 Quáter; Código Civil de Sinaloa, artículo 625",
+        "lesson": "Antes de reportar un defecto hay que descartar que venga de la captura.",
+    },
+]
+assert spanish_date("2019-06-10") == "10 de junio de 2019"
+
+# ---------------------------------------------------------------------------------------------
 # Corpus of Lean modules and edition notes
 # ---------------------------------------------------------------------------------------------
 
-FORMAL_MODULES = ["Jornada2027", "IsrTarifas", "ImssNomina2026", "Resico", "AguinaldoPtu2026", "LiquidacionLft", "Art54Pluris", "CffArt81_82"]
+STATUTORY_MODULES = ["Jornada2027", "IsrTarifas", "ImssNomina2026", "Resico", "AguinaldoPtu2026", "LiquidacionLft", "Art54Pluris", "CffArt81_82"]
+JURISPRUDENCE_MODULES = ["ErrorDeSaltoScjn", "JurisprudenciaLaboral"]
+FORMAL_MODULES = STATUTORY_MODULES + JURISPRUDENCE_MODULES
 for module in FORMAL_MODULES:
+    # prose in backticks may name the tactic or the placeholder; the proofs may not use either
     code = re.sub(r"`[^`\n]*`", "", (root / f"MxLaw/{module}.lean").read_text("utf8"))
-    assert not re.search(r"\bsorry\b", code), module
+    assert not re.search(r"\bsorry\b", code) and not re.search(r"\bnative_decide\b", code), module
 n_modules = len(list((root / "MxLaw").rglob("*.lean")))
-# one generated module per law, the shared Basic module and the eight formal analyses
-assert n_modules == summary["laws"] + 1 + len(FORMAL_MODULES) == 596, n_modules
+# one generated module per law, the shared Basic module, the eight statutory analyses and the two of jurisprudence
+assert (len(STATUTORY_MODULES), len(JURISPRUDENCE_MODULES)) == (8, 2)
+assert n_modules == summary["laws"] + 1 + len(FORMAL_MODULES) == 598, n_modules
 imports = re.findall(r"^import MxLaw\.(\S+)$", (root / "MxLaw.lean").read_text("utf8"), re.M)
 assert imports[: 1 + len(FORMAL_MODULES)] == ["Basic"] + FORMAL_MODULES, imports[:10]
 assert len(imports) == n_modules and all(m.startswith("Gen.L_") for m in imports[1 + len(FORMAL_MODULES):])
@@ -1621,6 +2092,10 @@ payload = {
     "resico": {"views": resico_views, "initial": RESICO_DEFAULT},
     "aguinaldo": {"views": agui_views, "initial": AGUI_DEFAULT},
     "liq": {"views": liq_views, "initial": LIQ_DEFAULT},
+    "frontera": {
+        "salto": salto_chart,
+        "juris": {"views": juris_views, "initial": JURIS_DEFAULT, "pick": JL_DEFAULT_PICK},
+    },
     "organs": organ_rows,
     "a54": {
         "chamber": chamber, "two_thirds": two_thirds, "parties": coalition,
@@ -1646,6 +2121,7 @@ CSS = r"""
   --ochre: #C89446; --ochre-2: #D4A359; --stone: #C8C5BA;
   --serif: "Newsreader", "Source Serif 4", Georgia, "Times New Roman", serif;
   --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --dossier: #F1ECE1; --dossier-line: #CFC6B1; --dossier-rule: #B9AF98;
   --gutter: 32px; --page: 1200px;
 }
 * { box-sizing: border-box; }
@@ -1656,8 +2132,8 @@ body {
   font-variant-numeric: lining-nums; font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
-h1, h2, h3, p, dl, dd, blockquote, figure { margin: 0; }
-h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--ink); text-wrap: balance; }
+h1, h2, h3, h4, p, dl, dd, blockquote, figure { margin: 0; }
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; color: var(--ink); text-wrap: balance; }
 strong { font-weight: 500; color: var(--ink); }
 .shell { max-width: var(--page); margin: 0 auto; padding: 0 var(--gutter); }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
@@ -1673,6 +2149,10 @@ strong { font-weight: 500; color: var(--ink); }
 .pill:hover { background: #EFEDE3; border-color: var(--line-2); color: var(--ink); }
 .pill[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+/* the one link that leaves the numbered findings for the special dossier */
+.pill.special { background: var(--dossier); border-color: var(--dossier-line); color: var(--ink); }
+.pill.special::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 2px; background: var(--ochre); transform: rotate(45deg); }
+.pill.special:hover { background: #E9E2D2; border-color: var(--dossier-rule); }
 [hidden] { display: none !important; }
 
 /* two-way switches */
@@ -1692,8 +2172,8 @@ strong { font-weight: 500; color: var(--ink); }
 
 /* nav */
 .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; min-height: 68px; padding-block: 14px; }
-.nav .pills { gap: 6px; }
-.nav .pill { height: 32px; padding: 0 11px; font-size: 13px; }
+.nav .pills { gap: 5px; }
+.nav .pill { height: 32px; padding: 0 9px; font-size: 12.5px; }
 .wordmark { font: 600 16.5px/1 var(--sans); letter-spacing: -.012em; color: var(--ink); text-decoration: none; }
 .wordmark i { font-style: normal; color: var(--faint); font-weight: 500; }
 
@@ -1752,7 +2232,7 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
   color: var(--body); font-weight: 500;
 }
 .count { margin-left: auto; color: var(--muted); font-weight: 400; }
-.card h3 { font-size: 22px; line-height: 1.26; letter-spacing: -.006em; }
+.card h3, .card h4 { font-size: 22px; line-height: 1.26; letter-spacing: -.006em; }
 .card-body { font-size: 16.5px; line-height: 1.52; }
 .card blockquote {
   padding: 1px 0 1px 16px; border-left: 1px solid var(--rose-2);
@@ -1862,8 +2342,49 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
 }
 .takeaways > div { padding: 28px 40px 30px 0; }
 .takeaways > div + div { padding: 28px 0 30px 40px; border-left: 1px solid var(--line); }
-.takeaways h3 { font-size: 22px; line-height: 1.26; }
+.takeaways h3, .takeaways h4 { font-size: 22px; line-height: 1.26; }
 .takeaways p { margin-top: 12px; font-size: 17px; line-height: 1.52; }
+
+/* apartado especial: a tinted dossier band between double rules, outside the numbered findings */
+.frontera {
+  --line: #DDD6C6; --line-2: var(--dossier-line); --surface: #F8F5EC;
+  margin-top: 136px; padding: 84px 0 112px; background: var(--dossier);
+  border-top: 4px double var(--dossier-rule); border-bottom: 4px double var(--dossier-rule);
+}
+.dossier-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 36px 64px; align-items: center; }
+.badge {
+  display: inline-block; padding: 8px 14px; border-radius: 10px; background: var(--ink); color: var(--paper);
+  font: 600 12.5px/1.3 var(--sans); letter-spacing: .045em; text-transform: uppercase;
+}
+.frontera h2 { margin-top: 24px; font-size: clamp(32px, 3.5vw, 46px); line-height: 1.1; letter-spacing: -.016em; }
+.dossier-intro { margin-top: 20px; max-width: 33em; font-size: 20px; line-height: 1.5; }
+.stratum { padding: 16px 20px 18px; background: var(--paper); border: 1px solid var(--line-2); }
+.stratum:first-child { border-radius: 14px 14px 0 0; }
+.stratum:last-child { border-radius: 0 0 14px 14px; }
+.stratum.mid { background: none; border-block: 0; border-style: dashed; padding-block: 13px 14px; }
+.s-k { font: 600 12px/1.3 var(--sans); letter-spacing: .05em; text-transform: uppercase; color: var(--ink); }
+.s-t { margin-top: 5px; font-size: 17.5px; line-height: 1.35; color: var(--ink); }
+.stratum.mid .s-k, .stratum.mid .s-t { color: var(--muted); }
+.stratum.mid .s-t a { color: inherit; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.s-b { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.s-b .pill { height: 30px; padding: 0 10px; font-size: 12.5px; }
+.bloque { margin-top: 88px; padding-top: 80px; border-top: 1px solid var(--line-2); scroll-margin-top: 0; }
+.bloque-tag {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
+  font: 600 12.5px/1.3 var(--sans); letter-spacing: .045em; text-transform: uppercase; color: var(--muted);
+}
+.bloque-tag b {
+  display: inline-grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 8px;
+  background: var(--ink); color: var(--paper); font-weight: 600; letter-spacing: 0;
+}
+.bloque h3 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
+.frontera .canvas { background: var(--paper); border: 1px solid var(--line-2); border-radius: 16px; }
+.frontera .canvas > .paper { border-radius: inherit; }
+.frontera .cards { margin-top: 32px; }
+.strip.trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.strip.trio .l { max-width: 36ch; }
+.readout.fine .v { font-size: 28px; }
+.frontera + footer .colophon { margin-top: 0; padding-top: 40px; border-top: 0; }
 
 /* colophon */
 .colophon {
@@ -1902,6 +2423,13 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
   .inspect { min-height: 0; }
   .colophon { grid-template-columns: 1fr; margin-top: 96px; }
   .colophon .right { text-align: left; }
+  .frontera { margin-top: 96px; padding: 56px 0 76px; }
+  .dossier-head { grid-template-columns: minmax(0, 1fr); }
+  .bloque { margin-top: 64px; padding-top: 56px; }
+  .frontera .canvas { padding: 26px 16px 24px; }
+  .strip.trio { grid-template-columns: 1fr; }
+  .strip.trio > div:nth-child(-n+2) { border-bottom: 0; }
+  .strip.trio > div + div { border-top: 1px solid var(--line); }
 }
 @media (max-width: 560px) {
   body { font-size: 17px; }
@@ -1923,6 +2451,12 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
   .inspect .v small { display: block; margin: 8px 0 0; }
   .pill { height: 38px; }
   .nav .pill { height: 34px; padding: 0 10px; }
+  .frontera h2 { font-size: 31px; }
+  .bloque h3 { font-size: 23px; }
+  .dossier-intro { font-size: 18px; }
+  .s-b .pill { height: 34px; }
+  .seg.wrap button { height: auto; min-height: 30px; padding-block: 6px; line-height: 1.3; white-space: normal; }
+  .readout.fine .v { font-size: 21px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -2743,6 +3277,166 @@ function paintInspector() {
   $('#inspect').innerHTML = `<p class="k"><i class="dab ${st.dab}"></i>Artículo 81, fracción ${t.m}</p><p class="s">${st.s}</p>${more}`;
 }
 
+// ---- Apartado especial: the «error de salto» and jurisprudence against the literal text -------
+// Drops of very different sizes on one logarithmic peso scale that starts at one centavo.
+function drawSalto() {
+  const box = $('#salto-chart'), svg = $('svg', box), S = D.frontera.salto;
+  const W = box.clientWidth, small = W < 640, barH = small ? 16 : 20;
+  const fs = small ? 11.5 : 12.5, fb = small ? 12.5 : 14, fv = small ? 13.5 : 15.5;
+  const wide = (str, size) => str.length * size * 0.56;
+  const mL = 1, mR = Math.ceil(wide(S.rows[S.rows.length - 1].value, fv)) + (small ? 14 : 24);
+  const x = c => mL + Math.log10(c) * 10 / S.log_tenths * (W - mL - mR);
+  let cursor = 2;
+  const heads = [], tops = S.rows.map(r => {
+    if (r.group) { cursor += cursor > 2 ? 18 : 0; heads.push(cursor + 13); cursor += 28; } else heads.push(0);
+    const top = cursor + 24;
+    cursor = top + barH + 8 + 17 + (small ? 12 : 16);
+    return top;
+  });
+  const yAxis = cursor - 4, H = yAxis + 34;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.style.height = H + 'px';
+  svg.replaceChildren();
+  S.ticks.forEach(t => {
+    const xt = x(Math.pow(10, t.k));
+    el('path', { d: `M${n1(xt)} ${tops[0] - 4}V${yAxis}`, stroke: INK, 'stroke-opacity': 0.16, 'stroke-dasharray': '1 7', 'stroke-linecap': 'round' }, svg);
+    el('path', { d: `M${n1(xt)} ${yAxis}v6`, stroke: INK, 'stroke-opacity': 0.35 }, svg);
+    if (small && t.k % 2) return;
+    label(svg, xt, yAxis + 24, t.text, { 'font-size': fs, 'text-anchor': t.k ? 'middle' : 'start' });
+  });
+  const o = { n: small ? 4 : 5, thick: barH - 6, w: small ? 2.5 : 3, len: small ? 8 : 11, gap: small ? 3 : 3.6, jit: small ? 1.4 : 1.9 };
+  const line = (xx, yy, parts, size) => {
+    const t = label(svg, xx, yy, '', { 'text-anchor': 'start', 'font-size': size });
+    parts.forEach(([str, bold], i) => {
+      const span = el('tspan', { fill: bold ? INK : MUTED, 'font-weight': bold ? 600 : 400 }, t);
+      if (i) span.setAttribute('dx', 8);
+      span.textContent = str;
+    });
+  };
+  S.rows.forEach((r, i) => {
+    const top = tops[i], mid = top + barH / 2, under = top + barH + 18;
+    if (r.group) {
+      const tint = r.group.tint;
+      label(svg, mL, heads[i], small ? r.group.small : r.group.text, { 'text-anchor': 'start', fill: TEXT[tint], 'font-weight': 600, 'font-size': fs });
+      el('path', { d: `M${mL} ${heads[i] + 8}H${W}`, stroke: TINT[tint][0], 'stroke-opacity': 0.55 }, svg);
+    }
+    line(mL, top - 9, small ? [[r.name, true]] : [[r.name, true], [r.witness, false]], fb);
+    const xa = x(1), xb = x(r.drop);
+    // one centavo has no length on this scale: a thin solid mark instead of dabs
+    if (xb - xa < 6) el('rect', { x: n1(xa), y: top + 1, width: 3, height: barH - 2, rx: 1, fill: TINT.rose[0] }, svg);
+    else run(svg, 'salto-' + i, 510 + i * 20, xa, xb, () => mid, TINT.rose, o);
+    label(svg, Math.max(xb, xa + 3) + 9, mid + 5, r.value, { 'text-anchor': 'start', fill: TEXT.rose, 'font-weight': 600, 'font-size': fv });
+    if (!r.steps) { line(mL, under, [[small ? r.witness_small : r.design, false]], fs); return; }
+    // the changes of bracket of the tariff, one tile each
+    const ts = small ? 11 : 12, pitch = ts + 3, ty = under - ts + 2;
+    for (let k = 0; k < r.steps.n; k++) {
+      const tx = mL + k * pitch, bad = k === r.steps.bad;
+      el('rect', { x: n1(tx), y: ty, width: ts, height: ts, rx: 2.5, fill: bad ? TINT.rose[1] : TINT.sage[1] }, svg);
+      el('path', {
+        d: bad ? `M${n1(tx + 3)} ${ty + ts / 2}h${ts - 6}` : `M${n1(tx + 2.8)} ${n1(ty + ts / 2 + 0.4)}l2.3 2.4l4 -5`,
+        fill: 'none', stroke: PAPER, 'stroke-width': 1.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+      }, svg);
+    }
+    line(mL + r.steps.n * pitch + 5, under, [[small ? r.steps.small : r.steps.text, false]], fs);
+  });
+}
+
+// Accumulated back pay by months of trial under three rules: a dashed straight line without the cap,
+// a rose stream for monthly compounding and a sage stream for simple interest.
+function interesChart(box, C) {
+  const svg = $('svg', box);
+  const W = box.clientWidth, small = W < 640, H = small ? 340 : 440;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.style.height = H + 'px';
+  svg.replaceChildren();
+  const mL = small ? 44 : 84, mR = small ? 8 : 24, mT = 26, mB = small ? 40 : 46, yAxis = H - mB;
+  const fs = small ? 11.5 : 12.5, fb = small ? 12 : 13.5;
+  const x = m => mL + (m - C.m0) / (C.m1 - C.m0) * (W - mL - mR);
+  const y = c => mT + (C.y1 - c) / C.y1 * (yAxis - mT);
+  const at = (series, m) => series[m - C.m0];
+  const fmt = small ? c => '$' + c / 1e8 + 'M' : peso;
+  for (let v = 0; v <= C.y1; v += C.ystep) {
+    el('path', { d: `M${mL} ${n1(y(v))}H${W - mR}`, stroke: INK, 'stroke-opacity': 0.16, 'stroke-dasharray': '1 7', 'stroke-linecap': 'round' }, svg);
+    if (v) label(svg, mL - 10, y(v) + 4, fmt(v), { 'text-anchor': 'end', 'font-size': fs });
+  }
+  for (let m = C.m0, i = 0; m <= C.m1; m += C.mstep, i++) {
+    el('path', { d: `M${n1(x(m))} ${yAxis + 4}v6`, stroke: INK, 'stroke-opacity': 0.35 }, svg);
+    if (small && i % 2) continue;
+    const first = m === C.m0, last = m === C.m1;
+    label(svg, x(m), yAxis + 27, first && !small ? 'mes ' + m : (last && !small ? m + ' meses' : m), { 'font-size': fs, 'text-anchor': first ? 'start' : (last ? 'end' : 'middle') });
+  }
+  // month-by-month values, joined by straight segments
+  const curve = series => px => {
+    const t = clamp((px - mL) / (W - mL - mR), 0, 1) * (C.m1 - C.m0), i = Math.min(Math.floor(t), series.length - 2);
+    return y(series[i] + (series[i + 1] - series[i]) * (t - i));
+  };
+  el('path', {
+    d: `M${n1(x(C.m0))} ${n1(y(C.uncapped[0]))}L${n1(x(C.m1))} ${n1(y(at(C.uncapped, C.m1)))}`,
+    fill: 'none', stroke: MUTED, 'stroke-width': 1.5, 'stroke-dasharray': '6 5',
+  }, svg);
+  const s = strands(small);
+  run(svg, 'jl-simple', 571, x(C.m0), x(C.m1), curve(C.simple), TINT.sage, s);
+  run(svg, 'jl-compound', 581, x(C.m0), x(C.m1), curve(C.compound), TINT.rose, s);
+  const x5 = x(C.five.m), yS = y(at(C.simple, C.five.m)), yC = y(at(C.compound, C.five.m));
+  el('path', { d: `M${n1(x5 - 5)} ${n1(yC)}h10M${n1(x5)} ${n1(yC)}V${n1(yS)}M${n1(x5 - 5)} ${n1(yS)}h10`, fill: 'none', stroke: INK, 'stroke-width': 1.2 }, svg);
+  label(svg, x5, yS + (small ? 25 : 28), small ? C.five.small : C.five.text, { fill: INK, 'font-weight': 600, 'font-size': fb });
+  const xk = x(C.cross.m), yk = y(at(C.compound, C.cross.m));
+  el('circle', { cx: n1(xk), cy: n1(yk), r: 8, fill: 'none', stroke: INK, 'stroke-width': 1.3 }, svg);
+  if (small) {
+    label(svg, xk - 4, yk - 29, C.cross.small[0], { 'text-anchor': 'end', fill: INK, 'font-weight': 600, 'font-size': fs });
+    label(svg, xk - 4, yk - 15, C.cross.small[1], { 'text-anchor': 'end', fill: INK, 'font-weight': 600, 'font-size': fs });
+  } else {
+    label(svg, xk - 13, yk - 27, C.cross.text, { 'text-anchor': 'end', fill: INK, 'font-weight': 600, 'font-size': fb });
+    label(svg, xk - 13, yk - 10, C.cross.sub, { 'text-anchor': 'end', 'font-size': fs });
+    const mu = 76, yEnd = y(at(C.simple, C.m1));
+    label(svg, x(mu) - 8, y(at(C.uncapped, mu)) - 12, C.names.uncapped, { 'text-anchor': 'end', 'font-size': fs });
+    label(svg, x(C.m1), yEnd - 24, C.names.compound, { 'text-anchor': 'end', fill: TEXT.rose, 'font-weight': 600, 'font-size': fs });
+    label(svg, x(C.m1), yEnd + 50, C.names.simple, { 'text-anchor': 'end', fill: TEXT.sage, 'font-weight': 600, 'font-size': fs });
+  }
+  return { x, y, at, yAxis, mark: el('g', {}, svg) };
+}
+
+let jurisTab = D.frontera.juris.initial, jurisPick = D.frontera.juris.pick, juris = null;
+function drawJuris() {
+  const V = D.frontera.juris.views[jurisTab];
+  document.querySelectorAll('#juris-tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === jurisTab));
+  document.querySelectorAll('[data-juris]').forEach(n => { n.hidden = n.dataset.juris !== jurisTab; });
+  $('#juris-title').textContent = V.title;
+  $('#juris-note').textContent = V.note;
+  $('#juris-callout').innerHTML = V.callout;
+  if (jurisTab === 'interes') {
+    $('#juris-chart svg').setAttribute('aria-label', V.aria);
+    juris = interesChart($('#juris-chart'), V.chart);
+  } else {
+    juris = null;
+    $('#juris-bars svg').setAttribute('aria-label', V.aria);
+    barsChart($('#juris-bars'), V.chart, 'ji');
+  }
+  paintJuris();
+}
+function paintJuris() {
+  const V = D.frontera.juris.views.interes, P = V.picks[jurisPick], C = V.chart;
+  document.querySelectorAll('#juris-pills .pill').forEach(b => b.setAttribute('aria-pressed', b.dataset.pick === jurisPick));
+  $('#jl-u').textContent = P.uncapped;
+  $('#jl-c').textContent = P.compound;
+  $('#jl-s').textContent = P.simple;
+  $('#jl-g').textContent = P.gap;
+  $('#jl-gu').textContent = P.gap_u;
+  if (!juris) return;
+  const c = juris, px = c.x(P.m), ys = [C.uncapped, C.compound, C.simple].map(series => c.y(c.at(series, P.m)));
+  c.mark.replaceChildren();
+  const g = el('g', { class: 'note' }, c.mark);
+  el('path', { d: `M${n1(px)} ${n1(Math.min(...ys))}V${c.yAxis + 4}`, stroke: INK, 'stroke-opacity': 0.55, 'stroke-dasharray': '2 4', 'stroke-linecap': 'round' }, g);
+  ys.forEach(cy => el('circle', { cx: n1(px), cy: n1(cy), r: 4.5, fill: PAPER, stroke: INK, 'stroke-width': 1.4 }, g));
+}
+document.querySelectorAll('#juris-tabs button').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.tab === jurisTab) return;
+  jurisTab = b.dataset.tab;
+  drawJuris();
+  drawCanvasPaper();
+}));
+document.querySelectorAll('#juris-pills .pill').forEach(b => b.addEventListener('click', () => { jurisPick = b.dataset.pick; paintJuris(); }));
+
 // ---- paper backgrounds and layout -----------------------------------------------------------
 function drawCanvasPaper() {
   document.querySelectorAll('.canvas').forEach(c => {
@@ -2762,6 +3456,8 @@ function drawAll() {
   drawLiq();
   drawSeats();
   drawWaffle();
+  drawSalto();
+  drawJuris();
   paintInspector();
   paintMetrics();
   drawCanvasPaper();
@@ -2825,6 +3521,20 @@ organ_cards_html = "".join(
     f'<h3>{esc(c["where"])}</h3><blockquote lang="es">«…{esc(c["quote"])}…»</blockquote></article>'
     for c in organ_cards
 )
+juris_tabs = tab_buttons(juris_views, JURIS_DEFAULT)
+juris_pills = "".join(
+    f'<button class="pill" type="button" data-pick="{key}" aria-pressed="{str(key == JL_DEFAULT_PICK).lower()}">{esc(v["pill"])}</button>'
+    for key, v in jl_picks.items()
+)
+level0_cards_html = "".join(
+    f'<article class="card"><p class="card-top"><span class="tag">{esc(c["tag"])}</span>'
+    f'<span class="where-pill">{esc(c["place"])}</span></p>'
+    f'<h4>{esc(c["headline"])}</h4><p class="card-body">{esc(c["body"])}</p>'
+    f'<dl><div><dt>Dónde</dt><dd>{esc(c["where"])}</dd></div>'
+    f'<div><dt>Lección</dt><dd>{esc(c["lesson"])}</dd></div></dl></article>'
+    for c in level0_cards
+)
+assert len(level0_cards) == len(l0_cases) == 4
 organ_aria = "Menciones vigentes: " + spanish_list([f'{r["short"]}, {r["n"]}' for r in organ_rows]) + "."
 rt_a, rt_m = resico_top["annual"], resico_top["monthly"]
 xiii, xv = orphans["XIII"], orphans["XV"]
@@ -2836,7 +3546,7 @@ PAGE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Derecho mexicano en Lean: hallazgos y pruebas formales</title>
-<meta name="description" content="__LAWS__ leyes y códigos mexicanos verificados, __DEFECTS__ errores confirmados en el texto vigente y __N_FORMAL__ análisis formales en Lean 4: jornada laboral 2027, ISR e IMSS 2026, RESICO, aguinaldo y PTU, liquidación laboral, artículo 54 constitucional y Código Fiscal.">
+<meta name="description" content="__LAWS__ leyes y códigos mexicanos verificados, __DEFECTS__ errores confirmados en el texto vigente y __N_FORMAL__ análisis formales en Lean 4: jornada laboral 2027, ISR e IMSS 2026, RESICO, aguinaldo y PTU, liquidación laboral, artículo 54 constitucional y Código Fiscal, más un apartado especial sobre jurisprudencia de la Suprema Corte y el origen oficial de los textos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet">
@@ -2866,6 +3576,7 @@ PAGE = """<!DOCTYPE html>
     <a class="pill" href="#liquidacion">Liquidación</a>
     <a class="pill" href="#art54">Artículo 54</a>
     <a class="pill" href="#cff">Código Fiscal</a>
+    <a class="pill special" href="#frontera">Corte y DOF</a>
   </nav>
 </header>
 
@@ -2878,10 +3589,11 @@ PAGE = """<!DOCTYPE html>
     <div class="hero-text">
       <h1>Verificamos __LAWS__ leyes mexicanas. Esto fue lo que encontramos.</h1>
       <p>Cotejamos el texto vigente de __LAWS__ leyes, reglamentos y códigos —federales y estatales— con las normas a las que remiten. Confirmamos __DEFECTS__ errores activos: remisiones a artículos y fracciones derogados o que nunca existieron, una de ellas en la propia Constitución.</p>
-      <p>Además, formalizamos en Lean 4 —un verificador de demostraciones matemáticas— la reforma laboral que arranca en 2027, el ISR y las cuotas del IMSS de 2026, el régimen RESICO, el aguinaldo y el reparto de utilidades, la liquidación laboral, el tope de sobrerrepresentación del artículo 54 constitucional y las multas del Código Fiscal. Las pruebas señalan dónde el texto admite dos lecturas incompatibles, dónde un centavo más de sueldo o un día más de antigüedad cambia todo el resultado y dónde se sanciona una falta que dejó de existir.</p>
+      <p>Además, formalizamos en Lean 4 —un verificador de demostraciones matemáticas— la reforma laboral que arranca en 2027, el ISR y las cuotas del IMSS de 2026, el régimen RESICO, el aguinaldo y el reparto de utilidades, la liquidación laboral, el tope de sobrerrepresentación del artículo 54 constitucional y las multas del Código Fiscal. Las pruebas señalan dónde el texto admite dos lecturas incompatibles, dónde un centavo más de sueldo o un día más de antigüedad cambia todo el resultado y dónde se sanciona una falta que dejó de existir. Un apartado especial va más allá del texto: lo cruza con jurisprudencia obligatoria de la Suprema Corte y audita su origen en el Diario Oficial.</p>
       <div class="pills">
         <a class="pill" href="#hallazgos">Ver los hallazgos ↓</a>
         <a class="pill" href="#jornada">Explorar Jornada 2027</a>
+        <a class="pill special" href="#frontera">Apartado especial: Corte y DOF</a>
       </div>
     </div>
   </section>
@@ -2890,7 +3602,7 @@ PAGE = """<!DOCTYPE html>
     <div class="strip">
       <div><p class="n">__LAWS__</p><p class="l">leyes y códigos verificados, federales y estatales</p></div>
       <div><p class="n">__DEFECTS__</p><p class="l">errores confirmados en el texto vigente</p></div>
-      <div><p class="n">__N_FORMAL__</p><p class="l">análisis formales: jornada, ISR, IMSS, RESICO, aguinaldo y PTU, liquidación, artículo 54 y Código Fiscal</p></div>
+      <div><p class="n">__N_FORMAL__</p><p class="l">análisis formales: ocho sobre el texto de las leyes y dos sobre jurisprudencia de la Suprema Corte</p></div>
       <div><p class="n">__N_MODULES__</p><p class="l">módulos en Lean 4, uno por cada ley y análisis</p></div>
     </div>
   </div>
@@ -3249,11 +3961,127 @@ PAGE = """<!DOCTYPE html>
     </div>
   </section>
 
+  <section class="frontera" id="frontera" aria-labelledby="frontera-title">
+    <div class="shell">
+      <div class="dossier-head">
+        <div>
+          <p class="badge">Apartado especial · Más allá del texto de la ley</p>
+          <h2 id="frontera-title">Frontera judicial y origen oficial</h2>
+          <p class="dossier-intro">Los ocho hallazgos anteriores revisan lo que dice el texto de las leyes. Este apartado va un paso distinto: cruza esas fórmulas con criterios obligatorios de la Suprema Corte —donde termina la aritmética y empieza el criterio judicial— y audita el origen oficial de los textos frente al Diario Oficial de la Federación.</p>
+        </div>
+        <nav class="strata" aria-label="Contenido del apartado especial">
+          <div class="stratum">
+            <p class="s-k">Criterio judicial</p>
+            <p class="s-t">Jurisprudencia obligatoria de la Suprema Corte frente a la letra de la ley</p>
+            <p class="s-b"><a class="pill" href="#frontera-salto">A · Error de salto</a><a class="pill" href="#frontera-juris">B · Intereses y pensiones</a></p>
+          </div>
+          <div class="stratum mid">
+            <p class="s-k">Texto de la ley</p>
+            <p class="s-t">Lo que revisan los <a href="#hallazgos">hallazgos 1 a 8</a></p>
+          </div>
+          <div class="stratum">
+            <p class="s-k">Origen oficial</p>
+            <p class="s-t">El Diario Oficial y los periódicos estatales frente al texto consolidado</p>
+            <p class="s-b"><a class="pill" href="#frontera-origen">C · Origen oficial</a></p>
+          </div>
+        </nav>
+      </div>
+
+      <article class="bloque" id="frontera-salto">
+        <div class="head">
+          <p class="bloque-tag"><b>A</b>Criterio judicial · Proporcionalidad tributaria</p>
+          <h3>El «error de salto» de la Suprema Corte frente a las leyes vigentes</h3>
+          <p class="stand">La jurisprudencia __ST_TESIS__ del Pleno (registro digital __ST_REG__) declaró contrarias al artículo 31, fracción IV, de la Constitución las tarifas en las que cambiar de rango eleva el impuesto en mayor proporción que dentro del rango anterior. Formalizamos ese criterio como una regla comprobable —ganar más nunca debe dejar menos— y la probamos contra cuatro regímenes vigentes.</p>
+        </div>
+        <div class="canvas" data-seed="94">
+          <svg class="paper" aria-hidden="true"></svg>
+          <p class="fig-title">Cuánto baja el ingreso neto por ganar o facturar un centavo más, en cada régimen</p>
+          <p class="legend">
+            <span><i class="dab sage"></i>Cambio de renglón sin salto</span>
+            <span><i class="dab rose"></i>Caída demostrada</span>
+          </p>
+          <figure id="salto-chart" class="plot"><svg role="img" aria-label="__ST_ARIA__"></svg></figure>
+          <p class="fig-note">Pesos, en escala logarítmica: cada marca del eje vale diez veces la anterior, para que un centavo y doce mil pesos quepan en la misma figura. Las caídas del ISR, el subsidio y el IMSS son de 2026; las de RESICO valen para 2026 y 2027.</p>
+        </div>
+        <div class="takeaways">
+          <div>
+            <h4>Tarifa marginal continua = inmune por teorema</h4>
+            <p>Si la tasa nueva solo grava el excedente y la cuota fija continúa con exactitud el renglón anterior, ganar más nunca deja menos: Lean lo demuestra para cualquier umbral y cualquier par de tasas menores a 100%. La tarifa del artículo 96 de la Ley del ISR lo cumple en __ST_CLEAN__ de sus __ST_BOUNDS__ cambios de renglón. El único salto es de un centavo, al pasar de __MICRO_LO__ a __MICRO_HI__, y viene de una cuota fija redondeada.</p>
+          </div>
+          <div>
+            <h4>Tasa sobre el total = error de salto garantizado</h4>
+            <p>Si al rebasar un umbral la tasa mayor se aplica a todo el ingreso, el salto es inevitable en cuanto la diferencia de tasas, aplicada al umbral, supera un centavo. Lean lo demuestra en general y los __ST_RESICO_STEPS__ escalones de RESICO cumplen esa condición: el más alto quita __RS_DROP_M__ en el pago mensual y __RS_DROP_A__ en el cálculo anual.</p>
+          </div>
+        </div>
+        <p class="aside"><strong>Hasta dónde llega la prueba.</strong> Probar el salto matemático no sustituye una sentencia: decidir si un régimen opcional (RESICO) o un subsidio viola la Constitución corresponde a los tribunales.</p>
+      </article>
+
+      <article class="bloque" id="frontera-juris">
+        <div class="head">
+          <p class="bloque-tag"><b>B</b>Criterio judicial · Trabajo y seguridad social</p>
+          <h3>Cuando una jurisprudencia cambia por completo la fórmula de la ley</h3>
+          <p class="stand">En dos temas, la Segunda Sala de la Suprema Corte fijó una fórmula distinta de la que resulta de leer la ley al pie de la letra. Lean calcula ambas lecturas al centavo: en los salarios vencidos de un juicio laboral de cinco años difieren por __JL_FIVE_GAP__ con un sueldo de __BP_SAL__ al mes; en el tope de las pensiones del ISSSTE, por __IS_GAP__ al mes.</p>
+        </div>
+        <div class="canvas" data-seed="101">
+          <svg class="paper" aria-hidden="true"></svg>
+          <div class="year-row">
+            <div>
+              <p class="fig-title" id="juris-title"></p>
+              <p class="legend" data-juris="interes">
+                <span><i class="dash"></i>Sin tope (antes de 2012)</span>
+                <span><i class="dab rose"></i>Compuesto mensual (lectura literal rechazada)</span>
+                <span><i class="dab sage"></i>Interés simple (jurisprudencia)</span>
+              </p>
+              <p class="legend" data-juris="issste" hidden>
+                <span><i class="dab stone"></i>Texto literal: 10 salarios mínimos</span>
+                <span><i class="dab sage"></i>Jurisprudencia: 10 UMA</span>
+              </p>
+            </div>
+            <div class="seg wrap" id="juris-tabs" role="group" aria-label="Elegir jurisprudencia">__JL_TABS__</div>
+          </div>
+          <div class="pills preset-row" id="juris-pills" data-juris="interes" role="group" aria-label="Elegir meses de juicio">__JL_PILLS__</div>
+          <figure id="juris-chart" class="plot" data-juris="interes"><svg role="img"></svg></figure>
+          <figure id="juris-bars" class="plot" data-juris="issste" hidden><svg role="img"></svg></figure>
+          <p class="fig-note" id="juris-note"></p>
+        </div>
+        <p class="callout" id="juris-callout" aria-live="polite"></p>
+        <div class="readout fine" data-juris="interes">
+          <div><p class="k"><i class="dash"></i>Sin tope</p><p class="v" id="jl-u"></p><p class="u">regla anterior a 2012</p></div>
+          <div><p class="k"><i class="dab rose"></i>Compuesto mensual</p><p class="v" id="jl-c"></p><p class="u">lectura literal rechazada</p></div>
+          <div><p class="k"><i class="dab sage"></i>Interés simple</p><p class="v" id="jl-s"></p><p class="u">jurisprudencia obligatoria</p></div>
+          <div><p class="k">Diferencia entre lecturas</p><p class="v" id="jl-g"></p><p class="u" id="jl-gu"></p></div>
+        </div>
+        <div class="readout fine" data-juris="issste" hidden>
+          <div><p class="k"><i class="dab stone"></i>Texto literal</p><p class="v">__IS_SMG__</p><p class="u">al mes, con 10 salarios mínimos</p></div>
+          <div><p class="k"><i class="dab sage"></i>Jurisprudencia</p><p class="v">__IS_UMA__</p><p class="u">al mes, con 10 UMA</p></div>
+          <div><p class="k">Diferencia mensual</p><p class="v">−__IS_GAP__</p><p class="u">−__IS_PCT__% del tope literal</p></div>
+          <div><p class="k">En 20 años</p><p class="v">−$__IS_MILLIONS__ millones</p><p class="u">con años de 360 días</p></div>
+        </div>
+        <p class="aside">Lean compara aquí dos fórmulas, no dos casos: el cálculo no determina lo que corresponde a ninguna persona en un juicio o en una pensión concreta.</p>
+      </article>
+
+      <article class="bloque" id="frontera-origen">
+        <div class="head">
+          <p class="bloque-tag"><b>C</b>Origen oficial · Antes del análisis</p>
+          <h3>Origen oficial (Nivel 0): el DOF frente al texto consolidado</h3>
+          <p class="stand">Todo análisis supone que el texto revisado es el que se publicó. Para comprobarlo, cotejamos dos decretos del Diario Oficial de la Federación (DOF), del __L0_DATES__, contra el texto consolidado de la Suprema Corte, y contamos las marcas editoriales en las __LAWS__ leyes del corpus.</p>
+        </div>
+        <div class="strip trio">
+          <div><p class="n">__L0_MATCH__</p><p class="l">cláusulas de los decretos del DOF coinciden palabra por palabra con el texto consolidado de la Suprema Corte, igual que __L0_TRANS__ transitorios</p></div>
+          <div><p class="n">__L0_SIC__</p><p class="l">artículos conservan erratas oficiales marcadas «(SIC)», en __L0_SIC_LAWS__ leyes: __L0_SIC_PCT__% de las __LAWS__</p></div>
+          <div><p class="n">__L0_NDE__</p><p class="l">artículos llevan notas editoriales «N. DE E.» de la Suprema Corte, en __L0_NDE_LAWS__ leyes</p></div>
+        </div>
+        <div class="cards">__L0_CARDS__</div>
+        <p class="aside">De las __LAWS__ ediciones del corpus, __L0_RECENT__ son de 2025–2026 y __L0_OLD__ son anteriores a 2020; la más antigua, de __L0_OLDEST_YEAR__, es la __L0_OLDEST_TITLE__. Los decretos cotejados son las notas __L0_CODES__ del DOF. Una marca «(SIC)» o una nota «N. DE E.» no invalida ninguna norma: indica que el texto consolidado reproduce la publicación oficial tal como salió.</p>
+      </article>
+    </div>
+  </section>
+
   <footer class="shell">
     <div class="colophon">
       <div>
-        <p>Fuentes: textos consolidados de la Suprema Corte de Justicia de la Nación, decretos publicados en el Diario Oficial de la Federación y en los periódicos oficiales de los estados, anexos de la Resolución Miscelánea Fiscal 2026, la UMA 2026 del INEGI y los salarios mínimos 2026 de la CONASAMI.</p>
-        <p>Los __N_MODULES__ módulos compilan en Lean __LEAN_VERSION__ sin ningún «sorry» (paso pendiente de demostrar) ni axiomas adicionales. Un barrido complementario contó además __UMA_ARTICLES__ artículos vigentes en __UMA_LAWS__ leyes que aún remiten al salario mínimo en lugar de la UMA.</p>
+        <p>Fuentes: textos consolidados de la Suprema Corte de Justicia de la Nación, decretos publicados en el Diario Oficial de la Federación y en los periódicos oficiales de los estados, anexos de la Resolución Miscelánea Fiscal 2026, la UMA 2026 del INEGI, los salarios mínimos 2026 de la CONASAMI y jurisprudencia del Semanario Judicial de la Federación.</p>
+        <p>Los __N_MODULES__ módulos compilan en Lean __LEAN_VERSION__ sin ningún «sorry» (paso pendiente de demostrar) ni axiomas adicionales; los __N_FORMAL__ análisis formales tampoco usan atajos de cómputo fuera del núcleo verificador. Un barrido complementario contó además __UMA_ARTICLES__ artículos vigentes en __UMA_LAWS__ leyes que aún remiten al salario mínimo en lugar de la UMA.</p>
         <p>Proyecto en desarrollo: comentarios, correcciones y sugerencias son bienvenidos en <a href="https://github.com/CoyStan/lean-mexican-law" style="color:var(--ink);text-decoration-color:var(--line-2);text-underline-offset:3px;">el repositorio</a>, donde seguimos ampliando la cobertura de leyes y análisis formales.</p>
       </div>
       <p class="right">Investigación en curso con fines informativos. No constituye asesoría legal ni fiscal, ni una determinación sobre la vigencia de ninguna norma.</p>
@@ -3302,6 +4130,34 @@ tokens = {
     "__PTU_NEW__": pesos(ptu_new),
     "__PTU_SENIOR__": pesos(ptu_senior),
     "__LQ_TABS__": liq_tabs,
+    "__ST_TESIS__": SALTO_TESIS,
+    "__ST_REG__": SALTO_REGISTRO,
+    "__ST_ARIA__": esc(SALTO_ARIA),
+    "__ST_CLEAN__": str(art96_clean),
+    "__ST_BOUNDS__": str(len(art96_boundaries)),
+    "__ST_RESICO_STEPS__": NUMBER_WORD[resico_steps_checked].lower(),
+    "__JL_TABS__": juris_tabs,
+    "__JL_PILLS__": juris_pills,
+    "__JL_FIVE_GAP__": money(jl_five_gap),
+    "__IS_SMG__": pesos(issste_m_smg),
+    "__IS_UMA__": pesos(issste_m_uma),
+    "__IS_GAP__": pesos(issste_m_gap),
+    "__IS_PCT__": ISSSTE_PCT,
+    "__IS_MILLIONS__": ISSSTE_GAP_MILLIONS,
+    "__L0_DATES__": l0_dates[0].replace(" de 2026", "") + " y del " + l0_dates[1],
+    "__L0_MATCH__": f"{l0_dof['substantive_clauses_exact_match']}/{l0_dof['substantive_clauses_checked']}",
+    "__L0_TRANS__": f"{l0_dof['transitional_articles_exact_match']} de {l0_dof['transitional_articles_checked']}",
+    "__L0_SIC__": f"{L0_SIC:,}",
+    "__L0_SIC_LAWS__": str(L0_SIC_LAWS),
+    "__L0_SIC_PCT__": str(L0_SIC_PCT),
+    "__L0_NDE__": f"{L0_NDE:,}",
+    "__L0_NDE_LAWS__": str(L0_NDE_LAWS),
+    "__L0_RECENT__": str(L0_RECENT),
+    "__L0_OLD__": str(L0_OLD),
+    "__L0_OLDEST_YEAR__": str(L0_OLDEST_YEAR),
+    "__L0_OLDEST_TITLE__": esc(L0_OLDEST_TITLE),
+    "__L0_CODES__": L0_CODES,
+    "__L0_CARDS__": level0_cards_html,
     "__LQ_SUBTITLE__": esc(LIQ_SUBTITLE),
     "__LQ_JUMP_G__": money(lq_g["jump"]),
     "__LQ_JUMP_Z__": money(lq_z["jump"]),

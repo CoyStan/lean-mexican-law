@@ -1,0 +1,246 @@
+{
+  "audit_date": "2026-12-09",
+  "base_commit": "a0ff5837f796c6f241fb40e164b31f0f5b206db9",
+  "laws_scanned": 587,
+  "dof_to_scjn_verification": {
+    "pinned_decrees": [
+      {
+        "source_id": "dof_20260303_cpeum_123",
+        "dof_codigo": "5781417",
+        "dof_date": "2026-03-03",
+        "sha256": "efcd8a15b6013d60f598f2d4bad895759da1064be50c878afbfb85662e47fdf1",
+        "bytes": 21179,
+        "title": "DECRETO por el que se reforman las fracciones IV y XI del Apartado A del Artículo 123 de la Constitución Política de los Estados Unidos Mexicanos, en materia de reducción de la jornada laboral"
+      },
+      {
+        "source_id": "dof_20260501_lft_jornada",
+        "dof_codigo": "5786537",
+        "dof_date": "2026-05-01",
+        "sha256": "74bc0f036e8c2d663c7d013512af3ebef2c0b150beb32f9c7c8032603f60ad26",
+        "bytes": 30916,
+        "title": "DECRETO por el que se reforman, adicionan y derogan diversas disposiciones de la Ley Federal del Trabajo, en materia de reducción de la jornada laboral"
+      }
+    ],
+    "substantive_clauses_checked": 11,
+    "substantive_clauses_exact_match": 11,
+    "transitional_articles_checked": 11,
+    "transitional_articles_exact_match": 11,
+    "clauses": [
+      {
+        "law_id": "cpeum",
+        "provision": "Art. 123-A fr. IV",
+        "dof_codigo": "5781417",
+        "dof_date": "2026-03-03",
+        "exact_match": true
+      },
+      {
+        "law_id": "cpeum",
+        "provision": "Art. 123-A fr. XI",
+        "dof_codigo": "5781417",
+        "dof_date": "2026-03-03",
+        "exact_match": true
+      },
+      {
+        "law_id": "reforma-laboral",
+        "provision": "Art. 58 ¶2",
+        "dof_codigo": "5786537",
+        "dof_date": "2026-05-01",
+        "exact_match": true
+      },
+      {
+        "law_id": "reforma-laboral",
+        "provision": "Art. 59",
+        "dof_codigo": "5786537",
+        "dof_date": "2026-05-01",
+        "exact_match": true
+      },
+      {
+        "law_id": "reforma-laboral",
+        "provision": "Art. 61",
+        "dof_codigo": "5786537",
+        "dof_date": "2026-05-01",
+        "exact_match": true
+      },
+      {
+        "law_id": "reforma-laboral",
+        "provision": "Art. 66",
+        "dof_codigo": "5786537",
+        "dof_date": "2026-05-01",
+        "exact_match": true
+      },
+      {
+        "law_id": "reforma-laboral",
+        "provision": "Art. 68",
+        "dof_codigo": "5786537",
+        "dof_date": "2026-05-01",
+        "exact_match": true
+      },
+      {
+        "law_id": "reforma-laboral",
+        "provision": "Art. 69",
+        "dof_codigo": "5786537",
+        "dof_date": "2026-05-01",
+        "exact_match": true
+      },
+      {
+        "law_id": "reforma-laboral",
+        "provision": "Art. 71 ¶2",
+        "dof_codigo": "5786537",
+        "dof_date": "2026-05-01",
+        "exact_match": true
+      },
+      {
+        "law_id": "reforma-laboral",
+        "provision": "Art. 132 fr. XXXIV",
+        "dof_codigo": "5786537",
+        "dof_date": "2026-05-01",
+        "exact_match": true
+      },
+      {
+        "law_id": "reforma-laboral",
+        "provision": "Art. 994 fr. IV Bis",
+        "dof_codigo": "5786537",
+        "dof_date": "2026-05-01",
+        "exact_match": true
+      }
+    ],
+    "vacatio_legis_trap": {
+      "law_id": "reforma-laboral",
+      "articles": [
+        "article:59",
+        "article:66"
+      ],
+      "finding": "SCJN consolidated LFT Art. 59 ('cuarenta horas') and Art. 66 ('doce horas') immediately upon publication (2026-05-01), while the legally binding 2026-2029 gradual schedules (48->46->44->42->40 h and 9->9->10->11->12 h) live only in decree:55 transitories Segundo and Cuarto. Reading consolidated articles without decree transitories yields the wrong legal rule for 2026-2029."
+    }
+  },
+  "corpus_level0_forensics": {
+    "sic_articles": 3597,
+    "sic_laws": 352,
+    "sic_share_pct": 60.0,
+    "top_sic_laws": [
+      {
+        "law_id": "durango-codigo-civil",
+        "title": "Código Civil del Estado de Durango",
+        "articles_with_sic": 326
+      },
+      {
+        "law_id": "chiapas-codigo-civil",
+        "title": "Código Civil para el Estado de Chiapas",
+        "articles_with_sic": 159
+      },
+      {
+        "law_id": "durango-codigo-de-procedimientos-civiles",
+        "title": "Código de Procedimientos Civiles para el Estado de Durango",
+        "articles_with_sic": 104
+      },
+      {
+        "law_id": "campeche-codigo-civil",
+        "title": "Código Civil del Estado de Campeche",
+        "articles_with_sic": 63
+      },
+      {
+        "law_id": "nl-codigo-de-procedimientos-civiles",
+        "title": "Código de Procedimientos Civiles del Estado de Nuevo León",
+        "articles_with_sic": 59
+      },
+      {
+        "law_id": "sinaloa-codigo-civil",
+        "title": "Código Civil para el Estado de Sinaloa",
+        "articles_with_sic": 59
+      }
+    ],
+    "nde_articles": 6195,
+    "nde_laws": 140,
+    "top_nde_laws": [
+      {
+        "law_id": "yucatan-codigo-civil",
+        "title": "Código Civil del Estado de Yucatán",
+        "articles_with_nde": 1007
+      },
+      {
+        "law_id": "sonora-codigo-civil",
+        "title": "Código Civil para el Estado de Sonora",
+        "articles_with_nde": 776
+      },
+      {
+        "law_id": "san-luis-potosi-codigo-civil",
+        "title": "Código Civil para el Estado de San Luis Potosí",
+        "articles_with_nde": 659
+      },
+      {
+        "law_id": "coahuila-codigo-civil",
+        "title": "Código Civil para el Estado de Coahuila de Zaragoza",
+        "articles_with_nde": 657
+      },
+      {
+        "law_id": "sinaloa-codigo-de-procedimientos-civiles",
+        "title": "Código de Procedimientos Civiles para el Estado de Sinaloa",
+        "articles_with_nde": 394
+      },
+      {
+        "law_id": "cdmx-codigo-de-procedimientos-civiles",
+        "title": "Código de Procedimientos Civiles para el Distrito Federal",
+        "articles_with_nde": 368
+      }
+    ],
+    "editions_2025_2026": 268,
+    "editions_pre_2020": 188,
+    "oldest_editions": [
+      {
+        "edition_published_at": "1927-03-26",
+        "law_id": "ley-de-reclamaciones-por-danos-provenientes-de-la-revolucion",
+        "title": "Ley de Reclamaciones por Daños Provenientes de la Revolución"
+      },
+      {
+        "edition_published_at": "1927-08-30",
+        "law_id": "ley-de-agentes-aduanales",
+        "title": "Ley de Agentes Aduanales"
+      },
+      {
+        "edition_published_at": "1934-03-06",
+        "law_id": "ley-para-la-depuracion-de-depositos-en-efectivo-y-valores",
+        "title": "Ley para la Depuración de Depósitos en Efectivo y Valores"
+      },
+      {
+        "edition_published_at": "1943-07-12",
+        "law_id": "reglamento-ley-servicio-militar",
+        "title": "Reglamento de la Ley del Servicio Militar"
+      },
+      {
+        "edition_published_at": "1945-01-06",
+        "law_id": "ley-organica-de-la-universidad-nacional-autonoma-de-mexico",
+        "title": "Ley Orgánica de la Universidad Nacional Autónoma de México"
+      }
+    ]
+  },
+  "documented_level0_divergences": [
+    {
+      "id": "zacatecas_cf_272_sic",
+      "kind": "official_gazette_typo",
+      "law_id": "zacatecas-codigo-fiscal",
+      "provision": "Art. 272 (cited by Art. 271)",
+      "summary": "Official gazette published duplicate numeral 'II (SIC).' where fracción III belongs; SCJN preserved '(SIC)' verbatim, leaving Art. 271's citation to 'artículo 272 fracción III' broken."
+    },
+    {
+      "id": "campeche_cp_219_quater_dot",
+      "kind": "compilation_formatting_glitch",
+      "law_id": "campeche-codigo-penal",
+      "provision": "Art. 219 Quáter (Decreto 53, P.O. 2019-06-10)",
+      "summary": "A stray period in 'Artículo. 219 Quáter.-' in the official compiled text broke automated article splitting, making an existing provision look absent until checked against the Periódico Oficial."
+    },
+    {
+      "id": "lisr_2026_11_13_vacatio",
+      "kind": "premature_consolidation_overwrite",
+      "law_id": "lisr",
+      "provision": "Art. 113-E (DOF 2026-11-13, effective 2027-01-01)",
+      "summary": "SCJN updated LISR to edition 2026-11-13 and already replaced Art. 113-E with 'cinco millones de pesos' ($5M) before the 2027-01-01 effective date, while decree:10 in SCJN starts at Artículo Segundo without the standalone entry-into-force clause."
+    },
+    {
+      "id": "sinaloa_cc_1975_lag",
+      "kind": "stale_state_capture",
+      "law_id": "sinaloa-codigo-civil",
+      "provision": "Art. 625 / Libro Primero (capture 1975-08-15)",
+      "summary": "Pinned capture predates Sinaloa's 2013 Código Familiar; flagged honestly as corpus_gap rather than falsely claimed as a current defect."
+    }
+  ]
+}
