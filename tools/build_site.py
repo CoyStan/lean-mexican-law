@@ -2497,6 +2497,9 @@ CSS = r"""
   --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --dossier: #F1ECE1; --dossier-line: #CFC6B1; --dossier-rule: #B9AF98;
   --gutter: 32px; --page: 1200px;
+  /* --rail: width of the fixed index on wide screens; --bar: height of the sticky index bar below them;
+     --vw: the width left for the reading column */
+  --rail: 0px; --bar: 53px; --vw: 100vw; --hero-text: 0px;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -2546,15 +2549,17 @@ strong { font-weight: 500; color: var(--ink); }
 
 /* nav */
 .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; min-height: 68px; padding-block: 14px; }
-.nav .pills { gap: 5px; }
-.nav .pill { height: 32px; padding: 0 9px; font-size: 12.5px; }
+.nav-go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+.nav-go .pill { height: 32px; padding: 0 12px; font-size: 12.5px; }
+.nav-link { font: 500 13px/1 var(--sans); color: var(--muted); text-decoration: none; transition: color .16s; }
+.nav-link:hover { color: var(--ink); }
 .wordmark { font: 600 16.5px/1 var(--sans); letter-spacing: -.012em; color: var(--ink); text-decoration: none; }
 .wordmark i { font-style: normal; color: var(--faint); font-weight: 500; }
 
 /* hero */
 .hero {
   display: grid; align-items: center;
-  grid-template-columns: minmax(0, 1fr) calc(min(100vw, var(--page)) * 0.39 + max(0px, (100vw - var(--page)) / 2));
+  grid-template-columns: minmax(0, 1fr) calc(max(min(var(--vw), var(--page)) * 0.39, var(--hero-text)) + max(0px, (var(--vw) - var(--page)) / 2));
   min-height: clamp(430px, 43vw, 570px); overflow-x: clip;
 }
 .hero-art { position: relative; align-self: stretch; min-width: 0; }
@@ -2565,7 +2570,7 @@ strong { font-weight: 500; color: var(--ink); }
   font: 400 12.5px/1.45 var(--sans); color: var(--muted);
 }
 .hero-text {
-  padding: 20px max(var(--gutter), calc((100vw - var(--page)) / 2 + var(--gutter))) 20px 44px;
+  padding: 20px max(var(--gutter), calc((var(--vw) - var(--page)) / 2 + var(--gutter))) 20px 44px;
 }
 h1 { font-size: clamp(30px, 2.75vw, 40px); line-height: 1.14; letter-spacing: -.014em; margin-bottom: 22px; }
 .hero-text p { font-size: clamp(16.5px, 1.4vw, 18.5px); line-height: 1.5; color: var(--body); }
@@ -2582,7 +2587,7 @@ h1 { font-size: clamp(30px, 2.75vw, 40px); line-height: 1.14; letter-spacing: -.
 .strip .l { font: 400 13.5px/1.4 var(--sans); color: var(--muted); margin-top: 8px; max-width: 25ch; }
 
 /* sections */
-.finding { padding-top: 128px; scroll-margin-top: -64px; }
+.finding { padding-top: 128px; scroll-margin-top: calc(var(--bar) - 64px); }
 .head { max-width: 700px; margin: 0 auto 44px; }
 .kicker { font-size: 26px; line-height: 1.25; color: var(--faint); }
 h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
@@ -2621,7 +2626,7 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
 .card dd { color: var(--ink); }
 
 /* abolished bodies, a compact block under the cards */
-.also { margin-top: 104px; scroll-margin-top: 24px; }
+.also { margin-top: 104px; scroll-margin-top: calc(var(--bar) + 24px); }
 .also .head { margin-bottom: 36px; }
 .also .canvas { padding-block: 36px 32px; }
 .minis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
@@ -2724,6 +2729,7 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
   --line: #DDD6C6; --line-2: var(--dossier-line); --surface: #F8F5EC;
   margin-top: 136px; padding: 84px 0 112px; background: var(--dossier);
   border-top: 4px double var(--dossier-rule); border-bottom: 4px double var(--dossier-rule);
+  scroll-margin-top: var(--bar);
 }
 .dossier-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 36px 64px; align-items: center; }
 .badge {
@@ -2743,7 +2749,7 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
 .stratum.mid .s-t a { color: inherit; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
 .s-b { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .s-b .pill { height: 30px; padding: 0 10px; font-size: 12.5px; }
-.bloque { margin-top: 88px; padding-top: 80px; border-top: 1px solid var(--line-2); scroll-margin-top: 0; }
+.bloque { margin-top: 88px; padding-top: 80px; border-top: 1px solid var(--line-2); scroll-margin-top: var(--bar); }
 .bloque-tag {
   display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
   font: 600 12.5px/1.3 var(--sans); letter-spacing: .045em; text-transform: uppercase; color: var(--muted);
@@ -2780,6 +2786,89 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
 .colophon p + p { margin-top: 4px; }
 .colophon .right { text-align: right; }
 .colophon code { font: inherit; }
+
+/* page index: one nav. Below 1180px it is a sticky bar (current section, numbered strip, sheet);
+   from 1180px it is a fixed rail left of the reading column, and the dossier band runs under it */
+.toc {
+  position: sticky; top: 0; z-index: 50; background: var(--paper); border-bottom: 1px solid var(--line);
+  font-family: var(--sans); transition: background-color .2s, border-color .2s;
+}
+.toc.in-dossier { background: var(--dossier); border-bottom-color: var(--dossier-line); }
+.toc-bar { display: flex; align-items: center; gap: 12px; height: 52px; max-width: var(--page); margin: 0 auto; padding: 0 var(--gutter); }
+.toc-toggle {
+  all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 9px; flex: 0 0 auto; min-width: 0; max-width: 66%;
+  height: 36px; padding: 0 11px 0 13px; border-radius: 10px; background: var(--white); border: 1px solid var(--line-2);
+  font: 500 13.5px/1 var(--sans); color: var(--ink); cursor: pointer; transition: border-color .16s;
+}
+.toc-toggle:hover, .toc-toggle[aria-expanded="true"] { border-color: var(--ink); }
+.toc-toggle:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.toc-word { flex: none; font: 600 11px/1 var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--faint); }
+.toc-now { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; line-height: 1.3; }
+.toc-toggle svg { flex: none; color: var(--muted); transition: transform .18s; }
+.toc-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.toc-strip {
+  position: relative; display: flex; align-items: center; gap: 3px; flex: 1 1 0; min-width: 0;
+  padding: 3px 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+}
+.toc-strip::-webkit-scrollbar { display: none; }
+.toc-strip a {
+  flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px;
+  font: 600 12.5px/1 var(--sans); color: var(--muted); text-decoration: none; transition: background-color .16s, color .16s;
+}
+.toc-strip a:first-child { margin-left: auto; }
+.toc-strip a:hover { color: var(--ink); }
+.toc-strip a.sp { background: var(--dossier); box-shadow: inset 0 0 0 1px var(--dossier-line); color: var(--ink); }
+.toc.in-dossier .toc-strip a.sp { background: var(--paper); }
+.toc-strip a.on, .toc.in-dossier .toc-strip a.on { background: var(--ink); box-shadow: none; color: var(--paper); }
+.toc-strip i { flex: none; width: 1px; height: 16px; margin: 0 6px; background: var(--line-2); }
+.toc-panel {
+  display: none; position: absolute; left: 0; right: 0; top: 100%; max-height: 78vh; overflow-y: auto; overscroll-behavior: contain;
+  padding: 20px var(--gutter) 24px; background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line-2);
+  box-shadow: 0 26px 40px -30px rgba(20, 20, 19, .4);
+}
+.toc.open .toc-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; align-items: start; }
+.toc-shade { position: fixed; inset: 0; z-index: 45; background: rgba(20, 20, 19, .2); }
+.toc-label {
+  display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; padding-left: 12px;
+  font: 600 11px/1.4 var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--faint); text-decoration: none;
+}
+.toc ul { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
+.toc li a {
+  display: flex; align-items: baseline; margin-left: -1px; padding: 10px 8px 10px 11px; border-left: 2px solid transparent;
+  font: 500 14.5px/1.3 var(--sans); color: var(--muted); text-decoration: none; transition: color .16s, border-color .16s;
+}
+.toc li a b { flex: none; font-weight: 600; color: var(--faint); transition: color .16s; }
+.toc li a i { flex: none; font-style: normal; white-space: pre; color: var(--stone); }
+.toc li a:hover { color: var(--ink); }
+.toc li a[aria-current] { border-left-color: var(--ink); color: var(--ink); font-weight: 600; }
+.toc li a[aria-current] b { color: var(--ink); }
+.toc-special { padding: 13px 8px 8px; border-radius: 12px; background: var(--dossier); border: 1px solid var(--dossier-line); transition: background-color .2s, border-color .2s; }
+.toc-special .toc-label { padding-left: 5px; color: var(--ink); }
+.toc-special .toc-label::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 2px; background: var(--ochre); transform: translateY(-1px) rotate(45deg); }
+.toc-special .toc-label[aria-current] { text-decoration: underline; text-decoration-color: var(--ochre); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.toc-special ul { border-left-color: var(--dossier-line); }
+.toc-special li a { color: var(--body); }
+.toc-special li a b { color: var(--muted); }
+.toc-special li a[aria-current] { border-left-color: var(--ochre); color: var(--ink); }
+.toc.in-dossier .toc-special { background: var(--paper); border-color: var(--dossier-rule); }
+@media (min-width: 1180px) {
+  :root { --rail: 220px; --bar: 0px; --vw: calc(100vw - 220px); --hero-text: 468px; }
+  body { padding-left: var(--rail); }
+  .toc, .toc.in-dossier {
+    position: fixed; left: 0; top: 0; bottom: 0; z-index: 40; width: var(--rail); padding: 26px 8px 24px 16px;
+    background: none; border: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+  }
+  .toc::-webkit-scrollbar { display: none; }
+  .toc-bar, .toc-shade { display: none; }
+  .toc-panel, .toc.open .toc-panel {
+    display: block; position: static; max-height: none; overflow: visible; padding: 0; background: none; border: 0; box-shadow: none;
+  }
+  .toc-group + .toc-group { margin-top: 22px; }
+  .toc li a { padding: 6px 0 6px 10px; font-size: 13px; letter-spacing: -.005em; }
+  .toc-special { padding-inline: 6px; }
+  /* the dossier band stays full-bleed: it slides back under the rail */
+  .frontera { margin-left: calc(var(--rail) * -1); padding-left: var(--rail); }
+}
 
 @media (max-width: 900px) {
   :root { --gutter: 20px; }
@@ -2839,11 +2928,13 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
   .inspect .v { font-size: 30px; }
   .inspect .v small { display: block; margin: 8px 0 0; }
   .pill { height: 38px; }
-  .nav .pill { height: 34px; padding: 0 10px; }
+  .nav-go { display: none; }
   .frontera h2 { font-size: 31px; }
   .bloque h3 { font-size: 23px; }
   .dossier-intro { font-size: 18px; }
   .s-b .pill { height: 34px; }
+  .toc.open .toc-panel { grid-template-columns: minmax(0, 1fr); }
+  .toc-bar { gap: 10px; }
   .seg.wrap button { height: auto; min-height: 30px; padding-block: 6px; line-height: 1.3; white-space: normal; }
   .readout.fine .v { font-size: 21px; }
 }
@@ -3885,6 +3976,76 @@ window.addEventListener('resize', () => {
   }, 120);
 });
 drawAll();
+
+// Page index. The active entry is the last section whose top has crossed a line 30% down the window;
+// an IntersectionObserver on that line and a scroll listener both feed the same check.
+(function () {
+  const toc = $('#toc'), bar = $('.toc-bar', toc), toggle = $('#toc-toggle'), now = $('#toc-now');
+  const strip = $('#toc-strip'), panel = $('#toc-panel'), shade = $('#toc-shade');
+  const links = [...panel.querySelectorAll('a[data-spy]')], chips = [...strip.querySelectorAll('a')];
+  const ids = links.map(a => a.dataset.spy), targets = ids.map(id => document.getElementById(id));
+  const wide = window.matchMedia('(min-width: 1180px)');
+  let active = null, locked = false, idle = 0, frame = 0;
+
+  function setOpen(open, refocus) {
+    toc.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    shade.hidden = !open;
+    if (refocus) toggle.focus({ preventScroll: true });
+  }
+  function paint(id) {
+    if (id === active) return;
+    active = id;
+    const link = links[ids.indexOf(id)];
+    links.forEach(a => { if (a === link) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+    now.textContent = link.dataset.now;
+    toc.classList.toggle('in-dossier', id.startsWith('frontera'));
+    let chip = null;
+    chips.forEach(c => { const on = c.dataset.spy === id; c.classList.toggle('on', on); if (on) chip = c; });
+    if (chip) strip.scrollLeft = chip.offsetLeft - (strip.clientWidth - chip.offsetWidth) / 2;
+    if (wide.matches) {
+      const r = link.getBoundingClientRect(), box = toc.getBoundingClientRect();
+      if (r.top < box.top + 8 || r.bottom > box.bottom - 8) toc.scrollTop += r.top - box.top - box.height / 2;
+    }
+  }
+  function spy() {
+    const line = (wide.matches ? 0 : bar.offsetHeight) + Math.max(120, window.innerHeight * 0.3);
+    let id = ids[0];
+    for (let i = 1; i < ids.length; i++) if (targets[i].getBoundingClientRect().top <= line) id = ids[i];
+    paint(id);
+  }
+  function request() {
+    if (frame) return;
+    frame = requestAnimationFrame(() => { frame = 0; if (!locked) spy(); });
+  }
+  // a jump holds its target as the active entry until the smooth scroll settles
+  function release() { locked = false; spy(); }
+  function hold(ms) { clearTimeout(idle); idle = setTimeout(release, ms); }
+
+  toggle.addEventListener('click', () => setOpen(!toc.classList.contains('open'), false));
+  shade.addEventListener('click', () => setOpen(false, false));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && toc.classList.contains('open')) { e.preventDefault(); setOpen(false, true); }
+  });
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = a.getAttribute('href').slice(1);
+    if (!ids.includes(id)) return;
+    if (toc.contains(a)) setOpen(false, false);
+    locked = true;
+    paint(id);
+    hold(400);
+  });
+  window.addEventListener('scroll', () => { if (locked) hold(160); else request(); }, { passive: true });
+  window.addEventListener('resize', request);
+  wide.addEventListener('change', () => { setOpen(false, false); request(); });
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(request, { rootMargin: '-30% 0px -70% 0px' });
+    targets.forEach(t => io.observe(t));
+  }
+  spy();
+})();
 """
 
 year_pills = "".join(
@@ -3965,6 +4126,63 @@ rt_a, rt_m = resico_top["annual"], resico_top["monthly"]
 xiii, xv = orphans["XIII"], orphans["XV"]
 window_label = f"{ambiguous_years[0]}–{ambiguous_years[-1]}"
 
+# Page index: the same entries feed the rail, the sheet and the numbered strip, in page order.
+TOC_LAW = [
+    ("top", "", "Inicio"),
+    ("hallazgos", "1", f"Citas rotas ({confirmed_total})"),
+    ("jornada", "2", "Jornada 2027"),
+    ("isr", "3", "ISR e IMSS"),
+    ("resico", "4", "RESICO"),
+    ("aguinaldo", "5", "Aguinaldo y PTU"),
+    ("liquidacion", "6", "Liquidación"),
+    ("art54", "7", "Artículo 54"),
+    ("cff", "8", "Código Fiscal"),
+]
+TOC_SPECIAL = [
+    ("frontera-salto", "A", "Error de salto"),
+    ("frontera-juris", "B", "Jurisprudencia laboral"),
+    ("frontera-origen", "C", "Origen oficial (DOF)"),
+    ("frontera-linter", "D", "Linter legislativo"),
+]
+assert len(TOC_LAW) - 1 == len(STATUTORY_MODULES) == 8 and len(TOC_SPECIAL) == 4
+
+
+def toc_items(entries):
+    return "".join(
+        f'<li><a href="#{key}" data-spy="{key}" data-now="{esc(mark + " · " + text if mark else text)}">'
+        + (f"<b>{mark}</b><i> · </i>" if mark else "")
+        + f"<span>{esc(text)}</span></a></li>"
+        for key, mark, text in entries
+    )
+
+
+def toc_chips(entries, cls=""):
+    return "".join(
+        f'<a{cls} href="#{key}" data-spy="{key}" tabindex="-1">{mark or "↑"}</a>' for key, mark, text in entries
+    )
+
+
+toc_html = (
+    '<nav class="toc" id="toc" aria-label="Índice de la página">'
+    '<div class="toc-bar">'
+    '<button class="toc-toggle" id="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-panel">'
+    '<span class="toc-word">Índice</span><span class="toc-now" id="toc-now">Inicio</span>'
+    '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false">'
+    '<path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    "</button>"
+    f'<div class="toc-strip" id="toc-strip" aria-hidden="true">{toc_chips(TOC_LAW)}<i></i>{toc_chips(TOC_SPECIAL, " class=\"sp\"")}</div>'
+    "</div>"
+    '<div class="toc-panel" id="toc-panel">'
+    '<div class="toc-group"><p class="toc-label" id="toc-law">Texto de la ley</p>'
+    f'<ul aria-labelledby="toc-law">{toc_items(TOC_LAW)}</ul></div>'
+    '<div class="toc-group toc-special">'
+    '<a class="toc-label" id="toc-special" href="#frontera" data-spy="frontera" data-now="Apartado especial">'
+    "<span>Apartado especial · Corte y DOF</span></a>"
+    f'<ul aria-labelledby="toc-special">{toc_items(TOC_SPECIAL)}</ul></div>'
+    "</div></nav>"
+    '<div class="toc-shade" id="toc-shade" hidden></div>'
+)
+
 PAGE = """<!DOCTYPE html>
 <html lang="es-MX">
 <head>
@@ -3992,18 +4210,12 @@ PAGE = """<!DOCTYPE html>
 
 <header class="shell nav">
   <a class="wordmark" href="#top">Derecho mexicano <i>en Lean</i></a>
-  <nav class="pills" aria-label="Secciones">
-    <a class="pill" href="#hallazgos">Hallazgos</a>
-    <a class="pill" href="#jornada">Jornada 2027</a>
-    <a class="pill" href="#isr">ISR e IMSS</a>
-    <a class="pill" href="#resico">RESICO</a>
-    <a class="pill" href="#aguinaldo">Aguinaldo y PTU</a>
-    <a class="pill" href="#liquidacion">Liquidación</a>
-    <a class="pill" href="#art54">Artículo 54</a>
-    <a class="pill" href="#cff">Código Fiscal</a>
-    <a class="pill special" href="#frontera">Corte y DOF</a>
-  </nav>
+  <p class="nav-go">
+    <a class="nav-link" href="#hallazgos">Saltar a los hallazgos</a>
+    <a class="pill special" href="#frontera">Ir al apartado especial</a>
+  </p>
 </header>
+__TOC__
 
 <main id="top">
   <section class="hero">
@@ -4562,8 +4774,11 @@ PAGE = """<!DOCTYPE html>
 """
 
 assert cff_years == 13 and window_label == "2027–2029" and bp_months == 24
+for key, _, _ in TOC_LAW + TOC_SPECIAL + [("frontera", "", "")]:
+    assert PAGE.count(f'id="{key}"') == 1, key
 tokens = {
     "__CSS__": CSS,
+    "__TOC__": toc_html,
     "__JS__": JS.replace("__DATA__", data_json),
     "__CARDS__": "".join(card_html(c) for c in cards),
     "__YEAR_PILLS__": year_pills,
