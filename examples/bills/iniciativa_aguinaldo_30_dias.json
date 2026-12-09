@@ -1,0 +1,23 @@
+{
+  "bill_id": "iniciativa_aguinaldo_30_dias",
+  "title": "Iniciativa en comisiones: Aguinaldo mínimo de 30 días (LFT Art. 87, sin reforma a LISR ni LSS)",
+  "status": "pending_in_congress",
+  "source_note": "Iniciativas turnadas a comisiones en Cámara de Diputados y Senado para reformar el art. 87 LFT de 15 a 30 días de aguinaldo (sin reforma simultánea al art. 93 fr. XIV LISR ni a la LSS).",
+  "expected_min_findings": 2,
+  "operations": [
+    {
+      "op": "modify_article",
+      "law_id": "reforma-laboral",
+      "article_key": "87",
+      "text": "Los trabajadores tendrán derecho a un aguinaldo anual que deberá pagarse antes del día quince de diciembre, equivalente a treinta días de salario, por lo menos."
+    },
+    {
+      "op": "set_parameter",
+      "law_id": "reforma-laboral",
+      "article_key": "87",
+      "parameter": "aguinaldo_days",
+      "from": 15,
+      "to": 30
+    }
+  ]
+}

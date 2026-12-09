@@ -1881,20 +1881,393 @@ level0_cards = [
 assert spanish_date("2019-06-10") == "10 de junio de 2019"
 
 # ---------------------------------------------------------------------------------------------
+# Apartado especial, bloque D: the bill linter, parsed from MxLaw/BillLinter.lean and the three
+# patches in examples/bills (replay_dof_2024_09_15_cpeum_art95_caught,
+# replay_dof_2025_04_16_lopsrm_art37_caught, lint_aguinaldo_30d_tax_explosion,
+# lint_aguinaldo_30d_universal_threshold, lint_aguinaldo_30d_imss_ripple,
+# lint_aguinaldo_30d_companion_fix). The model mirrors lintBill and the payroll definitions and
+# must reproduce every value the kernel proved.
+# ---------------------------------------------------------------------------------------------
+
+bl_src = (root / "MxLaw/BillLinter.lean").read_text("utf8")
+bl_flat = re.sub(r"\s+", " ", bl_src)
+assert re.findall(r"^import (\S+)$", bl_src, re.M) == ["MxLaw.Basic", "MxLaw.AguinaldoPtu2026", "MxLaw.IsrTarifas", "MxLaw.ImssNomina2026"]
+BL_THEOREMS = [
+    "applyBill_nil", "applyBill_append", "lintBill_empty_is_clean",
+    "replay_dof_2024_09_15_cpeum_art95_caught", "replay_dof_2025_04_16_lopsrm_art37_caught",
+    "lint_aguinaldo_30d_tax_explosion", "lint_aguinaldo_30d_universal_threshold",
+    "lint_aguinaldo_30d_imss_ripple", "lint_aguinaldo_30d_companion_fix",
+]
+assert re.findall(r"^theorem (\w+)", bl_src, re.M) == BL_THEOREMS
+for definition in (
+    "def applyBill (cs : CorpusSlice) (ops : List AmendmentOp) : CorpusSlice := ops.foldl applyOp cs",
+    "newlyBrokenFracs := (brokenFracRefs after).filter (fun x => !bFracBefore.contains x)",
+    "if u.repealedFracciones.contains f || !u.fracciones.contains f then some (r.site, r.citedKey, f)",
+    "def aguinaldoForDays (days dailyWage : Nat) : Nat := days * dailyWage",
+    "def integrationFactor10000 (aguinaldoDays : Nat) : Nat := ((365 + aguinaldoDays + 3) * 10000) / 365",
+    "if g ≤ 945120 then 0 else let sbcMonth := min ((g * factor10000) / 10000) 8798250 let baseQ := (sbcMonth * 2375) / 100000 "
+    "let exc := sbcMonth - 1055790 let excQ := (exc * 400) / 100000 baseQ + excQ",
+    "g - MxLaw.IsrTarifas.netIsrWithSubsidy g - workerImssWithFactor factor10000 g",
+    "makes no predictions of legislative passage",
+):
+    assert definition in bl_flat, definition
+
+bills_dir = root / "examples/bills"
+BILL_IDS = ["iniciativa_aguinaldo_30_dias", "replay_dof_2024_09_15_reforma_judicial_art95", "replay_dof_2025_04_16_lopsrm_art37"]
+assert sorted(p.name for p in bills_dir.iterdir()) == [f"{b}.json" for b in BILL_IDS]
+bills = {b: json.loads((bills_dir / f"{b}.json").read_text("utf8")) for b in BILL_IDS}
+assert all(bill["bill_id"] == b for b, bill in bills.items())
+assert [bill["status"] for bill in bills.values()] == ["pending_in_congress", "historical_replay", "historical_replay"]
+assert [bill["expected_min_findings"] for bill in bills.values()] == [2, 1, 1]
+
+
+def lean_strings(body):
+    return re.findall(r'"([^"]*)"', body)
+
+
+def lean_slice(name):
+    # a CorpusSlice literal: the articles of one law and the citations that arrive at them
+    block = re.search(rf"^def {name} : CorpusSlice :=\n(.*?)\n\n", bl_src, re.M | re.S).group(1)
+    arts = {
+        key: {"fracs": lean_strings(fracs), "repealed_fracs": lean_strings(gone), "repealed": rep == "true"}
+        for key, rep, fracs, gone in re.findall(
+            r'key := "([^"]+)"\s+repealed := (false|true)\s+fracciones := \[(.*?)\]\s+repealedFracciones := \[(.*?)\]', block)
+    }
+    refs = [
+        {"site": site, "key": key, "fracs": lean_strings(fracs)}
+        for site, key, fracs in re.findall(r'site := "([^"]+)"\s+citedKey := "([^"]+)"\s+citedFracs := \[(.*?)\]', block)
+    ]
+    (law_id,) = re.findall(r'\bid := "([^"]+)"', block)
+    assert block.count("key :=") == len(arts) and block.count("site :=") == len(refs) and arts and refs, name
+    return {"law": law_id, "arts": arts, "refs": refs}
+
+
+def broken_frac_refs(cs):
+    return [
+        (r["site"], r["key"], f)
+        for r in cs["refs"] if r["key"] in cs["arts"]
+        for f in r["fracs"]
+        if f in cs["arts"][r["key"]]["repealed_fracs"] or f not in cs["arts"][r["key"]]["fracs"]
+    ]
+
+
+def broken_article_refs(cs):
+    return [(r["site"], r["key"]) for r in cs["refs"] if r["key"] not in cs["arts"] or cs["arts"][r["key"]]["repealed"]]
+
+
+def apply_bill(cs, ops):
+    arts = {k: {**u, "fracs": list(u["fracs"]), "repealed_fracs": list(u["repealed_fracs"])} for k, u in cs["arts"].items()}
+    refs = [dict(r) for r in cs["refs"]]
+    for op in ops:
+        if op[0] == "repeal_fraccion":
+            _, key, frac = op
+            if key in arts:
+                arts[key]["fracs"] = [f for f in arts[key]["fracs"] if f != frac]
+                if frac not in arts[key]["repealed_fracs"]:
+                    arts[key]["repealed_fracs"].append(frac)
+        else:
+            assert op[0] == "replace_cited_fracs", op
+            _, site, key, fracs = op
+            for r in refs:
+                if (r["site"], r["key"]) == (site, key):
+                    r["fracs"] = list(fracs)
+    return {"law": cs["law"], "arts": arts, "refs": refs}
+
+
+def lint_bill(cs, ops):
+    after = apply_bill(cs, ops)
+    before_fracs, before_arts = broken_frac_refs(cs), broken_article_refs(cs)
+    return ([x for x in broken_frac_refs(after) if x not in before_fracs], [x for x in broken_article_refs(after) if x not in before_arts])
+
+
+def lean_list(items):
+    return "[" + ", ".join(f'"{i}"' for i in items) + "]"
+
+
+def lean_triples(rows):
+    return "[" + ", ".join("(" + ", ".join(f'"{v}"' for v in row) + ")" for row in rows) + "]"
+
+
+# (bill, Lean slice, Lean theorem, family of the confirmed defect in Hallazgo 1, law of the slice in the corpus)
+BL_REPLAYS = [
+    ("replay_dof_2024_09_15_reforma_judicial_art95", "cpeumPre20240915", "replay_dof_2024_09_15_cpeum_art95_caught", "cpeum_art79_repealed_95_ii", "cpeum"),
+    ("replay_dof_2025_04_16_lopsrm_art37", "lopsrmPre20250416", "replay_dof_2025_04_16_lopsrm_art37_caught", "rlopsrm_art61_missing_lopsrm_37_iii",
+     "ley-de-obras-publicas-y-servicios-relacionados-con-las-mismas"),
+]
+bl_replays = {}
+for bill_id, slice_name, theorem, family, law_id in BL_REPLAYS:
+    (op,) = bills[bill_id]["operations"]
+    assert op["op"] == "repeal_fraccion" and op["law_id"] == law_id and law_id in laws, op
+    cs = lean_slice(slice_name)
+    assert f"let pre := {slice_name}" in bl_flat and f"theorem {theorem}" in bl_flat
+    assert broken_frac_refs(cs) == [] and broken_article_refs(cs) == []
+    assert "(brokenArticleRefs pre = [] ∧ brokenFracRefs pre = [])" in bl_flat
+    found, found_arts = lint_bill(cs, [("repeal_fraccion", op["article_key"], op["fraccion"])])
+    statement = f'(lintBill pre [.repealFraccion "{op["article_key"]}" "{op["fraccion"]}"]).newlyBrokenFracs = {lean_triples(found)}'
+    assert statement in bl_flat and len(found) == bills[bill_id]["expected_min_findings"] == 1 and found_arts == [], statement
+    # the citation the replay breaks is the one Hallazgo 1 confirmed in the text in force
+    (defect,) = fam_groups[family]
+    (site, key, frac), = found
+    assert (key, frac) == (defect["cited_key"], defect["cited_fraccion"]) == (op["article_key"], op["fraccion"]), defect
+    assert site.split("/")[1] == defect["unit_id"] and defect["target_law_id"] == law_id, defect
+    dof_date = re.fullmatch(r"replay_dof_(\d{4})_(\d{2})_(\d{2})_\w+", bill_id).groups()
+    assert defect["official_dates"][0].startswith("D.O.F. " + "-".join(dof_date)), defect
+    assert slice_name.endswith("Pre" + "".join(dof_date)) and theorem.startswith("replay_dof_" + "_".join(dof_date))
+    bl_replays[family] = {"cs": cs, "op": op, "found": found, "date": spanish_date("-".join(dof_date)), "defect": defect}
+
+rp_cpeum, rp_lopsrm = (bl_replays[f] for f in ("cpeum_art79_repealed_95_ii", "rlopsrm_art61_missing_lopsrm_37_iii"))
+assert (rp_cpeum["date"], rp_lopsrm["date"]) == ("15 de septiembre de 2024", "16 de abril de 2025")
+assert rp_cpeum["found"] == [("cpeum/article:79", "95", "II")] and rp_cpeum["cs"]["law"] == "cpeum" == rp_cpeum["defect"]["law_id"]
+assert rp_lopsrm["found"] == [("reglamento-lopsrm/article:61", "37", "III")] and rp_lopsrm["cs"]["law"] == "lopsrm"
+# the regulation is a different instrument from the law the decree reformed
+assert rp_lopsrm["defect"]["law_id"] == "reglamento-ley-obras-publicas-servicios-relacionados-con-mismas" != rp_lopsrm["defect"]["target_law_id"]
+# the constitutional replay also proves the joint patch: art. 79 stops citing the repealed fracción
+(cpeum_ref,) = rp_cpeum["cs"]["refs"]
+cpeum_fix_fracs = [f for f in cpeum_ref["fracs"] if f != rp_cpeum["op"]["fraccion"]]
+assert cpeum_ref["fracs"] == ["I", "II", "IV", "V", "VI"] and cpeum_fix_fracs == ["I", "IV", "V", "VI"]
+assert spanish_list(cpeum_ref["fracs"]) in rp_cpeum["defect"]["citing_quote"]
+cpeum_fix = lint_bill(rp_cpeum["cs"], [
+    ("repeal_fraccion", "95", "II"),
+    ("replace_cited_fracs", cpeum_ref["site"], cpeum_ref["key"], cpeum_fix_fracs),
+])
+assert cpeum_fix == ([], [])
+assert (
+    f'[ .repealFraccion "95" "II" , .replaceCitedFracs "{cpeum_ref["site"]}" "{cpeum_ref["key"]}" {lean_list(cpeum_fix_fracs)} ] '
+    "fix.newlyBrokenFracs = [] ∧ fix.newlyBrokenArticles = [] ∧ fix.newlyIntroducedDups = [])"
+) in bl_flat
+BL_FIX_BROKEN = len(cpeum_fix[0]) + len(cpeum_fix[1])
+assert BL_FIX_BROKEN == 0
+assert "replaceCitedFracs" not in bl_flat.split("theorem replay_dof_2025_04_16_lopsrm_art37_caught")[1]
+assert rp_lopsrm["cs"]["arts"]["37"]["fracs"] == ["I", "II", "III"]
+
+# the pending bill: LFT art. 87 from 15 to 30 days, with LISR art. 93 fr. XIV and the LSS untouched
+bl_modify, bl_param = bills["iniciativa_aguinaldo_30_dias"]["operations"]
+assert (bl_modify["op"], bl_param["op"]) == ("modify_article", "set_parameter")
+assert all((o["law_id"], o["article_key"]) == ("reforma-laboral", "87") for o in (bl_modify, bl_param))
+assert "equivalente a treinta días de salario, por lo menos" in bl_modify["text"]
+assert (bl_param["parameter"], bl_param["from"], bl_param["to"]) == ("aguinaldo_days", AGUI_DAYS, 30)
+assert "sin reforma simultánea al art. 93 fr. XIV LISR ni a la LSS" in bills["iniciativa_aguinaldo_30_dias"]["source_note"]
+BILL_DAYS = bl_param["to"]
+
+
+def integration_factor(aguinaldo_days):
+    # one year of service: 12 vacation days at a 25% premium are 3 days of salary
+    return (365 + aguinaldo_days + 3) * 10000 // 365
+
+
+bl_factor = {d: integration_factor(d) for d in (AGUI_DAYS, BILL_DAYS)}
+assert has_statement(bl_flat, f"integrationFactor10000 {AGUI_DAYS} = {bl_factor[AGUI_DAYS]} ∧ integrationFactor10000 {BILL_DAYS} = {bl_factor[BILL_DAYS]}")
+assert bl_factor == {15: 10493, 30: 10904} and bl_factor[AGUI_DAYS] == integration_bps
+assert (smg_monthly, cap_sbc_monthly, three_uma_monthly, imss_base_rate, imss_excess_rate) == (945120, 8798250, 1055790, 2375, 400)
+
+bill = {}
+for zone, lean_wage, lean_literal, times, pct in (
+    ("general", "smgGeneral2026", "aguinaldoExemptLiteralGeneral", 49, 62),
+    ("zlfn", "smgZlfn2026", "aguinaldoExemptLiteralZlfn", 31, 73),
+):
+    wage, now, taxable_now = agui[zone]["wage"], agui[zone]["amount"], agui[zone]["taxable"]
+    amount = BILL_DAYS * wage
+    taxable = taxable_part(amount, agui_exempt)
+    for statement in (
+        f"aguinaldoForDays {AGUI_DAYS} MxLaw.AguinaldoPtu2026.{lean_wage} = {now}",
+        f"MxLaw.AguinaldoPtu2026.taxablePart {now} MxLaw.AguinaldoPtu2026.aguinaldoExemptUma = {taxable_now}",
+        f"aguinaldoForDays {BILL_DAYS} MxLaw.AguinaldoPtu2026.{lean_wage} = {amount}",
+        f"MxLaw.AguinaldoPtu2026.taxablePart {amount} MxLaw.AguinaldoPtu2026.aguinaldoExemptUma = {taxable}",
+        f"{times} * {taxable_now} < 10 * {taxable}",
+        f"{pct} * {amount} < 100 * {taxable} ∧ 100 * {taxable} < {pct + 1} * {amount}",
+        f"MxLaw.AguinaldoPtu2026.taxablePart (aguinaldoForDays {BILL_DAYS} MxLaw.AguinaldoPtu2026.{lean_wage}) MxLaw.AguinaldoPtu2026.{lean_literal} = 0",
+    ):
+        assert has_statement(bl_flat, statement), statement
+    # the companion fix: with 30 minimum wages exempt, the 30-day aguinaldo leaves no taxable base
+    assert amount == agui[zone]["literal"] and taxable_part(amount, agui[zone]["literal"]) == 0
+    assert times * taxable_now < 10 * taxable < (times + 1) * taxable_now and pct * amount < 100 * taxable < (pct + 1) * amount
+    ratio_cents = (100 * taxable + taxable_now // 2) // taxable_now
+    share_now, share = ((1000 * t + a // 2) // a for t, a in ((taxable_now, now), (taxable, amount)))
+    bill[zone] = {
+        "now": now, "taxable_now": taxable_now, "amount": amount, "taxable": taxable,
+        "times": f"{times // 10}.{times % 10}×", "ratio_cents": ratio_cents,
+        "share_now": f"{share_now // 10}.{share_now % 10}%", "share": f"{share // 10}.{share % 10}%",
+    }
+bill_g, bill_z = bill["general"], bill["zlfn"]
+assert [money(bill[z][k]) for z in ("general", "zlfn") for k in ("now", "amount", "taxable_now", "taxable")] == [
+    "$4,725.60", "$9,451.20", "$1,206.30", "$5,931.90", "$6,613.05", "$13,226.10", "$3,093.75", "$9,706.80"]
+assert [(bill[z]["ratio_cents"], bill[z]["times"], bill[z]["share_now"], bill[z]["share"]) for z in ("general", "zlfn")] == [
+    (492, "4.9×", "25.5%", "62.8%"), (314, "3.1×", "46.8%", "73.4%")]
+
+# every daily wage from one UMA plus a centavo leaves a taxable base under the bill
+bill_floor = uma + 1
+assert f"(w ≤ {bill_floor - 1} → MxLaw.AguinaldoPtu2026.taxablePart (aguinaldoForDays {BILL_DAYS} w) MxLaw.AguinaldoPtu2026.aguinaldoExemptUma = 0)" in bl_flat
+assert f"({bill_floor} ≤ w → 0 < MxLaw.AguinaldoPtu2026.taxablePart (aguinaldoForDays {BILL_DAYS} w) MxLaw.AguinaldoPtu2026.aguinaldoExemptUma)" in bl_flat
+assert taxable_part(BILL_DAYS * (bill_floor - 1), agui_exempt) == 0 < taxable_part(BILL_DAYS * bill_floor, agui_exempt)
+assert (bill_floor, money(bill_floor)) == (11732, "$117.32") and bill_floor < agui_floor < smg
+
+
+def worker_imss_factor(factor, g):
+    if g <= smg_monthly:
+        return 0
+    sbc = min(g * factor // 10000, cap_sbc_monthly)
+    return sbc * imss_base_rate // 100000 + max(sbc - three_uma_monthly, 0) * imss_excess_rate // 100000
+
+
+def real_net_factor(factor, g):
+    return g - isr_withheld(g) - worker_imss_factor(factor, g)
+
+
+def cap_gross(factor):
+    # first monthly gross whose integrated salary reaches the 25-UMA ceiling
+    g = cap_sbc_monthly * 10000 // factor
+    while g * factor // 10000 < cap_sbc_monthly:
+        g += 1
+    assert (g - 1) * factor // 10000 < cap_sbc_monthly
+    return g
+
+
+assert all(worker_imss_factor(bl_factor[AGUI_DAYS], g) == worker_imss(g) for g in (smg_monthly, smg_step, subsidy_limit, imss_cap_gross, 10 * cap_sbc_monthly))
+bl_quota = {d: worker_imss_factor(f, smg_step) for d, f in bl_factor.items()}
+bl_cliff = {d: real_net_factor(f, smg_monthly) - real_net_factor(f, smg_step) for d, f in bl_factor.items()}
+bl_cap = {d: cap_gross(f) for d, f in bl_factor.items()}
+for d, f in bl_factor.items():
+    for statement in (
+        f"workerImssWithFactor {f} {smg_step} = {bl_quota[d]}",
+        f"realNetPayWithFactor {f} {smg_monthly} - realNetPayWithFactor {f} {smg_step} = {bl_cliff[d]}",
+        f"({bl_cap[d] - 1} * {f} / 10000 < {cap_sbc_monthly} ∧ {bl_cap[d]} * {f} / 10000 ≥ {cap_sbc_monthly})",
+    ):
+        assert has_statement(bl_flat, statement), statement
+bl_cap_shift = bl_cap[AGUI_DAYS] - bl_cap[BILL_DAYS]
+bl_cliff_deeper = bl_cliff[BILL_DAYS] - bl_cliff[AGUI_DAYS]
+assert has_statement(bl_flat, f"{bl_cap[AGUI_DAYS]} - {bl_cap[BILL_DAYS]} = {bl_cap_shift}")
+assert bl_cap[AGUI_DAYS] == imss_cap_gross and bl_cliff[AGUI_DAYS] == real_net(smg_monthly) - real_net(smg_step)
+assert [money(v) for v in (smg_step, bl_cliff[AGUI_DAYS], bl_cliff[BILL_DAYS], bl_cliff_deeper, bl_cap[AGUI_DAYS], bl_cap[BILL_DAYS], bl_cap_shift)] == [
+    "$9,451.21", "$235.52", "$244.74", "$9.22", "$83,848.76", "$80,688.28", "$3,160.48"]
+BL_FACTOR_NOW, BL_FACTOR_BILL = (f"{f // 10000}.{f % 10000:04d}" for f in (bl_factor[AGUI_DAYS], bl_factor[BILL_DAYS]))
+assert (BL_FACTOR_NOW, BL_FACTOR_BILL) == ("1.0493", "1.0904")
+# the withholding caveat the page repeats is the one documented in AguinaldoPtu2026.lean
+assert "LISR Art. 96 ¶1 prohibits monthly ISR *withholding*" in agui_src
+
+
+def bill_row(name, days, amount, taxable, share, times=None, gap=0):
+    below = [[f"{money(agui_exempt)} exentos", "sage", True], [f"{money(taxable)} gravados ({share})", "rose", True]]
+    below_small = [[f"{money(agui_exempt)} exentos", "sage", True], [f"{money(taxable)} gravados", "rose", True]]
+    if times:
+        below.append([f"{times} la base gravable actual", None, True])
+        below_small.append([times, None, True])
+    return {
+        "title": [[name, None, True], [money(amount), None, True], [f"{days} días de salario mínimo", None, False]],
+        "track": amount, "gap": gap,
+        "segs": [[0, agui_exempt, "sage"], [agui_exempt, amount, "rose"]],
+        "below": below, "below_small": below_small,
+    }
+
+
+assert bill_z["amount"] < AGUI_SCALE
+linter_views = {
+    "aguinaldo": {
+        "tab": f"Iniciativa: aguinaldo de {BILL_DAYS} días",
+        "title": f"Aguinaldo de quien gana el salario mínimo: ley actual ({AGUI_DAYS} días) e iniciativa en comisiones ({BILL_DAYS} días, sin tocar la Ley del ISR)",
+        "note": (
+            f"Pesos de 2026: UMA de {money(uma)} diarios y salario mínimo de {money(smg)}, o {money(smg_zlfn)} en la Zona Libre de la Frontera Norte. "
+            "La iniciativa reforma el artículo 87 de la Ley Federal del Trabajo sin modificar el artículo 93, fracción XIV, de la Ley del ISR ni la "
+            "Ley del Seguro Social. El cálculo no predice si se aprobará ni en qué términos."
+        ),
+        "callout": (
+            f"<strong>El aguinaldo se duplica; la exención de {AGUI_EXEMPT_UNITS} UMA no se mueve.</strong> Con {BILL_DAYS} días, queda gravado el "
+            f"{bill_g['share']} del aguinaldo de quien gana el salario mínimo general y el {bill_z['share']} en la frontera norte. Lean demuestra que "
+            f"todo salario desde {money(bill_floor)} diarios, una UMA más un centavo, generaría base gravable, y que actualizar la exención a "
+            f"{AGUI_EXEMPT_UNITS} salarios mínimos regresa esa base a $0 con el salario mínimo."
+        ),
+        "aria": (
+            f"Cuatro barras. En la zona general, el aguinaldo pasa de {money(bill_g['now'])} a {money(bill_g['amount'])} y la base gravable, de "
+            f"{money(bill_g['taxable_now'])} a {money(bill_g['taxable'])}. En la frontera norte, el aguinaldo pasa de {money(bill_z['now'])} a "
+            f"{money(bill_z['amount'])} y la base gravable, de {money(bill_z['taxable_now'])} a {money(bill_z['taxable'])}. "
+            f"En las cuatro, la parte exenta es de {money(agui_exempt)}."
+        ),
+        "seed": 581,
+        "chart": {
+            "max": AGUI_SCALE, "step": 200000,
+            "mark": {
+                "v": agui_exempt, "under": True,
+                "text": f"Exención vigente: {AGUI_EXEMPT_UNITS} UMA, {money(agui_exempt)}",
+                "small": f"{AGUI_EXEMPT_UNITS} UMA: {money(agui_exempt)}",
+            },
+            "rows": [
+                bill_row("Zona general, ley actual", AGUI_DAYS, bill_g["now"], bill_g["taxable_now"], bill_g["share_now"]),
+                bill_row("Zona general, iniciativa", BILL_DAYS, bill_g["amount"], bill_g["taxable"], bill_g["share"], bill_g["times"]),
+                bill_row("Frontera norte, ley actual", AGUI_DAYS, bill_z["now"], bill_z["taxable_now"], bill_z["share_now"], gap=14),
+                bill_row("Frontera norte, iniciativa", BILL_DAYS, bill_z["amount"], bill_z["taxable"], bill_z["share"], bill_z["times"]),
+            ],
+        },
+    },
+    "replays": {
+        "tab": "Errores que se habrían evitado (DOF 2024 y 2025)",
+        "title": "Dos reformas ya publicadas, repetidas en Lean sobre el texto anterior a cada decreto",
+        "note": (
+            "Cada repetición parte de un texto sin citas rotas, aplica solo la derogación que publicó el Diario Oficial de la Federación y compara "
+            "las citas antes y después. El resultado está demostrado en Lean, no estimado."
+        ),
+        "callout": (
+            f"<strong>Las dos citas siguen rotas en el texto vigente.</strong> Son parte de los {summary['confirmed_defects'] + len(orphans)} errores "
+            "confirmados del Hallazgo 1. El linter las habría señalado al revisar la iniciativa, antes de la votación y de la publicación."
+        ),
+    },
+}
+LINTER_DEFAULT = "aguinaldo"
+assert rp_cpeum["date"].endswith("2024") and rp_lopsrm["date"].endswith("2025")
+
+linter_cards = [
+    {
+        "tag": "Reforma judicial", "pill": f"DOF del {rp_cpeum['date']}",
+        "headline": "Derogar la fracción II del artículo 95 constitucional habría encendido una alerta en el artículo 79",
+        "body": (
+            "El artículo 79 exige a quien encabece la Auditoría Superior de la Federación cumplir cinco fracciones del artículo 95. "
+            "El decreto derogó una de ellas y no tocó el artículo que la cita."
+        ),
+        "steps": [
+            ("stone", "Parche del decreto", "Se deroga la fracción II del artículo 95."),
+            ("rose", "Alerta del linter: 1 cita rota", "El artículo 79 sigue citando la fracción II del artículo 95."),
+            ("sage", f"Con parche conjunto: {BL_FIX_BROKEN} citas rotas",
+             f"Si el artículo 79 cita solo las fracciones {spanish_list(cpeum_fix_fracs)}, la revisión queda limpia."),
+        ],
+        "quote": rp_cpeum["defect"]["citing_quote"],
+        "where": "Constitución Política de los Estados Unidos Mexicanos, artículos 79 y 95",
+        "scope": "Misma norma",
+    },
+    {
+        "tag": "Reforma de obras públicas", "pill": f"DOF del {rp_lopsrm['date']}",
+        "headline": "Eliminar la fracción III del artículo 37 de la ley habría encendido una alerta en su reglamento",
+        "body": (
+            "El artículo 61 del Reglamento de la Ley de Obras Públicas remite a la fracción III del artículo 37 de la ley. "
+            "El decreto reformó la ley; el reglamento, que es otro instrumento, quedó igual."
+        ),
+        "steps": [
+            ("stone", "Parche del decreto", "Se elimina la fracción III del artículo 37 de la ley."),
+            ("rose", "Alerta del linter: 1 cita rota", "El artículo 61 del reglamento sigue citando la fracción III del artículo 37."),
+            ("ochre", "Daño colateral entre ley y reglamento", "La cita rota está fuera de la ley reformada: solo aparece al revisar el corpus completo."),
+        ],
+        "quote": rp_lopsrm["defect"]["citing_quote"],
+        "where": "Ley de Obras Públicas y Servicios Relacionados con las Mismas, artículo 37; su reglamento, artículo 61",
+        "scope": "Ley y reglamento",
+    },
+]
+assert rp_lopsrm["defect"]["citing_quote"].startswith("fracción III del artículo 37 de la Ley")
+assert laws["ley-de-obras-publicas-y-servicios-relacionados-con-las-mismas"]["title"].startswith("Ley de Obras Públicas y Servicios Relacionados con las Mismas")
+
+# ---------------------------------------------------------------------------------------------
 # Corpus of Lean modules and edition notes
 # ---------------------------------------------------------------------------------------------
 
 STATUTORY_MODULES = ["Jornada2027", "IsrTarifas", "ImssNomina2026", "Resico", "AguinaldoPtu2026", "LiquidacionLft", "Art54Pluris", "CffArt81_82"]
 JURISPRUDENCE_MODULES = ["ErrorDeSaltoScjn", "JurisprudenciaLaboral"]
-FORMAL_MODULES = STATUTORY_MODULES + JURISPRUDENCE_MODULES
+LINTER_MODULES = ["BillLinter"]
+FORMAL_MODULES = STATUTORY_MODULES + JURISPRUDENCE_MODULES + LINTER_MODULES
 for module in FORMAL_MODULES:
     # prose in backticks may name the tactic or the placeholder; the proofs may not use either
     code = re.sub(r"`[^`\n]*`", "", (root / f"MxLaw/{module}.lean").read_text("utf8"))
     assert not re.search(r"\bsorry\b", code) and not re.search(r"\bnative_decide\b", code), module
 n_modules = len(list((root / "MxLaw").rglob("*.lean")))
-# one generated module per law, the shared Basic module, the eight statutory analyses and the two of jurisprudence
-assert (len(STATUTORY_MODULES), len(JURISPRUDENCE_MODULES)) == (8, 2)
-assert n_modules == summary["laws"] + 1 + len(FORMAL_MODULES) == 598, n_modules
+# one generated module per law, the shared Basic module, the eight statutory analyses, the two of
+# jurisprudence and the bill linter
+assert (len(STATUTORY_MODULES), len(JURISPRUDENCE_MODULES), len(LINTER_MODULES), len(FORMAL_MODULES)) == (8, 2, 1, 11)
+assert n_modules == summary["laws"] + 1 + len(FORMAL_MODULES) == 599, n_modules
 imports = re.findall(r"^import MxLaw\.(\S+)$", (root / "MxLaw.lean").read_text("utf8"), re.M)
 assert imports[: 1 + len(FORMAL_MODULES)] == ["Basic"] + FORMAL_MODULES, imports[:10]
 assert len(imports) == n_modules and all(m.startswith("Gen.L_") for m in imports[1 + len(FORMAL_MODULES):])
@@ -2095,6 +2468,7 @@ payload = {
     "frontera": {
         "salto": salto_chart,
         "juris": {"views": juris_views, "initial": JURIS_DEFAULT, "pick": JL_DEFAULT_PICK},
+        "linter": {"views": linter_views, "initial": LINTER_DEFAULT},
     },
     "organs": organ_rows,
     "a54": {
@@ -2365,6 +2739,7 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
 .s-k { font: 600 12px/1.3 var(--sans); letter-spacing: .05em; text-transform: uppercase; color: var(--ink); }
 .s-t { margin-top: 5px; font-size: 17.5px; line-height: 1.35; color: var(--ink); }
 .stratum.mid .s-k, .stratum.mid .s-t { color: var(--muted); }
+.stratum.pre { border-top: 0; background: var(--surface); }
 .stratum.mid .s-t a { color: inherit; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
 .s-b { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .s-b .pill { height: 30px; padding: 0 10px; font-size: 12.5px; }
@@ -2384,6 +2759,16 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
 .strip.trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .strip.trio .l { max-width: 36ch; }
 .readout.fine .v { font-size: 28px; }
+.readout.tri { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.readout.tri .u { max-width: 34ch; }
+.nb { white-space: nowrap; }
+.replays { margin-top: 26px; }
+.replay { display: grid; gap: 0; margin: 2px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.replay li { display: grid; grid-template-columns: 13px minmax(0, 1fr); gap: 2px 12px; padding: 12px 0 13px; border-bottom: 1px solid var(--line); }
+.replay .dab { margin-top: 5px; }
+.replay b { font: 600 13px/1.4 var(--sans); color: var(--ink); }
+.replay span { grid-column: 2; font-size: 16px; line-height: 1.45; color: var(--body); }
+.replay .rose b { color: var(--rose-ink); } .replay .sage b { color: var(--sage-ink); }
 .frontera + footer .colophon { margin-top: 0; padding-top: 40px; border-top: 0; }
 
 /* colophon */
@@ -2430,6 +2815,10 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
   .strip.trio { grid-template-columns: 1fr; }
   .strip.trio > div:nth-child(-n+2) { border-bottom: 0; }
   .strip.trio > div + div { border-top: 1px solid var(--line); }
+  .readout.tri { grid-template-columns: 1fr; }
+  .readout.tri > div:nth-child(even) { padding-left: 0; border-left: 0; }
+  .readout.tri > div + div { border-top: 1px solid var(--line); }
+  .readout.tri .u { max-width: none; }
 }
 @media (max-width: 560px) {
   body { font-size: 17px; }
@@ -2962,7 +3351,7 @@ function barsChart(box, C, id) {
   };
   let cursor = mT;
   const tops = C.rows.map(r => {
-    const top = cursor + 26;
+    const top = cursor + 26 + (r.gap || 0);
     cursor = top + barH + 8 + (small && r.mark ? 34 : 17) + (small ? 14 : 18);
     return top;
   });
@@ -2970,6 +3359,13 @@ function barsChart(box, C, id) {
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.style.height = H + 'px';
   svg.replaceChildren();
+  // a reference shared by every row; with `under` it is drawn first, so bars and labels sit over it
+  const drawMark = () => {
+    const xm = x(C.mark.v), str = small ? C.mark.small : C.mark.text, half = wide(str, fs) / 2;
+    el('path', { d: `M${n1(xm)} ${mT - 6}V${yAxis + 4}`, stroke: INK, 'stroke-opacity': 0.6, 'stroke-dasharray': '4 4' }, svg);
+    label(svg, clamp(xm, mL + half, W - mR - half), mT - 14, str, { fill: INK, 'font-weight': 600, 'font-size': fs });
+  };
+  if (C.mark && C.mark.under) drawMark();
   const tracks = el('g', { filter: 'url(#crayon)' }, svg);
   const o = { n: small ? 5 : 7, thick: barH - 7, w: small ? 2.6 : 3.2, len: small ? 9 : 12, gap: small ? 3 : 3.6, jit: small ? 1.5 : 2.1 };
   C.rows.forEach((r, i) => {
@@ -2983,7 +3379,7 @@ function barsChart(box, C, id) {
       if (k) el('path', { d: `M${n1(xa)} ${top - 3}V${top + barH + 3}`, stroke: PAPER, 'stroke-width': 3 }, svg);
     });
     line(x(0) + 1, top - 10, small ? r.title.slice(0, 2) : r.title, fb);
-    if (r.below) line(x(0) + 1, under, r.below, fs);
+    if (r.below) line(x(0) + 1, under, small && r.below_small ? r.below_small : r.below, fs);
     if (r.mark) {
       const xm = x(r.mark.v);
       el('path', { d: `M${n1(xm)} ${top - 5}V${top + barH + 5}`, stroke: INK, 'stroke-opacity': 0.6, 'stroke-dasharray': '4 4' }, svg);
@@ -3001,11 +3397,7 @@ function barsChart(box, C, id) {
       label(svg, clamp((a + b) / 2, mL + half, W - mR - half), under, str, { fill: INK, 'font-weight': 600, 'font-size': fb });
     }
   });
-  if (C.mark) {
-    const xm = x(C.mark.v), str = small ? C.mark.small : C.mark.text, half = wide(str, fs) / 2;
-    el('path', { d: `M${n1(xm)} ${mT - 6}V${yAxis + 4}`, stroke: INK, 'stroke-opacity': 0.6, 'stroke-dasharray': '4 4' }, svg);
-    label(svg, clamp(xm, mL + half, W - mR - half), mT - 14, str, { fill: INK, 'font-weight': 600, 'font-size': fs });
-  }
+  if (C.mark && !C.mark.under) drawMark();
   const last = Math.floor(C.max / C.step);
   for (let i = 0; i <= last; i++) {
     const v = i * C.step;
@@ -3437,6 +3829,26 @@ document.querySelectorAll('#juris-tabs button').forEach(b => b.addEventListener(
 }));
 document.querySelectorAll('#juris-pills .pill').forEach(b => b.addEventListener('click', () => { jurisPick = b.dataset.pick; paintJuris(); }));
 
+// ---- Apartado especial, bloque D: the pending bill as paired bars, and two replays as cards ----
+let linterTab = D.frontera.linter.initial;
+function drawLinter() {
+  const V = D.frontera.linter.views[linterTab];
+  document.querySelectorAll('#linter-tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === linterTab));
+  document.querySelectorAll('[data-linter]').forEach(n => { n.hidden = n.dataset.linter !== linterTab; });
+  $('#linter-title').textContent = V.title;
+  $('#linter-note').textContent = V.note;
+  $('#linter-callout').innerHTML = V.callout;
+  if (!V.chart) return;
+  $('#linter-chart svg').setAttribute('aria-label', V.aria);
+  barsChart($('#linter-chart'), Object.assign({ seed: V.seed }, V.chart), 'bl');
+}
+document.querySelectorAll('#linter-tabs button').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.tab === linterTab) return;
+  linterTab = b.dataset.tab;
+  drawLinter();
+  drawCanvasPaper();
+}));
+
 // ---- paper backgrounds and layout -----------------------------------------------------------
 function drawCanvasPaper() {
   document.querySelectorAll('.canvas').forEach(c => {
@@ -3458,6 +3870,7 @@ function drawAll() {
   drawWaffle();
   drawSalto();
   drawJuris();
+  drawLinter();
   paintInspector();
   paintMetrics();
   drawCanvasPaper();
@@ -3535,6 +3948,18 @@ level0_cards_html = "".join(
     for c in level0_cards
 )
 assert len(level0_cards) == len(l0_cases) == 4
+linter_tabs = tab_buttons(linter_views, LINTER_DEFAULT)
+linter_cards_html = "".join(
+    f'<article class="card"><p class="card-top"><span class="tag">{esc(c["tag"])}</span>'
+    f'<span class="where-pill">{esc(c["pill"])}</span><span class="count">{esc(c["scope"])}</span></p>'
+    f'<h4>{esc(c["headline"])}</h4><p class="card-body">{esc(c["body"])}</p>'
+    '<ol class="replay">'
+    + "".join(f'<li class="{tint}"><i class="dab {tint}"></i><b>{esc(k)}</b><span>{esc(text)}</span></li>' for tint, k, text in c["steps"])
+    + f'</ol><blockquote lang="es">«{esc(c["quote"])}»</blockquote>'
+    f'<dl><div><dt>Dónde</dt><dd>{esc(c["where"])}</dd></div></dl></article>'
+    for c in linter_cards
+)
+assert len(linter_cards) == len(BL_REPLAYS) == 2
 organ_aria = "Menciones vigentes: " + spanish_list([f'{r["short"]}, {r["n"]}' for r in organ_rows]) + "."
 rt_a, rt_m = resico_top["annual"], resico_top["monthly"]
 xiii, xv = orphans["XIII"], orphans["XV"]
@@ -3546,7 +3971,7 @@ PAGE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Derecho mexicano en Lean: hallazgos y pruebas formales</title>
-<meta name="description" content="__LAWS__ leyes y códigos mexicanos verificados, __DEFECTS__ errores confirmados en el texto vigente y __N_FORMAL__ análisis formales en Lean 4: jornada laboral 2027, ISR e IMSS 2026, RESICO, aguinaldo y PTU, liquidación laboral, artículo 54 constitucional y Código Fiscal, más un apartado especial sobre jurisprudencia de la Suprema Corte y el origen oficial de los textos.">
+<meta name="description" content="__LAWS__ leyes y códigos mexicanos verificados, __DEFECTS__ errores confirmados en el texto vigente y __N_FORMAL__ análisis formales en Lean 4: jornada laboral 2027, ISR e IMSS 2026, RESICO, aguinaldo y PTU, liquidación laboral, artículo 54 constitucional y Código Fiscal, más un apartado especial sobre jurisprudencia de la Suprema Corte, el origen oficial de los textos y un linter que simula iniciativas antes de que se voten.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet">
@@ -3589,7 +4014,7 @@ PAGE = """<!DOCTYPE html>
     <div class="hero-text">
       <h1>Verificamos __LAWS__ leyes mexicanas. Esto fue lo que encontramos.</h1>
       <p>Cotejamos el texto vigente de __LAWS__ leyes, reglamentos y códigos —federales y estatales— con las normas a las que remiten. Confirmamos __DEFECTS__ errores activos: remisiones a artículos y fracciones derogados o que nunca existieron, una de ellas en la propia Constitución.</p>
-      <p>Además, formalizamos en Lean 4 —un verificador de demostraciones matemáticas— la reforma laboral que arranca en 2027, el ISR y las cuotas del IMSS de 2026, el régimen RESICO, el aguinaldo y el reparto de utilidades, la liquidación laboral, el tope de sobrerrepresentación del artículo 54 constitucional y las multas del Código Fiscal. Las pruebas señalan dónde el texto admite dos lecturas incompatibles, dónde un centavo más de sueldo o un día más de antigüedad cambia todo el resultado y dónde se sanciona una falta que dejó de existir. Un apartado especial va más allá del texto: lo cruza con jurisprudencia obligatoria de la Suprema Corte y audita su origen en el Diario Oficial.</p>
+      <p>Además, formalizamos en Lean 4 —un verificador de demostraciones matemáticas— la reforma laboral que arranca en 2027, el ISR y las cuotas del IMSS de 2026, el régimen RESICO, el aguinaldo y el reparto de utilidades, la liquidación laboral, el tope de sobrerrepresentación del artículo 54 constitucional y las multas del Código Fiscal. Las pruebas señalan dónde el texto admite dos lecturas incompatibles, dónde un centavo más de sueldo o un día más de antigüedad cambia todo el resultado y dónde se sanciona una falta que dejó de existir. Un apartado especial va más allá del texto: lo cruza con jurisprudencia obligatoria de la Suprema Corte, audita su origen en el Diario Oficial y simula una iniciativa antes de que se vote.</p>
       <div class="pills">
         <a class="pill" href="#hallazgos">Ver los hallazgos ↓</a>
         <a class="pill" href="#jornada">Explorar Jornada 2027</a>
@@ -3602,7 +4027,7 @@ PAGE = """<!DOCTYPE html>
     <div class="strip">
       <div><p class="n">__LAWS__</p><p class="l">leyes y códigos verificados, federales y estatales</p></div>
       <div><p class="n">__DEFECTS__</p><p class="l">errores confirmados en el texto vigente</p></div>
-      <div><p class="n">__N_FORMAL__</p><p class="l">análisis formales: ocho sobre el texto de las leyes y dos sobre jurisprudencia de la Suprema Corte</p></div>
+      <div><p class="n">__N_FORMAL__</p><p class="l">análisis formales: ocho sobre el texto de las leyes, dos sobre jurisprudencia de la Suprema Corte y un linter de iniciativas</p></div>
       <div><p class="n">__N_MODULES__</p><p class="l">módulos en Lean 4, uno por cada ley y análisis</p></div>
     </div>
   </div>
@@ -3967,7 +4392,7 @@ PAGE = """<!DOCTYPE html>
         <div>
           <p class="badge">Apartado especial · Más allá del texto de la ley</p>
           <h2 id="frontera-title">Frontera judicial y origen oficial</h2>
-          <p class="dossier-intro">Los ocho hallazgos anteriores revisan lo que dice el texto de las leyes. Este apartado va un paso distinto: cruza esas fórmulas con criterios obligatorios de la Suprema Corte —donde termina la aritmética y empieza el criterio judicial— y audita el origen oficial de los textos frente al Diario Oficial de la Federación.</p>
+          <p class="dossier-intro">Los ocho hallazgos anteriores revisan lo que dice el texto de las leyes. Este apartado va un paso distinto: cruza esas fórmulas con criterios obligatorios de la Suprema Corte —donde termina la aritmética y empieza el criterio judicial— y audita el origen oficial de los textos frente al Diario Oficial de la Federación. Cierra con un linter que simula una iniciativa antes de que se vote.</p>
         </div>
         <nav class="strata" aria-label="Contenido del apartado especial">
           <div class="stratum">
@@ -3983,6 +4408,11 @@ PAGE = """<!DOCTYPE html>
             <p class="s-k">Origen oficial</p>
             <p class="s-t">El Diario Oficial y los periódicos estatales frente al texto consolidado</p>
             <p class="s-b"><a class="pill" href="#frontera-origen">C · Origen oficial</a></p>
+          </div>
+          <div class="stratum pre">
+            <p class="s-k">Antes de votar</p>
+            <p class="s-t">Las iniciativas, simuladas sobre el corpus antes de publicarse</p>
+            <p class="s-b"><a class="pill" href="#frontera-linter">D · Linter de iniciativas</a></p>
           </div>
         </nav>
       </div>
@@ -4074,6 +4504,44 @@ PAGE = """<!DOCTYPE html>
         <div class="cards">__L0_CARDS__</div>
         <p class="aside">De las __LAWS__ ediciones del corpus, __L0_RECENT__ son de 2025–2026 y __L0_OLD__ son anteriores a 2020; la más antigua, de __L0_OLDEST_YEAR__, es la __L0_OLDEST_TITLE__. Los decretos cotejados son las notas __L0_CODES__ del DOF. Una marca «(SIC)» o una nota «N. DE E.» no invalida ninguna norma: indica que el texto consolidado reproduce la publicación oficial tal como salió.</p>
       </article>
+
+      <article class="bloque" id="frontera-linter">
+        <div class="head">
+          <p class="bloque-tag"><b>D</b>Antes de votar · Linter legislativo</p>
+          <h3>Simular una iniciativa en Lean antes de aprobarla evita errores en cascada</h3>
+          <p class="stand">El linter aplica el parche de una reforma sobre el grafo de las __LAWS__ leyes y sobre las reglas fiscales y de nómina ya formalizadas, antes de que el Congreso vote. Señala las citas que quedarían rotas entre leyes y los efectos fiscales que la iniciativa no menciona.</p>
+        </div>
+        <div class="canvas" data-seed="108">
+          <svg class="paper" aria-hidden="true"></svg>
+          <div class="year-row">
+            <div>
+              <p class="fig-title" id="linter-title"></p>
+              <p class="legend" data-linter="aguinaldo">
+                <span><i class="dab sage"></i>Exento: __AG_EXEMPT__ (30 UMA)</span>
+                <span><i class="dab rose"></i>Base gravable</span>
+                <span><i class="dash"></i>Exención vigente</span>
+              </p>
+              <p class="legend" data-linter="replays" hidden>
+                <span><i class="dab stone"></i>Parche del decreto</span>
+                <span><i class="dab rose"></i>Cita rota que detecta el linter</span>
+                <span><i class="dab sage"></i>Parche conjunto sin citas rotas</span>
+              </p>
+            </div>
+            <div class="seg wrap" id="linter-tabs" role="group" aria-label="Elegir simulación">__BL_TABS__</div>
+          </div>
+          <figure id="linter-chart" class="plot" data-linter="aguinaldo"><svg role="img"></svg></figure>
+          <div class="cards replays" data-linter="replays" hidden>__BL_CARDS__</div>
+          <p class="fig-note" id="linter-note"></p>
+        </div>
+        <p class="callout" id="linter-callout" aria-live="polite"></p>
+        <div class="readout fine tri" data-linter="aguinaldo">
+          <div><p class="k"><i class="dab rose"></i>Base gravable con salario mínimo</p><p class="v">__BL_TIMES_G__</p><p class="u">más base gravable en la zona general: de __AG_TAX_G__ a __BL_TAX_G__. En la frontera norte, __BL_TIMES_Z__</p></div>
+          <div><p class="k"><i class="dab ochre"></i>Factor de integración del IMSS</p><p class="v">__BL_FACTOR_NOW__ → __BL_FACTOR_BILL__</p><p class="u">en el primer año de servicio; el escalón del artículo 36 de la Ley del Seguro Social en __BL_STEP__ se ahonda de <span class="nb">−__BL_CLIFF_NOW__</span> a <span class="nb">−__BL_CLIFF_BILL__</span> al mes</p></div>
+          <div><p class="k"><i class="dab blue"></i>Tope de 25 UMA</p><p class="v">−__BL_CAP_SHIFT__</p><p class="u">al mes: el sueldo que alcanza el tope de cotización baja de __BL_CAP_NOW__ a __BL_CAP_BILL__</p></div>
+        </div>
+        <p class="aside" data-linter="aguinaldo">El art. 96, párrafo 1, de la LISR impide retener ISR a quien en el mes solo percibe un salario mínimo general; la prueba mide la base gravable del art. 93, fr. XIV, y aplica plenamente desde un centavo arriba del mínimo.</p>
+        <p class="aside" data-linter="replays" hidden>Cualquiera puede repetir estas simulaciones, o revisar otra propuesta de reforma, con el linter de <a href="https://github.com/CoyStan/lean-mexican-law" style="color:var(--ink);text-decoration-color:var(--line-2);text-underline-offset:3px;">el repositorio</a> (tools/lint_bill.py).</p>
+      </article>
     </div>
   </section>
 
@@ -4158,6 +4626,19 @@ tokens = {
     "__L0_OLDEST_TITLE__": esc(L0_OLDEST_TITLE),
     "__L0_CODES__": L0_CODES,
     "__L0_CARDS__": level0_cards_html,
+    "__BL_TABS__": linter_tabs,
+    "__BL_CARDS__": linter_cards_html,
+    "__BL_TIMES_G__": bill_g["times"],
+    "__BL_TIMES_Z__": bill_z["times"],
+    "__BL_TAX_G__": money(bill_g["taxable"]),
+    "__BL_FACTOR_NOW__": BL_FACTOR_NOW,
+    "__BL_FACTOR_BILL__": BL_FACTOR_BILL,
+    "__BL_STEP__": money(smg_step),
+    "__BL_CLIFF_NOW__": money(bl_cliff[AGUI_DAYS]),
+    "__BL_CLIFF_BILL__": money(bl_cliff[BILL_DAYS]),
+    "__BL_CAP_SHIFT__": money(bl_cap_shift),
+    "__BL_CAP_NOW__": money(bl_cap[AGUI_DAYS]),
+    "__BL_CAP_BILL__": money(bl_cap[BILL_DAYS]),
     "__LQ_SUBTITLE__": esc(LIQ_SUBTITLE),
     "__LQ_JUMP_G__": money(lq_g["jump"]),
     "__LQ_JUMP_Z__": money(lq_z["jump"]),

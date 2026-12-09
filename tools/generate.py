@@ -240,7 +240,7 @@ for law, name in zip(laws, names):
     totals["missing_fracciones"] += len(missing_fracs)
     totals["duplicate_keys"] += len(duplicates)
 
-handwritten_modules = ["MxLaw.Basic", "MxLaw.Jornada2027", "MxLaw.IsrTarifas", "MxLaw.ImssNomina2026", "MxLaw.Resico", "MxLaw.AguinaldoPtu2026", "MxLaw.LiquidacionLft", "MxLaw.Art54Pluris", "MxLaw.CffArt81_82", "MxLaw.ErrorDeSaltoScjn", "MxLaw.JurisprudenciaLaboral"]
+handwritten_modules = ["MxLaw.Basic", "MxLaw.Jornada2027", "MxLaw.IsrTarifas", "MxLaw.ImssNomina2026", "MxLaw.Resico", "MxLaw.AguinaldoPtu2026", "MxLaw.LiquidacionLft", "MxLaw.Art54Pluris", "MxLaw.CffArt81_82", "MxLaw.ErrorDeSaltoScjn", "MxLaw.JurisprudenciaLaboral", "MxLaw.BillLinter"]
 root_imports = [f"import {m}" for m in handwritten_modules] + [f"import MxLaw.Gen.{n}" for n in names]
 (root / "MxLaw.lean").write_text("\n".join(root_imports) + "\n", "utf8")
 

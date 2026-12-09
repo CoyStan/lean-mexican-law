@@ -9,6 +9,7 @@ import MxLaw.Art54Pluris
 import MxLaw.CffArt81_82
 import MxLaw.ErrorDeSaltoScjn
 import MxLaw.JurisprudenciaLaboral
+import MxLaw.BillLinter
 import MxLaw.Gen.L_aguascalientes_codigo_civil
 import MxLaw.Gen.L_aguascalientes_codigo_de_procedimientos_civiles
 import MxLaw.Gen.L_aguascalientes_codigo_fiscal

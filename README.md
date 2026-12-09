@@ -4,12 +4,12 @@
 >
 > **Visual showcase (Spanish):** [https://coystan.github.io/lean-mexican-law/](https://coystan.github.io/lean-mexican-law/) (built from [docs/index.html](docs/index.html))
 
-A machine-checked **Level-1 structural index of 587 Mexican laws and state codes** (including per-fracción repeal checking across 9,022 fraction citations, a Level-0 official DOF vs. SCJN compilation audit, and a Level-1.5 abolished-organs audit) paired with **ten formal Lean 4 proof modules** — **eight Level-2/3 statutory modules** (2027 workweek reform, 2026 ISR & Subsidio cliff, 2026 real net payroll ISR + IMSS, RESICO cliffs & 2027 `$5M` cap, 2026 Aguinaldo UMA drift / Vacaciones Dignas / PTU cap, LFT severance 15-year cliff & ZLFN tax crossover, CPEUM Art. 54 seat caps, CFF Art. 81/82 infraction–sanction map) plus **two Level-3.5 SCJN jurisprudence-vs.-statute modules** (`P./J. 90/99` *"error de salto"* constitutional test, `2a./J. 165/2016` LFT Art. 48 simple vs. compound back-pay interest, and `2a./J. 30/2021` ISSSTE 10-UMA pension cap) — plus **127 official-source-verified live statutory defects** and a zero-dependency interactive editorial page ([docs/index.html](docs/index.html)).
+A machine-checked **Level-1 structural index of 587 Mexican laws and state codes** (including per-fracción repeal checking across 9,022 fraction citations, a Level-0 official DOF vs. SCJN compilation audit, a Level-1.5 abolished-organs audit, and a **pre-publication legislative bill linter** over all 587 laws) paired with **eleven formal Lean 4 proof modules** — **eight Level-2/3 statutory modules** (2027 workweek reform, 2026 ISR & Subsidio cliff, 2026 real net payroll ISR + IMSS, RESICO cliffs & 2027 `$5M` cap, 2026 Aguinaldo UMA drift / Vacaciones Dignas / PTU cap, LFT severance 15-year cliff & ZLFN tax crossover, CPEUM Art. 54 seat caps, CFF Art. 81/82 infraction–sanction map), **two Level-3.5 SCJN jurisprudence-vs.-statute modules** (`P./J. 90/99` *"error de salto"*, `2a./J. 165/2016` LFT Art. 48 interest, `2a./J. 30/2021` ISSSTE 10-UMA pension cap), and a **Lean 4 Bill Linter (`MxLaw.BillLinter`)** — plus **127 official-source-verified live statutory defects** and a zero-dependency interactive editorial page ([docs/index.html](docs/index.html)).
 
 - **587 texts**: 462 federal laws, codes and regulations + 125 state codes
 - **208,151 articles**, **18,076 transitorios**, **188,039 fracciones** (with **1,737 individually repealed fracciones** tracked), **27,749 incisos**
 - **50,141 article citations** + **9,022 fracción-level checks** verified by the **Lean 4.36.0 kernel** (core Lean only, no Mathlib, zero `sorry`, zero `native_decide`)
-- **598 Lean modules** (`MxLaw.Basic`, 8 Level-2/3 statutory modules, 2 Level-3.5 SCJN jurisprudence modules, and 587 per-law modules)
+- **599 Lean modules** (`MxLaw.Basic`, 8 Level-2/3 statutory modules, 2 Level-3.5 SCJN jurisprudence modules, `MxLaw.BillLinter`, and 587 per-law modules)
 
 ---
 
@@ -161,6 +161,24 @@ Verifies official gazette fidelity against consolidated texts:
 - **Direct DOF-to-SCJN cotejo:** `11/11` substantive clauses and `11/11` transitorios from SHA-256-pinned DOF decrees (`2026-03-03` CPEUM 123-A, código `5781417`; `2026-05-01` LFT, código `5786537`) match SCJN consolidated text word-for-word — while flagging the **vacatio legis trap** where SCJN overwrote LFT Arts. 59 (`"cuarenta horas"`) and 66 (`"doce horas"`) immediately while keeping the active 2026–2029 gradual schedules solely in `decree:55` transitories.
 - **Corpus-wide Level-0 forensics across 587 laws:** **`3,597` articles across `352` laws (`60.0%`)** preserve verbatim official gazette typos marked `(SIC)`; **`6,195` articles across `140` laws** carry SCJN `N. DE E.` editorial warnings; `268` editions are from 2025–2026 while `188` predate 2020 (oldest: 1927), alongside documented compilation cases (Zacatecas `"II (SIC)."`, Campeche `"Artículo. 219 Quáter.-"`, LISR Art. 113-E premature `$5M` overwrite before `2027-01-01`, Sinaloa 1975 edition).
 
+### L. Legislative Bill Linter: Pre-Publication Checks (`MxLaw/BillLinter.lean` + `tools/lint_bill.py`)
+Applies typed legislative amendment patches (`repealArticle`, `repealFraccion`, `addArticle`, `modifyArticle`, `set_parameter`) **before publication** across the 587-law citation graph (`tools/lint_bill.py`, stdlib-only, `<3 s`) and inside Lean 4 (`MxLaw/BillLinter.lean`, 9 theorems):
+- **Engine meta-theorems:** `applyBill_nil`, `applyBill_append`, `lintBill_empty_is_clean`.
+- **Historical DOF replays (proving pre-publication catch):**
+  - `replay_dof_2024_09_15_cpeum_art95_caught`: repealing CPEUM Art. 95 fr. II automatically flags `cpeum/article:79 → Art. 95 fr. II` before enactment (and verifies the companion Art. 79 patch clears it).
+  - `replay_dof_2025_04_16_lopsrm_art37_caught`: repealing LOPSRM Art. 37 fr. III automatically flags cross-law collateral breakage in `reglamento-lopsrm/article:61`.
+- **Live active bill lint — Pending 30-Day Aguinaldo Bill (`LFT Art. 87`: 15 → 30 days without LISR/LSS companion amendments):**
+  - `lint_aguinaldo_30d_tax_explosion` & `lint_aguinaldo_30d_universal_threshold`: doubling aguinaldo while leaving LISR Art. 93 fr. XIV stuck at `30 UMAs` (`$3,519.30`) multiplies minimum-wage taxable aguinaldo **`4.92×`** in General zone (`$1,206.30 → $5,931.90`, `62.8%` taxable) and **`3.14×`** in ZLFN (`$3,093.75 → $9,706.80`, `73.4%` taxable), making every daily wage `≥ $117.32/day` (`1 UMA + $0.01`) taxable *(Art. 96 ¶1 sole-SMG non-withholding caveat still applies)*.
+  - `lint_aguinaldo_30d_imss_ripple`: Year-1 minimum SBC integration factor jumps **`1.0493 → 1.0904`**, deepening the LSS Art. 36 cliff from `-$235.52` to **`-$244.74`** and shifting the 25-UMA cap down by **`$3,160.48/mo`** (`$83,848.76 → $80,688.28`).
+  - `lint_aguinaldo_30d_companion_fix`: updating LISR Art. 93 fr. XIV to `30 × SMG` restores `0` taxable base on minimum wage.
+
+```bash
+# Lint all 3 example bills across all 587 laws & 50,141 citations (<3 s, stdlib only)
+python3 tools/lint_bill.py --self-test
+# Or lint your own bill JSON patch:
+python3 tools/lint_bill.py examples/bills/iniciativa_aguinaldo_30_dias.json
+```
+
 ---
 
 ## 3. Level-1 Structural Verification Across All 587 Texts
@@ -210,14 +228,14 @@ AI verdicts live in `reviews/ai_review_*.csv`; rows remain `unverified` until ch
 # Regenerate all 587 L1 modules, faults/*.csv and summary.json (stdlib only, deterministic)
 python3 tools/generate.py
 
-# Build all 598 Lean 4.36.0 modules (size-tiered for laptop RAM)
+# Build all 599 Lean 4.36.0 modules (size-tiered for laptop RAM)
 ./tools/build_all.sh
 
 # Rebuild the zero-dependency Spanish showcase page (docs/index.html, GitHub Pages ready)
 python3 tools/build_site.py
 ```
 
-**Measured build:** All **598 modules** (`Build completed successfully`, `1200 jobs`) compile cleanly on Lean 4.36.0 with zero errors, zero warnings, zero `sorry`, and zero `native_decide` (full cold 592-module build: **54 min 20 s** / `3,260 s` in ultra-low-RAM mode `./tools/build_all.sh 1 1 2`; incremental addition of `MxLaw.ErrorDeSaltoScjn` + `MxLaw.JurisprudenciaLaboral` + root `MxLaw`: **4.1 s**; largest single module `L_puebla_codigo_civil`: 1.65 GB peak RSS / 35.7 s).
+**Measured build:** All **599 modules** (`Build completed successfully`, `1202 jobs`) compile cleanly on Lean 4.36.0 with zero errors, zero warnings, zero `sorry`, and zero `native_decide` (full cold 592-module build: **54 min 20 s** / `3,260 s` in ultra-low-RAM mode `./tools/build_all.sh 1 1 2`; incremental addition of `MxLaw.BillLinter` + root `MxLaw`: **2.3 s**; largest single module `L_puebla_codigo_civil`: 1.65 GB peak RSS / 35.7 s).
 
 **Mutation tests (verified non-vacuous):** Dropping a repealed fracción (`mut_a` on `L_cpeum`: Art. 79 → Art. 95 fr. II), altering a repealed article (`mut_b`), claiming an existing key is absent (`mut_c`), altering a missing fracción (`mut_d` on `RISAT` Art. 31 → Art. 12 fr. XLV), or faking a duplicate article (`mut_e`) are all rejected by Lean's `decide +kernel`.
 

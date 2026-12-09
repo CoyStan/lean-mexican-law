@@ -1,0 +1,15 @@
+{
+  "bill_id": "replay_dof_2024_09_15_reforma_judicial_art95",
+  "title": "Replay DOF 2024-09-15: Reforma Judicial (derogación de CPEUM Art. 95 fr. II)",
+  "status": "historical_replay",
+  "source_note": "Reproduce la derogación de la fracción II del art. 95 constitucional (DOF 15-sep-2024) sobre el grafo de 587 leyes para demostrar cómo el linter detecta automáticamente la cita rota en CPEUM Art. 79 antes de publicar.",
+  "expected_min_findings": 1,
+  "operations": [
+    {
+      "op": "repeal_fraccion",
+      "law_id": "cpeum",
+      "article_key": "95",
+      "fraccion": "II"
+    }
+  ]
+}

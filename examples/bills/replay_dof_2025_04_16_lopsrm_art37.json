@@ -1,0 +1,15 @@
+{
+  "bill_id": "replay_dof_2025_04_16_lopsrm_art37",
+  "title": "Replay DOF 2025-04-16: Reforma LOPSRM (eliminación de Art. 37 fr. III -> daño colateral en Reglamento)",
+  "status": "historical_replay",
+  "source_note": "Reproduce la supresión de la fracción III del art. 37 de la Ley de Obras Públicas (DOF 16-abr-2025) sobre el grafo de 587 leyes para demostrar la detección entre ley y reglamento (Reglamento LOPSRM Art. 61).",
+  "expected_min_findings": 1,
+  "operations": [
+    {
+      "op": "repeal_fraccion",
+      "law_id": "ley-de-obras-publicas-y-servicios-relacionados-con-las-mismas",
+      "article_key": "37",
+      "fraccion": "III"
+    }
+  ]
+}
