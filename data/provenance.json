@@ -1,0 +1,54 @@
+{
+ "base_commit": "a0ff5837f796c6f241fb40e164b31f0f5b206db9",
+ "base_repo": "../radar-normativo-mx",
+ "counts": {
+  "corrections": {
+   "extended_key": 728,
+   "retargeted_by_full_title": 227,
+   "thousands_separator": 483
+  },
+  "laws": 587,
+  "references": 50141,
+  "references_prepass": 45484,
+  "units": 226227,
+  "unresolved_prepass": 442
+ },
+ "upstream_manifests": {
+  "05_deterministic_enrichment": {
+   "candidate_params_det": {
+    "path": "build/tables/candidate_params_det.parquet",
+    "rows": 70592,
+    "sha256": "43b8f9cb9aa9795ce49e91bd6b2ec730b6e1e5dea7ba9ebd8cf29bfe3fc971ab"
+   },
+   "edges_enriched": {
+    "path": "build/tables/edges_enriched.parquet",
+    "rows": 105495,
+    "sha256": "62be0ec5020854cf88bb11de12504ebef80f2f320b540b57ec02ef7c10bdd44d"
+   },
+   "extractor_audit_tax": {
+    "path": "reports/extractor_audit_tax.md",
+    "sha256": "5c7595ef6cd10bd889ac8b48aafec6762fe4a17a8466aecf520270b3bc79883d"
+   },
+   "extractor_disagreements": {
+    "path": "build/tables/extractor_disagreements.parquet",
+    "rows": 5976,
+    "sha256": "240f201c77c5eb4928e13617c4d9a48471f13657c0a95a09f14c9bb4da53dad2"
+   },
+   "friction_signals": {
+    "path": "build/tables/friction_signals.parquet",
+    "rows": 6473,
+    "sha256": "2e4e83683c5a5fc59859768b9832c2c6e1469561ec2ffabf45297f2aa1d70905"
+   },
+   "symbol_table": {
+    "path": "build/tables/symbol_table.parquet",
+    "rows": 4008,
+    "sha256": "fa36ff3f46fcb67fc5a4bce6ea1dea797dda3c2f7fbe65bbe81fa19b10315cf5"
+   },
+   "unresolved_refs": {
+    "path": "build/tables/unresolved_refs.parquet",
+    "rows": 736,
+    "sha256": "b13fe0660185d27bd8da8cca32adb91a3a066c3a0b41837165cea2b8a214595f"
+   }
+  }
+ }
+}

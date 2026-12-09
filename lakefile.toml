@@ -1,0 +1,7 @@
+name = "MxLaw"
+version = "0.1.0"
+defaultTargets = ["MxLaw"]
+
+[[lean_lib]]
+name = "MxLaw"
+globs = ["MxLaw", "MxLaw.Basic", "MxLaw.Gen.+"]
