@@ -4,16 +4,16 @@
 >
 > **Visual showcase (Spanish):** [https://coystan.github.io/lean-mexican-law/](https://coystan.github.io/lean-mexican-law/) (built from [docs/index.html](docs/index.html))
 
-A machine-checked **Level-1 structural index of 587 Mexican laws and state codes** (including per-fracción repeal checking across 9,022 fraction citations and a Level-1.5 abolished-organs audit) paired with **six Level-2/3 formal statutory proof modules** — Mexico's **2027 workweek reform**, the **2026 ISR tariff & Subsidio al Empleo tax cliff**, **2026 real net payroll (ISR + IMSS)**, **RESICO cliffs & 2027 `$5M` cap**, **CPEUM Art. 54 congressional seat caps**, and the **Federal Tax Code's infraction–sanction map** — plus **115 official-source-verified live statutory defects** and a zero-dependency interactive editorial page ([docs/index.html](docs/index.html)).
+A machine-checked **Level-1 structural index of 587 Mexican laws and state codes** (including per-fracción repeal checking across 9,022 fraction citations and a Level-1.5 abolished-organs audit) paired with **eight Level-2/3 formal statutory proof modules** — Mexico's **2027 workweek reform**, the **2026 ISR tariff & Subsidio al Empleo tax cliff**, **2026 real net payroll (ISR + IMSS)**, **RESICO cliffs & 2027 `$5M` cap**, **2026 Aguinaldo UMA drift, Vacaciones Dignas & PTU cap**, **LFT severance (`prima de antigüedad` 15-year cliff, ZLFN border-zone tax crossover & 12-month back-pay cap)**, **CPEUM Art. 54 congressional seat caps**, and the **Federal Tax Code's infraction–sanction map** — plus **127 official-source-verified live statutory defects** and a zero-dependency interactive editorial page ([docs/index.html](docs/index.html)).
 
 - **587 texts**: 462 federal laws, codes and regulations + 125 state codes
 - **208,151 articles**, **18,076 transitorios**, **188,039 fracciones** (with **1,737 individually repealed fracciones** tracked), **27,749 incisos**
 - **50,141 article citations** + **9,022 fracción-level checks** verified by the **Lean 4.36.0 kernel** (core Lean only, no Mathlib, zero `sorry`, zero `native_decide`)
-- **594 Lean modules** (`MxLaw.Basic`, `MxLaw.Jornada2027`, `MxLaw.IsrTarifas`, `MxLaw.ImssNomina2026`, `MxLaw.Resico`, `MxLaw.Art54Pluris`, `MxLaw.CffArt81_82`, and 587 per-law modules)
+- **596 Lean modules** (`MxLaw.Basic`, `MxLaw.Jornada2027`, `MxLaw.IsrTarifas`, `MxLaw.ImssNomina2026`, `MxLaw.Resico`, `MxLaw.AguinaldoPtu2026`, `MxLaw.LiquidacionLft`, `MxLaw.Art54Pluris`, `MxLaw.CffArt81_82`, and 587 per-law modules)
 
 ---
 
-## 1. Confirmed Live Statutory Defects (115 across 25 families)
+## 1. Confirmed Live Statutory Defects (127 across 37 families)
 
 Every row below was flagged by the structural/Lean pipeline, triaged, and checked against official gazette dates and current texts ([faults/confirmed_defects.csv](faults/confirmed_defects.csv), [reviews/official_verifications.json](reviews/official_verifications.json)).
 
@@ -48,10 +48,11 @@ Every row below was flagged by the structural/Lean pipeline, triaged, and checke
 | **State (Penal)** | **Colima Código Penal** Art. 119 | Repealed target | Reformed 2025-09-13, yet still lists *"calumnia tipificado en el artículo 222"* (repealed P.O. 2018-09-29). |
 | **8 States (Civil)** | **Chiapas, Chihuahua, Colima, Guanajuato, Guerrero, Nayarit, Nuevo León & Tamaulipas Civil Codes** (9 arts., *v2*) | Repealed fracciones | Marriage-nullity standing articles still cite repealed marriage-impediment fractions removed between 2007 and 2022. |
 | **State (Civil)** | **Puebla Código Civil** Arts. 415, 717, 718 (3 refs, *v2*) | Missing fracciones | Art. 415 cites Art. 298 fr. XI (Art. 298 covers *concubinato* and ends at IV; marriage impediments are in Art. 299); Arts. 717–718 cite Art. 31 fr. IX (ends at VIII). |
+| **State (Civil / Fiscal)** | **Oaxaca CC** Art. 102, **Jalisco CC** Art. 653-Sexies, **Sonora CF** Art. 173, **Tabasco CF** Art. 50-Bis, **Zacatecas CF** Art. 271 & 7 more state codes (*v4*) | Repealed / missing fracciones | Includes Dec 2025–Oct 2026 editions: Oaxaca CC Art. 102 cites Art. 100 fr. III repealed P.O. 2025-12-13; Jalisco CC Art. 653-Sexies cites nonexistent Art. 648 fr. III; Tabasco CF Art. 50-Bis cites Art. 42 fr. IX (ends at VIII); Zacatecas CF Art. 271 cites Art. 272 fr. III where the statute was published as duplicate `"II (SIC)."` |
 | **State (Civil)** | **Sonora Código Civil** (32 live refs across 16 arts.) | Repealed targets | Systematic omission: *Código de Familia* (Ley No. 261, B.O. 2009-10-15) repealed family-law articles without updating surviving Civil Code cross-references. |
 | **State (Civil)** | **Hidalgo Código Civil** (19 live refs across 14 arts.) | Repealed targets | Systematic omission since *Código Familiar* (P.O. 1983-11-08) left 19 live internal references pointing to repealed family-law articles. |
 
-**Honest non-defects logged during verification (12 rows):** We also record candidates that turned out *not* to be statutory bugs — e.g. `campeche-codigo-penal` Art. 219 Quáter (`corpus_gap`: exists in Decreto 53, P.O. 2019-06-10, but a stray period in `"Artículo. 219 Quáter.-"` prevented article splitting), `ley-de-coordinacion-fiscal` Art. 25 (`corpus_gap`), and 10 cross-law citations misattributed to the citing law (`extractor_error`). Likewise, multi-apartado articles where a fraction marker is repealed in one *apartado* but live in another (such as CDMX Penal Code Art. 224 fr. III) are explicitly excluded from `repealed_fractions` to avoid false positives.
+**Honest non-defects logged during verification (13 rows):** We also record candidates that turned out *not* to be statutory bugs — e.g. `campeche-codigo-penal` Art. 219 Quáter (`corpus_gap`: exists in Decreto 53, P.O. 2019-06-10, but a stray period in `"Artículo. 219 Quáter.-"` prevented article splitting), `ley-de-coordinacion-fiscal` Art. 25 (`corpus_gap`), `sinaloa-codigo-civil` Art. 625 (`corpus_gap`: pinned 1975 edition superseded by Sinaloa's 2013 *Código Familiar*), and 10 cross-law citations misattributed to the citing law (`extractor_error`). Likewise, multi-apartado articles where a fraction marker is repealed in one *apartado* but live in another (such as CDMX Penal Code Art. 224 fr. III) are explicitly excluded from `repealed_fractions` to avoid false positives.
 
 **Complementary UMA desindexación scan:** A read-only structural scan across the same 587 texts ([reviews/uma_desindexacion_audit.json](reviews/uma_desindexacion_audit.json)) found **498 active articles across 134 laws** (92 federal, 42 state codes) that still index amounts or fines to *veces/días de salario mínimo* ten years after the 2016 constitutional UMA reform (DOF 2016-01-27).
 
@@ -61,7 +62,7 @@ Every row below was flagged by the structural/Lean pipeline, triaged, and checke
 
 ## 2. Level-2 & Level-3 Formal Statutory Proofs (Where Lean Goes Beyond Python)
 
-Unlike finite table checks, these six standalone modules prove **universally quantified (`∀`) theorems** and **constructive counterexamples** directly over pinned statutory rules, with zero `sorry`, zero `native_decide`, and standard Lean axioms only.
+Unlike finite table checks, these eight standalone modules prove **universally quantified (`∀`) theorems** and **constructive counterexamples** directly over pinned statutory rules, with zero `sorry`, zero `native_decide`, and standard Lean axioms only.
 
 ### A. 2026–2030 Workweek Transition (`MxLaw/Jornada2027.lean`)
 Formalizes CPEUM Art. 123-A IV & XI (DOF `2026-03-03`, código `5781417`) and the LFT reform to Arts. 58–68 and transitorios Segundo, Cuarto, Quinto & Séptimo (DOF `2026-05-01`, código `5786537`), taking effect **1 January 2027**, in exact half-hour natural arithmetic (`HalfHours := Nat`).
@@ -100,7 +101,24 @@ Key machine-checked theorems (14 total):
 - `resico_lumpiness_penalty`: identical `$240,000` annual revenue incurs `2.5×` more monthly provisional ISR (`$6,000` vs `$2,400`) when billed in one lumpy month vs. evenly.
 - `resico_vs_art152_low_expense_advantage`, `resico_vs_art152_high_expense_crossover` & `resico_2027_cap_expansion_savings`: at 20% expenses, RESICO saves **`$729,743.11`** (at `$3.5M`) and **`$1,100,243.11`** (at `$5.0M`, unlocked in 2027); at 90% expenses, regular Art. 152 beats RESICO by **`$35,400.10`** / **`$39,226.14`**.
 
-### E. CPEUM Art. 54 Congressional Seat Caps (`MxLaw/Art54Pluris.lean`)
+### E. 2026 Aguinaldo UMA Drift, Vacaciones Dignas & PTU Cap (`MxLaw/AguinaldoPtu2026.lean`)
+Formalizes **LFT Arts. 76, 80, 87 & 127 fr. VIII** alongside **LISR Art. 93 fr. XIV** (`30 UMAs` aguinaldo exemption, `15 UMAs` prima vacacional / PTU exemption) vs. the un-updated literal text (`salario mínimo general`) ten years after the 2016 constitutional UMA reform (DOF `2016-01-27`).
+
+Key machine-checked theorems (7 total):
+- `uma_drift_aguinaldo_2026` & `aguinaldo_taxable_for_all_above_smg`: **`∀ w ≥ $234.63/day`**, even the statutory minimum 15-day *aguinaldo* now exceeds the `30-UMA` (`$3,519.30`) exemption — leaving **`$1,206.30`** taxable on the 2026 General minimum wage (`$4,725.60`) and **`$3,093.75`** taxable on the Border-Zone (ZLFN) minimum wage (`$6,613.05`), whereas `30 UMAs` covers only ~11.17 days General and ~7.98 days ZLFN. *(Caveat: LISR Art. 96 ¶1 separately forbids employer ISR withholding when a worker receives solely one general minimum wage in the month; the theorem measures the Art. 93 fr. XIV taxable base.)*
+- `vacaciones_dignas_schedule_and_monotone` & `prima_vacacional_uma_threshold`: proves the exact *Vacaciones Dignas* schedule (`12→20` days yrs 1–5, `+2` every 5 yrs) and universal monotonicity, plus that by Year 5 the minimum 25% *prima vacacional* exceeds `15 UMAs` (`$1,759.65`) for every daily wage **`≥ $351.94/day`** (`1.12×` SMG).
+- `ptu_cap_bounds_and_favorability`, `ptu_new_hire_vs_senior_divergence` & `ptu_cap_monotone_in_history`: proves LFT Art. 127 fr. VIII's `max(3 months salary, 3-yr avg PTU)` cap is always worker-favorable relative to 3 months' salary, yet creates a **`$25,000` divergence** (`$60,000` vs `$85,000`) between a new hire and a senior colleague earning the same `$20,000/mo` salary on an identical `$90,000` uncapped share.
+
+### F. LFT Severance, 15-Year Resignation Cliff & Border-Zone Tax Crossover (`MxLaw/LiquidacionLft.lean`)
+Formalizes **LFT Arts. 48, 50, 162 & 486** (*prima de antigüedad*, 12-month `salarios caídos` cap + 2% monthly interest on a 15-month base) alongside **LISR Art. 93 fr. XIII** (`90 UMAs/yr` severance exemption).
+
+Key machine-checked theorems (6 total):
+- `voluntary_resignation_15yr_cliff_general` & `_zlfn`: **`∀ w`**, resigning voluntarily at **14 years** yields **`$0`** *prima de antigüedad*, while working to **15 years** unlocks **all 15 years at once** — jumping to **`$113,414.40`** (General, capped at `2×SMG`) or **`$158,713.20`** (ZLFN) on a single threshold day.
+- `prima_antiguedad_general_exempt_vs_zlfn_taxable`: **Border-Zone (ZLFN) Tax Crossover** — in the rest of Mexico, capped *prima de antigüedad* (`12 × 2 × $315.04 = $7,560.96/yr`) is **`∀ w y`** always 100% exempt under `90 UMAs` (`$10,557.90/yr`); in the **ZLFN**, capped *prima de antigüedad* (`12 × 2 × $440.87 = $10,580.88/yr`) **provably exceeds `90 UMAs` by `$22.98/yr`** for every worker earning `≥ 2×ZLFN`!
+- `art48_backpay_cap_vs_uncapped`: proves exact equality up to 12 months, strict sub-linearity beyond 12 months for all salaries `≥ $1`, and a **`-$126,000` (`-35%`) reduction** (`$234,000` vs `$360,000`) on a 24-month lawsuit at `$15,000/mo`.
+- `severance_uma_erosion_2026`: applying `90 UMAs` (`$10,557.90/yr`) instead of literal `90 × SMG` reduces tax-exempt severance by **`$17,795.70/yr`** (General) and **`$29,120.40/yr`** (ZLFN).
+
+### G. CPEUM Art. 54 Congressional Seat Caps (`MxLaw/Art54Pluris.lean`)
 A strictly neutral, non-partisan formalization of the arithmetic constraints in **CPEUM Art. 54 frs. I–VI** (500-seat Cámara de Diputados: 300 MR + 200 RP, 3% threshold, 300-seat per-party cap, +8% overrepresentation ceiling, MR-victories exception). Takes no legal or political position on which reading of fraction V controls.
 
 Key machine-checked theorems (8 total):
@@ -110,7 +128,7 @@ Key machine-checked theorems (8 total):
 - `threshold_amplifies_share` & `coalition_bonus_scales_with_party_count`: removing sub-3% parties strictly raises surviving shares, and the `+8%` margin scales linearly (`40 × k` seats) with the number `k` of distinct party registrations.
 - `coalition_vs_party_supermajority_divergence`: constructive 500-seat witness (`54%` combined coalition vote across 3 registered parties) where every party satisfies the individual 300-seat and `+8%` limits and the bloc reaches **334 seats** (2/3 supermajority), whereas applying `+8%` to the coalition as a single unit caps it at **310 seats** (`24`-seat divergence).
 
-### F. Federal Tax Code Infraction–Sanction Map (`MxLaw/CffArt81_82.lean`)
+### H. Federal Tax Code Infraction–Sanction Map (`MxLaw/CffArt81_82.lean`)
 Formalizes all 46 fractions of CFF Art. 81 (40 active, 6 repealed) and all 59 live fine brackets of CFF Art. 82 (SCJN `reformaId 127`, RMF 2026 Anexo 5).
 
 Key machine-checked theorems (8 total):
@@ -128,8 +146,8 @@ Key machine-checked theorems (8 total):
 | --- | --- | --- | --- | --- |
 | Unresolved article citations | 442 | 7 | [faults/unresolved.csv](faults/unresolved.csv) | `scan_eq` + `unresolved_absent` + `absent_of_scanDups` |
 | Citations to repealed articles | 561 | 81 | [faults/repealed_targets.csv](faults/repealed_targets.csv) | `scan_eq` (`repealed` in single pass) |
-| Citations to repealed fracciones *(of 9,022 checked)* | 40 | 19 | [faults/repealed_fracciones.csv](faults/repealed_fracciones.csv) | `scan_eq` (`repealedFracs` against `Unit.repealedFracciones`) |
-| Missing fracciones *(of 9,022 checked)* | 71 | 6 | [faults/missing_fracciones.csv](faults/missing_fracciones.csv) | `scan_eq` (`missingFracs` against active `Unit.fracciones`) |
+| Citations to repealed fracciones *(of 9,022 checked)* | 40 | 26 | [faults/repealed_fracciones.csv](faults/repealed_fracciones.csv) | `scan_eq` (`repealedFracs` against `Unit.repealedFracciones`) |
+| Missing fracciones *(of 9,022 checked)* | 71 | 11 | [faults/missing_fracciones.csv](faults/missing_fracciones.csv) | `scan_eq` (`missingFracs` against active `Unit.fracciones`) |
 | Duplicate article numbers | 45 | — | [faults/duplicate_keys.csv](faults/duplicate_keys.csv) | `dups_complete_eq` (`duplicates_complete`) + `duplicates_sound` (`isDuplicate_sound`) |
 
 ### Kernel Engineering: 4.4× Lower Peak RAM + Completeness Proofs
@@ -167,14 +185,14 @@ AI verdicts live in `reviews/ai_review_*.csv`; rows remain `unverified` until ch
 # Regenerate all 587 L1 modules, faults/*.csv and summary.json (stdlib only, deterministic)
 python3 tools/generate.py
 
-# Build all 594 Lean 4.36.0 modules (size-tiered for laptop RAM)
+# Build all 596 Lean 4.36.0 modules (size-tiered for laptop RAM)
 ./tools/build_all.sh
 
 # Rebuild the zero-dependency Spanish showcase page (docs/index.html, GitHub Pages ready)
 python3 tools/build_site.py
 ```
 
-**Measured build:** All **594 modules** (`Build completed successfully`) compile cleanly on Lean 4.36.0 with zero errors, zero warnings, zero `sorry`, and zero `native_decide` (full cold 592-module build: **54 min 20 s** / `3,260 s` in ultra-low-RAM mode `./tools/build_all.sh 1 1 2`; incremental addition of `MxLaw.Resico` + `MxLaw.ImssNomina2026` + root `MxLaw`: < 5 s; largest single module `L_puebla_codigo_civil`: 1.65 GB peak RSS / 35.7 s).
+**Measured build:** All **596 modules** (`Build completed successfully`, `1196 jobs`) compile cleanly on Lean 4.36.0 with zero errors, zero warnings, zero `sorry`, and zero `native_decide` (full cold 592-module build: **54 min 20 s** / `3,260 s` in ultra-low-RAM mode `./tools/build_all.sh 1 1 2`; incremental addition of `MxLaw.AguinaldoPtu2026` + `MxLaw.LiquidacionLft` + root `MxLaw`: **6.8 s**; largest single module `L_puebla_codigo_civil`: 1.65 GB peak RSS / 35.7 s).
 
 **Mutation tests (verified non-vacuous):** Dropping a repealed fracción (`mut_a` on `L_cpeum`: Art. 79 → Art. 95 fr. II), altering a repealed article (`mut_b`), claiming an existing key is absent (`mut_c`), altering a missing fracción (`mut_d` on `RISAT` Art. 31 → Art. 12 fr. XLV), or faking a duplicate article (`mut_e`) are all rejected by Lean's `decide +kernel`.
 

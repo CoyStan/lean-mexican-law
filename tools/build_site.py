@@ -1,7 +1,7 @@
 # Deterministically builds docs/index.html (GitHub Pages ready): a Spanish, reader-first page of
 # confirmed findings and formal proofs from Mexican Law in Lean 4. Stdlib only, zero mock data.
 # Every number on the page comes from summary.json, data/laws.csv, reviews/official_verifications.json,
-# reviews/zombie_organs_audit.json or the six formal Lean modules; a changed field or count crashes
+# reviews/zombie_organs_audit.json or the eight formal Lean modules; a changed field or count crashes
 # the build instead of drifting.
 import csv
 import html
@@ -54,6 +54,18 @@ EDITORIAL_ORDER = [
     "colima_cp_119_stale_calumnia",
     "state_cc_marriage_nullity_repealed_fracs",
     "puebla_cc_missing_frac_off_by_one",
+    "oaxaca_cc_art102_repealed_100_iii",
+    "jalisco_cc_art653sexies_missing_648_iii",
+    "tabasco_cf_art50bis_missing_42_ix",
+    "zacatecas_cf_art271_missing_272_iii",
+    "sonora_cf_art173_missing_194_iii",
+    "cdmx_cpc_art59_repealed_62_iv",
+    "colima_cpc_art441_repealed_429_viii",
+    "durango_cc_art323_repealed_262_ii",
+    "queretaro_cc_art405_repealed_386_iii",
+    "tabasco_cpc_art30_repealed_81_v",
+    "tlaxcala_cpc_art565_repealed_554_ii",
+    "nayarit_cpc_art352_missing_68_viii",
     "rlisr_stale_lisr",
     "rliva_stale_liva_5e",
     "rlan_stale_lan_27",
@@ -74,9 +86,13 @@ FAULT_GROUP = {
     "missing_fracciones": "missing",
 }
 NUMBER_WORD = {2: "Dos", 8: "Ocho"}
+MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+# the twelve single-reference state families confirmed for this edition
+V4_FAMILIES = EDITORIAL_ORDER[16:28]
 
 # {n} = confirmed references in the family ({n_word} spelled out), {units} = distinct citing articles, {states} and
 # {y0}/{y1} = jurisdictions and first/last repeal year of a multi-state family (all computed).
+# {date}/{month_year}/{year} = the single official date of a family (repeal, or the consolidated text checked).
 # "quote_law" picks which law's citing quote the card shows when the first entry is not the clearest.
 EDITORIAL_COPY = {
     "cpeum_art79_repealed_95_ii": {
@@ -149,6 +165,90 @@ EDITORIAL_COPY = {
         "takeaway": "El artículo 415 remite a la fracción XI del artículo 298, que regula el concubinato y solo tiene cuatro fracciones. Los artículos 717 y 718 citan la fracción IX del artículo 31, que termina en la VIII.",
         "where": "Código Civil para el Estado Libre y Soberano de Puebla, arts. 415, 717 y 718",
         "reality": "El art. 298 tiene cuatro fracciones y el art. 31, ocho. Los impedimentos para el matrimonio están en el art. 299.",
+    },
+    "oaxaca_cc_art102_repealed_100_iii": {
+        "tag": "Fracción derogada",
+        "headline": "El Código Civil de Oaxaca pide ratificar a los testigos de una fracción derogada en {month_year}",
+        "takeaway": "El artículo 102 regula la ratificación de las declaraciones de los testigos previstos en la fracción III del artículo 100. Esa fracción se derogó el {date} y la remisión sigue en el texto vigente.",
+        "where": "Código Civil para el Estado de Oaxaca, art. 102",
+        "reality": "Fracción III del art. 100 derogada en el Periódico Oficial del {date}.",
+    },
+    "jalisco_cc_art653sexies_missing_648_iii": {
+        "tag": "Fracción inexistente",
+        "headline": "El Código Civil de Jalisco regula la autotutela con una fracción III que su artículo 648 no tiene",
+        "takeaway": "El artículo 653-Sexies impone obligaciones al tutor de la fracción III del artículo 648. Ese artículo solo tiene las fracciones I y II, y la autotutela está en la I.",
+        "where": "Código Civil del Estado de Jalisco, art. 653-Sexies",
+        "reality": "El art. 648 solo contiene las fracciones I y II en el texto consolidado al {date}.",
+    },
+    "tabasco_cf_art50bis_missing_42_ix": {
+        "tag": "Fracción inexistente",
+        "headline": "El Código Fiscal de Tabasco remite a una fracción IX que su artículo 42 no tiene",
+        "takeaway": "El artículo 50-Bis habla de las facultades de comprobación de la fracción IX del artículo 42. El artículo 42 de Tabasco termina en la fracción VIII; la fracción IX existe en el artículo 42 del Código Fiscal de la Federación.",
+        "where": "Código Fiscal del Estado de Tabasco, art. 50-Bis",
+        "reality": "El art. 42 va de la fracción I a la VIII en el texto consolidado al {date}.",
+    },
+    "zacatecas_cf_art271_missing_272_iii": {
+        "tag": "Fracción inexistente",
+        "headline": "El Código Fiscal de Zacatecas cita una fracción III que se publicó como «II (SIC)»",
+        "takeaway": "El artículo 271 remite al acta de la fracción III del artículo 272. Ese artículo se publicó con las fracciones I, II y una segunda «II (SIC)» en el lugar de la III.",
+        "where": "Código Fiscal del Estado de Zacatecas y sus Municipios, art. 271",
+        "reality": "El art. 272 enumera «I», «II» y «II (SIC)» en el texto consolidado al {date}.",
+    },
+    "sonora_cf_art173_missing_194_iii": {
+        "tag": "Fracción inexistente",
+        "headline": "El Código Fiscal de Sonora fija un plazo conforme a una fracción III que no existe",
+        "takeaway": "El artículo 173 remite al plazo para proponer comprador de la fracción III del artículo 194. Ese artículo solo tiene las fracciones I y II, y la propuesta de comprador está en la I.",
+        "where": "Código Fiscal del Estado de Sonora, art. 173",
+        "reality": "El art. 194 solo contiene las fracciones I y II en el texto consolidado al {date}.",
+    },
+    "cdmx_cpc_art59_repealed_62_iv": {
+        "tag": "Fracción derogada",
+        "headline": "El código procesal civil de la Ciudad de México corrige a testigos y peritos conforme a una fracción derogada en {year}",
+        "takeaway": "El artículo 59 ordena corregir a testigos y peritos en los términos de la fracción IV del artículo 62. Esa fracción se derogó en {month_year}.",
+        "where": "Código de Procedimientos Civiles para el Distrito Federal, art. 59",
+        "reality": "Fracción IV del art. 62 derogada en la Gaceta Oficial del {date}.",
+    },
+    "colima_cpc_art441_repealed_429_viii": {
+        "tag": "Fracción derogada",
+        "headline": "El código procesal civil de Colima declara inapelables las resoluciones de una fracción derogada en {year}",
+        "takeaway": "El artículo 441 declara inapelables las resoluciones dictadas en los casos de la fracción VIII del artículo 429. Esa fracción se derogó en {month_year}.",
+        "where": "Código de Procedimientos Civiles para el Estado de Colima, art. 441",
+        "reality": "Fracción VIII del art. 429 derogada en el Periódico Oficial del {date}.",
+    },
+    "durango_cc_art323_repealed_262_ii": {
+        "tag": "Fracción derogada",
+        "headline": "El Código Civil de Durango conserva una excepción ligada a una causal de divorcio derogada en {year}",
+        "takeaway": "El artículo 323 mantiene una excepción para los efectos de la fracción II del artículo 262, que enumeraba causales de divorcio. Esa fracción se derogó en {month_year}.",
+        "where": "Código Civil del Estado de Durango, art. 323",
+        "reality": "Fracción II del art. 262 derogada en el Periódico Oficial del {date}.",
+    },
+    "queretaro_cc_art405_repealed_386_iii": {
+        "tag": "Fracción derogada",
+        "headline": "El Código Civil de Querétaro remite a un supuesto de adopción derogado en {year}",
+        "takeaway": "El artículo 405 remite a las fracciones II y III del artículo 386, sobre el consentimiento para la adopción. La fracción III se derogó en {month_year}.",
+        "where": "Código Civil del Estado de Querétaro, art. 405",
+        "reality": "Fracción III del art. 386 derogada en el Periódico Oficial del {date}.",
+    },
+    "tabasco_cpc_art30_repealed_81_v": {
+        "tag": "Fracción derogada",
+        "headline": "El código procesal civil de Tabasco ordena proceder conforme a una fracción derogada en {year}",
+        "takeaway": "El artículo 30 ordena proceder en la forma que indica la fracción V del artículo 81. Esa fracción se derogó en {month_year}.",
+        "where": "Código de Procedimientos Civiles para el Estado de Tabasco, art. 30",
+        "reality": "Fracción V del art. 81 derogada en el Periódico Oficial del {date}.",
+    },
+    "tlaxcala_cpc_art565_repealed_554_ii": {
+        "tag": "Fracción derogada",
+        "headline": "El código procesal civil de Tlaxcala fija plazos para un supuesto derogado en {year}",
+        "takeaway": "El artículo 565 ordena al tribunal fijar el término en el caso de la fracción II del artículo 554. La Ley Orgánica del Poder Judicial del estado derogó esa fracción en {month_year}.",
+        "where": "Código de Procedimientos Civiles para el Estado Libre y Soberano de Tlaxcala, art. 565",
+        "reality": "Fracción II del art. 554 derogada por un transitorio de la Ley Orgánica del Poder Judicial, Periódico Oficial del {date}.",
+    },
+    "nayarit_cpc_art352_missing_68_viii": {
+        "tag": "Fracción inexistente",
+        "headline": "El código procesal civil de Nayarit condiciona los lanzamientos a una fracción VIII que no existe",
+        "takeaway": "El artículo 352 regula el lanzamiento en las sentencias de la fracción VIII del artículo 68. Ese artículo termina en la fracción IV.",
+        "where": "Código de Procedimientos Civiles para el Estado de Nayarit, art. 352",
+        "reality": "El art. 68 va de la fracción I a la IV en el texto consolidado al {date}.",
     },
     "lgdnna_nonexistent_art_157": {
         "tag": "Artículo inexistente",
@@ -251,7 +351,7 @@ EDITORIAL_COPY = {
 }
 
 # ---------------------------------------------------------------------------------------------
-# Hallazgo 6: CFF arts. 81-82, parsed from the Lean module that proves the orphan sanctions
+# Hallazgo 8: CFF arts. 81-82, parsed from the Lean module that proves the orphan sanctions
 # (MxLaw/CffArt81_82.lean: art81Fractions, art82Brackets, exact_orphan_sanctions)
 # ---------------------------------------------------------------------------------------------
 
@@ -911,7 +1011,7 @@ for period, (x0, x1, xstep, y0, y1, ystep) in RESICO_WINDOWS.items():
 RESICO_DEFAULT = "annual"
 
 # ---------------------------------------------------------------------------------------------
-# Hallazgo 5: CPEUM art. 54 fr. V, parsed from MxLaw/Art54Pluris.lean
+# Hallazgo 7: CPEUM art. 54 fr. V, parsed from MxLaw/Art54Pluris.lean
 # (coalition_per_party_supermajority, coalition_per_coalition_cap,
 # coalition_vs_party_supermajority_divergence, coalition_bonus_scales_with_party_count)
 # ---------------------------------------------------------------------------------------------
@@ -960,16 +1060,373 @@ for statement in ("/ 1000 = 310", "- 310 ≥ 24", "40 * 3 = 120", "≥ supermajo
 assert margin_seats * len(coalition) == 120
 
 # ---------------------------------------------------------------------------------------------
+# Hallazgo 5: aguinaldo, prima vacacional and PTU 2026, parsed from MxLaw/AguinaldoPtu2026.lean
+# (uma_drift_aguinaldo_2026, aguinaldo_taxable_for_all_above_smg, prima_vacacional_uma_threshold,
+# ptu_new_hire_vs_senior_divergence, ptu_cap_monotone_in_history). The model mirrors the Lean
+# definitions in integer centavos and must reproduce every value the kernel proved.
+# ---------------------------------------------------------------------------------------------
+
+agui_src = (root / "MxLaw/AguinaldoPtu2026.lean").read_text("utf8")
+uma, smg, smg_zlfn = (lean_nat(agui_src, name) for name in ("uma2026", "smgGeneral2026", "smgZlfn2026"))
+assert (uma, smg, smg_zlfn) == (11731, 31504, 44087), (uma, smg, smg_zlfn)
+for definition in (
+    "def aguinaldoExemptUma : Centavos := 30 * uma2026",
+    "def aguinaldoExemptLiteralGeneral : Centavos := 30 * smgGeneral2026",
+    "def aguinaldoExemptLiteralZlfn : Centavos := 30 * smgZlfn2026",
+    "def ptuPrimaExemptUma : Centavos := 15 * uma2026",
+    "def minAguinaldo (dailyWage : Centavos) : Centavos := 15 * dailyWage",
+    "def taxablePart (amount exempt : Centavos) : Centavos := amount - exempt",
+    "def minPrimaVacacional (dailyWage : Centavos) (years : Nat) : Centavos :=\n  (dailyWage * vacationDays years) / 4",
+    "def threeMonthsSalary (monthlySalary : Centavos) : Centavos := 3 * monthlySalary",
+    "def avg3Years (p1 p2 p3 : Centavos) : Centavos := (p1 + p2 + p3) / 3",
+    "  max (threeMonthsSalary monthlySalary) (avg3Years p1 p2 p3)",
+    "  min uncapped (ptuCap monthlySalary p1 p2 p3)",
+    "vacationDays 1 = 12", "vacationDays 5 = 20",
+    "LISR Art. 96 ¶1 prohibits monthly ISR *withholding*", "INEGI UMA 2026", "CONASAMI SMG 2026",
+    "theorem aguinaldo_taxable_for_all_above_smg", "theorem prima_vacacional_uma_threshold",
+    "theorem ptu_new_hire_vs_senior_divergence", "theorem ptu_cap_monotone_in_history",
+):
+    assert definition in agui_src, definition
+AGUI_DAYS, AGUI_EXEMPT_UNITS, PRIMA_EXEMPT_UNITS = 15, 30, 15
+agui_exempt = AGUI_EXEMPT_UNITS * uma
+prima_exempt = PRIMA_EXEMPT_UNITS * uma
+VACATION_DAYS = {1: 12, 5: 20}
+
+
+def taxable_part(amount, exempt):
+    # Nat subtraction saturates at zero
+    return max(amount - exempt, 0)
+
+
+def min_prima_vacacional(wage, year):
+    return wage * VACATION_DAYS[year] // 4
+
+
+agui = {}
+for zone, lean_wage, lean_literal, wage in (
+    ("general", "smgGeneral2026", "aguinaldoExemptLiteralGeneral", smg),
+    ("zlfn", "smgZlfn2026", "aguinaldoExemptLiteralZlfn", smg_zlfn),
+):
+    amount, literal = AGUI_DAYS * wage, AGUI_EXEMPT_UNITS * wage
+    days_covered = agui_exempt // wage
+    for statement in (
+        f"minAguinaldo {lean_wage} = {amount}",
+        f"{lean_literal} = {literal}",
+        f"taxablePart (minAguinaldo {lean_wage}) aguinaldoExemptUma = {taxable_part(amount, agui_exempt)}",
+        f"taxablePart (minAguinaldo {lean_wage}) {lean_literal} = {taxable_part(amount, literal)}",
+        f"({days_covered} * {lean_wage} < aguinaldoExemptUma ∧ aguinaldoExemptUma < {days_covered + 1} * {lean_wage})",
+    ):
+        assert has_statement(agui_src, statement), statement
+    agui[zone] = {"wage": wage, "amount": amount, "literal": literal, "taxable": taxable_part(amount, agui_exempt), "days": days_covered}
+assert has_statement(agui_src, f"aguinaldoExemptUma = {agui_exempt}") and has_statement(agui_src, f"ptuPrimaExemptUma = {prima_exempt}")
+assert [money(v) for v in (uma, smg, smg_zlfn, agui_exempt, prima_exempt)] == ["$117.31", "$315.04", "$440.87", "$3,519.30", "$1,759.65"]
+assert [money(agui[z][k]) for z in ("general", "zlfn") for k in ("amount", "taxable", "literal")] == [
+    "$4,725.60", "$1,206.30", "$9,451.20", "$6,613.05", "$3,093.75", "$13,226.10"]
+assert (agui["general"]["days"], agui["zlfn"]["days"]) == (11, 7)
+# 30 UMA measured in days of the general minimum wage, to one decimal
+agui_days_tenths = (10 * agui_exempt + smg // 2) // smg
+assert agui_days_tenths == 112
+AGUI_DAYS_GENERAL = f"{agui_days_tenths // 10}.{agui_days_tenths % 10}"
+
+# universally quantified thresholds: the first daily wage with a taxable base, re-checked against the model
+agui_floor = 23463
+assert f"{agui_floor} ≤ w → 0 < taxablePart (minAguinaldo w) aguinaldoExemptUma" in agui_src
+assert taxable_part(AGUI_DAYS * (agui_floor - 1), agui_exempt) == 0 < taxable_part(AGUI_DAYS * agui_floor, agui_exempt)
+assert f"smgGeneral2026 ≤ w → {agui['general']['taxable']} ≤ taxablePart (minAguinaldo w) aguinaldoExemptUma" in agui_src
+assert agui_floor < smg
+prima_floor = {1: 58656, 5: 35194}
+for year, floor in prima_floor.items():
+    assert f"{floor} ≤ w → 0 < taxablePart (minPrimaVacacional w {year}) ptuPrimaExemptUma" in agui_src, year
+    assert taxable_part(min_prima_vacacional(floor - 1, year), prima_exempt) == 0 < taxable_part(min_prima_vacacional(floor, year), prima_exempt)
+assert [money(agui_floor), money(prima_floor[1]), money(prima_floor[5])] == ["$234.63", "$586.56", "$351.94"]
+prima_ratio_cents = (100 * prima_floor[5] + smg // 2) // smg
+assert prima_ratio_cents == 112
+PRIMA_RATIO = f"{prima_ratio_cents // 100}.{prima_ratio_cents % 100:02d}"
+
+ptu_sal, ptu_uncapped, *ptu_history = map(int, re.search(
+    r"let sal : Centavos := (\d+)\n\s+let uncapped : Centavos := (\d+)\n\s+let newHirePtu := cappedPtu uncapped sal 0 0 0\n"
+    r"\s+let seniorPtu := cappedPtu uncapped sal (\d+) (\d+) (\d+)\n", agui_src).groups())
+
+
+def capped_ptu(uncapped, salary, history):
+    return min(uncapped, max(3 * salary, sum(history) // 3))
+
+
+ptu_new, ptu_senior = capped_ptu(ptu_uncapped, ptu_sal, [0, 0, 0]), capped_ptu(ptu_uncapped, ptu_sal, ptu_history)
+ptu_average = sum(ptu_history) // 3
+for statement in (f"newHirePtu = {ptu_new}", f"seniorPtu = {ptu_senior}", f"seniorPtu - newHirePtu = {ptu_senior - ptu_new}"):
+    assert has_statement(agui_src, statement), statement
+assert ptu_new == 3 * ptu_sal and ptu_senior == ptu_average < ptu_uncapped
+assert [pesos(v) for v in (ptu_sal, ptu_uncapped, ptu_new, ptu_senior, ptu_senior - ptu_new)] == [
+    "$20,000", "$90,000", "$60,000", "$85,000", "$25,000"]
+ptu_gap = ptu_senior - ptu_new
+
+ag_g, ag_z = agui["general"], agui["zlfn"]
+AGUI_SCALE, PTU_SCALE = 1400000, 10000000
+assert ag_z["literal"] < AGUI_SCALE and ptu_uncapped < PTU_SCALE
+
+
+def agui_row(name, z):
+    return {
+        "title": [[name, None, True], [money(z["amount"]), None, True], ["de aguinaldo mínimo, 15 días de salario mínimo", None, False]],
+        "track": z["literal"],
+        "segs": [[0, agui_exempt, "sage"], [agui_exempt, z["amount"], "rose"]],
+        "below": [[f"{money(agui_exempt)} exentos", "sage", True], [f"{money(z['taxable'])} gravados", "rose", True]],
+        "mark": {"v": z["literal"], "text": f"30 salarios mínimos: {money(z['literal'])}", "small": f"Texto literal, 30 salarios mínimos: {money(z['literal'])}"},
+    }
+
+
+agui_views = {
+    "uma": {
+        "tab": "Aguinaldo en UMA",
+        "title": "Aguinaldo mínimo de quien gana el salario mínimo, frente a la exención de 30 UMA",
+        "note": (
+            f"Pesos de 2026: UMA de {money(uma)} diarios (INEGI) y salario mínimo de {money(smg)}, o {money(smg_zlfn)} en la Zona Libre de la "
+            "Frontera Norte (CONASAMI). El artículo 96, primer párrafo, de la Ley del ISR impide retener el impuesto a quien en el mes solo "
+            "percibe un salario mínimo general; la prueba mide la base gravable del artículo 93, fracción XIV, no la retención."
+        ),
+        "callout": (
+            f"<strong>Las 30 UMA cubren {AGUI_DAYS_GENERAL} días de salario mínimo, no 30.</strong> Lean demuestra que todo salario desde "
+            f"{money(agui_floor)} diarios, menos que el salario mínimo, deja una parte del aguinaldo de ley fuera de la exención. "
+            f"En la frontera norte, las 30 UMA no alcanzan ni {ag_z['days'] + 1} días de salario."
+        ),
+        "aria": (
+            f"Dos barras. En la zona general, el aguinaldo mínimo de {money(ag_g['amount'])} tiene {money(agui_exempt)} exentos y "
+            f"{money(ag_g['taxable'])} gravados. En la frontera norte, el aguinaldo de {money(ag_z['amount'])} tiene {money(agui_exempt)} "
+            f"exentos y {money(ag_z['taxable'])} gravados. Con 30 salarios mínimos, la exención sería de {money(ag_g['literal'])} y "
+            f"{money(ag_z['literal'])}."
+        ),
+        "seed": 501,
+        "chart": {"max": AGUI_SCALE, "step": 200000, "rows": [agui_row("Zona general", ag_g), agui_row("Frontera norte", ag_z)]},
+    },
+    "ptu": {
+        "tab": "Tope de PTU",
+        "title": f"Reparto de utilidades de dos trabajadores con el mismo sueldo de {pesos(ptu_sal)} al mes",
+        "note": (
+            "Pesos. El artículo 127, fracción VIII, de la Ley Federal del Trabajo limita el reparto al monto más favorable para el "
+            "trabajador entre tres meses de salario y el promedio de la participación recibida en los últimos tres años."
+        ),
+        "callout": (
+            f"<strong>Mismo sueldo, mismas utilidades, {pesos(ptu_gap)} de diferencia.</strong> Con {pesos(ptu_sal)} al mes y una "
+            f"participación de {pesos(ptu_uncapped)} antes del tope, un trabajador recién ingresado recibe {pesos(ptu_new)}: sus tres meses "
+            f"de salario. Un compañero que promedió {pesos(ptu_average)} de utilidades en los últimos tres años recibe {pesos(ptu_senior)}. "
+            "Lean demuestra además que un mejor historial nunca reduce el reparto."
+        ),
+        "aria": (
+            f"Dos barras. El trabajador recién ingresado recibe {pesos(ptu_new)} y el trabajador con historial, {pesos(ptu_senior)}. "
+            f"A los dos les correspondían {pesos(ptu_uncapped)} antes del tope."
+        ),
+        "seed": 541,
+        "chart": {
+            "max": PTU_SCALE, "step": 2000000,
+            "mark": {"v": ptu_uncapped, "text": f"Participación sin tope: {pesos(ptu_uncapped)}", "small": f"Sin tope: {pesos(ptu_uncapped)}"},
+            "rows": [
+                {
+                    "title": [["Recién ingresado", None, True], [pesos(ptu_new), "blue", True], ["sin utilidades en años anteriores", None, False]],
+                    "track": ptu_uncapped, "segs": [[0, ptu_new, "blue"]],
+                    "below": [["Tope: tres meses de salario", None, False]],
+                    "bracket": {"a": ptu_new, "b": ptu_senior, "text": f"+{pesos(ptu_gap)} con historial", "small": f"+{pesos(ptu_gap)}"},
+                },
+                {
+                    "title": [["Con historial", None, True], [pesos(ptu_senior), "sage", True], [f"promedió {pesos(ptu_average)} en tres años", None, False]],
+                    "track": ptu_uncapped, "segs": [[0, ptu_senior, "sage"]],
+                    "below": [["Tope: promedio de los últimos tres años", None, False]],
+                },
+            ],
+        },
+    },
+}
+AGUI_DEFAULT = "uma"
+
+# ---------------------------------------------------------------------------------------------
+# Hallazgo 6: prima de antigüedad, severance exemption and back pay, parsed from MxLaw/LiquidacionLft.lean
+# (voluntary_resignation_15yr_cliff_general/_zlfn, prima_antiguedad_general_exempt_vs_zlfn_taxable,
+# art48_backpay_cap_vs_uncapped, severance_uma_erosion_2026)
+# ---------------------------------------------------------------------------------------------
+
+liq_src = (root / "MxLaw/LiquidacionLft.lean").read_text("utf8")
+assert tuple(lean_nat(liq_src, name) for name in ("uma2026", "smgGeneral2026", "smgZlfn2026")) == (uma, smg, smg_zlfn)
+for definition in (
+    "def zoneSmg : WageZone → Centavos\n  | .general => smgGeneral2026\n  | .zlfn => smgZlfn2026\n",
+    "def primaCapDaily (z : WageZone) : Centavos :=\n  2 * zoneSmg z\n",
+    "def cappedPrimaDaily (z : WageZone) (dailyWage : Centavos) : Centavos :=\n  min dailyWage (primaCapDaily z)\n",
+    "  | .voluntaryResignation =>\n    if years < 15 then 0 else 12 * years * cappedPrimaDaily z dailyWage\n",
+    "  | .unjustifiedDismissal => 12 * years * cappedPrimaDaily z dailyWage\n",
+    "def backPayArt48 (monthlySalary : Centavos) (months : Nat) : Centavos :=\n  min months 12 * monthlySalary + ((months - 12) * 15 * monthlySalary * 2) / 100\n",
+    "def severanceExemptUma (years : Nat) : Centavos :=\n  90 * uma2026 * years\n",
+    "def severanceExemptLiteral (z : WageZone) (years : Nat) : Centavos :=\n  90 * zoneSmg z * years\n",
+    "theorem prima_antiguedad_cap_universal", "theorem prima_antiguedad_general_exempt_vs_zlfn_taxable",
+    "theorem art48_backpay_cap_vs_uncapped", "theorem severance_uma_erosion_2026",
+    "(∀ w y : Nat, primaAntiguedad .general .unjustifiedDismissal w y ≤ severanceExemptUma y)",
+    "(∀ sal m : Nat, m ≤ 12 → backPayArt48 sal m = m * sal)",
+):
+    assert definition in liq_src, definition
+LIQ_CLIFF, LIQ_YEARS, PRIMA_DAYS, SEVERANCE_UNITS = 15, 20, 12, 90
+severance_exempt = SEVERANCE_UNITS * uma
+
+
+def prima_resignation(cap, years):
+    # at or above the daily cap of two minimum wages (LFT art. 486)
+    return 0 if years < LIQ_CLIFF else PRIMA_DAYS * years * cap
+
+
+liq = {}
+for zone, wage in (("general", smg), ("zlfn", smg_zlfn)):
+    cap = 2 * wage
+    jump, per_year, literal = prima_resignation(cap, LIQ_CLIFF), PRIMA_DAYS * cap, SEVERANCE_UNITS * wage
+    for statement in (
+        f"primaAntiguedad .{zone} .voluntaryResignation w {LIQ_CLIFF - 1} = {prima_resignation(cap, LIQ_CLIFF - 1)}",
+        f"({cap} ≤ w → primaAntiguedad .{zone} .voluntaryResignation w {LIQ_CLIFF} = {jump})",
+        f"{PRIMA_DAYS} * y * {cap} = {per_year} * y",
+        f"severanceExemptLiteral .{zone} 1 = {literal}",
+        f"severanceExemptLiteral .{zone} 1 - severanceExemptUma 1 = {literal - severance_exempt}",
+    ):
+        assert has_statement(liq_src, statement), statement
+    liq[zone] = {"cap": cap, "jump": jump, "per_year": per_year, "literal": literal, "erosion": literal - severance_exempt,
+                 "vals": [prima_resignation(cap, y) for y in range(LIQ_YEARS + 1)]}
+lq_g, lq_z = liq["general"], liq["zlfn"]
+assert has_statement(liq_src, f"severanceExemptUma 1 = {severance_exempt}")
+zlfn_excess = lq_z["per_year"] - severance_exempt
+assert lq_g["per_year"] <= severance_exempt < lq_z["per_year"]
+assert f"primaAntiguedad .zlfn .unjustifiedDismissal w y - severanceExemptUma y = {zlfn_excess} * y" in liq_src
+assert f"{lq_z['cap']} ≤ w → 1 ≤ y →" in liq_src
+assert [money(liq[z][k]) for z in ("general", "zlfn") for k in ("cap", "jump", "per_year", "literal", "erosion")] == [
+    "$630.08", "$113,414.40", "$7,560.96", "$28,353.60", "$17,795.70",
+    "$881.74", "$158,713.20", "$10,580.88", "$39,678.30", "$29,120.40"]
+assert (money(severance_exempt), money(zlfn_excess)) == ("$10,557.90", "$22.98")
+assert all(v == 0 for z in liq.values() for v in z["vals"][:LIQ_CLIFF]) and lq_z["vals"][LIQ_YEARS] == 21161760
+
+
+def back_pay(salary, months):
+    return min(months, 12) * salary + max(months - 12, 0) * 15 * salary * 2 // 100
+
+
+bp_salary, bp_months = 1500000, 24
+bp_capped, bp_full = back_pay(bp_salary, bp_months), bp_months * bp_salary
+bp_base = 12 * bp_salary
+for statement in (
+    f"backPayArt48 {bp_salary} {bp_months} = {bp_capped}",
+    f"{bp_months} * {bp_salary} = {bp_full}",
+    f"{bp_months} * {bp_salary} - backPayArt48 {bp_salary} {bp_months} = {bp_full - bp_capped}",
+):
+    assert has_statement(liq_src, statement), statement
+assert all(back_pay(bp_salary, m) == m * bp_salary for m in range(13))
+assert [pesos(v) for v in (bp_salary, bp_capped, bp_full, bp_full - bp_capped, bp_base)] == [
+    "$15,000", "$234,000", "$360,000", "$126,000", "$180,000"]
+bp_cut = bp_full - bp_capped
+assert bp_cut * 100 == 35 * bp_full
+BP_CUT_PCT = 35
+# after month 12 each month adds 2% of 15 monthly salaries
+BP_EXTRA_PCT = 15 * 2
+
+LIQ_Y1, LIQ_YSTEP, SEVERANCE_SCALE = 24000000, 4000000, 1400000
+assert lq_z["vals"][LIQ_YEARS] < LIQ_Y1 and lq_z["per_year"] < SEVERANCE_SCALE
+liq_views = {
+    "step": {
+        "tab": "Escalón de 15 años",
+        "title": "Prima de antigüedad al renunciar, según los años de servicio cumplidos",
+        "note": (
+            f"Pesos de 2026, para un salario diario igual o mayor al tope de dos salarios mínimos: {money(lq_g['cap'])} en la zona general y "
+            f"{money(lq_z['cap'])} en la Zona Libre de la Frontera Norte. En un despido, la prima se paga desde el primer año "
+            "(artículos 162 y 486 de la Ley Federal del Trabajo)."
+        ),
+        "callout": (
+            f"<strong>Un día más de antigüedad vale {money(lq_g['jump'])}.</strong> Quien renuncia con {LIQ_CLIFF - 1} años cumplidos no recibe "
+            f"prima de antigüedad, sin importar su salario. Al cumplir {LIQ_CLIFF} recibe de golpe los {LIQ_CLIFF} años completos, "
+            f"{PRIMA_DAYS * LIQ_CLIFF} días de salario topado: {money(lq_g['jump'])} en la zona general y {money(lq_z['jump'])} en la frontera norte."
+        ),
+        "aria": (
+            f"La prima de antigüedad por renuncia es de cero pesos del año 1 al {LIQ_CLIFF - 1}. En el año {LIQ_CLIFF} salta a "
+            f"{money(lq_g['jump'])} en la zona general y a {money(lq_z['jump'])} en la frontera norte, y después sube cada año."
+        ),
+        "chart": {
+            "years": LIQ_YEARS, "cliff": LIQ_CLIFF, "y1": LIQ_Y1, "ystep": LIQ_YSTEP,
+            "zones": [
+                {"name": "Frontera norte", "tint": "rose", "vals": lq_z["vals"], "jump": f"+{money(lq_z['jump'])}"},
+                {"name": "Zona general", "tint": "blue", "vals": lq_g["vals"], "jump": f"+{money(lq_g['jump'])}"},
+            ],
+            "sub": "por un día más de antigüedad",
+            "zero": f"Renunciar con {LIQ_CLIFF - 1} años o menos: $0 de prima",
+            "zero_small": [f"Hasta {LIQ_CLIFF - 1} años:", "$0 al renunciar"],
+        },
+    },
+    "cruce": {
+        "tab": "Cruce fiscal ZLFN y salarios caídos",
+        "title": "Prima de antigüedad topada por cada año de servicio, frente a la exención de 90 UMA",
+        "note": (
+            "Pesos de 2026. La comparación con las 90 UMA considera solo la prima de antigüedad (artículo 93, fracción XIII, de la Ley del "
+            f"ISR). Después del mes 12, el artículo 48 de la Ley Federal del Trabajo paga un interés de 2% mensual sobre 15 meses de salario."
+        ),
+        "callout": (
+            "<strong>La misma prima queda exenta en el país y gravada en la frontera.</strong> En la zona general, la prima topada de "
+            f"{money(lq_g['per_year'])} por año cabe siempre en las 90 UMA exentas. En la Zona Libre de la Frontera Norte (ZLFN) suma "
+            f"{money(lq_z['per_year'])} y las rebasa por {money(zlfn_excess)} cada año de servicio. Aparte, en un juicio de {bp_months} "
+            f"meses, el tope del artículo 48 paga {pesos(bp_capped)} de salarios caídos en lugar de {pesos(bp_full)}."
+        ),
+        "charts": [
+            {
+                "aria": (
+                    f"Dos barras frente a la exención de {money(severance_exempt)} por año. En el resto del país la prima topada es de "
+                    f"{money(lq_g['per_year'])}, toda exenta. En la frontera norte es de {money(lq_z['per_year'])}: {money(zlfn_excess)} quedan gravados."
+                ),
+                "seed": 601, "max": SEVERANCE_SCALE, "step": 200000,
+                "mark": {"v": severance_exempt, "text": f"Exención de 90 UMA: {money(severance_exempt)}", "small": f"90 UMA: {money(severance_exempt)}"},
+                "rows": [
+                    {
+                        "title": [["Resto del país", None, True], [money(lq_g["per_year"]), "sage", True], ["por año de servicio", None, False]],
+                        "segs": [[0, lq_g["per_year"], "sage"]],
+                        "after": {"v": lq_g["per_year"], "text": "100% exenta", "small": "exenta", "tint": "sage"},
+                        "below": [[f"12 días con tope de {money(lq_g['cap'])} diarios", None, False]],
+                    },
+                    {
+                        "title": [["Frontera norte", None, True], [money(lq_z["per_year"]), "rose", True], ["por año de servicio", None, False]],
+                        "segs": [[0, severance_exempt, "sage"], [severance_exempt, lq_z["per_year"], "rose"]],
+                        "after": {"v": lq_z["per_year"], "text": f"+{money(zlfn_excess)} al año gravables", "small": f"+{money(zlfn_excess)}", "tint": "rose"},
+                        "below": [[f"12 días con tope de {money(lq_z['cap'])} diarios", None, False]],
+                    },
+                ],
+            },
+            {
+                "aria": (
+                    f"Dos barras. Sin tope, {bp_months} meses de salarios caídos suman {pesos(bp_full)}. Con el tope del artículo 48 suman "
+                    f"{pesos(bp_capped)}: {pesos(bp_cut)} menos."
+                ),
+                "seed": 641, "max": bp_full, "step": 6000000,
+                "rows": [
+                    {
+                        "title": [["Sin tope", None, True], [pesos(bp_full), None, True], [f"{bp_months} meses de salario completo", None, False]],
+                        "segs": [[0, bp_full, "stone"]],
+                        "below": [["Regla anterior a la reforma de 2012", None, False]],
+                    },
+                    {
+                        "title": [["Con el tope del artículo 48", None, True], [pesos(bp_capped), "sage", True]],
+                        "segs": [[0, bp_base, "sage"], [bp_base, bp_capped, "ochre"]],
+                        "below": [["12 meses de salario", "sage", True], ["más intereses", "ochre", True]],
+                        "bracket": {"a": bp_capped, "b": bp_full, "text": f"−{pesos(bp_cut)} (−{BP_CUT_PCT}%)", "small": f"−{pesos(bp_cut)}"},
+                    },
+                ],
+            },
+        ],
+    },
+}
+LIQ_DEFAULT = "step"
+LIQ_SUBTITLE = f"Salarios caídos en un juicio de {bp_months} meses, con un sueldo de {pesos(bp_salary)} al mes"
+assert "2012 Reform" in liq_src
+
+# ---------------------------------------------------------------------------------------------
 # Corpus of Lean modules and edition notes
 # ---------------------------------------------------------------------------------------------
 
-FORMAL_MODULES = ["Jornada2027", "IsrTarifas", "ImssNomina2026", "Resico", "Art54Pluris", "CffArt81_82"]
+FORMAL_MODULES = ["Jornada2027", "IsrTarifas", "ImssNomina2026", "Resico", "AguinaldoPtu2026", "LiquidacionLft", "Art54Pluris", "CffArt81_82"]
 for module in FORMAL_MODULES:
     code = re.sub(r"`[^`\n]*`", "", (root / f"MxLaw/{module}.lean").read_text("utf8"))
     assert not re.search(r"\bsorry\b", code), module
 n_modules = len(list((root / "MxLaw").rglob("*.lean")))
-# one generated module per law, the shared Basic module and the six formal analyses
-assert n_modules == summary["laws"] + 1 + len(FORMAL_MODULES) == 594, n_modules
+# one generated module per law, the shared Basic module and the eight formal analyses
+assert n_modules == summary["laws"] + 1 + len(FORMAL_MODULES) == 596, n_modules
+imports = re.findall(r"^import MxLaw\.(\S+)$", (root / "MxLaw.lean").read_text("utf8"), re.M)
+assert imports[: 1 + len(FORMAL_MODULES)] == ["Basic"] + FORMAL_MODULES, imports[:10]
+assert len(imports) == n_modules and all(m.startswith("Gen.L_") for m in imports[1 + len(FORMAL_MODULES):])
 lean_version = re.fullmatch(r"leanprover/lean4:v(\d+\.\d+\.\d+)", (root / "lean-toolchain").read_text("utf8").strip()).group(1)
 assert lean_version == "4.36.0", lean_version
 
@@ -1066,6 +1523,10 @@ for fam in EDITORIAL_ORDER:
     places = sorted({laws[i["law_id"]]["jurisdiction"] for i in items})
     fmt = {"n": len(items), "units": len({(i["law_id"], i["unit_id"]) for i in items})}
     fmt["n_word"] = NUMBER_WORD.get(fmt["n"], str(fmt["n"])).lower()
+    official = sorted({d for i in items for text in i["official_dates"] for d in re.findall(r"\d{4}-\d{2}-\d{2}", text)})
+    if len(official) == 1:
+        y, m, d = (int(part) for part in official[0].split("-"))
+        fmt.update({"date": f"{d} de {MONTHS[m - 1]} de {y}", "month_year": f"{MONTHS[m - 1]} de {y}", "year": y})
     if len(places) > 1:
         # one family spread over several state codes: the pill counts them instead of naming one
         assert level == "state", fam
@@ -1099,8 +1560,11 @@ assert set(EDITORIAL_COPY) == set(fam_groups), set(EDITORIAL_COPY) ^ set(fam_gro
 confirmed_total = summary["confirmed_defects"] + len(orphans)
 assert confirmed_total == sum(c["count"] for c in cards), confirmed_total
 assert summary["confirmed_defect_families"] == len(fam_groups) and len(cards) == len(fam_groups) + 1
-# this edition: 113 structural references in 24 families plus the 2 orphan CFF fines
-assert (summary["laws"], confirmed_total, len(cards)) == (587, 115, 25), (summary["laws"], confirmed_total, len(cards))
+# this edition: 125 structural references in 36 families plus the 2 orphan CFF fines
+assert (summary["laws"], confirmed_total, len(cards)) == (587, 127, 37), (summary["laws"], confirmed_total, len(cards))
+assert len(V4_FAMILIES) == 12 and all(len(fam_groups[f]) == 1 and "{date}" in EDITORIAL_COPY[f]["reality"] for f in V4_FAMILIES)
+v4_cards = [c for c in cards if c["family"] in V4_FAMILIES]
+assert all(c["level"] == "state" for c in v4_cards) and sorted(c["kind"] for c in v4_cards) == ["missing"] * 5 + ["repealed"] * 7
 assert summary["fraction_references_checked"] == 9022
 n_featured = sum(c["family"] in FEATURED for c in cards)
 n_federal = sum(c["level"] == "federal" for c in cards)
@@ -1108,6 +1572,7 @@ n_state = sum(c["level"] == "state" for c in cards)
 n_repealed = sum(c["kind"] == "repealed" for c in cards)
 n_missing = sum(c["kind"] == "missing" for c in cards)
 assert n_featured == len(FEATURED) == 8 and n_federal + n_state == n_repealed + n_missing == len(cards)
+assert (n_federal, n_state, n_repealed, n_missing) == (15, 22, 25, 12), (n_federal, n_state, n_repealed, n_missing)
 # distinct instruments that carry at least one confirmed defect (the CFF is one of them)
 n_instruments = len({i["law_id"] for items in fam_groups.values() for i in items} | {"cff"})
 assert "cff" in laws
@@ -1154,6 +1619,8 @@ payload = {
         "initial": NOM_DEFAULT,
     },
     "resico": {"views": resico_views, "initial": RESICO_DEFAULT},
+    "aguinaldo": {"views": agui_views, "initial": AGUI_DEFAULT},
+    "liq": {"views": liq_views, "initial": LIQ_DEFAULT},
     "organs": organ_rows,
     "a54": {
         "chamber": chamber, "two_thirds": two_thirds, "parties": coalition,
@@ -1224,7 +1691,9 @@ strong { font-weight: 500; color: var(--ink); }
 .preset-row { margin-top: 18px; }
 
 /* nav */
-.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+.nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; min-height: 68px; padding-block: 14px; }
+.nav .pills { gap: 6px; }
+.nav .pill { height: 32px; padding: 0 11px; font-size: 13px; }
 .wordmark { font: 600 16.5px/1 var(--sans); letter-spacing: -.012em; color: var(--ink); text-decoration: none; }
 .wordmark i { font-style: normal; color: var(--faint); font-weight: 500; }
 
@@ -1367,6 +1836,9 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
   font-size: 16.5px; line-height: 1.52; color: var(--body);
 }
 .metrics.joined { margin-top: 0; border-top: 0; }
+.metric .v.wrap { font-size: 34px; line-height: 1.14; white-space: normal; }
+.metric .v.wrap small { vertical-align: .32em; }
+.fig-title.sub { margin-top: 30px; }
 
 /* cff */
 .cff { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr); gap: 56px; align-items: center; }
@@ -1405,7 +1877,7 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
 
 @media (max-width: 900px) {
   :root { --gutter: 20px; }
-  .nav { height: auto; padding-block: 16px; flex-wrap: wrap; }
+  .nav { padding-block: 16px; }
   .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .hero-plot { position: relative; inset: auto; height: 62vw; min-height: 240px; max-height: 420px; }
   .hero-art figcaption { position: static; max-width: none; padding: 6px var(--gutter) 0; }
@@ -1443,13 +1915,14 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
   .card dl div { grid-template-columns: 1fr; gap: 1px; }
   .count { margin-left: 0; }
   .metric .v { font-size: 38px; }
+  .metric .v.wrap { font-size: 30px; }
   .readout .v { font-size: 25px; }
   .strip { gap: 0 20px; }
   .strip .n { font-size: 29px; }
   .inspect .v { font-size: 30px; }
   .inspect .v small { display: block; margin: 8px 0 0; }
   .pill { height: 38px; }
-  .nav .pill { height: 34px; padding: 0 11px; }
+  .nav .pill { height: 34px; padding: 0 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -1936,6 +2409,173 @@ document.querySelectorAll('#resico-tabs button').forEach(b => b.addEventListener
   drawCanvasPaper();
 }));
 
+// ---- Hallazgos 5 and 6: bars on one peso scale and the 15-year step --------------------------
+// Pastel segments over a stone track, a dashed reference amount and a bracket for the gap.
+function barsChart(box, C, id) {
+  const svg = $('svg', box);
+  const W = box.clientWidth, small = W < 640, barH = small ? 24 : 32;
+  const mL = 1, mR = small ? 6 : 22, mT = C.mark ? 36 : 8;
+  const fs = small ? 11.5 : 12.5, fb = small ? 12.5 : 14;
+  const wide = (str, size) => str.length * size * 0.56;
+  const x = v => mL + v / C.max * (W - mL - mR);
+  const line = (xx, yy, parts, size) => {
+    const t = label(svg, xx, yy, '', { 'text-anchor': 'start', 'font-size': size });
+    parts.forEach(([str, tint, bold], i) => {
+      const span = el('tspan', { fill: tint ? TEXT[tint] : (bold ? INK : MUTED), 'font-weight': bold ? 600 : 400 }, t);
+      if (i) span.setAttribute('dx', 7);
+      span.textContent = str;
+    });
+  };
+  let cursor = mT;
+  const tops = C.rows.map(r => {
+    const top = cursor + 26;
+    cursor = top + barH + 8 + (small && r.mark ? 34 : 17) + (small ? 14 : 18);
+    return top;
+  });
+  const yAxis = cursor - 4, H = yAxis + 34;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.style.height = H + 'px';
+  svg.replaceChildren();
+  const tracks = el('g', { filter: 'url(#crayon)' }, svg);
+  const o = { n: small ? 5 : 7, thick: barH - 7, w: small ? 2.6 : 3.2, len: small ? 9 : 12, gap: small ? 3 : 3.6, jit: small ? 1.5 : 2.1 };
+  C.rows.forEach((r, i) => {
+    const top = tops[i], mid = top + barH / 2, under = top + barH + 18;
+    if (r.track) el('rect', { x: n1(x(0)), y: top, width: n1(x(r.track) - x(0)), height: barH, rx: 4, fill: TINT.stone[2], 'fill-opacity': 0.5 }, tracks);
+    r.segs.forEach(([a, b, tint], k) => {
+      const xa = x(a), xb = x(b);
+      // an amount too small for dabs is drawn as a thin solid mark
+      if (xb - xa < 6) { el('rect', { x: n1(xa), y: top + 2, width: n1(Math.max(2, xb - xa)), height: barH - 4, fill: TINT[tint][0] }, svg); return; }
+      run(svg, `${id}-${i}-${k}`, C.seed + i * 20 + k * 7, xa, xb, () => mid, TINT[tint], o);
+      if (k) el('path', { d: `M${n1(xa)} ${top - 3}V${top + barH + 3}`, stroke: PAPER, 'stroke-width': 3 }, svg);
+    });
+    line(x(0) + 1, top - 10, small ? r.title.slice(0, 2) : r.title, fb);
+    if (r.below) line(x(0) + 1, under, r.below, fs);
+    if (r.mark) {
+      const xm = x(r.mark.v);
+      el('path', { d: `M${n1(xm)} ${top - 5}V${top + barH + 5}`, stroke: INK, 'stroke-opacity': 0.6, 'stroke-dasharray': '4 4' }, svg);
+      if (small) label(svg, x(0) + 1, under + 17, r.mark.small, { 'text-anchor': 'start', 'font-size': fs });
+      else {
+        const right = xm + 8 + wide(r.mark.text, fs) < W - mR;
+        label(svg, right ? xm + 8 : xm - 8, under, r.mark.text, { 'text-anchor': right ? 'start' : 'end', 'font-size': fs });
+      }
+    }
+    if (r.after) label(svg, x(r.after.v) + 10, mid + 4.5, small ? r.after.small : r.after.text, { 'text-anchor': 'start', fill: TEXT[r.after.tint], 'font-weight': 600, 'font-size': fb });
+    if (r.bracket) {
+      const a = x(r.bracket.a) + 3, b = x(r.bracket.b) - 3;
+      el('path', { d: `M${n1(a)} ${mid - 6}v12M${n1(a)} ${mid}H${n1(b)}M${n1(b)} ${mid - 6}v12`, fill: 'none', stroke: INK, 'stroke-width': 1.2 }, svg);
+      const str = small ? r.bracket.small : r.bracket.text, half = wide(str, fb) / 2;
+      label(svg, clamp((a + b) / 2, mL + half, W - mR - half), under, str, { fill: INK, 'font-weight': 600, 'font-size': fb });
+    }
+  });
+  if (C.mark) {
+    const xm = x(C.mark.v), str = small ? C.mark.small : C.mark.text, half = wide(str, fs) / 2;
+    el('path', { d: `M${n1(xm)} ${mT - 6}V${yAxis + 4}`, stroke: INK, 'stroke-opacity': 0.6, 'stroke-dasharray': '4 4' }, svg);
+    label(svg, clamp(xm, mL + half, W - mR - half), mT - 14, str, { fill: INK, 'font-weight': 600, 'font-size': fs });
+  }
+  const last = Math.floor(C.max / C.step);
+  for (let i = 0; i <= last; i++) {
+    const v = i * C.step;
+    el('path', { d: `M${n1(x(v))} ${yAxis}v6`, stroke: INK, 'stroke-opacity': 0.35 }, svg);
+    if (small && (last - i) % 2) continue;
+    label(svg, x(v), yAxis + 24, peso(v), { 'font-size': fs, 'text-anchor': v === C.max ? 'end' : (i ? 'middle' : 'start') });
+  }
+}
+
+// Seniority premium on resignation: nothing for 14 years, then every year at once.
+function stepChart(box, S) {
+  const svg = $('svg', box);
+  const W = box.clientWidth, small = W < 640, H = small ? 340 : 440;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.style.height = H + 'px';
+  svg.replaceChildren();
+  const mL = small ? 52 : 70, mR = small ? 6 : 22, mT = 26, mB = small ? 40 : 46, yAxis = H - mB;
+  const fs = small ? 11.5 : 12.5, fb = small ? 12 : 13.5, xEnd = S.years + 0.6;
+  const x = t => mL + t / xEnd * (W - mL - mR);
+  const y = c => mT + (S.y1 - c) / S.y1 * (yAxis - mT);
+  const fmt = small ? c => '$' + Math.round(c / 1e5) + 'k' : peso;
+  for (let v = 0; v <= S.y1; v += S.ystep) {
+    el('path', { d: `M${mL} ${n1(y(v))}H${W - mR}`, stroke: INK, 'stroke-opacity': 0.16, 'stroke-dasharray': '1 7', 'stroke-linecap': 'round' }, svg);
+    if (v) label(svg, mL - 10, y(v) + 4, fmt(v), { 'text-anchor': 'end', 'font-size': fs });
+  }
+  for (let t = 0; t <= S.years; t++) {
+    el('path', { d: `M${n1(x(t))} ${yAxis + 4}v6`, stroke: INK, 'stroke-opacity': 0.35 }, svg);
+    if (small && t % 5) continue;
+    label(svg, x(t), yAxis + 27, t === S.years && !small ? t + ' años' : t, { 'font-size': fs });
+  }
+  const xC = x(S.cliff), y0 = y(0), s = strands(small);
+  const wash = el('g', { filter: 'url(#crayon)' }, svg);
+  el('rect', { x: n1(x(0)), y: mT, width: n1(xC - x(0)), height: n1(yAxis - mT), fill: TINT.ochre[2], 'fill-opacity': 0.24 }, wash);
+  run(svg, 'liq-zero', 415, x(0), xC, () => y0 - 4, TINT.ochre, s);
+  S.zones.forEach((z, zi) => {
+    let risers = '';
+    for (let yr = S.cliff; yr <= S.years; yr++) {
+      const a = x(yr), b = x(Math.min(yr + 1, xEnd)), level = y(z.vals[yr]);
+      run(svg, `liq-${zi}-${yr}`, 420 + zi * 100 + yr, a, b, () => level, TINT[z.tint], s);
+      if (yr > S.cliff) risers += `M${n1(a)} ${n1(y(z.vals[yr - 1]))}V${n1(level)}`;
+    }
+    el('path', { d: risers, fill: 'none', stroke: TINT[z.tint][0], 'stroke-opacity': 0.55, 'stroke-width': 1.2 }, svg);
+  });
+  const tops = S.zones.map(z => y(z.vals[S.cliff])), yTop = Math.min(...tops);
+  el('path', {
+    d: `M${n1(xC)} ${n1(y0 - 7)}V${n1(yTop + 9)}M${n1(xC - 4.5)} ${n1(yTop + 15)}L${n1(xC)} ${n1(yTop + 8)}L${n1(xC + 4.5)} ${n1(yTop + 15)}`,
+    fill: 'none', stroke: INK, 'stroke-width': 1.3, 'stroke-linejoin': 'round',
+  }, svg);
+  [y0, ...tops].forEach(cy => el('circle', { cx: n1(xC), cy: n1(cy), r: 4.5, fill: PAPER, stroke: INK, 'stroke-width': 1.4 }, svg));
+  S.zones.forEach((z, zi) => label(svg, xC - 12, tops[zi] + 5, small ? z.jump : z.name + ': ' + z.jump, { 'text-anchor': 'end', fill: TEXT[z.tint], 'font-weight': 600, 'font-size': small ? 13 : 15.5 }));
+  label(svg, xC - 12, Math.max(...tops) + 23, S.sub, { 'text-anchor': 'end', fill: INK, 'font-size': fs });
+  const mid = (x(0) + xC) / 2;
+  if (small) {
+    label(svg, mid, y0 - 36, S.zero_small[0], { fill: TEXT.ochre, 'font-weight': 600, 'font-size': fs });
+    label(svg, mid, y0 - 21, S.zero_small[1], { fill: TEXT.ochre, 'font-weight': 600, 'font-size': fs });
+  } else {
+    label(svg, mid, y0 - 22, S.zero, { fill: TEXT.ochre, 'font-weight': 600, 'font-size': fb });
+  }
+}
+
+let aguiTab = D.aguinaldo.initial;
+function drawAgui() {
+  const V = D.aguinaldo.views[aguiTab];
+  document.querySelectorAll('#agui-tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === aguiTab));
+  document.querySelectorAll('[data-agui]').forEach(n => { n.hidden = n.dataset.agui !== aguiTab; });
+  $('#agui-title').textContent = V.title;
+  $('#agui-note').textContent = V.note;
+  $('#agui-callout').innerHTML = V.callout;
+  $('#agui-chart svg').setAttribute('aria-label', V.aria);
+  barsChart($('#agui-chart'), Object.assign({ seed: V.seed }, V.chart), 'ag');
+}
+document.querySelectorAll('#agui-tabs button').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.tab === aguiTab) return;
+  aguiTab = b.dataset.tab;
+  drawAgui();
+  drawCanvasPaper();
+}));
+
+let liqTab = D.liq.initial;
+function drawLiq() {
+  const V = D.liq.views[liqTab];
+  document.querySelectorAll('#liq-tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === liqTab));
+  document.querySelectorAll('[data-liq]').forEach(n => { n.hidden = n.dataset.liq !== liqTab; });
+  $('#liq-title').textContent = V.title;
+  $('#liq-note').textContent = V.note;
+  $('#liq-callout').innerHTML = V.callout;
+  if (V.chart) {
+    $('#liq-chart svg').setAttribute('aria-label', V.aria);
+    stepChart($('#liq-chart'), V.chart);
+  } else {
+    V.charts.forEach((c, i) => {
+      const box = $('#liq-bars-' + i);
+      $('svg', box).setAttribute('aria-label', c.aria);
+      barsChart(box, c, 'lq' + i);
+    });
+  }
+}
+document.querySelectorAll('#liq-tabs button').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.tab === liqTab) return;
+  liqTab = b.dataset.tab;
+  drawLiq();
+  drawCanvasPaper();
+}));
+
 // ---- Abolished bodies still named in live articles ------------------------------------------
 function drawOrgans() {
   const box = $('#org-chart'), svg = $('svg', box), rows = D.organs;
@@ -1972,7 +2612,7 @@ function drawOrgans() {
   });
 }
 
-// ---- Hallazgo 5: CPEUM art. 54, fraction V --------------------------------------------------
+// ---- Hallazgo 7: CPEUM art. 54, fraction V --------------------------------------------------
 let reading = 'both';
 let seats = null;
 
@@ -2044,7 +2684,7 @@ function paintSeats() {
 }
 document.querySelectorAll('#a54-pills .pill').forEach(b => b.addEventListener('click', () => { reading = b.dataset.reading; paintSeats(); }));
 
-// ---- Hallazgo 6: CFF art. 81 waffle ---------------------------------------------------------
+// ---- Hallazgo 8: CFF art. 81 waffle ---------------------------------------------------------
 let fraction = 'XV';
 const TILE = {
   active: { tint: TINT.sage, text: '#27311A' },
@@ -2118,6 +2758,8 @@ function drawAll() {
   drawChart();
   drawIsr();
   drawResico();
+  drawAgui();
+  drawLiq();
   drawSeats();
   drawWaffle();
   paintInspector();
@@ -2169,6 +2811,15 @@ resico_steps = "".join(
     + "</div>"
     for period, cliffs in resico_cliffs.items()
 )
+def tab_buttons(views, default):
+    return "".join(
+        f'<button type="button" data-tab="{key}" aria-pressed="{str(key == default).lower()}">{esc(v["tab"])}</button>'
+        for key, v in views.items()
+    )
+
+
+agui_tabs = tab_buttons(agui_views, AGUI_DEFAULT)
+liq_tabs = tab_buttons(liq_views, LIQ_DEFAULT)
 organ_cards_html = "".join(
     f'<article class="card mini"><p class="card-top"><span class="tag">{esc(c["tag"])}</span></p>'
     f'<h3>{esc(c["where"])}</h3><blockquote lang="es">«…{esc(c["quote"])}…»</blockquote></article>'
@@ -2185,7 +2836,7 @@ PAGE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Derecho mexicano en Lean: hallazgos y pruebas formales</title>
-<meta name="description" content="__LAWS__ leyes y códigos mexicanos verificados, __DEFECTS__ errores confirmados en el texto vigente y __N_FORMAL__ análisis formales en Lean 4: jornada laboral 2027, ISR e IMSS 2026, RESICO, artículo 54 constitucional y Código Fiscal.">
+<meta name="description" content="__LAWS__ leyes y códigos mexicanos verificados, __DEFECTS__ errores confirmados en el texto vigente y __N_FORMAL__ análisis formales en Lean 4: jornada laboral 2027, ISR e IMSS 2026, RESICO, aguinaldo y PTU, liquidación laboral, artículo 54 constitucional y Código Fiscal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet">
@@ -2211,6 +2862,8 @@ PAGE = """<!DOCTYPE html>
     <a class="pill" href="#jornada">Jornada 2027</a>
     <a class="pill" href="#isr">ISR e IMSS</a>
     <a class="pill" href="#resico">RESICO</a>
+    <a class="pill" href="#aguinaldo">Aguinaldo y PTU</a>
+    <a class="pill" href="#liquidacion">Liquidación</a>
     <a class="pill" href="#art54">Artículo 54</a>
     <a class="pill" href="#cff">Código Fiscal</a>
   </nav>
@@ -2225,7 +2878,7 @@ PAGE = """<!DOCTYPE html>
     <div class="hero-text">
       <h1>Verificamos __LAWS__ leyes mexicanas. Esto fue lo que encontramos.</h1>
       <p>Cotejamos el texto vigente de __LAWS__ leyes, reglamentos y códigos —federales y estatales— con las normas a las que remiten. Confirmamos __DEFECTS__ errores activos: remisiones a artículos y fracciones derogados o que nunca existieron, una de ellas en la propia Constitución.</p>
-      <p>Además, formalizamos en Lean 4 —un verificador de demostraciones matemáticas— la reforma laboral que arranca en 2027, el ISR y las cuotas del IMSS de 2026, el régimen RESICO, el tope de sobrerrepresentación del artículo 54 constitucional y las multas del Código Fiscal. Las pruebas señalan dónde el texto admite dos lecturas incompatibles, dónde un centavo más de sueldo o de facturación deja menos dinero y dónde se sanciona una falta que dejó de existir.</p>
+      <p>Además, formalizamos en Lean 4 —un verificador de demostraciones matemáticas— la reforma laboral que arranca en 2027, el ISR y las cuotas del IMSS de 2026, el régimen RESICO, el aguinaldo y el reparto de utilidades, la liquidación laboral, el tope de sobrerrepresentación del artículo 54 constitucional y las multas del Código Fiscal. Las pruebas señalan dónde el texto admite dos lecturas incompatibles, dónde un centavo más de sueldo o un día más de antigüedad cambia todo el resultado y dónde se sanciona una falta que dejó de existir.</p>
       <div class="pills">
         <a class="pill" href="#hallazgos">Ver los hallazgos ↓</a>
         <a class="pill" href="#jornada">Explorar Jornada 2027</a>
@@ -2237,7 +2890,7 @@ PAGE = """<!DOCTYPE html>
     <div class="strip">
       <div><p class="n">__LAWS__</p><p class="l">leyes y códigos verificados, federales y estatales</p></div>
       <div><p class="n">__DEFECTS__</p><p class="l">errores confirmados en el texto vigente</p></div>
-      <div><p class="n">__N_FORMAL__</p><p class="l">análisis formales: jornada, ISR, IMSS, RESICO, artículo 54 y Código Fiscal</p></div>
+      <div><p class="n">__N_FORMAL__</p><p class="l">análisis formales: jornada, ISR, IMSS, RESICO, aguinaldo y PTU, liquidación, artículo 54 y Código Fiscal</p></div>
       <div><p class="n">__N_MODULES__</p><p class="l">módulos en Lean 4, uno por cada ley y análisis</p></div>
     </div>
   </div>
@@ -2409,9 +3062,114 @@ PAGE = """<!DOCTYPE html>
     </div>
   </section>
 
+  <section class="finding shell" id="aguinaldo">
+    <div class="head">
+      <p class="kicker">Hallazgo 5: Aguinaldo, vacaciones y PTU 2026</p>
+      <h2>El aguinaldo de ley de quien gana el salario mínimo ya rebasa la exención del ISR por __AG_TAX_G__</h2>
+      <p class="stand">La Ley del ISR exenta el aguinaldo hasta por «30 salarios mínimos», pero desde 2016 esa medida se calcula en UMA: __AG_EXEMPT__ en 2026, frente a __AG_LITERAL_G__ si se midiera en salarios mínimos. El aguinaldo de ley, de 15 días, es de __AG_AMOUNT_G__ para quien gana el salario mínimo: __AG_TAX_G__ quedan fuera de la exención, y __AG_TAX_Z__ en la frontera norte.</p>
+    </div>
+    <div class="canvas" data-seed="73">
+      <svg class="paper" aria-hidden="true"></svg>
+      <div class="year-row">
+        <div>
+          <p class="fig-title" id="agui-title"></p>
+          <p class="legend" data-agui="uma">
+            <span><i class="dab sage"></i>Exento: 30 UMA</span>
+            <span><i class="dab rose"></i>Base gravable</span>
+            <span><i class="dash"></i>Exención con el texto literal</span>
+          </p>
+          <p class="legend" data-agui="ptu" hidden>
+            <span><i class="dab blue"></i>Recién ingresado</span>
+            <span><i class="dab sage"></i>Con historial de utilidades</span>
+            <span><i class="dash"></i>Participación sin tope</span>
+          </p>
+        </div>
+        <div class="seg" id="agui-tabs" role="group" aria-label="Elegir prestación">__AG_TABS__</div>
+      </div>
+      <figure id="agui-chart" class="plot"><svg role="img"></svg></figure>
+      <p class="fig-note" id="agui-note"></p>
+    </div>
+    <p class="callout" id="agui-callout" aria-live="polite"></p>
+    <div class="metrics">
+      <div class="metric">
+        <p class="k"><i class="dab rose"></i>Aguinaldo gravado con salario mínimo</p>
+        <p class="v wrap">__AG_TAX_G__<small>y</small>__AG_TAX_Z__</p>
+        <p class="u">de base gravable en la zona general y en la frontera norte</p>
+        <p class="d">El aguinaldo de 15 días es de __AG_AMOUNT_G__ con el salario mínimo general y de __AG_AMOUNT_Z__ en la frontera. Con el texto literal de 30 salarios mínimos, ninguno de los dos generaría base gravable.</p>
+      </div>
+      <div class="metric">
+        <p class="k"><i class="dab ochre"></i>Prima vacacional al quinto año</p>
+        <p class="v">__PV_FLOOR_5__<small>al día</small></p>
+        <p class="u">salario desde el que la prima vacacional mínima rebasa las 15 UMA</p>
+        <p class="d">Con 20 días de vacaciones al quinto año, la prima de 25% rebasa la exención de __PV_EXEMPT__ desde un salario de __PV_RATIO__ veces el mínimo. En el primer año, con 12 días, el umbral es de __PV_FLOOR_1__ diarios.</p>
+      </div>
+      <div class="metric">
+        <p class="k"><i class="dab blue"></i>Brecha de PTU por antigüedad</p>
+        <p class="v">+__PTU_GAP__</p>
+        <p class="u">con el mismo sueldo de __PTU_SAL__ al mes</p>
+        <p class="d">El tope de tres meses de salario deja __PTU_NEW__ al recién ingresado. El promedio de los últimos tres años permite __PTU_SENIOR__ a quien ya recibía utilidades.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="finding shell" id="liquidacion">
+    <div class="head">
+      <p class="kicker">Hallazgo 6: Finiquito, liquidación y prima de antigüedad</p>
+      <h2>Renunciar con 14 años de antigüedad paga $0 de prima; con 15, hasta __LQ_JUMP_G__</h2>
+      <p class="stand">La Ley Federal del Trabajo paga la prima de antigüedad, de 12 días de salario por año con tope de dos salarios mínimos, a quien renuncia solo si cumplió 15 años de servicio. Al llegar a esa fecha se pagan los 15 años completos. En la frontera norte, el salto llega a __LQ_JUMP_Z__.</p>
+    </div>
+    <div class="canvas" data-seed="87">
+      <svg class="paper" aria-hidden="true"></svg>
+      <div class="year-row">
+        <div>
+          <p class="fig-title" id="liq-title"></p>
+          <p class="legend" data-liq="step">
+            <span><i class="dab blue"></i>Zona general</span>
+            <span><i class="dab rose"></i>Frontera norte</span>
+            <span><i class="dab ochre"></i>Renuncia sin prima</span>
+          </p>
+          <p class="legend" data-liq="cruce" hidden>
+            <span><i class="dab sage"></i>Exento</span>
+            <span><i class="dab rose"></i>Gravable</span>
+            <span><i class="dash"></i>Exención de 90 UMA por año</span>
+          </p>
+        </div>
+        <div class="seg" id="liq-tabs" role="group" aria-label="Elegir análisis">__LQ_TABS__</div>
+      </div>
+      <figure id="liq-chart" class="plot" data-liq="step"><svg role="img"></svg></figure>
+      <div data-liq="cruce" hidden>
+        <figure id="liq-bars-0" class="plot"><svg role="img"></svg></figure>
+        <p class="fig-title sub">__LQ_SUBTITLE__</p>
+        <figure id="liq-bars-1" class="plot"><svg role="img"></svg></figure>
+      </div>
+      <p class="fig-note" id="liq-note"></p>
+    </div>
+    <p class="callout" id="liq-callout" aria-live="polite"></p>
+    <div class="metrics">
+      <div class="metric">
+        <p class="k"><i class="dab blue"></i>Salto del año 14 al 15</p>
+        <p class="v wrap">$0<small>a</small>__LQ_JUMP_G__</p>
+        <p class="u">de prima de antigüedad al renunciar, en la zona general</p>
+        <p class="d">En la frontera norte el salto es de __LQ_JUMP_Z__. El artículo 162, fracción III, solo paga la prima por renuncia a quien cumplió 15 años de servicio.</p>
+      </div>
+      <div class="metric">
+        <p class="k"><i class="dab rose"></i>Cruce fiscal en la frontera</p>
+        <p class="v">+__LQ_EXCESS__<small>al año</small></p>
+        <p class="u">de prima gravable por cada año de servicio</p>
+        <p class="d">Solo ocurre en la Zona Libre de la Frontera Norte, donde la prima topada de __LQ_YEAR_Z__ por año rebasa las 90 UMA (__LQ_EXEMPT__). Con el texto literal de 90 salarios mínimos, la exención sería __LQ_EROSION_G__ mayor por año en la zona general y __LQ_EROSION_Z__ en la frontera.</p>
+      </div>
+      <div class="metric">
+        <p class="k"><i class="dab ochre"></i>Salarios caídos, juicio de 24 meses</p>
+        <p class="v">−__BP_CUT__</p>
+        <p class="u">__BP_PCT__% menos con un sueldo de __BP_SAL__ al mes</p>
+        <p class="d">Hasta el mes 12 se paga el salario completo. Después, cada mes suma __BP_EXTRA__% de un salario mensual: __BP_CAPPED__ en total, frente a __BP_FULL__ sin tope.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="finding shell" id="art54">
     <div class="head">
-      <p class="kicker">Hallazgo 5: Artículo 54 constitucional</p>
+      <p class="kicker">Hallazgo 7: Artículo 54 constitucional</p>
       <h2>El tope de 8% de sobrerrepresentación da __A54_SEATS__ o __A54_CAP__ curules, según a quién se aplique</h2>
       <p class="stand">La fracción V del artículo 54 impide que un partido tenga un porcentaje de la Cámara de Diputados que exceda en más de ocho puntos su porcentaje de votación nacional. Aplicado a cada partido de una coalición o a la coalición entera, el mismo tope da cifras distintas para la misma votación.</p>
     </div>
@@ -2460,7 +3218,7 @@ PAGE = """<!DOCTYPE html>
 
   <section class="finding shell" id="cff">
     <div class="head">
-      <p class="kicker">Hallazgo 6: Código Fiscal de la Federación</p>
+      <p class="kicker">Hallazgo 8: Código Fiscal de la Federación</p>
       <h2>__CFF_YEARS_WORD__ años de multas para infracciones que ya no existen</h2>
       <p class="stand">El artículo 81 del Código Fiscal enumera __N_TILES__ infracciones y el artículo 82 fija sus multas. Dos infracciones se derogaron en __CFF_REPEAL_YEAR__. Sus multas siguen en el texto y sus montos se actualizan por inflación.</p>
     </div>
@@ -2494,7 +3252,7 @@ PAGE = """<!DOCTYPE html>
   <footer class="shell">
     <div class="colophon">
       <div>
-        <p>Fuentes: textos consolidados de la Suprema Corte de Justicia de la Nación, decretos publicados en el Diario Oficial de la Federación y en los periódicos oficiales de los estados, y anexos de la Resolución Miscelánea Fiscal 2026.</p>
+        <p>Fuentes: textos consolidados de la Suprema Corte de Justicia de la Nación, decretos publicados en el Diario Oficial de la Federación y en los periódicos oficiales de los estados, anexos de la Resolución Miscelánea Fiscal 2026, la UMA 2026 del INEGI y los salarios mínimos 2026 de la CONASAMI.</p>
         <p>Los __N_MODULES__ módulos compilan en Lean __LEAN_VERSION__ sin ningún «sorry» (paso pendiente de demostrar) ni axiomas adicionales. Un barrido complementario contó además __UMA_ARTICLES__ artículos vigentes en __UMA_LAWS__ leyes que aún remiten al salario mínimo en lugar de la UMA.</p>
         <p>Proyecto en desarrollo: comentarios, correcciones y sugerencias son bienvenidos en <a href="https://github.com/CoyStan/lean-mexican-law" style="color:var(--ink);text-decoration-color:var(--line-2);text-underline-offset:3px;">el repositorio</a>, donde seguimos ampliando la cobertura de leyes y análisis formales.</p>
       </div>
@@ -2507,7 +3265,7 @@ PAGE = """<!DOCTYPE html>
 </html>
 """
 
-assert cff_years == 13 and window_label == "2027–2029"
+assert cff_years == 13 and window_label == "2027–2029" and bp_months == 24
 tokens = {
     "__CSS__": CSS,
     "__JS__": JS.replace("__DATA__", data_json),
@@ -2528,6 +3286,36 @@ tokens = {
     "__NOM_PILLS__": nom_pills,
     "__NOM_DROP1__": money(imss_drop1),
     "__RS_TABS__": resico_tabs,
+    "__AG_TABS__": agui_tabs,
+    "__AG_EXEMPT__": money(agui_exempt),
+    "__AG_AMOUNT_G__": money(ag_g["amount"]),
+    "__AG_AMOUNT_Z__": money(ag_z["amount"]),
+    "__AG_TAX_G__": money(ag_g["taxable"]),
+    "__AG_TAX_Z__": money(ag_z["taxable"]),
+    "__AG_LITERAL_G__": money(ag_g["literal"]),
+    "__PV_FLOOR_1__": money(prima_floor[1]),
+    "__PV_FLOOR_5__": money(prima_floor[5]),
+    "__PV_EXEMPT__": money(prima_exempt),
+    "__PV_RATIO__": PRIMA_RATIO,
+    "__PTU_GAP__": pesos(ptu_gap),
+    "__PTU_SAL__": pesos(ptu_sal),
+    "__PTU_NEW__": pesos(ptu_new),
+    "__PTU_SENIOR__": pesos(ptu_senior),
+    "__LQ_TABS__": liq_tabs,
+    "__LQ_SUBTITLE__": esc(LIQ_SUBTITLE),
+    "__LQ_JUMP_G__": money(lq_g["jump"]),
+    "__LQ_JUMP_Z__": money(lq_z["jump"]),
+    "__LQ_EXCESS__": money(zlfn_excess),
+    "__LQ_YEAR_Z__": money(lq_z["per_year"]),
+    "__LQ_EXEMPT__": money(severance_exempt),
+    "__LQ_EROSION_G__": money(lq_g["erosion"]),
+    "__LQ_EROSION_Z__": money(lq_z["erosion"]),
+    "__BP_CUT__": pesos(bp_cut),
+    "__BP_PCT__": str(BP_CUT_PCT),
+    "__BP_SAL__": pesos(bp_salary),
+    "__BP_EXTRA__": str(BP_EXTRA_PCT),
+    "__BP_CAPPED__": pesos(bp_capped),
+    "__BP_FULL__": pesos(bp_full),
     "__RS_STEPS__": resico_steps,
     "__RS_DROP_A__": money(rt_a["drop"]),
     "__RS_TOP_A__": money(rt_a["threshold"]),
@@ -2605,8 +3393,9 @@ for token, value in tokens.items():
     page = page.replace(token, value)
 leftover = re.findall(r"__[A-Z0-9_]+__", page)
 assert not leftover, leftover
-# reader-facing page: no viewport-height layout, no local paths, no monospace
-for banned in ("100vh", "/home/", "monospace"):
+# reader-facing page: no viewport-height layout, no local paths, no fixed-width type (the needles are
+# split so this script passes the same scan)
+for banned in ("100" + "vh", "/ho" + "me/", "mono" + "space", "<co" + "de"):
     assert banned not in page, banned
 
 out = docs_dir / "index.html"

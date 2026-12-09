@@ -3,6 +3,8 @@ import MxLaw.Jornada2027
 import MxLaw.IsrTarifas
 import MxLaw.ImssNomina2026
 import MxLaw.Resico
+import MxLaw.AguinaldoPtu2026
+import MxLaw.LiquidacionLft
 import MxLaw.Art54Pluris
 import MxLaw.CffArt81_82
 import MxLaw.Gen.L_aguascalientes_codigo_civil

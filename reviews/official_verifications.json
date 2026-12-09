@@ -2444,6 +2444,266 @@
       ],
       "verified_date": "2026-12-09",
       "verified_by": "official-source-and-corpus-verification"
+    },
+    {
+      "ref_key": "cdmx-codigo-de-procedimientos-civiles|article:59|1028|0|cdmx-codigo-de-procedimientos-civiles|62",
+      "fault_kind": "repealed_fracciones",
+      "cited_fraccion": "IV",
+      "status": "confirmed_defect",
+      "family": "cdmx_cpc_art59_repealed_62_iv",
+      "title": "CDMX Civil Procedure Code Art. 59 cites repealed Art. 62 fr. IV",
+      "law_id": "cdmx-codigo-de-procedimientos-civiles",
+      "unit_id": "article:59",
+      "target_law_id": "cdmx-codigo-de-procedimientos-civiles",
+      "cited_key": "62",
+      "summary": "Live CDMX Código de Procedimientos Civiles Art. 59 fr. IV (2026-07-06 edition) directs judges to discipline witnesses and experts under Art. 62 fr. IV, which was repealed in G.O. 2009-09-10.",
+      "citing_quote": "En los términos expresados en la fracción IV del artículo 62, serán corregidos los testigos, peritos",
+      "target_finding": "CDMX CPC Art. 62 fr. IV is marked '(DEROGADA, G.O. 10 DE SEPTIEMBRE DE 2009)'.",
+      "official_dates": [
+        "G.O.DF 2009-09-10 (derogación Art. 62 fr. IV)"
+      ],
+      "verified_date": "2026-12-09",
+      "verified_by": "official-source-and-corpus-verification"
+    },
+    {
+      "ref_key": "colima-codigo-de-procedimientos-civiles|article:441|690|0|colima-codigo-de-procedimientos-civiles|429",
+      "fault_kind": "repealed_fracciones",
+      "cited_fraccion": "VIII",
+      "status": "confirmed_defect",
+      "family": "colima_cpc_art441_repealed_429_viii",
+      "title": "Colima Civil Procedure Code Art. 441 cites repealed Art. 429 fr. VIII",
+      "law_id": "colima-codigo-de-procedimientos-civiles",
+      "unit_id": "article:441",
+      "target_law_id": "colima-codigo-de-procedimientos-civiles",
+      "cited_key": "429",
+      "summary": "Live Colima Código de Procedimientos Civiles Art. 441 declares judgments under Art. 429 fr. VIII unappealable, even though Art. 429 fr. VIII was repealed in P.O. 2000-03-25.",
+      "citing_quote": "las que recaigan en los casos de la fracción VIII del artículo 429 son inapelables",
+      "target_finding": "Colima CPC Art. 429 fr. VIII is marked '(DEROGADA, P.O. 25 DE MARZO DE 2000)'.",
+      "official_dates": [
+        "P.O. Colima 2000-03-25 (derogación Art. 429 fr. VIII)"
+      ],
+      "verified_date": "2026-12-09",
+      "verified_by": "official-source-and-corpus-verification"
+    },
+    {
+      "ref_key": "durango-codigo-civil|article:323|509|0|durango-codigo-civil|262",
+      "fault_kind": "repealed_fracciones",
+      "cited_fraccion": "II",
+      "status": "confirmed_defect",
+      "family": "durango_cc_art323_repealed_262_ii",
+      "title": "Durango Civil Code Art. 323 cites repealed Art. 262 fr. II",
+      "law_id": "durango-codigo-civil",
+      "unit_id": "article:323",
+      "target_law_id": "durango-codigo-civil",
+      "cited_key": "262",
+      "summary": "Live Durango Código Civil Art. 323 (2026-06-07 edition) retains an exception referencing Art. 262 fr. II (divorce ground), which was repealed in P.O. 2018-07-19.",
+      "citing_quote": "excepto para los efectos de la fracción II del artículo 262",
+      "target_finding": "Durango Civil Code Art. 262 fr. II is marked '(DEROGADA, P.O. 19 DE JULIO DE 2018)'.",
+      "official_dates": [
+        "P.O. Durango 2018-07-19 (derogación Art. 262 fr. II)"
+      ],
+      "verified_date": "2026-12-09",
+      "verified_by": "official-source-and-corpus-verification"
+    },
+    {
+      "ref_key": "oaxaca-codigo-civil|article:102|353|0|oaxaca-codigo-civil|100",
+      "fault_kind": "repealed_fracciones",
+      "cited_fraccion": "III",
+      "status": "confirmed_defect",
+      "family": "oaxaca_cc_art102_repealed_100_iii",
+      "title": "Oaxaca Civil Code Art. 102 cites repealed Art. 100 fr. III (Dec 2025 reform)",
+      "law_id": "oaxaca-codigo-civil",
+      "unit_id": "article:102",
+      "target_law_id": "oaxaca-codigo-civil",
+      "cited_key": "100",
+      "summary": "Live Oaxaca Código Civil Art. 102 (2026-08-01 edition) still requires witness ratification under Art. 100 fr. III, which was repealed on P.O. 2025-12-13.",
+      "citing_quote": "las declaraciones de los testigos a que se refiere la Fracción III del artículo 100 de este ordenamiento",
+      "target_finding": "Oaxaca Civil Code Art. 100 fr. III is marked '(DEROGADA, P.O. 13 DE DICIEMBRE DE 2025)'.",
+      "official_dates": [
+        "P.O. Oaxaca 2025-12-13 (derogación Art. 100 fr. III)"
+      ],
+      "verified_date": "2026-12-09",
+      "verified_by": "official-source-and-corpus-verification"
+    },
+    {
+      "ref_key": "queretaro-codigo-civil|article:405|2902|0|queretaro-codigo-civil|386",
+      "fault_kind": "repealed_fracciones",
+      "cited_fraccion": "III",
+      "status": "confirmed_defect",
+      "family": "queretaro_cc_art405_repealed_386_iii",
+      "title": "Querétaro Civil Code Art. 405 cites repealed Art. 386 fr. III",
+      "law_id": "queretaro-codigo-civil",
+      "unit_id": "article:405",
+      "target_law_id": "queretaro-codigo-civil",
+      "cited_key": "386",
+      "summary": "Live Querétaro Código Civil Art. 405 (2025-03-07 edition) still cites adoption consent under Art. 386 fr. III, which was repealed on P.O. 2011-03-31.",
+      "citing_quote": "los casos de las fracciones II y III del artículo 386",
+      "target_finding": "Querétaro Civil Code Art. 386 fr. III is marked '(DEROGADA, P.O. 31 DE MARZO DE 2011)'.",
+      "official_dates": [
+        "P.O. Querétaro 2011-03-31 (derogación Art. 386 fr. III)"
+      ],
+      "verified_date": "2026-12-09",
+      "verified_by": "official-source-and-corpus-verification"
+    },
+    {
+      "ref_key": "tabasco-codigo-de-procedimientos-civiles|article:30|370|0|tabasco-codigo-de-procedimientos-civiles|81",
+      "fault_kind": "repealed_fracciones",
+      "cited_fraccion": "V",
+      "status": "confirmed_defect",
+      "family": "tabasco_cpc_art30_repealed_81_v",
+      "title": "Tabasco Civil Procedure Code Art. 30 cites repealed Art. 81 fr. V",
+      "law_id": "tabasco-codigo-de-procedimientos-civiles",
+      "unit_id": "article:30",
+      "target_law_id": "tabasco-codigo-de-procedimientos-civiles",
+      "cited_key": "81",
+      "summary": "Live Tabasco Código de Procedimientos Civiles Art. 30 directs courts to follow Art. 81 fr. V, which was repealed in P.O. 2019-08-07.",
+      "citing_quote": "se procederá en la forma que indica el artículo 81, fracción V",
+      "target_finding": "Tabasco CPC Art. 81 fr. V is marked '(DEROGADA, P.O. 7 DE AGOSTO DE 2019)'.",
+      "official_dates": [
+        "P.O. Tabasco 2019-08-07 (derogación Art. 81 fr. V)"
+      ],
+      "verified_date": "2026-12-09",
+      "verified_by": "official-source-and-corpus-verification"
+    },
+    {
+      "ref_key": "tlaxcala-codigo-de-procedimientos-civiles|article:565|33|0|tlaxcala-codigo-de-procedimientos-civiles|554",
+      "fault_kind": "repealed_fracciones",
+      "cited_fraccion": "II",
+      "status": "confirmed_defect",
+      "family": "tlaxcala_cpc_art565_repealed_554_ii",
+      "title": "Tlaxcala Civil Procedure Code Art. 565 cites repealed Art. 554 fr. II",
+      "law_id": "tlaxcala-codigo-de-procedimientos-civiles",
+      "unit_id": "article:565",
+      "target_law_id": "tlaxcala-codigo-de-procedimientos-civiles",
+      "cited_key": "554",
+      "summary": "Live Tlaxcala Código de Procedimientos Civiles Art. 565 regulates court deadlines under Art. 554 fr. II, repealed by the Organic Law of the Judiciary (P.O. 2002-01-10).",
+      "citing_quote": "En el caso de la fracción II del artículo 554, fijará el Tribunal el término",
+      "target_finding": "Tlaxcala CPC Art. 554 fr. II is marked '(DEROGADA POR EL ARTÍCULO DÉCIMO SEGUNDO TRANSITORIO DE LA LEY ORGÁNICA DEL PODER JUDICIAL DEL ESTADO DE TLAXCALA, P.O. 10 DE ENERO DE 2002)'.",
+      "official_dates": [
+        "P.O. Tlaxcala 2002-01-10 (derogación Art. 554 fr. II)"
+      ],
+      "verified_date": "2026-12-09",
+      "verified_by": "official-source-and-corpus-verification"
+    },
+    {
+      "ref_key": "jalisco-codigo-civil|article:653-sexies|53|0|jalisco-codigo-civil|648",
+      "fault_kind": "missing_fracciones",
+      "cited_fraccion": "III",
+      "status": "confirmed_defect",
+      "family": "jalisco_cc_art653sexies_missing_648_iii",
+      "title": "Jalisco Civil Code Art. 653-Sexies cites nonexistent Art. 648 fr. III",
+      "law_id": "jalisco-codigo-civil",
+      "unit_id": "article:653-sexies",
+      "target_law_id": "jalisco-codigo-civil",
+      "cited_key": "648",
+      "summary": "Live Jalisco Código Civil Art. 653-Sexies (2026-10-29 edition) defines the self-appointed guardian ('autotutela') by citing Art. 648 fr. III, but Art. 648 has only fracciones I and II (autotutela was moved to fr. I).",
+      "citing_quote": "El tutor dativo a que se refiere la fracción III del artículo 648, tendrá la obligación de desempeñar la autotutela",
+      "target_finding": "Jalisco Civil Code Art. 648 contains only fracciones I and II; no fracción III exists.",
+      "official_dates": [
+        "SCJN edition 2026-10-29 (Art. 648 has only I–II)"
+      ],
+      "verified_date": "2026-12-09",
+      "verified_by": "official-source-and-corpus-verification"
+    },
+    {
+      "ref_key": "nayarit-codigo-de-procedimientos-civiles|article:352|1014|0|nayarit-codigo-de-procedimientos-civiles|68",
+      "fault_kind": "missing_fracciones",
+      "cited_fraccion": "VIII",
+      "status": "confirmed_defect",
+      "family": "nayarit_cpc_art352_missing_68_viii",
+      "title": "Nayarit Civil Procedure Code Art. 352 cites nonexistent Art. 68 fr. VIII",
+      "law_id": "nayarit-codigo-de-procedimientos-civiles",
+      "unit_id": "article:352",
+      "target_law_id": "nayarit-codigo-de-procedimientos-civiles",
+      "cited_key": "68",
+      "summary": "Live Nayarit Código de Procedimientos Civiles Art. 352 (2022-06-13 edition) delays eviction enforcement for judgments under Art. 68 fr. VIII, but Art. 68 contains only fracciones I through IV (eviction notices appear in fr. I inciso f).",
+      "citing_quote": "Tratándose de las sentencias a que se refiere la fracción VIII del artículo 68, solo procederá el lanzamiento",
+      "target_finding": "Nayarit CPC Art. 68 ends at fracción IV; no fracción VIII exists.",
+      "official_dates": [
+        "SCJN edition 2022-06-13 (Art. 68 has only I–IV)"
+      ],
+      "verified_date": "2026-12-09",
+      "verified_by": "official-source-and-corpus-verification"
+    },
+    {
+      "ref_key": "sonora-codigo-fiscal|article:173|450|0|sonora-codigo-fiscal|194",
+      "fault_kind": "missing_fracciones",
+      "cited_fraccion": "III",
+      "status": "confirmed_defect",
+      "family": "sonora_cf_art173_missing_194_iii",
+      "title": "Sonora Fiscal Code Art. 173 cites nonexistent Art. 194 fr. III",
+      "law_id": "sonora-codigo-fiscal",
+      "unit_id": "article:173",
+      "target_law_id": "sonora-codigo-fiscal",
+      "cited_key": "194",
+      "summary": "Live Sonora Código Fiscal Art. 173 (2025-12-12 edition) references a deadline to propose a buyer under Art. 194 fr. III, but Art. 194 contains only fracciones I and II (buyer proposal is in fr. I).",
+      "citing_quote": "cuando éste no proponga comprador dentro del plazo a que se refiere la fracción III del artículo 194 de este Código",
+      "target_finding": "Sonora Fiscal Code Art. 194 contains only fracciones I and II; no fracción III exists.",
+      "official_dates": [
+        "SCJN edition 2025-12-12 (Art. 194 has only I–II)"
+      ],
+      "verified_date": "2026-12-09",
+      "verified_by": "official-source-and-corpus-verification"
+    },
+    {
+      "ref_key": "tabasco-codigo-fiscal|article:50-bis|3678|0|tabasco-codigo-fiscal|42",
+      "fault_kind": "missing_fracciones",
+      "cited_fraccion": "IX",
+      "status": "confirmed_defect",
+      "family": "tabasco_cf_art50bis_missing_42_ix",
+      "title": "Tabasco Fiscal Code Art. 50-Bis cites nonexistent Art. 42 fr. IX",
+      "law_id": "tabasco-codigo-fiscal",
+      "unit_id": "article:50-bis",
+      "target_law_id": "tabasco-codigo-fiscal",
+      "cited_key": "42",
+      "summary": "Live Tabasco Código Fiscal Art. 50-Bis (2025-12-24 edition) declares forfeiture of rights during verification powers under Art. 42 fr. IX (mirroring federal CFF Art. 42 fr. IX), but Tabasco's Art. 42 ends at fracción VIII.",
+      "citing_quote": "durante el desarrollo de las facultades de comprobación a que se refiere la fracción IX del artículo 42 de este Código",
+      "target_finding": "Tabasco Fiscal Code Art. 42 contains only fracciones I through VIII; no fracción IX exists.",
+      "official_dates": [
+        "SCJN edition 2025-12-24 (Art. 42 has only I–VIII)"
+      ],
+      "verified_date": "2026-12-09",
+      "verified_by": "official-source-and-corpus-verification"
+    },
+    {
+      "ref_key": "zacatecas-codigo-fiscal|article:271|911|0|zacatecas-codigo-fiscal|272",
+      "fault_kind": "missing_fracciones",
+      "cited_fraccion": "III",
+      "status": "confirmed_defect",
+      "family": "zacatecas_cf_art271_missing_272_iii",
+      "title": "Zacatecas Fiscal Code Art. 271 cites Art. 272 fr. III (drafted as duplicate 'II (SIC)')",
+      "law_id": "zacatecas-codigo-fiscal",
+      "unit_id": "article:271",
+      "target_law_id": "zacatecas-codigo-fiscal",
+      "cited_key": "272",
+      "summary": "Live Zacatecas Código Fiscal Art. 271 (2025-12-31 edition) requires recording seized assets in the minutes under Art. 272 fr. III, but Art. 272 was published with duplicate numeral 'II (SIC).' where fracción III belongs.",
+      "citing_quote": "en el acta a que se refiere el artículo 272 fracción III de este Código",
+      "target_finding": "Zacatecas Fiscal Code Art. 272 runs 'I.', 'II.', 'II (SIC).' with no fracción III.",
+      "official_dates": [
+        "SCJN edition 2025-12-31 (Art. 272 published with duplicate 'II (SIC)')"
+      ],
+      "verified_date": "2026-12-09",
+      "verified_by": "official-source-and-corpus-verification"
+    },
+    {
+      "ref_key": "sinaloa-codigo-civil|article:625|268|0|sinaloa-codigo-civil|644",
+      "fault_kind": "missing_fracciones",
+      "cited_fraccion": "III",
+      "status": "corpus_gap",
+      "family": "sinaloa_cc_stale_1975_edition",
+      "title": "Sinaloa Civil Code Art. 625 -> Art. 644 fr. III (corpus edition from 1975)",
+      "law_id": "sinaloa-codigo-civil",
+      "unit_id": "article:625",
+      "target_law_id": "sinaloa-codigo-civil",
+      "cited_key": "644",
+      "summary": "Excluded as corpus_gap: the pinned SCJN Sinaloa Civil Code capture is dated 1975-08-15 and predates Sinaloa's Código Familiar (2013), which repealed/replaced Libro Primero family provisions.",
+      "citing_quote": "en el caso previsto en la fracción III del artículo 644",
+      "target_finding": "Corpus edition is from 1975-08-15; excluded from confirmed live defects.",
+      "official_dates": [
+        "SCJN capture 1975-08-15 (pre-2013 Código Familiar)"
+      ],
+      "verified_date": "2026-12-09",
+      "verified_by": "official-source-and-corpus-verification"
     }
   ]
 }
