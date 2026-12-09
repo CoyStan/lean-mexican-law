@@ -1,14 +1,16 @@
 # Deterministically builds docs/index.html (GitHub Pages ready): a Spanish, reader-first page of
 # confirmed findings and formal proofs from Mexican Law in Lean 4. Stdlib only, zero mock data.
 # Every number on the page comes from summary.json, data/laws.csv, reviews/official_verifications.json,
-# reviews/zombie_organs_audit.json, reviews/level0_dof_audit.json or the ten formal Lean modules (eight
-# statutory analyses and two of SCJN jurisprudence); a changed field or count crashes the build instead
-# of drifting.
+# reviews/zombie_organs_audit.json, reviews/level0_dof_audit.json, reviews/cpeum_audit.json,
+# reviews/cpeum_rules.jsonl or the twelve formal Lean modules (eight statutory analyses, two of SCJN
+# jurisprudence, the bill linter and the audit of the Constitution); a changed field or count crashes
+# the build instead of drifting.
 import csv
+import datetime
 import html
 import json
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
@@ -2252,22 +2254,256 @@ assert rp_lopsrm["defect"]["citing_quote"].startswith("fracción III del artícu
 assert laws["ley-de-obras-publicas-y-servicios-relacionados-con-las-mismas"]["title"].startswith("Ley de Obras Públicas y Servicios Relacionados con las Mismas")
 
 # ---------------------------------------------------------------------------------------------
+# Apartado especial, bloque E: full reading of the Constitution. reviews/cpeum_rules.jsonl holds the
+# typed rules (one per line, each with its quote), reviews/cpeum_audit.json the findings that survived
+# a second reading, and MxLaw/CpeumAuditoria.lean the kernel-checked arithmetic. The three files must
+# agree on every count shown.
+# ---------------------------------------------------------------------------------------------
+
+cpeum_src = (root / "MxLaw/CpeumAuditoria.lean").read_text("utf8")
+cpeum_audit = json.loads((root / "reviews/cpeum_audit.json").read_text("utf8"))
+cpeum_rule_lines = (root / "reviews/cpeum_rules.jsonl").read_text("utf8").splitlines()
+cpeum_rules = [json.loads(line) for line in cpeum_rule_lines]
+
+
+def cpeum_nat(name):
+    return int(re.search(rf"^def {name} : Nat := (\d+)\b", cpeum_src, re.M).group(1))
+
+
+def cpeum_list(name):
+    return re.search(rf"^def {name} : List \w+ := \[([^\]]*)\]$", cpeum_src, re.M).group(1)
+
+
+def article_number(article_id):
+    return int(re.fullmatch(r"article:(\d+)o?", article_id).group(1))
+
+
+CPEUM_ARTICLES = cpeum_audit["constitution_articles_total"]
+CPEUM_RULES = cpeum_audit["typed_rules_total"]
+CPEUM_FINDINGS = cpeum_audit["verified_findings_total"]
+CPEUM_CANDIDATES = cpeum_audit["pass1_candidates_total"]
+CPEUM_CHARS = cpeum_audit["constitution_chars"]
+cpeum_sic = cpeum_audit["official_sic_typos"]
+CPEUM_SIC, CPEUM_SIC_ARTICLES = cpeum_sic["occurrences_total"], cpeum_sic["articles_count"]
+assert CPEUM_ARTICLES == cpeum_audit["constitution_articles_covered"] == 136
+assert (CPEUM_RULES, CPEUM_FINDINGS, CPEUM_CANDIDATES, CPEUM_CHARS) == (499, 14, 91, 490953)
+assert (CPEUM_SIC, CPEUM_SIC_ARTICLES) == (16, 12) and len(set(cpeum_sic["article_ids"])) == CPEUM_SIC_ARTICLES
+assert tuple(cpeum_nat(n) for n in (
+    "cpeumArticleCount", "cpeumTypedRulesCount", "cpeumVerifiedFindingsCount", "cpeumSicArticlesCount", "cpeumSicOccurrencesCount",
+)) == (CPEUM_ARTICLES, CPEUM_RULES, CPEUM_FINDINGS, CPEUM_SIC_ARTICLES, CPEUM_SIC)
+assert "def cpeumArticleNumbers : List Nat := List.range' 1 136" in cpeum_src and f"{CPEUM_CHARS:,} characters" in cpeum_src
+assert laws["cpeum"]["title"] == "Constitución Política de los Estados Unidos Mexicanos"
+
+# the rules: one JSON object per line, every article present, every rule with its quote
+assert len(cpeum_rule_lines) == len(cpeum_rules) == CPEUM_RULES and all(cpeum_rule_lines)
+cpeum_rule_articles = {r["article_id"] for r in cpeum_rules}
+assert len(cpeum_rule_articles) == CPEUM_ARTICLES
+assert sorted(article_number(a) for a in cpeum_rule_articles) == list(range(1, CPEUM_ARTICLES + 1))
+assert all(r["quote"].strip() and r["rule_summary_es"].strip() and r["sub_unit"].strip() for r in cpeum_rules)
+assert dict(Counter(r["kind"] for r in cpeum_rules)) == cpeum_audit["typed_rules_by_kind"]
+assert sum(cpeum_audit["typed_rules_by_kind"].values()) == CPEUM_RULES
+assert {article_number(a) for a in cpeum_sic["article_ids"]} <= set(range(1, CPEUM_ARTICLES + 1))
+
+CPEUM_THEOREMS = [
+    "cpeum_complete_coverage_136", "scjn_presidency_art94_vs_art97_contradiction", "tdj_art100_pigeonhole_recusal_impossible",
+    "art127_iii_exception_vacuous_above_half_president", "art74_iv_transition_budget_zero_days", "art3_vi_paragraph_off_by_one",
+    "art72_and_art123b_duplicate_labels", "constitutional_quorums_and_amendment_bounds",
+]
+assert re.findall(r"^theorem (\w+)", cpeum_src, re.M) == CPEUM_THEOREMS
+assert not re.findall(r"^import ", cpeum_src, re.M)
+
+cpeum_findings = cpeum_audit["findings"]
+CPEUM_GROUPS = {
+    # group in the audit file: (filter key, tag on the card, filter pill)
+    "logical_or_mathematical": ("logic", "Contradicción lógica", "Contradicciones lógicas"),
+    "broken_or_misnumbered": ("cites", "Cita o numeración", "Citas y numeración"),
+    "residual_abolished": ("extinct", "Institución extinta", "Instituciones extintas"),
+}
+assert [(f["id"], f["group"], f["proved_in_lean"]) for f in cpeum_findings] == [
+    ("cpeum_art94_vs_art97_scjn_presidency", "logical_or_mathematical", "scjn_presidency_art94_vs_art97_contradiction"),
+    ("cpeum_art100_tdj_pigeonhole", "logical_or_mathematical", "tdj_art100_pigeonhole_recusal_impossible"),
+    ("cpeum_art127_iii_vacuous_exception", "logical_or_mathematical", "art127_iii_exception_vacuous_above_half_president"),
+    ("cpeum_art74_iv_budget_zero_days", "logical_or_mathematical", "art74_iv_transition_budget_zero_days"),
+    ("cpeum_art3_vi_missing_para_12", "broken_or_misnumbered", "art3_vi_paragraph_off_by_one"),
+    ("cpeum_art79_repealed_95_ii", "broken_or_misnumbered", None),
+    ("cpeum_art122_repealed_95_ii", "broken_or_misnumbered", None),
+    ("cpeum_art27_viii_c_wrong_subdivision", "broken_or_misnumbered", None),
+    ("cpeum_art72_duplicate_inciso_i", "broken_or_misnumbered", "art72_and_art123b_duplicate_labels"),
+    ("cpeum_art123b_duplicate_fraccion_xi", "broken_or_misnumbered", "art72_and_art123b_duplicate_labels"),
+    ("cpeum_distrito_federal_and_aldf", "residual_abolished", None),
+    ("cpeum_art38_ii_auto_formal_prision", "residual_abolished", None),
+    ("cpeum_art108_consejos_judicatura_locales", "residual_abolished", None),
+    ("cpeum_art89_xvi_vs_art102a_fgr", "residual_abolished", None),
+]
+assert len(cpeum_findings) == CPEUM_FINDINGS
+cpeum_group_counts = dict(Counter(f["group"] for f in cpeum_findings))
+assert cpeum_group_counts == cpeum_audit["verified_findings_by_group"]
+assert cpeum_group_counts == {"logical_or_mathematical": 4, "broken_or_misnumbered": 6, "residual_abolished": 4}
+CPEUM_LOGIC = cpeum_group_counts["logical_or_mathematical"]
+CPEUM_TEXTUAL = CPEUM_FINDINGS - CPEUM_LOGIC
+assert CPEUM_TEXTUAL == 10
+for f in cpeum_findings:
+    assert f["quotes"] and f["title_es"].strip() and f["summary_es"].strip() and f["severity"] in ("high", "medium"), f["id"]
+    assert all(q["article_id"] in f["articles"] and q["quote"].strip() for q in f["quotes"]), f["id"]
+    assert all(a in cpeum_rule_articles for a in f["articles"]), f["id"]
+cf = {f["id"].removeprefix("cpeum_"): f for f in cpeum_findings}
+
+
+def cpeum_quotes(key):
+    return [q["quote"] for q in cf[key]["quotes"]]
+
+
+# 1. arts. 94 and 97: the two rules as Lean states them
+scjn = {a: re.search(rf"^def art{a}Rule : ScjnPresidencyRule := ⟨(\d+), \.(\w+)⟩$", cpeum_src, re.M).groups() for a in (94, 97)}
+assert scjn == {94: ("2", "rotaryByPopularVote"), 97: ("4", "electedByPleno")}, scjn
+SCJN_YEARS = {a: int(v[0]) for a, v in scjn.items()}
+assert cf["art94_vs_art97_scjn_presidency"]["articles"] == ["article:94", "article:97"]
+q94, q97 = cpeum_quotes("art94_vs_art97_scjn_presidency")
+assert "se renovará cada dos años de manera rotatoria" in q94 and q97.startswith("Cada cuatro años, el Pleno elegirá")
+assert "reformed DOF 2024-09-15" in cpeum_src
+CPEUM_REFORM_DATE = spanish_date("2024-09-15")
+assert CPEUM_REFORM_DATE == rp_cpeum["date"]
+
+# 2. art. 100: five seats, three of them in the first-instance commission, four votes on appeal
+tdj_pleno, tdj_commission, tdj_quorum = (cpeum_nat(n) for n in ("tdjPlenoSize", "tdjFirstInstanceCommission", "tdjAppealQuorum"))
+assert "def tdjNonCommissionSeats : Nat := tdjPlenoSize - tdjFirstInstanceCommission" in cpeum_src
+tdj_others = tdj_pleno - tdj_commission
+tdj_repeat = tdj_quorum - tdj_others
+assert (tdj_pleno, tdj_commission, tdj_quorum, tdj_others, tdj_repeat) == (5, 3, 4, 2, 2)
+assert "tdjNonCommissionSeats = 2 ∧" in cpeum_src and "2 ≤ fromCommission) := by" in cpeum_src
+# every way of gathering the quorum, counted here as Lean proves it for all of them
+assert min(c for c in range(tdj_commission + 1) for o in range(tdj_others + 1) if c + o >= tdj_quorum) == tdj_repeat
+q100 = cpeum_quotes("art100_tdj_pigeonhole")
+assert "cinco personas" in q100[0] and "tres de sus integrantes" in q100[1] and "mayoría de cuatro votos" in q100[2]
+
+# 3. art. 127 fr. III: the exception is empty from half of the President's pay upward
+assert "def art127ExceptionValid (presidentPay superiorPay subordinatePay : Nat) : Prop :=\n  superiorPay < subordinatePay ∧ subordinatePay ≤ presidentPay / 2" in cpeum_src
+assert "(∀ P sup sub : Nat, P / 2 ≤ sup → ¬ art127ExceptionValid P sup sub) ∧" in cpeum_src
+assert "(∀ P sup : Nat, sup + 1 ≤ P / 2 → ∃ sub : Nat, art127ExceptionValid P sup sub) := by" in cpeum_src
+assert "la mitad de la remuneración establecida para la persona titular del Ejecutivo Federal" in cpeum_quotes("art127_iii_vacuous_exception")[1]
+A127_CAP_PCT = 50
+assert all(
+    any(sup < sub <= 100 // 2 for sub in range(101)) == (sup < A127_CAP_PCT) for sup in range(101)
+)
+
+# 4. arts. 74 fr. IV and 83: days between the Executive's deadline and the Chamber's
+budget_days = {n: cpeum_nat(n) for n in ("regularSubmitDay", "transitionSubmitDay", "deputiesApproveDay")}
+sep8, nov15 = datetime.date(2025, 9, 8), datetime.date(2025, 11, 15)
+assert budget_days == {"regularSubmitDay": sep8.timetuple().tm_yday, "transitionSubmitDay": nov15.timetuple().tm_yday, "deputiesApproveDay": nov15.timetuple().tm_yday}
+BUDGET_REGULAR = budget_days["deputiesApproveDay"] - budget_days["regularSubmitDay"]
+BUDGET_TRANSITION = budget_days["deputiesApproveDay"] - budget_days["transitionSubmitDay"]
+assert (BUDGET_REGULAR, BUDGET_TRANSITION) == ((nov15 - sep8).days, 0) == (68, 0)
+assert f"budgetReviewWindowDays regularSubmitDay deputiesApproveDay = {BUDGET_REGULAR} ∧" in cpeum_src
+assert f"budgetReviewWindowDays transitionSubmitDay deputiesApproveDay = {BUDGET_TRANSITION} := by" in cpeum_src
+assert all("a más tardar el día 15 del mes de noviembre" in q for q in cpeum_quotes("art74_iv_budget_zero_days"))
+assert "8 de septiembre" in cf["art74_iv_budget_zero_days"]["summary_es"] and cf["art74_iv_budget_zero_days"]["articles"] == ["article:74", "article:83"]
+
+# 5 to 10: broken citations and duplicated labels
+assert cpeum_nat("art3ParagraphsBeforeFrI") == 11
+assert (cpeum_list("art3CitedPlanParagraphs"), cpeum_list("art3ActualPlanParagraphs")) == ("11, 12", "10, 11")
+assert "los párrafos décimo primero y décimo segundo" in cpeum_quotes("art3_vi_missing_para_12")[0]
+assert cpeum_quotes("art79_repealed_95_ii") == ["las fracciones I, II, IV, V y VI del artículo 95 de esta Constitución"]
+assert cpeum_quotes("art79_repealed_95_ii")[0] in rp_cpeum["defect"]["citing_quote"]
+q122 = cpeum_quotes("art122_repealed_95_ii")
+assert "las fracciones I a V del artículo 95" in q122[0] and "Procurador General de Justicia" in q122[1] and "día de la designación" in q122[1]
+assert "la fracción anterior" in cpeum_quotes("art27_viii_c_wrong_subdivision")[0] and "1 de diciembre de 1876" in cf["art27_viii_c_wrong_subdivision"]["summary_es"]
+art72_labels = re.findall(r'"(\w+)"', cpeum_list("art72Incisos"))
+art123b_labels = re.findall(r'"(\w+)"', cpeum_list("art123BFracciones"))
+assert art72_labels == list("ABCDEFGHI") + ["I"] and art72_labels.count("I") == 2 and "J" not in art72_labels
+assert art123b_labels[7:11] == ["VIII", "XI", "X", "XI"] and art123b_labels.count("XI") == 2 and "IX" not in art123b_labels
+assert cpeum_quotes("art72_duplicate_inciso_i")[0].startswith("I (SIC).-") and cpeum_quotes("art123b_duplicate_fraccion_xi")[0].startswith("XI (SIC).-")
+assert {"article:72", "article:123"} <= set(cpeum_sic["article_ids"])
+
+# 11 to 14: abolished institutions the text still names
+df = cf["distrito_federal_and_aldf"]
+assert df["articles"] == ["article:26", "article:73", "article:79", "article:109"] and "7 menciones" in df["summary_es"]
+assert all("Distrito Federal" in q for q in cpeum_quotes("distrito_federal_and_aldf"))
+assert cpeum_quotes("distrito_federal_and_aldf")[0].startswith("Asamblea Legislativa del Distrito Federal") and df["quotes"][0]["article_id"] == "article:73"
+assert "auto de formal prisión" in cpeum_quotes("art38_ii_auto_formal_prision")[0]
+assert "Consejos de las Judicaturas Locales" in cpeum_quotes("art108_consejos_judicatura_locales")[0]
+assert "con aprobación de la Comisión Permanente" in cpeum_quotes("art89_xvi_vs_art102a_fgr")[0] and "dos terceras partes del Senado" in cf["art89_xvi_vs_art102a_fgr"]["summary_es"]
+
+
+# quorums and majorities, recomputed here with the three functions of the Lean module
+def strict_majority(n):
+    return n // 2 + 1
+
+
+def two_thirds_ceil(k):
+    return (2 * k + 2) // 3
+
+
+def pct33_ceil(n):
+    return (33 * n + 99) // 100
+
+
+for body in ("strictMajority (n : Nat) : Nat := n / 2 + 1", "twoThirdsCeil (k : Nat) : Nat := (2 * k + 2) / 3", "thirtyThreePctCeil (n : Nat) : Nat := (33 * n + 99) / 100"):
+    assert f"def {body}" in cpeum_src, body
+deputies, senators, ministros, legislatures = (cpeum_nat(n) for n in ("deputiesTotal", "senatorsTotal", "scjnMinistrosTotal", "stateLegislaturesTotal"))
+assert (deputies, senators, ministros, legislatures) == (chamber, 128, 9, 32)
+quorum = {
+    "dip": strict_majority(deputies), "sen": strict_majority(senators),
+    "ai_dip": pct33_ceil(deputies), "ai_sen": pct33_ceil(senators),
+    "scjn": two_thirds_ceil(ministros), "states": strict_majority(legislatures),
+}
+quorum["amend_min"], quorum["amend_max"] = two_thirds_ceil(quorum["dip"]), two_thirds_ceil(deputies)
+assert quorum == {"dip": 251, "sen": 65, "ai_dip": 165, "ai_sen": 43, "scjn": 6, "states": 17, "amend_min": 168, "amend_max": 334}
+assert quorum["amend_max"] == two_thirds
+for statement in (
+    f"strictMajority deputiesTotal = {quorum['dip']}", f"strictMajority senatorsTotal = {quorum['sen']}",
+    f"thirtyThreePctCeil deputiesTotal = {quorum['ai_dip']}", f"thirtyThreePctCeil senatorsTotal = {quorum['ai_sen']}",
+    f"twoThirdsCeil scjnMinistrosTotal = {quorum['scjn']}", f"strictMajority stateLegislaturesTotal = {quorum['states']}",
+    f"twoThirdsCeil {quorum['dip']} = {quorum['amend_min']}", f"twoThirdsCeil {deputies} = {quorum['amend_max']}",
+):
+    assert has_statement(cpeum_src, statement), statement
+assert 3 * quorum["amend_min"] >= 2 * quorum["dip"] > 3 * (quorum["amend_min"] - 1)
+
+
+def article_label(article_ids):
+    names = [a.removeprefix("article:") for a in article_ids]
+    return ("Art. " if len(names) == 1 else "Arts. ") + (names[0] if len(names) == 1 else spanish_list(names))
+
+
+# on the page the textual findings come first: the four logical ones already open the block as figures
+CPEUM_CARD_ORDER = ["broken_or_misnumbered", "residual_abolished", "logical_or_mathematical"]
+cpeum_cards = [
+    {
+        "group": CPEUM_GROUPS[f["group"]][0],
+        "tag": CPEUM_GROUPS[f["group"]][1],
+        "pill": article_label(f["articles"]),
+        "proved": f["proved_in_lean"] is not None,
+        "headline": f["title_es"],
+        "body": f["summary_es"],
+        "quotes": [(article_label([q["article_id"]]), q["quote"]) for q in f["quotes"]],
+        "where": "Constitución, " + article_label(f["articles"]).replace("Arts.", "artículos").replace("Art.", "artículo"),
+    }
+    for group in CPEUM_CARD_ORDER
+    for f in cpeum_findings
+    if f["group"] == group
+]
+assert len(cpeum_cards) == CPEUM_FINDINGS and sum(c["proved"] for c in cpeum_cards) == 7
+assert all(c["proved"] for c in cpeum_cards if c["group"] == "logic")
+CPEUM_DEFAULT = "all"
+
+# ---------------------------------------------------------------------------------------------
 # Corpus of Lean modules and edition notes
 # ---------------------------------------------------------------------------------------------
 
 STATUTORY_MODULES = ["Jornada2027", "IsrTarifas", "ImssNomina2026", "Resico", "AguinaldoPtu2026", "LiquidacionLft", "Art54Pluris", "CffArt81_82"]
 JURISPRUDENCE_MODULES = ["ErrorDeSaltoScjn", "JurisprudenciaLaboral"]
 LINTER_MODULES = ["BillLinter"]
-FORMAL_MODULES = STATUTORY_MODULES + JURISPRUDENCE_MODULES + LINTER_MODULES
+CONSTITUTION_MODULES = ["CpeumAuditoria"]
+FORMAL_MODULES = STATUTORY_MODULES + JURISPRUDENCE_MODULES + LINTER_MODULES + CONSTITUTION_MODULES
 for module in FORMAL_MODULES:
     # prose in backticks may name the tactic or the placeholder; the proofs may not use either
     code = re.sub(r"`[^`\n]*`", "", (root / f"MxLaw/{module}.lean").read_text("utf8"))
     assert not re.search(r"\bsorry\b", code) and not re.search(r"\bnative_decide\b", code), module
 n_modules = len(list((root / "MxLaw").rglob("*.lean")))
 # one generated module per law, the shared Basic module, the eight statutory analyses, the two of
-# jurisprudence and the bill linter
-assert (len(STATUTORY_MODULES), len(JURISPRUDENCE_MODULES), len(LINTER_MODULES), len(FORMAL_MODULES)) == (8, 2, 1, 11)
-assert n_modules == summary["laws"] + 1 + len(FORMAL_MODULES) == 599, n_modules
+# jurisprudence, the bill linter and the audit of the Constitution
+assert (len(STATUTORY_MODULES), len(JURISPRUDENCE_MODULES), len(LINTER_MODULES), len(CONSTITUTION_MODULES)) == (8, 2, 1, 1)
+assert len(FORMAL_MODULES) == len(set(FORMAL_MODULES)) == 12
+assert n_modules == summary["laws"] + 1 + len(FORMAL_MODULES) == 600, n_modules
 imports = re.findall(r"^import MxLaw\.(\S+)$", (root / "MxLaw.lean").read_text("utf8"), re.M)
 assert imports[: 1 + len(FORMAL_MODULES)] == ["Basic"] + FORMAL_MODULES, imports[:10]
 assert len(imports) == n_modules and all(m.startswith("Gen.L_") for m in imports[1 + len(FORMAL_MODULES):])
@@ -2775,6 +3011,61 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
 .replay b { font: 600 13px/1.4 var(--sans); color: var(--ink); }
 .replay span { grid-column: 2; font-size: 16px; line-height: 1.45; color: var(--body); }
 .replay .rose b { color: var(--rose-ink); } .replay .sage b { color: var(--sage-ink); }
+.stratum.top { border-bottom: 0; background: var(--surface); }
+.stratum.top + .stratum { border-radius: 0; }
+
+/* bloque E: the four kernel-checked findings as tinted figures, then the fourteen cards */
+.head.sub { margin: 72px auto 28px; }
+.head.sub h4 { font-size: 22px; line-height: 1.26; letter-spacing: -.006em; }
+.head.sub p { margin-top: 10px; font: 400 14px/1.5 var(--sans); color: var(--muted); }
+.head.sub .pills { margin-top: 20px; }
+.strip.trio + .head.sub { margin-top: 64px; }
+.proofs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.proof { display: flex; flex-direction: column; padding: 24px 26px 24px; border-radius: 16px; background: var(--pw); border: 1px solid var(--pl); }
+.proof.blue { --pw: #E5EDF4; --pl: #C3D4E4; } .proof.rose { --pw: #F6E6E7; --pl: #E7C8CC; }
+.proof.ochre { --pw: #F6ECD9; --pl: #E3D0A8; } .proof.sage { --pw: #E8EEDE; --pl: #CAD5B6; }
+.proof-k { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font: 600 12px/1.3 var(--sans); letter-spacing: .05em; text-transform: uppercase; color: var(--ink); }
+.proof-k em {
+  margin-left: auto; padding: 5px 9px; border-radius: 7px; background: var(--paper); border: 1px solid var(--pl);
+  font: 500 12.5px/1 var(--sans); letter-spacing: 0; text-transform: none; color: var(--body);
+}
+.proof h4 { margin-top: 14px; font-size: 22px; line-height: 1.26; letter-spacing: -.006em; }
+.proof-fig {
+  flex: 1; display: flex; flex-direction: column; margin-top: 18px; padding: 18px 18px 16px; border-radius: 12px;
+  background: var(--paper); border: 1px solid var(--pl); font: 400 12.5px/1.4 var(--sans); color: var(--muted);
+}
+.proof-fig b { font-weight: 600; color: var(--ink); }
+.proof-d { margin-top: 16px; font-size: 16px; line-height: 1.5; }
+.pf-row + .pf-row { margin-top: 12px; }
+.pf-l { margin-bottom: 6px; }
+.pf-track { position: relative; height: 28px; border-radius: 7px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.pf-track i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px 7px 5px 7px; opacity: .82; }
+.pf-track i.end { left: auto; right: 0; width: 5px; border-radius: 2px; opacity: 1; }
+.pf-track span { position: absolute; left: 10px; top: 0; font: 600 13px/28px var(--sans); color: var(--ink); white-space: nowrap; }
+.pf-track span.end { left: auto; right: 14px; }
+.proof-fig .blue { background: var(--blue-2); } .proof-fig .rose { background: var(--rose-2); }
+.proof-fig .sage { background: var(--sage-2); }
+.pf-axis { display: flex; justify-content: space-between; gap: 8px; margin-top: 7px; font-size: 12px; line-height: 1.3; }
+.pf-axis.tri { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pf-axis.tri span:nth-child(2) { text-align: center; } .pf-axis.tri span:nth-child(3) { text-align: right; }
+.pf-seats { display: flex; align-items: flex-start; gap: 22px; margin-bottom: 16px; }
+.pf-seats > div { width: min-content; }
+.dots { display: flex; align-items: center; gap: 8px; }
+.dots i { flex: none; width: 30px; height: 30px; border-radius: 50%; }
+.dots.votes i.rose { box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--ink); margin-left: 3px; }
+.dots.votes span { min-width: 0; margin-left: 8px; }
+.brace { display: block; height: 7px; margin-top: 6px; border: 1.5px solid var(--faint); border-top: 0; border-radius: 0 0 6px 6px; }
+.cap { margin-top: 6px; }
+.pf-split { display: flex; height: 46px; border-radius: 7px; overflow: hidden; }
+.pf-split span { display: grid; place-items: center; padding: 0 6px; text-align: center; font: 600 12.5px/1.2 var(--sans); color: var(--ink); }
+.pf-split .ok { background: #C7D5B2; }
+.pf-split .void { background: repeating-linear-gradient(135deg, #EBC2C8 0 6px, #F3D8DB 6px 12px); }
+.pf-verdict { margin-top: auto; padding-top: 16px; font: 600 13px/1.4 var(--sans); color: var(--ink); }
+.pf-verdict::before { content: ""; display: block; margin-bottom: 12px; border-top: 1px dashed var(--pl); }
+.frontera .cards.cpeum-cards { margin-top: 0; }
+.card blockquote cite { display: block; margin-top: 4px; font: 500 12px/1.4 var(--sans); font-style: normal; color: var(--muted); }
+.count.proved { display: inline-flex; align-items: center; gap: 7px; color: var(--sage-ink); font-weight: 500; }
+.readout.quorum { margin-top: 0; }
 .frontera + footer .colophon { margin-top: 0; padding-top: 40px; border-top: 0; }
 
 /* colophon */
@@ -2908,6 +3199,8 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
   .readout.tri > div:nth-child(even) { padding-left: 0; border-left: 0; }
   .readout.tri > div + div { border-top: 1px solid var(--line); }
   .readout.tri .u { max-width: none; }
+  .proofs { grid-template-columns: minmax(0, 1fr); }
+  .head.sub { margin-top: 56px; }
 }
 @media (max-width: 560px) {
   body { font-size: 17px; }
@@ -2937,6 +3230,10 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
   .toc-bar { gap: 10px; }
   .seg.wrap button { height: auto; min-height: 30px; padding-block: 6px; line-height: 1.3; white-space: normal; }
   .readout.fine .v { font-size: 21px; }
+  .proof { padding: 20px 18px 20px; }
+  .proof h4, .head.sub h4 { font-size: 20px; }
+  .proof-fig { padding: 16px 14px 14px; }
+  .count.proved { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -3126,6 +3423,14 @@ document.querySelectorAll('#filters .pill').forEach(btn => btn.addEventListener(
   cards.forEach(c => {
     c.hidden = !(f === 'all' || (f === 'featured' ? c.dataset.featured === 'true' : c.dataset.level === f || c.dataset.kind === f));
   });
+}));
+
+// ---- Apartado especial E: Constitución, filters ----------------------------------------------
+const cpeumCards = [...document.querySelectorAll('#cpeum-cards .card')];
+document.querySelectorAll('#cpeum-filters .pill').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('#cpeum-filters .pill').forEach(b => b.setAttribute('aria-pressed', b === btn));
+  const f = btn.dataset.filter;
+  cpeumCards.forEach(c => { c.hidden = !(f === 'all' || c.dataset.group === f); });
 }));
 
 // ---- Hallazgo 2: jornada --------------------------------------------------------------------
@@ -4121,6 +4426,135 @@ linter_cards_html = "".join(
     for c in linter_cards
 )
 assert len(linter_cards) == len(BL_REPLAYS) == 2
+
+
+def dots(n, tint=""):
+    return "<i></i>" * n if not tint else f'<i class="{tint}"></i>' * n
+
+
+scjn_pct = 100 * SCJN_YEARS[94] // SCJN_YEARS[97]
+assert scjn_pct == 50 and SCJN_YEARS[97] == 4
+cpeum_proofs = [
+    {
+        "tint": "blue", "where": "Arts. 94 y 97", "kind": "Contradicción directa",
+        "headline": f"La presidencia de la Corte dura {SCJN_YEARS[94]} años en un artículo y {SCJN_YEARS[97]} en otro",
+        "aria": f"El artículo 94 fija una presidencia rotatoria de {SCJN_YEARS[94]} años; el artículo 97, una de {SCJN_YEARS[97]} años elegida por el Pleno.",
+        "fig": (
+            f'<div class="pf-row"><p class="pf-l"><b>Art. 94</b> · rotatoria, según los votos de cada candidatura</p>'
+            f'<div class="pf-track"><i class="blue" style="width:{scjn_pct}%"></i><span>{SCJN_YEARS[94]} años</span></div></div>'
+            f'<div class="pf-row"><p class="pf-l"><b>Art. 97</b> · elegida por el Pleno de entre sus miembros</p>'
+            f'<div class="pf-track"><i class="rose" style="width:100%"></i><span>{SCJN_YEARS[97]} años</span></div></div>'
+            '<p class="pf-axis">' + "".join(f"<span>{y}</span>" for y in range(SCJN_YEARS[97])) + f"<span>{SCJN_YEARS[97]} años</span></p>"
+        ),
+        "verdict": f"{SCJN_YEARS[94]} ≠ {SCJN_YEARS[97]}. Ninguna regla cumple los dos artículos a la vez.",
+        "body": f"La reforma judicial del {CPEUM_REFORM_DATE} cambió el artículo 94 y dejó intacto el 97. Los dos textos difieren en la duración del cargo y en quién lo asigna.",
+    },
+    {
+        "tint": "rose", "where": "Art. 100", "kind": "Principio del palomar",
+        "headline": f"Con {tdj_pleno} magistrados, {tdj_quorum} votos obligan a que {tdj_repeat} revisen su propio fallo",
+        "aria": (
+            f"De {tdj_pleno} integrantes, {tdj_commission} forman la comisión de primera instancia y {tdj_others} son ajenos. "
+            f"La apelación exige {tdj_quorum} votos."
+        ),
+        "fig": (
+            '<div class="pf-seats">'
+            f'<div><p class="dots">{dots(tdj_commission, "rose")}</p><span class="brace"></span><p class="cap"><b>{tdj_commission}</b> en la comisión de primera instancia</p></div>'
+            f'<div><p class="dots">{dots(tdj_others, "sage")}</p><span class="brace"></span><p class="cap"><b>{tdj_others}</b> ajenos a ella</p></div>'
+            "</div>"
+            f'<p class="pf-l">Apelación ante el Pleno, por mayoría de <b>{tdj_quorum} votos</b></p>'
+            f'<p class="dots votes">{dots(tdj_others, "sage")}{dots(tdj_repeat, "rose")}<span>{tdj_others} ajenos + {tdj_repeat} de la comisión</span></p>'
+        ),
+        "verdict": f"Para llegar a {tdj_quorum} votos, al menos {tdj_repeat} jueces apelados deben volver a votar.",
+        "body": f"El Tribunal de Disciplina Judicial resuelve en comisiones de {tdj_commission} y sus fallos se impugnan ante el Pleno de {tdj_pleno}. Solo {tdj_others} magistrados no participaron en la primera instancia.",
+    },
+    {
+        "tint": "ochre", "where": "Art. 127, fr. III", "kind": "Excepción vacía",
+        "headline": f"La excepción salarial queda vacía si el superior gana {A127_CAP_PCT}% o más que el Presidente",
+        "aria": f"Si el superior gana menos de {A127_CAP_PCT}% del sueldo presidencial, la excepción cabe. De {A127_CAP_PCT}% a 100%, es imposible.",
+        "fig": (
+            '<p class="pf-l">Sueldo del superior jerárquico, como parte del sueldo presidencial</p>'
+            f'<div class="pf-split"><span class="ok" style="width:{A127_CAP_PCT}%">la excepción cabe</span>'
+            f'<span class="void" style="width:{100 - A127_CAP_PCT}%">∅ excepción imposible</span></div>'
+            f'<p class="pf-axis tri"><span>0%</span><span><b>{A127_CAP_PCT}%</b><br>tope de la excepción</span><span><b>100%</b><br>Presidente</span></p>'
+        ),
+        "verdict": f"Con un superior en la mitad derecha de la escala, nadie puede ganar más que él sin rebasar el tope de {A127_CAP_PCT}%.",
+        "body": "La fracción III permite ganar más que el superior por trabajo técnico especializado o por tener varios empleos públicos, pero limita la suma a la mitad del sueldo presidencial.",
+    },
+    {
+        "tint": "sage", "where": "Arts. 74, fr. IV, y 83", "kind": f"Plazo de {BUDGET_TRANSITION} días",
+        "headline": f"En año de relevo presidencial, Diputados tiene {BUDGET_TRANSITION} días para aprobar el Presupuesto",
+        "aria": f"En un año ordinario hay {BUDGET_REGULAR} días entre el 8 de septiembre y el 15 de noviembre. En año de relevo, la entrega y la aprobación vencen el 15 de noviembre.",
+        "fig": (
+            '<div class="pf-row"><p class="pf-l"><b>Año ordinario</b> · el Ejecutivo entrega a más tardar el 8 de septiembre</p>'
+            f'<div class="pf-track"><i class="sage" style="width:100%"></i><span>{BUDGET_REGULAR} días</span></div></div>'
+            '<div class="pf-row"><p class="pf-l"><b>Año de relevo</b> · puede entregar hasta el 15 de noviembre</p>'
+            f'<div class="pf-track"><i class="rose end"></i><span class="end">{BUDGET_TRANSITION} días</span></div></div>'
+            '<p class="pf-axis"><span>8 sep</span><span>15 nov, límite para aprobar</span></p>'
+        ),
+        "verdict": "En año de relevo, el plazo para entregar y el plazo para aprobar vencen el mismo día.",
+        "body": "La Cámara de Diputados debe aprobar el Presupuesto a más tardar el 15 de noviembre. Cuando inicia un sexenio, el Ejecutivo puede entregar el proyecto ese mismo día.",
+    },
+]
+assert len(cpeum_proofs) == CPEUM_LOGIC
+cpeum_proofs_html = "".join(
+    f'<article class="proof {c["tint"]}"><p class="proof-k"><span>{esc(c["where"])}</span><em>{esc(c["kind"])}</em></p>'
+    f'<h4>{esc(c["headline"])}</h4>'
+    f'<div class="proof-fig" role="img" aria-label="{esc(c["aria"])}">{c["fig"]}<p class="pf-verdict">{esc(c["verdict"])}</p></div>'
+    f'<p class="proof-d">{esc(c["body"])}</p></article>'
+    for c in cpeum_proofs
+)
+cpeum_filters = [("all", "Todos", CPEUM_FINDINGS)] + [
+    (CPEUM_GROUPS[g][0], CPEUM_GROUPS[g][2], cpeum_group_counts[g]) for g in CPEUM_GROUPS
+]
+assert [(label, n) for _, label, n in cpeum_filters] == [
+    ("Todos", 14), ("Contradicciones lógicas", 4), ("Citas y numeración", 6), ("Instituciones extintas", 4)]
+assert all(n == sum(key == "all" or c["group"] == key for c in cpeum_cards) for key, _, n in cpeum_filters)
+cpeum_pills = "".join(
+    f'<button class="pill" type="button" data-filter="{key}" aria-pressed="{str(key == CPEUM_DEFAULT).lower()}">{label} ({n})</button>'
+    for key, label, n in cpeum_filters
+)
+cpeum_cards_html = "".join(
+    f'<article class="card" data-group="{c["group"]}"{"" if CPEUM_DEFAULT in ("all", c["group"]) else " hidden"}>'
+    f'<p class="card-top"><span class="tag">{esc(c["tag"])}</span><span class="where-pill">{esc(c["pill"])}</span>'
+    + ('<span class="count proved"><i class="dab sage"></i>Demostrado en Lean</span>' if c["proved"] else "")
+    + f'</p><h4>{esc(c["headline"])}</h4><p class="card-body">{esc(c["body"])}</p>'
+    + "".join(f'<blockquote lang="es">«{esc(q)}»<cite>{esc(where)}</cite></blockquote>' for where, q in c["quotes"])
+    + f'<dl><div><dt>Dónde</dt><dd>{esc(c["where"])}</dd></div>'
+    f'<div><dt>Verificación</dt><dd>Segunda lectura contra el texto vigente{", con prueba en Lean" if c["proved"] else ""}</dd></div></dl></article>'
+    for c in cpeum_cards
+)
+cpeum_html = (
+    '<div class="head">'
+    f'<p class="bloque-tag"><b>E</b>Constitución completa · {CPEUM_ARTICLES} artículos</p>'
+    f"<h3>Leímos los {CPEUM_ARTICLES} artículos de la Constitución: {CPEUM_LOGIC} contradicciones matemáticas y {CPEUM_TEXTUAL} fallos de texto</h3>"
+    f'<p class="stand">Recorrimos el texto vigente completo, {CPEUM_CHARS:,} caracteres, y lo convertimos en {CPEUM_RULES} reglas tipadas, '
+    f"cada una con su cita textual. De {CPEUM_CANDIDATES} inconsistencias candidatas, {CPEUM_FINDINGS} resistieron una segunda lectura contra el texto. "
+    f"Hay {cpeum_group_counts['logical_or_mathematical']} contradicciones lógicas o aritméticas que Lean demuestra, "
+    f"{cpeum_group_counts['broken_or_misnumbered']} citas rotas o numeraciones duplicadas y "
+    f"{cpeum_group_counts['residual_abolished']} instituciones extintas que el texto todavía nombra.</p>"
+    "</div>"
+    '<div class="strip trio">'
+    f'<div><p class="n">{cpeum_audit["constitution_articles_covered"]} / {CPEUM_ARTICLES}</p><p class="l">artículos leídos completos, con {CPEUM_RULES} reglas tipadas y cotejadas con su cita textual</p></div>'
+    f'<div><p class="n">{CPEUM_FINDINGS}</p><p class="l">hallazgos objetivos, verificados en segunda lectura contra el texto vigente</p></div>'
+    f'<div><p class="n">{CPEUM_SIC}</p><p class="l">erratas oficiales marcadas «(sic)», en {CPEUM_SIC_ARTICLES} artículos constitucionales</p></div>'
+    "</div>"
+    f'<div class="head sub"><h4>Las {CPEUM_LOGIC} contradicciones que Lean demuestra</h4>'
+    "<p>Cada figura resume una prueba que el núcleo de Lean verificó. Las citas textuales están en las tarjetas de abajo.</p></div>"
+    f'<div class="proofs">{cpeum_proofs_html}</div>'
+    f'<div class="head sub"><h4>Los {CPEUM_FINDINGS} hallazgos, con su cita textual</h4>'
+    f'<div class="pills" id="cpeum-filters" role="group" aria-label="Filtrar hallazgos de la Constitución">{cpeum_pills}</div></div>'
+    f'<div class="cards cpeum-cards" id="cpeum-cards">{cpeum_cards_html}</div>'
+    '<div class="head sub"><h4>Quórums y mayorías, con la aritmética comprobada</h4>'
+    "<p>Lean calcula los umbrales que la Constitución expresa como fracciones o porcentajes.</p></div>"
+    '<div class="readout fine quorum">'
+    f'<div><p class="k">Quórum para sesionar, art. 63</p><p class="v">{quorum["dip"]} / {deputies}</p><p class="u">diputados. En el Senado, {quorum["sen"]} de {senators}</p></div>'
+    f'<div><p class="k">Acción de inconstitucionalidad, art. 105</p><p class="v">33%</p><p class="u">de una cámara: {quorum["ai_dip"]} diputados o {quorum["ai_sen"]} senadores</p></div>'
+    f'<div><p class="k">Invalidez de una norma, art. 105</p><p class="v">{quorum["scjn"]} / {ministros}</p><p class="u">votos en el Pleno de la Suprema Corte</p></div>'
+    f'<div><p class="k">Reforma constitucional, art. 135</p><p class="v">{quorum["amend_min"]} a {quorum["amend_max"]}</p>'
+    f'<p class="u">votos de diputados, dos tercios de los presentes: desde el quórum mínimo hasta el pleno completo. Además, {quorum["states"]} de {legislatures} congresos locales</p></div>'
+    "</div>"
+    f'<p class="aside">Auditoría estrictamente textual y matemática de los {CPEUM_ARTICLES} artículos vigentes: no adopta postura política ni sustituye la interpretación constitucional de la Suprema Corte.</p>'
+)
 organ_aria = "Menciones vigentes: " + spanish_list([f'{r["short"]}, {r["n"]}' for r in organ_rows]) + "."
 rt_a, rt_m = resico_top["annual"], resico_top["monthly"]
 xiii, xv = orphans["XIII"], orphans["XV"]
@@ -4143,8 +4577,11 @@ TOC_SPECIAL = [
     ("frontera-juris", "B", "Jurisprudencia laboral"),
     ("frontera-origen", "C", "Origen oficial (DOF)"),
     ("frontera-linter", "D", "Linter legislativo"),
+    ("frontera-cpeum", "E", f"Constitución ({CPEUM_ARTICLES})"),
 ]
-assert len(TOC_LAW) - 1 == len(STATUTORY_MODULES) == 8 and len(TOC_SPECIAL) == 4
+assert len(TOC_LAW) - 1 == len(STATUTORY_MODULES) == 8 and len(TOC_SPECIAL) == 5
+# every entry the scroll-spy follows: the nine of the law, the dossier label and its five blocks
+assert len(TOC_LAW) + 1 + len(TOC_SPECIAL) == 15
 
 
 def toc_items(entries):
@@ -4189,7 +4626,7 @@ PAGE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Derecho mexicano en Lean: hallazgos y pruebas formales</title>
-<meta name="description" content="__LAWS__ leyes y códigos mexicanos verificados, __DEFECTS__ errores confirmados en el texto vigente y __N_FORMAL__ análisis formales en Lean 4: jornada laboral 2027, ISR e IMSS 2026, RESICO, aguinaldo y PTU, liquidación laboral, artículo 54 constitucional y Código Fiscal, más un apartado especial sobre jurisprudencia de la Suprema Corte, el origen oficial de los textos y un linter que simula iniciativas antes de que se voten.">
+<meta name="description" content="__LAWS__ leyes y códigos mexicanos verificados, __DEFECTS__ errores confirmados en el texto vigente y __N_FORMAL__ análisis formales en Lean 4: jornada laboral 2027, ISR e IMSS 2026, RESICO, aguinaldo y PTU, liquidación laboral, artículo 54 constitucional y Código Fiscal, más un apartado especial sobre jurisprudencia de la Suprema Corte, el origen oficial de los textos un linter que simula iniciativas antes de que se voten y una auditoría de los __CP_ARTICLES__ artículos de la Constitución.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet">
@@ -4226,7 +4663,7 @@ __TOC__
     <div class="hero-text">
       <h1>Verificamos __LAWS__ leyes mexicanas. Esto fue lo que encontramos.</h1>
       <p>Cotejamos el texto vigente de __LAWS__ leyes, reglamentos y códigos —federales y estatales— con las normas a las que remiten. Confirmamos __DEFECTS__ errores activos: remisiones a artículos y fracciones derogados o que nunca existieron, una de ellas en la propia Constitución.</p>
-      <p>Además, formalizamos en Lean 4 —un verificador de demostraciones matemáticas— la reforma laboral que arranca en 2027, el ISR y las cuotas del IMSS de 2026, el régimen RESICO, el aguinaldo y el reparto de utilidades, la liquidación laboral, el tope de sobrerrepresentación del artículo 54 constitucional y las multas del Código Fiscal. Las pruebas señalan dónde el texto admite dos lecturas incompatibles, dónde un centavo más de sueldo o un día más de antigüedad cambia todo el resultado y dónde se sanciona una falta que dejó de existir. Un apartado especial va más allá del texto: lo cruza con jurisprudencia obligatoria de la Suprema Corte, audita su origen en el Diario Oficial y simula una iniciativa antes de que se vote.</p>
+      <p>Además, formalizamos en Lean 4 —un verificador de demostraciones matemáticas— la reforma laboral que arranca en 2027, el ISR y las cuotas del IMSS de 2026, el régimen RESICO, el aguinaldo y el reparto de utilidades, la liquidación laboral, el tope de sobrerrepresentación del artículo 54 constitucional y las multas del Código Fiscal. Las pruebas señalan dónde el texto admite dos lecturas incompatibles, dónde un centavo más de sueldo o un día más de antigüedad cambia todo el resultado y dónde se sanciona una falta que dejó de existir. Un apartado especial va más allá del texto: lo cruza con jurisprudencia obligatoria de la Suprema Corte, audita su origen en el Diario Oficial, simula una iniciativa antes de que se vote y lee completos los __CP_ARTICLES__ artículos de la Constitución.</p>
       <div class="pills">
         <a class="pill" href="#hallazgos">Ver los hallazgos ↓</a>
         <a class="pill" href="#jornada">Explorar Jornada 2027</a>
@@ -4239,7 +4676,7 @@ __TOC__
     <div class="strip">
       <div><p class="n">__LAWS__</p><p class="l">leyes y códigos verificados, federales y estatales</p></div>
       <div><p class="n">__DEFECTS__</p><p class="l">errores confirmados en el texto vigente</p></div>
-      <div><p class="n">__N_FORMAL__</p><p class="l">análisis formales: ocho sobre el texto de las leyes, dos sobre jurisprudencia de la Suprema Corte y un linter de iniciativas</p></div>
+      <div><p class="n">__N_FORMAL__</p><p class="l">análisis formales: ocho sobre el texto de las leyes, dos sobre jurisprudencia de la Suprema Corte, un linter de iniciativas y una auditoría de la Constitución</p></div>
       <div><p class="n">__N_MODULES__</p><p class="l">módulos en Lean 4, uno por cada ley y análisis</p></div>
     </div>
   </div>
@@ -4604,9 +5041,14 @@ __TOC__
         <div>
           <p class="badge">Apartado especial · Más allá del texto de la ley</p>
           <h2 id="frontera-title">Frontera judicial y origen oficial</h2>
-          <p class="dossier-intro">Los ocho hallazgos anteriores revisan lo que dice el texto de las leyes. Este apartado va un paso distinto: cruza esas fórmulas con criterios obligatorios de la Suprema Corte —donde termina la aritmética y empieza el criterio judicial— y audita el origen oficial de los textos frente al Diario Oficial de la Federación. Cierra con un linter que simula una iniciativa antes de que se vote.</p>
+          <p class="dossier-intro">Los ocho hallazgos anteriores revisan lo que dice el texto de las leyes. Este apartado va un paso distinto: cruza esas fórmulas con criterios obligatorios de la Suprema Corte —donde termina la aritmética y empieza el criterio judicial— y audita el origen oficial de los textos frente al Diario Oficial de la Federación. Sigue con un linter que simula una iniciativa antes de que se vote y cierra con una lectura completa de los __CP_ARTICLES__ artículos de la Constitución.</p>
         </div>
         <nav class="strata" aria-label="Contenido del apartado especial">
+          <div class="stratum top">
+            <p class="s-k">Norma suprema</p>
+            <p class="s-t">Los __CP_ARTICLES__ artículos de la Constitución, leídos completos</p>
+            <p class="s-b"><a class="pill" href="#frontera-cpeum">E · Constitución (__CP_ARTICLES__)</a></p>
+          </div>
           <div class="stratum">
             <p class="s-k">Criterio judicial</p>
             <p class="s-t">Jurisprudencia obligatoria de la Suprema Corte frente a la letra de la ley</p>
@@ -4754,6 +5196,10 @@ __TOC__
         <p class="aside" data-linter="aguinaldo">El art. 96, párrafo 1, de la LISR impide retener ISR a quien en el mes solo percibe un salario mínimo general; la prueba mide la base gravable del art. 93, fr. XIV, y aplica plenamente desde un centavo arriba del mínimo.</p>
         <p class="aside" data-linter="replays" hidden>Cualquiera puede repetir estas simulaciones, o revisar otra propuesta de reforma, con el linter de <a href="https://github.com/CoyStan/lean-mexican-law" style="color:var(--ink);text-decoration-color:var(--line-2);text-underline-offset:3px;">el repositorio</a> (tools/lint_bill.py).</p>
       </article>
+
+      <article class="bloque" id="frontera-cpeum">
+        __CPEUM__
+      </article>
     </div>
   </section>
 
@@ -4841,6 +5287,8 @@ tokens = {
     "__L0_OLDEST_TITLE__": esc(L0_OLDEST_TITLE),
     "__L0_CODES__": L0_CODES,
     "__L0_CARDS__": level0_cards_html,
+    "__CPEUM__": cpeum_html,
+    "__CP_ARTICLES__": str(CPEUM_ARTICLES),
     "__BL_TABS__": linter_tabs,
     "__BL_CARDS__": linter_cards_html,
     "__BL_TIMES_G__": bill_g["times"],

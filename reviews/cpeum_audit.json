@@ -1,0 +1,332 @@
+{
+  "audit_date": "2026-12-09",
+  "base_commit": "a0ff5837f796c6f241fb40e164b31f0f5b206db9",
+  "constitution_articles_total": 136,
+  "constitution_articles_covered": 136,
+  "constitution_chars": 490953,
+  "typed_rules_total": 499,
+  "typed_rules_by_kind": {
+    "definition": 16,
+    "duty": 48,
+    "exemption": 10,
+    "invalidity": 8,
+    "org_structure": 41,
+    "power": 71,
+    "procedure": 43,
+    "prohibition": 74,
+    "right": 29,
+    "term_or_deadline": 78,
+    "threshold_or_quorum": 81
+  },
+  "pass1_candidates_total": 91,
+  "verified_findings_total": 14,
+  "verified_findings_by_group": {
+    "broken_or_misnumbered": 6,
+    "logical_or_mathematical": 4,
+    "residual_abolished": 4
+  },
+  "official_sic_typos": {
+    "articles_count": 12,
+    "occurrences_total": 16,
+    "article_ids": [
+      "article:13",
+      "article:20",
+      "article:27",
+      "article:28",
+      "article:47",
+      "article:72",
+      "article:90",
+      "article:111",
+      "article:115",
+      "article:117",
+      "article:119",
+      "article:123"
+    ]
+  },
+  "findings": [
+    {
+      "id": "cpeum_art94_vs_art97_scjn_presidency",
+      "group": "logical_or_mathematical",
+      "severity": "high",
+      "articles": [
+        "article:94",
+        "article:97"
+      ],
+      "title_es": "Contradicción directa: la Presidencia de la SCJN dura 2 años rotatorios (art. 94) o 4 años electa por el Pleno (art. 97)",
+      "summary_es": "La reforma judicial del 15 de septiembre de 2024 cambió el artículo 94 para establecer que la presidencia de la Suprema Corte rota cada dos años según la votación ciudadana, pero dejó intacto el artículo 97, que sigue ordenando que cada cuatro años el Pleno elija de entre sus miembros al Presidente de la Corte.",
+      "quotes": [
+        {
+          "article_id": "article:94",
+          "quote": "La presidencia de la Corte se renovará cada dos años de manera rotatoria en función del número de votos que obtenga cada candidatura en la elección respectiva"
+        },
+        {
+          "article_id": "article:97",
+          "quote": "Cada cuatro años, el Pleno elegirá de entre sus miembros al Presidente de la Suprema Corte de Justicia de la Nación, el cual no podrá ser reelecto para el período inmediato posterior."
+        }
+      ],
+      "proved_in_lean": "scjn_presidency_art94_vs_art97_contradiction"
+    },
+    {
+      "id": "cpeum_art100_tdj_pigeonhole",
+      "group": "logical_or_mathematical",
+      "severity": "high",
+      "articles": [
+        "article:100"
+      ],
+      "title_es": "Principio del palomar en el Tribunal de Disciplina Judicial: 5 integrantes, 3 en primera instancia y 4 votos en apelación",
+      "summary_es": "El artículo 100 integra al TDJ con 5 magistrados, encarga la primera instancia a comisiones de 3 y exige mayoría de 4 votos del Pleno para resolver las impugnaciones. Como solo quedan 2 integrantes ajenos a la primera instancia, es matemáticamente imposible reunir 4 votos sin que al menos 2 de los 3 jueces apelados vuelvan a votar su propia resolución.",
+      "quotes": [
+        {
+          "article_id": "article:100",
+          "quote": "El Tribunal de Disciplina se integrará por cinco personas electas por la ciudadanía a nivel nacional"
+        },
+        {
+          "article_id": "article:100",
+          "quote": "en primera instancia a través de comisiones conformadas por tres de sus integrantes"
+        },
+        {
+          "article_id": "article:100",
+          "quote": "Sus resoluciones podrán ser impugnadas ante el Pleno, que resolverá por mayoría de cuatro votos"
+        }
+      ],
+      "proved_in_lean": "tdj_art100_pigeonhole_recusal_impossible"
+    },
+    {
+      "id": "cpeum_art127_iii_vacuous_exception",
+      "group": "logical_or_mathematical",
+      "severity": "high",
+      "articles": [
+        "article:127"
+      ],
+      "title_es": "Excepción salarial matemáticamente vacía (art. 127 fr. III)",
+      "summary_es": "La fracción III prohíbe ganar igual o más que el superior jerárquico, salvo por trabajo técnico especializado o varios empleos públicos, pero topa la suma en la mitad del sueldo del Ejecutivo Federal. Lean demuestra que, para cualquier superior que gane 50% o más del sueldo presidencial, la excepción es un conjunto vacío: nunca puede cumplirse.",
+      "quotes": [
+        {
+          "article_id": "article:127",
+          "quote": "Ninguna persona servidora pública podrá tener una remuneración igual o mayor que su superior jerárquico; salvo que el excedente sea consecuencia del desempeño de varios empleos públicos"
+        },
+        {
+          "article_id": "article:127",
+          "quote": "la suma de dichas retribuciones no deberá exceder la mitad de la remuneración establecida para la persona titular del Ejecutivo Federal"
+        }
+      ],
+      "proved_in_lean": "art127_iii_exception_vacuous_above_half_president"
+    },
+    {
+      "id": "cpeum_art74_iv_budget_zero_days",
+      "group": "logical_or_mathematical",
+      "severity": "high",
+      "articles": [
+        "article:74",
+        "article:83"
+      ],
+      "title_es": "Ventana de 0 días para aprobar el Presupuesto en año de relevo presidencial (art. 74 fr. IV)",
+      "summary_es": "En años ordinarios el Ejecutivo entrega el Presupuesto a más tardar el 8 de septiembre y Diputados lo aprueba a más tardar el 15 de noviembre (68 días). En años de inicio de sexenio (art. 83), el Ejecutivo puede entregarlo hasta el 15 de noviembre —el mismo día límite en que Diputados debe aprobarlo— dejando una ventana de cero días.",
+      "quotes": [
+        {
+          "article_id": "article:74",
+          "quote": "La Cámara de Diputados deberá aprobar el Presupuesto de Egresos de la Federación a más tardar el día 15 del mes de noviembre."
+        },
+        {
+          "article_id": "article:74",
+          "quote": "Cuando inicie su encargo en la fecha prevista por el artículo 83, el Ejecutivo Federal hará llegar a la Cámara la iniciativa de Ley de Ingresos y el proyecto de Presupuesto de Egresos de la Federación a más tardar el día 15 del mes de noviembre."
+        }
+      ],
+      "proved_in_lean": "art74_iv_transition_budget_zero_days"
+    },
+    {
+      "id": "cpeum_art3_vi_missing_para_12",
+      "group": "broken_or_misnumbered",
+      "severity": "high",
+      "articles": [
+        "article:3o"
+      ],
+      "title_es": "Cita desfasada a un párrafo inexistente en educación (art. 3o fr. VI inc. a)",
+      "summary_es": "El artículo 3o tiene exactamente 11 párrafos antes de la fracción I. Sin embargo, su fracción VI inciso a) remite al «párrafo cuarto» (hoy párrafo 3) y a los «párrafos décimo primero y décimo segundo» (hoy párrafos 10 y 11; el párrafo 12 previo a las fracciones no existe).",
+      "quotes": [
+        {
+          "article_id": "article:3o",
+          "quote": "Impartir la educación con apego a los mismos fines y criterios que establece el párrafo cuarto, y la fracción II, así como cumplir los planes y programas a que se refieren los párrafos décimo primero y décimo segundo"
+        }
+      ],
+      "proved_in_lean": "art3_vi_paragraph_off_by_one"
+    },
+    {
+      "id": "cpeum_art79_repealed_95_ii",
+      "group": "broken_or_misnumbered",
+      "severity": "high",
+      "articles": [
+        "article:79",
+        "article:95"
+      ],
+      "title_es": "Titular de la Auditoría Superior de la Federación remite a la fracción II derogada del art. 95 (art. 79)",
+      "summary_es": "El artículo 79 exige al titular de la ASF cumplir «las fracciones I, II, IV, V y VI del artículo 95 de esta Constitución», pero la fracción II (edad mínima de 35 años) fue derogada por la reforma judicial del 15 de septiembre de 2024.",
+      "quotes": [
+        {
+          "article_id": "article:79",
+          "quote": "las fracciones I, II, IV, V y VI del artículo 95 de esta Constitución"
+        }
+      ],
+      "proved_in_lean": null
+    },
+    {
+      "id": "cpeum_art122_repealed_95_ii",
+      "group": "broken_or_misnumbered",
+      "severity": "high",
+      "articles": [
+        "article:122",
+        "article:95"
+      ],
+      "title_es": "Segunda cita constitucional a la fracción II derogada del art. 95, ahora para magistrados de CDMX (art. 122 Base IV)",
+      "summary_es": "El artículo 122, Base IV, exige a magistrados del Tribunal Superior de Justicia de la CDMX cumplir «las fracciones I a V del artículo 95» (incluyendo la fracción II derogada en 2024), además de conservar las referencias obsoletas «Procurador General de Justicia» y «día de la designación» pese a la elección popular.",
+      "quotes": [
+        {
+          "article_id": "article:122",
+          "quote": "deberán reunir como mínimo los requisitos establecidos en las fracciones I a V del artículo 95 de esta Constitución."
+        },
+        {
+          "article_id": "article:122",
+          "quote": "cargo de Secretario o equivalente o de Procurador General de Justicia, o de integrante del Poder Legislativo local, durante el año previo al día de la designación."
+        }
+      ],
+      "proved_in_lean": null
+    },
+    {
+      "id": "cpeum_art27_viii_c_wrong_subdivision",
+      "group": "broken_or_misnumbered",
+      "severity": "medium",
+      "articles": [
+        "article:27"
+      ],
+      "title_es": "Cita a «la fracción anterior» en lugar del «inciso anterior» (art. 27 fr. VIII inc. c)",
+      "summary_es": "El inciso c) de la fracción VIII declara nulas diligencias practicadas «durante el período de tiempo a que se refiere la fracción anterior». La fracción VII regula la propiedad ejidal y no contiene ningún periodo; las fechas (desde el 1 de diciembre de 1876) están en el inciso b) de la propia fracción VIII.",
+      "quotes": [
+        {
+          "article_id": "article:27",
+          "quote": "practicados durante el período de tiempo a que se refiere la fracción anterior"
+        }
+      ],
+      "proved_in_lean": null
+    },
+    {
+      "id": "cpeum_art72_duplicate_inciso_i",
+      "group": "broken_or_misnumbered",
+      "severity": "medium",
+      "articles": [
+        "article:72"
+      ],
+      "title_es": "Dos incisos «I» y ningún «J» en el procedimiento legislativo federal (art. 72)",
+      "summary_es": "Los incisos del artículo 72 corren de A a H, siguen con «I.» y repiten «I (SIC).-» donde corresponde el inciso J; además ese último inciso conserva las expresiones extintas «funciones de cuerpo electoral» y «delitos oficiales».",
+      "quotes": [
+        {
+          "article_id": "article:72",
+          "quote": "I (SIC).- El Ejecutivo de la Unión no puede hacer observaciones a las resoluciones del Congreso"
+        }
+      ],
+      "proved_in_lean": "art72_and_art123b_duplicate_labels"
+    },
+    {
+      "id": "cpeum_art123b_duplicate_fraccion_xi",
+      "group": "broken_or_misnumbered",
+      "severity": "medium",
+      "articles": [
+        "article:123"
+      ],
+      "title_es": "Falta la fracción IX y se duplica la fracción XI en el art. 123 Apartado B",
+      "summary_es": "En el Apartado B del artículo 123, tras la fracción VIII aparece «XI (SIC).-» (despido justificado), seguida de X y de otra fracción XI (seguridad social): la fracción IX está ausente en el texto oficial.",
+      "quotes": [
+        {
+          "article_id": "article:123",
+          "quote": "XI (SIC).- Los trabajadores sólo podrán ser suspendidos o cesados por causa justificada, en los términos que fije la ley."
+        }
+      ],
+      "proved_in_lean": "art72_and_art123b_duplicate_labels"
+    },
+    {
+      "id": "cpeum_distrito_federal_and_aldf",
+      "group": "residual_abolished",
+      "severity": "high",
+      "articles": [
+        "article:26",
+        "article:73",
+        "article:79",
+        "article:109"
+      ],
+      "title_es": "«Distrito Federal» (4 artículos) y «Asamblea Legislativa del Distrito Federal» (art. 73) diez años después de 2016",
+      "summary_es": "Aunque la reforma del 29 de enero de 2016 transformó el Distrito Federal en Ciudad de México y sustituyó la Asamblea Legislativa por el Congreso local, cuatro artículos constitucionales (26, 73, 79 y 109) conservan 7 menciones al «Distrito Federal» y el art. 73 sigue ordenando rendir cuenta pública a la extinta «Asamblea Legislativa del Distrito Federal».",
+      "quotes": [
+        {
+          "article_id": "article:73",
+          "quote": "Asamblea Legislativa del Distrito Federal, al rendir la cuenta pública."
+        },
+        {
+          "article_id": "article:26",
+          "quote": "leyes federales, de las entidades federativas y del Distrito Federal"
+        },
+        {
+          "article_id": "article:79",
+          "quote": "servidores públicos de los estados, municipios, del Distrito Federal y sus demarcaciones territoriales"
+        },
+        {
+          "article_id": "article:109",
+          "quote": "así como del Distrito Federal y sus demarcaciones territoriales, contarán con órganos internos"
+        }
+      ],
+      "proved_in_lean": null
+    },
+    {
+      "id": "cpeum_art38_ii_auto_formal_prision",
+      "group": "residual_abolished",
+      "severity": "high",
+      "articles": [
+        "article:38",
+        "article:19"
+      ],
+      "title_es": "Suspensión de derechos ciudadanos por «auto de formal prisión», figura extinguida en 2008 (art. 38 fr. II)",
+      "summary_es": "La fracción II del artículo 38 sigue suspendiendo derechos ciudadanos «a contar desde la fecha del auto de formal prisión», figura eliminada por la reforma penal de 2008 que la sustituyó por el auto de vinculación a proceso en el artículo 19.",
+      "quotes": [
+        {
+          "article_id": "article:38",
+          "quote": "a contar desde la fecha del auto de formal prisión"
+        }
+      ],
+      "proved_in_lean": null
+    },
+    {
+      "id": "cpeum_art108_consejos_judicatura_locales",
+      "group": "residual_abolished",
+      "severity": "medium",
+      "articles": [
+        "article:108",
+        "article:110"
+      ],
+      "title_es": "«Consejos de las Judicaturas Locales» en art. 108 frente a «órganos de administración» en art. 110",
+      "summary_es": "La reforma judicial de 2024 sustituyó los Consejos de la Judicatura por Tribunales de Disciplina y órganos de administración judicial en los artículos 110, 111, 116 y 122, pero dejó «Consejos de las Judicaturas Locales» en el párrafo tercero del artículo 108.",
+      "quotes": [
+        {
+          "article_id": "article:108",
+          "quote": "los miembros de los Consejos de las Judicaturas Locales"
+        }
+      ],
+      "proved_in_lean": null
+    },
+    {
+      "id": "cpeum_art89_xvi_vs_art102a_fgr",
+      "group": "residual_abolished",
+      "severity": "medium",
+      "articles": [
+        "article:89",
+        "article:102"
+      ],
+      "title_es": "Choque de facultad de nombramiento del FGR en recesos del Senado (art. 89 fr. XVI vs. art. 102-A)",
+      "summary_es": "La fracción XVI del artículo 89 conserva la regla pre-2014 de que en receso del Senado el Ejecutivo puede hacer los nombramientos de la fracción IX (hoy Fiscal General de la República) con aprobación de la Comisión Permanente, en tensión con el artículo 102 Apartado A que exige designación por dos terceras partes del Senado.",
+      "quotes": [
+        {
+          "article_id": "article:89",
+          "quote": "el Presidente de la República podrá hacer los nombramientos de que hablan las fracciones III, IV y IX, con aprobación de la Comisión Permanente."
+        }
+      ],
+      "proved_in_lean": null
+    }
+  ]
+}
