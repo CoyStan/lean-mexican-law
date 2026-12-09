@@ -1,7 +1,8 @@
 # Deterministically builds docs/index.html (GitHub Pages ready): a Spanish, reader-first page of
 # confirmed findings and formal proofs from Mexican Law in Lean 4. Stdlib only, zero mock data.
-# Every number on the page comes from summary.json, data/laws.csv, reviews/official_verifications.json
-# or the four Level-2 Lean modules; a changed field or count crashes the build instead of drifting.
+# Every number on the page comes from summary.json, data/laws.csv, reviews/official_verifications.json,
+# reviews/zombie_organs_audit.json or the six formal Lean modules; a changed field or count crashes
+# the build instead of drifting.
 import csv
 import html
 import json
@@ -250,7 +251,7 @@ EDITORIAL_COPY = {
 }
 
 # ---------------------------------------------------------------------------------------------
-# Hallazgo 5: CFF arts. 81-82, parsed from the Lean module that proves the orphan sanctions
+# Hallazgo 6: CFF arts. 81-82, parsed from the Lean module that proves the orphan sanctions
 # (MxLaw/CffArt81_82.lean: art81Fractions, art82Brackets, exact_orphan_sanctions)
 # ---------------------------------------------------------------------------------------------
 
@@ -515,8 +516,402 @@ for key, name, g, lead, callout in ISR_PRESETS:
     }
 ISR_DEFAULT = "escalon"
 
+ISR_LABELS = {
+    "cap": f"Tope: {money(subsidy_limit)}", "top": f"{money(net_pay(subsidy_limit))} netos",
+    "bottom": f"{money(net_pay(step_gross))} netos", "drop": f"−{money(cliff_drop)}", "sub": "por ganar $0.01 más",
+    "dead": f"Zona muerta: {money(dead_zone)} de sueldo bruto", "dead_short": money(dead_zone),
+    "be": money(first_break_even),
+}
+
 # ---------------------------------------------------------------------------------------------
-# Hallazgo 4: CPEUM art. 54 fr. V, parsed from MxLaw/Art54Pluris.lean
+# Hallazgo 3, second view: worker IMSS quotas on top of ISR, parsed from MxLaw/ImssNomina2026.lean
+# (workerImssMonthlyFromGross, realNetPayMonthly, lss_art36_smg_cliff_2026, lss_art36_dead_zone_2026,
+# combined_subsidio_cliff_2026, combined_subsidio_dead_zone_2026, cap_25_uma_marginal_zero).
+# ---------------------------------------------------------------------------------------------
+
+imss_src = (root / "MxLaw/ImssNomina2026.lean").read_text("utf8")
+uma_daily = lean_nat(imss_src, "umaDaily2026")
+smg_daily = lean_nat(imss_src, "smgDaily2026")
+month_days = lean_nat(imss_src, "monthDays")
+integration_bps = lean_nat(imss_src, "minIntegrationFactorBps")
+# worker rates in 1/100000 of the contribution base (LSS arts. 25, 106, 107, 147 and 168)
+imss_base_parts = [lean_nat(imss_src, n) for n in ("emWorkerRate", "gmPensionWorkerRate", "ivWorkerRate", "cesantiaVejezWorkerRate")]
+imss_base_rate = sum(imss_base_parts)
+imss_excess_rate = lean_nat(imss_src, "excess3UmaWorkerRate")
+assert (uma_daily, smg_daily, month_days, integration_bps) == (11731, 31504, 30, 10493)
+assert (imss_base_parts, imss_base_rate, imss_excess_rate) == ([250, 375, 625, 1125], 2375, 400)
+assert "def baseWorkerRate : Nat := emWorkerRate + gmPensionWorkerRate + ivWorkerRate + cesantiaVejezWorkerRate" in imss_src
+assert "250 + 375 + 625 + 1125 = 2375 ∧ 2375 + 400 = 2775" in imss_src
+for definition in ("def threeUmaDaily2026 : Centavos := 3 * umaDaily2026", "def cap25UmaDaily2026 : Centavos := 25 * umaDaily2026",
+                   "def smgMonthly30 : Centavos := monthDays * smgDaily2026", "open MxLaw.IsrTarifas",
+                   "min (g * minIntegrationFactorBps / 10000) (monthDays * cap25UmaDaily2026)",
+                   "g - netIsrWithSubsidy g - workerImssMonthlyFromGross g"):
+    assert definition in imss_src, definition
+smg_monthly = month_days * smg_daily
+three_uma_monthly = month_days * 3 * uma_daily
+cap_sbc_monthly = month_days * 25 * uma_daily
+assert (smg_monthly, three_uma_monthly, cap_sbc_monthly) == (945120, 1055790, 8798250)
+
+
+def sbc_monthly(g):
+    return min(g * integration_bps // 10000, cap_sbc_monthly)
+
+
+def worker_imss(g):
+    if g <= smg_monthly:
+        return 0
+    sbc = sbc_monthly(g)
+    return sbc * imss_base_rate // 100000 + max(sbc - three_uma_monthly, 0) * imss_excess_rate // 100000
+
+
+def real_net(g):
+    return g - isr_withheld(g) - worker_imss(g)
+
+
+smg_step = smg_monthly + 1
+imss_max = worker_imss(10 * cap_sbc_monthly)
+imss_cap_gross = 8384876
+imss_be1, imss_be2 = 972308, 1211401
+IMSS_PROVEN = [
+    ("maxWorkerImss30 = 239927", imss_max),
+    ("netIsrWithSubsidy 945120 = 13365", isr_withheld(smg_monthly)),
+    ("workerImssMonthlyFromGross 945120 = 0", worker_imss(smg_monthly)),
+    ("realNetPayMonthly 945120 = 931755", real_net(smg_monthly)),
+    ("netIsrWithSubsidy 945121 = 13365", isr_withheld(smg_step)),
+    ("workerImssMonthlyFromGross 945121 = 23553", worker_imss(smg_step)),
+    ("realNetPayMonthly 945121 = 908203", real_net(smg_step)),
+    ("realNetPayMonthly 945120 - realNetPayMonthly 945121 = 23552", real_net(smg_monthly) - real_net(smg_step)),
+    ("realNetPayMonthly 972308 = 931755", real_net(imss_be1)),
+    ("972307 - 945120 = 27187", imss_be1 - 1 - smg_monthly),
+    ("netIsrWithSubsidy 1149266 = 35576", isr_withheld(subsidy_limit)),
+    ("workerImssMonthlyFromGross 1149266 = 29240", worker_imss(subsidy_limit)),
+    ("realNetPayMonthly 1149266 = 1084450", real_net(subsidy_limit)),
+    ("netIsrWithSubsidy 1149267 = 89141", isr_withheld(step_gross)),
+    ("workerImssMonthlyFromGross 1149267 = 29240", worker_imss(step_gross)),
+    ("realNetPayMonthly 1149267 = 1030886", real_net(step_gross)),
+    ("realNetPayMonthly 1149266 - realNetPayMonthly 1149267 = 53564", real_net(subsidy_limit) - real_net(step_gross)),
+    ("realNetPayMonthly 1211401 = 1084450", real_net(imss_be2)),
+    ("1211400 - 1149266 = 62134", imss_be2 - 1 - subsidy_limit),
+]
+for statement, value in IMSS_PROVEN:
+    assert statement in imss_src, statement
+    assert value == int(statement.rsplit("= ", 1)[1]), (statement, value)
+for theorem in ("lss_art36_dead_zone_2026", "combined_subsidio_dead_zone_2026", "cap_25_uma_marginal_zero", "two_cliffs_in_2026_payroll"):
+    assert f"theorem {theorem}" in imss_src, theorem
+# the two universally quantified dead zones, re-checked centavo by centavo against the model
+assert "945121 ≤ g → g ≤ 972307 → realNetPayMonthly g < realNetPayMonthly 945120" in imss_src
+assert "1149267 ≤ g → g ≤ 1211400 → realNetPayMonthly g < realNetPayMonthly 1149266" in imss_src
+assert all(real_net(g) < real_net(smg_monthly) for g in range(smg_step, imss_be1))
+assert all(real_net(g) < real_net(subsidy_limit) for g in range(step_gross, imss_be2))
+# 25-UMA ceiling: the contribution base stops growing at exactly this gross
+assert "(h₁ : 8384876 ≤ g₁)" in imss_src and "∀ g : Nat, 8384876 ≤ g → workerImssMonthlyFromGross g = 239927" in imss_src
+assert sbc_monthly(imss_cap_gross) == cap_sbc_monthly > sbc_monthly(imss_cap_gross - 1)
+assert worker_imss(imss_cap_gross) == imss_max
+
+imss_drop1 = real_net(smg_monthly) - real_net(smg_step)
+imss_drop2 = real_net(subsidy_limit) - real_net(step_gross)
+imss_dead1 = imss_be1 - 1 - smg_monthly
+imss_dead2 = imss_be2 - 1 - subsidy_limit
+assert imss_drop2 == cliff_drop and imss_dead2 > dead_zone
+
+
+def ppm10_pct(rate):
+    return f"{rate // 1000}.{rate % 1000:03d}%"
+
+
+def bps_factor(bps):
+    return f"{bps // 10000}.{bps % 10000:04d}"
+
+
+assert [money(v) for v in (uma_daily, smg_daily, smg_monthly, imss_max, imss_cap_gross)] == [
+    "$117.31", "$315.04", "$9,451.20", "$2,399.27", "$83,848.76"]
+assert [ppm10_pct(r) for r in (imss_base_rate, imss_excess_rate, imss_base_rate + imss_excess_rate)] == ["2.375%", "0.400%", "2.775%"]
+assert bps_factor(integration_bps) == "1.0493"
+assert [money(v) for v in (smg_step, real_net(smg_monthly), real_net(smg_step), worker_imss(smg_step), imss_drop1, imss_dead1, imss_be1 - 1, imss_be1)] == [
+    "$9,451.21", "$9,317.55", "$9,082.03", "$235.53", "$235.52", "$271.87", "$9,723.07", "$9,723.08"]
+assert [money(v) for v in (real_net(subsidy_limit), real_net(step_gross), isr_withheld(subsidy_limit), isr_withheld(step_gross),
+                           worker_imss(step_gross), imss_drop2, imss_dead2, imss_be2 - 1, imss_be2)] == [
+    "$10,844.50", "$10,308.86", "$355.76", "$891.41", "$292.40", "$535.64", "$621.34", "$12,114.00", "$12,114.01"]
+
+# Chart window: $9,200 to $12,400 gross lies inside one ISR bracket. Net pay is straight between the
+# plotted points; the only bend is where the contribution base passes three UMAs and the 0.400% applies.
+NOM_X0, NOM_X1, NOM_XSTEP = 920000, 1240000, 40000
+NOM_Y0, NOM_Y1, NOM_YSTEP = 860000, 1140000, 40000
+assert isr_bracket(NOM_X0) is isr_bracket(NOM_X1)
+nom_kink = -(-three_uma_monthly * 10000 // integration_bps)
+assert sbc_monthly(nom_kink) >= three_uma_monthly > sbc_monthly(nom_kink - 1)
+nom_order = [("start", NOM_X0), ("top1", smg_monthly), ("bottom1", smg_step), ("be1", imss_be1), ("kink", nom_kink),
+             ("top2", subsidy_limit), ("bottom2", step_gross), ("be2", imss_be2), ("end", NOM_X1)]
+assert [g for _, g in nom_order] == sorted(g for _, g in nom_order)
+nom_points = {name: {"g": g, "net": real_net(g)} for name, g in nom_order}
+assert all(NOM_Y0 < pt["net"] < NOM_Y1 for pt in nom_points.values()), nom_points
+
+NOM_PRESETS = [
+    ("smg", "SMG", smg_monthly,
+     "{g}, el salario mínimo de 30 días.",
+     "A quien gana el salario mínimo no se le descuenta cuota del IMSS: el artículo 36 de la Ley del Seguro Social la carga completa al patrón. Después de {isr} de ISR quedan {net} de bolsillo."),
+    ("imss", "Escalón IMSS", smg_step,
+     "{g}, un centavo arriba del mínimo.",
+     "El patrón deja de cubrir la cuota obrera y al trabajador se le descuentan {imss}. Quedan {net} de bolsillo: {drop1} menos por ganar un centavo más. Lean demuestra que ningún sueldo hasta {dead1_end} deja más que el salario mínimo."),
+    ("subsidio", "Escalón Subsidio", step_gross,
+     "{g}, el escalón del subsidio.",
+     "El subsidio al empleo desaparece y el ISR sube de {isr_before} a {isr}; la cuota del IMSS sigue en {imss}. Quedan {net} de bolsillo, {drop2} menos. Con el IMSS, la zona muerta crece de {dead_isr} a {dead2} y llega hasta {dead2_end}."),
+    ("tope", "Tope 25 UMAs", imss_cap_gross,
+     "{g}, el tope de 25 UMA.",
+     "Desde este sueldo la base de cotización deja de crecer: la cuota obrera se queda en {imss} al mes, por alto que sea el sueldo."),
+]
+nom_presets = {}
+for key, name, g, lead, callout in NOM_PRESETS:
+    fmt = {
+        "g": money(g), "isr": money(isr_withheld(g)), "imss": money(worker_imss(g)), "net": money(real_net(g)),
+        "isr_before": money(isr_withheld(g - 1)), "drop1": money(imss_drop1), "drop2": money(imss_drop2),
+        "dead1_end": money(imss_be1 - 1), "dead2_end": money(imss_be2 - 1),
+        "dead_isr": money(dead_zone), "dead2": money(imss_dead2),
+    }
+    nom_presets[key] = {
+        "gc": g, "netc": real_net(g), "pill": f"{name} ({fmt['g']})",
+        "lead": lead.format(**fmt), "callout": callout.format(**fmt),
+        **{k: fmt[k] for k in ("g", "isr", "imss", "net")},
+    }
+NOM_DEFAULT = "imss"
+assert [v["pill"] for v in nom_presets.values()] == [
+    "SMG ($9,451.20)", "Escalón IMSS ($9,451.21)", "Escalón Subsidio ($11,492.67)", "Tope 25 UMAs ($83,848.76)"]
+
+ISR_VIEWS = {
+    "isr": {
+        "title": "Sueldo neto mensual después de ISR y subsidio al empleo, según el sueldo bruto",
+        "note": "Pesos mensuales con la tarifa y el subsidio vigentes de febrero a diciembre de 2026. Esta vista solo descuenta ISR; la vista «Nómina real» resta además la cuota obrera del IMSS.",
+        "aria": f"Sueldo neto mensual para sueldos brutos de {ISR_X0 // 100:,} a {ISR_X1 // 100:,} pesos. El neto sube hasta {money(net_pay(subsidy_limit))} con un bruto de {money(subsidy_limit)}, cae a {money(net_pay(step_gross))} con un centavo más y no se recupera hasta un bruto de {money(first_break_even)}.",
+    },
+    "nomina": {
+        "title": "Sueldo de bolsillo mensual después de ISR, subsidio al empleo y cuota obrera del IMSS",
+        "note": f"La cuota obrera es de {ppm10_pct(imss_base_rate)} del salario base de cotización, más {ppm10_pct(imss_excess_rate)} sobre lo que exceda de tres UMA ({ppm10_pct(imss_base_rate + imss_excess_rate)} en total). El salario base se calcula con el factor de integración mínimo del primer año de trabajo ({bps_factor(integration_bps)}), que suma aguinaldo y prima vacacional de ley. UMA 2026: {money(uma_daily)} diarios. Salario mínimo general: {money(smg_daily)} diarios, {money(smg_monthly)} por 30 días. Con el tope de 25 UMA, la cuota máxima es de {money(imss_max)} al mes desde un sueldo bruto de {money(imss_cap_gross)}.",
+        "aria": f"Sueldo de bolsillo mensual para sueldos brutos de {NOM_X0 // 100:,} a {NOM_X1 // 100:,} pesos, con dos escalones. Al pasar de {money(smg_monthly)} a {money(smg_step)} el neto cae {money(imss_drop1)} y no se recupera hasta {money(imss_be1)}. Al pasar de {money(subsidy_limit)} a {money(step_gross)} cae {money(imss_drop2)} y no se recupera hasta {money(imss_be2)}.",
+    },
+}
+nom_cliffs = [
+    {"top": "top1", "bottom": "bottom1", "be": "be1", "drop": f"−{money(imss_drop1)}", "dead": money(imss_dead1),
+     "range": f"{money(smg_step)} a {money(imss_be1 - 1)}"},
+    {"top": "top2", "bottom": "bottom2", "be": "be2", "drop": f"−{money(imss_drop2)}", "dead": money(imss_dead2),
+     "range": f"{money(step_gross)} a {money(imss_be2 - 1)}"},
+]
+
+# ---------------------------------------------------------------------------------------------
+# Hallazgo 4: RESICO personas físicas, parsed from MxLaw/Resico.lean
+# (resico_monthly_four_cliffs, resico_annual_four_cliffs, resico_monthly_top_dead_zone,
+# resico_annual_top_dead_zone, resico_lumpiness_penalty, resico_vs_art152_low_expense_advantage,
+# resico_vs_art152_high_expense_crossover). The rate applies to the whole revenue, not to the excess.
+# ---------------------------------------------------------------------------------------------
+
+resico_src = (root / "MxLaw/Resico.lean").read_text("utf8")
+resico_ceiling = {
+    int(y): int(v)
+    for y, v in re.findall(r"^  \| \.y(\d{4}) => (\d+)$", re.search(r"def resicoCeiling : ResicoYear → Centavos\n((?:  \|.*\n)+)", resico_src).group(1), re.M)
+}
+assert resico_ceiling == {2026: 350000000, 2027: 500000000}, resico_ceiling
+assert "DOF `2026-11-13`" in resico_src and "effective `2027-01-01`" in resico_src
+RESICO_DOF_DATE = "13 de noviembre de 2026"
+
+
+def resico_table(period):
+    block = re.search(
+        rf"def resico{period}RateBps \(yr : ResicoYear\) \(g : Centavos\) : BasisPoints :=\n  if g = 0 then 0\n"
+        r"((?:  else if g ≤ \d+ then \d+\n)+)  else if g ≤ resicoCeiling yr then (\d+)\n  else 0\n", resico_src)
+    bands = [(int(up), int(bps)) for up, bps in re.findall(r"g ≤ (\d+) then (\d+)", block.group(1))]
+    assert f"def resico{period}Tax (yr : ResicoYear) (g : Centavos) : Centavos :=\n  (g * resico{period}RateBps yr g) / 10000" in resico_src
+    assert f"def resico{period}Net (yr : ResicoYear) (g : Centavos) : Centavos :=\n  g - resico{period}Tax yr g" in resico_src
+    return bands, int(block.group(2))
+
+
+resico_bands = {}
+resico_bands["annual"], resico_top_bps = resico_table("Annual")
+resico_bands["monthly"], monthly_top_bps = resico_table("Monthly")
+assert resico_bands["annual"] == [(30000000, 100), (60000000, 110), (100000000, 150), (250000000, 200)]
+assert resico_bands["monthly"] == [(2500000, 100), (5000000, 110), (8333333, 150), (20833333, 200)]
+assert resico_top_bps == monthly_top_bps == 250
+
+
+def resico_bps(period, g):
+    # every amount handled here is positive and under both ceilings
+    assert 0 < g <= resico_ceiling[2026], g
+    return next((bps for up, bps in resico_bands[period] if g <= up), resico_top_bps)
+
+
+def resico_tax(period, g):
+    return g * resico_bps(period, g) // 10000
+
+
+def resico_net(period, g):
+    return g - resico_tax(period, g)
+
+
+def bps_pct(bps):
+    return f"{bps / 100:g}%"
+
+
+def has_statement(src, statement):
+    # the statement as written in a theorem, with its number complete (not a prefix of a longer one)
+    return re.search(re.escape(statement) + r"(?!\d)", src) is not None
+
+
+RESICO_LEAN = {"annual": "Annual", "monthly": "Monthly"}
+resico_cliffs = {}
+for period, lean_name in RESICO_LEAN.items():
+    resico_cliffs[period] = []
+    for (g, bps), bps_next in zip(resico_bands[period], [b for _, b in resico_bands[period][1:]] + [resico_top_bps]):
+        drop = resico_net(period, g) - resico_net(period, g + 1)
+        for statement, value in (
+            (f"resico{lean_name}Tax yr {g} = ", resico_tax(period, g)),
+            (f"resico{lean_name}Tax yr {g + 1} = ", resico_tax(period, g + 1)),
+            (f"resico{lean_name}Net yr {g} = ", resico_net(period, g)),
+            (f"resico{lean_name}Net yr {g + 1} = ", resico_net(period, g + 1)),
+            (f"resico{lean_name}Net yr {g} - resico{lean_name}Net yr {g + 1} = ", drop),
+        ):
+            assert has_statement(resico_src, f"{statement}{value}"), (statement, value)
+        resico_cliffs[period].append({"g": g, "drop": drop, "from": bps_pct(bps), "to": bps_pct(bps_next)})
+assert [money(c["g"]) + " −" + money(c["drop"]) for c in resico_cliffs["monthly"]] == [
+    "$25,000.00 −$24.99", "$50,000.00 −$199.99", "$83,333.33 −$416.66", "$208,333.33 −$1,041.66"]
+assert [money(c["g"]) + " −" + money(c["drop"]) for c in resico_cliffs["annual"]] == [
+    "$300,000.00 −$299.99", "$600,000.00 −$2,399.99", "$1,000,000.00 −$4,999.99", "$2,500,000.00 −$12,499.99"]
+assert [(c["from"], c["to"]) for c in resico_cliffs["annual"]] == [("1%", "1.1%"), ("1.1%", "1.5%"), ("1.5%", "2%"), ("2%", "2.5%")]
+
+resico_top = {}
+for period, lean_name, dead_expected in (("annual", "annual", 1282050), ("monthly", "monthly", 106837)):
+    threshold = lean_nat(resico_src, f"{lean_name}TopThreshold")
+    break_even = lean_nat(resico_src, f"{lean_name}TopBreakEven")
+    assert threshold == resico_bands[period][-1][0]
+    dead = break_even - 1 - threshold
+    assert f"({lean_name}TopBreakEven - 1 - {lean_name}TopThreshold = {dead})" in resico_src and dead == dead_expected
+    assert f"theorem resico_{lean_name}_top_dead_zone" in resico_src
+    assert f"{threshold + 1} ≤ g ∧ g ≤ {break_even - 1} →" in resico_src
+    target = resico_net(period, threshold)
+    assert has_statement(resico_src, f"resico{RESICO_LEAN[period]}Net yr {lean_name}TopBreakEven = {target}")
+    # the universally quantified dead zone, re-checked centavo by centavo against the model
+    assert all(resico_net(period, g) < target for g in range(threshold + 1, break_even))
+    assert resico_net(period, break_even) == target
+    resico_top[period] = {"threshold": threshold, "be": break_even, "dead": dead, "drop": resico_cliffs[period][-1]["drop"]}
+assert [money(resico_top[p][k]) for p in ("annual", "monthly") for k in ("dead", "be")] == [
+    "$12,820.50", "$2,512,820.51", "$1,068.37", "$209,401.71"]
+
+# resico_lumpiness_penalty: same annual revenue and annual ISR, different provisional payments
+steady_months, steady_each = map(int, re.search(r"def steadyMonthlySchedule : List Centavos :=\n  List\.replicate (\d+) (\d+)\n", resico_src).groups())
+lumpy_one, lumpy_zero_months = map(int, re.search(r"def lumpyMonthlySchedule : List Centavos :=\n  (\d+) :: List\.replicate (\d+) 0\n", resico_src).groups())
+assert (steady_months, steady_each, lumpy_one, lumpy_zero_months) == (12, 2000000, 24000000, 11)
+lumpy_revenue = steady_months * steady_each
+assert lumpy_revenue == lumpy_one and 1 + lumpy_zero_months == steady_months
+steady_provisional = steady_months * resico_tax("monthly", steady_each)
+lumpy_provisional = resico_tax("monthly", lumpy_one)
+lumpy_annual_tax = resico_tax("annual", lumpy_revenue)
+for statement, value in (
+    ("annualProvisionalMonthlyTax yr steadyMonthlySchedule = 240000", steady_provisional),
+    ("annualProvisionalMonthlyTax yr lumpyMonthlySchedule = 600000", lumpy_provisional),
+    ("resicoAnnualTax yr (listSum lumpyMonthlySchedule) = 240000", lumpy_annual_tax),
+    ("annualProvisionalMonthlyTax yr steadyMonthlySchedule = 360000", lumpy_provisional - steady_provisional),
+):
+    assert statement in resico_src, statement
+    assert value == int(statement.rsplit("= ", 1)[1]), (statement, value)
+assert "2 * annualProvisionalMonthlyTax yr lumpyMonthlySchedule =\n      5 * annualProvisionalMonthlyTax yr steadyMonthlySchedule" in resico_src
+assert 2 * lumpy_provisional == 5 * steady_provisional
+LUMPY_RATIO = "2.5×"
+
+# LISR art. 152 annual tariff (RMF 2026 Anexo 8), for the comparison with the general regime
+art152_brackets = [
+    {"lower": int(lo), "upper": None if up == "none" else int(up.split()[1]), "fee": int(fee), "bps": int(bps)}
+    for lo, up, fee, bps in re.findall(
+        r"\{ lower := (\d+),\s+upper := (none|some \d+),\s+fixedFee := (\d+),\s+rateBps := (\d+) \}", resico_src
+    )
+]
+assert len(art152_brackets) == 11 and art152_brackets[0]["lower"] == 1 and art152_brackets[-1]["upper"] is None
+assert all(a["upper"] + 1 == b["lower"] for a, b in zip(art152_brackets, art152_brackets[1:]))
+
+
+def art152_tax(profit):
+    b = next(b for b in art152_brackets if b["lower"] <= profit and (b["upper"] is None or profit <= b["upper"]))
+    return (10000 * b["fee"] + (profit - b["lower"]) * b["bps"]) // 10000
+
+
+def resico_cap_tax(year):
+    # at the ceiling the top rate applies to the whole revenue (resicoAnnualTax .y2026 350000000 = 8750000)
+    return resico_ceiling[year] * resico_top_bps // 10000
+
+
+resico_vs = {}
+for year, revenue in resico_ceiling.items():
+    low_expenses, high_expenses = revenue * 20 // 100, revenue * 90 // 100
+    saves = art152_tax(revenue - low_expenses) - resico_cap_tax(year)
+    costs = resico_cap_tax(year) - art152_tax(revenue - high_expenses)
+    for statement in (
+        f"resicoAnnualTax .y{year} {revenue} = {resico_cap_tax(year)}",
+        f"art152AnnualTax ({revenue} - {low_expenses}) = {art152_tax(revenue - low_expenses)}",
+        f"art152AnnualTax ({revenue} - {low_expenses}) - resicoAnnualTax .y{year} {revenue} = {saves}",
+        f"art152AnnualTax ({revenue} - {high_expenses}) = {art152_tax(revenue - high_expenses)}",
+        f"resicoAnnualTax .y{year} {revenue} - art152AnnualTax ({revenue} - {high_expenses}) = {costs}",
+    ):
+        assert has_statement(resico_src, statement), statement
+    resico_vs[year] = {"saves": saves, "costs": costs}
+assert [money(resico_vs[y][k]) for k in ("saves", "costs") for y in (2026, 2027)] == [
+    "$729,743.11", "$1,100,243.11", "$35,400.10", "$39,226.14"]
+assert "resico_vs_art152_low_expense_advantage" in resico_src and "resico_vs_art152_high_expense_crossover" in resico_src
+assert resico_vs[2027]["saves"] // 10**6 == 110
+RESICO_SAVES_MILLIONS = f"{resico_vs[2027]['saves'] // 10**6 // 100}.{resico_vs[2027]['saves'] // 10**6 % 100:02d}"
+
+# Zoomed chart windows around the highest step of each table (inside the 2% and 2.5% bands only).
+RESICO_WINDOWS = {
+    "annual": (248500000, 252000000, 500000, 243000000, 246000000, 500000),
+    "monthly": (20650000, 21050000, 50000, 20200000, 20550000, 50000),
+}
+RESICO_COPY = {
+    "annual": {
+        "tab": "Escalón anual en $2.5M",
+        "title": "Ingreso neto anual después del ISR de RESICO, según los ingresos facturados en el año",
+        "sub": "por facturar $0.01 más",
+        "unit": "de ingresos",
+        "what": "ISR anual",
+        "span": "en el año",
+        "noun": "ingreso anual",
+    },
+    "monthly": {
+        "tab": "Escalón mensual en $208k",
+        "title": "Ingreso neto mensual después del pago provisional de RESICO, según los ingresos del mes",
+        "sub": "por facturar $0.01 más",
+        "unit": "de ingresos",
+        "what": "pago provisional",
+        "span": "en el mes",
+        "noun": "ingreso mensual",
+    },
+}
+resico_views = {}
+for period, (x0, x1, xstep, y0, y1, ystep) in RESICO_WINDOWS.items():
+    t, copy = resico_top[period], RESICO_COPY[period]
+    top, step, be = t["threshold"], t["threshold"] + 1, t["be"]
+    assert resico_bands[period][-2][0] < x0 < top < be < x1 <= resico_ceiling[2026]
+    points = {name: {"g": g, "net": resico_net(period, g)} for name, g in (("start", x0), ("top", top), ("bottom", step), ("be", be), ("end", x1))}
+    assert all(y0 < pt["net"] < y1 for pt in points.values()), points
+    last = resico_cliffs[period][-1]
+    resico_views[period] = {
+        "x0": x0, "x1": x1, "xstep": xstep, "y0": y0, "y1": y1, "ystep": ystep, **points,
+        "labels": {
+            "cap": f"Límite de {last['from']}: {money(top)}", "top": f"{money(points['top']['net'])} netos",
+            "top_short": money(points["top"]["net"]),
+            "bottom": f"{money(points['bottom']['net'])} netos", "drop": f"−{money(t['drop'])}", "sub": copy["sub"],
+            "dead": f"Zona muerta: {money(t['dead'])} {copy['unit']}", "dead_short": money(t["dead"]), "be": money(be),
+        },
+        "title": copy["title"],
+        "callout": (
+            f"<strong>La tasa se aplica al total, no al excedente.</strong> Al facturar {money(step)} {copy['span']}, la tasa pasa de "
+            f"{last['from']} a {last['to']} sobre todos los ingresos: el {copy['what']} sube de {money(resico_tax(period, top))} a "
+            f"{money(resico_tax(period, step))} y quedan {money(t['drop'])} menos. Lean demuestra que todo {copy['noun']} entre "
+            f"{money(step)} y {money(be - 1)} deja menos que facturar exactamente {money(top)}."
+        ),
+        "aria": (
+            f"Ingreso neto para ingresos de {x0 // 100:,} a {x1 // 100:,} pesos. El neto sube hasta {money(points['top']['net'])} con "
+            f"ingresos de {money(top)}, cae a {money(points['bottom']['net'])} con un centavo más y no se recupera hasta {money(be)}."
+        ),
+    }
+RESICO_DEFAULT = "annual"
+
+# ---------------------------------------------------------------------------------------------
+# Hallazgo 5: CPEUM art. 54 fr. V, parsed from MxLaw/Art54Pluris.lean
 # (coalition_per_party_supermajority, coalition_per_coalition_cap,
 # coalition_vs_party_supermajority_divergence, coalition_bonus_scales_with_party_count)
 # ---------------------------------------------------------------------------------------------
@@ -583,6 +978,61 @@ uma_audit = json.loads((root / "reviews/uma_desindexacion_audit.json").read_text
 UMA_SCAN_ARTICLES = uma_audit["active_articles"]
 UMA_SCAN_LAWS = uma_audit["laws_affected"]
 assert UMA_SCAN_ARTICLES == 498 and UMA_SCAN_LAWS == 134, (UMA_SCAN_ARTICLES, UMA_SCAN_LAWS)
+
+# Complementary scan: live articles that still name abolished federal bodies or the abrogated 1934
+# procedural code (reviews/zombie_organs_audit.json). Transitory decrees generally redirect these
+# mentions to successor bodies, so this counts un-updated text, not invalid provisions.
+organs_audit = json.loads((root / "reviews/zombie_organs_audit.json").read_text("utf8"))
+organ_refs = organs_audit["live_references"]
+ORGAN_NAMES = {
+    "pgr": ("PGR", "Procuraduría General de la República"),
+    "cofece": ("COFECE", "Comisión Federal de Competencia Económica"),
+    "cfpp_1934": ("CFPP de 1934", "Código Federal de Procedimientos Penales, abrogado"),
+    "coneval": ("CONEVAL", "Consejo Nacional de Evaluación de la Política de Desarrollo Social"),
+    "ift": ("IFT", "Instituto Federal de Telecomunicaciones"),
+    "inai": ("INAI", "Instituto Nacional de Transparencia, Acceso a la Información y Protección de Datos Personales"),
+    "policia_federal": ("Policía Federal", ""),
+}
+assert set(organs_audit["by_entity"]) == set(ORGAN_NAMES) == {r["entity_key"] for r in organ_refs}
+organ_counts = {k: v["live_zombie_reference"] for k, v in organs_audit["by_entity"].items()}
+for key, entity in organs_audit["by_entity"].items():
+    rows = [r for r in organ_refs if r["entity_key"] == key]
+    assert len(rows) == entity["live_zombie_reference"] and len({r["law_id"] for r in rows}) == entity["distinct_live_laws"], key
+    assert entity["false_positive"] == 0, key
+ORGAN_TOTAL = organs_audit["category_counts"]["live_zombie_reference"]
+ORGAN_LAWS = organs_audit["distinct_live_laws_affected"]
+assert ORGAN_TOTAL == len(organ_refs) == sum(organ_counts.values()) == 162
+assert ORGAN_LAWS == len({r["law_id"] for r in organ_refs}) == 79
+assert organ_counts == {"pgr": 41, "cofece": 38, "cfpp_1934": 27, "coneval": 22, "ift": 12, "inai": 12, "policia_federal": 10}
+assert organs_audit["total_rows_triaged"] == sum(organs_audit["category_counts"].values()) == 232
+ORGAN_EXCLUDED_ABROGATED = organs_audit["category_counts"]["abrogated_parent_law"]
+ORGAN_EXCLUDED_HISTORICAL = organs_audit["category_counts"]["historical_or_transitory"]
+assert (ORGAN_EXCLUDED_ABROGATED, ORGAN_EXCLUDED_HISTORICAL) == (66, 4)
+assert "be read as referring to their successor agencies" in organs_audit["legal_caveat"]
+assert "not legal invalidity" in organs_audit["legal_caveat"]
+organ_rows = [
+    {"key": k, "n": n, "short": ORGAN_NAMES[k][0], "full": ORGAN_NAMES[k][1]}
+    for k, n in sorted(organ_counts.items(), key=lambda kv: (-kv[1], ORGAN_NAMES[kv[0]][0]))
+]
+assert [r["short"] for r in organ_rows] == ["PGR", "COFECE", "CFPP de 1934", "CONEVAL", "IFT", "INAI", "Policía Federal"]
+
+# (law, unit, entity) of each highlight card, the body it names and how the page cites the article
+ORGAN_HIGHLIGHTS = [
+    ("codigo-penal-federal", "article:254-bis", "cofece", "COFECE e IFT", "Código Penal Federal, artículo 254 bis"),
+    ("cff", "article:69", "cofece", "COFECE e IFT", "Código Fiscal de la Federación, artículo 69"),
+    ("lamp", "article:107", "cofece", "COFECE e IFT", "Ley de Amparo, artículo 107"),
+    ("lfce", "article:138", "ift", "IFT", "Ley Federal de Competencia Económica, artículo 138"),
+    ("cnpp", "article:291", "pgr", "PGR", "Código Nacional de Procedimientos Penales, artículo 291"),
+    ("lgs", "article:480", "cfpp_1934", "CFPP de 1934", "Ley General de Salud, artículo 480"),
+]
+organ_cards = []
+for law_id, unit_id, entity, tag, where in ORGAN_HIGHLIGHTS:
+    (ref,) = [r for r in organ_refs if (r["law_id"], r["unit_id"], r["entity_key"]) == (law_id, unit_id, entity)]
+    assert ref["level"] == "federal" and ref["confidence"] == "high" and law_id in laws, ref
+    if "e IFT" in tag:
+        # these three articles name both bodies: the scan holds a second row for the IFT
+        assert any((r["law_id"], r["unit_id"], r["entity_key"]) == (law_id, unit_id, "ift") for r in organ_refs), law_id
+    organ_cards.append({"tag": tag, "where": where, "quote": ref["evidence_quote"].strip()})
 
 # ---------------------------------------------------------------------------------------------
 # Cards
@@ -691,13 +1141,20 @@ payload = {
     "isr": {
         "x0": ISR_X0, "x1": ISR_X1, "xstep": ISR_XSTEP, "y0": ISR_Y0, "y1": ISR_Y1, "ystep": ISR_YSTEP,
         **isr_points,
-        "labels": {
-            "limit": money(subsidy_limit), "top": money(net_pay(subsidy_limit)), "bottom": money(net_pay(step_gross)),
-            "drop": money(cliff_drop), "dead": money(dead_zone), "be": money(first_break_even),
-        },
+        "labels": ISR_LABELS,
+        "views": ISR_VIEWS,
         "presets": isr_presets,
         "initial": ISR_DEFAULT,
     },
+    "nomina": {
+        "x0": NOM_X0, "x1": NOM_X1, "xstep": NOM_XSTEP, "y0": NOM_Y0, "y1": NOM_Y1, "ystep": NOM_YSTEP,
+        **nom_points,
+        "cliffs": nom_cliffs,
+        "presets": nom_presets,
+        "initial": NOM_DEFAULT,
+    },
+    "resico": {"views": resico_views, "initial": RESICO_DEFAULT},
+    "organs": organ_rows,
     "a54": {
         "chamber": chamber, "two_thirds": two_thirds, "parties": coalition,
         "seats": coalition_seats, "cap": coalition_cap, "gap": seat_gap, "pct": coalition_pct,
@@ -749,6 +1206,22 @@ strong { font-weight: 500; color: var(--ink); }
 .pill:hover { background: #EFEDE3; border-color: var(--line-2); color: var(--ink); }
 .pill[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+[hidden] { display: none !important; }
+
+/* two-way switches */
+.seg {
+  display: inline-flex; flex-wrap: wrap; gap: 3px; padding: 3px; border-radius: 12px;
+  background: var(--surface); border: 1px solid var(--line);
+}
+.seg button {
+  all: unset; box-sizing: border-box; flex: 1 1 auto; cursor: pointer; height: 30px; padding: 0 13px; border-radius: 9px;
+  font: 500 13.5px/30px var(--sans); letter-spacing: -.003em; color: var(--muted); white-space: nowrap; text-align: center;
+  transition: background-color .16s, color .16s;
+}
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.seg button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.preset-row { margin-top: 18px; }
 
 /* nav */
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
@@ -791,6 +1264,7 @@ h1 { font-size: clamp(30px, 2.75vw, 40px); line-height: 1.14; letter-spacing: -.
 .kicker { font-size: 26px; line-height: 1.25; color: var(--faint); }
 h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
 .stand { margin-top: 22px; font-size: 19px; line-height: 1.5; color: var(--body); }
+.stand a { color: var(--ink); text-decoration-color: var(--line-2); text-underline-offset: 3px; }
 .head .pills { margin-top: 30px; }
 
 /* cards */
@@ -822,6 +1296,15 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
 .card dl div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; }
 .card dt { color: var(--muted); }
 .card dd { color: var(--ink); }
+
+/* abolished bodies, a compact block under the cards */
+.also { margin-top: 104px; scroll-margin-top: 24px; }
+.also .head { margin-bottom: 36px; }
+.also .canvas { padding-block: 36px 32px; }
+.minis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.mini { gap: 10px; padding: 20px 22px 20px; }
+.mini h3 { font-size: 18px; line-height: 1.3; }
+.mini blockquote { font-size: 15px; line-height: 1.48; }
 
 /* graph-paper canvases */
 .canvas { position: relative; padding: 44px 52px 40px; }
@@ -883,6 +1366,7 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
   max-width: 700px; margin: 40px auto 0; padding: 1px 0 1px 18px; border-left: 1px solid var(--ochre-2);
   font-size: 16.5px; line-height: 1.52; color: var(--body);
 }
+.metrics.joined { margin-top: 0; border-top: 0; }
 
 /* cff */
 .cff { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr); gap: 56px; align-items: center; }
@@ -930,7 +1414,9 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
   .strip > div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
   .finding { padding-top: 88px; }
   .cards { grid-template-columns: 1fr; }
-  .canvas { padding: 28px 0 28px; }
+  .minis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .also { margin-top: 80px; }
+  .canvas, .also .canvas { padding: 28px 0 28px; }
   .metrics, .takeaways { grid-template-columns: 1fr; }
   .readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .readout > div, .readout > div:first-child { padding: 20px 0 22px; border-left: 0; }
@@ -950,6 +1436,10 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
   .kicker, h2 { font-size: 23px; }
   .card { padding: 22px 20px 20px; }
   .card h3 { font-size: 20px; }
+  .minis { grid-template-columns: 1fr; }
+  .mini { padding: 18px 20px; }
+  .mini h3 { font-size: 17.5px; }
+  .seg { display: flex; }
   .card dl div { grid-template-columns: 1fr; gap: 1px; }
   .count { margin-left: 0; }
   .metric .v { font-size: 38px; }
@@ -1249,10 +1739,12 @@ document.querySelectorAll('[data-year]').forEach(b => b.addEventListener('click'
   steps.querySelectorAll('button').forEach(b => { $('i', b).style.height = Math.round(+D.jornada[b.dataset.year].spread / max * 44) + 'px'; });
 }
 
-// ---- Hallazgo 3: ISR 2026 and the subsidio al empleo ----------------------------------------
-let preset = D.isr.initial;
+// ---- Hallazgo 3: ISR 2026, the subsidio al empleo and worker IMSS quotas ----------------------
+let isrMode = 'isr';
+const isrPick = { isr: D.isr.initial, nomina: D.nomina.initial };
 let isr = null;
 const peso = c => '$' + Math.round(c / 100).toLocaleString('en-US');
+const compact = c => c >= 1e8 ? '$' + (c / 1e8).toFixed(3) + 'M' : '$' + (c / 1e5).toFixed(1) + 'k';
 
 // Dabs along one straight or flat run, cut cleanly at both ends.
 function run(svg, id, seed, x0, x1, f, tint, o) {
@@ -1263,76 +1755,153 @@ function run(svg, id, seed, x0, x1, f, tint, o) {
   el('g', { 'clip-path': `url(#${id})` }, svg).appendChild(dabs.render(svg));
 }
 
-function drawIsr() {
-  const box = $('#isr-chart'), svg = $('svg', box), I = D.isr, L = I.labels;
+// Axes of a net-income chart: gross on x, net on y, both in centavos.
+function frame(box, C, o) {
+  const svg = $('svg', box);
   const W = box.clientWidth, small = W < 640, H = small ? 340 : 440;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.style.height = H + 'px';
   svg.replaceChildren();
-  const mL = small ? 52 : 70, mR = small ? 6 : 22, mT = 26, mB = small ? 40 : 46;
-  const x = c => mL + (c - I.x0) / (I.x1 - I.x0) * (W - mL - mR);
-  const y = c => mT + (I.y1 - c) / (I.y1 - I.y0) * (H - mT - mB);
-  const fs = small ? 11.5 : 12.5, fb = small ? 12 : 13.5;
-  for (let v = I.y0; v <= I.y1; v += I.ystep) {
+  const mL = o.mL[small ? 0 : 1], mR = small ? 6 : 22, mT = 26, mB = small ? 40 : 46;
+  const x = c => mL + (c - C.x0) / (C.x1 - C.x0) * (W - mL - mR);
+  const y = c => mT + (C.y1 - c) / (C.y1 - C.y0) * (H - mT - mB);
+  const fs = small ? 11.5 : 12.5, fb = small ? 12 : 13.5, yAxis = H - mB;
+  const fmt = small && o.compact ? compact : peso;
+  for (let v = C.y0; v <= C.y1; v += C.ystep) {
     el('path', { d: `M${mL} ${n1(y(v))}H${W - mR}`, stroke: INK, 'stroke-opacity': 0.16, 'stroke-dasharray': '1 7', 'stroke-linecap': 'round' }, svg);
-    if (v > I.y0) label(svg, mL - 10, y(v) + 4, peso(v), { 'text-anchor': 'end', 'font-size': fs });
+    if (v > C.y0) label(svg, mL - 10, y(v) + 4, fmt(v), { 'text-anchor': 'end', 'font-size': fs });
   }
-  const xT = x(I.top.g), xB = x(I.be.g), yTop = y(I.top.net), yBot = y(I.bottom.net), yAxis = H - mB;
-  const wash = el('g', { filter: 'url(#crayon)' }, svg);
-  el('rect', { x: n1(xT), y: mT, width: n1(xB - xT), height: n1(yAxis - mT), fill: TINT.ochre[2], 'fill-opacity': 0.24 }, wash);
-  el('path', { d: `M${n1(xT)} ${n1(yTop)}H${n1(xB)}L${n1(xT)} ${n1(yBot)}Z`, fill: TINT.ochre[1], 'fill-opacity': 0.4 }, wash);
-  for (let v = I.x0; v <= I.x1; v += I.xstep) {
+  const last = Math.round((C.x1 - C.x0) / C.xstep);
+  for (let i = 0; i <= last; i++) {
+    const v = C.x0 + i * C.xstep;
     el('path', { d: `M${n1(x(v))} ${yAxis + 4}v6`, stroke: INK, 'stroke-opacity': 0.35 }, svg);
-    if (small && ((v - I.x0) / I.xstep) % 2) continue;
-    label(svg, x(v), yAxis + 27, peso(v), { 'font-size': fs, 'text-anchor': v === I.x1 ? 'end' : (v === I.x0 ? 'start' : 'middle') });
+    if (small && (last - i) % 2) continue;
+    label(svg, x(v), yAxis + 27, fmt(v), { 'font-size': fs, 'text-anchor': i === last ? 'end' : (i === 0 ? 'start' : 'middle') });
   }
-  el('path', { d: `M${n1(xT)} ${n1(yTop)}H${n1(xB)}`, stroke: INK, 'stroke-opacity': 0.5, 'stroke-dasharray': '4 4' }, svg);
-  const line = (a, b) => { const xa = x(a.g), xb = x(b.g), ya = y(a.net), yb = y(b.net); return px => ya + (yb - ya) * (px - xa) / (xb - xa); };
-  const o = { n: small ? 4 : 5, thick: small ? 7 : 10, w: small ? 2.5 : 3.1, len: small ? 8 : 11, gap: small ? 3 : 3.8, jit: small ? 1.4 : 2 };
-  run(svg, 'isr-a', 96, x(I.start.g), xT, line(I.start, I.top), TINT.sage, o);
-  run(svg, 'isr-b', 106, xT, xB, line(I.bottom, I.be), TINT.rose, o);
-  run(svg, 'isr-c', 116, xB, x(I.end.g), line(I.be, I.end), TINT.sage, o);
+  return { svg, W, H, small, mL, mR, mT, x, y, fs, fb, yAxis };
+}
+const between = (f, a, b) => { const xa = f.x(a.g), xb = f.x(b.g), ya = f.y(a.net), yb = f.y(b.net); return px => ya + (yb - ya) * (px - xa) / (xb - xa); };
+const strands = small => ({ n: small ? 4 : 5, thick: small ? 7 : 10, w: small ? 2.5 : 3.1, len: small ? 8 : 11, gap: small ? 3 : 3.8, jit: small ? 1.4 : 2 });
+// Ochre wash over a dead zone, the dashed level of the last good income and the drop arrow.
+function deadZone(f, wash, top, bottom, be) {
+  const xT = f.x(top.g), xB = f.x(be.g), yTop = f.y(top.net), yBot = f.y(bottom.net);
+  el('rect', { x: n1(xT), y: f.mT, width: n1(xB - xT), height: n1(f.yAxis - f.mT), fill: TINT.ochre[2], 'fill-opacity': 0.24 }, wash);
+  el('path', { d: `M${n1(xT)} ${n1(yTop)}H${n1(xB)}L${n1(xT)} ${n1(yBot)}Z`, fill: TINT.ochre[1], 'fill-opacity': 0.4 }, wash);
+  return { xT, xB, yTop, yBot };
+}
+function dropMarks(f, z) {
+  el('path', { d: `M${n1(z.xT)} ${n1(z.yTop)}H${n1(z.xB)}`, stroke: INK, 'stroke-opacity': 0.5, 'stroke-dasharray': '4 4' }, f.svg);
   el('path', {
-    d: `M${n1(xT)} ${n1(yTop + 7)}V${n1(yBot - 9)}M${n1(xT - 4.5)} ${n1(yBot - 15)}L${n1(xT)} ${n1(yBot - 8)}L${n1(xT + 4.5)} ${n1(yBot - 15)}`,
+    d: `M${n1(z.xT)} ${n1(z.yTop + 7)}V${n1(z.yBot - 9)}M${n1(z.xT - 4.5)} ${n1(z.yBot - 15)}L${n1(z.xT)} ${n1(z.yBot - 8)}L${n1(z.xT + 4.5)} ${n1(z.yBot - 15)}`,
     fill: 'none', stroke: INK, 'stroke-width': 1.3, 'stroke-linejoin': 'round',
-  }, svg);
-  [[xT, yTop], [xT, yBot], [xB, yTop]].forEach(([cx, cy]) => el('circle', { cx: n1(cx), cy: n1(cy), r: 4.5, fill: PAPER, stroke: INK, 'stroke-width': 1.4 }, svg));
-  label(svg, xT - 10, yTop - 28, 'Tope: ' + L.limit, { 'text-anchor': 'end', 'font-size': fs });
-  label(svg, xT - 10, yTop - 11, L.top + ' netos', { 'text-anchor': 'end', fill: TEXT.sage, 'font-weight': 600, 'font-size': fb });
-  if (small) label(svg, xT + 12, yBot + 19, L.bottom + ' netos', { 'text-anchor': 'start', fill: TEXT.rose, 'font-weight': 600, 'font-size': fb });
-  else label(svg, xT - 10, yBot + 5, L.bottom + ' netos', { 'text-anchor': 'end', fill: TEXT.rose, 'font-weight': 600, 'font-size': fb });
+  }, f.svg);
+  [[z.xT, z.yTop], [z.xT, z.yBot], [z.xB, z.yTop]].forEach(([cx, cy]) => el('circle', { cx: n1(cx), cy: n1(cy), r: 4.5, fill: PAPER, stroke: INK, 'stroke-width': 1.4 }, f.svg));
+}
+
+// One cliff: net income rises, drops on one centavo and only recovers at the break-even point.
+function cliffChart(box, C, o) {
+  const f = frame(box, C, o), { svg, small, mL, mR, mT, W, fs, fb } = f, L = C.labels;
+  const wash = el('g', { filter: 'url(#crayon)' }, svg);
+  const z = deadZone(f, wash, C.top, C.bottom, C.be), { xT, xB, yTop, yBot } = z;
+  const s = strands(small);
+  run(svg, o.id + '-a', o.seed, f.x(C.start.g), xT, between(f, C.start, C.top), TINT.sage, s);
+  run(svg, o.id + '-b', o.seed + 10, xT, xB, between(f, C.bottom, C.be), TINT.rose, s);
+  run(svg, o.id + '-c', o.seed + 20, xB, f.x(C.end.g), between(f, C.be, C.end), TINT.sage, s);
+  dropMarks(f, z);
+  // seven-figure amounts leave no room for the two-line label on a phone
+  const tight = small && o.compact;
+  if (!tight) label(svg, xT - 10, yTop - 28, L.cap, { 'text-anchor': 'end', 'font-size': fs });
+  label(svg, xT - 10, yTop - 11, tight ? L.top_short : L.top, { 'text-anchor': 'end', fill: TEXT.sage, 'font-weight': 600, 'font-size': fb });
+  if (small) label(svg, xT + 12, yBot + 19, L.bottom, { 'text-anchor': 'start', fill: TEXT.rose, 'font-weight': 600, 'font-size': fb });
+  else label(svg, xT - 10, yBot + 5, L.bottom, { 'text-anchor': 'end', fill: TEXT.rose, 'font-weight': 600, 'font-size': fb });
   const yDrop = yTop + (yBot - yTop) * (small ? 0.22 : 0.3);
-  label(svg, xT + 11, yDrop, '−' + L.drop, { 'text-anchor': 'start', fill: INK, 'font-weight': 600, 'font-size': small ? 13 : 15.5 });
-  if (!small) label(svg, xT + 11, yDrop + 17, 'por ganar $0.01 más', { 'text-anchor': 'start', fill: INK, 'font-size': fs });
+  label(svg, xT + 11, yDrop, L.drop, { 'text-anchor': 'start', fill: INK, 'font-weight': 600, 'font-size': small ? 13 : 15.5 });
+  if (!small) label(svg, xT + 11, yDrop + 17, L.sub, { 'text-anchor': 'start', fill: INK, 'font-size': fs });
   const mid = (xT + xB) / 2;
   if (small) {
     label(svg, mid, mT + 15, 'Zona muerta', { fill: TEXT.ochre, 'font-weight': 600, 'font-size': fs });
-    label(svg, mid, mT + 30, L.dead, { fill: TEXT.ochre, 'font-weight': 600, 'font-size': fs });
+    label(svg, mid, mT + 30, L.dead_short, { fill: TEXT.ochre, 'font-weight': 600, 'font-size': fs });
   } else {
-    label(svg, mid, mT + 17, 'Zona muerta: ' + L.dead + ' de sueldo bruto', { fill: TEXT.ochre, 'font-weight': 600, 'font-size': fb });
+    label(svg, mid, mT + 17, L.dead, { fill: TEXT.ochre, 'font-weight': 600, 'font-size': fb });
   }
-  const be = small ? L.be : L.be + ', punto de equilibrio';
-  const half = be.length * (small ? 3.3 : 3.6);
-  label(svg, clamp(xB + (small ? 0 : half + 12), mL + half, W - mR - half), yTop - (small ? 13 : 12), be, { fill: INK, 'font-weight': 600, 'font-size': fb });
-  isr = { svg, x, y, mL, yAxis, small, fs, mark: el('g', {}, svg) };
+  if (!small) {
+    label(svg, xB + 12, yTop + 21, L.be, { 'text-anchor': 'start', fill: INK, 'font-weight': 600, 'font-size': fb });
+    label(svg, xB + 12, yTop + 38, 'punto de equilibrio', { 'text-anchor': 'start', 'font-size': fs });
+  } else {
+    const be = small ? L.be : L.be + ', punto de equilibrio';
+    const half = be.length * (small ? 3.3 : 3.6);
+    label(svg, clamp(xB + (small ? 0 : half + 12), mL + half, W - mR - half), yTop - (small ? 13 : 12), be, { fill: INK, 'font-weight': 600, 'font-size': fb });
+  }
+  return Object.assign(f, { mark: el('g', {}, svg) });
+}
+
+// Two cliffs on one scale: the IMSS quota above the minimum wage and the end of the subsidio.
+function nominaChart(box) {
+  const N = D.nomina, f = frame(box, N, { mL: [52, 70] }), { svg, small, mL, mR, mT, W, fs, fb } = f;
+  const wash = el('g', { filter: 'url(#crayon)' }, svg);
+  const zones = N.cliffs.map(c => deadZone(f, wash, N[c.top], N[c.bottom], N[c.be]));
+  const s = strands(small), xK = f.x(N.kink.g);
+  const toKink = between(f, N.be1, N.kink), fromKink = between(f, N.kink, N.top2);
+  run(svg, 'nom-a', 126, f.x(N.start.g), zones[0].xT, between(f, N.start, N.top1), TINT.sage, s);
+  run(svg, 'nom-b', 136, zones[0].xT, zones[0].xB, between(f, N.bottom1, N.be1), TINT.rose, s);
+  run(svg, 'nom-c', 146, zones[0].xB, zones[1].xT, px => (px < xK ? toKink(px) : fromKink(px)), TINT.sage, s);
+  run(svg, 'nom-d', 156, zones[1].xT, zones[1].xB, between(f, N.bottom2, N.be2), TINT.rose, s);
+  run(svg, 'nom-e', 166, zones[1].xB, f.x(N.end.g), between(f, N.be2, N.end), TINT.sage, s);
+  zones.forEach((z, i) => {
+    const c = N.cliffs[i];
+    dropMarks(f, z);
+    if (small) {
+      const end = z.xT + 124 > W - mR, at = { 'text-anchor': end ? 'end' : 'start' }, tx = end ? W - mR : z.xT + 2;
+      label(svg, tx, z.yBot + 19, c.drop, Object.assign({ fill: INK, 'font-weight': 600, 'font-size': 13 }, at));
+      label(svg, tx, z.yBot + 34, 'zona muerta: ' + c.dead, Object.assign({ fill: TEXT.ochre, 'font-weight': 600, 'font-size': fs }, at));
+      return;
+    }
+    const cx = clamp((z.xT + z.xB) / 2, mL + 78, W - mR - 78);
+    label(svg, cx, mT + 17, 'Zona muerta: ' + c.dead, { fill: TEXT.ochre, 'font-weight': 600, 'font-size': fb });
+    label(svg, cx, mT + 34, c.range, { fill: TEXT.ochre, 'font-size': fs });
+    label(svg, z.xT + 12, z.yBot + 27, c.drop, { 'text-anchor': 'start', fill: INK, 'font-weight': 600, 'font-size': 15.5 });
+    label(svg, z.xT + 12, z.yBot + 44, 'por ganar $0.01 más', { 'text-anchor': 'start', fill: INK, 'font-size': fs });
+  });
+  return Object.assign(f, { mark: el('g', {}, svg) });
+}
+
+function drawIsr() {
+  const box = $('#isr-chart');
+  isr = isrMode === 'isr' ? cliffChart(box, D.isr, { id: 'isr', seed: 96, mL: [52, 70] }) : nominaChart(box);
   paintIsr();
 }
 
 function paintIsr() {
-  const P = D.isr.presets[preset];
-  document.querySelectorAll('#isr-pills .pill').forEach(b => b.setAttribute('aria-pressed', b.dataset.preset === preset));
+  const nomina = isrMode === 'nomina', S = nomina ? D.nomina : D.isr, V = D.isr.views[isrMode], P = S.presets[isrPick[isrMode]];
+  document.querySelectorAll('#isr-mode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === isrMode));
+  document.querySelectorAll('[data-isr]').forEach(n => { n.hidden = n.dataset.isr !== isrMode; });
+  document.querySelectorAll('.preset-row[data-isr] .pill').forEach(b => b.setAttribute('aria-pressed', b.dataset.preset === isrPick[b.parentNode.dataset.isr]));
+  $('#isr-title').textContent = V.title;
+  $('#isr-note').textContent = V.note;
+  $('#isr-chart svg').setAttribute('aria-label', V.aria);
   $('#isr-callout').innerHTML = `<strong>${P.lead}</strong> ${P.callout}`;
-  $('#isr-g').textContent = P.g;
-  $('#isr-t').textContent = P.tariff;
-  $('#isr-s').textContent = P.subsidy;
-  $('#isr-n').textContent = P.net;
-  $('#isr-w').textContent = `ISR retenido: ${P.withheld}`;
+  if (nomina) {
+    $('#nom-g').textContent = P.g;
+    $('#nom-i').textContent = P.isr;
+    $('#nom-m').textContent = P.imss;
+    $('#nom-n').textContent = P.net;
+  } else {
+    $('#isr-g').textContent = P.g;
+    $('#isr-t').textContent = P.tariff;
+    $('#isr-s').textContent = P.subsidy;
+    $('#isr-n').textContent = P.net;
+    $('#isr-w').textContent = `ISR retenido: ${P.withheld}`;
+  }
   if (!isr) return;
   const c = isr;
   c.mark.replaceChildren();
   const g = el('g', { class: 'note' }, c.mark);
-  if (P.gc < D.isr.x0 || P.gc > D.isr.x1) {
+  if (P.gc < S.x0) {
     label(g, c.mL + 8, c.yAxis - 9, '← ' + P.g + (c.small ? '' : ', a la izquierda de esta escala'), { 'text-anchor': 'start', fill: INK, 'font-weight': 600, 'font-size': c.fs });
+    return;
+  }
+  if (P.gc > S.x1) {
+    label(g, c.W - c.mR - 8, c.yAxis - 9, P.g + (c.small ? '' : ', a la derecha de esta escala') + ' →', { 'text-anchor': 'end', fill: INK, 'font-weight': 600, 'font-size': c.fs });
     return;
   }
   const px = c.x(P.gc), py = c.y(P.netc);
@@ -1340,9 +1909,70 @@ function paintIsr() {
   el('circle', { cx: n1(px), cy: n1(py), r: 9, fill: 'none', stroke: INK, 'stroke-width': 1.2 }, g);
   el('circle', { cx: n1(px), cy: n1(py), r: 4.5, fill: INK }, g);
 }
-document.querySelectorAll('#isr-pills .pill').forEach(b => b.addEventListener('click', () => { preset = b.dataset.preset; paintIsr(); }));
+document.querySelectorAll('.preset-row[data-isr] .pill').forEach(b => b.addEventListener('click', () => { isrPick[b.parentNode.dataset.isr] = b.dataset.preset; paintIsr(); }));
+document.querySelectorAll('#isr-mode button').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.mode === isrMode) return;
+  isrMode = b.dataset.mode;
+  drawIsr();
+  drawCanvasPaper();
+}));
 
-// ---- Hallazgo 4: CPEUM art. 54, fraction V --------------------------------------------------
+// ---- Hallazgo 4: RESICO, the rate applies to the whole revenue ------------------------------
+let resicoTab = D.resico.initial;
+
+function drawResico() {
+  const V = D.resico.views[resicoTab];
+  document.querySelectorAll('#resico-tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === resicoTab));
+  document.querySelectorAll('[data-resico]').forEach(n => { n.hidden = n.dataset.resico !== resicoTab; });
+  $('#resico-title').textContent = V.title;
+  $('#resico-callout').innerHTML = V.callout;
+  $('#resico-chart svg').setAttribute('aria-label', V.aria);
+  cliffChart($('#resico-chart'), V, { id: 'rs', seed: 213, mL: [58, 86], compact: true });
+}
+document.querySelectorAll('#resico-tabs button').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.tab === resicoTab) return;
+  resicoTab = b.dataset.tab;
+  drawResico();
+  drawCanvasPaper();
+}));
+
+// ---- Abolished bodies still named in live articles ------------------------------------------
+function drawOrgans() {
+  const box = $('#org-chart'), svg = $('svg', box), rows = D.organs;
+  const W = box.clientWidth, small = W < 640, rowH = small ? 46 : 34, barH = small ? 12 : 14;
+  const H = rows.length * rowH + 4, fs = small ? 12.5 : 13, max = rows[0].n;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.style.height = H + 'px';
+  svg.replaceChildren();
+  const wide = str => str.length * fs * 0.54;
+  const xL = small ? 0 : 128, room = W - xL - 14;
+  const trail = r => r.n + (r.full ? ' · ' + r.full : '');
+  // widest scale at which every bar still leaves room for its count and full name
+  let named = !small, scale = (room - 30) / max;
+  if (named) {
+    const fit = Math.min(...rows.map(r => (room - wide(trail(r))) / r.n));
+    if (fit >= scale * 0.5) scale = Math.min(scale, fit); else named = false;
+  }
+  const o = { n: small ? 4 : 5, thick: barH - 4, w: small ? 2.5 : 3, len: small ? 8 : 11, gap: small ? 3 : 3.6, jit: small ? 1.4 : 1.9 };
+  rows.forEach((r, i) => {
+    const y0 = i * rowH, yBar = y0 + (small ? 31 : rowH / 2 + 2), xEnd = xL + r.n * scale;
+    run(svg, 'org-' + i, 301 + i * 10, xL, xEnd, () => yBar, TINT.rose, o);
+    const head = label(svg, 0, small ? y0 + 15 : yBar + 4.5, '', { 'text-anchor': 'start', 'font-size': fs });
+    const add = (t, str, attrs) => { const span = el('tspan', attrs, t); span.textContent = str; };
+    if (small) {
+      const both = r.short + '  ' + r.full;
+      if (r.full && wide(both) <= W) { add(head, r.short, { fill: INK, 'font-weight': 600 }); add(head, r.full, { fill: MUTED, dx: 7 }); }
+      else add(head, r.full && wide(r.full) <= W ? r.full : r.short, { fill: INK, 'font-weight': 600 });
+    } else {
+      add(head, r.short, { fill: INK, 'font-weight': 600 });
+    }
+    const tail = label(svg, xEnd + 10, yBar + 4.5, '', { 'text-anchor': 'start', 'font-size': fs });
+    add(tail, r.n, { fill: INK, 'font-weight': 600 });
+    if (named && r.full) add(tail, r.full, { fill: MUTED, dx: 8 });
+  });
+}
+
+// ---- Hallazgo 5: CPEUM art. 54, fraction V --------------------------------------------------
 let reading = 'both';
 let seats = null;
 
@@ -1414,7 +2044,7 @@ function paintSeats() {
 }
 document.querySelectorAll('#a54-pills .pill').forEach(b => b.addEventListener('click', () => { reading = b.dataset.reading; paintSeats(); }));
 
-// ---- Hallazgo 5: CFF art. 81 waffle ---------------------------------------------------------
+// ---- Hallazgo 6: CFF art. 81 waffle ---------------------------------------------------------
 let fraction = 'XV';
 const TILE = {
   active: { tint: TINT.sage, text: '#27311A' },
@@ -1475,17 +2105,19 @@ function paintInspector() {
 
 // ---- paper backgrounds and layout -----------------------------------------------------------
 function drawCanvasPaper() {
-  document.querySelectorAll('.canvas').forEach((c, i) => {
+  document.querySelectorAll('.canvas').forEach(c => {
     const svg = $('.paper', c), W = c.clientWidth, H = c.clientHeight;
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     svg.replaceChildren();
-    drawPaper(svg, W, H, 31 + i * 7, 24);
+    drawPaper(svg, W, H, +c.dataset.seed, 24);
   });
 }
 function drawAll() {
   drawHero();
+  drawOrgans();
   drawChart();
   drawIsr();
+  drawResico();
   drawSeats();
   drawWaffle();
   paintInspector();
@@ -1513,11 +2145,37 @@ spread_steps = "".join(
     f'<button type="button" data-year="{y}" aria-label="{y}: más {spread_pct(y)} por ciento"><i></i>{y}<br>+{spread_pct(y)}%</button>'
     for y in reform_years
 )
-isr_pills = "".join(
-    f'<button class="pill" type="button" data-preset="{key}" aria-pressed="{str(key == ISR_DEFAULT).lower()}">'
-    f'{esc(v["pill"])}</button>'
-    for key, v in isr_presets.items()
+def preset_pills(presets, default):
+    return "".join(
+        f'<button class="pill" type="button" data-preset="{key}" aria-pressed="{str(key == default).lower()}">'
+        f'{esc(v["pill"])}</button>'
+        for key, v in presets.items()
+    )
+
+
+isr_pills = preset_pills(isr_presets, ISR_DEFAULT)
+nom_pills = preset_pills(nom_presets, NOM_DEFAULT)
+resico_tabs = "".join(
+    f'<button type="button" data-tab="{period}" aria-pressed="{str(period == RESICO_DEFAULT).lower()}">{esc(RESICO_COPY[period]["tab"])}</button>'
+    for period in resico_views
 )
+resico_steps = "".join(
+    f'<div class="readout" data-resico="{period}"{"" if period == RESICO_DEFAULT else " hidden"}>'
+    + "".join(
+        f'<div><p class="k">{"<i class=\"dab rose\"></i>" if c is cliffs[-1] else ""}Al rebasar {money(c["g"])}</p>'
+        f'<p class="v">−{money(c["drop"])}</p><p class="u">la tasa pasa de {c["from"]} a {c["to"]}</p></div>'
+        for c in cliffs
+    )
+    + "</div>"
+    for period, cliffs in resico_cliffs.items()
+)
+organ_cards_html = "".join(
+    f'<article class="card mini"><p class="card-top"><span class="tag">{esc(c["tag"])}</span></p>'
+    f'<h3>{esc(c["where"])}</h3><blockquote lang="es">«…{esc(c["quote"])}…»</blockquote></article>'
+    for c in organ_cards
+)
+organ_aria = "Menciones vigentes: " + spanish_list([f'{r["short"]}, {r["n"]}' for r in organ_rows]) + "."
+rt_a, rt_m = resico_top["annual"], resico_top["monthly"]
 xiii, xv = orphans["XIII"], orphans["XV"]
 window_label = f"{ambiguous_years[0]}–{ambiguous_years[-1]}"
 
@@ -1527,7 +2185,7 @@ PAGE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Derecho mexicano en Lean: hallazgos y pruebas formales</title>
-<meta name="description" content="__LAWS__ leyes y códigos mexicanos verificados, __DEFECTS__ errores confirmados en el texto vigente y __N_FORMAL__ análisis formales en Lean 4: jornada laboral 2027, ISR 2026, artículo 54 constitucional y Código Fiscal.">
+<meta name="description" content="__LAWS__ leyes y códigos mexicanos verificados, __DEFECTS__ errores confirmados en el texto vigente y __N_FORMAL__ análisis formales en Lean 4: jornada laboral 2027, ISR e IMSS 2026, RESICO, artículo 54 constitucional y Código Fiscal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet">
@@ -1551,7 +2209,8 @@ PAGE = """<!DOCTYPE html>
   <nav class="pills" aria-label="Secciones">
     <a class="pill" href="#hallazgos">Hallazgos</a>
     <a class="pill" href="#jornada">Jornada 2027</a>
-    <a class="pill" href="#isr">ISR 2026</a>
+    <a class="pill" href="#isr">ISR e IMSS</a>
+    <a class="pill" href="#resico">RESICO</a>
     <a class="pill" href="#art54">Artículo 54</a>
     <a class="pill" href="#cff">Código Fiscal</a>
   </nav>
@@ -1566,7 +2225,7 @@ PAGE = """<!DOCTYPE html>
     <div class="hero-text">
       <h1>Verificamos __LAWS__ leyes mexicanas. Esto fue lo que encontramos.</h1>
       <p>Cotejamos el texto vigente de __LAWS__ leyes, reglamentos y códigos —federales y estatales— con las normas a las que remiten. Confirmamos __DEFECTS__ errores activos: remisiones a artículos y fracciones derogados o que nunca existieron, una de ellas en la propia Constitución.</p>
-      <p>Además, formalizamos en Lean 4 —un verificador de demostraciones matemáticas— la reforma laboral que arranca en 2027, el subsidio al empleo del ISR, el tope de sobrerrepresentación del artículo 54 constitucional y las multas del Código Fiscal. Las pruebas señalan dónde el texto admite dos lecturas incompatibles, dónde un centavo más de sueldo deja menos dinero y dónde se sanciona una falta que dejó de existir.</p>
+      <p>Además, formalizamos en Lean 4 —un verificador de demostraciones matemáticas— la reforma laboral que arranca en 2027, el ISR y las cuotas del IMSS de 2026, el régimen RESICO, el tope de sobrerrepresentación del artículo 54 constitucional y las multas del Código Fiscal. Las pruebas señalan dónde el texto admite dos lecturas incompatibles, dónde un centavo más de sueldo o de facturación deja menos dinero y dónde se sanciona una falta que dejó de existir.</p>
       <div class="pills">
         <a class="pill" href="#hallazgos">Ver los hallazgos ↓</a>
         <a class="pill" href="#jornada">Explorar Jornada 2027</a>
@@ -1578,7 +2237,7 @@ PAGE = """<!DOCTYPE html>
     <div class="strip">
       <div><p class="n">__LAWS__</p><p class="l">leyes y códigos verificados, federales y estatales</p></div>
       <div><p class="n">__DEFECTS__</p><p class="l">errores confirmados en el texto vigente</p></div>
-      <div><p class="n">__N_FORMAL__</p><p class="l">análisis formales: jornada laboral, ISR, artículo 54 y Código Fiscal</p></div>
+      <div><p class="n">__N_FORMAL__</p><p class="l">análisis formales: jornada, ISR, IMSS, RESICO, artículo 54 y Código Fiscal</p></div>
       <div><p class="n">__N_MODULES__</p><p class="l">módulos en Lean 4, uno por cada ley y análisis</p></div>
     </div>
   </div>
@@ -1587,7 +2246,7 @@ PAGE = """<!DOCTYPE html>
     <div class="head">
       <p class="kicker">Hallazgo 1: Remisiones rotas</p>
       <h2>Leyes vigentes remiten a artículos derogados o que nunca existieron</h2>
-      <p class="stand">Son __DEFECTS__ errores en __N_INSTRUMENTS__ leyes, reglamentos y códigos, agrupados en __N_ALL__ casos. Cada uno fue cotejado contra el texto oficial y el decreto que derogó o reformó la norma citada.</p>
+      <p class="stand">Son __DEFECTS__ errores en __N_INSTRUMENTS__ leyes, reglamentos y códigos, agrupados en __N_ALL__ casos. Cada uno fue cotejado contra el texto oficial y el decreto que derogó o reformó la norma citada. Aparte, contamos <a href="#organos">__ORG_TOTAL__ menciones a órganos extintos</a>.</p>
       <div class="pills" id="filters" role="group" aria-label="Filtrar hallazgos">
         <button class="pill" type="button" data-filter="featured" aria-pressed="true">Destacados (__N_FEATURED__)</button>
         <button class="pill" type="button" data-filter="all" aria-pressed="false">Todos (__N_ALL__)</button>
@@ -1598,6 +2257,22 @@ PAGE = """<!DOCTYPE html>
       </div>
     </div>
     <div class="cards" id="cards">__CARDS__</div>
+
+    <div class="also" id="organos">
+      <div class="head">
+        <p class="kicker">Además: __ORG_TOTAL__ menciones a órganos extintos</p>
+        <h2>__ORG_LAWS__ leyes vigentes todavía nombran a órganos que ya no existen</h2>
+        <p class="stand">Un barrido complementario encontró __ORG_TOTAL__ menciones, en artículos vigentes de __ORG_LAWS__ leyes, códigos y reglamentos, a seis órganos federales extintos y al código federal de procedimientos penales abrogado.</p>
+      </div>
+      <div class="canvas" data-seed="59">
+        <svg class="paper" aria-hidden="true"></svg>
+        <p class="fig-title">Menciones en artículos vigentes, por órgano extinto o código abrogado</p>
+        <figure id="org-chart" class="plot"><svg role="img" aria-label="__ORG_ARIA__"></svg></figure>
+        <p class="fig-note">De __ORG_TRIAGED__ menciones revisadas se excluyeron __ORG_ABROGATED__ que están en leyes ya abrogadas y __ORG_HISTORICAL__ en artículos transitorios o de contexto histórico.</p>
+      </div>
+      <div class="minis">__ORG_CARDS__</div>
+      <p class="aside">Los artículos transitorios de los decretos de extinción ordenan, por lo general, que estas menciones se entiendan hechas a los órganos sucesores: el conteo mide texto sin actualizar en artículos vigentes, no la invalidez de esas normas ni la falta de atribuciones de ninguna autoridad.</p>
+    </div>
   </section>
 
   <section class="finding shell" id="jornada">
@@ -1606,7 +2281,7 @@ PAGE = """<!DOCTYPE html>
       <h2>Dos lecturas literales del artículo 68 de la Ley Federal del Trabajo se separan en 2027 y vuelven a coincidir en 2030</h2>
       <p class="stand">Entre 2027 y 2030, la semana ordinaria baja gradualmente de __ORD_FIRST__ a __ORD_LAST__ horas. El artículo 68 ordena pagar al triple el tiempo extra que exceda «lo establecido en el artículo 66»: ese artículo fija __LITERAL__ horas, pero el transitorio Cuarto fija __CUARTO_SEQ__.</p>
     </div>
-    <div class="canvas">
+    <div class="canvas" data-seed="31">
       <svg class="paper" aria-hidden="true"></svg>
       <div class="year-row">
         <div>
@@ -1647,43 +2322,100 @@ PAGE = """<!DOCTYPE html>
 
   <section class="finding shell" id="isr">
     <div class="head">
-      <p class="kicker">Hallazgo 3: ISR y subsidio al empleo 2026</p>
+      <p class="kicker">Hallazgo 3: ISR e IMSS 2026</p>
       <h2>Un centavo más de sueldo bruto reduce el sueldo neto en __ISR_DROP__</h2>
-      <p class="stand">En 2026, el subsidio para el empleo descuenta __ISR_SUBSIDY__ del ISR mensual a quien gana hasta __ISR_LIMIT__. Con un centavo más, el descuento desaparece completo. Lean demuestra que todo sueldo entre __ISR_STEP__ y __ISR_DEAD_END__ deja menos dinero neto que el tope.</p>
+      <p class="stand">En 2026, el subsidio para el empleo descuenta __ISR_SUBSIDY__ del ISR mensual a quien gana hasta __ISR_LIMIT__. Con un centavo más, el descuento desaparece completo. Lean demuestra que todo sueldo entre __ISR_STEP__ y __ISR_DEAD_END__ deja menos dinero neto que el tope. Al restar también la cuota del IMSS aparece un segundo escalón: ganar un centavo más que el salario mínimo deja __NOM_DROP1__ menos de bolsillo.</p>
     </div>
-    <div class="canvas">
+    <div class="canvas" data-seed="38">
       <svg class="paper" aria-hidden="true"></svg>
       <div class="year-row">
         <div>
-          <p class="fig-title">Sueldo neto mensual después de ISR y subsidio al empleo, según el sueldo bruto</p>
+          <p class="fig-title" id="isr-title"></p>
           <p class="legend">
             <span><i class="dab sage"></i>Ganar más deja más</span>
-            <span><i class="dab rose"></i>Ganar más deja menos que el tope</span>
+            <span><i class="dab rose"></i>Ganar más deja menos</span>
             <span><i class="dab ochre"></i>Zona muerta</span>
           </p>
         </div>
-        <div class="pills" id="isr-pills" role="group" aria-label="Elegir sueldo bruto">__ISR_PILLS__</div>
+        <div class="seg" id="isr-mode" role="group" aria-label="Elegir qué se descuenta del sueldo">
+          <button type="button" data-mode="isr" aria-pressed="true">Solo ISR</button>
+          <button type="button" data-mode="nomina" aria-pressed="false">Nómina real (ISR + IMSS)</button>
+        </div>
       </div>
-      <figure id="isr-chart" class="plot"><svg role="img" aria-label="Sueldo neto mensual para sueldos brutos de __ISR_X0__ a __ISR_X1__ pesos. El neto sube hasta __ISR_TOP__ con un bruto de __ISR_LIMIT__, cae a __ISR_BOTTOM__ con un centavo más y no se recupera hasta un bruto de __ISR_BE__."></svg></figure>
-      <p class="fig-note">Pesos mensuales con la tarifa y el subsidio vigentes de febrero a diciembre de 2026. El sueldo neto solo descuenta ISR, no las cuotas de seguridad social.</p>
+      <div class="pills preset-row" id="isr-pills" data-isr="isr" role="group" aria-label="Elegir sueldo bruto">__ISR_PILLS__</div>
+      <div class="pills preset-row" id="nom-pills" data-isr="nomina" role="group" aria-label="Elegir sueldo bruto" hidden>__NOM_PILLS__</div>
+      <figure id="isr-chart" class="plot"><svg role="img"></svg></figure>
+      <p class="fig-note" id="isr-note"></p>
     </div>
     <p class="callout" id="isr-callout" aria-live="polite"></p>
-    <div class="readout">
+    <div class="readout" data-isr="isr">
       <div><p class="k">Sueldo bruto mensual</p><p class="v" id="isr-g"></p></div>
       <div><p class="k">ISR según la tarifa</p><p class="v" id="isr-t"></p></div>
       <div><p class="k"><i class="dab ochre"></i>Subsidio al empleo</p><p class="v" id="isr-s"></p></div>
       <div><p class="k"><i class="dab sage"></i>Sueldo neto</p><p class="v" id="isr-n"></p><p class="u" id="isr-w"></p></div>
     </div>
+    <div class="readout" data-isr="nomina" hidden>
+      <div><p class="k">Sueldo bruto</p><p class="v" id="nom-g"></p><p class="u">mensual, por 30 días</p></div>
+      <div><p class="k">ISR neto</p><p class="v" id="nom-i"></p><p class="u">ya con el subsidio al empleo</p></div>
+      <div><p class="k"><i class="dab ochre"></i>Cuota IMSS</p><p class="v" id="nom-m"></p><p class="u">cuota obrera del mes</p></div>
+      <div><p class="k"><i class="dab sage"></i>Neto real de bolsillo</p><p class="v" id="nom-n"></p><p class="u">bruto menos ISR y cuota</p></div>
+    </div>
     <p class="aside">Lean encontró además un escalón de un centavo en la tarifa mensual del Anexo 8 de la Resolución Miscelánea Fiscal 2026: al pasar de __MICRO_LO__ a __MICRO_HI__ de sueldo bruto, el sueldo neto baja un centavo. La cuota fija del décimo renglón se publicó redondeada a __MICRO_FEE__, cuando la continuación exacta del renglón anterior da __MICRO_EXACT__; es la única inversión de ese tipo en toda la tarifa.</p>
+  </section>
+
+  <section class="finding shell" id="resico">
+    <div class="head">
+      <p class="kicker">Hallazgo 4: RESICO</p>
+      <h2>En RESICO, facturar un centavo más puede dejar __RS_DROP_A__ menos</h2>
+      <p class="stand">El Régimen Simplificado de Confianza cobra a las personas físicas una tasa de __RS_RATE_LO__ a __RS_RATE_HI__ sobre el total de sus ingresos, no sobre el excedente. Cada cambio de tasa es un escalón: hay cuatro en la tabla anual y cuatro en la mensual. Desde 2027, el tope de ingresos del régimen sube de __RS_CAP_2026__ a __RS_CAP_2027__ al año.</p>
+    </div>
+    <div class="canvas" data-seed="66">
+      <svg class="paper" aria-hidden="true"></svg>
+      <div class="year-row">
+        <div>
+          <p class="fig-title" id="resico-title"></p>
+          <p class="legend">
+            <span><i class="dab sage"></i>Facturar más deja más</span>
+            <span><i class="dab rose"></i>Facturar más deja menos</span>
+            <span><i class="dab ochre"></i>Zona muerta</span>
+          </p>
+        </div>
+        <div class="seg" id="resico-tabs" role="group" aria-label="Elegir tabla de RESICO">__RS_TABS__</div>
+      </div>
+      <figure id="resico-chart" class="plot"><svg role="img"></svg></figure>
+      <p class="fig-note">Pesos, con las tasas de los artículos 113-E (pagos mensuales) y 113-F (cálculo anual) de la Ley del ISR. El ingreso neto solo descuenta el ISR del régimen; no considera gastos ni otros impuestos.</p>
+    </div>
+    <p class="callout" id="resico-callout" aria-live="polite"></p>
+    __RS_STEPS__
+    <div class="metrics joined">
+      <div class="metric">
+        <p class="k"><i class="dab rose"></i>El escalón más alto</p>
+        <p class="v">−__RS_DROP_A__</p>
+        <p class="u">por facturar $0.01 más en el año</p>
+        <p class="d">Quien rebasa __RS_TOP_A__ por un centavo necesita facturar __RS_DEAD_A__ más solo para volver a quedar igual, en __RS_BE_A__. En la tabla mensual, rebasar __RS_TOP_M__ quita __RS_DROP_M__ y la zona muerta mide __RS_DEAD_M__.</p>
+      </div>
+      <div class="metric">
+        <p class="k"><i class="dab ochre"></i>Retención en un mes pico</p>
+        <p class="v">__RS_LUMPY_RATIO__</p>
+        <p class="u">de pagos provisionales con los mismos ingresos anuales</p>
+        <p class="d">Facturar __RS_LUMPY_REVENUE__ repartidos en doce meses genera __RS_STEADY__ de pagos provisionales. Facturarlos en un solo mes genera __RS_LUMPY__, aunque el ISR anual es el mismo: __RS_LUMPY_ANNUAL__. La diferencia de __RS_LUMPY_GAP__ se recupera hasta la declaración anual.</p>
+      </div>
+      <div class="metric">
+        <p class="k"><i class="dab sage"></i>Nuevo tope de $5 millones en 2027</p>
+        <p class="v">+$__RS_SAVES_M__<small>millones</small></p>
+        <p class="u">de ahorro al año con ingresos de __RS_CAP_2027__ y gastos de 20%</p>
+        <p class="d">El decreto publicado en el Diario Oficial el __RS_DOF__ sube el tope de __RS_CAP_2026__ a __RS_CAP_2027__. Con gastos de 20%, RESICO paga __RS_SAVES_2026__ menos de ISR que la tarifa general del artículo 152 en el tope anterior y __RS_SAVES_2027__ menos en el nuevo. Con gastos de 90% ocurre lo contrario: RESICO sale __RS_COSTS_2026__ y __RS_COSTS_2027__ más caro.</p>
+      </div>
+    </div>
   </section>
 
   <section class="finding shell" id="art54">
     <div class="head">
-      <p class="kicker">Hallazgo 4: Artículo 54 constitucional</p>
+      <p class="kicker">Hallazgo 5: Artículo 54 constitucional</p>
       <h2>El tope de 8% de sobrerrepresentación da __A54_SEATS__ o __A54_CAP__ curules, según a quién se aplique</h2>
       <p class="stand">La fracción V del artículo 54 impide que un partido tenga un porcentaje de la Cámara de Diputados que exceda en más de ocho puntos su porcentaje de votación nacional. Aplicado a cada partido de una coalición o a la coalición entera, el mismo tope da cifras distintas para la misma votación.</p>
     </div>
-    <div class="canvas">
+    <div class="canvas" data-seed="45">
       <svg class="paper" aria-hidden="true"></svg>
       <div class="year-row">
         <div>
@@ -1728,11 +2460,11 @@ PAGE = """<!DOCTYPE html>
 
   <section class="finding shell" id="cff">
     <div class="head">
-      <p class="kicker">Hallazgo 5: Código Fiscal de la Federación</p>
+      <p class="kicker">Hallazgo 6: Código Fiscal de la Federación</p>
       <h2>__CFF_YEARS_WORD__ años de multas para infracciones que ya no existen</h2>
       <p class="stand">El artículo 81 del Código Fiscal enumera __N_TILES__ infracciones y el artículo 82 fija sus multas. Dos infracciones se derogaron en __CFF_REPEAL_YEAR__. Sus multas siguen en el texto y sus montos se actualizan por inflación.</p>
     </div>
-    <div class="canvas">
+    <div class="canvas" data-seed="52">
       <svg class="paper" aria-hidden="true"></svg>
       <div class="cff">
         <div>
@@ -1793,16 +2525,45 @@ tokens = {
     "__N_REPEALED_FAM__": str(n_repealed),
     "__N_MISSING_FAM__": str(n_missing),
     "__ISR_PILLS__": isr_pills,
+    "__NOM_PILLS__": nom_pills,
+    "__NOM_DROP1__": money(imss_drop1),
+    "__RS_TABS__": resico_tabs,
+    "__RS_STEPS__": resico_steps,
+    "__RS_DROP_A__": money(rt_a["drop"]),
+    "__RS_TOP_A__": money(rt_a["threshold"]),
+    "__RS_DEAD_A__": money(rt_a["dead"]),
+    "__RS_BE_A__": money(rt_a["be"]),
+    "__RS_TOP_M__": money(rt_m["threshold"]),
+    "__RS_DROP_M__": money(rt_m["drop"]),
+    "__RS_DEAD_M__": money(rt_m["dead"]),
+    "__RS_RATE_LO__": bps_pct(resico_bands["annual"][0][1]),
+    "__RS_RATE_HI__": bps_pct(resico_top_bps),
+    "__RS_CAP_2026__": money(resico_ceiling[2026]),
+    "__RS_CAP_2027__": money(resico_ceiling[2027]),
+    "__RS_LUMPY_RATIO__": LUMPY_RATIO,
+    "__RS_LUMPY_REVENUE__": money(lumpy_revenue),
+    "__RS_STEADY__": money(steady_provisional),
+    "__RS_LUMPY__": money(lumpy_provisional),
+    "__RS_LUMPY_ANNUAL__": money(lumpy_annual_tax),
+    "__RS_LUMPY_GAP__": money(lumpy_provisional - steady_provisional),
+    "__RS_SAVES_M__": RESICO_SAVES_MILLIONS,
+    "__RS_DOF__": RESICO_DOF_DATE,
+    "__RS_SAVES_2026__": money(resico_vs[2026]["saves"]),
+    "__RS_SAVES_2027__": money(resico_vs[2027]["saves"]),
+    "__RS_COSTS_2026__": money(resico_vs[2026]["costs"]),
+    "__RS_COSTS_2027__": money(resico_vs[2027]["costs"]),
+    "__ORG_TOTAL__": str(ORGAN_TOTAL),
+    "__ORG_LAWS__": str(ORGAN_LAWS),
+    "__ORG_ARIA__": esc(organ_aria),
+    "__ORG_TRIAGED__": str(organs_audit["total_rows_triaged"]),
+    "__ORG_ABROGATED__": str(ORGAN_EXCLUDED_ABROGATED),
+    "__ORG_HISTORICAL__": str(ORGAN_EXCLUDED_HISTORICAL),
+    "__ORG_CARDS__": organ_cards_html,
     "__ISR_DROP__": money(cliff_drop),
     "__ISR_SUBSIDY__": money(flat_subsidy),
     "__ISR_LIMIT__": money(subsidy_limit),
     "__ISR_STEP__": money(step_gross),
     "__ISR_DEAD_END__": money(break_even_minus_1),
-    "__ISR_TOP__": money(net_pay(subsidy_limit)),
-    "__ISR_BOTTOM__": money(net_pay(step_gross)),
-    "__ISR_BE__": money(first_break_even),
-    "__ISR_X0__": f"{ISR_X0 // 100:,}",
-    "__ISR_X1__": f"{ISR_X1 // 100:,}",
     "__MICRO_LO__": money(micro_lo),
     "__MICRO_HI__": money(micro_hi),
     "__MICRO_FEE__": money(isr_brackets[9]["fee"]),
@@ -1844,6 +2605,9 @@ for token, value in tokens.items():
     page = page.replace(token, value)
 leftover = re.findall(r"__[A-Z0-9_]+__", page)
 assert not leftover, leftover
+# reader-facing page: no viewport-height layout, no local paths, no monospace
+for banned in ("100vh", "/home/", "monospace"):
+    assert banned not in page, banned
 
 out = docs_dir / "index.html"
 out.write_text(page, "utf8")
