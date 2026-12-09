@@ -1,7 +1,7 @@
 # Deterministically builds docs/index.html (GitHub Pages ready): a Spanish, reader-first page of
 # confirmed findings and formal proofs from Mexican Law in Lean 4. Stdlib only, zero mock data.
 # Every number on the page comes from summary.json, data/laws.csv, reviews/official_verifications.json
-# or the two Level-2 Lean modules; a changed field or count crashes the build instead of drifting.
+# or the four Level-2 Lean modules; a changed field or count crashes the build instead of drifting.
 import csv
 import html
 import json
@@ -19,6 +19,10 @@ def read_csv(rel):
         return list(csv.DictReader(handle))
 
 
+def spanish_list(parts):
+    return ", ".join(parts[:-1]) + " y " + parts[-1]
+
+
 summary = json.loads((root / "summary.json").read_text("utf8"))
 laws = {r["law_id"]: r for r in read_csv("data/laws.csv")}
 verifications = json.loads((root / "reviews/official_verifications.json").read_text("utf8"))["entries"]
@@ -33,26 +37,118 @@ for e in verifications:
         fam_groups[e["family"]].append(e)
 
 EDITORIAL_ORDER = [
+    "cpeum_art79_repealed_95_ii",
+    "lfce_art138_repealed_12_xxii",
     "lgdnna_nonexistent_art_157",
     "cff_82_orphan_sanctions",
+    "rlopsrm_art61_missing_lopsrm_37_iii",
+    "risat_art31_missing_12_xlv",
     "lissfam_stale_lisr_77_v",
     "guardia_nacional_outdated_numbering",
     "ags_cp_nonexistent_163_ter",
     "edomex_cp_art9_stale_crimes",
     "cdmx_cp_71ter_stale_tortura",
+    "cdmx_cp_art76_repealed_259_iv",
+    "coahuila_cp_art286_repealed_284_vii",
     "colima_cp_119_stale_calumnia",
+    "state_cc_marriage_nullity_repealed_fracs",
+    "puebla_cc_missing_frac_off_by_one",
     "rlisr_stale_lisr",
     "rliva_stale_liva_5e",
     "rlan_stale_lan_27",
     "rglv_stale_lgv_175_177",
+    "rlgs_publicidad_art100_repealed_86",
+    "rlfprh_art120a_repealed_107_viii",
     "lvgc_stale_102_103",
     "sonora_cc_family_split",
     "hidalgo_cc_family_split",
 ]
-FEATURED = set(EDITORIAL_ORDER[:6])
+FEATURED = set(EDITORIAL_ORDER[:8])
 
-# {n} = confirmed references in the family, {units} = distinct citing articles (both computed).
+# The cited target was repealed, or it never existed: one filter each (fault_kind of generate.py).
+FAULT_GROUP = {
+    "repealed_targets": "repealed",
+    "repealed_fracciones": "repealed",
+    "unresolved": "missing",
+    "missing_fracciones": "missing",
+}
+NUMBER_WORD = {2: "Dos", 8: "Ocho"}
+
+# {n} = confirmed references in the family ({n_word} spelled out), {units} = distinct citing articles, {states} and
+# {y0}/{y1} = jurisdictions and first/last repeal year of a multi-state family (all computed).
+# "quote_law" picks which law's citing quote the card shows when the first entry is not the clearest.
 EDITORIAL_COPY = {
+    "cpeum_art79_repealed_95_ii": {
+        "tag": "Fracción derogada",
+        "headline": "La Constitución exige al titular de la Auditoría Superior cumplir un requisito derogado en 2024",
+        "takeaway": "El artículo 79 pide a quien encabece la Auditoría Superior de la Federación cumplir las fracciones I, II, IV, V y VI del artículo 95. La reforma judicial de septiembre de 2024 derogó la fracción II.",
+        "where": "Constitución Política de los Estados Unidos Mexicanos, art. 79",
+        "reality": "Fracción II del art. 95 derogada en el DOF del 15 de septiembre de 2024.",
+    },
+    "lfce_art138_repealed_12_xxii": {
+        "tag": "Fracción derogada",
+        "headline": "La ley de competencia ordena consultar y revisar sus guías técnicas conforme a una fracción derogada en 2025",
+        "takeaway": "El artículo 138 remite {n_word} veces al artículo 12, fracción XXII: para la consulta pública de las guías técnicas y para su revisión cada cinco años. La reforma de julio de 2025 derogó esa fracción.",
+        "where": "Ley Federal de Competencia Económica, art. 138",
+        "reality": "Fracción XXII del art. 12 derogada en el DOF del 16 de julio de 2025.",
+    },
+    "rlopsrm_art61_missing_lopsrm_37_iii": {
+        "tag": "Fracción inexistente",
+        "headline": "El reglamento de obras públicas cita la fracción III de un artículo que ahora solo tiene dos",
+        "takeaway": "El artículo 61 del reglamento remite a la fracción III del artículo 37 de la Ley de Obras Públicas. La reforma de abril de 2025 digitalizó las licitaciones y dejó ese artículo con las fracciones I y II.",
+        "where": "Reglamento de la Ley de Obras Públicas y Servicios Relacionados con las Mismas, art. 61",
+        "reality": "Art. 37 de la ley reformado en el DOF del 16 de abril de 2025. Solo contiene las fracciones I y II.",
+    },
+    "risat_art31_missing_12_xlv": {
+        "tag": "Fracción inexistente",
+        "headline": "El Reglamento Interior del SAT delega una fracción XLV que su artículo 12 no tiene",
+        "takeaway": "El artículo 31 asigna a la Administración General de Hidrocarburos las facultades de las fracciones VI, XLIII y XLV del artículo 12. Ese artículo termina en la fracción XLIV.",
+        "where": "Reglamento Interior del Servicio de Administración Tributaria, art. 31",
+        "reality": "El art. 12 va de la fracción I a la XLIV en el reglamento publicado en el DOF el 24 de agosto de 2015.",
+    },
+    "rlgs_publicidad_art100_repealed_86": {
+        "tag": "Fracciones derogadas",
+        "headline": "El reglamento de publicidad sanitaria exenta de aviso a tres supuestos que ya no existen",
+        "takeaway": "El artículo 100 libera de aviso a la publicidad del artículo 86, fracciones II, III y V. Las tres fracciones se derogaron: dos en 2006 y una en 2014.",
+        "where": "Reglamento de la Ley General de Salud en Materia de Publicidad, art. 100",
+        "reality": "Fracciones II y V derogadas en el DOF del 6 de abril de 2006. Fracción III derogada en el DOF del 14 de febrero de 2014.",
+    },
+    "rlfprh_art120a_repealed_107_viii": {
+        "tag": "Fracción derogada",
+        "headline": "El reglamento de presupuesto remite a una fracción derogada en 2009",
+        "takeaway": "El artículo 120-A regula el registro de los adeudos de ejercicios fiscales anteriores conforme al artículo 107, fracción VIII, del propio reglamento. Esa fracción se derogó en 2009.",
+        "where": "Reglamento de la Ley Federal de Presupuesto y Responsabilidad Hacendaria, art. 120-A",
+        "reality": "Fracción VIII del art. 107 derogada en el DOF del 4 de septiembre de 2009.",
+    },
+    "cdmx_cp_art76_repealed_259_iv": {
+        "tag": "Fracción derogada",
+        "headline": "El catálogo de delitos culposos de la Ciudad de México incluye una fracción derogada en 2021",
+        "takeaway": "El artículo 76 cita {n_word} veces la fracción IV del artículo 259, sobre el ejercicio ilegal del servicio público. La fracción se derogó en junio de 2021.",
+        "where": "Código Penal para el Distrito Federal, art. 76",
+        "reality": "Fracción IV del art. 259 derogada en la Gaceta Oficial del 7 de junio de 2021.",
+    },
+    "coahuila_cp_art286_repealed_284_vii": {
+        "tag": "Fracción derogada",
+        "headline": "El Código Penal de Coahuila cita una modalidad de robo derogada en 2020",
+        "takeaway": "El artículo 286 remite a las fracciones I, II, V, VI, VII y VIII del artículo 284. La fracción VII, sobre el robo en paraje solitario, se derogó en febrero de 2020.",
+        "where": "Código Penal de Coahuila de Zaragoza, art. 286",
+        "reality": "Fracción VII del art. 284 derogada en el Periódico Oficial del 28 de febrero de 2020.",
+    },
+    "state_cc_marriage_nullity_repealed_fracs": {
+        "tag": "Fracciones derogadas",
+        "headline": "{states_word} códigos civiles estatales conservan acciones de nulidad matrimonial por impedimentos derogados",
+        "takeaway": "En {states}, {units} artículos regulan quién puede pedir la nulidad del matrimonio por un impedimento que el propio código ya derogó.",
+        "where": "Códigos civiles de {states_n} estados, {units} artículos",
+        "reality": "Fracciones derogadas en los periódicos oficiales de cada estado entre {y0} y {y1}.",
+        "quote_law": "guerrero-codigo-civil",
+    },
+    "puebla_cc_missing_frac_off_by_one": {
+        "tag": "Fracciones inexistentes",
+        "headline": "El Código Civil de Puebla cita fracciones que sus artículos 31 y 298 no tienen",
+        "takeaway": "El artículo 415 remite a la fracción XI del artículo 298, que regula el concubinato y solo tiene cuatro fracciones. Los artículos 717 y 718 citan la fracción IX del artículo 31, que termina en la VIII.",
+        "where": "Código Civil para el Estado Libre y Soberano de Puebla, arts. 415, 717 y 718",
+        "reality": "El art. 298 tiene cuatro fracciones y el art. 31, ocho. Los impedimentos para el matrimonio están en el art. 299.",
+    },
     "lgdnna_nonexistent_art_157": {
         "tag": "Artículo inexistente",
         "headline": "La ley de derechos de la niñez sanciona conforme a su artículo 157, pero termina en el 154",
@@ -154,7 +250,7 @@ EDITORIAL_COPY = {
 }
 
 # ---------------------------------------------------------------------------------------------
-# Hallazgo 3: CFF arts. 81-82, parsed from the Lean module that proves the orphan sanctions
+# Hallazgo 5: CFF arts. 81-82, parsed from the Lean module that proves the orphan sanctions
 # (MxLaw/CffArt81_82.lean: art81Fractions, art82Brackets, exact_orphan_sanctions)
 # ---------------------------------------------------------------------------------------------
 
@@ -272,6 +368,223 @@ assert [jornada[str(y)]["pay_a"] - jornada[str(y)]["pay_b"] for y in reform_year
 assert [jornada[str(y)]["spread"] for y in reform_years] == ["21.7", "27.3", "33.3", "40.0"]
 
 # ---------------------------------------------------------------------------------------------
+# Hallazgo 3: ISR 2026 and the Subsidio para el Empleo, parsed from MxLaw/IsrTarifas.lean
+# (bracketAt, subsidio_empleo_cliff_2026, dead_zone_theorem_2026, subsidy_effective_zero_tax_band,
+# rmf_2026_b9_b10_micro_cliff). The model below mirrors the Lean definitions in integer centavos
+# and must reproduce every value the kernel proved.
+# ---------------------------------------------------------------------------------------------
+
+isr_src = (root / "MxLaw/IsrTarifas.lean").read_text("utf8")
+
+
+def lean_nat(src, name):
+    return int(re.search(rf"^def {name} : \w+ := (\d+)$", src, re.M).group(1))
+
+
+isr_brackets = [
+    {"lower": int(lo), "upper": None if up == "none" else int(up.split()[1]), "fee": int(fee), "bps": int(bps)}
+    for lo, up, fee, bps in re.findall(
+        r"\{ lower := (\d+),\s+upper := (none|some \d+),\s+fixedFee := (\d+),\s+rateBps := (\d+) \}", isr_src
+    )
+]
+assert len(isr_brackets) == 11 and isr_brackets[0]["lower"] == 1 and isr_brackets[-1]["upper"] is None
+assert all(a["upper"] + 1 == b["lower"] for a, b in zip(isr_brackets, isr_brackets[1:]))
+
+subsidy_limit = lean_nat(isr_src, "subsidyLimit2026")
+flat_subsidy = lean_nat(isr_src, "flatSubsidy2026")
+break_even_minus_1 = lean_nat(isr_src, "breakEvenMinus1")
+first_break_even = lean_nat(isr_src, "firstBreakEven")
+zero_tax_ceiling = lean_nat(isr_src, "zeroTaxCeiling2026")
+assert (subsidy_limit, flat_subsidy) == (1149266, 53565), (subsidy_limit, flat_subsidy)
+assert (break_even_minus_1, first_break_even, zero_tax_ceiling) == (1209369, 1209370, 822283)
+
+
+def isr_bracket(g):
+    return next(b for b in isr_brackets if b["lower"] <= g and (b["upper"] is None or g <= b["upper"]))
+
+
+def isr_scaled(g):
+    b = isr_bracket(g)
+    return 10000 * b["fee"] + (g - b["lower"]) * b["bps"]
+
+
+def isr_tariff(g):
+    return isr_scaled(g) // 10000
+
+
+def isr_subsidy(g):
+    return flat_subsidy if 1 <= g <= subsidy_limit else 0
+
+
+def isr_withheld(g):
+    return max(isr_tariff(g) - isr_subsidy(g), 0)
+
+
+def net_pay(g):
+    return g - isr_withheld(g)
+
+
+step_gross = subsidy_limit + 1
+# each tuple: the statement as the Lean kernel checked it, and the same value from the model above
+ISR_PROVEN = [
+    ("grossIsrCentavos 1149266 = 89141", isr_tariff(subsidy_limit)),
+    ("subsidy2026 1149266 = 53565", isr_subsidy(subsidy_limit)),
+    ("netIsrWithSubsidy 1149266 = 35576", isr_withheld(subsidy_limit)),
+    ("netPayWithSubsidy 1149266 = 1113690", net_pay(subsidy_limit)),
+    ("grossIsrCentavos 1149267 = 89141", isr_tariff(step_gross)),
+    ("subsidy2026 1149267 = 0", isr_subsidy(step_gross)),
+    ("netIsrWithSubsidy 1149267 = 89141", isr_withheld(step_gross)),
+    ("netPayWithSubsidy 1149267 = 1060126", net_pay(step_gross)),
+    ("netPayWithSubsidy 1149266 - netPayWithSubsidy 1149267 = 53564", net_pay(subsidy_limit) - net_pay(step_gross)),
+    ("breakEvenMinus1 - subsidyLimit2026 = 60103", break_even_minus_1 - subsidy_limit),
+    ("netPayWithSubsidy (breakEvenMinus1 + 1) = 1113690", net_pay(first_break_even)),
+    ("netIsrWithSubsidy (zeroTaxCeiling2026 + 1) = 1", isr_withheld(zero_tax_ceiling + 1)),
+    ("grossIsrCentavos (upperOf ⟨8, by decide⟩) = 3700967", isr_tariff(isr_brackets[8]["upper"])),
+    ("grossIsrCentavos (bracketAt ⟨9, by decide⟩).lower = 3700969", isr_tariff(isr_brackets[9]["lower"])),
+    ("netPayArt96 14188066 = 10487099", isr_brackets[8]["upper"] - isr_tariff(isr_brackets[8]["upper"])),
+    ("netPayArt96 14188067 = 10487098", isr_brackets[9]["lower"] - isr_tariff(isr_brackets[9]["lower"])),
+]
+for statement, value in ISR_PROVEN:
+    assert statement in isr_src, statement
+    assert value == int(statement.rsplit("= ", 1)[1]), (statement, value)
+for theorem in ("dead_zone_theorem_2026", "subsidy_effective_zero_tax_band", "pure_art96_net_pay_almost_monotone"):
+    assert f"theorem {theorem}" in isr_src, theorem
+
+cliff_drop = net_pay(subsidy_limit) - net_pay(step_gross)
+dead_zone = break_even_minus_1 - subsidy_limit
+assert first_break_even == break_even_minus_1 + 1 and step_gross == 1149267
+assert net_pay(break_even_minus_1) < net_pay(subsidy_limit) == net_pay(first_break_even)
+assert isr_withheld(zero_tax_ceiling) == 0 and isr_tariff(zero_tax_ceiling) == flat_subsidy
+
+micro_lo, micro_hi = isr_brackets[8]["upper"], isr_brackets[9]["lower"]
+assert (micro_lo, micro_hi) == (14188066, 14188067)
+# cuota fija of the tenth bracket if the ninth were continued exactly, in 1/10000 of a centavo
+micro_exact_scaled = 10000 * isr_brackets[8]["fee"] + (micro_hi - isr_brackets[8]["lower"]) * isr_brackets[8]["bps"]
+assert micro_exact_scaled == 37009681200 and isr_brackets[9]["fee"] == 3700969
+assert "DOF 2025-12-28" in isr_src and "RMF 2026 Anexo 8" in isr_src and "Feb–Dec 2026" in isr_src
+
+
+def money(centavos):
+    return f"${centavos // 100:,}.{centavos % 100:02d}"
+
+
+assert micro_exact_scaled % 100 == 0
+micro_exact = f"${micro_exact_scaled // 10**6:,}.{micro_exact_scaled % 10**6 // 100:04d}"
+assert [money(v) for v in (subsidy_limit, flat_subsidy, net_pay(subsidy_limit), net_pay(step_gross), cliff_drop)] == [
+    "$11,492.66", "$535.65", "$11,136.90", "$10,601.26", "$535.64"]
+assert [money(v) for v in (dead_zone, first_break_even, zero_tax_ceiling, micro_lo, micro_hi)] == [
+    "$601.03", "$12,093.70", "$8,222.83", "$141,880.66", "$141,880.67"]
+assert (money(isr_brackets[9]["fee"]), micro_exact) == ("$37,009.69", "$37,009.6812")
+
+# Chart window: $10,800 to $12,400 gross lies inside one bracket, so the net-pay line is straight
+# between the plotted points (up to centavo truncation).
+ISR_X0, ISR_X1, ISR_XSTEP = 1080000, 1240000, 40000
+ISR_Y0, ISR_Y1, ISR_YSTEP = 1040000, 1150000, 20000
+assert isr_bracket(ISR_X0) is isr_bracket(ISR_X1)
+isr_points = {
+    name: {"g": g, "net": net_pay(g)}
+    for name, g in (("start", ISR_X0), ("top", subsidy_limit), ("bottom", step_gross), ("be", first_break_even), ("end", ISR_X1))
+}
+assert all(ISR_Y0 < pt["net"] < ISR_Y1 for pt in isr_points.values()), isr_points
+
+ISR_PRESETS = [
+    ("cero", "Cero ISR", zero_tax_ceiling,
+     "Hasta {g}, el ISR queda en cero.",
+     "El subsidio de {subsidy} cubre completo el impuesto que marca la tarifa. Un centavo más arriba empieza la retención."),
+    ("tope", "Tope", subsidy_limit,
+     "{g}, el último sueldo con subsidio.",
+     "La tarifa marca {tariff} de ISR y el subsidio lo baja a {withheld}. Quedan {net} netos."),
+    ("escalon", "Escalón", step_gross,
+     "{g}, un centavo más.",
+     "El subsidio desaparece y se retienen los {tariff} completos. Quedan {net} netos: {drop} menos por ganar un centavo más."),
+    ("equilibrio", "Equilibrio", first_break_even,
+     "{g}, el punto de equilibrio.",
+     "Es el primer sueldo que vuelve a dejar {net} netos. Todos los sueldos intermedios, una franja de {dead}, dejan menos que el tope."),
+]
+isr_presets = {}
+for key, name, g, lead, callout in ISR_PRESETS:
+    fmt = {
+        "g": money(g), "tariff": money(isr_tariff(g)), "subsidy": money(isr_subsidy(g)),
+        "withheld": money(isr_withheld(g)), "net": money(net_pay(g)),
+        "drop": money(cliff_drop), "dead": money(dead_zone),
+    }
+    isr_presets[key] = {
+        "gc": g, "netc": net_pay(g), "pill": f"{name} ({fmt['g']})",
+        "lead": lead.format(**fmt), "callout": callout.format(**fmt),
+        **{k: fmt[k] for k in ("g", "tariff", "subsidy", "withheld", "net")},
+    }
+ISR_DEFAULT = "escalon"
+
+# ---------------------------------------------------------------------------------------------
+# Hallazgo 4: CPEUM art. 54 fr. V, parsed from MxLaw/Art54Pluris.lean
+# (coalition_per_party_supermajority, coalition_per_coalition_cap,
+# coalition_vs_party_supermajority_divergence, coalition_bonus_scales_with_party_count)
+# ---------------------------------------------------------------------------------------------
+
+a54_src = (root / "MxLaw/Art54Pluris.lean").read_text("utf8")
+chamber = lean_nat(a54_src, "chamberSize")
+two_thirds = lean_nat(a54_src, "supermajorityThreshold")
+party_max = lean_nat(a54_src, "maxSeatsPerParty")
+margin_pct = lean_nat(a54_src, "overrepMarginPct")
+assert (chamber, two_thirds, party_max, margin_pct) == (500, 334, 300, 8)
+assert 3 * two_thirds >= 2 * chamber > 3 * (two_thirds - 1)
+margin_seats = chamber * margin_pct // 100
+assert margin_seats == 40 and "(500 * partyVne + 40 * vne) / vne" in a54_src
+
+witness = {
+    name: {"votes": int(v), "seats": int(mr) + int(rp)}
+    for name, v, mr, rp in re.findall(r"^def witness(\w+) : PartyAllocation := ⟨(\d+), (\d+), (\d+)⟩$", a54_src, re.M)
+}
+assert sorted(witness) == ["A", "B", "C", "Opposition"], sorted(witness)
+vne = sum(w["votes"] for w in witness.values())
+assert vne == 1000 and sum(w["seats"] for w in witness.values()) == chamber
+
+
+def overrep_cap(votes):
+    return (chamber * votes + margin_seats * vne) // vne
+
+
+coalition = [dict(witness[k], name=k) for k in "ABC"]
+for party in coalition:
+    assert (party["votes"] * 100) % vne == 0
+    party["pct"] = party["votes"] * 100 // vne
+    party["cap"] = overrep_cap(party["votes"])
+    assert party["seats"] <= party["cap"] and party["seats"] <= party_max, party
+coalition_votes = sum(p["votes"] for p in coalition)
+coalition_seats = sum(p["seats"] for p in coalition)
+coalition_cap = overrep_cap(coalition_votes)
+assert (coalition_votes * 100) % vne == 0
+coalition_pct = coalition_votes * 100 // vne
+seat_gap = coalition_seats - coalition_cap
+assert (coalition_votes, coalition_pct, coalition_seats, coalition_cap, seat_gap) == (540, 54, 334, 310, 24)
+assert coalition_seats >= two_thirds > coalition_cap
+assert [(p["pct"], p["seats"], p["cap"]) for p in coalition] == [(41, 220, 245), (8, 60, 80), (5, 54, 65)]
+for statement in ("/ 1000 = 310", "- 310 ≥ 24", "40 * 3 = 120", "≥ supermajorityThreshold",
+                  "takes no position on which interpretation is legally"):
+    assert statement in a54_src, statement
+assert margin_seats * len(coalition) == 120
+
+# ---------------------------------------------------------------------------------------------
+# Corpus of Lean modules and edition notes
+# ---------------------------------------------------------------------------------------------
+
+FORMAL_MODULES = ["Jornada2027", "IsrTarifas", "Art54Pluris", "CffArt81_82"]
+for module in FORMAL_MODULES:
+    code = re.sub(r"`[^`\n]*`", "", (root / f"MxLaw/{module}.lean").read_text("utf8"))
+    assert not re.search(r"\bsorry\b", code), module
+n_modules = len(list((root / "MxLaw").rglob("*.lean")))
+# one generated module per law, the shared Basic module and the four formal analyses
+assert n_modules == summary["laws"] + 1 + len(FORMAL_MODULES) == 592, n_modules
+lean_version = re.fullmatch(r"leanprover/lean4:v(\d+\.\d+\.\d+)", (root / "lean-toolchain").read_text("utf8").strip()).group(1)
+assert lean_version == "4.36.0", lean_version
+
+# Complementary UMA desindexación scan (live articles referencing «veces/días de salario mínimo»).
+uma_audit = json.loads((root / "reviews/uma_desindexacion_audit.json").read_text("utf8"))
+UMA_SCAN_ARTICLES = uma_audit["active_articles"]
+UMA_SCAN_LAWS = uma_audit["laws_affected"]
+assert UMA_SCAN_ARTICLES == 498 and UMA_SCAN_LAWS == 134, (UMA_SCAN_ARTICLES, UMA_SCAN_LAWS)
+
+# ---------------------------------------------------------------------------------------------
 # Cards
 # ---------------------------------------------------------------------------------------------
 
@@ -282,6 +595,7 @@ for fam in EDITORIAL_ORDER:
         cards.append({
             "family": fam,
             "level": "federal",
+            "kind": "repealed",
             "jurisdiction": "Federal",
             "tag": "Multas sin infracción",
             "count": len(orphans),
@@ -295,27 +609,58 @@ for fam in EDITORIAL_ORDER:
         continue
     items = fam_groups[fam]
     assert items, fam
-    first = items[0]
-    meta = laws[first["law_id"]]
-    level = {"federal": "federal", "estatal": "state"}[meta["level"]]
-    fmt = {"n": len(items), "units": len({i["unit_id"] for i in items})}
+    levels = {laws[i["law_id"]]["level"] for i in items}
+    kinds = {FAULT_GROUP[i["fault_kind"]] for i in items}
+    assert len(levels) == 1 and len(kinds) == 1, (fam, levels, kinds)
+    level = {"federal": "federal", "estatal": "state"}[levels.pop()]
+    places = sorted({laws[i["law_id"]]["jurisdiction"] for i in items})
+    fmt = {"n": len(items), "units": len({(i["law_id"], i["unit_id"]) for i in items})}
+    fmt["n_word"] = NUMBER_WORD.get(fmt["n"], str(fmt["n"])).lower()
+    if len(places) > 1:
+        # one family spread over several state codes: the pill counts them instead of naming one
+        assert level == "state", fam
+        repeal_years = sorted(int(re.search(r"(\d{4})-\d{2}-\d{2}", d).group(1)) for i in items for d in i["official_dates"])
+        fmt.update({
+            "states": spanish_list(places),
+            "states_n": NUMBER_WORD[len(places)].lower(),
+            "states_word": NUMBER_WORD[len(places)],
+            "y0": repeal_years[0],
+            "y1": repeal_years[-1],
+        })
+        jurisdiction = f"{len(places)} estados"
+    else:
+        jurisdiction = places[0]
     copy = {k: v.format(**fmt) for k, v in EDITORIAL_COPY[fam].items()}
+    quote_law = copy.pop("quote_law", items[0]["law_id"])
+    quoted = next(i for i in items if i["law_id"] == quote_law)
     cards.append({
         "family": fam,
         "level": level,
-        "jurisdiction": meta["jurisdiction"],
+        "kind": kinds.pop(),
+        "jurisdiction": jurisdiction,
         "count": len(items),
         "count_noun": "remisiones",
-        "quote": first["citing_quote"],
+        "quote": quoted["citing_quote"],
         **copy,
     })
 assert len(cards) == len(EDITORIAL_ORDER) and set(fam_groups) | {"cff_82_orphan_sanctions"} == set(EDITORIAL_ORDER)
+assert set(EDITORIAL_COPY) == set(fam_groups), set(EDITORIAL_COPY) ^ set(fam_groups)
 
 confirmed_total = summary["confirmed_defects"] + len(orphans)
 assert confirmed_total == sum(c["count"] for c in cards), confirmed_total
+assert summary["confirmed_defect_families"] == len(fam_groups) and len(cards) == len(fam_groups) + 1
+# this edition: 113 structural references in 24 families plus the 2 orphan CFF fines
+assert (summary["laws"], confirmed_total, len(cards)) == (587, 115, 25), (summary["laws"], confirmed_total, len(cards))
+assert summary["fraction_references_checked"] == 9022
 n_featured = sum(c["family"] in FEATURED for c in cards)
 n_federal = sum(c["level"] == "federal" for c in cards)
 n_state = sum(c["level"] == "state" for c in cards)
+n_repealed = sum(c["kind"] == "repealed" for c in cards)
+n_missing = sum(c["kind"] == "missing" for c in cards)
+assert n_featured == len(FEATURED) == 8 and n_federal + n_state == n_repealed + n_missing == len(cards)
+# distinct instruments that carry at least one confirmed defect (the CFF is one of them)
+n_instruments = len({i["law_id"] for items in fam_groups.values() for i in items} | {"cff"})
+assert "cff" in laws
 
 esc = html.escape
 
@@ -324,7 +669,7 @@ def card_html(c):
     featured = c["family"] in FEATURED
     count = f'<span class="count">{c["count"]} {c["count_noun"]}</span>' if c["count"] > 1 else ""
     return (
-        f'<article class="card" data-level="{c["level"]}" data-featured="{str(featured).lower()}"'
+        f'<article class="card" data-level="{c["level"]}" data-kind="{c["kind"]}" data-featured="{str(featured).lower()}"'
         f'{"" if featured else " hidden"}>'
         f'<p class="card-top"><span class="tag">{esc(c["tag"])}</span>'
         f'<span class="where-pill">{esc(c["jurisdiction"])}</span>{count}</p>'
@@ -343,6 +688,21 @@ payload = {
     "cuarto": [cuarto[y] for y in years],
     "literal": literal_path,
     "jornada": jornada,
+    "isr": {
+        "x0": ISR_X0, "x1": ISR_X1, "xstep": ISR_XSTEP, "y0": ISR_Y0, "y1": ISR_Y1, "ystep": ISR_YSTEP,
+        **isr_points,
+        "labels": {
+            "limit": money(subsidy_limit), "top": money(net_pay(subsidy_limit)), "bottom": money(net_pay(step_gross)),
+            "drop": money(cliff_drop), "dead": money(dead_zone), "be": money(first_break_even),
+        },
+        "presets": isr_presets,
+        "initial": ISR_DEFAULT,
+    },
+    "a54": {
+        "chamber": chamber, "two_thirds": two_thirds, "parties": coalition,
+        "seats": coalition_seats, "cap": coalition_cap, "gap": seat_gap, "pct": coalition_pct,
+        "margin": margin_seats,
+    },
     "tiles": cff_tiles,
     "orphans": orphans,
     "repeal_date": CFF_REPEAL_DATE,
@@ -474,12 +834,14 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
 .dab.rose { background: var(--rose-2); } .dab.blue { background: var(--blue-2); }
 .dab.sage { background: var(--sage-2); } .dab.stone { background: var(--stone); }
 .dab.ochre { background: var(--ochre-2); }
+.dash { width: 16px; height: 0; border-top: 1.5px dashed var(--muted); display: inline-block; flex: none; }
+.fig-note { margin-top: 14px; font: 400 13px/1.5 var(--sans); color: var(--muted); max-width: 78ch; }
 
 /* jornada */
 .year-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; }
-#chart { margin-top: 18px; }
-#chart svg { display: block; width: 100%; overflow: visible; }
-#chart text, .hero-art text { font-family: var(--sans); paint-order: stroke; stroke: var(--paper); stroke-width: 5px; stroke-linejoin: round; }
+#chart, .plot { margin-top: 18px; }
+#chart svg, .plot svg { display: block; width: 100%; overflow: visible; }
+#chart text, .plot text, .hero-art text { font-family: var(--sans); paint-order: stroke; stroke: var(--paper); stroke-width: 5px; stroke-linejoin: round; }
 .veil { transition: opacity .4s ease; }
 .col-hit { cursor: pointer; }
 .note { animation: note-in .38s ease both; }
@@ -506,6 +868,21 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
 .steps i { display: block; border-radius: 3px 4px 2px 3px; background: var(--ochre-2); opacity: .32; transition: opacity .3s; }
 .steps [aria-current="true"] { color: var(--ink); font-weight: 500; }
 .steps [aria-current="true"] i { opacity: 1; }
+
+/* isr */
+.readout {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 48px;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.readout > div { padding: 22px 24px 24px; border-left: 1px solid var(--line); }
+.readout > div:first-child { border-left: 0; padding-left: 0; }
+.readout .k { display: flex; align-items: center; gap: 9px; font: 500 13px/1.35 var(--sans); color: var(--muted); }
+.readout .v { margin-top: 12px; font-size: 32px; line-height: 1.05; color: var(--ink); letter-spacing: -.014em; white-space: nowrap; }
+.readout .u { margin-top: 8px; font: 400 13px/1.4 var(--sans); color: var(--muted); }
+.aside {
+  max-width: 700px; margin: 40px auto 0; padding: 1px 0 1px 18px; border-left: 1px solid var(--ochre-2);
+  font-size: 16.5px; line-height: 1.52; color: var(--body);
+}
 
 /* cff */
 .cff { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr); gap: 56px; align-items: center; }
@@ -555,6 +932,10 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
   .cards { grid-template-columns: 1fr; }
   .canvas { padding: 28px 0 28px; }
   .metrics, .takeaways { grid-template-columns: 1fr; }
+  .readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .readout > div, .readout > div:first-child { padding: 20px 0 22px; border-left: 0; }
+  .readout > div:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--line); }
+  .readout > div:nth-child(n+3) { border-top: 1px solid var(--line); }
   .metric, .metric:first-child, .metric:last-child { padding: 24px 0 26px; border-left: 0; }
   .metric + .metric { border-top: 1px solid var(--line); }
   .takeaways > div, .takeaways > div + div { padding: 24px 0 26px; border-left: 0; }
@@ -572,6 +953,7 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
   .card dl div { grid-template-columns: 1fr; gap: 1px; }
   .count { margin-left: 0; }
   .metric .v { font-size: 38px; }
+  .readout .v { font-size: 25px; }
   .strip { gap: 0 20px; }
   .strip .n { font-size: 29px; }
   .inspect .v { font-size: 30px; }
@@ -596,7 +978,7 @@ const TINT = {
   ochre: ['#C89446', '#D4A359', '#E6CA9B'],
   stone: ['#B8B5A9', '#C8C5BA', '#D9D6CC'],
 };
-const TEXT = { rose: '#A24857', sage: '#55683D', blue: '#3D6A96' };
+const TEXT = { rose: '#A24857', sage: '#55683D', blue: '#3D6A96', ochre: '#8A6223' };
 const $ = (s, root) => (root || document).querySelector(s);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const n1 = v => Math.round(v * 10) / 10;
@@ -764,7 +1146,9 @@ const cards = [...document.querySelectorAll('#cards .card')];
 document.querySelectorAll('#filters .pill').forEach(btn => btn.addEventListener('click', () => {
   document.querySelectorAll('#filters .pill').forEach(b => b.setAttribute('aria-pressed', b === btn));
   const f = btn.dataset.filter;
-  cards.forEach(c => { c.hidden = !(f === 'all' || (f === 'featured' ? c.dataset.featured === 'true' : c.dataset.level === f)); });
+  cards.forEach(c => {
+    c.hidden = !(f === 'all' || (f === 'featured' ? c.dataset.featured === 'true' : c.dataset.level === f || c.dataset.kind === f));
+  });
 }));
 
 // ---- Hallazgo 2: jornada --------------------------------------------------------------------
@@ -865,7 +1249,172 @@ document.querySelectorAll('[data-year]').forEach(b => b.addEventListener('click'
   steps.querySelectorAll('button').forEach(b => { $('i', b).style.height = Math.round(+D.jornada[b.dataset.year].spread / max * 44) + 'px'; });
 }
 
-// ---- Hallazgo 3: CFF art. 81 waffle ---------------------------------------------------------
+// ---- Hallazgo 3: ISR 2026 and the subsidio al empleo ----------------------------------------
+let preset = D.isr.initial;
+let isr = null;
+const peso = c => '$' + Math.round(c / 100).toLocaleString('en-US');
+
+// Dabs along one straight or flat run, cut cleanly at both ends.
+function run(svg, id, seed, x0, x1, f, tint, o) {
+  const clip = el('clipPath', { id }, svg);
+  el('rect', { x: n1(x0), y: -40, width: n1(Math.max(0, x1 - x0)), height: 4000 }, clip);
+  const dabs = new Dabs();
+  stream(dabs, prng(seed), Object.assign({ x0, x1, f, tint }, o));
+  el('g', { 'clip-path': `url(#${id})` }, svg).appendChild(dabs.render(svg));
+}
+
+function drawIsr() {
+  const box = $('#isr-chart'), svg = $('svg', box), I = D.isr, L = I.labels;
+  const W = box.clientWidth, small = W < 640, H = small ? 340 : 440;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.style.height = H + 'px';
+  svg.replaceChildren();
+  const mL = small ? 52 : 70, mR = small ? 6 : 22, mT = 26, mB = small ? 40 : 46;
+  const x = c => mL + (c - I.x0) / (I.x1 - I.x0) * (W - mL - mR);
+  const y = c => mT + (I.y1 - c) / (I.y1 - I.y0) * (H - mT - mB);
+  const fs = small ? 11.5 : 12.5, fb = small ? 12 : 13.5;
+  for (let v = I.y0; v <= I.y1; v += I.ystep) {
+    el('path', { d: `M${mL} ${n1(y(v))}H${W - mR}`, stroke: INK, 'stroke-opacity': 0.16, 'stroke-dasharray': '1 7', 'stroke-linecap': 'round' }, svg);
+    if (v > I.y0) label(svg, mL - 10, y(v) + 4, peso(v), { 'text-anchor': 'end', 'font-size': fs });
+  }
+  const xT = x(I.top.g), xB = x(I.be.g), yTop = y(I.top.net), yBot = y(I.bottom.net), yAxis = H - mB;
+  const wash = el('g', { filter: 'url(#crayon)' }, svg);
+  el('rect', { x: n1(xT), y: mT, width: n1(xB - xT), height: n1(yAxis - mT), fill: TINT.ochre[2], 'fill-opacity': 0.24 }, wash);
+  el('path', { d: `M${n1(xT)} ${n1(yTop)}H${n1(xB)}L${n1(xT)} ${n1(yBot)}Z`, fill: TINT.ochre[1], 'fill-opacity': 0.4 }, wash);
+  for (let v = I.x0; v <= I.x1; v += I.xstep) {
+    el('path', { d: `M${n1(x(v))} ${yAxis + 4}v6`, stroke: INK, 'stroke-opacity': 0.35 }, svg);
+    if (small && ((v - I.x0) / I.xstep) % 2) continue;
+    label(svg, x(v), yAxis + 27, peso(v), { 'font-size': fs, 'text-anchor': v === I.x1 ? 'end' : (v === I.x0 ? 'start' : 'middle') });
+  }
+  el('path', { d: `M${n1(xT)} ${n1(yTop)}H${n1(xB)}`, stroke: INK, 'stroke-opacity': 0.5, 'stroke-dasharray': '4 4' }, svg);
+  const line = (a, b) => { const xa = x(a.g), xb = x(b.g), ya = y(a.net), yb = y(b.net); return px => ya + (yb - ya) * (px - xa) / (xb - xa); };
+  const o = { n: small ? 4 : 5, thick: small ? 7 : 10, w: small ? 2.5 : 3.1, len: small ? 8 : 11, gap: small ? 3 : 3.8, jit: small ? 1.4 : 2 };
+  run(svg, 'isr-a', 96, x(I.start.g), xT, line(I.start, I.top), TINT.sage, o);
+  run(svg, 'isr-b', 106, xT, xB, line(I.bottom, I.be), TINT.rose, o);
+  run(svg, 'isr-c', 116, xB, x(I.end.g), line(I.be, I.end), TINT.sage, o);
+  el('path', {
+    d: `M${n1(xT)} ${n1(yTop + 7)}V${n1(yBot - 9)}M${n1(xT - 4.5)} ${n1(yBot - 15)}L${n1(xT)} ${n1(yBot - 8)}L${n1(xT + 4.5)} ${n1(yBot - 15)}`,
+    fill: 'none', stroke: INK, 'stroke-width': 1.3, 'stroke-linejoin': 'round',
+  }, svg);
+  [[xT, yTop], [xT, yBot], [xB, yTop]].forEach(([cx, cy]) => el('circle', { cx: n1(cx), cy: n1(cy), r: 4.5, fill: PAPER, stroke: INK, 'stroke-width': 1.4 }, svg));
+  label(svg, xT - 10, yTop - 28, 'Tope: ' + L.limit, { 'text-anchor': 'end', 'font-size': fs });
+  label(svg, xT - 10, yTop - 11, L.top + ' netos', { 'text-anchor': 'end', fill: TEXT.sage, 'font-weight': 600, 'font-size': fb });
+  if (small) label(svg, xT + 12, yBot + 19, L.bottom + ' netos', { 'text-anchor': 'start', fill: TEXT.rose, 'font-weight': 600, 'font-size': fb });
+  else label(svg, xT - 10, yBot + 5, L.bottom + ' netos', { 'text-anchor': 'end', fill: TEXT.rose, 'font-weight': 600, 'font-size': fb });
+  const yDrop = yTop + (yBot - yTop) * (small ? 0.22 : 0.3);
+  label(svg, xT + 11, yDrop, '−' + L.drop, { 'text-anchor': 'start', fill: INK, 'font-weight': 600, 'font-size': small ? 13 : 15.5 });
+  if (!small) label(svg, xT + 11, yDrop + 17, 'por ganar $0.01 más', { 'text-anchor': 'start', fill: INK, 'font-size': fs });
+  const mid = (xT + xB) / 2;
+  if (small) {
+    label(svg, mid, mT + 15, 'Zona muerta', { fill: TEXT.ochre, 'font-weight': 600, 'font-size': fs });
+    label(svg, mid, mT + 30, L.dead, { fill: TEXT.ochre, 'font-weight': 600, 'font-size': fs });
+  } else {
+    label(svg, mid, mT + 17, 'Zona muerta: ' + L.dead + ' de sueldo bruto', { fill: TEXT.ochre, 'font-weight': 600, 'font-size': fb });
+  }
+  const be = small ? L.be : L.be + ', punto de equilibrio';
+  const half = be.length * (small ? 3.3 : 3.6);
+  label(svg, clamp(xB + (small ? 0 : half + 12), mL + half, W - mR - half), yTop - (small ? 13 : 12), be, { fill: INK, 'font-weight': 600, 'font-size': fb });
+  isr = { svg, x, y, mL, yAxis, small, fs, mark: el('g', {}, svg) };
+  paintIsr();
+}
+
+function paintIsr() {
+  const P = D.isr.presets[preset];
+  document.querySelectorAll('#isr-pills .pill').forEach(b => b.setAttribute('aria-pressed', b.dataset.preset === preset));
+  $('#isr-callout').innerHTML = `<strong>${P.lead}</strong> ${P.callout}`;
+  $('#isr-g').textContent = P.g;
+  $('#isr-t').textContent = P.tariff;
+  $('#isr-s').textContent = P.subsidy;
+  $('#isr-n').textContent = P.net;
+  $('#isr-w').textContent = `ISR retenido: ${P.withheld}`;
+  if (!isr) return;
+  const c = isr;
+  c.mark.replaceChildren();
+  const g = el('g', { class: 'note' }, c.mark);
+  if (P.gc < D.isr.x0 || P.gc > D.isr.x1) {
+    label(g, c.mL + 8, c.yAxis - 9, '← ' + P.g + (c.small ? '' : ', a la izquierda de esta escala'), { 'text-anchor': 'start', fill: INK, 'font-weight': 600, 'font-size': c.fs });
+    return;
+  }
+  const px = c.x(P.gc), py = c.y(P.netc);
+  el('path', { d: `M${n1(px)} ${n1(py + 9)}V${c.yAxis + 4}`, stroke: INK, 'stroke-opacity': 0.55, 'stroke-dasharray': '2 4', 'stroke-linecap': 'round' }, g);
+  el('circle', { cx: n1(px), cy: n1(py), r: 9, fill: 'none', stroke: INK, 'stroke-width': 1.2 }, g);
+  el('circle', { cx: n1(px), cy: n1(py), r: 4.5, fill: INK }, g);
+}
+document.querySelectorAll('#isr-pills .pill').forEach(b => b.addEventListener('click', () => { preset = b.dataset.preset; paintIsr(); }));
+
+// ---- Hallazgo 4: CPEUM art. 54, fraction V --------------------------------------------------
+let reading = 'both';
+let seats = null;
+
+function drawSeats() {
+  const box = $('#a54-chart'), svg = $('svg', box), A = D.a54;
+  const W = box.clientWidth, small = W < 640, barH = small ? 26 : 34;
+  const mL = 1, mR = small ? 6 : 22, mT = 34;
+  const yA = mT + 34, yB = yA + barH + (small ? 66 : 72), H = yB + barH + 46;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.style.height = H + 'px';
+  svg.replaceChildren();
+  const x = s => mL + s / A.chamber * (W - mL - mR);
+  const fs = small ? 11.5 : 12.5, fb = small ? 12.5 : 14;
+  const tracks = el('g', { filter: 'url(#crayon)' }, svg);
+  [yA, yB].forEach(yy => el('rect', { x: n1(x(0)), y: yy, width: n1(x(A.chamber) - x(0)), height: barH, rx: 4, fill: TINT.stone[2], 'fill-opacity': 0.5 }, tracks));
+  const o = { n: small ? 6 : 8, thick: barH - 7, w: small ? 2.6 : 3.2, len: small ? 9 : 12, gap: small ? 3 : 3.6, jit: small ? 1.5 : 2.1 };
+  run(svg, 'a54-a', 54, x(0), x(A.seats), () => yA + barH / 2, TINT.blue, o);
+  run(svg, 'a54-b', 64, x(0), x(A.cap), () => yB + barH / 2, TINT.ochre, o);
+  let acc = 0;
+  A.parties.forEach((pt, i) => {
+    const a = acc; acc += pt.seats;
+    if (i) el('path', { d: `M${n1(x(a))} ${yA - 3}V${yA + barH + 3}`, stroke: PAPER, 'stroke-width': 3 }, svg);
+    label(svg, (x(a) + x(acc)) / 2, yA + barH + 18, (small || i ? '' : 'Partido ') + pt.name + (small ? ' ' : ' · ') + pt.seats, { 'font-size': small ? 11 : fs });
+  });
+  const title = (yy, n, name, more, tint) => {
+    const t = label(svg, x(0) + 1, yy - 11, '', { 'text-anchor': 'start', 'font-size': fb });
+    const add = (str, attrs) => { const s = el('tspan', attrs, t); s.textContent = str; };
+    add(n + ' curules', { fill: INK, 'font-weight': 600 });
+    add(name, { fill: tint, 'font-weight': 600, dx: 7 });
+    if (!small) add(more, { fill: MUTED, dx: 7 });
+  };
+  title(yA, A.seats, 'Lectura por partido individual', `tres registros, hasta +8% cada uno`, TEXT.blue);
+  title(yB, A.cap, 'Lectura por coalición', `un solo tope de +8% para el bloque`, TEXT.ochre);
+  const veils = [yA, yB].map(yy => el('rect', { class: 'veil', x: 0, y: yy - 30, width: W, height: barH + (yy === yA ? 56 : 36), fill: PAPER, opacity: 0 }, svg));
+  const xQ = x(A.two_thirds), yAxis = yB + barH + 8;
+  el('path', { d: `M${n1(xQ)} ${mT - 6}V${yAxis + 4}`, stroke: INK, 'stroke-opacity': 0.6, 'stroke-dasharray': '4 4' }, svg);
+  const q = small ? A.two_thirds + ' · dos tercios' : A.two_thirds + ' curules: dos tercios de la Cámara';
+  label(svg, clamp(xQ, q.length * 3.5, W - mR - q.length * 3.5), mT - 14, q, { fill: INK, 'font-weight': 600, 'font-size': fs });
+  for (let s = 0; s <= A.chamber; s += 100) {
+    el('path', { d: `M${n1(x(s))} ${yAxis}v6`, stroke: INK, 'stroke-opacity': 0.35 }, svg);
+    label(svg, x(s), yAxis + 24, s === A.chamber && !small ? s + ' curules' : s, { 'font-size': fs, 'text-anchor': s === A.chamber ? 'end' : (s ? 'middle' : 'start') });
+  }
+  seats = { x, yB, barH, veils, fb, small, notes: el('g', {}, svg) };
+  paintSeats();
+}
+
+function paintSeats() {
+  const A = D.a54, P = A.parties;
+  document.querySelectorAll('#a54-pills .pill').forEach(b => b.setAttribute('aria-pressed', b.dataset.reading === reading));
+  $('#a54-note').textContent = reading === 'party'
+    ? `Cada partido tiene su propio tope: ${P.map(p => p.cap).join(', ').replace(/, (\d+)$/, ' y $1')} curules. Los tres lo cumplen con ${P.map(p => p.seats).join(', ').replace(/, (\d+)$/, ' y $1')}, que suman ${A.seats}.`
+    : reading === 'coalition'
+      ? `Un solo tope para el bloque: ${A.pct}% de ${A.chamber} curules más ${A.margin} da ${A.cap}, ${A.gap} menos que los dos tercios.`
+      : `Con la misma votación, una lectura permite ${A.seats} curules y la otra ${A.cap}. Entre ambas queda el umbral de dos tercios.`;
+  if (!seats) return;
+  const c = seats;
+  c.veils[0].setAttribute('opacity', reading === 'coalition' ? 0.62 : 0);
+  c.veils[1].setAttribute('opacity', reading === 'party' ? 0.62 : 0);
+  c.notes.replaceChildren();
+  if (reading === 'party') return;
+  const g = el('g', { class: 'note' }, c.notes);
+  const a = c.x(A.cap) + 3, b = c.x(A.two_thirds) - 3, yy = c.yB + c.barH / 2;
+  el('path', { d: `M${n1(a)} ${yy - 6}v12M${n1(a)} ${yy}H${n1(b)}M${n1(b)} ${yy - 6}v12`, fill: 'none', stroke: INK, 'stroke-width': 1.2 }, g);
+  const wide = !c.small;
+  const str = reading === 'both'
+    ? `+${A.gap} curules` + (wide ? ' en la lectura por partido' : '')
+    : `faltan ${A.gap}` + (wide ? ' para los dos tercios' : '');
+  label(g, b + 12, yy + 5, str, { 'text-anchor': 'start', fill: INK, 'font-weight': 600, 'font-size': c.fb });
+}
+document.querySelectorAll('#a54-pills .pill').forEach(b => b.addEventListener('click', () => { reading = b.dataset.reading; paintSeats(); }));
+
+// ---- Hallazgo 5: CFF art. 81 waffle ---------------------------------------------------------
 let fraction = 'XV';
 const TILE = {
   active: { tint: TINT.sage, text: '#27311A' },
@@ -936,6 +1485,8 @@ function drawCanvasPaper() {
 function drawAll() {
   drawHero();
   drawChart();
+  drawIsr();
+  drawSeats();
   drawWaffle();
   paintInspector();
   paintMetrics();
@@ -962,6 +1513,11 @@ spread_steps = "".join(
     f'<button type="button" data-year="{y}" aria-label="{y}: más {spread_pct(y)} por ciento"><i></i>{y}<br>+{spread_pct(y)}%</button>'
     for y in reform_years
 )
+isr_pills = "".join(
+    f'<button class="pill" type="button" data-preset="{key}" aria-pressed="{str(key == ISR_DEFAULT).lower()}">'
+    f'{esc(v["pill"])}</button>'
+    for key, v in isr_presets.items()
+)
 xiii, xv = orphans["XIII"], orphans["XV"]
 window_label = f"{ambiguous_years[0]}–{ambiguous_years[-1]}"
 
@@ -971,7 +1527,7 @@ PAGE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Derecho mexicano en Lean: hallazgos y pruebas formales</title>
-<meta name="description" content="__LAWS__ leyes mexicanas verificadas, __DEFECTS__ defectos vigentes confirmados y pruebas formales sobre la reforma de la jornada laboral de 2027 y el Código Fiscal de la Federación.">
+<meta name="description" content="__LAWS__ leyes y códigos mexicanos verificados, __DEFECTS__ errores confirmados en el texto vigente y __N_FORMAL__ análisis formales en Lean 4: jornada laboral 2027, ISR 2026, artículo 54 constitucional y Código Fiscal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet">
@@ -995,6 +1551,8 @@ PAGE = """<!DOCTYPE html>
   <nav class="pills" aria-label="Secciones">
     <a class="pill" href="#hallazgos">Hallazgos</a>
     <a class="pill" href="#jornada">Jornada 2027</a>
+    <a class="pill" href="#isr">ISR 2026</a>
+    <a class="pill" href="#art54">Artículo 54</a>
     <a class="pill" href="#cff">Código Fiscal</a>
   </nav>
 </header>
@@ -1007,8 +1565,8 @@ PAGE = """<!DOCTYPE html>
     </figure>
     <div class="hero-text">
       <h1>Verificamos __LAWS__ leyes mexicanas. Esto fue lo que encontramos.</h1>
-      <p>Cotejamos el texto vigente de __LAWS__ leyes, reglamentos y códigos —federales y estatales— con las normas a las que remiten. Confirmamos __DEFECTS__ defectos activos: en su mayoría, remisiones a artículos derogados o que nunca existieron.</p>
-      <p>Además, formalizamos en Lean 4 —un verificador de demostraciones matemáticas— la reforma laboral que arranca en 2027 y el catálogo de multas del Código Fiscal. Las pruebas señalan con precisión dónde la ley admite dos lecturas incompatibles y dónde sigue sancionando faltas que dejaron de existir.</p>
+      <p>Cotejamos el texto vigente de __LAWS__ leyes, reglamentos y códigos —federales y estatales— con las normas a las que remiten. Confirmamos __DEFECTS__ errores activos: remisiones a artículos y fracciones derogados o que nunca existieron, una de ellas en la propia Constitución.</p>
+      <p>Además, formalizamos en Lean 4 —un verificador de demostraciones matemáticas— la reforma laboral que arranca en 2027, el subsidio al empleo del ISR, el tope de sobrerrepresentación del artículo 54 constitucional y las multas del Código Fiscal. Las pruebas señalan dónde el texto admite dos lecturas incompatibles, dónde un centavo más de sueldo deja menos dinero y dónde se sanciona una falta que dejó de existir.</p>
       <div class="pills">
         <a class="pill" href="#hallazgos">Ver los hallazgos ↓</a>
         <a class="pill" href="#jornada">Explorar Jornada 2027</a>
@@ -1018,10 +1576,10 @@ PAGE = """<!DOCTYPE html>
 
   <div class="shell">
     <div class="strip">
-      <div><p class="n">__DEFECTS__</p><p class="l">defectos vigentes confirmados</p></div>
-      <div><p class="n">__LAWS__</p><p class="l">leyes, reglamentos y códigos verificados</p></div>
-      <div><p class="n">__WINDOW__</p><p class="l">años en que la reforma laboral admite dos lecturas del pago de horas extra</p></div>
-      <div><p class="n">__CFF_YEARS__ años</p><p class="l">de multas actualizadas para dos infracciones fiscales derogadas</p></div>
+      <div><p class="n">__LAWS__</p><p class="l">leyes y códigos verificados, federales y estatales</p></div>
+      <div><p class="n">__DEFECTS__</p><p class="l">errores confirmados en el texto vigente</p></div>
+      <div><p class="n">__N_FORMAL__</p><p class="l">análisis formales: jornada laboral, ISR, artículo 54 y Código Fiscal</p></div>
+      <div><p class="n">__N_MODULES__</p><p class="l">módulos en Lean 4, uno por cada ley y análisis</p></div>
     </div>
   </div>
 
@@ -1029,12 +1587,14 @@ PAGE = """<!DOCTYPE html>
     <div class="head">
       <p class="kicker">Hallazgo 1: Remisiones rotas</p>
       <h2>Leyes vigentes remiten a artículos derogados o que nunca existieron</h2>
-      <p class="stand">Son __DEFECTS__ defectos repartidos en __N_ALL__ ordenamientos federales y estatales. Cada caso fue cotejado contra el texto oficial y el decreto que derogó o reformó la norma citada.</p>
+      <p class="stand">Son __DEFECTS__ errores en __N_INSTRUMENTS__ leyes, reglamentos y códigos, agrupados en __N_ALL__ casos. Cada uno fue cotejado contra el texto oficial y el decreto que derogó o reformó la norma citada.</p>
       <div class="pills" id="filters" role="group" aria-label="Filtrar hallazgos">
         <button class="pill" type="button" data-filter="featured" aria-pressed="true">Destacados (__N_FEATURED__)</button>
         <button class="pill" type="button" data-filter="all" aria-pressed="false">Todos (__N_ALL__)</button>
         <button class="pill" type="button" data-filter="federal" aria-pressed="false">Federales (__N_FEDERAL__)</button>
-        <button class="pill" type="button" data-filter="state" aria-pressed="false">Códigos estatales (__N_STATE__)</button>
+        <button class="pill" type="button" data-filter="state" aria-pressed="false">Estatales (__N_STATE__)</button>
+        <button class="pill" type="button" data-filter="repealed" aria-pressed="false">Derogados (__N_REPEALED_FAM__)</button>
+        <button class="pill" type="button" data-filter="missing" aria-pressed="false">Inexistentes (__N_MISSING_FAM__)</button>
       </div>
     </div>
     <div class="cards" id="cards">__CARDS__</div>
@@ -1085,9 +1645,90 @@ PAGE = """<!DOCTYPE html>
     </div>
   </section>
 
+  <section class="finding shell" id="isr">
+    <div class="head">
+      <p class="kicker">Hallazgo 3: ISR y subsidio al empleo 2026</p>
+      <h2>Un centavo más de sueldo bruto reduce el sueldo neto en __ISR_DROP__</h2>
+      <p class="stand">En 2026, el subsidio para el empleo descuenta __ISR_SUBSIDY__ del ISR mensual a quien gana hasta __ISR_LIMIT__. Con un centavo más, el descuento desaparece completo. Lean demuestra que todo sueldo entre __ISR_STEP__ y __ISR_DEAD_END__ deja menos dinero neto que el tope.</p>
+    </div>
+    <div class="canvas">
+      <svg class="paper" aria-hidden="true"></svg>
+      <div class="year-row">
+        <div>
+          <p class="fig-title">Sueldo neto mensual después de ISR y subsidio al empleo, según el sueldo bruto</p>
+          <p class="legend">
+            <span><i class="dab sage"></i>Ganar más deja más</span>
+            <span><i class="dab rose"></i>Ganar más deja menos que el tope</span>
+            <span><i class="dab ochre"></i>Zona muerta</span>
+          </p>
+        </div>
+        <div class="pills" id="isr-pills" role="group" aria-label="Elegir sueldo bruto">__ISR_PILLS__</div>
+      </div>
+      <figure id="isr-chart" class="plot"><svg role="img" aria-label="Sueldo neto mensual para sueldos brutos de __ISR_X0__ a __ISR_X1__ pesos. El neto sube hasta __ISR_TOP__ con un bruto de __ISR_LIMIT__, cae a __ISR_BOTTOM__ con un centavo más y no se recupera hasta un bruto de __ISR_BE__."></svg></figure>
+      <p class="fig-note">Pesos mensuales con la tarifa y el subsidio vigentes de febrero a diciembre de 2026. El sueldo neto solo descuenta ISR, no las cuotas de seguridad social.</p>
+    </div>
+    <p class="callout" id="isr-callout" aria-live="polite"></p>
+    <div class="readout">
+      <div><p class="k">Sueldo bruto mensual</p><p class="v" id="isr-g"></p></div>
+      <div><p class="k">ISR según la tarifa</p><p class="v" id="isr-t"></p></div>
+      <div><p class="k"><i class="dab ochre"></i>Subsidio al empleo</p><p class="v" id="isr-s"></p></div>
+      <div><p class="k"><i class="dab sage"></i>Sueldo neto</p><p class="v" id="isr-n"></p><p class="u" id="isr-w"></p></div>
+    </div>
+    <p class="aside">Lean encontró además un escalón de un centavo en la tarifa mensual del Anexo 8 de la Resolución Miscelánea Fiscal 2026: al pasar de __MICRO_LO__ a __MICRO_HI__ de sueldo bruto, el sueldo neto baja un centavo. La cuota fija del décimo renglón se publicó redondeada a __MICRO_FEE__, cuando la continuación exacta del renglón anterior da __MICRO_EXACT__; es la única inversión de ese tipo en toda la tarifa.</p>
+  </section>
+
+  <section class="finding shell" id="art54">
+    <div class="head">
+      <p class="kicker">Hallazgo 4: Artículo 54 constitucional</p>
+      <h2>El tope de 8% de sobrerrepresentación da __A54_SEATS__ o __A54_CAP__ curules, según a quién se aplique</h2>
+      <p class="stand">La fracción V del artículo 54 impide que un partido tenga un porcentaje de la Cámara de Diputados que exceda en más de ocho puntos su porcentaje de votación nacional. Aplicado a cada partido de una coalición o a la coalición entera, el mismo tope da cifras distintas para la misma votación.</p>
+    </div>
+    <div class="canvas">
+      <svg class="paper" aria-hidden="true"></svg>
+      <div class="year-row">
+        <div>
+          <p class="fig-title">Curules que alcanza una coalición de tres partidos con __A54_PCT__% de la votación</p>
+          <p class="legend">
+            <span><i class="dab blue"></i>Lectura por partido individual</span>
+            <span><i class="dab ochre"></i>Lectura por coalición</span>
+            <span><i class="dash"></i>Dos tercios de la Cámara</span>
+          </p>
+        </div>
+        <div class="pills" id="a54-pills" role="group" aria-label="Elegir lectura">
+          <button class="pill" type="button" data-reading="both" aria-pressed="true">Ambas lecturas</button>
+          <button class="pill" type="button" data-reading="party" aria-pressed="false">Por partido</button>
+          <button class="pill" type="button" data-reading="coalition" aria-pressed="false">Por coalición</button>
+        </div>
+      </div>
+      <figure id="a54-chart" class="plot"><svg role="img" aria-label="Escala de __A54_CHAMBER__ curules con una línea en __A54_TWO_THIRDS__, los dos tercios. Con la lectura por partido individual la coalición alcanza __A54_SEATS__ curules; con la lectura por coalición, __A54_CAP__."></svg></figure>
+      <p class="fig-note" id="a54-note" aria-live="polite"></p>
+    </div>
+    <p class="callout"><strong>Un cálculo, no una postura.</strong> Lean demuestra la consecuencia aritmética de las dos lecturas literales de la fracción V y no toma posición jurídica ni política sobre cuál debe aplicarse. El ejemplo es un reparto construido para la prueba, con tres partidos que reúnen __A54_PCT__% de la votación (__A54_PCTS__); no corresponde a ninguna elección real.</p>
+    <div class="metrics">
+      <div class="metric">
+        <p class="k"><i class="dab blue"></i>Misma votación, dos resultados</p>
+        <p class="v">__A54_SEATS__<small>frente a</small>__A54_CAP__</p>
+        <p class="u">curules para una coalición con __A54_PCT__% de la votación</p>
+        <p class="d">Con un tope por partido, los tres partidos obtienen __A54_PARTY_SEATS__ curules sin que ninguno rebase su límite individual. Con un solo tope para el bloque, el máximo es __A54_CAP__: __A54_GAP__ curules menos, por debajo de los dos tercios.</p>
+      </div>
+      <div class="metric">
+        <p class="k"><i class="dab ochre"></i>Margen por partido registrado</p>
+        <p class="v">__A54_MARGIN__ × k</p>
+        <p class="u">curules de margen para una coalición de k partidos</p>
+        <p class="d">El 8% de __A54_CHAMBER__ curules son __A54_MARGIN__. En la lectura por partido, cada registro aporta su propio margen: __A54_MARGIN__ curules con un partido, __A54_MARGIN_3__ con tres. En la lectura por coalición, el margen es de __A54_MARGIN__ sin importar cuántos partidos la integren.</p>
+      </div>
+      <div class="metric">
+        <p class="k"><i class="dab stone"></i>Tope absoluto por partido</p>
+        <p class="v">__A54_PARTY_MAX__</p>
+        <p class="u">curules por ambos principios, según la fracción IV</p>
+        <p class="d">Ninguna de las dos lecturas permite que un solo partido rebase __A54_PARTY_MAX__ curules. En el ejemplo, el partido más grande obtiene __A54_LARGEST__.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="finding shell" id="cff">
     <div class="head">
-      <p class="kicker">Hallazgo 3: Código Fiscal de la Federación</p>
+      <p class="kicker">Hallazgo 5: Código Fiscal de la Federación</p>
       <h2>__CFF_YEARS_WORD__ años de multas para infracciones que ya no existen</h2>
       <p class="stand">El artículo 81 del Código Fiscal enumera __N_TILES__ infracciones y el artículo 82 fija sus multas. Dos infracciones se derogaron en __CFF_REPEAL_YEAR__. Sus multas siguen en el texto y sus montos se actualizan por inflación.</p>
     </div>
@@ -1121,10 +1762,11 @@ PAGE = """<!DOCTYPE html>
   <footer class="shell">
     <div class="colophon">
       <div>
-        <p>Fuentes: textos consolidados de la Suprema Corte de Justicia de la Nación y decretos publicados en el Diario Oficial de la Federación y en los periódicos oficiales de los estados.</p>
-        <p>Demostraciones verificadas íntegramente por el núcleo de Lean 4.36.0 (sin axiomas adicionales ni pasos pendientes). Proyecto en desarrollo: comentarios, correcciones y sugerencias son bienvenidos en <a href="https://github.com/CoyStan/lean-mexican-law" style="color:var(--ink);text-decoration-color:var(--line-2);text-underline-offset:3px;">el repositorio</a>, donde seguimos ampliando la cobertura de leyes y análisis formales.</p>
+        <p>Fuentes: textos consolidados de la Suprema Corte de Justicia de la Nación, decretos publicados en el Diario Oficial de la Federación y en los periódicos oficiales de los estados, y anexos de la Resolución Miscelánea Fiscal 2026.</p>
+        <p>Los __N_MODULES__ módulos compilan en Lean __LEAN_VERSION__ sin ningún «sorry» (paso pendiente de demostrar) ni axiomas adicionales. Un barrido complementario contó además __UMA_ARTICLES__ artículos vigentes en __UMA_LAWS__ leyes que aún remiten al salario mínimo en lugar de la UMA.</p>
+        <p>Proyecto en desarrollo: comentarios, correcciones y sugerencias son bienvenidos en <a href="https://github.com/CoyStan/lean-mexican-law" style="color:var(--ink);text-decoration-color:var(--line-2);text-underline-offset:3px;">el repositorio</a>, donde seguimos ampliando la cobertura de leyes y análisis formales.</p>
       </div>
-      <p class="right">Investigación en curso con fines informativos. No constituye asesoría legal ni una determinación sobre la vigencia de ninguna norma.</p>
+      <p class="right">Investigación en curso con fines informativos. No constituye asesoría legal ni fiscal, ni una determinación sobre la vigencia de ninguna norma.</p>
     </div>
   </footer>
 </main>
@@ -1133,7 +1775,7 @@ PAGE = """<!DOCTYPE html>
 </html>
 """
 
-assert cff_years == 13
+assert cff_years == 13 and window_label == "2027–2029"
 tokens = {
     "__CSS__": CSS,
     "__JS__": JS.replace("__DATA__", data_json),
@@ -1142,9 +1784,42 @@ tokens = {
     "__SPREAD_STEPS__": spread_steps,
     "__LAWS__": str(summary["laws"]),
     "__DEFECTS__": str(confirmed_total),
-    "__WINDOW__": window_label,
+    "__N_FORMAL__": str(len(FORMAL_MODULES)),
+    "__N_MODULES__": str(n_modules),
+    "__LEAN_VERSION__": lean_version,
+    "__UMA_ARTICLES__": str(UMA_SCAN_ARTICLES),
+    "__UMA_LAWS__": str(UMA_SCAN_LAWS),
+    "__N_INSTRUMENTS__": str(n_instruments),
+    "__N_REPEALED_FAM__": str(n_repealed),
+    "__N_MISSING_FAM__": str(n_missing),
+    "__ISR_PILLS__": isr_pills,
+    "__ISR_DROP__": money(cliff_drop),
+    "__ISR_SUBSIDY__": money(flat_subsidy),
+    "__ISR_LIMIT__": money(subsidy_limit),
+    "__ISR_STEP__": money(step_gross),
+    "__ISR_DEAD_END__": money(break_even_minus_1),
+    "__ISR_TOP__": money(net_pay(subsidy_limit)),
+    "__ISR_BOTTOM__": money(net_pay(step_gross)),
+    "__ISR_BE__": money(first_break_even),
+    "__ISR_X0__": f"{ISR_X0 // 100:,}",
+    "__ISR_X1__": f"{ISR_X1 // 100:,}",
+    "__MICRO_LO__": money(micro_lo),
+    "__MICRO_HI__": money(micro_hi),
+    "__MICRO_FEE__": money(isr_brackets[9]["fee"]),
+    "__MICRO_EXACT__": micro_exact,
+    "__A54_SEATS__": str(coalition_seats),
+    "__A54_CAP__": str(coalition_cap),
+    "__A54_GAP__": str(seat_gap),
+    "__A54_PCT__": str(coalition_pct),
+    "__A54_PCTS__": spanish_list([f"{p['pct']}%" for p in coalition]),
+    "__A54_PARTY_SEATS__": spanish_list([str(p["seats"]) for p in coalition]),
+    "__A54_CHAMBER__": str(chamber),
+    "__A54_TWO_THIRDS__": str(two_thirds),
+    "__A54_MARGIN__": str(margin_seats),
+    "__A54_MARGIN_3__": str(margin_seats * len(coalition)),
+    "__A54_PARTY_MAX__": str(party_max),
+    "__A54_LARGEST__": str(max(p["seats"] for p in coalition)),
     "__CFF_YEARS_WORD__": "Trece",
-    "__CFF_YEARS__": str(cff_years),
     "__CFF_REPEAL_YEAR__": str(CFF_REPEAL_YEAR),
     "__CFF_REPEAL_DATE__": CFF_REPEAL_DATE,
     "__N_ALL__": str(len(cards)),

@@ -11,7 +11,7 @@ def articles_0 : List MxLaw.Unit := [{ key := "1", repealed := false, fracciones
 def articles : List MxLaw.Unit := articles_0
 def transitorios : List MxLaw.Unit := ([] : List MxLaw.Unit)
 def law : Law := { id := "ley-sobre-fundacion-y-construccion-de-la-ciudad-universitaria", articles := articles, transitorios := transitorios }
-def refs_0 : List MxLaw.Ref := [{ pos := 1, site := "ley-sobre-fundacion-y-construccion-de-la-ciudad-universitaria/article:3", citedKey := "2", citedFrac := none }, { pos := 2, site := "ley-sobre-fundacion-y-construccion-de-la-ciudad-universitaria/article:4", citedKey := "3", citedFrac := none }]
+def refs_0 : List MxLaw.Ref := [{ pos := 1, site := "ley-sobre-fundacion-y-construccion-de-la-ciudad-universitaria/article:3", citedKey := "2" }, { pos := 2, site := "ley-sobre-fundacion-y-construccion-de-la-ciudad-universitaria/article:4", citedKey := "3", citedFracs := ["III"] }]
 def refs : List MxLaw.Ref := refs_0
 def trie_0 : ByteTrie := (ByteTrie.node (some 0) [])
 def trie_1 : ByteTrie := (ByteTrie.node (some 1) [])
@@ -22,8 +22,8 @@ def trie_5 : ByteTrie := (ByteTrie.node (some 5) [])
 def trie_6 : ByteTrie := (ByteTrie.node (some 6) [])
 def keyTrie : ByteTrie := ByteTrie.node none [(49, trie_0), (50, trie_1), (51, trie_2), (52, trie_3), (53, trie_4), (54, trie_5), (55, trie_6)]
 
-/-- Single-pass O(N + M) kernel check of resolution, repealed targets, and missing fracciones. -/
-theorem scan_eq : scanRefs articles refs = { misplaced := ([] : List (String × String)), repealed := ([] : List (String × String)), missingFracs := ([] : List (String × String × String)) } := by decide +kernel
+/-- Single-pass O(N + M) kernel check of resolution, repealed articles, repealed fracciones, and missing fracciones. -/
+theorem scan_eq : scanRefs articles refs = { misplaced := ([] : List (String × String)), repealed := ([] : List (String × String)), repealedFracs := ([] : List (String × String × String)), missingFracs := ([] : List (String × String × String)) } := by decide +kernel
 /-- Completeness of `duplicate_keys` and soundness of `keyTrie` (see `MxLaw.duplicates_complete`). -/
 theorem dups_complete_eq : scanDups keyTrie.lookup articles = some ([] : List (Nat × Nat)) := by decide +kernel
 /-- Every unresolved key maps to `none` in `keyTrie` and therefore occurs nowhere in `articles` (see `MxLaw.absent_of_scanDups`). -/

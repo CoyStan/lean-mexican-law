@@ -1,0 +1,152 @@
+{
+  "base_commit": "a0ff5837f796c6f241fb40e164b31f0f5b206db9",
+  "reform_reference": "D.O.F. 2016-01-27 (Decreto de desindexación del salario mínimo / creación de la UMA)",
+  "pattern": "\\b(?:veces|d[ií]as(?:\\s+de)?)\\s+(?:el\\s+|de\\s+|del\\s+)?salarios?\\s+m[ií]nimos?\\b",
+  "active_articles": 498,
+  "laws_affected": 134,
+  "federal_laws": 92,
+  "state_codes": 42,
+  "note": "Read-only regex scan over non-repealed articles in the pinned 587-law snapshot. Counts textual references to 'veces/días de salario(s) mínimo(s)' and is not a legal determination of vigencia or applicability.",
+  "top_laws": [
+    {
+      "law_id": "chiapas-codigo-de-procedimientos-civiles",
+      "title": "Código de Procedimientos Civiles",
+      "level": "estatal",
+      "jurisdiction": "Chiapas",
+      "active_articles": 27
+    },
+    {
+      "law_id": "guerrero-codigo-de-procedimientos-civiles",
+      "title": "Código Procesal Civil del Estado Libre y Soberano de Guerrero Número 364",
+      "level": "estatal",
+      "jurisdiction": "Guerrero",
+      "active_articles": 24
+    },
+    {
+      "law_id": "queretaro-codigo-de-procedimientos-civiles",
+      "title": "Código de Procedimientos Civiles del Estado de Querétaro",
+      "level": "estatal",
+      "jurisdiction": "Querétaro",
+      "active_articles": 23
+    },
+    {
+      "law_id": "chiapas-codigo-penal",
+      "title": "Código Penal para el Estado de Chiapas",
+      "level": "estatal",
+      "jurisdiction": "Chiapas",
+      "active_articles": 21
+    },
+    {
+      "law_id": "queretaro-codigo-civil",
+      "title": "Código Civil del Estado de Querétaro",
+      "level": "estatal",
+      "jurisdiction": "Querétaro",
+      "active_articles": 21
+    },
+    {
+      "law_id": "lgs",
+      "title": "Ley General de Salud / Regulación sanitaria",
+      "level": "federal",
+      "jurisdiction": "Federal",
+      "active_articles": 20
+    },
+    {
+      "law_id": "ley-de-migracion",
+      "title": "Ley de Migración",
+      "level": "federal",
+      "jurisdiction": "Federal",
+      "active_articles": 17
+    },
+    {
+      "law_id": "guerrero-codigo-civil",
+      "title": "Código Civil del Estado Libre y Soberano de Guerrero, Número 358",
+      "level": "estatal",
+      "jurisdiction": "Guerrero",
+      "active_articles": 13
+    },
+    {
+      "law_id": "morelos-codigo-civil",
+      "title": "Código Civil para el Estado Libre y Soberano de Morelos",
+      "level": "estatal",
+      "jurisdiction": "Morelos",
+      "active_articles": 13
+    },
+    {
+      "law_id": "morelos-codigo-de-procedimientos-civiles",
+      "title": "Código Procesal Civil para el Estado Libre y Soberano de Morelos",
+      "level": "estatal",
+      "jurisdiction": "Morelos",
+      "active_articles": 13
+    },
+    {
+      "law_id": "quintana-roo-codigo-de-procedimientos-civiles",
+      "title": "Código de Procedimientos Civiles para el Estado Libre y Soberano de Quintana Roo",
+      "level": "estatal",
+      "jurisdiction": "Quintana Roo",
+      "active_articles": 11
+    },
+    {
+      "law_id": "ccom",
+      "title": "Código de Comercio / Actos de comercio y juicios mercantiles",
+      "level": "federal",
+      "jurisdiction": "Federal",
+      "active_articles": 10
+    },
+    {
+      "law_id": "lic",
+      "title": "Ley de Instituciones de Crédito / Banca y servicios financieros",
+      "level": "federal",
+      "jurisdiction": "Federal",
+      "active_articles": 10
+    },
+    {
+      "law_id": "rfsst",
+      "title": "Reglamento Federal de Seguridad y Salud en el Trabajo / Trabajo",
+      "level": "federal",
+      "jurisdiction": "Federal",
+      "active_articles": 10
+    },
+    {
+      "law_id": "reglamento-ley-general-salud-materia-prestacion-servicios-atencion-medica",
+      "title": "Reglamento de la Ley General de Salud en Materia de Prestación de Servicios de Atención Médica",
+      "level": "federal",
+      "jurisdiction": "Federal",
+      "active_articles": 9
+    },
+    {
+      "law_id": "guerrero-codigo-penal",
+      "title": "Código Penal para el Estado Libre y Soberano de Guerrero, Número 499",
+      "level": "estatal",
+      "jurisdiction": "Guerrero",
+      "active_articles": 8
+    },
+    {
+      "law_id": "tlaxcala-codigo-civil",
+      "title": "Código Civil para el Estado Libre y Soberano de Tlaxcala",
+      "level": "estatal",
+      "jurisdiction": "Tlaxcala",
+      "active_articles": 8
+    },
+    {
+      "law_id": "ley-para-regular-las-sociedades-de-informacion-crediticia",
+      "title": "Ley para Regular las Sociedades de Información Crediticia",
+      "level": "federal",
+      "jurisdiction": "Federal",
+      "active_articles": 7
+    },
+    {
+      "law_id": "lss",
+      "title": "Ley del Seguro Social / Nómina y seguridad social",
+      "level": "federal",
+      "jurisdiction": "Federal",
+      "active_articles": 7
+    },
+    {
+      "law_id": "morelos-codigo-penal",
+      "title": "Código Penal para el Estado de Morelos",
+      "level": "estatal",
+      "jurisdiction": "Morelos",
+      "active_articles": 7
+    }
+  ]
+}

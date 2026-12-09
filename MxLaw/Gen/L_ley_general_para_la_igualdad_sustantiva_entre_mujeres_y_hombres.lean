@@ -12,7 +12,7 @@ def articles : List MxLaw.Unit := articles_0
 def transitorios_0 : List MxLaw.Unit := [{ key := "Primero", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }, { key := "Segundo", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }]
 def transitorios : List MxLaw.Unit := transitorios_0
 def law : Law := { id := "ley-general-para-la-igualdad-sustantiva-entre-mujeres-y-hombres", articles := articles, transitorios := transitorios }
-def refs_0 : List MxLaw.Ref := [{ pos := 0, site := "ley-general-para-la-igualdad-sustantiva-entre-mujeres-y-hombres/article:26", citedKey := "1", citedFrac := none }, { pos := 5, site := "ley-general-para-la-igualdad-sustantiva-entre-mujeres-y-hombres/article:22", citedKey := "6", citedFrac := none }, { pos := 21, site := "ley-general-para-la-igualdad-sustantiva-entre-mujeres-y-hombres/article:46", citedKey := "22", citedFrac := none }]
+def refs_0 : List MxLaw.Ref := [{ pos := 0, site := "ley-general-para-la-igualdad-sustantiva-entre-mujeres-y-hombres/article:26", citedKey := "1" }, { pos := 5, site := "ley-general-para-la-igualdad-sustantiva-entre-mujeres-y-hombres/article:22", citedKey := "6" }, { pos := 21, site := "ley-general-para-la-igualdad-sustantiva-entre-mujeres-y-hombres/article:46", citedKey := "22" }]
 def refs : List MxLaw.Ref := refs_0
 def trie_0 : ByteTrie := (ByteTrie.node (some 0) [(48, (ByteTrie.node (some 9) [])), (49, (ByteTrie.node (some 10) [])), (50, (ByteTrie.node (some 11) [])), (51, (ByteTrie.node (some 12) [])), (52, (ByteTrie.node (some 13) [])), (53, (ByteTrie.node (some 14) [])), (54, (ByteTrie.node (some 15) [])), (55, (ByteTrie.node (some 16) [])), (56, (ByteTrie.node (some 17) [])), (57, (ByteTrie.node (some 18) []))])
 def trie_1 : ByteTrie := (ByteTrie.node (some 1) [(48, (ByteTrie.node (some 19) [])), (49, (ByteTrie.node (some 20) [])), (50, (ByteTrie.node (some 21) [])), (51, (ByteTrie.node (some 22) [])), (52, (ByteTrie.node (some 23) [(45, (ByteTrie.node none [(98, (ByteTrie.node none [(105, (ByteTrie.node none [(115, (ByteTrie.node (some 24) []))]))])), (113, (ByteTrie.node none [(117, (ByteTrie.node none [(97, (ByteTrie.node none [(116, (ByteTrie.node none [(101, (ByteTrie.node none [(114, (ByteTrie.node (some 26) []))]))]))]))]))])), (116, (ByteTrie.node none [(101, (ByteTrie.node none [(114, (ByteTrie.node (some 25) []))]))]))]))])), (53, (ByteTrie.node (some 27) [])), (54, (ByteTrie.node (some 28) [])), (55, (ByteTrie.node (some 29) [])), (56, (ByteTrie.node (some 30) [])), (57, (ByteTrie.node (some 31) []))])
@@ -25,8 +25,8 @@ def trie_7 : ByteTrie := (ByteTrie.node (some 7) [])
 def trie_8 : ByteTrie := (ByteTrie.node (some 8) [])
 def keyTrie : ByteTrie := ByteTrie.node none [(49, trie_0), (50, trie_1), (51, trie_2), (52, trie_3), (53, trie_4), (54, trie_5), (55, trie_6), (56, trie_7), (57, trie_8)]
 
-/-- Single-pass O(N + M) kernel check of resolution, repealed targets, and missing fracciones. -/
-theorem scan_eq : scanRefs articles refs = { misplaced := ([] : List (String × String)), repealed := ([] : List (String × String)), missingFracs := ([] : List (String × String × String)) } := by decide +kernel
+/-- Single-pass O(N + M) kernel check of resolution, repealed articles, repealed fracciones, and missing fracciones. -/
+theorem scan_eq : scanRefs articles refs = { misplaced := ([] : List (String × String)), repealed := ([] : List (String × String)), repealedFracs := ([] : List (String × String × String)), missingFracs := ([] : List (String × String × String)) } := by decide +kernel
 /-- Completeness of `duplicate_keys` and soundness of `keyTrie` (see `MxLaw.duplicates_complete`). -/
 theorem dups_complete_eq : scanDups keyTrie.lookup articles = some ([] : List (Nat × Nat)) := by decide +kernel
 /-- Every unresolved key maps to `none` in `keyTrie` and therefore occurs nowhere in `articles` (see `MxLaw.absent_of_scanDups`). -/

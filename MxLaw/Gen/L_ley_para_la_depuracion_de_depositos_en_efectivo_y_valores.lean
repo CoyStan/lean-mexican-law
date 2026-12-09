@@ -12,7 +12,7 @@ def articles : List MxLaw.Unit := articles_0
 def transitorios_0 : List MxLaw.Unit := [{ key := "PRIMERO", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }, { key := "SEGUNDO", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }, { key := "TERCERO", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 4 }]
 def transitorios : List MxLaw.Unit := transitorios_0
 def law : Law := { id := "ley-para-la-depuracion-de-depositos-en-efectivo-y-valores", articles := articles, transitorios := transitorios }
-def refs_0 : List MxLaw.Ref := [{ pos := 1, site := "ley-para-la-depuracion-de-depositos-en-efectivo-y-valores/transitory:primero", citedKey := "2", citedFrac := none }, { pos := 3, site := "ley-para-la-depuracion-de-depositos-en-efectivo-y-valores/transitory:primero", citedKey := "4", citedFrac := none }]
+def refs_0 : List MxLaw.Ref := [{ pos := 1, site := "ley-para-la-depuracion-de-depositos-en-efectivo-y-valores/transitory:primero", citedKey := "2" }, { pos := 3, site := "ley-para-la-depuracion-de-depositos-en-efectivo-y-valores/transitory:primero", citedKey := "4" }]
 def refs : List MxLaw.Ref := refs_0
 def trie_0 : ByteTrie := (ByteTrie.node (some 0) [])
 def trie_1 : ByteTrie := (ByteTrie.node (some 1) [])
@@ -23,8 +23,8 @@ def trie_5 : ByteTrie := (ByteTrie.node (some 5) [])
 def trie_6 : ByteTrie := (ByteTrie.node (some 6) [])
 def keyTrie : ByteTrie := ByteTrie.node none [(49, trie_0), (50, trie_1), (51, trie_2), (52, trie_3), (53, trie_4), (54, trie_5), (55, trie_6)]
 
-/-- Single-pass O(N + M) kernel check of resolution, repealed targets, and missing fracciones. -/
-theorem scan_eq : scanRefs articles refs = { misplaced := ([] : List (String × String)), repealed := ([] : List (String × String)), missingFracs := ([] : List (String × String × String)) } := by decide +kernel
+/-- Single-pass O(N + M) kernel check of resolution, repealed articles, repealed fracciones, and missing fracciones. -/
+theorem scan_eq : scanRefs articles refs = { misplaced := ([] : List (String × String)), repealed := ([] : List (String × String)), repealedFracs := ([] : List (String × String × String)), missingFracs := ([] : List (String × String × String)) } := by decide +kernel
 /-- Completeness of `duplicate_keys` and soundness of `keyTrie` (see `MxLaw.duplicates_complete`). -/
 theorem dups_complete_eq : scanDups keyTrie.lookup articles = some ([] : List (Nat × Nat)) := by decide +kernel
 /-- Every unresolved key maps to `none` in `keyTrie` and therefore occurs nowhere in `articles` (see `MxLaw.absent_of_scanDups`). -/

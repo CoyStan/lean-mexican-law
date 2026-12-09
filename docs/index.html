@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Derecho mexicano en Lean: hallazgos y pruebas formales</title>
-<meta name="description" content="587 leyes mexicanas verificadas, 91 defectos vigentes confirmados y pruebas formales sobre la reforma de la jornada laboral de 2027 y el Código Fiscal de la Federación.">
+<meta name="description" content="587 leyes y códigos mexicanos verificados, 115 errores confirmados en el texto vigente y 4 análisis formales en Lean 4: jornada laboral 2027, ISR 2026, artículo 54 constitucional y Código Fiscal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet">
@@ -132,12 +132,14 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
 .dab.rose { background: var(--rose-2); } .dab.blue { background: var(--blue-2); }
 .dab.sage { background: var(--sage-2); } .dab.stone { background: var(--stone); }
 .dab.ochre { background: var(--ochre-2); }
+.dash { width: 16px; height: 0; border-top: 1.5px dashed var(--muted); display: inline-block; flex: none; }
+.fig-note { margin-top: 14px; font: 400 13px/1.5 var(--sans); color: var(--muted); max-width: 78ch; }
 
 /* jornada */
 .year-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; }
-#chart { margin-top: 18px; }
-#chart svg { display: block; width: 100%; overflow: visible; }
-#chart text, .hero-art text { font-family: var(--sans); paint-order: stroke; stroke: var(--paper); stroke-width: 5px; stroke-linejoin: round; }
+#chart, .plot { margin-top: 18px; }
+#chart svg, .plot svg { display: block; width: 100%; overflow: visible; }
+#chart text, .plot text, .hero-art text { font-family: var(--sans); paint-order: stroke; stroke: var(--paper); stroke-width: 5px; stroke-linejoin: round; }
 .veil { transition: opacity .4s ease; }
 .col-hit { cursor: pointer; }
 .note { animation: note-in .38s ease both; }
@@ -164,6 +166,21 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
 .steps i { display: block; border-radius: 3px 4px 2px 3px; background: var(--ochre-2); opacity: .32; transition: opacity .3s; }
 .steps [aria-current="true"] { color: var(--ink); font-weight: 500; }
 .steps [aria-current="true"] i { opacity: 1; }
+
+/* isr */
+.readout {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 48px;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.readout > div { padding: 22px 24px 24px; border-left: 1px solid var(--line); }
+.readout > div:first-child { border-left: 0; padding-left: 0; }
+.readout .k { display: flex; align-items: center; gap: 9px; font: 500 13px/1.35 var(--sans); color: var(--muted); }
+.readout .v { margin-top: 12px; font-size: 32px; line-height: 1.05; color: var(--ink); letter-spacing: -.014em; white-space: nowrap; }
+.readout .u { margin-top: 8px; font: 400 13px/1.4 var(--sans); color: var(--muted); }
+.aside {
+  max-width: 700px; margin: 40px auto 0; padding: 1px 0 1px 18px; border-left: 1px solid var(--ochre-2);
+  font-size: 16.5px; line-height: 1.52; color: var(--body);
+}
 
 /* cff */
 .cff { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr); gap: 56px; align-items: center; }
@@ -213,6 +230,10 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
   .cards { grid-template-columns: 1fr; }
   .canvas { padding: 28px 0 28px; }
   .metrics, .takeaways { grid-template-columns: 1fr; }
+  .readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .readout > div, .readout > div:first-child { padding: 20px 0 22px; border-left: 0; }
+  .readout > div:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--line); }
+  .readout > div:nth-child(n+3) { border-top: 1px solid var(--line); }
   .metric, .metric:first-child, .metric:last-child { padding: 24px 0 26px; border-left: 0; }
   .metric + .metric { border-top: 1px solid var(--line); }
   .takeaways > div, .takeaways > div + div { padding: 24px 0 26px; border-left: 0; }
@@ -230,6 +251,7 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
   .card dl div { grid-template-columns: 1fr; gap: 1px; }
   .count { margin-left: 0; }
   .metric .v { font-size: 38px; }
+  .readout .v { font-size: 25px; }
   .strip { gap: 0 20px; }
   .strip .n { font-size: 29px; }
   .inspect .v { font-size: 30px; }
@@ -261,6 +283,8 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
   <nav class="pills" aria-label="Secciones">
     <a class="pill" href="#hallazgos">Hallazgos</a>
     <a class="pill" href="#jornada">Jornada 2027</a>
+    <a class="pill" href="#isr">ISR 2026</a>
+    <a class="pill" href="#art54">Artículo 54</a>
     <a class="pill" href="#cff">Código Fiscal</a>
   </nav>
 </header>
@@ -273,8 +297,8 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
     </figure>
     <div class="hero-text">
       <h1>Verificamos 587 leyes mexicanas. Esto fue lo que encontramos.</h1>
-      <p>Cotejamos el texto vigente de 587 leyes, reglamentos y códigos —federales y estatales— con las normas a las que remiten. Confirmamos 91 defectos activos: en su mayoría, remisiones a artículos derogados o que nunca existieron.</p>
-      <p>Además, formalizamos en Lean 4 —un verificador de demostraciones matemáticas— la reforma laboral que arranca en 2027 y el catálogo de multas del Código Fiscal. Las pruebas señalan con precisión dónde la ley admite dos lecturas incompatibles y dónde sigue sancionando faltas que dejaron de existir.</p>
+      <p>Cotejamos el texto vigente de 587 leyes, reglamentos y códigos —federales y estatales— con las normas a las que remiten. Confirmamos 115 errores activos: remisiones a artículos y fracciones derogados o que nunca existieron, una de ellas en la propia Constitución.</p>
+      <p>Además, formalizamos en Lean 4 —un verificador de demostraciones matemáticas— la reforma laboral que arranca en 2027, el subsidio al empleo del ISR, el tope de sobrerrepresentación del artículo 54 constitucional y las multas del Código Fiscal. Las pruebas señalan dónde el texto admite dos lecturas incompatibles, dónde un centavo más de sueldo deja menos dinero y dónde se sanciona una falta que dejó de existir.</p>
       <div class="pills">
         <a class="pill" href="#hallazgos">Ver los hallazgos ↓</a>
         <a class="pill" href="#jornada">Explorar Jornada 2027</a>
@@ -284,10 +308,10 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
 
   <div class="shell">
     <div class="strip">
-      <div><p class="n">91</p><p class="l">defectos vigentes confirmados</p></div>
-      <div><p class="n">587</p><p class="l">leyes, reglamentos y códigos verificados</p></div>
-      <div><p class="n">2027–2029</p><p class="l">años en que la reforma laboral admite dos lecturas del pago de horas extra</p></div>
-      <div><p class="n">13 años</p><p class="l">de multas actualizadas para dos infracciones fiscales derogadas</p></div>
+      <div><p class="n">587</p><p class="l">leyes y códigos verificados, federales y estatales</p></div>
+      <div><p class="n">115</p><p class="l">errores confirmados en el texto vigente</p></div>
+      <div><p class="n">4</p><p class="l">análisis formales: jornada laboral, ISR, artículo 54 y Código Fiscal</p></div>
+      <div><p class="n">592</p><p class="l">módulos en Lean 4, uno por cada ley y análisis</p></div>
     </div>
   </div>
 
@@ -295,15 +319,17 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
     <div class="head">
       <p class="kicker">Hallazgo 1: Remisiones rotas</p>
       <h2>Leyes vigentes remiten a artículos derogados o que nunca existieron</h2>
-      <p class="stand">Son 91 defectos repartidos en 15 ordenamientos federales y estatales. Cada caso fue cotejado contra el texto oficial y el decreto que derogó o reformó la norma citada.</p>
+      <p class="stand">Son 115 errores en 31 leyes, reglamentos y códigos, agrupados en 25 casos. Cada uno fue cotejado contra el texto oficial y el decreto que derogó o reformó la norma citada.</p>
       <div class="pills" id="filters" role="group" aria-label="Filtrar hallazgos">
-        <button class="pill" type="button" data-filter="featured" aria-pressed="true">Destacados (6)</button>
-        <button class="pill" type="button" data-filter="all" aria-pressed="false">Todos (15)</button>
-        <button class="pill" type="button" data-filter="federal" aria-pressed="false">Federales (9)</button>
-        <button class="pill" type="button" data-filter="state" aria-pressed="false">Códigos estatales (6)</button>
+        <button class="pill" type="button" data-filter="featured" aria-pressed="true">Destacados (8)</button>
+        <button class="pill" type="button" data-filter="all" aria-pressed="false">Todos (25)</button>
+        <button class="pill" type="button" data-filter="federal" aria-pressed="false">Federales (15)</button>
+        <button class="pill" type="button" data-filter="state" aria-pressed="false">Estatales (10)</button>
+        <button class="pill" type="button" data-filter="repealed" aria-pressed="false">Derogados (18)</button>
+        <button class="pill" type="button" data-filter="missing" aria-pressed="false">Inexistentes (7)</button>
       </div>
     </div>
-    <div class="cards" id="cards"><article class="card" data-level="federal" data-featured="true"><p class="card-top"><span class="tag">Artículo inexistente</span><span class="where-pill">Federal</span></p><h3>La ley de derechos de la niñez sanciona conforme a su artículo 157, pero termina en el 154</h3><p class="card-body">El artículo 135 Ter regula el Registro Nacional de Obligaciones Alimentarias y castiga los informes falsos u omitidos sobre los ingresos del deudor con base en un artículo que no existe.</p><blockquote lang="es">«será sancionada en términos del artículo 157 de esta Ley y responderá solidariamente»</blockquote><dl><div><dt>Dónde</dt><dd>Ley General de los Derechos de Niñas, Niños y Adolescentes, art. 135 Ter</dd></div><div><dt>Estado actual</dt><dd>La ley consta de 154 artículos. El 135 Ter se adicionó en el DOF del 8 de mayo de 2023.</dd></div></dl></article><article class="card" data-level="federal" data-featured="true"><p class="card-top"><span class="tag">Multas sin infracción</span><span class="where-pill">Federal</span><span class="count">2 multas</span></p><h3>El Código Fiscal conserva multas de hasta $253,640 para dos infracciones derogadas en 2013</h3><p class="card-body">El artículo 82 multa las fracciones XIII ($15,200 a $50,710) y XV ($126,820 a $253,640) del artículo 81. Las dos fracciones se derogaron en diciembre de 2013 y sus montos se han seguido actualizando por inflación.</p><blockquote lang="es">«De $126,820.00 a $253,640.00, para la establecida en la fracción XV.»</blockquote><dl><div><dt>Dónde</dt><dd>Código Fiscal de la Federación, art. 82, fracciones XIII y XV</dd></div><div><dt>Estado actual</dt><dd>Fracciones XIII y XV del art. 81 derogadas en el DOF del 9 de diciembre de 2013.</dd></div></dl></article><article class="card" data-level="federal" data-featured="true"><p class="card-top"><span class="tag">Fracción inexistente</span><span class="where-pill">Federal</span></p><h3>La exención fiscal del seguro militar apunta a una fracción que ya no existe en la Ley del ISR</h3><p class="card-body">El artículo 94 exenta del ISR la suma asegurada con base en el artículo 77, fracción V, de la LISR. Desde 2014, ese artículo regula la cuenta de utilidad fiscal neta (CUFIN) de las empresas y solo tiene tres fracciones.</p><blockquote lang="es">«El pago de la suma asegurada no estará sujeto al impuesto sobre la renta, de conformidad con el artículo 77 fracción V de la Ley del Impuesto Sobre la Renta.»</blockquote><dl><div><dt>Dónde</dt><dd>Ley del ISSFAM, art. 94</dd></div><div><dt>Estado actual</dt><dd>Las exenciones pasaron al art. 93 de la LISR publicada en el DOF el 11 de diciembre de 2013.</dd></div></dl></article><article class="card" data-level="federal" data-featured="true"><p class="card-top"><span class="tag">Artículos inexistentes</span><span class="where-pill">Federal</span><span class="count">5 remisiones</span></p><h3>El reglamento de la Guardia Nacional cita los artículos 100 a 105 de una ley que ahora tiene 96</h3><p class="card-body">El reglamento de 2019 remite 5 veces a los artículos 100, 103, 104 y 105 «de la Ley». La nueva Ley de la Guardia Nacional, de julio de 2025, termina en el artículo 96.</p><blockquote lang="es">«artículo 105 de la Ley»</blockquote><dl><div><dt>Dónde</dt><dd>Reglamento de la Ley de la Guardia Nacional, arts. 19, 23, 33 y 259</dd></div><div><dt>Estado actual</dt><dd>Nueva ley publicada en el DOF el 16 de julio de 2025, con 96 artículos.</dd></div></dl></article><article class="card" data-level="state" data-featured="true"><p class="card-top"><span class="tag">Artículo inexistente</span><span class="where-pill">Aguascalientes</span></p><h3>El Código Penal de Aguascalientes ordena a los jueces aplicar un artículo que no existe</h3><p class="card-body">El artículo 163-A, reformado en enero de 2024, remite al artículo 163 Ter. El capítulo se numera 163-A, 163-B, 163-C y 164.</p><blockquote lang="es">«el artículo 163 Ter de este Código»</blockquote><dl><div><dt>Dónde</dt><dd>Código Penal para el Estado de Aguascalientes, art. 163-A</dd></div><div><dt>Estado actual</dt><dd>No existe un artículo 163 Ter. Los criterios de sanción están en el 163-B.</dd></div></dl></article><article class="card" data-level="state" data-featured="true"><p class="card-top"><span class="tag">Delitos derogados</span><span class="where-pill">Estado de México</span><span class="count">7 remisiones</span></p><h3>El catálogo de delitos graves del Estado de México cita un artículo de feminicidio derogado en 2016</h3><p class="card-body">El artículo 9 se reformó el 4 de febrero de 2026. Aún remite al feminicidio del artículo 242 Bis, que pasó al 281 en 2016, y a seis artículos derogados en 2017.</p><blockquote lang="es">«artículo 242-bis»</blockquote><dl><div><dt>Dónde</dt><dd>Código Penal del Estado de México, art. 9</dd></div><div><dt>Estado actual</dt><dd>Art. 242 Bis derogado el 14 de marzo de 2016. Arts. 129 a 131, 136, 137 y 140 derogados el 30 de mayo de 2017.</dd></div></dl></article><article class="card" data-level="state" data-featured="false" hidden><p class="card-top"><span class="tag">Delito derogado</span><span class="where-pill">Ciudad de México</span><span class="count">2 remisiones</span></p><h3>El Código Penal de la Ciudad de México remite a los artículos de tortura derogados en 2012</h3><p class="card-body">El artículo 71 Ter se reformó en 2021 y todavía menciona la tortura de los artículos 294 y 295. Ambos se derogaron en 2012 y desde 2017 la tortura se rige por una ley general.</p><blockquote lang="es">«Tortura, previsto en los artículos 294 y 295»</blockquote><dl><div><dt>Dónde</dt><dd>Código Penal para el Distrito Federal, art. 71 Ter</dd></div><div><dt>Estado actual</dt><dd>Arts. 294 a 298 derogados en la Gaceta Oficial del 6 de junio de 2012.</dd></div></dl></article><article class="card" data-level="state" data-featured="false" hidden><p class="card-top"><span class="tag">Delito derogado</span><span class="where-pill">Colima</span></p><h3>El Código Penal de Colima, reformado en 2025, todavía lista la calumnia del artículo 222</h3><p class="card-body">El artículo 119 enumera los delitos de querella necesaria y aún incluye la calumnia del artículo 222, derogado en 2018.</p><blockquote lang="es">«calumnia tipificado en el artículo 222»</blockquote><dl><div><dt>Dónde</dt><dd>Código Penal para el Estado de Colima, art. 119</dd></div><div><dt>Estado actual</dt><dd>Art. 222 derogado por el Decreto 536, Periódico Oficial del 29 de septiembre de 2018.</dd></div></dl></article><article class="card" data-level="federal" data-featured="false" hidden><p class="card-top"><span class="tag">Reglamento desactualizado</span><span class="where-pill">Federal</span><span class="count">6 remisiones</span></p><h3>El Reglamento del ISR se apoya en artículos de la ley derogados en 2020 y 2021</h3><p class="card-body">Los artículos 133, 141 y 186 del reglamento invocan el artículo 84 de la LISR y el 111, que regulaba el Régimen de Incorporación Fiscal.</p><blockquote lang="es">«artículo 84 de la Ley»</blockquote><dl><div><dt>Dónde</dt><dd>Reglamento de la Ley del ISR, arts. 133, 141 y 186</dd></div><div><dt>Estado actual</dt><dd>Art. 84 derogado en el DOF del 8 de diciembre de 2020. Art. 111 derogado en el DOF del 12 de noviembre de 2021, con un transitorio para quienes ya tributaban en ese régimen.</dd></div></dl></article><article class="card" data-level="federal" data-featured="false" hidden><p class="card-top"><span class="tag">Reglamento desactualizado</span><span class="where-pill">Federal</span><span class="count">4 remisiones</span></p><h3>El Reglamento del IVA, sin reformas desde 2014, cita un artículo derogado en 2021</h3><p class="card-body">Los artículos 1 y 22-B del reglamento remiten al artículo 5o.-E de la Ley del IVA, que desapareció junto con el Régimen de Incorporación Fiscal.</p><blockquote lang="es">«artículos 5o., fracción IV y 5o.-E»</blockquote><dl><div><dt>Dónde</dt><dd>Reglamento de la Ley del IVA, arts. 1 y 22-B</dd></div><div><dt>Estado actual</dt><dd>Art. 5o.-E derogado en el DOF del 12 de noviembre de 2021, con efectos desde el 1 de enero de 2022.</dd></div></dl></article><article class="card" data-level="federal" data-featured="false" hidden><p class="card-top"><span class="tag">Reglamento desactualizado</span><span class="where-pill">Federal</span><span class="count">4 remisiones</span></p><h3>El Reglamento de Aguas Nacionales aplica un artículo de la ley derogado en 2004</h3><p class="card-body">Los artículos 46 a 49 del reglamento regulan las concesiones de agua con base en las fracciones II, III y V del artículo 27 de la Ley de Aguas Nacionales. Ese artículo ya no existe.</p><blockquote lang="es">«artículo 27 de la Ley»</blockquote><dl><div><dt>Dónde</dt><dd>Reglamento de la Ley de Aguas Nacionales, arts. 46 a 49</dd></div><div><dt>Estado actual</dt><dd>Art. 27 de la LAN derogado en el DOF del 29 de abril de 2004.</dd></div></dl></article><article class="card" data-level="federal" data-featured="false" hidden><p class="card-top"><span class="tag">Reglamento desactualizado</span><span class="where-pill">Federal</span><span class="count">4 remisiones</span></p><h3>El Reglamento de la Ley General de Víctimas organiza una Junta Directiva suprimida en 2017</h3><p class="card-body">Los artículos 29 y 32 del reglamento regulan la Junta Directiva con base en los artículos 175, 176 y 177 de la ley. Los tres se derogaron en enero de 2017.</p><blockquote lang="es">«artículos 175, 176 y 177 de la Ley»</blockquote><dl><div><dt>Dónde</dt><dd>Reglamento de la Ley General de Víctimas, arts. 29 y 32</dd></div><div><dt>Estado actual</dt><dd>Arts. 175 a 177 de la LGV derogados en el DOF del 3 de enero de 2017.</dd></div></dl></article><article class="card" data-level="federal" data-featured="false" hidden><p class="card-top"><span class="tag">Artículos derogados</span><span class="where-pill">Federal</span><span class="count">2 remisiones</span></p><h3>La Ley de Vías Generales de Comunicación, reformada en 2025, cita artículos derogados en 1993</h3><p class="card-body">La fracción X del artículo 29 se reformó en julio de 2025. Aún vincula la caducidad de las concesiones con los artículos 102 y 103, derogados 32 años antes.</p><blockquote lang="es">«artículos 102 y 103»</blockquote><dl><div><dt>Dónde</dt><dd>Ley de Vías Generales de Comunicación, art. 29, fracción X</dd></div><div><dt>Estado actual</dt><dd>Arts. 102 y 103 derogados por un transitorio de la Ley de Caminos, Puentes y Autotransporte Federal, DOF del 22 de diciembre de 1993.</dd></div></dl></article><article class="card" data-level="state" data-featured="false" hidden><p class="card-top"><span class="tag">Código dividido</span><span class="where-pill">Sonora</span><span class="count">32 remisiones</span></p><h3>El Código Civil de Sonora conserva 32 remisiones a artículos de familia derogados</h3><p class="card-body">Cuando Sonora trasladó el derecho de familia a su Código de Familia (Ley 261), 16 artículos del Código Civil quedaron apuntando a la numeración anterior.</p><blockquote lang="es">«artículo 601»</blockquote><dl><div><dt>Dónde</dt><dd>Código Civil para el Estado de Sonora, 16 artículos</dd></div><div><dt>Estado actual</dt><dd>Libro de familia derogado por la Ley 261, Boletín Oficial del 15 de octubre de 2009, vigente desde el 1 de abril de 2011.</dd></div></dl></article><article class="card" data-level="state" data-featured="false" hidden><p class="card-top"><span class="tag">Código dividido</span><span class="where-pill">Hidalgo</span><span class="count">19 remisiones</span></p><h3>El Código Civil de Hidalgo conserva 19 remisiones a artículos derogados, la mayoría desde 1983</h3><p class="card-body">Hidalgo separó el derecho de familia de su Código Civil en 1983, pero dejó 14 artículos vigentes apuntando a la numeración derogada.</p><blockquote lang="es">«artículo 508»</blockquote><dl><div><dt>Dónde</dt><dd>Código Civil para el Estado de Hidalgo, 14 artículos</dd></div><div><dt>Estado actual</dt><dd>Artículos de familia derogados desde el Periódico Oficial del 8 de noviembre de 1983. El art. 2476 se derogó en 2017.</dd></div></dl></article></div>
+    <div class="cards" id="cards"><article class="card" data-level="federal" data-kind="repealed" data-featured="true"><p class="card-top"><span class="tag">Fracción derogada</span><span class="where-pill">Federal</span></p><h3>La Constitución exige al titular de la Auditoría Superior cumplir un requisito derogado en 2024</h3><p class="card-body">El artículo 79 pide a quien encabece la Auditoría Superior de la Federación cumplir las fracciones I, II, IV, V y VI del artículo 95. La reforma judicial de septiembre de 2024 derogó la fracción II.</p><blockquote lang="es">«las fracciones I, II, IV, V y VI del artículo 95 de esta Constitución»</blockquote><dl><div><dt>Dónde</dt><dd>Constitución Política de los Estados Unidos Mexicanos, art. 79</dd></div><div><dt>Estado actual</dt><dd>Fracción II del art. 95 derogada en el DOF del 15 de septiembre de 2024.</dd></div></dl></article><article class="card" data-level="federal" data-kind="repealed" data-featured="true"><p class="card-top"><span class="tag">Fracción derogada</span><span class="where-pill">Federal</span><span class="count">2 remisiones</span></p><h3>La ley de competencia ordena consultar y revisar sus guías técnicas conforme a una fracción derogada en 2025</h3><p class="card-body">El artículo 138 remite dos veces al artículo 12, fracción XXII: para la consulta pública de las guías técnicas y para su revisión cada cinco años. La reforma de julio de 2025 derogó esa fracción.</p><blockquote lang="es">«lo señalado en el artículo 12, fracción XXII, de esta Ley»</blockquote><dl><div><dt>Dónde</dt><dd>Ley Federal de Competencia Económica, art. 138</dd></div><div><dt>Estado actual</dt><dd>Fracción XXII del art. 12 derogada en el DOF del 16 de julio de 2025.</dd></div></dl></article><article class="card" data-level="federal" data-kind="missing" data-featured="true"><p class="card-top"><span class="tag">Artículo inexistente</span><span class="where-pill">Federal</span></p><h3>La ley de derechos de la niñez sanciona conforme a su artículo 157, pero termina en el 154</h3><p class="card-body">El artículo 135 Ter regula el Registro Nacional de Obligaciones Alimentarias y castiga los informes falsos u omitidos sobre los ingresos del deudor con base en un artículo que no existe.</p><blockquote lang="es">«será sancionada en términos del artículo 157 de esta Ley y responderá solidariamente»</blockquote><dl><div><dt>Dónde</dt><dd>Ley General de los Derechos de Niñas, Niños y Adolescentes, art. 135 Ter</dd></div><div><dt>Estado actual</dt><dd>La ley consta de 154 artículos. El 135 Ter se adicionó en el DOF del 8 de mayo de 2023.</dd></div></dl></article><article class="card" data-level="federal" data-kind="repealed" data-featured="true"><p class="card-top"><span class="tag">Multas sin infracción</span><span class="where-pill">Federal</span><span class="count">2 multas</span></p><h3>El Código Fiscal conserva multas de hasta $253,640 para dos infracciones derogadas en 2013</h3><p class="card-body">El artículo 82 multa las fracciones XIII ($15,200 a $50,710) y XV ($126,820 a $253,640) del artículo 81. Las dos fracciones se derogaron en diciembre de 2013 y sus montos se han seguido actualizando por inflación.</p><blockquote lang="es">«De $126,820.00 a $253,640.00, para la establecida en la fracción XV.»</blockquote><dl><div><dt>Dónde</dt><dd>Código Fiscal de la Federación, art. 82, fracciones XIII y XV</dd></div><div><dt>Estado actual</dt><dd>Fracciones XIII y XV del art. 81 derogadas en el DOF del 9 de diciembre de 2013.</dd></div></dl></article><article class="card" data-level="federal" data-kind="missing" data-featured="true"><p class="card-top"><span class="tag">Fracción inexistente</span><span class="where-pill">Federal</span></p><h3>El reglamento de obras públicas cita la fracción III de un artículo que ahora solo tiene dos</h3><p class="card-body">El artículo 61 del reglamento remite a la fracción III del artículo 37 de la Ley de Obras Públicas. La reforma de abril de 2025 digitalizó las licitaciones y dejó ese artículo con las fracciones I y II.</p><blockquote lang="es">«fracción III del artículo 37 de la Ley, lo cual quedará asentado en el acta correspondiente»</blockquote><dl><div><dt>Dónde</dt><dd>Reglamento de la Ley de Obras Públicas y Servicios Relacionados con las Mismas, art. 61</dd></div><div><dt>Estado actual</dt><dd>Art. 37 de la ley reformado en el DOF del 16 de abril de 2025. Solo contiene las fracciones I y II.</dd></div></dl></article><article class="card" data-level="federal" data-kind="missing" data-featured="true"><p class="card-top"><span class="tag">Fracción inexistente</span><span class="where-pill">Federal</span></p><h3>El Reglamento Interior del SAT delega una fracción XLV que su artículo 12 no tiene</h3><p class="card-body">El artículo 31 asigna a la Administración General de Hidrocarburos las facultades de las fracciones VI, XLIII y XLV del artículo 12. Ese artículo termina en la fracción XLIV.</p><blockquote lang="es">«fracciones VI, XLIII y XLV del artículo 12 de este Reglamento»</blockquote><dl><div><dt>Dónde</dt><dd>Reglamento Interior del Servicio de Administración Tributaria, art. 31</dd></div><div><dt>Estado actual</dt><dd>El art. 12 va de la fracción I a la XLIV en el reglamento publicado en el DOF el 24 de agosto de 2015.</dd></div></dl></article><article class="card" data-level="federal" data-kind="missing" data-featured="true"><p class="card-top"><span class="tag">Fracción inexistente</span><span class="where-pill">Federal</span></p><h3>La exención fiscal del seguro militar apunta a una fracción que ya no existe en la Ley del ISR</h3><p class="card-body">El artículo 94 exenta del ISR la suma asegurada con base en el artículo 77, fracción V, de la LISR. Desde 2014, ese artículo regula la cuenta de utilidad fiscal neta (CUFIN) de las empresas y solo tiene tres fracciones.</p><blockquote lang="es">«El pago de la suma asegurada no estará sujeto al impuesto sobre la renta, de conformidad con el artículo 77 fracción V de la Ley del Impuesto Sobre la Renta.»</blockquote><dl><div><dt>Dónde</dt><dd>Ley del ISSFAM, art. 94</dd></div><div><dt>Estado actual</dt><dd>Las exenciones pasaron al art. 93 de la LISR publicada en el DOF el 11 de diciembre de 2013.</dd></div></dl></article><article class="card" data-level="federal" data-kind="missing" data-featured="true"><p class="card-top"><span class="tag">Artículos inexistentes</span><span class="where-pill">Federal</span><span class="count">5 remisiones</span></p><h3>El reglamento de la Guardia Nacional cita los artículos 100 a 105 de una ley que ahora tiene 96</h3><p class="card-body">El reglamento de 2019 remite 5 veces a los artículos 100, 103, 104 y 105 «de la Ley». La nueva Ley de la Guardia Nacional, de julio de 2025, termina en el artículo 96.</p><blockquote lang="es">«artículo 105 de la Ley»</blockquote><dl><div><dt>Dónde</dt><dd>Reglamento de la Ley de la Guardia Nacional, arts. 19, 23, 33 y 259</dd></div><div><dt>Estado actual</dt><dd>Nueva ley publicada en el DOF el 16 de julio de 2025, con 96 artículos.</dd></div></dl></article><article class="card" data-level="state" data-kind="missing" data-featured="false" hidden><p class="card-top"><span class="tag">Artículo inexistente</span><span class="where-pill">Aguascalientes</span></p><h3>El Código Penal de Aguascalientes ordena a los jueces aplicar un artículo que no existe</h3><p class="card-body">El artículo 163-A, reformado en enero de 2024, remite al artículo 163 Ter. El capítulo se numera 163-A, 163-B, 163-C y 164.</p><blockquote lang="es">«el artículo 163 Ter de este Código»</blockquote><dl><div><dt>Dónde</dt><dd>Código Penal para el Estado de Aguascalientes, art. 163-A</dd></div><div><dt>Estado actual</dt><dd>No existe un artículo 163 Ter. Los criterios de sanción están en el 163-B.</dd></div></dl></article><article class="card" data-level="state" data-kind="repealed" data-featured="false" hidden><p class="card-top"><span class="tag">Delitos derogados</span><span class="where-pill">Estado de México</span><span class="count">7 remisiones</span></p><h3>El catálogo de delitos graves del Estado de México cita un artículo de feminicidio derogado en 2016</h3><p class="card-body">El artículo 9 se reformó el 4 de febrero de 2026. Aún remite al feminicidio del artículo 242 Bis, que pasó al 281 en 2016, y a seis artículos derogados en 2017.</p><blockquote lang="es">«artículo 242-bis»</blockquote><dl><div><dt>Dónde</dt><dd>Código Penal del Estado de México, art. 9</dd></div><div><dt>Estado actual</dt><dd>Art. 242 Bis derogado el 14 de marzo de 2016. Arts. 129 a 131, 136, 137 y 140 derogados el 30 de mayo de 2017.</dd></div></dl></article><article class="card" data-level="state" data-kind="repealed" data-featured="false" hidden><p class="card-top"><span class="tag">Delito derogado</span><span class="where-pill">Ciudad de México</span><span class="count">2 remisiones</span></p><h3>El Código Penal de la Ciudad de México remite a los artículos de tortura derogados en 2012</h3><p class="card-body">El artículo 71 Ter se reformó en 2021 y todavía menciona la tortura de los artículos 294 y 295. Ambos se derogaron en 2012 y desde 2017 la tortura se rige por una ley general.</p><blockquote lang="es">«Tortura, previsto en los artículos 294 y 295»</blockquote><dl><div><dt>Dónde</dt><dd>Código Penal para el Distrito Federal, art. 71 Ter</dd></div><div><dt>Estado actual</dt><dd>Arts. 294 a 298 derogados en la Gaceta Oficial del 6 de junio de 2012.</dd></div></dl></article><article class="card" data-level="state" data-kind="repealed" data-featured="false" hidden><p class="card-top"><span class="tag">Fracción derogada</span><span class="where-pill">Ciudad de México</span><span class="count">2 remisiones</span></p><h3>El catálogo de delitos culposos de la Ciudad de México incluye una fracción derogada en 2021</h3><p class="card-body">El artículo 76 cita dos veces la fracción IV del artículo 259, sobre el ejercicio ilegal del servicio público. La fracción se derogó en junio de 2021.</p><blockquote lang="es">«las fracciones III y IV del artículo 259»</blockquote><dl><div><dt>Dónde</dt><dd>Código Penal para el Distrito Federal, art. 76</dd></div><div><dt>Estado actual</dt><dd>Fracción IV del art. 259 derogada en la Gaceta Oficial del 7 de junio de 2021.</dd></div></dl></article><article class="card" data-level="state" data-kind="repealed" data-featured="false" hidden><p class="card-top"><span class="tag">Fracción derogada</span><span class="where-pill">Coahuila</span></p><h3>El Código Penal de Coahuila cita una modalidad de robo derogada en 2020</h3><p class="card-body">El artículo 286 remite a las fracciones I, II, V, VI, VII y VIII del artículo 284. La fracción VII, sobre el robo en paraje solitario, se derogó en febrero de 2020.</p><blockquote lang="es">«las fracciones I, II, V, VI, VII y VIII del artículo 284»</blockquote><dl><div><dt>Dónde</dt><dd>Código Penal de Coahuila de Zaragoza, art. 286</dd></div><div><dt>Estado actual</dt><dd>Fracción VII del art. 284 derogada en el Periódico Oficial del 28 de febrero de 2020.</dd></div></dl></article><article class="card" data-level="state" data-kind="repealed" data-featured="false" hidden><p class="card-top"><span class="tag">Delito derogado</span><span class="where-pill">Colima</span></p><h3>El Código Penal de Colima, reformado en 2025, todavía lista la calumnia del artículo 222</h3><p class="card-body">El artículo 119 enumera los delitos de querella necesaria y aún incluye la calumnia del artículo 222, derogado en 2018.</p><blockquote lang="es">«calumnia tipificado en el artículo 222»</blockquote><dl><div><dt>Dónde</dt><dd>Código Penal para el Estado de Colima, art. 119</dd></div><div><dt>Estado actual</dt><dd>Art. 222 derogado por el Decreto 536, Periódico Oficial del 29 de septiembre de 2018.</dd></div></dl></article><article class="card" data-level="state" data-kind="repealed" data-featured="false" hidden><p class="card-top"><span class="tag">Fracciones derogadas</span><span class="where-pill">8 estados</span><span class="count">9 remisiones</span></p><h3>Ocho códigos civiles estatales conservan acciones de nulidad matrimonial por impedimentos derogados</h3><p class="card-body">En Chiapas, Chihuahua, Colima, Guanajuato, Guerrero, Nayarit, Nuevo León y Tamaulipas, 9 artículos regulan quién puede pedir la nulidad del matrimonio por un impedimento que el propio código ya derogó.</p><blockquote lang="es">«La acción de nulidad que nace de la fracción IX del artículo 417»</blockquote><dl><div><dt>Dónde</dt><dd>Códigos civiles de ocho estados, 9 artículos</dd></div><div><dt>Estado actual</dt><dd>Fracciones derogadas en los periódicos oficiales de cada estado entre 2007 y 2022.</dd></div></dl></article><article class="card" data-level="state" data-kind="missing" data-featured="false" hidden><p class="card-top"><span class="tag">Fracciones inexistentes</span><span class="where-pill">Puebla</span><span class="count">3 remisiones</span></p><h3>El Código Civil de Puebla cita fracciones que sus artículos 31 y 298 no tienen</h3><p class="card-body">El artículo 415 remite a la fracción XI del artículo 298, que regula el concubinato y solo tiene cuatro fracciones. Los artículos 717 y 718 citan la fracción IX del artículo 31, que termina en la VIII.</p><blockquote lang="es">«la fracción XI del artículo 298»</blockquote><dl><div><dt>Dónde</dt><dd>Código Civil para el Estado Libre y Soberano de Puebla, arts. 415, 717 y 718</dd></div><div><dt>Estado actual</dt><dd>El art. 298 tiene cuatro fracciones y el art. 31, ocho. Los impedimentos para el matrimonio están en el art. 299.</dd></div></dl></article><article class="card" data-level="federal" data-kind="repealed" data-featured="false" hidden><p class="card-top"><span class="tag">Reglamento desactualizado</span><span class="where-pill">Federal</span><span class="count">6 remisiones</span></p><h3>El Reglamento del ISR se apoya en artículos de la ley derogados en 2020 y 2021</h3><p class="card-body">Los artículos 133, 141 y 186 del reglamento invocan el artículo 84 de la LISR y el 111, que regulaba el Régimen de Incorporación Fiscal.</p><blockquote lang="es">«artículo 84 de la Ley»</blockquote><dl><div><dt>Dónde</dt><dd>Reglamento de la Ley del ISR, arts. 133, 141 y 186</dd></div><div><dt>Estado actual</dt><dd>Art. 84 derogado en el DOF del 8 de diciembre de 2020. Art. 111 derogado en el DOF del 12 de noviembre de 2021, con un transitorio para quienes ya tributaban en ese régimen.</dd></div></dl></article><article class="card" data-level="federal" data-kind="repealed" data-featured="false" hidden><p class="card-top"><span class="tag">Reglamento desactualizado</span><span class="where-pill">Federal</span><span class="count">4 remisiones</span></p><h3>El Reglamento del IVA, sin reformas desde 2014, cita un artículo derogado en 2021</h3><p class="card-body">Los artículos 1 y 22-B del reglamento remiten al artículo 5o.-E de la Ley del IVA, que desapareció junto con el Régimen de Incorporación Fiscal.</p><blockquote lang="es">«artículos 5o., fracción IV y 5o.-E»</blockquote><dl><div><dt>Dónde</dt><dd>Reglamento de la Ley del IVA, arts. 1 y 22-B</dd></div><div><dt>Estado actual</dt><dd>Art. 5o.-E derogado en el DOF del 12 de noviembre de 2021, con efectos desde el 1 de enero de 2022.</dd></div></dl></article><article class="card" data-level="federal" data-kind="repealed" data-featured="false" hidden><p class="card-top"><span class="tag">Reglamento desactualizado</span><span class="where-pill">Federal</span><span class="count">4 remisiones</span></p><h3>El Reglamento de Aguas Nacionales aplica un artículo de la ley derogado en 2004</h3><p class="card-body">Los artículos 46 a 49 del reglamento regulan las concesiones de agua con base en las fracciones II, III y V del artículo 27 de la Ley de Aguas Nacionales. Ese artículo ya no existe.</p><blockquote lang="es">«artículo 27 de la Ley»</blockquote><dl><div><dt>Dónde</dt><dd>Reglamento de la Ley de Aguas Nacionales, arts. 46 a 49</dd></div><div><dt>Estado actual</dt><dd>Art. 27 de la LAN derogado en el DOF del 29 de abril de 2004.</dd></div></dl></article><article class="card" data-level="federal" data-kind="repealed" data-featured="false" hidden><p class="card-top"><span class="tag">Reglamento desactualizado</span><span class="where-pill">Federal</span><span class="count">4 remisiones</span></p><h3>El Reglamento de la Ley General de Víctimas organiza una Junta Directiva suprimida en 2017</h3><p class="card-body">Los artículos 29 y 32 del reglamento regulan la Junta Directiva con base en los artículos 175, 176 y 177 de la ley. Los tres se derogaron en enero de 2017.</p><blockquote lang="es">«artículos 175, 176 y 177 de la Ley»</blockquote><dl><div><dt>Dónde</dt><dd>Reglamento de la Ley General de Víctimas, arts. 29 y 32</dd></div><div><dt>Estado actual</dt><dd>Arts. 175 a 177 de la LGV derogados en el DOF del 3 de enero de 2017.</dd></div></dl></article><article class="card" data-level="federal" data-kind="repealed" data-featured="false" hidden><p class="card-top"><span class="tag">Fracciones derogadas</span><span class="where-pill">Federal</span><span class="count">3 remisiones</span></p><h3>El reglamento de publicidad sanitaria exenta de aviso a tres supuestos que ya no existen</h3><p class="card-body">El artículo 100 libera de aviso a la publicidad del artículo 86, fracciones II, III y V. Las tres fracciones se derogaron: dos en 2006 y una en 2014.</p><blockquote lang="es">«artículo 86 fracciones II, III y V de este Reglamento»</blockquote><dl><div><dt>Dónde</dt><dd>Reglamento de la Ley General de Salud en Materia de Publicidad, art. 100</dd></div><div><dt>Estado actual</dt><dd>Fracciones II y V derogadas en el DOF del 6 de abril de 2006. Fracción III derogada en el DOF del 14 de febrero de 2014.</dd></div></dl></article><article class="card" data-level="federal" data-kind="repealed" data-featured="false" hidden><p class="card-top"><span class="tag">Fracción derogada</span><span class="where-pill">Federal</span></p><h3>El reglamento de presupuesto remite a una fracción derogada en 2009</h3><p class="card-body">El artículo 120-A regula el registro de los adeudos de ejercicios fiscales anteriores conforme al artículo 107, fracción VIII, del propio reglamento. Esa fracción se derogó en 2009.</p><blockquote lang="es">«el artículo 107, fracción VIII de este Reglamento»</blockquote><dl><div><dt>Dónde</dt><dd>Reglamento de la Ley Federal de Presupuesto y Responsabilidad Hacendaria, art. 120-A</dd></div><div><dt>Estado actual</dt><dd>Fracción VIII del art. 107 derogada en el DOF del 4 de septiembre de 2009.</dd></div></dl></article><article class="card" data-level="federal" data-kind="repealed" data-featured="false" hidden><p class="card-top"><span class="tag">Artículos derogados</span><span class="where-pill">Federal</span><span class="count">2 remisiones</span></p><h3>La Ley de Vías Generales de Comunicación, reformada en 2025, cita artículos derogados en 1993</h3><p class="card-body">La fracción X del artículo 29 se reformó en julio de 2025. Aún vincula la caducidad de las concesiones con los artículos 102 y 103, derogados 32 años antes.</p><blockquote lang="es">«artículos 102 y 103»</blockquote><dl><div><dt>Dónde</dt><dd>Ley de Vías Generales de Comunicación, art. 29, fracción X</dd></div><div><dt>Estado actual</dt><dd>Arts. 102 y 103 derogados por un transitorio de la Ley de Caminos, Puentes y Autotransporte Federal, DOF del 22 de diciembre de 1993.</dd></div></dl></article><article class="card" data-level="state" data-kind="repealed" data-featured="false" hidden><p class="card-top"><span class="tag">Código dividido</span><span class="where-pill">Sonora</span><span class="count">32 remisiones</span></p><h3>El Código Civil de Sonora conserva 32 remisiones a artículos de familia derogados</h3><p class="card-body">Cuando Sonora trasladó el derecho de familia a su Código de Familia (Ley 261), 16 artículos del Código Civil quedaron apuntando a la numeración anterior.</p><blockquote lang="es">«artículo 601»</blockquote><dl><div><dt>Dónde</dt><dd>Código Civil para el Estado de Sonora, 16 artículos</dd></div><div><dt>Estado actual</dt><dd>Libro de familia derogado por la Ley 261, Boletín Oficial del 15 de octubre de 2009, vigente desde el 1 de abril de 2011.</dd></div></dl></article><article class="card" data-level="state" data-kind="repealed" data-featured="false" hidden><p class="card-top"><span class="tag">Código dividido</span><span class="where-pill">Hidalgo</span><span class="count">19 remisiones</span></p><h3>El Código Civil de Hidalgo conserva 19 remisiones a artículos derogados, la mayoría desde 1983</h3><p class="card-body">Hidalgo separó el derecho de familia de su Código Civil en 1983, pero dejó 14 artículos vigentes apuntando a la numeración derogada.</p><blockquote lang="es">«artículo 508»</blockquote><dl><div><dt>Dónde</dt><dd>Código Civil para el Estado de Hidalgo, 14 artículos</dd></div><div><dt>Estado actual</dt><dd>Artículos de familia derogados desde el Periódico Oficial del 8 de noviembre de 1983. El art. 2476 se derogó en 2017.</dd></div></dl></article></div>
   </section>
 
   <section class="finding shell" id="jornada">
@@ -351,9 +377,90 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
     </div>
   </section>
 
+  <section class="finding shell" id="isr">
+    <div class="head">
+      <p class="kicker">Hallazgo 3: ISR y subsidio al empleo 2026</p>
+      <h2>Un centavo más de sueldo bruto reduce el sueldo neto en $535.64</h2>
+      <p class="stand">En 2026, el subsidio para el empleo descuenta $535.65 del ISR mensual a quien gana hasta $11,492.66. Con un centavo más, el descuento desaparece completo. Lean demuestra que todo sueldo entre $11,492.67 y $12,093.69 deja menos dinero neto que el tope.</p>
+    </div>
+    <div class="canvas">
+      <svg class="paper" aria-hidden="true"></svg>
+      <div class="year-row">
+        <div>
+          <p class="fig-title">Sueldo neto mensual después de ISR y subsidio al empleo, según el sueldo bruto</p>
+          <p class="legend">
+            <span><i class="dab sage"></i>Ganar más deja más</span>
+            <span><i class="dab rose"></i>Ganar más deja menos que el tope</span>
+            <span><i class="dab ochre"></i>Zona muerta</span>
+          </p>
+        </div>
+        <div class="pills" id="isr-pills" role="group" aria-label="Elegir sueldo bruto"><button class="pill" type="button" data-preset="cero" aria-pressed="false">Cero ISR ($8,222.83)</button><button class="pill" type="button" data-preset="tope" aria-pressed="false">Tope ($11,492.66)</button><button class="pill" type="button" data-preset="escalon" aria-pressed="true">Escalón ($11,492.67)</button><button class="pill" type="button" data-preset="equilibrio" aria-pressed="false">Equilibrio ($12,093.70)</button></div>
+      </div>
+      <figure id="isr-chart" class="plot"><svg role="img" aria-label="Sueldo neto mensual para sueldos brutos de 10,800 a 12,400 pesos. El neto sube hasta $11,136.90 con un bruto de $11,492.66, cae a $10,601.26 con un centavo más y no se recupera hasta un bruto de $12,093.70."></svg></figure>
+      <p class="fig-note">Pesos mensuales con la tarifa y el subsidio vigentes de febrero a diciembre de 2026. El sueldo neto solo descuenta ISR, no las cuotas de seguridad social.</p>
+    </div>
+    <p class="callout" id="isr-callout" aria-live="polite"></p>
+    <div class="readout">
+      <div><p class="k">Sueldo bruto mensual</p><p class="v" id="isr-g"></p></div>
+      <div><p class="k">ISR según la tarifa</p><p class="v" id="isr-t"></p></div>
+      <div><p class="k"><i class="dab ochre"></i>Subsidio al empleo</p><p class="v" id="isr-s"></p></div>
+      <div><p class="k"><i class="dab sage"></i>Sueldo neto</p><p class="v" id="isr-n"></p><p class="u" id="isr-w"></p></div>
+    </div>
+    <p class="aside">Lean encontró además un escalón de un centavo en la tarifa mensual del Anexo 8 de la Resolución Miscelánea Fiscal 2026: al pasar de $141,880.66 a $141,880.67 de sueldo bruto, el sueldo neto baja un centavo. La cuota fija del décimo renglón se publicó redondeada a $37,009.69, cuando la continuación exacta del renglón anterior da $37,009.6812; es la única inversión de ese tipo en toda la tarifa.</p>
+  </section>
+
+  <section class="finding shell" id="art54">
+    <div class="head">
+      <p class="kicker">Hallazgo 4: Artículo 54 constitucional</p>
+      <h2>El tope de 8% de sobrerrepresentación da 334 o 310 curules, según a quién se aplique</h2>
+      <p class="stand">La fracción V del artículo 54 impide que un partido tenga un porcentaje de la Cámara de Diputados que exceda en más de ocho puntos su porcentaje de votación nacional. Aplicado a cada partido de una coalición o a la coalición entera, el mismo tope da cifras distintas para la misma votación.</p>
+    </div>
+    <div class="canvas">
+      <svg class="paper" aria-hidden="true"></svg>
+      <div class="year-row">
+        <div>
+          <p class="fig-title">Curules que alcanza una coalición de tres partidos con 54% de la votación</p>
+          <p class="legend">
+            <span><i class="dab blue"></i>Lectura por partido individual</span>
+            <span><i class="dab ochre"></i>Lectura por coalición</span>
+            <span><i class="dash"></i>Dos tercios de la Cámara</span>
+          </p>
+        </div>
+        <div class="pills" id="a54-pills" role="group" aria-label="Elegir lectura">
+          <button class="pill" type="button" data-reading="both" aria-pressed="true">Ambas lecturas</button>
+          <button class="pill" type="button" data-reading="party" aria-pressed="false">Por partido</button>
+          <button class="pill" type="button" data-reading="coalition" aria-pressed="false">Por coalición</button>
+        </div>
+      </div>
+      <figure id="a54-chart" class="plot"><svg role="img" aria-label="Escala de 500 curules con una línea en 334, los dos tercios. Con la lectura por partido individual la coalición alcanza 334 curules; con la lectura por coalición, 310."></svg></figure>
+      <p class="fig-note" id="a54-note" aria-live="polite"></p>
+    </div>
+    <p class="callout"><strong>Un cálculo, no una postura.</strong> Lean demuestra la consecuencia aritmética de las dos lecturas literales de la fracción V y no toma posición jurídica ni política sobre cuál debe aplicarse. El ejemplo es un reparto construido para la prueba, con tres partidos que reúnen 54% de la votación (41%, 8% y 5%); no corresponde a ninguna elección real.</p>
+    <div class="metrics">
+      <div class="metric">
+        <p class="k"><i class="dab blue"></i>Misma votación, dos resultados</p>
+        <p class="v">334<small>frente a</small>310</p>
+        <p class="u">curules para una coalición con 54% de la votación</p>
+        <p class="d">Con un tope por partido, los tres partidos obtienen 220, 60 y 54 curules sin que ninguno rebase su límite individual. Con un solo tope para el bloque, el máximo es 310: 24 curules menos, por debajo de los dos tercios.</p>
+      </div>
+      <div class="metric">
+        <p class="k"><i class="dab ochre"></i>Margen por partido registrado</p>
+        <p class="v">40 × k</p>
+        <p class="u">curules de margen para una coalición de k partidos</p>
+        <p class="d">El 8% de 500 curules son 40. En la lectura por partido, cada registro aporta su propio margen: 40 curules con un partido, 120 con tres. En la lectura por coalición, el margen es de 40 sin importar cuántos partidos la integren.</p>
+      </div>
+      <div class="metric">
+        <p class="k"><i class="dab stone"></i>Tope absoluto por partido</p>
+        <p class="v">300</p>
+        <p class="u">curules por ambos principios, según la fracción IV</p>
+        <p class="d">Ninguna de las dos lecturas permite que un solo partido rebase 300 curules. En el ejemplo, el partido más grande obtiene 220.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="finding shell" id="cff">
     <div class="head">
-      <p class="kicker">Hallazgo 3: Código Fiscal de la Federación</p>
+      <p class="kicker">Hallazgo 5: Código Fiscal de la Federación</p>
       <h2>Trece años de multas para infracciones que ya no existen</h2>
       <p class="stand">El artículo 81 del Código Fiscal enumera 46 infracciones y el artículo 82 fija sus multas. Dos infracciones se derogaron en 2013. Sus multas siguen en el texto y sus montos se actualizan por inflación.</p>
     </div>
@@ -387,15 +494,16 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
   <footer class="shell">
     <div class="colophon">
       <div>
-        <p>Fuentes: textos consolidados de la Suprema Corte de Justicia de la Nación y decretos publicados en el Diario Oficial de la Federación y en los periódicos oficiales de los estados.</p>
-        <p>Demostraciones verificadas íntegramente por el núcleo de Lean 4.36.0 (sin axiomas adicionales ni pasos pendientes). Proyecto en desarrollo: comentarios, correcciones y sugerencias son bienvenidos en <a href="https://github.com/CoyStan/lean-mexican-law" style="color:var(--ink);text-decoration-color:var(--line-2);text-underline-offset:3px;">el repositorio</a>, donde seguimos ampliando la cobertura de leyes y análisis formales.</p>
+        <p>Fuentes: textos consolidados de la Suprema Corte de Justicia de la Nación, decretos publicados en el Diario Oficial de la Federación y en los periódicos oficiales de los estados, y anexos de la Resolución Miscelánea Fiscal 2026.</p>
+        <p>Los 592 módulos compilan en Lean 4.36.0 sin ningún «sorry» (paso pendiente de demostrar) ni axiomas adicionales. Un barrido complementario contó además 498 artículos vigentes en 134 leyes que aún remiten al salario mínimo en lugar de la UMA.</p>
+        <p>Proyecto en desarrollo: comentarios, correcciones y sugerencias son bienvenidos en <a href="https://github.com/CoyStan/lean-mexican-law" style="color:var(--ink);text-decoration-color:var(--line-2);text-underline-offset:3px;">el repositorio</a>, donde seguimos ampliando la cobertura de leyes y análisis formales.</p>
       </div>
-      <p class="right">Investigación en curso con fines informativos. No constituye asesoría legal ni una determinación sobre la vigencia de ninguna norma.</p>
+      <p class="right">Investigación en curso con fines informativos. No constituye asesoría legal ni fiscal, ni una determinación sobre la vigencia de ninguna norma.</p>
     </div>
   </footer>
 </main>
 <script>
-const D = {"years":[2026,2027,2028,2029,2030],"ordinary":[48,46,44,42,40],"cuarto":[9,9,10,11,12],"literal":[9,12,12,12,12],"jornada":{"2027":{"lead":"2027, primer año de la reforma.","callout":"En una semana de 56 horas (46 ordinarias y 10 extra), las dos lecturas del artículo 68 difieren en una hora de salario. Esa misma semana arroja tres bases distintas de cotización ante el IMSS, según cómo se interprete el artículo 27, fracción IX, de la Ley del Seguro Social.","pay":"La décima hora extra se paga al triple si rige el tope de 9 horas del transitorio Cuarto, o al doble si prevalece el de 12 del artículo 66.","ot":10,"pay_a":21,"pay_b":20,"spread":"21.7"},"2028":{"lead":"2028, la brecha en el pago se duplica.","callout":"La semana ordinaria baja a 44 horas y el tope transitorio sube a 10. En una semana con 12 horas extra, ambas lecturas se separan por dos horas de salario.","pay":"Las horas extra 11 y 12 se pagan al triple con el tope transitorio de 10 horas, o al doble con el límite de 12 del artículo 66.","ot":12,"pay_a":26,"pay_b":24,"spread":"27.3"},"2029":{"lead":"2029, último año de transición.","callout":"La semana ordinaria baja a 42 horas y el tope transitorio sube a 11. Solo la duodécima hora extra queda en disputa, pero sigue pagándose distinto según la lectura.","pay":"La hora extra número 12 se paga al triple con el tope transitorio de 11 horas, o al doble con el límite de 12.","ot":12,"pay_a":25,"pay_b":24,"spread":"33.3"},"2030":{"lead":"2030, las dos lecturas coinciden.","callout":"El tope transitorio alcanza las 12 horas —el mismo límite que fija el artículo 66. Lean demuestra que, para cualquier horario posible, ambas lecturas pagan exactamente lo mismo.","pay":"Sin brecha. El transitorio Cuarto y el artículo 66 fijan el mismo tope de 12 horas, así que cualquier semana se paga igual.","ot":12,"pay_a":24,"pay_b":24,"spread":"40.0"}},"tiles":[{"m":"I","s":"active","n":6},{"m":"II","s":"active","n":7},{"m":"III","s":"active","n":1},{"m":"IV","s":"active","n":2},{"m":"V","s":"active","n":1},{"m":"VI","s":"active","n":1},{"m":"VII","s":"active","n":1},{"m":"VIII","s":"active","n":1},{"m":"IX","s":"active","n":1},{"m":"X","s":"active","n":1},{"m":"XI","s":"active","n":1},{"m":"XII","s":"active","n":1},{"m":"XIII","s":"orphan","n":1},{"m":"XIV","s":"active","n":1},{"m":"XV","s":"orphan","n":1},{"m":"XVI","s":"active","n":1},{"m":"XVII","s":"active","n":1},{"m":"XVIII","s":"active","n":1},{"m":"XIX","s":"active","n":1},{"m":"XX","s":"active","n":1},{"m":"XXI","s":"active","n":1},{"m":"XXII","s":"active","n":1},{"m":"XXIII","s":"active","n":1},{"m":"XXIV","s":"active","n":1},{"m":"XXV","s":"active","n":9},{"m":"XXVI","s":"active","n":1},{"m":"XXVII","s":"active","n":1},{"m":"XXVIII","s":"active","n":1},{"m":"XXIX","s":"active","n":2},{"m":"XXX","s":"active","n":1},{"m":"XXXI","s":"active","n":1},{"m":"XXXII","s":"repealed","n":0},{"m":"XXXIII","s":"repealed","n":0},{"m":"XXXIV","s":"active","n":1},{"m":"XXXV","s":"repealed","n":0},{"m":"XXXVI","s":"active","n":1},{"m":"XXXVII","s":"active","n":1},{"m":"XXXVIII","s":"active","n":1},{"m":"XXXIX","s":"active","n":1},{"m":"XL","s":"active","n":1},{"m":"XLI","s":"active","n":1},{"m":"XLII","s":"active","n":1},{"m":"XLIII","s":"repealed","n":0},{"m":"XLIV","s":"active","n":1},{"m":"XLV","s":"active","n":1},{"m":"XLVI","s":"active","n":1}],"orphans":{"XIII":{"lo":"$15,200","hi":"$50,710"},"XV":{"lo":"$126,820","hi":"$253,640"}},"repeal_date":"9 de diciembre de 2013","rmf_year":2026};
+const D = {"years":[2026,2027,2028,2029,2030],"ordinary":[48,46,44,42,40],"cuarto":[9,9,10,11,12],"literal":[9,12,12,12,12],"jornada":{"2027":{"lead":"2027, primer año de la reforma.","callout":"En una semana de 56 horas (46 ordinarias y 10 extra), las dos lecturas del artículo 68 difieren en una hora de salario. Esa misma semana arroja tres bases distintas de cotización ante el IMSS, según cómo se interprete el artículo 27, fracción IX, de la Ley del Seguro Social.","pay":"La décima hora extra se paga al triple si rige el tope de 9 horas del transitorio Cuarto, o al doble si prevalece el de 12 del artículo 66.","ot":10,"pay_a":21,"pay_b":20,"spread":"21.7"},"2028":{"lead":"2028, la brecha en el pago se duplica.","callout":"La semana ordinaria baja a 44 horas y el tope transitorio sube a 10. En una semana con 12 horas extra, ambas lecturas se separan por dos horas de salario.","pay":"Las horas extra 11 y 12 se pagan al triple con el tope transitorio de 10 horas, o al doble con el límite de 12 del artículo 66.","ot":12,"pay_a":26,"pay_b":24,"spread":"27.3"},"2029":{"lead":"2029, último año de transición.","callout":"La semana ordinaria baja a 42 horas y el tope transitorio sube a 11. Solo la duodécima hora extra queda en disputa, pero sigue pagándose distinto según la lectura.","pay":"La hora extra número 12 se paga al triple con el tope transitorio de 11 horas, o al doble con el límite de 12.","ot":12,"pay_a":25,"pay_b":24,"spread":"33.3"},"2030":{"lead":"2030, las dos lecturas coinciden.","callout":"El tope transitorio alcanza las 12 horas —el mismo límite que fija el artículo 66. Lean demuestra que, para cualquier horario posible, ambas lecturas pagan exactamente lo mismo.","pay":"Sin brecha. El transitorio Cuarto y el artículo 66 fijan el mismo tope de 12 horas, así que cualquier semana se paga igual.","ot":12,"pay_a":24,"pay_b":24,"spread":"40.0"}},"isr":{"x0":1080000,"x1":1240000,"xstep":40000,"y0":1040000,"y1":1150000,"ystep":20000,"start":{"g":1080000,"net":1051960},"top":{"g":1149266,"net":1113690},"bottom":{"g":1149267,"net":1060126},"be":{"g":1209370,"net":1113690},"end":{"g":1240000,"net":1140987},"labels":{"limit":"$11,492.66","top":"$11,136.90","bottom":"$10,601.26","drop":"$535.64","dead":"$601.03","be":"$12,093.70"},"presets":{"cero":{"gc":822283,"netc":822283,"pill":"Cero ISR ($8,222.83)","lead":"Hasta $8,222.83, el ISR queda en cero.","callout":"El subsidio de $535.65 cubre completo el impuesto que marca la tarifa. Un centavo más arriba empieza la retención.","g":"$8,222.83","tariff":"$535.65","subsidy":"$535.65","withheld":"$0.00","net":"$8,222.83"},"tope":{"gc":1149266,"netc":1113690,"pill":"Tope ($11,492.66)","lead":"$11,492.66, el último sueldo con subsidio.","callout":"La tarifa marca $891.41 de ISR y el subsidio lo baja a $355.76. Quedan $11,136.90 netos.","g":"$11,492.66","tariff":"$891.41","subsidy":"$535.65","withheld":"$355.76","net":"$11,136.90"},"escalon":{"gc":1149267,"netc":1060126,"pill":"Escalón ($11,492.67)","lead":"$11,492.67, un centavo más.","callout":"El subsidio desaparece y se retienen los $891.41 completos. Quedan $10,601.26 netos: $535.64 menos por ganar un centavo más.","g":"$11,492.67","tariff":"$891.41","subsidy":"$0.00","withheld":"$891.41","net":"$10,601.26"},"equilibrio":{"gc":1209370,"netc":1113690,"pill":"Equilibrio ($12,093.70)","lead":"$12,093.70, el punto de equilibrio.","callout":"Es el primer sueldo que vuelve a dejar $11,136.90 netos. Todos los sueldos intermedios, una franja de $601.03, dejan menos que el tope.","g":"$12,093.70","tariff":"$956.80","subsidy":"$0.00","withheld":"$956.80","net":"$11,136.90"}},"initial":"escalon"},"a54":{"chamber":500,"two_thirds":334,"parties":[{"votes":410,"seats":220,"name":"A","pct":41,"cap":245},{"votes":80,"seats":60,"name":"B","pct":8,"cap":80},{"votes":50,"seats":54,"name":"C","pct":5,"cap":65}],"seats":334,"cap":310,"gap":24,"pct":54,"margin":40},"tiles":[{"m":"I","s":"active","n":6},{"m":"II","s":"active","n":7},{"m":"III","s":"active","n":1},{"m":"IV","s":"active","n":2},{"m":"V","s":"active","n":1},{"m":"VI","s":"active","n":1},{"m":"VII","s":"active","n":1},{"m":"VIII","s":"active","n":1},{"m":"IX","s":"active","n":1},{"m":"X","s":"active","n":1},{"m":"XI","s":"active","n":1},{"m":"XII","s":"active","n":1},{"m":"XIII","s":"orphan","n":1},{"m":"XIV","s":"active","n":1},{"m":"XV","s":"orphan","n":1},{"m":"XVI","s":"active","n":1},{"m":"XVII","s":"active","n":1},{"m":"XVIII","s":"active","n":1},{"m":"XIX","s":"active","n":1},{"m":"XX","s":"active","n":1},{"m":"XXI","s":"active","n":1},{"m":"XXII","s":"active","n":1},{"m":"XXIII","s":"active","n":1},{"m":"XXIV","s":"active","n":1},{"m":"XXV","s":"active","n":9},{"m":"XXVI","s":"active","n":1},{"m":"XXVII","s":"active","n":1},{"m":"XXVIII","s":"active","n":1},{"m":"XXIX","s":"active","n":2},{"m":"XXX","s":"active","n":1},{"m":"XXXI","s":"active","n":1},{"m":"XXXII","s":"repealed","n":0},{"m":"XXXIII","s":"repealed","n":0},{"m":"XXXIV","s":"active","n":1},{"m":"XXXV","s":"repealed","n":0},{"m":"XXXVI","s":"active","n":1},{"m":"XXXVII","s":"active","n":1},{"m":"XXXVIII","s":"active","n":1},{"m":"XXXIX","s":"active","n":1},{"m":"XL","s":"active","n":1},{"m":"XLI","s":"active","n":1},{"m":"XLII","s":"active","n":1},{"m":"XLIII","s":"repealed","n":0},{"m":"XLIV","s":"active","n":1},{"m":"XLV","s":"active","n":1},{"m":"XLVI","s":"active","n":1}],"orphans":{"XIII":{"lo":"$15,200","hi":"$50,710"},"XV":{"lo":"$126,820","hi":"$253,640"}},"repeal_date":"9 de diciembre de 2013","rmf_year":2026};
 const NS = 'http://www.w3.org/2000/svg';
 const INK = '#141413', PAPER = '#FAF9F5', MUTED = '#6B6A64';
 const TINT = {
@@ -405,7 +513,7 @@ const TINT = {
   ochre: ['#C89446', '#D4A359', '#E6CA9B'],
   stone: ['#B8B5A9', '#C8C5BA', '#D9D6CC'],
 };
-const TEXT = { rose: '#A24857', sage: '#55683D', blue: '#3D6A96' };
+const TEXT = { rose: '#A24857', sage: '#55683D', blue: '#3D6A96', ochre: '#8A6223' };
 const $ = (s, root) => (root || document).querySelector(s);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const n1 = v => Math.round(v * 10) / 10;
@@ -573,7 +681,9 @@ const cards = [...document.querySelectorAll('#cards .card')];
 document.querySelectorAll('#filters .pill').forEach(btn => btn.addEventListener('click', () => {
   document.querySelectorAll('#filters .pill').forEach(b => b.setAttribute('aria-pressed', b === btn));
   const f = btn.dataset.filter;
-  cards.forEach(c => { c.hidden = !(f === 'all' || (f === 'featured' ? c.dataset.featured === 'true' : c.dataset.level === f)); });
+  cards.forEach(c => {
+    c.hidden = !(f === 'all' || (f === 'featured' ? c.dataset.featured === 'true' : c.dataset.level === f || c.dataset.kind === f));
+  });
 }));
 
 // ---- Hallazgo 2: jornada --------------------------------------------------------------------
@@ -674,7 +784,172 @@ document.querySelectorAll('[data-year]').forEach(b => b.addEventListener('click'
   steps.querySelectorAll('button').forEach(b => { $('i', b).style.height = Math.round(+D.jornada[b.dataset.year].spread / max * 44) + 'px'; });
 }
 
-// ---- Hallazgo 3: CFF art. 81 waffle ---------------------------------------------------------
+// ---- Hallazgo 3: ISR 2026 and the subsidio al empleo ----------------------------------------
+let preset = D.isr.initial;
+let isr = null;
+const peso = c => '$' + Math.round(c / 100).toLocaleString('en-US');
+
+// Dabs along one straight or flat run, cut cleanly at both ends.
+function run(svg, id, seed, x0, x1, f, tint, o) {
+  const clip = el('clipPath', { id }, svg);
+  el('rect', { x: n1(x0), y: -40, width: n1(Math.max(0, x1 - x0)), height: 4000 }, clip);
+  const dabs = new Dabs();
+  stream(dabs, prng(seed), Object.assign({ x0, x1, f, tint }, o));
+  el('g', { 'clip-path': `url(#${id})` }, svg).appendChild(dabs.render(svg));
+}
+
+function drawIsr() {
+  const box = $('#isr-chart'), svg = $('svg', box), I = D.isr, L = I.labels;
+  const W = box.clientWidth, small = W < 640, H = small ? 340 : 440;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.style.height = H + 'px';
+  svg.replaceChildren();
+  const mL = small ? 52 : 70, mR = small ? 6 : 22, mT = 26, mB = small ? 40 : 46;
+  const x = c => mL + (c - I.x0) / (I.x1 - I.x0) * (W - mL - mR);
+  const y = c => mT + (I.y1 - c) / (I.y1 - I.y0) * (H - mT - mB);
+  const fs = small ? 11.5 : 12.5, fb = small ? 12 : 13.5;
+  for (let v = I.y0; v <= I.y1; v += I.ystep) {
+    el('path', { d: `M${mL} ${n1(y(v))}H${W - mR}`, stroke: INK, 'stroke-opacity': 0.16, 'stroke-dasharray': '1 7', 'stroke-linecap': 'round' }, svg);
+    if (v > I.y0) label(svg, mL - 10, y(v) + 4, peso(v), { 'text-anchor': 'end', 'font-size': fs });
+  }
+  const xT = x(I.top.g), xB = x(I.be.g), yTop = y(I.top.net), yBot = y(I.bottom.net), yAxis = H - mB;
+  const wash = el('g', { filter: 'url(#crayon)' }, svg);
+  el('rect', { x: n1(xT), y: mT, width: n1(xB - xT), height: n1(yAxis - mT), fill: TINT.ochre[2], 'fill-opacity': 0.24 }, wash);
+  el('path', { d: `M${n1(xT)} ${n1(yTop)}H${n1(xB)}L${n1(xT)} ${n1(yBot)}Z`, fill: TINT.ochre[1], 'fill-opacity': 0.4 }, wash);
+  for (let v = I.x0; v <= I.x1; v += I.xstep) {
+    el('path', { d: `M${n1(x(v))} ${yAxis + 4}v6`, stroke: INK, 'stroke-opacity': 0.35 }, svg);
+    if (small && ((v - I.x0) / I.xstep) % 2) continue;
+    label(svg, x(v), yAxis + 27, peso(v), { 'font-size': fs, 'text-anchor': v === I.x1 ? 'end' : (v === I.x0 ? 'start' : 'middle') });
+  }
+  el('path', { d: `M${n1(xT)} ${n1(yTop)}H${n1(xB)}`, stroke: INK, 'stroke-opacity': 0.5, 'stroke-dasharray': '4 4' }, svg);
+  const line = (a, b) => { const xa = x(a.g), xb = x(b.g), ya = y(a.net), yb = y(b.net); return px => ya + (yb - ya) * (px - xa) / (xb - xa); };
+  const o = { n: small ? 4 : 5, thick: small ? 7 : 10, w: small ? 2.5 : 3.1, len: small ? 8 : 11, gap: small ? 3 : 3.8, jit: small ? 1.4 : 2 };
+  run(svg, 'isr-a', 96, x(I.start.g), xT, line(I.start, I.top), TINT.sage, o);
+  run(svg, 'isr-b', 106, xT, xB, line(I.bottom, I.be), TINT.rose, o);
+  run(svg, 'isr-c', 116, xB, x(I.end.g), line(I.be, I.end), TINT.sage, o);
+  el('path', {
+    d: `M${n1(xT)} ${n1(yTop + 7)}V${n1(yBot - 9)}M${n1(xT - 4.5)} ${n1(yBot - 15)}L${n1(xT)} ${n1(yBot - 8)}L${n1(xT + 4.5)} ${n1(yBot - 15)}`,
+    fill: 'none', stroke: INK, 'stroke-width': 1.3, 'stroke-linejoin': 'round',
+  }, svg);
+  [[xT, yTop], [xT, yBot], [xB, yTop]].forEach(([cx, cy]) => el('circle', { cx: n1(cx), cy: n1(cy), r: 4.5, fill: PAPER, stroke: INK, 'stroke-width': 1.4 }, svg));
+  label(svg, xT - 10, yTop - 28, 'Tope: ' + L.limit, { 'text-anchor': 'end', 'font-size': fs });
+  label(svg, xT - 10, yTop - 11, L.top + ' netos', { 'text-anchor': 'end', fill: TEXT.sage, 'font-weight': 600, 'font-size': fb });
+  if (small) label(svg, xT + 12, yBot + 19, L.bottom + ' netos', { 'text-anchor': 'start', fill: TEXT.rose, 'font-weight': 600, 'font-size': fb });
+  else label(svg, xT - 10, yBot + 5, L.bottom + ' netos', { 'text-anchor': 'end', fill: TEXT.rose, 'font-weight': 600, 'font-size': fb });
+  const yDrop = yTop + (yBot - yTop) * (small ? 0.22 : 0.3);
+  label(svg, xT + 11, yDrop, '−' + L.drop, { 'text-anchor': 'start', fill: INK, 'font-weight': 600, 'font-size': small ? 13 : 15.5 });
+  if (!small) label(svg, xT + 11, yDrop + 17, 'por ganar $0.01 más', { 'text-anchor': 'start', fill: INK, 'font-size': fs });
+  const mid = (xT + xB) / 2;
+  if (small) {
+    label(svg, mid, mT + 15, 'Zona muerta', { fill: TEXT.ochre, 'font-weight': 600, 'font-size': fs });
+    label(svg, mid, mT + 30, L.dead, { fill: TEXT.ochre, 'font-weight': 600, 'font-size': fs });
+  } else {
+    label(svg, mid, mT + 17, 'Zona muerta: ' + L.dead + ' de sueldo bruto', { fill: TEXT.ochre, 'font-weight': 600, 'font-size': fb });
+  }
+  const be = small ? L.be : L.be + ', punto de equilibrio';
+  const half = be.length * (small ? 3.3 : 3.6);
+  label(svg, clamp(xB + (small ? 0 : half + 12), mL + half, W - mR - half), yTop - (small ? 13 : 12), be, { fill: INK, 'font-weight': 600, 'font-size': fb });
+  isr = { svg, x, y, mL, yAxis, small, fs, mark: el('g', {}, svg) };
+  paintIsr();
+}
+
+function paintIsr() {
+  const P = D.isr.presets[preset];
+  document.querySelectorAll('#isr-pills .pill').forEach(b => b.setAttribute('aria-pressed', b.dataset.preset === preset));
+  $('#isr-callout').innerHTML = `<strong>${P.lead}</strong> ${P.callout}`;
+  $('#isr-g').textContent = P.g;
+  $('#isr-t').textContent = P.tariff;
+  $('#isr-s').textContent = P.subsidy;
+  $('#isr-n').textContent = P.net;
+  $('#isr-w').textContent = `ISR retenido: ${P.withheld}`;
+  if (!isr) return;
+  const c = isr;
+  c.mark.replaceChildren();
+  const g = el('g', { class: 'note' }, c.mark);
+  if (P.gc < D.isr.x0 || P.gc > D.isr.x1) {
+    label(g, c.mL + 8, c.yAxis - 9, '← ' + P.g + (c.small ? '' : ', a la izquierda de esta escala'), { 'text-anchor': 'start', fill: INK, 'font-weight': 600, 'font-size': c.fs });
+    return;
+  }
+  const px = c.x(P.gc), py = c.y(P.netc);
+  el('path', { d: `M${n1(px)} ${n1(py + 9)}V${c.yAxis + 4}`, stroke: INK, 'stroke-opacity': 0.55, 'stroke-dasharray': '2 4', 'stroke-linecap': 'round' }, g);
+  el('circle', { cx: n1(px), cy: n1(py), r: 9, fill: 'none', stroke: INK, 'stroke-width': 1.2 }, g);
+  el('circle', { cx: n1(px), cy: n1(py), r: 4.5, fill: INK }, g);
+}
+document.querySelectorAll('#isr-pills .pill').forEach(b => b.addEventListener('click', () => { preset = b.dataset.preset; paintIsr(); }));
+
+// ---- Hallazgo 4: CPEUM art. 54, fraction V --------------------------------------------------
+let reading = 'both';
+let seats = null;
+
+function drawSeats() {
+  const box = $('#a54-chart'), svg = $('svg', box), A = D.a54;
+  const W = box.clientWidth, small = W < 640, barH = small ? 26 : 34;
+  const mL = 1, mR = small ? 6 : 22, mT = 34;
+  const yA = mT + 34, yB = yA + barH + (small ? 66 : 72), H = yB + barH + 46;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.style.height = H + 'px';
+  svg.replaceChildren();
+  const x = s => mL + s / A.chamber * (W - mL - mR);
+  const fs = small ? 11.5 : 12.5, fb = small ? 12.5 : 14;
+  const tracks = el('g', { filter: 'url(#crayon)' }, svg);
+  [yA, yB].forEach(yy => el('rect', { x: n1(x(0)), y: yy, width: n1(x(A.chamber) - x(0)), height: barH, rx: 4, fill: TINT.stone[2], 'fill-opacity': 0.5 }, tracks));
+  const o = { n: small ? 6 : 8, thick: barH - 7, w: small ? 2.6 : 3.2, len: small ? 9 : 12, gap: small ? 3 : 3.6, jit: small ? 1.5 : 2.1 };
+  run(svg, 'a54-a', 54, x(0), x(A.seats), () => yA + barH / 2, TINT.blue, o);
+  run(svg, 'a54-b', 64, x(0), x(A.cap), () => yB + barH / 2, TINT.ochre, o);
+  let acc = 0;
+  A.parties.forEach((pt, i) => {
+    const a = acc; acc += pt.seats;
+    if (i) el('path', { d: `M${n1(x(a))} ${yA - 3}V${yA + barH + 3}`, stroke: PAPER, 'stroke-width': 3 }, svg);
+    label(svg, (x(a) + x(acc)) / 2, yA + barH + 18, (small || i ? '' : 'Partido ') + pt.name + (small ? ' ' : ' · ') + pt.seats, { 'font-size': small ? 11 : fs });
+  });
+  const title = (yy, n, name, more, tint) => {
+    const t = label(svg, x(0) + 1, yy - 11, '', { 'text-anchor': 'start', 'font-size': fb });
+    const add = (str, attrs) => { const s = el('tspan', attrs, t); s.textContent = str; };
+    add(n + ' curules', { fill: INK, 'font-weight': 600 });
+    add(name, { fill: tint, 'font-weight': 600, dx: 7 });
+    if (!small) add(more, { fill: MUTED, dx: 7 });
+  };
+  title(yA, A.seats, 'Lectura por partido individual', `tres registros, hasta +8% cada uno`, TEXT.blue);
+  title(yB, A.cap, 'Lectura por coalición', `un solo tope de +8% para el bloque`, TEXT.ochre);
+  const veils = [yA, yB].map(yy => el('rect', { class: 'veil', x: 0, y: yy - 30, width: W, height: barH + (yy === yA ? 56 : 36), fill: PAPER, opacity: 0 }, svg));
+  const xQ = x(A.two_thirds), yAxis = yB + barH + 8;
+  el('path', { d: `M${n1(xQ)} ${mT - 6}V${yAxis + 4}`, stroke: INK, 'stroke-opacity': 0.6, 'stroke-dasharray': '4 4' }, svg);
+  const q = small ? A.two_thirds + ' · dos tercios' : A.two_thirds + ' curules: dos tercios de la Cámara';
+  label(svg, clamp(xQ, q.length * 3.5, W - mR - q.length * 3.5), mT - 14, q, { fill: INK, 'font-weight': 600, 'font-size': fs });
+  for (let s = 0; s <= A.chamber; s += 100) {
+    el('path', { d: `M${n1(x(s))} ${yAxis}v6`, stroke: INK, 'stroke-opacity': 0.35 }, svg);
+    label(svg, x(s), yAxis + 24, s === A.chamber && !small ? s + ' curules' : s, { 'font-size': fs, 'text-anchor': s === A.chamber ? 'end' : (s ? 'middle' : 'start') });
+  }
+  seats = { x, yB, barH, veils, fb, small, notes: el('g', {}, svg) };
+  paintSeats();
+}
+
+function paintSeats() {
+  const A = D.a54, P = A.parties;
+  document.querySelectorAll('#a54-pills .pill').forEach(b => b.setAttribute('aria-pressed', b.dataset.reading === reading));
+  $('#a54-note').textContent = reading === 'party'
+    ? `Cada partido tiene su propio tope: ${P.map(p => p.cap).join(', ').replace(/, (\d+)$/, ' y $1')} curules. Los tres lo cumplen con ${P.map(p => p.seats).join(', ').replace(/, (\d+)$/, ' y $1')}, que suman ${A.seats}.`
+    : reading === 'coalition'
+      ? `Un solo tope para el bloque: ${A.pct}% de ${A.chamber} curules más ${A.margin} da ${A.cap}, ${A.gap} menos que los dos tercios.`
+      : `Con la misma votación, una lectura permite ${A.seats} curules y la otra ${A.cap}. Entre ambas queda el umbral de dos tercios.`;
+  if (!seats) return;
+  const c = seats;
+  c.veils[0].setAttribute('opacity', reading === 'coalition' ? 0.62 : 0);
+  c.veils[1].setAttribute('opacity', reading === 'party' ? 0.62 : 0);
+  c.notes.replaceChildren();
+  if (reading === 'party') return;
+  const g = el('g', { class: 'note' }, c.notes);
+  const a = c.x(A.cap) + 3, b = c.x(A.two_thirds) - 3, yy = c.yB + c.barH / 2;
+  el('path', { d: `M${n1(a)} ${yy - 6}v12M${n1(a)} ${yy}H${n1(b)}M${n1(b)} ${yy - 6}v12`, fill: 'none', stroke: INK, 'stroke-width': 1.2 }, g);
+  const wide = !c.small;
+  const str = reading === 'both'
+    ? `+${A.gap} curules` + (wide ? ' en la lectura por partido' : '')
+    : `faltan ${A.gap}` + (wide ? ' para los dos tercios' : '');
+  label(g, b + 12, yy + 5, str, { 'text-anchor': 'start', fill: INK, 'font-weight': 600, 'font-size': c.fb });
+}
+document.querySelectorAll('#a54-pills .pill').forEach(b => b.addEventListener('click', () => { reading = b.dataset.reading; paintSeats(); }));
+
+// ---- Hallazgo 5: CFF art. 81 waffle ---------------------------------------------------------
 let fraction = 'XV';
 const TILE = {
   active: { tint: TINT.sage, text: '#27311A' },
@@ -745,6 +1020,8 @@ function drawCanvasPaper() {
 function drawAll() {
   drawHero();
   drawChart();
+  drawIsr();
+  drawSeats();
   drawWaffle();
   paintInspector();
   paintMetrics();

@@ -12,7 +12,7 @@ def articles : List MxLaw.Unit := articles_0
 def transitorios_0 : List MxLaw.Unit := [{ key := "PRIMERO", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }, { key := "SEGUNDO", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }, { key := "TERCERO", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }]
 def transitorios : List MxLaw.Unit := transitorios_0
 def law : Law := { id := "ley-para-el-dialogo-la-conciliacion-y-la-paz-digna-en-chiapas", articles := articles, transitorios := transitorios }
-def refs_0 : List MxLaw.Ref := [{ pos := 0, site := "ley-para-el-dialogo-la-conciliacion-y-la-paz-digna-en-chiapas/article:4", citedKey := "1", citedFrac := none }, { pos := 7, site := "ley-para-el-dialogo-la-conciliacion-y-la-paz-digna-en-chiapas/article:5", citedKey := "8", citedFrac := none }]
+def refs_0 : List MxLaw.Ref := [{ pos := 0, site := "ley-para-el-dialogo-la-conciliacion-y-la-paz-digna-en-chiapas/article:4", citedKey := "1" }, { pos := 7, site := "ley-para-el-dialogo-la-conciliacion-y-la-paz-digna-en-chiapas/article:5", citedKey := "8" }]
 def refs : List MxLaw.Ref := refs_0
 def trie_0 : ByteTrie := (ByteTrie.node (some 0) [(48, (ByteTrie.node (some 9) [])), (49, (ByteTrie.node (some 10) [])), (50, (ByteTrie.node (some 11) [])), (51, (ByteTrie.node (some 12) []))])
 def trie_1 : ByteTrie := (ByteTrie.node (some 1) [])
@@ -25,8 +25,8 @@ def trie_7 : ByteTrie := (ByteTrie.node (some 7) [])
 def trie_8 : ByteTrie := (ByteTrie.node (some 8) [])
 def keyTrie : ByteTrie := ByteTrie.node none [(49, trie_0), (50, trie_1), (51, trie_2), (52, trie_3), (53, trie_4), (54, trie_5), (55, trie_6), (56, trie_7), (57, trie_8)]
 
-/-- Single-pass O(N + M) kernel check of resolution, repealed targets, and missing fracciones. -/
-theorem scan_eq : scanRefs articles refs = { misplaced := ([] : List (String × String)), repealed := ([] : List (String × String)), missingFracs := ([] : List (String × String × String)) } := by decide +kernel
+/-- Single-pass O(N + M) kernel check of resolution, repealed articles, repealed fracciones, and missing fracciones. -/
+theorem scan_eq : scanRefs articles refs = { misplaced := ([] : List (String × String)), repealed := ([] : List (String × String)), repealedFracs := ([] : List (String × String × String)), missingFracs := ([] : List (String × String × String)) } := by decide +kernel
 /-- Completeness of `duplicate_keys` and soundness of `keyTrie` (see `MxLaw.duplicates_complete`). -/
 theorem dups_complete_eq : scanDups keyTrie.lookup articles = some ([] : List (Nat × Nat)) := by decide +kernel
 /-- Every unresolved key maps to `none` in `keyTrie` and therefore occurs nowhere in `articles` (see `MxLaw.absent_of_scanDups`). -/

@@ -1,17 +1,21 @@
 #!/usr/bin/env bash
-# Memory-safe, size-tiered full build of all 590 Lean 4 modules.
+# Memory-safe, size-tiered full build of all Lean 4 modules.
 # Usage: ./tools/build_all.sh [max_big_jobs] [max_med_jobs] [max_small_jobs]
 set -euo pipefail
 
-BIG_J="${1:-2}"
-MED_J="${2:-3}"
-SMALL_J="${3:-4}"
+BIG_J="${1:-1}"
+MED_J="${2:-2}"
+SMALL_J="${3:-3}"
 LAKE="${LAKE:-lake}"
 
 START_TS=$(date +%s)
 
 echo "[1/5] Building core & Level-2 proof modules..."
-"$LAKE" build MxLaw.Basic MxLaw.Jornada2027 MxLaw.CffArt81_82
+CORE_MODS=(MxLaw.Basic MxLaw.Jornada2027 MxLaw.CffArt81_82 MxLaw.Art54Pluris)
+if [[ -f MxLaw/IsrTarifas.lean ]]; then
+  CORE_MODS+=(MxLaw.IsrTarifas)
+fi
+"$LAKE" build "${CORE_MODS[@]}"
 
 big_mods=()
 med_mods=()
@@ -46,5 +50,6 @@ fi
 echo "[5/5] Final root build..."
 "$LAKE" build
 
+TOTAL=$(( ${#CORE_MODS[@]} + ${#big_mods[@]} + ${#med_mods[@]} + ${#small_mods[@]} ))
 END_TS=$(date +%s)
-echo "ALL 590 MODULES BUILT CLEANLY IN $((END_TS - START_TS))s"
+echo "ALL ${TOTAL} MODULES BUILT CLEANLY IN $((END_TS - START_TS))s"

@@ -17,8 +17,8 @@ def trie_0 : ByteTrie := (ByteTrie.node none [(114, (ByteTrie.node none [(105, (
 def trie_1 : ByteTrie := (ByteTrie.node none [(101, (ByteTrie.node none [(103, (ByteTrie.node none [(117, (ByteTrie.node none [(110, (ByteTrie.node none [(100, (ByteTrie.node none [(111, (ByteTrie.node (some 1) []))]))]))]))]))]))])
 def keyTrie : ByteTrie := ByteTrie.node none [(112, trie_0), (115, trie_1)]
 
-/-- Single-pass O(N + M) kernel check of resolution, repealed targets, and missing fracciones. -/
-theorem scan_eq : scanRefs articles refs = { misplaced := ([] : List (String × String)), repealed := ([] : List (String × String)), missingFracs := ([] : List (String × String × String)) } := by decide +kernel
+/-- Single-pass O(N + M) kernel check of resolution, repealed articles, repealed fracciones, and missing fracciones. -/
+theorem scan_eq : scanRefs articles refs = { misplaced := ([] : List (String × String)), repealed := ([] : List (String × String)), repealedFracs := ([] : List (String × String × String)), missingFracs := ([] : List (String × String × String)) } := by decide +kernel
 /-- Completeness of `duplicate_keys` and soundness of `keyTrie` (see `MxLaw.duplicates_complete`). -/
 theorem dups_complete_eq : scanDups keyTrie.lookup articles = some ([] : List (Nat × Nat)) := by decide +kernel
 /-- Every unresolved key maps to `none` in `keyTrie` and therefore occurs nowhere in `articles` (see `MxLaw.absent_of_scanDups`). -/

@@ -2,7 +2,7 @@
 # data/*.csv (plus verified statuses from reviews/official_verifications.json if present).
 # Expected fault lists are computed here and written into each module as theorem statements;
 # `lake build` fails unless the Lean 4 kernel computes the exact same results and verifies
-# duplicate completeness, key absence, and fracción-level existence.
+# duplicate completeness, key absence, per-fracción repeal status, and fracción-level existence.
 # Usage: python3 tools/generate.py   (standard library only; deterministic output)
 import csv
 import json
@@ -15,11 +15,6 @@ data = root / "data"
 gen = root / "MxLaw" / "Gen"
 verifications_path = root / "reviews" / "official_verifications.json"
 chunk = 400
-
-frac_re = re.compile(
-    r"\bfracci[oó]n\s+([IVXLCDM]+(?:\s*(?:Bis|Ter|Qu[aá]ter|Quinquies|Sexies|Septies|Octies))?)\b"
-)
-plural_art_re = re.compile(r"\bart[ií]culos\b", re.IGNORECASE)
 
 
 def read(name):
@@ -42,14 +37,13 @@ def module_name(law_id):
 
 
 def norm_frac(text):
-    return re.sub(r"\s+", " ", text.strip()).upper().replace("Á", "A")
+    return re.sub(r"\s+", " ", text.strip().rstrip(".")).upper().replace("Á", "A")
 
 
-def extract_cited_frac(matched_text):
-    if not matched_text or plural_art_re.search(matched_text):
-        return None
-    m = frac_re.search(matched_text)
-    return norm_frac(m.group(1)) if m else None
+def parse_frac_list(raw):
+    if not raw:
+        return []
+    return list(dict.fromkeys(norm_frac(m) for m in raw.split("|") if m.strip()))
 
 
 def make_ref_key(r):
@@ -88,7 +82,11 @@ if verifications_path.exists():
     vdata = json.loads(verifications_path.read_text("utf8"))
     verified_entries = vdata["entries"]
     for entry in verified_entries:
-        verified_status[(entry["fault_kind"], entry["ref_key"])] = entry["status"]
+        cf = entry.get("cited_fraccion", "")
+        if cf:
+            verified_status[(entry["fault_kind"], entry["ref_key"], cf)] = entry["status"]
+        else:
+            verified_status[(entry["fault_kind"], entry["ref_key"])] = entry["status"]
 
 laws = sorted(read("laws"), key=lambda r: r["law_id"])
 units_by_law = defaultdict(lambda: {"article": [], "transitory": []})
@@ -106,17 +104,20 @@ assert len(set(names)) == len(names)
 
 
 def unit_lean(row, key):
-    fr = [norm_frac(m) for m in row["fractions"].split("|") if m]
+    fr = parse_frac_list(row["fractions"])
+    rfr = parse_frac_list(row.get("repealed_fractions", ""))
     inc = [m for m in row["incisos"].split("|") if m]
+    rep_part = (", repealedFracciones := " + lean_list(rfr, lean_str, "String")) if rfr else ""
     return ("{ key := " + lean_str(key) + ", repealed := " + row["is_repealed"] +
-            ", fracciones := " + lean_list(fr, lean_str, "String") + ", incisos := " + lean_list(inc, lean_str, "String") +
+            ", fracciones := " + lean_list(fr, lean_str, "String") + rep_part +
+            ", incisos := " + lean_list(inc, lean_str, "String") +
             ", parrafos := " + row["paragraphs"] + " }")
 
 
 def ref_lean(r):
-    pos, site, ckey, cfrac = r
-    frac_expr = f"some {lean_str(cfrac)}" if cfrac is not None else "none"
-    return f"{{ pos := {pos}, site := {lean_str(site)}, citedKey := {lean_str(ckey)}, citedFrac := {frac_expr} }}"
+    pos, site, ckey, cfracs = r
+    frac_part = (", citedFracs := " + lean_list(cfracs, lean_str, "String")) if cfracs else ""
+    return f"{{ pos := {pos}, site := {lean_str(site)}, citedKey := {lean_str(ckey)}{frac_part} }}"
 
 
 def chunked_defs(prefix, items, render, type_name):
@@ -134,14 +135,15 @@ gen.mkdir(parents=True, exist_ok=True)
 for old in gen.glob("*.lean"):
     old.unlink()
 
-fault_rows = {"unresolved": [], "repealed_targets": [], "missing_fracciones": [], "duplicate_keys": []}
+fault_rows = {"unresolved": [], "repealed_targets": [], "repealed_fracciones": [], "missing_fracciones": [], "duplicate_keys": []}
 totals = defaultdict(int)
 for law, name in zip(laws, names):
     law_id = law["law_id"]
     articles = units_by_law[law_id]["article"]
     transitorios = units_by_law[law_id]["transitory"]
     keys = [a["article_key"] for a in articles]
-    art_frac_sets = [{norm_frac(m) for m in a["fractions"].split("|") if m} for a in articles]
+    art_frac_sets = [set(parse_frac_list(a["fractions"])) for a in articles]
+    art_rep_frac_sets = [set(parse_frac_list(a.get("repealed_fractions", ""))) for a in articles]
     first = {}
     duplicates = []
     for index, key in enumerate(keys):
@@ -157,24 +159,36 @@ for law, name in zip(laws, names):
             r["law_id"], r["unit_id"], r["source"], r["span_start"], r["position_in_span"], r["cited_key"],
         ),
     )
-    refs, unresolved, repealed, missing_fracs = [], [], [], []
+    refs, unresolved, repealed, repealed_fracs, missing_fracs = [], [], [], [], []
     for r in raw_refs:
         site = f"{r['law_id']}/{r['unit_id']}"
         position = first.get(r["cited_key"], len(keys))
         assert (position < len(keys)) == (r["resolved"] == "true"), r
-        cited_frac = extract_cited_frac(r["matched_text"])
-        refs.append((position, site, r["cited_key"], cited_frac))
+        cited_fracs = parse_frac_list(r.get("cited_fracciones", ""))
+        refs.append((position, site, r["cited_key"], cited_fracs))
         if position == len(keys):
             unresolved.append((site, r["cited_key"]))
             fault_rows["unresolved"].append(r)
         elif articles[position]["is_repealed"] == "true":
             repealed.append((site, r["cited_key"]))
             fault_rows["repealed_targets"].append(r)
-        elif cited_frac is not None and art_frac_sets[position]:
-            totals["fraction_references_checked"] += 1
-            if cited_frac not in art_frac_sets[position]:
-                missing_fracs.append((site, r["cited_key"], cited_frac))
-                fault_rows["missing_fracciones"].append({**r, "cited_fraccion": cited_frac, "available_fracciones": "|".join(sorted(art_frac_sets[position]))})
+        elif cited_fracs and art_frac_sets[position]:
+            for cf in cited_fracs:
+                totals["fraction_references_checked"] += 1
+                if cf in art_rep_frac_sets[position]:
+                    repealed_fracs.append((site, r["cited_key"], cf))
+                    fault_rows["repealed_fracciones"].append({
+                        **r,
+                        "cited_fraccion": cf,
+                        "repealed_fracciones": "|".join(sorted(art_rep_frac_sets[position])),
+                    })
+                elif cf not in art_frac_sets[position]:
+                    missing_fracs.append((site, r["cited_key"], cf))
+                    fault_rows["missing_fracciones"].append({
+                        **r,
+                        "cited_fraccion": cf,
+                        "available_fracciones": "|".join(sorted(art_frac_sets[position])),
+                    })
 
     for later, earlier in duplicates:
         fault_rows["duplicate_keys"].append({"law_id": law_id, "article_key": keys[later], "unit_id": articles[later]["unit_id"],
@@ -199,8 +213,8 @@ for law, name in zip(laws, names):
         *chunked_defs("refs", refs, ref_lean, "MxLaw.Ref"),
         *build_byte_trie_defs(first),
         "",
-        "/-- Single-pass O(N + M) kernel check of resolution, repealed targets, and missing fracciones. -/",
-        f"theorem scan_eq : scanRefs articles refs = {{ misplaced := {lean_list(unresolved, pair, '(String × String)')}, repealed := {lean_list(repealed, pair, '(String × String)')}, missingFracs := {lean_list(missing_fracs, triple, '(String × String × String)')} }} := by decide +kernel",
+        "/-- Single-pass O(N + M) kernel check of resolution, repealed articles, repealed fracciones, and missing fracciones. -/",
+        f"theorem scan_eq : scanRefs articles refs = {{ misplaced := {lean_list(unresolved, pair, '(String × String)')}, repealed := {lean_list(repealed, pair, '(String × String)')}, repealedFracs := {lean_list(repealed_fracs, triple, '(String × String × String)')}, missingFracs := {lean_list(missing_fracs, triple, '(String × String × String)')} }} := by decide +kernel",
         "/-- Completeness of `duplicate_keys` and soundness of `keyTrie` (see `MxLaw.duplicates_complete`). -/",
         f"theorem dups_complete_eq : scanDups keyTrie.lookup articles = some {lean_list(duplicates, lambda d: f'({d[0]}, {d[1]})', '(Nat × Nat)')} := by decide +kernel",
         "/-- Every unresolved key maps to `none` in `keyTrie` and therefore occurs nowhere in `articles` (see `MxLaw.absent_of_scanDups`). -/",
@@ -215,16 +229,21 @@ for law, name in zip(laws, names):
     totals["laws"] += 1
     totals["articles"] += len(articles)
     totals["transitorios"] += len(transitorios)
-    totals["fracciones"] += sum(len([m for m in u["fractions"].split("|") if m]) for u in articles + transitorios)
+    totals["fracciones"] += sum(len(parse_frac_list(u["fractions"])) for u in articles + transitorios)
+    totals["repealed_fracciones_defined"] += sum(len(parse_frac_list(u.get("repealed_fractions", ""))) for u in articles + transitorios)
     totals["incisos"] += sum(len([m for m in u["incisos"].split("|") if m]) for u in articles + transitorios)
     totals["parrafos"] += sum(int(u["paragraphs"]) for u in articles + transitorios)
     totals["references"] += len(refs)
     totals["unresolved"] += len(unresolved)
     totals["repealed_targets"] += len(repealed)
+    totals["repealed_fracciones"] += len(repealed_fracs)
     totals["missing_fracciones"] += len(missing_fracs)
     totals["duplicate_keys"] += len(duplicates)
 
-root_imports = ["import MxLaw.Basic", "import MxLaw.Jornada2027", "import MxLaw.CffArt81_82"] + [f"import MxLaw.Gen.{n}" for n in names]
+handwritten_modules = ["MxLaw.Basic", "MxLaw.Jornada2027", "MxLaw.CffArt81_82", "MxLaw.Art54Pluris"]
+if (root / "MxLaw" / "IsrTarifas.lean").exists():
+    handwritten_modules.append("MxLaw.IsrTarifas")
+root_imports = [f"import {m}" for m in handwritten_modules] + [f"import MxLaw.Gen.{n}" for n in names]
 (root / "MxLaw.lean").write_text("\n".join(root_imports) + "\n", "utf8")
 
 ref_columns = ["ref_key", "law_id", "unit_id", "target_law_id", "cited_key", "matched_text", "correction", "extracted_target_law_id", "extracted_cited_key", "relation", "confidence_tier", "pattern_id",
@@ -233,17 +252,21 @@ for kind, rows in fault_rows.items():
     path = root / "faults" / f"{kind}.csv"
     if kind == "duplicate_keys":
         columns = list(rows[0]) + ["status"]
+    elif kind == "repealed_fracciones":
+        columns = ref_columns + ["cited_fraccion", "repealed_fracciones", "status"]
     elif kind == "missing_fracciones":
         columns = ref_columns + ["cited_fraccion", "available_fracciones", "status"]
     else:
         columns = ref_columns + ["status"]
-    # Sort fault rows deterministically by ref_key (or law_id, position)
+    # Sort fault rows deterministically by ref_key (and cited_fraccion when present)
     if kind != "duplicate_keys":
         enriched = []
         for row in rows:
             rk = make_ref_key(row)
-            enriched.append({**row, "ref_key": rk, "status": verified_status.get((kind, rk), "unverified")})
-        enriched.sort(key=lambda r: r["ref_key"])
+            cf = row.get("cited_fraccion", "")
+            status = verified_status.get((kind, rk, cf), verified_status.get((kind, rk), "unverified"))
+            enriched.append({**row, "ref_key": rk, "status": status})
+        enriched.sort(key=lambda r: (r["ref_key"], r.get("cited_fraccion", "")))
         with path.open("w", encoding="utf8", newline="") as handle:
             writer = csv.writer(handle, lineterminator="\n")
             writer.writerow(columns)
@@ -258,14 +281,14 @@ for kind, rows in fault_rows.items():
 
 confirmed = [e for e in verified_entries if e["status"] == "confirmed_defect"]
 confirmed_path = root / "faults" / "confirmed_defects.csv"
-conf_cols = ["ref_key", "fault_kind", "family", "law_id", "unit_id", "target_law_id", "cited_key", "title", "summary", "citing_quote", "target_finding", "official_dates", "verified_date", "verified_by"]
+conf_cols = ["ref_key", "fault_kind", "family", "law_id", "unit_id", "target_law_id", "cited_key", "cited_fraccion", "title", "summary", "citing_quote", "target_finding", "official_dates", "verified_date", "verified_by"]
 with confirmed_path.open("w", encoding="utf8", newline="") as handle:
     writer = csv.writer(handle, lineterminator="\n")
     writer.writerow(conf_cols)
-    for e in sorted(confirmed, key=lambda x: (x["family"], x["ref_key"])):
+    for e in sorted(confirmed, key=lambda x: (x["family"], x["ref_key"], x.get("cited_fraccion", ""))):
         writer.writerow([
             e["ref_key"], e["fault_kind"], e["family"], e["law_id"], e["unit_id"], e["target_law_id"], e["cited_key"],
-            e["title"], e["summary"], e["citing_quote"], e["target_finding"], " | ".join(e["official_dates"]),
+            e.get("cited_fraccion", ""), e["title"], e["summary"], e["citing_quote"], e["target_finding"], " | ".join(e["official_dates"]),
             e["verified_date"], e["verified_by"],
         ])
 

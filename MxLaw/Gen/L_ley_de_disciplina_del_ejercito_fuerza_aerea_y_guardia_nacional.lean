@@ -12,7 +12,7 @@ def articles : List MxLaw.Unit := articles_0
 def transitorios_0 : List MxLaw.Unit := [{ key := "UNICO", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 5 }]
 def transitorios : List MxLaw.Unit := transitorios_0
 def law : Law := { id := "ley-de-disciplina-del-ejercito-fuerza-aerea-y-guardia-nacional", articles := articles, transitorios := transitorios }
-def refs_0 : List MxLaw.Ref := [{ pos := 30, site := "ley-de-disciplina-del-ejercito-fuerza-aerea-y-guardia-nacional/article:33o", citedKey := "25", citedFrac := none }, { pos := 46, site := "ley-de-disciplina-del-ejercito-fuerza-aerea-y-guardia-nacional/article:37o", citedKey := "36", citedFrac := none }]
+def refs_0 : List MxLaw.Ref := [{ pos := 30, site := "ley-de-disciplina-del-ejercito-fuerza-aerea-y-guardia-nacional/article:33o", citedKey := "25" }, { pos := 46, site := "ley-de-disciplina-del-ejercito-fuerza-aerea-y-guardia-nacional/article:37o", citedKey := "36", citedFracs := ["II"] }]
 def refs : List MxLaw.Ref := refs_0
 def trie_0 : ByteTrie := (ByteTrie.node (some 0) [(45, (ByteTrie.node none [(98, (ByteTrie.node none [(105, (ByteTrie.node none [(115, (ByteTrie.node (some 1) []))]))]))])), (48, (ByteTrie.node (some 11) [])), (49, (ByteTrie.node (some 12) [])), (50, (ByteTrie.node (some 13) [])), (51, (ByteTrie.node (some 14) [])), (52, (ByteTrie.node (some 15) [])), (53, (ByteTrie.node (some 16) [])), (54, (ByteTrie.node (some 17) [])), (55, (ByteTrie.node (some 18) [])), (56, (ByteTrie.node (some 19) [])), (57, (ByteTrie.node (some 20) []))])
 def trie_1 : ByteTrie := (ByteTrie.node (some 2) [(48, (ByteTrie.node (some 21) [])), (49, (ByteTrie.node (some 22) [])), (50, (ByteTrie.node (some 23) [])), (51, (ByteTrie.node (some 24) [])), (52, (ByteTrie.node (some 25) [(45, (ByteTrie.node none [(98, (ByteTrie.node none [(105, (ByteTrie.node none [(115, (ByteTrie.node (some 26) []))]))])), (113, (ByteTrie.node none [(117, (ByteTrie.node none [(97, (ByteTrie.node none [(116, (ByteTrie.node none [(101, (ByteTrie.node none [(114, (ByteTrie.node (some 28) []))]))]))])), (105, (ByteTrie.node none [(110, (ByteTrie.node none [(113, (ByteTrie.node none [(117, (ByteTrie.node none [(105, (ByteTrie.node none [(101, (ByteTrie.node none [(115, (ByteTrie.node (some 29) []))]))]))]))]))]))]))]))])), (116, (ByteTrie.node none [(101, (ByteTrie.node none [(114, (ByteTrie.node (some 27) []))]))]))]))])), (53, (ByteTrie.node (some 30) [])), (54, (ByteTrie.node (some 31) [])), (55, (ByteTrie.node (some 32) [])), (56, (ByteTrie.node (some 33) [])), (57, (ByteTrie.node (some 34) []))])
@@ -25,8 +25,8 @@ def trie_7 : ByteTrie := (ByteTrie.node (some 9) [])
 def trie_8 : ByteTrie := (ByteTrie.node (some 10) [])
 def keyTrie : ByteTrie := ByteTrie.node none [(49, trie_0), (50, trie_1), (51, trie_2), (52, trie_3), (53, trie_4), (54, trie_5), (55, trie_6), (56, trie_7), (57, trie_8)]
 
-/-- Single-pass O(N + M) kernel check of resolution, repealed targets, and missing fracciones. -/
-theorem scan_eq : scanRefs articles refs = { misplaced := ([] : List (String × String)), repealed := ([] : List (String × String)), missingFracs := ([] : List (String × String × String)) } := by decide +kernel
+/-- Single-pass O(N + M) kernel check of resolution, repealed articles, repealed fracciones, and missing fracciones. -/
+theorem scan_eq : scanRefs articles refs = { misplaced := ([] : List (String × String)), repealed := ([] : List (String × String)), repealedFracs := ([] : List (String × String × String)), missingFracs := ([] : List (String × String × String)) } := by decide +kernel
 /-- Completeness of `duplicate_keys` and soundness of `keyTrie` (see `MxLaw.duplicates_complete`). -/
 theorem dups_complete_eq : scanDups keyTrie.lookup articles = some ([] : List (Nat × Nat)) := by decide +kernel
 /-- Every unresolved key maps to `none` in `keyTrie` and therefore occurs nowhere in `articles` (see `MxLaw.absent_of_scanDups`). -/

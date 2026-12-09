@@ -3,16 +3,18 @@
 
 Each text (ley, código, reglamento, constitución) is represented as a list of `articles` and a list
 of `transitorios` in document order. Each `Unit` carries its normalised article `key` (e.g.
-`"33-bis"`), whether the consolidated text marks it `repealed` («Se deroga»), and the markers of
-its `fracciones`, `incisos`, and paragraph count.
+`"33-bis"`), whether the consolidated text marks it `repealed` («Se deroga»), the markers of its
+`fracciones`, which of those fracciones are individually marked repealed (`repealedFracciones`),
+its `incisos`, and its paragraph count.
 
 References (`Ref`) are explicit article citations extracted from the text by pattern matching
-(«artículo 985», «artículos 2302, 2305 y 2316», «artículo 77, fracción V»). Mexican official texts
-carry no citation markup, so every reference here is an extraction, not a tag.
+(«artículo 985», «artículos 2302, 2305 y 2316», «fracciones I, II, IV, V y VI del artículo 95»).
+Mexican official texts carry no citation markup, so every reference here is an extraction, not a tag.
 
 To keep Lean 4 kernel checking laptop-friendly even on 3,500-article civil codes:
 1. `scanRefs` walks `articles` and position-sorted `refs` in a **single O(N + M) pass**, checking
-   article resolution, repealed targets, and fracción-level existence simultaneously.
+   article resolution, repealed article targets, repealed fracción targets, and missing fracciones
+   simultaneously.
 2. `scanDups` walks `articles` once against a UTF-8 `ByteTrie` oracle, certifying **both**
    completeness of `duplicate_keys` (no duplicate article number was missed) **and** key-absence
    soundness (every unresolved key occurs nowhere in `articles`).
@@ -27,6 +29,7 @@ structure Unit where
   key : String
   repealed : Bool
   fracciones : List String
+  repealedFracciones : List String := []
   incisos : List String
   parrafos : Nat
   deriving Repr, DecidableEq
@@ -39,18 +42,19 @@ structure Law where
   deriving Repr, DecidableEq
 
 /-- An incoming reference to a text, carrying the generator's claimed article index `pos`,
-    citing `site` (`"law_id/unit_id"`), `citedKey`, and optional normalised `citedFrac`. -/
+    citing `site` (`"law_id/unit_id"`), `citedKey`, and normalised `citedFracs`. -/
 structure Ref where
   pos : Nat
   site : String
   citedKey : String
-  citedFrac : Option String := none
+  citedFracs : List String := []
   deriving Repr, DecidableEq
 
 /-- Output of the single-pass `scanRefs` kernel check. -/
 structure ScanOut where
   misplaced : List (String × String)
   repealed : List (String × String)
+  repealedFracs : List (String × String × String)
   missingFracs : List (String × String × String)
   deriving Repr, DecidableEq
 
@@ -75,46 +79,58 @@ def ByteTrie.lookup (t : ByteTrie) (s : String) : Option Nat :=
 
 def keys (l : Law) : List String := l.articles.map (·.key)
 
+/-- Check each cited fracción of a resolved reference against an active target article `u`. -/
+def checkFracs (u : Unit) (site citedKey : String) :
+    List String → List (String × String × String) → List (String × String × String) →
+    List (String × String × String) × List (String × String × String)
+  | [], rfr, mfr => (rfr, mfr)
+  | fr :: frs, rfr, mfr =>
+    let rfr' := if u.repealedFracciones.contains fr then (site, citedKey, fr) :: rfr else rfr
+    let mfr' := if !u.repealedFracciones.contains fr && !u.fracciones.contains fr then (site, citedKey, fr) :: mfr else mfr
+    checkFracs u site citedKey frs rfr' mfr'
+
 /-- Consume all leading references targeting article index `i` (structurally recursive on `rs`). -/
 def takeAt (i : Nat) (u : Unit) :
     List Ref →
-    List (String × String) → List (String × String) → List (String × String × String) →
-    List Ref × List (String × String) × List (String × String) × List (String × String × String)
-  | [], misp, rep, mfr => ([], misp, rep, mfr)
-  | r :: rs, misp, rep, mfr =>
+    List (String × String) → List (String × String) →
+    List (String × String × String) → List (String × String × String) →
+    List Ref × List (String × String) × List (String × String) ×
+    List (String × String × String) × List (String × String × String)
+  | [], misp, rep, rfr, mfr => ([], misp, rep, rfr, mfr)
+  | r :: rs, misp, rep, rfr, mfr =>
     if r.pos == i then
       if u.key == r.citedKey then
         let rep' := if u.repealed then (r.site, r.citedKey) :: rep else rep
-        let mfr' :=
-          match r.citedFrac with
-          | some fr =>
-            if !u.repealed && !u.fracciones.isEmpty && !u.fracciones.contains fr then
-              (r.site, r.citedKey, fr) :: mfr
-            else mfr
-          | none => mfr
-        takeAt i u rs misp rep' mfr'
+        let (rfr', mfr') :=
+          if !u.repealed && !u.fracciones.isEmpty && !r.citedFracs.isEmpty then
+            checkFracs u r.site r.citedKey r.citedFracs rfr mfr
+          else
+            (rfr, mfr)
+        takeAt i u rs misp rep' rfr' mfr'
       else
-        takeAt i u rs ((r.site, r.citedKey) :: misp) rep mfr
+        takeAt i u rs ((r.site, r.citedKey) :: misp) rep rfr mfr
     else if r.pos < i then
-      takeAt i u rs ((r.site, r.citedKey) :: misp) rep mfr
+      takeAt i u rs ((r.site, r.citedKey) :: misp) rep rfr mfr
     else
-      (r :: rs, misp, rep, mfr)
+      (r :: rs, misp, rep, rfr, mfr)
 
 /-- Single-pass O(N + M) scan over `articles` and `refs` sorted by `pos`. -/
 def scanRefsGo :
     Nat → List Unit → List Ref →
-    List (String × String) → List (String × String) → List (String × String × String) →
+    List (String × String) → List (String × String) →
+    List (String × String × String) → List (String × String × String) →
     ScanOut
-  | _, [], rs, misp, rep, mfr =>
+  | _, [], rs, misp, rep, rfr, mfr =>
     { misplaced := misp.reverse ++ rs.map (fun r => (r.site, r.citedKey))
       repealed := rep.reverse
+      repealedFracs := rfr.reverse
       missingFracs := mfr.reverse }
-  | i, u :: us, rs, misp, rep, mfr =>
-    let (rs', misp', rep', mfr') := takeAt i u rs misp rep mfr
-    scanRefsGo (i + 1) us rs' misp' rep' mfr'
+  | i, u :: us, rs, misp, rep, rfr, mfr =>
+    let (rs', misp', rep', rfr', mfr') := takeAt i u rs misp rep rfr mfr
+    scanRefsGo (i + 1) us rs' misp' rep' rfr' mfr'
 
 def scanRefs (us : List Unit) (rs : List Ref) : ScanOut :=
-  scanRefsGo 0 us rs [] [] []
+  scanRefsGo 0 us rs [] [] [] []
 
 /-- Single-pass check of every article key against an index oracle `f : String → Option Nat`.
     Returns `some dups` iff every article key maps to either its own index (first occurrence)
@@ -145,11 +161,12 @@ def subdivisions (l : Law) : Nat :=
 /-! ## Proven Meta-Theorems (Soundness & Completeness) -/
 
 theorem takeAt_spec (i : Nat) (u : Unit) (rs : List Ref)
-    (misp rep : List (String × String)) (mfr : List (String × String × String)) :
-    let (rs', misp', _, _) := takeAt i u rs misp rep mfr
+    (misp rep : List (String × String))
+    (rfr mfr : List (String × String × String)) :
+    let (rs', misp', _, _, _) := takeAt i u rs misp rep rfr mfr
     (∀ x ∈ misp, x ∈ misp') ∧
     (∀ r ∈ rs, r ∈ rs' ∨ (r.site, r.citedKey) ∈ misp' ∨ (r.pos = i ∧ u.key = r.citedKey)) := by
-  induction rs generalizing misp rep mfr with
+  induction rs generalizing misp rep rfr mfr with
   | nil =>
     simp [takeAt]
   | cons r rs ih =>
@@ -160,23 +177,23 @@ theorem takeAt_spec (i : Nat) (u : Unit) (rs : List Ref)
       · rename_i hkey
         have hpos' : r.pos = i := by simpa [beq_iff_eq] using hpos
         have hkey' : u.key = r.citedKey := by simpa [beq_iff_eq] using hkey
-        obtain ⟨hsub, hrest⟩ := ih misp (if u.repealed then (r.site, r.citedKey) :: rep else rep)
-          (match r.citedFrac with
-           | some fr => if !u.repealed && !u.fracciones.isEmpty && !u.fracciones.contains fr then (r.site, r.citedKey, fr) :: mfr else mfr
-           | none => mfr)
+        generalize hcf : (if !u.repealed && !u.fracciones.isEmpty && !r.citedFracs.isEmpty then
+            checkFracs u r.site r.citedKey r.citedFracs rfr mfr else (rfr, mfr)) = cfRes
+        rcases cfRes with ⟨rfr', mfr'⟩
+        obtain ⟨hsub, hrest⟩ := ih misp (if u.repealed then (r.site, r.citedKey) :: rep else rep) rfr' mfr'
         refine ⟨hsub, ?_⟩
         intro r' hr'
         rcases List.mem_cons.mp hr' with rfl | hmem
         · exact Or.inr (Or.inr ⟨hpos', hkey'⟩)
         · exact hrest r' hmem
-      · obtain ⟨hsub, hrest⟩ := ih ((r.site, r.citedKey) :: misp) rep mfr
+      · obtain ⟨hsub, hrest⟩ := ih ((r.site, r.citedKey) :: misp) rep rfr mfr
         refine ⟨fun x hx => hsub x (List.mem_cons_of_mem _ hx), ?_⟩
         intro r' hr'
         rcases List.mem_cons.mp hr' with rfl | hmem
         · exact Or.inr (Or.inl (hsub _ (List.mem_cons_self ..)))
         · exact hrest r' hmem
     · split
-      · obtain ⟨hsub, hrest⟩ := ih ((r.site, r.citedKey) :: misp) rep mfr
+      · obtain ⟨hsub, hrest⟩ := ih ((r.site, r.citedKey) :: misp) rep rfr mfr
         refine ⟨fun x hx => hsub x (List.mem_cons_of_mem _ hx), ?_⟩
         intro r' hr'
         rcases List.mem_cons.mp hr' with rfl | hmem
@@ -187,25 +204,27 @@ theorem takeAt_spec (i : Nat) (u : Unit) (rs : List Ref)
         exact Or.inl hr'
 
 theorem scanRefsGo_misp_subset (k : Nat) (us : List Unit) (rs : List Ref)
-    (misp rep : List (String × String)) (mfr : List (String × String × String)) :
-    ∀ x ∈ misp, x ∈ (scanRefsGo k us rs misp rep mfr).misplaced := by
-  induction us generalizing k rs misp rep mfr with
+    (misp rep : List (String × String))
+    (rfr mfr : List (String × String × String)) :
+    ∀ x ∈ misp, x ∈ (scanRefsGo k us rs misp rep rfr mfr).misplaced := by
+  induction us generalizing k rs misp rep rfr mfr with
   | nil =>
     intro x hx
     simp [scanRefsGo, List.mem_reverse.mpr hx]
   | cons u us ih =>
     simp only [scanRefsGo]
-    have hspec := takeAt_spec k u rs misp rep mfr
-    generalize hta : takeAt k u rs misp rep mfr = res at hspec ⊢
-    rcases res with ⟨rs', misp', rep', mfr'⟩
+    have hspec := takeAt_spec k u rs misp rep rfr mfr
+    generalize hta : takeAt k u rs misp rep rfr mfr = res at hspec ⊢
+    rcases res with ⟨rs', misp', rep', rfr', mfr'⟩
     intro x hx
-    exact ih (k + 1) rs' misp' rep' mfr' x (hspec.1 x hx)
+    exact ih (k + 1) rs' misp' rep' rfr' mfr' x (hspec.1 x hx)
 
 theorem scanRefsGo_resolved_sound (k : Nat) (us : List Unit) (rs : List Ref)
-    (misp rep : List (String × String)) (mfr : List (String × String × String)) :
-    ∀ r ∈ rs, (r.site, r.citedKey) ∉ (scanRefsGo k us rs misp rep mfr).misplaced →
+    (misp rep : List (String × String))
+    (rfr mfr : List (String × String × String)) :
+    ∀ r ∈ rs, (r.site, r.citedKey) ∉ (scanRefsGo k us rs misp rep rfr mfr).misplaced →
       ∃ idx u, r.pos = k + idx ∧ us[idx]? = some u ∧ u.key = r.citedKey := by
-  induction us generalizing k rs misp rep mfr with
+  induction us generalizing k rs misp rep rfr mfr with
   | nil =>
     intro r hr hnot
     exfalso
@@ -216,14 +235,14 @@ theorem scanRefsGo_resolved_sound (k : Nat) (us : List Unit) (rs : List Ref)
   | cons u us ih =>
     intro r hr hnot
     simp only [scanRefsGo] at hnot
-    have hspec := takeAt_spec k u rs misp rep mfr
-    generalize hta : takeAt k u rs misp rep mfr = res at hspec hnot
-    rcases res with ⟨rs', misp', rep', mfr'⟩
+    have hspec := takeAt_spec k u rs misp rep rfr mfr
+    generalize hta : takeAt k u rs misp rep rfr mfr = res at hspec hnot
+    rcases res with ⟨rs', misp', rep', rfr', mfr'⟩
     rcases hspec.2 r hr with hrem | hmisp | ⟨hpos, hkey⟩
-    · obtain ⟨idx, u', hpos', hget', hkey'⟩ := ih (k + 1) rs' misp' rep' mfr' r hrem hnot
+    · obtain ⟨idx, u', hpos', hget', hkey'⟩ := ih (k + 1) rs' misp' rep' rfr' mfr' r hrem hnot
       exact ⟨idx + 1, u', by omega, by simpa using hget', hkey'⟩
     · exfalso
-      exact hnot (scanRefsGo_misp_subset (k + 1) us rs' misp' rep' mfr' _ hmisp)
+      exact hnot (scanRefsGo_misp_subset (k + 1) us rs' misp' rep' rfr' mfr' _ hmisp)
     · exact ⟨0, u, by omega, rfl, hkey⟩
 
 /-- **Resolution Soundness**: any reference `r ∈ refs` not reported in `(scanRefs us refs).misplaced`
@@ -231,7 +250,7 @@ theorem scanRefsGo_resolved_sound (k : Nat) (us : List Unit) (rs : List Ref)
 theorem resolved_of_not_misplaced (us : List Unit) (refs : List Ref) (r : Ref)
     (hr : r ∈ refs) (hnot : (r.site, r.citedKey) ∉ (scanRefs us refs).misplaced) :
     ∃ u, us[r.pos]? = some u ∧ u.key = r.citedKey := by
-  obtain ⟨idx, u, hpos, hget, hkey⟩ := scanRefsGo_resolved_sound 0 us refs [] [] [] r hr hnot
+  obtain ⟨idx, u, hpos, hget, hkey⟩ := scanRefsGo_resolved_sound 0 us refs [] [] [] [] r hr hnot
   have : r.pos = idx := by omega
   subst this
   exact ⟨u, hget, hkey⟩

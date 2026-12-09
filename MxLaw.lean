@@ -1,6 +1,8 @@
 import MxLaw.Basic
 import MxLaw.Jornada2027
 import MxLaw.CffArt81_82
+import MxLaw.Art54Pluris
+import MxLaw.IsrTarifas
 import MxLaw.Gen.L_aguascalientes_codigo_civil
 import MxLaw.Gen.L_aguascalientes_codigo_de_procedimientos_civiles
 import MxLaw.Gen.L_aguascalientes_codigo_fiscal
