@@ -568,13 +568,13 @@ assert margin_seats * len(coalition) == 120
 # Corpus of Lean modules and edition notes
 # ---------------------------------------------------------------------------------------------
 
-FORMAL_MODULES = ["Jornada2027", "IsrTarifas", "Art54Pluris", "CffArt81_82"]
+FORMAL_MODULES = ["Jornada2027", "IsrTarifas", "ImssNomina2026", "Resico", "Art54Pluris", "CffArt81_82"]
 for module in FORMAL_MODULES:
     code = re.sub(r"`[^`\n]*`", "", (root / f"MxLaw/{module}.lean").read_text("utf8"))
     assert not re.search(r"\bsorry\b", code), module
 n_modules = len(list((root / "MxLaw").rglob("*.lean")))
-# one generated module per law, the shared Basic module and the four formal analyses
-assert n_modules == summary["laws"] + 1 + len(FORMAL_MODULES) == 592, n_modules
+# one generated module per law, the shared Basic module and the six formal analyses
+assert n_modules == summary["laws"] + 1 + len(FORMAL_MODULES) == 594, n_modules
 lean_version = re.fullmatch(r"leanprover/lean4:v(\d+\.\d+\.\d+)", (root / "lean-toolchain").read_text("utf8").strip()).group(1)
 assert lean_version == "4.36.0", lean_version
 

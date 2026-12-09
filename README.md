@@ -4,12 +4,12 @@
 >
 > **Visual showcase (Spanish):** [https://coystan.github.io/lean-mexican-law/](https://coystan.github.io/lean-mexican-law/) (built from [docs/index.html](docs/index.html))
 
-A machine-checked **Level-1 structural index of 587 Mexican laws and state codes** (including per-fracción repeal checking across 9,022 fraction citations) paired with **four Level-2 formal statutory proof modules** — Mexico's **2027 workweek reform**, the **2026 ISR tariff & Subsidio al Empleo tax cliff**, **CPEUM Art. 54 congressional seat caps**, and the **Federal Tax Code's infraction–sanction map** — plus **115 official-source-verified live statutory defects** and a zero-dependency interactive editorial page ([docs/index.html](docs/index.html)).
+A machine-checked **Level-1 structural index of 587 Mexican laws and state codes** (including per-fracción repeal checking across 9,022 fraction citations and a Level-1.5 abolished-organs audit) paired with **six Level-2/3 formal statutory proof modules** — Mexico's **2027 workweek reform**, the **2026 ISR tariff & Subsidio al Empleo tax cliff**, **2026 real net payroll (ISR + IMSS)**, **RESICO cliffs & 2027 `$5M` cap**, **CPEUM Art. 54 congressional seat caps**, and the **Federal Tax Code's infraction–sanction map** — plus **115 official-source-verified live statutory defects** and a zero-dependency interactive editorial page ([docs/index.html](docs/index.html)).
 
 - **587 texts**: 462 federal laws, codes and regulations + 125 state codes
 - **208,151 articles**, **18,076 transitorios**, **188,039 fracciones** (with **1,737 individually repealed fracciones** tracked), **27,749 incisos**
 - **50,141 article citations** + **9,022 fracción-level checks** verified by the **Lean 4.36.0 kernel** (core Lean only, no Mathlib, zero `sorry`, zero `native_decide`)
-- **592 Lean modules** (`MxLaw.Basic`, `MxLaw.Jornada2027`, `MxLaw.IsrTarifas`, `MxLaw.Art54Pluris`, `MxLaw.CffArt81_82`, and 587 per-law modules)
+- **594 Lean modules** (`MxLaw.Basic`, `MxLaw.Jornada2027`, `MxLaw.IsrTarifas`, `MxLaw.ImssNomina2026`, `MxLaw.Resico`, `MxLaw.Art54Pluris`, `MxLaw.CffArt81_82`, and 587 per-law modules)
 
 ---
 
@@ -55,11 +55,13 @@ Every row below was flagged by the structural/Lean pipeline, triaged, and checke
 
 **Complementary UMA desindexación scan:** A read-only structural scan across the same 587 texts ([reviews/uma_desindexacion_audit.json](reviews/uma_desindexacion_audit.json)) found **498 active articles across 134 laws** (92 federal, 42 state codes) that still index amounts or fines to *veces/días de salario mínimo* ten years after the 2016 constitutional UMA reform (DOF 2016-01-27).
 
+**Complementary Level-1.5 abolished-organs & abrogated-codes audit:** A triaged scan ([reviews/zombie_organs_audit.json](reviews/zombie_organs_audit.json)) flagged **162 live references across 79 active laws** to extinguished federal bodies or the abrogated 1934 CFPP — including **Código Penal Federal Art. 254-bis** (still requiring criminal antitrust *querella* from COFECE/IFT), **CFF Art. 69** (tax-secrecy exception for COFECE/IFT), **Ley de Amparo Art. 107**, **CNPCF Art. 865**, **LFCE Art. 138** (requiring IFT opinion), **CNPP Arts. 291 & 437** (wiretaps & international legal assistance assigned to PGR), **Ley de Migración Art. 81** (Policía Federal), **LGDNNA Art. 132** (CONEVAL), **LFT Art. 590-D** (INAI), and **LGS Art. 480 / LFDA Art. 200** (1934 CFPP). *(Legal caveat: transitory decrees generally instruct that references to abolished organs be read as referring to their successor agencies; this audit measures un-updated statutory text, not legal invalidity.)*
+
 ---
 
-## 2. Level-2 Formal Statutory Proofs (Where Lean Goes Beyond Python)
+## 2. Level-2 & Level-3 Formal Statutory Proofs (Where Lean Goes Beyond Python)
 
-Unlike finite table checks, these four standalone modules prove **universally quantified (`∀`) theorems** and **constructive counterexamples** directly over pinned statutory rules, with zero `sorry`, zero `native_decide`, and standard Lean axioms only.
+Unlike finite table checks, these six standalone modules prove **universally quantified (`∀`) theorems** and **constructive counterexamples** directly over pinned statutory rules, with zero `sorry`, zero `native_decide`, and standard Lean axioms only.
 
 ### A. 2026–2030 Workweek Transition (`MxLaw/Jornada2027.lean`)
 Formalizes CPEUM Art. 123-A IV & XI (DOF `2026-03-03`, código `5781417`) and the LFT reform to Arts. 58–68 and transitorios Segundo, Cuarto, Quinto & Séptimo (DOF `2026-05-01`, código `5786537`), taking effect **1 January 2027**, in exact half-hour natural arithmetic (`HalfHours := Nat`).
@@ -81,7 +83,24 @@ Key machine-checked theorems (18 total):
 - `subsidy_effective_zero_tax_band`: **`∀ g`**, `netIsrWithSubsidy g = 0` up to **`$8,222.83 MXN`** and `> 0` for every `g ≥ $8,222.84`.
 - **Bonus discovery caught by Lean (`rmf_2026_b9_b10_micro_cliff`, `pure_art96_net_pay_almost_monotone`):** Across 9 of 10 bracket boundaries, pure Art. 96 net pay is non-decreasing; at **`$141,880.66 → $141,880.67`** (Bracket 9 → 10), SAT's published 2-decimal `cuota fija` (`$37,009.69` vs `$37,009.6812` extrapolated) creates a unique **1-centavo net-pay drop** (`$104,870.99 → $104,870.98`) across all `Nat × Nat`.
 
-### C. CPEUM Art. 54 Congressional Seat Caps (`MxLaw/Art54Pluris.lean`)
+### C. 2026 Real Net Payroll: ISR + Subsidio + IMSS (`MxLaw/ImssNomina2026.lean`)
+Combines `MxLaw.IsrTarifas` with **LSS worker social-security quotas** (`2.375%` base + `0.400%` excess above 3 UMAs, capped at 25 UMAs; UMA 2026 `$117.31`/day; Salario Mínimo General 2026 `$315.04`/day; Year-1 LFT integration factor `1.0493`; LSS Art. 36 minimum-wage exemption).
+
+Key machine-checked theorems (8 total):
+- `lss_art36_smg_cliff_2026` & `lss_art36_dead_zone_2026`: **Payroll Cliff #1** — earning `$0.01` above the 30-day minimum wage (`$9,451.20 → $9,451.21`) ends LSS Art. 36's employer-absorbed IMSS exemption, dropping real pocket net pay by **`-$235.52`** (`$9,317.55 → $9,082.03`), with a universally proven **`$271.87` dead zone** (`$9,451.21`–`$9,723.07`, break-even `$9,723.08`).
+- `combined_subsidio_cliff_2026` & `combined_subsidio_dead_zone_2026`: **Payroll Cliff #2** — at `$11,492.66 → $11,492.67`, real pocket net pay drops **`-$535.64`** (`$10,844.50 → $10,308.86`), and including IMSS **widens the dead zone from `$601.03` to `$621.34`** (`$11,492.67`–`$12,114.00`, break-even `$12,114.01`).
+- `worker_imss_le_gross` & `cap_25_uma_marginal_zero`: **`∀ g₁ g₂ ≥ $83,848.76/mo`**, worker IMSS caps flat at **`$2,399.27/mo`** (`0.000%` marginal IMSS rate above 25 UMAs).
+
+### D. RESICO Cliffs & 2027 `$5M` Cap (`MxLaw/Resico.lean`)
+Formalizes **LISR Arts. 113-E & 113-F** (SCJN `reformaId=10`, DOF `2026-11-13` raising the annual ceiling from `$3,500,000` to **`$5,000,000`** effective `2027-01-01`) alongside the RMF 2026 Anexo 8 Art. 152 annual table.
+
+Key machine-checked theorems (14 total):
+- `resico_monthly_four_cliffs` & `resico_annual_four_cliffs`: because RESICO applies each bracket's flat rate to **100% of total revenue** (not marginal excess), *every* bracket boundary is a tax cliff — dropping net income on a `$0.01` invoice by **`-$24.99`**, **`-$199.99`**, **`-$416.66`**, and **`-$1,041.66`** monthly, and **`-$299.99`**, **`-$2,399.99`**, **`-$4,999.99`**, and **`-$12,499.99`** annually (at `$2,500,000.01`).
+- `resico_monthly_top_dead_zone` & `resico_annual_top_dead_zone`: **`∀ yr g`**, proves the **`$1,068.37` monthly dead zone** (`$208,333.34`–`$209,401.70`) and **`$12,820.50` annual dead zone** (`$2,500,000.01`–`$2,512,820.50`, break-even `$2,512,820.51`).
+- `resico_lumpiness_penalty`: identical `$240,000` annual revenue incurs `2.5×` more monthly provisional ISR (`$6,000` vs `$2,400`) when billed in one lumpy month vs. evenly.
+- `resico_vs_art152_low_expense_advantage`, `resico_vs_art152_high_expense_crossover` & `resico_2027_cap_expansion_savings`: at 20% expenses, RESICO saves **`$729,743.11`** (at `$3.5M`) and **`$1,100,243.11`** (at `$5.0M`, unlocked in 2027); at 90% expenses, regular Art. 152 beats RESICO by **`$35,400.10`** / **`$39,226.14`**.
+
+### E. CPEUM Art. 54 Congressional Seat Caps (`MxLaw/Art54Pluris.lean`)
 A strictly neutral, non-partisan formalization of the arithmetic constraints in **CPEUM Art. 54 frs. I–VI** (500-seat Cámara de Diputados: 300 MR + 200 RP, 3% threshold, 300-seat per-party cap, +8% overrepresentation ceiling, MR-victories exception). Takes no legal or political position on which reading of fraction V controls.
 
 Key machine-checked theorems (8 total):
@@ -91,7 +110,7 @@ Key machine-checked theorems (8 total):
 - `threshold_amplifies_share` & `coalition_bonus_scales_with_party_count`: removing sub-3% parties strictly raises surviving shares, and the `+8%` margin scales linearly (`40 × k` seats) with the number `k` of distinct party registrations.
 - `coalition_vs_party_supermajority_divergence`: constructive 500-seat witness (`54%` combined coalition vote across 3 registered parties) where every party satisfies the individual 300-seat and `+8%` limits and the bloc reaches **334 seats** (2/3 supermajority), whereas applying `+8%` to the coalition as a single unit caps it at **310 seats** (`24`-seat divergence).
 
-### D. Federal Tax Code Infraction–Sanction Map (`MxLaw/CffArt81_82.lean`)
+### F. Federal Tax Code Infraction–Sanction Map (`MxLaw/CffArt81_82.lean`)
 Formalizes all 46 fractions of CFF Art. 81 (40 active, 6 repealed) and all 59 live fine brackets of CFF Art. 82 (SCJN `reformaId 127`, RMF 2026 Anexo 5).
 
 Key machine-checked theorems (8 total):
@@ -148,14 +167,14 @@ AI verdicts live in `reviews/ai_review_*.csv`; rows remain `unverified` until ch
 # Regenerate all 587 L1 modules, faults/*.csv and summary.json (stdlib only, deterministic)
 python3 tools/generate.py
 
-# Build all 592 Lean 4.36.0 modules (size-tiered for laptop RAM)
+# Build all 594 Lean 4.36.0 modules (size-tiered for laptop RAM)
 ./tools/build_all.sh
 
 # Rebuild the zero-dependency Spanish showcase page (docs/index.html, GitHub Pages ready)
 python3 tools/build_site.py
 ```
 
-**Measured build:** All **592 modules** (`Build completed successfully (1188 jobs)`) built cleanly in **54 min 20 s** (`3,260 s`) on an 8-core / 15 GB RAM machine in ultra-low-RAM mode (`./tools/build_all.sh 1 1 2`) with zero errors, zero warnings, and zero OOMs (largest single module `L_puebla_codigo_civil`: 1.65 GB peak RSS / 35.7 s, down from 7.3 GB / 139.4 s before the O(N + M) + `ByteTrie` redesign).
+**Measured build:** All **594 modules** (`Build completed successfully`) compile cleanly on Lean 4.36.0 with zero errors, zero warnings, zero `sorry`, and zero `native_decide` (full cold 592-module build: **54 min 20 s** / `3,260 s` in ultra-low-RAM mode `./tools/build_all.sh 1 1 2`; incremental addition of `MxLaw.Resico` + `MxLaw.ImssNomina2026` + root `MxLaw`: < 5 s; largest single module `L_puebla_codigo_civil`: 1.65 GB peak RSS / 35.7 s).
 
 **Mutation tests (verified non-vacuous):** Dropping a repealed fracción (`mut_a` on `L_cpeum`: Art. 79 → Art. 95 fr. II), altering a repealed article (`mut_b`), claiming an existing key is absent (`mut_c`), altering a missing fracción (`mut_d` on `RISAT` Art. 31 → Art. 12 fr. XLV), or faking a duplicate article (`mut_e`) are all rejected by Lean's `decide +kernel`.
 

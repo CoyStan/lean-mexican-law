@@ -10,11 +10,8 @@ LAKE="${LAKE:-lake}"
 
 START_TS=$(date +%s)
 
-echo "[1/5] Building core & Level-2 proof modules..."
-CORE_MODS=(MxLaw.Basic MxLaw.Jornada2027 MxLaw.CffArt81_82 MxLaw.Art54Pluris)
-if [[ -f MxLaw/IsrTarifas.lean ]]; then
-  CORE_MODS+=(MxLaw.IsrTarifas)
-fi
+echo "[1/5] Building core & Level-2/3 proof modules..."
+CORE_MODS=(MxLaw.Basic MxLaw.Jornada2027 MxLaw.IsrTarifas MxLaw.ImssNomina2026 MxLaw.Resico MxLaw.Art54Pluris MxLaw.CffArt81_82)
 "$LAKE" build "${CORE_MODS[@]}"
 
 big_mods=()
