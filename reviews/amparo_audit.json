@@ -1,0 +1,160 @@
+{
+  "audit_date": "2026-12-09",
+  "base_commit": "a0ff5837f796c6f241fb40e164b31f0f5b206db9",
+  "law_id": "lamp",
+  "articles_total": 272,
+  "chars_total": 238554,
+  "deadlines_and_thresholds_extracted": 113,
+  "pass1_candidates_total": 32,
+  "verified_findings_total": 8,
+  "verified_findings_by_group": {
+    "broken_or_misnumbered": 3,
+    "logical_or_procedural": 2,
+    "residual_abolished": 3
+  },
+  "findings": [
+    {
+      "id": "lamp_art126_vs_127_extradicion",
+      "group": "logical_or_procedural",
+      "severity": "high",
+      "articles": [
+        "article:126",
+        "article:127"
+      ],
+      "title_es": "Antinomia directa en extradición: suspensión de plano (art. 126) frente a incidente de suspensión (art. 127 fr. I)",
+      "summary_es": "El artículo 126 ordena conceder la suspensión de oficio y de plano en el auto de admisión tratándose de extradición; el artículo inmediato siguiente (127 fr. I) ordena abrir un incidente de suspensión bajo las reglas a instancia de parte para el mismo supuesto de extradición.",
+      "quotes": [
+        {
+          "article_id": "article:126",
+          "quote": "La suspensión se concederá de oficio y de plano cuando se trate de actos que importen peligro de privación de la vida, ataques a la libertad personal fuera de procedimiento, incomunicación, deportación o expulsión, proscripción o destierro, extradición"
+        },
+        {
+          "article_id": "article:127",
+          "quote": "El incidente de suspensión se abrirá de oficio y se sujetará en lo conducente al trámite previsto para la suspensión a instancia de parte, en los siguientes casos:\nI. Extradición; y"
+        }
+      ]
+    },
+    {
+      "id": "lamp_art158_wrong_title",
+      "group": "broken_or_misnumbered",
+      "severity": "high",
+      "articles": [
+        "article:158"
+      ],
+      "title_es": "Remisión al Título equivocado para cumplir la suspensión (art. 158 -> Título Quinto en lugar del Título Tercero)",
+      "summary_es": "El artículo 158 remite la ejecución y cumplimiento del auto de suspensión al Título Quinto (multas, responsabilidades y delitos, arts. 236–271) en lugar del Título Tercero (Cumplimiento y Ejecución, arts. 192–214, donde se regula el incidente de cumplimiento de la suspensión).",
+      "quotes": [
+        {
+          "article_id": "article:158",
+          "quote": "Para la ejecución y cumplimiento del auto de suspensión se observarán las disposiciones relativas al Título Quinto de esta Ley."
+        }
+      ]
+    },
+    {
+      "id": "lamp_art88_wrong_paragraph",
+      "group": "broken_or_misnumbered",
+      "severity": "high",
+      "articles": [
+        "article:88"
+      ],
+      "title_es": "Cita desfasada al párrafo primero en lugar del párrafo segundo (art. 88 párr. 4)",
+      "summary_es": "El cuarto párrafo del artículo 88 sanciona omitir «la transcripción a que se refiere el párrafo primero», pero el deber de transcribir la parte constitucional de la sentencia está en el párrafo segundo (el párrafo primero solo ordena interponer la revisión por escrito con agravios).",
+      "quotes": [
+        {
+          "article_id": "article:88",
+          "quote": "Cuando no se haga la transcripción a que se refiere el párrafo primero o no se exhiban las copias a que se refiere el párrafo anterior"
+        }
+      ]
+    },
+    {
+      "id": "lamp_art254_unitless_fine",
+      "group": "logical_or_procedural",
+      "severity": "high",
+      "articles": [
+        "article:254"
+      ],
+      "title_es": "Multa sin unidad («cincuenta a quinientos días») junto a UMAs en el mismo artículo (art. 254)",
+      "summary_es": "Tras actualizar las multas de los artículos 240–256 a UMAs, el primer supuesto del artículo 254 quedó como «multa de cincuenta a quinientos días» sin especificar unidad ni equivalencia, justo antes de imponer «230 a 2,295 Unidades de Medida y Actualización» en la misma oración.",
+      "quotes": [
+        {
+          "article_id": "article:254",
+          "quote": "se le impondrá multa de cincuenta a quinientos días; si a pesar de la solicitud del órgano jurisdiccional de amparo no los remite, o los remite incompletos o ilegibles, se le impondrá multa de doscientos treinta a dos mil doscientos noventa y cinco Unidades de Medida y Actualización."
+        }
+      ]
+    },
+    {
+      "id": "lamp_art129_xii_cpeum22_para_shift",
+      "group": "broken_or_misnumbered",
+      "severity": "medium",
+      "articles": [
+        "article:129"
+      ],
+      "title_es": "Cita desfasada al párrafo segundo del art. 22 constitucional para extinción de dominio (art. 129 fr. XII)",
+      "summary_es": "La fracción XII ubica el procedimiento de extinción de dominio en «el párrafo segundo del artículo 22» de la Constitución; desde la reforma constitucional de marzo de 2019, el párrafo segundo regula el decomiso penal y la extinción de dominio pasó al párrafo tercero y siguientes.",
+      "quotes": [
+        {
+          "article_id": "article:129",
+          "quote": "el procedimiento de extinción de dominio previsto en el párrafo segundo del artículo 22 de la Constitución Política de los Estados Unidos Mexicanos."
+        }
+      ]
+    },
+    {
+      "id": "lamp_art107_ix_cofece_ift",
+      "group": "residual_abolished",
+      "severity": "high",
+      "articles": [
+        "article:107"
+      ],
+      "title_es": "Amparo indirecto contra los extintos COFECE e IFT (art. 107 fr. IX)",
+      "summary_es": "La fracción IX del artículo 107 conserva la procedencia específica del amparo indirecto contra normas, actos u omisiones de la Comisión Federal de Competencia Económica y del Instituto Federal de Telecomunicaciones, órganos extinguidos por la reforma constitucional de diciembre de 2024.",
+      "quotes": [
+        {
+          "article_id": "article:107",
+          "quote": "Contra normas generales, actos u omisiones de la Comisión Federal de Competencia Económica y del Instituto Federal de Telecomunicaciones."
+        }
+      ]
+    },
+    {
+      "id": "lamp_estatuto_df_107_232",
+      "group": "residual_abolished",
+      "severity": "high",
+      "articles": [
+        "article:107",
+        "article:232"
+      ],
+      "title_es": "«Estatuto de Gobierno del Distrito Federal» en dos artículos vigentes (arts. 107 fr. I c y 232)",
+      "summary_es": "Tanto la definición de normas generales (art. 107 fr. I c, justo encima de «Ciudad de México» en el inciso d) como el cómputo de 90 días de la declaratoria general de inconstitucionalidad (art. 232) siguen citando el Estatuto de Gobierno del Distrito Federal, sustituido en 2018 por la Constitución de la Ciudad de México.",
+      "quotes": [
+        {
+          "article_id": "article:107",
+          "quote": "c) Las constituciones de los Estados y el Estatuto de Gobierno del Distrito Federal;"
+        },
+        {
+          "article_id": "article:232",
+          "quote": "en la Constitución Federal, en el Estatuto de Gobierno del Distrito Federal, o en la Constitución Local"
+        }
+      ]
+    },
+    {
+      "id": "lamp_art263_juntas_and_232_plural",
+      "group": "residual_abolished",
+      "severity": "medium",
+      "articles": [
+        "article:263",
+        "article:232"
+      ],
+      "title_es": "Vestigios de reformas pasadas: «las juntas» laborales en delitos (art. 263) y verbos plurales tras suprimir Salas SCJN (art. 232)",
+      "summary_es": "El artículo 263 mantiene a las personas titulares de «las juntas» (extintas Juntas de Conciliación y Arbitraje) en el catálogo de responsabilidad penal sin nombrar a los Tribunales Laborales; y tras eliminar las Salas de la SCJN en marzo de 2025, el art. 232 conserva verbos en plural («Cuando el Pleno ... establezcan ... determinen»).",
+      "quotes": [
+        {
+          "article_id": "article:263",
+          "quote": "las personas titulares de las presidencias de las juntas y de los tribunales de conciliación y arbitraje"
+        },
+        {
+          "article_id": "article:232",
+          "quote": "Cuando el Pleno de la Suprema Corte de Justicia de la Nación, en los juicios de amparo indirecto en revisión, establezcan jurisprudencia en la que determinen"
+        }
+      ]
+    }
+  ]
+}

@@ -11,6 +11,8 @@ import MxLaw.ErrorDeSaltoScjn
 import MxLaw.JurisprudenciaLaboral
 import MxLaw.BillLinter
 import MxLaw.CpeumAuditoria
+import MxLaw.PensionesLss2030
+import MxLaw.AmparoAuditoria
 import MxLaw.Gen.L_aguascalientes_codigo_civil
 import MxLaw.Gen.L_aguascalientes_codigo_de_procedimientos_civiles
 import MxLaw.Gen.L_aguascalientes_codigo_fiscal

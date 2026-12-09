@@ -2,9 +2,9 @@
 # confirmed findings and formal proofs from Mexican Law in Lean 4. Stdlib only, zero mock data.
 # Every number on the page comes from summary.json, data/laws.csv, reviews/official_verifications.json,
 # reviews/zombie_organs_audit.json, reviews/level0_dof_audit.json, reviews/cpeum_audit.json,
-# reviews/cpeum_rules.jsonl or the twelve formal Lean modules (eight statutory analyses, two of SCJN
-# jurisprudence, the bill linter and the audit of the Constitution); a changed field or count crashes
-# the build instead of drifting.
+# reviews/cpeum_rules.jsonl, reviews/amparo_audit.json or the fourteen formal Lean modules (nine statutory
+# analyses, two of SCJN jurisprudence, the bill linter and the audits of the Constitution and of the
+# Ley de Amparo); a changed field or count crashes the build instead of drifting.
 import csv
 import datetime
 import html
@@ -2486,24 +2486,480 @@ assert all(c["proved"] for c in cpeum_cards if c["group"] == "logic")
 CPEUM_DEFAULT = "all"
 
 # ---------------------------------------------------------------------------------------------
+# Hallazgo 9: employer quotas for cesantía en edad avanzada y vejez (LSS art. 168, 2023-2030 ramp) and
+# the cap on personal deductions (LISR art. 151). MxLaw/PensionesLss2030.lean holds the inputs, the
+# tariff and six theorems; the functions below repeat its definitions, and every amount on the page
+# must appear in a theorem statement.
+# ---------------------------------------------------------------------------------------------
+
+REPO_URL = "https://github.com/CoyStan/lean-mexican-law"
+pen_src = (root / "MxLaw/PensionesLss2030.lean").read_text("utf8")
+
+
+def pen_nat(name):
+    return int(re.search(rf"^def {name} : (?:Centavos|Nat) := (\d+)\b", pen_src, re.M).group(1))
+
+
+PEN_THEOREMS = [
+    "lss168_dead_bands_general_2026", "lss168_dead_bands_zlfn_2026", "lss168_smg_employer_cliff_2026_and_2030",
+    "lss168_4_uma_cliff_2026_and_2030", "lss168_rates_strictly_increasing_across_bands",
+    "lisr151_deduction_cap_crossover_and_erosion",
+]
+assert re.findall(r"^theorem (\w+)", pen_src, re.M) == PEN_THEOREMS
+assert not re.findall(r"^import ", pen_src, re.M)
+pen_uma, pen_uma_year, pen_smg, pen_smg_zlfn, pen_factor = (
+    pen_nat(n) for n in ("umaDaily2026", "umaAnnual2026", "smgGeneral2026", "smgZlfn2026", "factorYr1"))
+# the same official inputs as the IMSS and aguinaldo modules
+assert (pen_uma, pen_smg, pen_smg_zlfn, pen_factor) == (uma, smg, smg_zlfn, integration_bps) == (11731, 31504, 44087, 10493)
+assert pen_uma_year == 4279464
+for body in (
+    "def umaMultiple (multPct : Nat) : Centavos := (umaDaily2026 * multPct) / 100",
+    "def employerCeav30 (yr : CeavYear) (isExactMinWage : Bool) (sbcDaily : Centavos) : Centavos :=\n"
+    "  (30 * sbcDaily * bandRate100k yr (ceavBand isExactMinWage sbcDaily)) / 100000",
+    "def integratedSbc (dailyWage : Centavos) : Centavos :=\n  (dailyWage * factorYr1) / 10000",
+    "def sbcGen0 : Centavos := integratedSbc smgGeneral2026",
+    "def sbcGen1 : Centavos := integratedSbc (smgGeneral2026 + 1)",
+    "def sbcZlfn0 : Centavos := integratedSbc smgZlfn2026",
+    "def sbcZlfn1 : Centavos := integratedSbc (smgZlfn2026 + 1)",
+    "def lisr151UmaCap : Centavos := 5 * umaAnnual2026",
+    "def lisr151Smg365Cap : Centavos := 5 * 365 * smgGeneral2026",
+    "def lisr151MaxDeduction (annualIncome : Centavos) : Centavos :=\n  min lisr151UmaCap ((15 * annualIncome) / 100)",
+    "  if isExactMinWage then 0\n  else if sbcDaily ≤ umaMultiple 150 then 1",
+    "  else if sbcDaily ≤ umaMultiple 400 then 6\n  else 7",
+):
+    assert body in pen_src, body
+assert "DOF `2020-12-16`" in pen_src
+PEN_REFORM_DATE = spanish_date("2020-12-16")
+
+# rates per 100,000 of the eight rows of art. 168, fr. II, a), for 2026 and 2030
+pen_rate_rows = re.findall(r"^  \| \.y2026, (\d|_) => (\d+)\s+\| \.y2030, (\d|_) => (\d+)\s+-- (.+)$", pen_src, re.M)
+assert [(a, c) for a, _, c, _, _ in pen_rate_rows] == [(str(i), str(i)) for i in range(7)] + [("_", "_")]
+assert [row[4] for row in pen_rate_rows] == [
+    "1.00 SM", "1.01 SM a 1.50 UMA", "1.51 a 2.00 UMA", "2.01 a 2.50 UMA", "2.51 a 3.00 UMA", "3.01 a 3.50 UMA",
+    "3.51 a 4.00 UMA", "4.01 UMA en adelante"]
+PEN_YEARS = [2026, 2030]
+PEN_RATES = {2026: [int(row[1]) for row in pen_rate_rows], 2030: [int(row[3]) for row in pen_rate_rows]}
+assert PEN_RATES == {
+    2026: [3150, 3676, 4851, 5556, 6026, 6361, 6613, 7513],
+    2030: [3150, 4202, 6552, 7962, 8902, 9573, 10077, 11875],
+}
+PEN_BAND_NAMES = [
+    "Salario mínimo", "1.01 SM–1.50 UMA", "1.51–2.00 UMA", "2.01–2.50 UMA", "2.51–3.00 UMA", "3.01–3.50 UMA",
+    "3.51–4.00 UMA", "4.01+ UMA"]
+# theorem 5, recomputed: rates rise with the band, and with the year in every band but the first
+for year in PEN_YEARS:
+    assert all(a < b for a, b in zip(PEN_RATES[year], PEN_RATES[year][1:])), year
+assert PEN_RATES[2026][0] == PEN_RATES[2030][0] and all(a < b for a, b in zip(PEN_RATES[2026][1:], PEN_RATES[2030][1:]))
+
+pen_steps = [(int(m), int(b)) for m, b in re.findall(r"sbcDaily ≤ umaMultiple (\d+) then (\d+)", pen_src)]
+assert pen_steps == [(150, 1), (200, 2), (250, 3), (300, 4), (350, 5), (400, 6)]
+PEN_MULTIPLES = [m for m, _ in pen_steps]
+PEN_BOUNDS = [pen_uma * m // 100 for m in PEN_MULTIPLES]
+assert PEN_BOUNDS == [17596, 23462, 29327, 35193, 41058, 46924]
+
+
+def ceav_band(exact_min_wage, sbc):
+    if exact_min_wage:
+        return 0
+    for band, bound in enumerate(PEN_BOUNDS, start=1):
+        if sbc <= bound:
+            return band
+    return 7
+
+
+def employer_ceav30(year, exact_min_wage, sbc):
+    return 30 * sbc * PEN_RATES[year][ceav_band(exact_min_wage, sbc)] // 100000
+
+
+def integrated_sbc(daily_wage):
+    return daily_wage * pen_factor // 10000
+
+
+def rate_pct(per_100k):
+    return f"{per_100k // 1000}.{per_100k % 1000:03d}%"
+
+
+def times_ratio(a, b):
+    hundredths = (100 * a + b // 2) // b
+    return f"{hundredths // 100}.{hundredths % 100:02d}"
+
+
+def uma_label(multiple):
+    return f"{multiple // 100}.{multiple % 100:02d} UMA"
+
+
+# zone: (name on the switch, name in a sentence, daily minimum wage, suffix of the Lean names)
+PEN_ZONES = {
+    "general": ("Zona General", "zona general", "general", pen_smg, "smgGeneral2026", "Gen"),
+    "zlfn": ("Frontera ZLFN", "frontera norte", "de la frontera norte", pen_smg_zlfn, "smgZlfn2026", "Zlfn"),
+}
+pen_zone = {}
+for key, (switch, place, wage_name, wage, lean_wage, lean_sbc) in PEN_ZONES.items():
+    sbc0, sbc1 = integrated_sbc(wage), integrated_sbc(wage + 1)
+    land = ceav_band(False, sbc1)
+    # theorems 1 and 2: from the minimum wage up, no salary lands below this band
+    floor_band = ceav_band(False, wage)
+    assert has_statement(pen_src, f"∀ sbc : Nat, {lean_wage} ≤ sbc → {floor_band} ≤ ceavBand false sbc"), key
+    assert all(ceav_band(False, s) >= floor_band for s in range(wage, PEN_BOUNDS[-1] + 2)), key
+    dead = list(range(1, floor_band))
+    top_dead = PEN_MULTIPLES[floor_band - 2]
+    assert PEN_BOUNDS[floor_band - 2] < wage <= PEN_BOUNDS[floor_band - 1], key
+    assert has_statement(pen_src, f"sbc{lean_sbc}0 = {sbc0} ∧ sbc{lean_sbc}1 = {sbc1} ∧ ceavBand false sbc{lean_sbc}1 = {land}"), key
+    assert sbc1 == sbc0 + 1 and land >= floor_band, key
+    cost0, cost1, jump = {}, {}, {}
+    for year in PEN_YEARS:
+        cost0[year] = employer_ceav30(year, True, sbc0)
+        cost1[year] = employer_ceav30(year, False, sbc1)
+        jump[year] = cost1[year] - cost0[year]
+        for statement in (
+            f"employerCeav30 .y{year} true sbc{lean_sbc}0 = {cost0[year]}",
+            f"employerCeav30 .y{year} false sbc{lean_sbc}1 = {cost1[year]}",
+            f"employerCeav30 .y{year} false sbc{lean_sbc}1 - employerCeav30 .y{year} true sbc{lean_sbc}0 = {jump[year]}",
+        ):
+            assert has_statement(pen_src, statement), statement
+    pen_zone[key] = {
+        "switch": switch, "place": place, "wage_name": wage_name, "wage": wage, "wage_101": wage * 101 // 100,
+        "sbc0": sbc0, "sbc1": sbc1, "land": land, "dead": dead, "top_dead": top_dead,
+        "cost0": cost0, "cost1": cost1, "jump": jump,
+    }
+pz_g, pz_z = pen_zone["general"], pen_zone["zlfn"]
+assert (pz_g["sbc0"], pz_g["land"], pz_g["dead"], pz_g["top_dead"]) == (33057, 4, [1, 2, 3], 250)
+assert (pz_z["sbc0"], pz_z["land"], pz_z["dead"], pz_z["top_dead"]) == (46260, 6, [1, 2, 3, 4, 5], 350)
+assert [money(v) for v in (pz_g["cost0"][2026], pz_g["cost1"][2026], pz_g["jump"][2026], pz_g["cost1"][2030], pz_g["jump"][2030])] == [
+    "$312.38", "$597.62", "$285.24", "$882.84", "$570.46"]
+assert [money(v) for v in (pz_z["cost0"][2026], pz_z["cost1"][2026], pz_z["jump"][2026], pz_z["cost1"][2030], pz_z["jump"][2030])] == [
+    "$437.15", "$917.77", "$480.62", "$1,398.51", "$961.36"]
+assert pz_g["cost0"][2026] == pz_g["cost0"][2030] and pz_z["cost0"][2026] == pz_z["cost0"][2030]
+assert [times_ratio(z["cost1"][2030], z["cost0"][2030]) for z in (pz_g, pz_z)] == ["2.83", "3.20"]
+# row 2 runs from 1.01 minimum wages down to 1.50 UMA: an empty interval in both zones
+assert "umaMultiple 150 < (smgGeneral2026 * 101) / 100 ∧" in pen_src
+assert "(∀ sbc : Nat, ¬ ((smgGeneral2026 * 101) / 100 ≤ sbc ∧ sbc ≤ umaMultiple 150)) ∧" in pen_src
+assert all(PEN_BOUNDS[0] < z["wage_101"] for z in pen_zone.values())
+assert [money(v) for v in (pz_g["wage_101"], PEN_BOUNDS[0], PEN_BOUNDS[2], PEN_BOUNDS[4])] == ["$318.19", "$175.96", "$293.27", "$410.58"]
+
+# theorem 4: one centavo above 4.00 UMA, in either zone
+pen_4uma = PEN_BOUNDS[-1]
+assert has_statement(pen_src, f"umaMultiple 400 = {pen_4uma} ∧ ceavBand false {pen_4uma} = 6 ∧ ceavBand false {pen_4uma + 1} = 7")
+pen_uma_cliff = {}
+for year in PEN_YEARS:
+    below, above = employer_ceav30(year, False, pen_4uma), employer_ceav30(year, False, pen_4uma + 1)
+    for statement in (
+        f"employerCeav30 .y{year} false {pen_4uma} = {below}",
+        f"employerCeav30 .y{year} false {pen_4uma + 1} = {above}",
+        f"employerCeav30 .y{year} false {pen_4uma + 1} - employerCeav30 .y{year} false {pen_4uma} = {above - below}",
+    ):
+        assert has_statement(pen_src, statement), statement
+    pen_uma_cliff[year] = {"below": below, "above": above, "jump": above - below}
+assert [money(pen_uma_cliff[y]["jump"]) for y in PEN_YEARS] == ["$126.72", "$253.15"]
+
+# theorem 6: the cap of LISR art. 151, last paragraph
+lisr_cap, lisr_smg_cap, lisr_cross = 5 * pen_uma_year, 5 * 365 * pen_smg, pen_nat("lisr151CrossoverIncome")
+lisr_erosion = lisr_smg_cap - lisr_cap
+for statement in (
+    f"lisr151UmaCap = {lisr_cap}", f"lisr151Smg365Cap = {lisr_smg_cap}", f"lisr151Smg365Cap - lisr151UmaCap = {lisr_erosion}",
+):
+    assert has_statement(pen_src, statement), statement
+assert "(∀ y : Centavos, y ≤ lisr151CrossoverIncome → lisr151MaxDeduction y = (15 * y) / 100) ∧" in pen_src
+assert "(∀ y : Centavos, lisr151CrossoverIncome ≤ y → lisr151MaxDeduction y = lisr151UmaCap) := by" in pen_src
+assert 15 * lisr_cross == 100 * lisr_cap and lisr_cross % 12 == 0
+assert [money(v) for v in (lisr_cap, lisr_smg_cap, lisr_erosion, lisr_cross, lisr_cross // 12)] == [
+    "$213,973.20", "$574,948.00", "$360,974.80", "$1,426,488.00", "$118,874.00"]
+
+
+def lisr_max_deduction(income):
+    return min(lisr_cap, 15 * income // 100)
+
+
+def lisr_max_with_smg(income):
+    # the same rule with the cap of five yearly minimum wages that Lean states as lisr151Smg365Cap
+    return min(lisr_smg_cap, 15 * income // 100)
+
+
+# chart windows, in centavos: daily salary base against the 30-day quota, yearly income against the cap
+PEN_X0, PEN_X1, PEN_Y1, PEN_YSTEP = 12000, 52000, 220000, 50000
+assert PEN_X0 < PEN_BOUNDS[0] and PEN_BOUNDS[-1] < PEN_X1
+assert max(30 * PEN_X1 * PEN_RATES[y][7] // 100000 for y in PEN_YEARS) < PEN_Y1
+LISR_X0, LISR_X1, LISR_XSTEP, LISR_Y1, LISR_YSTEP = 20000000, 220000000, 40000000, 60000000, 10000000
+assert LISR_X0 < lisr_cross < LISR_X1 and lisr_cap < lisr_smg_cap < LISR_Y1 and 15 * LISR_X1 // 100 < lisr_smg_cap
+LISR_PICKS = [(60000000, "$600k"), (100000000, "$1,000k"), (lisr_cross, "$1,426,488"), (200000000, "$2,000k")]
+assert all(LISR_X0 <= income <= LISR_X1 and income % 100 == 0 for income, _ in LISR_PICKS)
+assert [pill for _, pill in LISR_PICKS] == [
+    f"${income // 10**5:,}k" if income != lisr_cross else pesos(income) for income, _ in LISR_PICKS]
+lisr_picks = {}
+for income, pill in LISR_PICKS:
+    current, with_smg = lisr_max_deduction(income), lisr_max_with_smg(income)
+    gap = with_smg - current
+    lisr_picks[str(income // 100)] = {
+        "pill": pill, "g": income, "max": current, "alt": with_smg,
+        "income": money(income), "pct": money(15 * income // 100), "cap": money(current),
+        "cap_u": "aplica el 15% del ingreso" if income < lisr_cross else (
+            "el 15% y las cinco UMA coinciden" if income == lisr_cross else "aplica el tope de cinco UMA anuales"),
+        "smg": money(with_smg),
+        "smg_u": f"−{money(gap)} con el tope en UMA" if gap else "sin diferencia a este ingreso",
+    }
+assert [(p["cap"], p["smg"]) for p in lisr_picks.values()] == [
+    ("$90,000.00", "$90,000.00"), ("$150,000.00", "$150,000.00"), ("$213,973.20", "$213,973.20"), ("$213,973.20", "$300,000.00")]
+LISR_DEFAULT_PICK = str(lisr_cross // 100)
+
+pen_cells = {}
+for year in PEN_YEARS:
+    for key, z in pen_zone.items():
+        land_no, rate0, rate1 = z["land"] + 1, PEN_RATES[year][0], PEN_RATES[year][z["land"]]
+        ratio = times_ratio(z["cost1"][year], z["cost0"][year])
+        cliff = pen_uma_cliff[year]
+        dead_first, dead_last = z["dead"][0] + 1, z["dead"][-1] + 1
+        callout = (
+            f"<strong>Un centavo de salario, de la banda 1 a la {land_no}.</strong> Con el salario mínimo {z['wage_name']} de {money(z['wage'])} al día, "
+            f"el patrón paga {money(z['cost0'][year])} de cesantía y vejez por 30 días. Con un centavo más de salario diario paga {money(z['cost1'][year])}: "
+            f"<span class=\"nb\">+{money(z['jump'][year])}</span> al mes, {ratio} veces la cuota anterior."
+        )
+        if year != PEN_YEARS[0]:
+            callout += (
+                f" La tasa de la banda 1 es la misma en {PEN_YEARS[0]} y en {year}, {rate_pct(rate0)}; "
+                f"la de la banda {land_no} sube de {rate_pct(PEN_RATES[PEN_YEARS[0]][z['land']])} a {rate_pct(rate1)}."
+            )
+        callout += (
+            f" Las bandas {dead_first} a {dead_last} no alcanzan a nadie que gane al menos el salario mínimo: la banda 2 va de 1.01 salarios mínimos "
+            f"({money(z['wage_101'])}) a {uma_label(PEN_MULTIPLES[0])} ({money(PEN_BOUNDS[0])}), un intervalo vacío"
+            + (
+                f", y el salario mínimo supera las {uma_label(z['top_dead'])} ({money(PEN_BOUNDS[PEN_MULTIPLES.index(z['top_dead'])])})."
+            )
+        )
+        bands = []
+        for band, name in enumerate(PEN_BAND_NAMES):
+            if band == 0:
+                state, status = "min", "Solo con el salario mínimo exacto"
+            elif band == 1:
+                state, status = "dead", "Inalcanzable: intervalo vacío (∅)"
+            elif band in z["dead"]:
+                state, status = "dead", "Inalcanzable: bajo el salario mínimo"
+            elif band == z["land"]:
+                state, status = "land", "Un centavo arriba del mínimo"
+            else:
+                state, status = "live", "Alcanzable"
+            bands.append({"n": band + 1, "name": name, "rate": rate_pct(PEN_RATES[year][band]), "state": state, "status": status})
+        assert sum(b["state"] == "dead" for b in bands) == len(z["dead"])
+        pen_cells[f"{year}|{key}"] = {
+            "title": f"Cuota patronal de cesantía y vejez por 30 días, según el salario base diario · {year}, {z['place']}",
+            "aria": (
+                f"Cuota patronal por 30 días en {year}, {z['place']}. Con el salario mínimo exacto, {money(z['cost0'][year])}; con un centavo más, "
+                f"{money(z['cost1'][year])}. Las bandas {dead_first} a {dead_last} quedan debajo del salario mínimo de {money(z['wage'])}. "
+                f"Al cruzar {uma_label(PEN_MULTIPLES[-1])} la cuota sube otros {money(cliff['jump'])}."
+            ),
+            "callout": callout,
+            "c0": z["cost0"][year], "c1": z["cost1"][year], "u0": cliff["below"], "u1": cliff["above"],
+            "wage_label": f"salario mínimo diario: {money(z['wage'])}", "wage_small": f"mínimo: {money(z['wage'])}",
+            "min_label": f"con el salario mínimo: {money(z['cost0'][year])}", "min_small": money(z["cost0"][year]),
+            "jump_label": f"+{money(z['jump'][year])} al mes", "jump_small": f"+{money(z['jump'][year])}",
+            "uma_label": f"+{money(cliff['jump'])} al cruzar 4 UMA", "uma_small": f"+{money(cliff['jump'])}",
+            "min": money(z["cost0"][year]),
+            "min_u": f"al mes, en la banda 1: tasa de {rate_pct(rate0)} sobre un salario base de {money(z['sbc0'])} al día",
+            "plus": money(z["cost1"][year]),
+            "plus_u": f"al mes, en la banda {land_no}: tasa de {rate_pct(rate1)} sobre {money(z['sbc1'])} al día",
+            "jump": f"+{money(z['jump'][year])}",
+            "jump_u": f"al mes por un centavo más de salario diario: {ratio} veces la cuota del salario mínimo",
+            "uma4": f"+{money(cliff['jump'])}",
+            "uma4_u": (
+                f"al mes, al pasar de {money(pen_4uma)} a {money(pen_4uma + 1)} de salario base diario (de la banda 7 a la 8). "
+                "Arriba de 4 UMA, la fracción IV del artículo 168 ya no prevé cuota social"
+            ),
+            "bands": bands,
+        }
+assert len(pen_cells) == 4
+pen_views = {
+    "ceav": {
+        "tab": "Pensiones IMSS · LSS art. 168",
+        "note": (
+            f"Pesos por 30 días de cotización. El eje horizontal es el salario base de cotización diario, en múltiplos de la UMA de 2026 ({money(pen_uma)}); "
+            f"ese salario integra el aguinaldo y la prima vacacional del primer año (factor {pen_factor // 10000}.{pen_factor % 10000:04d}). "
+            "Las bandas tramadas son las que ningún salario igual o mayor al mínimo puede ocupar; la línea punteada es la tarifa que les correspondería. "
+            f"Tasas de la reforma publicada en el DOF el {PEN_REFORM_DATE}."
+        ),
+    },
+    "lisr": {
+        "tab": "Deducciones personales · LISR art. 151",
+        "title": "Deducción personal máxima según el ingreso anual, con las cifras de 2026",
+        "note": (
+            "Pesos al año. El último párrafo del artículo 151 de la Ley del ISR limita las deducciones personales a la cantidad menor entre cinco UMA anuales "
+            f"y 15% del ingreso total. La línea punteada superior es lo que valdría el tope con cinco salarios mínimos generales elevados al año (5 × 365 × {money(pen_smg)})."
+        ),
+        "callout": (
+            f"<strong>El tope deja de crecer en {money(lisr_cross)} al año.</strong> Hasta ese ingreso ({money(lisr_cross // 12)} al mes) el límite es 15% de lo que se gana; "
+            f"de ahí en adelante queda fijo en cinco UMA anuales, {money(lisr_cap)}. Calculado con cinco salarios mínimos anuales, el mismo tope sería de {money(lisr_smg_cap)}: "
+            f"la diferencia entre las dos unidades es de <span class=\"nb\">−{money(lisr_erosion)}</span> al año."
+        ),
+        "aria": (
+            f"La deducción máxima sube con pendiente de 15% del ingreso hasta {money(lisr_cross)} al año y queda plana en {money(lisr_cap)}. "
+            f"Una línea punteada marca {money(lisr_smg_cap)}, cinco salarios mínimos anuales."
+        ),
+    },
+}
+PEN_DEFAULT, PEN_DEFAULT_YEAR, PEN_DEFAULT_ZONE = "ceav", str(PEN_YEARS[0]), "general"
+pen_payload = {
+    "initial": PEN_DEFAULT, "year": PEN_DEFAULT_YEAR, "zone": PEN_DEFAULT_ZONE, "pick": LISR_DEFAULT_PICK,
+    "views": pen_views,
+    "ceav": {
+        "x0": PEN_X0, "x1": PEN_X1, "y1": PEN_Y1, "ystep": PEN_YSTEP,
+        "bounds": PEN_BOUNDS, "ticks": [f"{m / 100:g}" for m in PEN_MULTIPLES],
+        "rates": {str(y): PEN_RATES[y] for y in PEN_YEARS},
+        "zones": {k: {"wage": z["wage"], "sbc0": z["sbc0"], "sbc1": z["sbc1"], "land": z["land"], "dead": z["dead"]} for k, z in pen_zone.items()},
+        "cells": pen_cells,
+    },
+    "lisr": {
+        "x0": LISR_X0, "x1": LISR_X1, "xstep": LISR_XSTEP, "y1": LISR_Y1, "ystep": LISR_YSTEP,
+        "cap": lisr_cap, "smg_cap": lisr_smg_cap, "cross": lisr_cross,
+        "labels": {
+            "smg": f"5 × 365 salarios mínimos: {money(lisr_smg_cap)}", "smg_small": "5 salarios mínimos anuales",
+            "cap": f"5 UMA anuales: {money(lisr_cap)}", "cap_small": f"5 UMA: {money(lisr_cap)}",
+            "cross": f"{money(lisr_cross)} al año", "cross_sub": "aquí el 15% alcanza las cinco UMA",
+            "cross_small": [pesos(lisr_cross), "15% = 5 UMA"],
+            "gap": f"−{money(lisr_erosion)} al año", "gap_small": f"−{money(lisr_erosion)}",
+            "slope": "15% del ingreso",
+        },
+        "picks": lisr_picks,
+    },
+}
+
+# ---------------------------------------------------------------------------------------------
+# Apartado especial, bloque F: full reading of the Ley de Amparo. reviews/amparo_audit.json holds the
+# findings that survived a second reading, each with its quote, and MxLaw/AmparoAuditoria.lean the
+# inventory and the formalized findings. Both files must agree on every count shown.
+# ---------------------------------------------------------------------------------------------
+
+amparo_src = (root / "MxLaw/AmparoAuditoria.lean").read_text("utf8")
+amparo_audit = json.loads((root / "reviews/amparo_audit.json").read_text("utf8"))
+
+
+def amparo_nat(name):
+    return int(re.search(rf"^def {name} : Nat := (\d+)\b", amparo_src, re.M).group(1))
+
+
+AMPARO_ARTICLES = amparo_audit["articles_total"]
+AMPARO_CHARS = amparo_audit["chars_total"]
+AMPARO_DEADLINES = amparo_audit["deadlines_and_thresholds_extracted"]
+AMPARO_CANDIDATES = amparo_audit["pass1_candidates_total"]
+AMPARO_FINDINGS = amparo_audit["verified_findings_total"]
+assert (AMPARO_ARTICLES, AMPARO_CHARS, AMPARO_DEADLINES, AMPARO_CANDIDATES, AMPARO_FINDINGS) == (272, 238554, 113, 32, 8)
+assert amparo_audit["law_id"] == "lamp" and laws["lamp"]["short_title"] == "Ley de Amparo" and int(laws["lamp"]["articles"]) == AMPARO_ARTICLES
+amparo_group_counts = amparo_audit["verified_findings_by_group"]
+assert amparo_group_counts == {"broken_or_misnumbered": 3, "logical_or_procedural": 2, "residual_abolished": 3}
+assert tuple(amparo_nat(n) for n in (
+    "amparoArticleCount", "amparoDeadlinesExtracted", "amparoVerifiedFindings",
+    "amparoLogicalFindings", "amparoBrokenCitationFindings", "amparoResidualAbolishedFindings",
+)) == (
+    AMPARO_ARTICLES, AMPARO_DEADLINES, AMPARO_FINDINGS,
+    amparo_group_counts["logical_or_procedural"], amparo_group_counts["broken_or_misnumbered"], amparo_group_counts["residual_abolished"],
+)
+assert f"{AMPARO_CHARS:,} chars" in amparo_src
+AMPARO_THEOREMS = [
+    "amparo_audit_counts", "extradition_art126_vs_art127_antinomy", "art158_wrong_title_reference",
+    "art88_and_art129_paragraph_shifts", "art254_unitless_fine_vs_uma_clause",
+]
+assert re.findall(r"^theorem (\w+)", amparo_src, re.M) == AMPARO_THEOREMS
+assert not re.findall(r"^import ", amparo_src, re.M)
+
+AMPARO_GROUPS = {
+    # group in the audit file: (filter key, tag on the card, filter pill)
+    "logical_or_procedural": ("logic", "Lógico o procesal", "Lógicos y procesales"),
+    "broken_or_misnumbered": ("cites", "Cita desfasada", "Citas desfasadas"),
+    "residual_abolished": ("extinct", "Órgano derogado", "Órganos derogados"),
+}
+# finding of the audit file -> theorem of the Lean module that formalizes it
+AMPARO_FORMALIZED = {
+    "lamp_art126_vs_127_extradicion": "extradition_art126_vs_art127_antinomy",
+    "lamp_art158_wrong_title": "art158_wrong_title_reference",
+    "lamp_art88_wrong_paragraph": "art88_and_art129_paragraph_shifts",
+    "lamp_art129_xii_cpeum22_para_shift": "art88_and_art129_paragraph_shifts",
+    "lamp_art254_unitless_fine": "art254_unitless_fine_vs_uma_clause",
+}
+assert set(AMPARO_FORMALIZED.values()) == set(AMPARO_THEOREMS[1:])
+amparo_findings = amparo_audit["findings"]
+assert [(f["id"], f["group"]) for f in amparo_findings] == [
+    ("lamp_art126_vs_127_extradicion", "logical_or_procedural"),
+    ("lamp_art158_wrong_title", "broken_or_misnumbered"),
+    ("lamp_art88_wrong_paragraph", "broken_or_misnumbered"),
+    ("lamp_art254_unitless_fine", "logical_or_procedural"),
+    ("lamp_art129_xii_cpeum22_para_shift", "broken_or_misnumbered"),
+    ("lamp_art107_ix_cofece_ift", "residual_abolished"),
+    ("lamp_estatuto_df_107_232", "residual_abolished"),
+    ("lamp_art263_juntas_and_232_plural", "residual_abolished"),
+]
+assert len(amparo_findings) == AMPARO_FINDINGS and dict(Counter(f["group"] for f in amparo_findings)) == amparo_group_counts
+for f in amparo_findings:
+    assert f["quotes"] and f["title_es"].strip() and f["summary_es"].strip() and f["severity"] in ("high", "medium"), f["id"]
+    assert all(q["article_id"] in f["articles"] and q["quote"].strip() for q in f["quotes"]), f["id"]
+    assert all(1 <= article_number(a) <= AMPARO_ARTICLES for a in f["articles"]), f["id"]
+af = {f["id"].removeprefix("lamp_"): f for f in amparo_findings}
+
+
+def amparo_quotes(key):
+    return [q["quote"] for q in af[key]["quotes"]]
+
+
+# what Lean states about each formalized finding, against the words of the quote
+q126, q127 = amparo_quotes("art126_vs_127_extradicion")
+assert "de oficio y de plano" in q126 and "extradición" in q126 and q127.startswith("El incidente de suspensión se abrirá de oficio") and "Extradición" in q127
+assert "def art126ExtraditionTrack : SuspensionTrack := .deOficioYDePlano" in amparo_src
+assert "def art127ExtraditionTrack : SuspensionTrack := .incidenteDeOficio" in amparo_src
+assert (amparo_nat("art158CitedTitle"), amparo_nat("complianceActualTitle")) == (5, 3) and "Título Quinto de esta Ley" in amparo_quotes("art158_wrong_title")[0]
+assert "| 3 => (192, 214)" in amparo_src and "| 5 => (236, 271)" in amparo_src
+assert "arts. 236–271" in af["art158_wrong_title"]["summary_es"] and "arts. 192–214" in af["art158_wrong_title"]["summary_es"]
+assert (amparo_nat("art88CitedPara"), amparo_nat("art88ActualTranscriptionPara")) == (1, 2) and "el párrafo primero" in amparo_quotes("art88_wrong_paragraph")[0]
+assert (amparo_nat("art129CitedCpeum22Para"), amparo_nat("cpeum22ActualExtincionDominioPara")) == (2, 3)
+assert "el párrafo segundo del artículo 22" in amparo_quotes("art129_xii_cpeum22_para_shift")[0]
+assert "def art254Clause1 : FineClause := ⟨50, 500, none⟩" in amparo_src and "def art254Clause2 : FineClause := ⟨230, 2295, some .uma⟩" in amparo_src
+q254 = amparo_quotes("art254_unitless_fine")[0]
+assert "multa de cincuenta a quinientos días;" in q254 and "doscientos treinta a dos mil doscientos noventa y cinco Unidades de Medida y Actualización" in q254
+assert (amparo_nat("art232DeclaratoriaVotes"), amparo_nat("scjnPlenoMinistros")) == (6, 9)
+# the article 107 the scan of abolished bodies already counted
+assert "Comisión Federal de Competencia Económica y del Instituto Federal de Telecomunicaciones" in amparo_quotes("art107_ix_cofece_ift")[0]
+assert all("Estatuto de Gobierno del Distrito Federal" in q for q in amparo_quotes("estatuto_df_107_232"))
+assert "las juntas" in amparo_quotes("art263_juntas_and_232_plural")[0]
+
+amparo_cards = [
+    {
+        "group": AMPARO_GROUPS[f["group"]][0],
+        "tag": AMPARO_GROUPS[f["group"]][1],
+        "pill": article_label(f["articles"]),
+        "formal": f["id"] in AMPARO_FORMALIZED,
+        "headline": f["title_es"].replace(" -> ", " → "),
+        "body": f["summary_es"],
+        "quotes": [(article_label([q["article_id"]]), q["quote"]) for q in f["quotes"]],
+        "where": "Ley de Amparo, " + article_label(f["articles"]).replace("Arts.", "artículos").replace("Art.", "artículo"),
+    }
+    for group in AMPARO_GROUPS
+    for f in amparo_findings
+    if f["group"] == group
+]
+assert len(amparo_cards) == AMPARO_FINDINGS and sum(c["formal"] for c in amparo_cards) == len(AMPARO_FORMALIZED) == 5
+AMPARO_DEFAULT = "all"
+
+# ---------------------------------------------------------------------------------------------
 # Corpus of Lean modules and edition notes
 # ---------------------------------------------------------------------------------------------
 
-STATUTORY_MODULES = ["Jornada2027", "IsrTarifas", "ImssNomina2026", "Resico", "AguinaldoPtu2026", "LiquidacionLft", "Art54Pluris", "CffArt81_82"]
+STATUTORY_MODULES = [
+    "Jornada2027", "IsrTarifas", "ImssNomina2026", "Resico", "AguinaldoPtu2026", "LiquidacionLft", "Art54Pluris", "CffArt81_82",
+    "PensionesLss2030",
+]
 JURISPRUDENCE_MODULES = ["ErrorDeSaltoScjn", "JurisprudenciaLaboral"]
 LINTER_MODULES = ["BillLinter"]
-CONSTITUTION_MODULES = ["CpeumAuditoria"]
-FORMAL_MODULES = STATUTORY_MODULES + JURISPRUDENCE_MODULES + LINTER_MODULES + CONSTITUTION_MODULES
+AUDIT_MODULES = ["CpeumAuditoria", "AmparoAuditoria"]
+# in the order MxLaw.lean imports them: the two modules of this edition come last
+FORMAL_MODULES = (
+    STATUTORY_MODULES[:8] + JURISPRUDENCE_MODULES + LINTER_MODULES + AUDIT_MODULES[:1] + STATUTORY_MODULES[8:] + AUDIT_MODULES[1:]
+)
 for module in FORMAL_MODULES:
     # prose in backticks may name the tactic or the placeholder; the proofs may not use either
     code = re.sub(r"`[^`\n]*`", "", (root / f"MxLaw/{module}.lean").read_text("utf8"))
     assert not re.search(r"\bsorry\b", code) and not re.search(r"\bnative_decide\b", code), module
 n_modules = len(list((root / "MxLaw").rglob("*.lean")))
-# one generated module per law, the shared Basic module, the eight statutory analyses, the two of
-# jurisprudence, the bill linter and the audit of the Constitution
-assert (len(STATUTORY_MODULES), len(JURISPRUDENCE_MODULES), len(LINTER_MODULES), len(CONSTITUTION_MODULES)) == (8, 2, 1, 1)
-assert len(FORMAL_MODULES) == len(set(FORMAL_MODULES)) == 12
-assert n_modules == summary["laws"] + 1 + len(FORMAL_MODULES) == 600, n_modules
+# one generated module per law, the shared Basic module, the nine statutory analyses, the two of
+# jurisprudence, the bill linter and the audits of the Constitution and of the Ley de Amparo
+assert (len(STATUTORY_MODULES), len(JURISPRUDENCE_MODULES), len(LINTER_MODULES), len(AUDIT_MODULES)) == (9, 2, 1, 2)
+assert len(FORMAL_MODULES) == len(set(FORMAL_MODULES)) == 14
+assert FORMAL_MODULES[-2:] == ["PensionesLss2030", "AmparoAuditoria"]
+assert n_modules == summary["laws"] + 1 + len(FORMAL_MODULES) == 602, n_modules
 imports = re.findall(r"^import MxLaw\.(\S+)$", (root / "MxLaw.lean").read_text("utf8"), re.M)
 assert imports[: 1 + len(FORMAL_MODULES)] == ["Basic"] + FORMAL_MODULES, imports[:10]
 assert len(imports) == n_modules and all(m.startswith("Gen.L_") for m in imports[1 + len(FORMAL_MODULES):])
@@ -2701,6 +3157,7 @@ payload = {
     "resico": {"views": resico_views, "initial": RESICO_DEFAULT},
     "aguinaldo": {"views": agui_views, "initial": AGUI_DEFAULT},
     "liq": {"views": liq_views, "initial": LIQ_DEFAULT},
+    "pen": pen_payload,
     "frontera": {
         "salto": salto_chart,
         "juris": {"views": juris_views, "initial": JURIS_DEFAULT, "pick": JL_DEFAULT_PICK},
@@ -2934,6 +3391,22 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
 .metric .v.wrap { font-size: 34px; line-height: 1.14; white-space: normal; }
 .metric .v.wrap small { vertical-align: .32em; }
 .fig-title.sub { margin-top: 30px; }
+
+/* pensiones: two switches in one row, and the eight bands as a ledger under the chart */
+.seg-row { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+.seg-row .seg { flex: 0 1 auto; }
+.dab.hatch { background: repeating-linear-gradient(135deg, var(--rose-2) 0 1.5px, #F3D8DB 1.5px 4.5px); }
+.bands { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
+.bands li { padding: 11px 13px 12px; border-radius: 10px; background: var(--paper); border: 1px solid var(--line); font: 400 12.5px/1.35 var(--sans); color: var(--muted); }
+.bands b { display: block; font-weight: 600; color: var(--ink); }
+.bands span { display: block; margin-top: 6px; font: 400 22px/1.1 var(--serif); letter-spacing: -.01em; color: var(--ink); }
+.bands em { display: block; margin-top: 5px; font-style: normal; }
+.bands .dead { background: repeating-linear-gradient(135deg, #F9ECED 0 6px, #F4DDE0 6px 12px); border-color: #E7C8CC; }
+.bands .dead span { color: var(--muted); }
+.bands .dead em { color: var(--rose-ink); font-weight: 500; }
+.bands .land em, .bands .min em { color: var(--sage-ink); font-weight: 500; }
+.readout .u { overflow-wrap: break-word; }
+.aside a { color: var(--ink); text-decoration-color: var(--line-2); text-underline-offset: 3px; }
 
 /* cff */
 .cff { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr); gap: 56px; align-items: center; }
@@ -3200,6 +3673,7 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
   .readout.tri > div + div { border-top: 1px solid var(--line); }
   .readout.tri .u { max-width: none; }
   .proofs { grid-template-columns: minmax(0, 1fr); }
+  .bands { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .head.sub { margin-top: 56px; }
 }
 @media (max-width: 560px) {
@@ -3211,6 +3685,7 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
   .mini { padding: 18px 20px; }
   .mini h3 { font-size: 17.5px; }
   .seg { display: flex; }
+  .seg-row .seg { flex: 1 1 auto; }
   .card dl div { grid-template-columns: 1fr; gap: 1px; }
   .count { margin-left: 0; }
   .metric .v { font-size: 38px; }
@@ -3431,6 +3906,14 @@ document.querySelectorAll('#cpeum-filters .pill').forEach(btn => btn.addEventLis
   document.querySelectorAll('#cpeum-filters .pill').forEach(b => b.setAttribute('aria-pressed', b === btn));
   const f = btn.dataset.filter;
   cpeumCards.forEach(c => { c.hidden = !(f === 'all' || c.dataset.group === f); });
+}));
+
+// ---- Apartado especial F: Ley de Amparo, filters ---------------------------------------------
+const amparoCards = [...document.querySelectorAll('#amparo-cards .card')];
+document.querySelectorAll('#amparo-filters .pill').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('#amparo-filters .pill').forEach(b => b.setAttribute('aria-pressed', b === btn));
+  const f = btn.dataset.filter;
+  amparoCards.forEach(c => { c.hidden = !(f === 'all' || c.dataset.group === f); });
 }));
 
 // ---- Hallazgo 2: jornada --------------------------------------------------------------------
@@ -4245,6 +4728,183 @@ document.querySelectorAll('#linter-tabs button').forEach(b => b.addEventListener
   drawCanvasPaper();
 }));
 
+// ---- Hallazgo 9: employer pension quotas by band, and the cap on personal deductions ----------
+// The eight bands of LSS art. 168 on one scale of daily salary base: hatched where no salary from the
+// minimum wage up can land, a dashed tariff nobody pays and a sage stream from the first reachable band.
+function ceavChart(box, C, S, zone, year) {
+  const svg = $('svg', box);
+  const W = box.clientWidth, small = W < 640, H = small ? 360 : 460;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.style.height = H + 'px';
+  svg.replaceChildren();
+  const mL = small ? 52 : 70, mR = small ? 6 : 22, mT = 26, mB = small ? 40 : 46, yAxis = H - mB;
+  const fs = small ? 11.5 : 12.5, fb = small ? 12 : 13.5;
+  const x = c => mL + (c - C.x0) / (C.x1 - C.x0) * (W - mL - mR);
+  const y = c => mT + (C.y1 - c) / C.y1 * (yAxis - mT);
+  const Z = C.zones[zone], rates = C.rates[year];
+  const cost = (b, c) => 30 * c * rates[b] / 100000;
+  // band b (rows 2 to 8 of the table) spans edges[b - 1] to edges[b]
+  const edges = [C.x0, ...C.bounds, C.x1];
+  const pat = el('pattern', { id: 'pen-hatch', width: 9, height: 9, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(38)' }, el('defs', {}, svg));
+  el('rect', { width: 9, height: 9, fill: TINT.rose[2], 'fill-opacity': 0.14 }, pat);
+  el('path', { d: 'M1 0V9', stroke: TINT.rose[1], 'stroke-opacity': 0.5, 'stroke-width': 1.5 }, pat);
+  for (let v = 0; v <= C.y1; v += C.ystep) {
+    el('path', { d: `M${mL} ${n1(y(v))}H${W - mR}`, stroke: INK, 'stroke-opacity': 0.16, 'stroke-dasharray': '1 7', 'stroke-linecap': 'round' }, svg);
+    if (v) label(svg, mL - 10, y(v) + 4, peso(v), { 'text-anchor': 'end', 'font-size': fs });
+  }
+  const wash = el('g', { filter: 'url(#crayon)' }, svg);
+  for (let b = 1; b <= 7; b++) {
+    const a = x(edges[b - 1]), e = x(edges[b]), dead = Z.dead.includes(b);
+    if (dead) el('rect', { x: n1(a), y: mT, width: n1(e - a), height: n1(yAxis - mT), fill: 'url(#pen-hatch)' }, wash);
+    if (b > 1) el('path', { d: `M${n1(a)} ${mT}V${yAxis}`, stroke: INK, 'stroke-opacity': 0.24, 'stroke-dasharray': '1 5', 'stroke-linecap': 'round' }, svg);
+    label(svg, (a + e) / 2, mT + 15, small ? b + 1 : 'Banda ' + (b + 1), { fill: dead ? TEXT.rose : INK, 'font-weight': 600, 'font-size': fs });
+    if (dead && !small) label(svg, (a + e) / 2, mT + 31, 'inalcanzable', { fill: TEXT.rose, 'font-size': fs });
+  }
+  C.bounds.forEach((v, i) => {
+    el('path', { d: `M${n1(x(v))} ${yAxis + 4}v6`, stroke: INK, 'stroke-opacity': 0.35 }, svg);
+    label(svg, x(v), yAxis + 27, small && i < C.bounds.length - 1 ? C.ticks[i] : C.ticks[i] + ' UMA', { 'font-size': fs });
+  });
+  let ghost = '';
+  for (let b = 1; b <= 7; b++) {
+    const a = edges[b - 1], e = Math.min(edges[b], Z.sbc0);
+    if (e > a) ghost += `M${n1(x(a))} ${n1(y(cost(b, a)))}L${n1(x(e))} ${n1(y(cost(b, e)))}`;
+  }
+  el('path', { d: ghost, fill: 'none', stroke: MUTED, 'stroke-width': 1.5, 'stroke-dasharray': '6 5' }, svg);
+  const xW = x(Z.wage);
+  el('path', { d: `M${n1(xW)} ${mT + (small ? 24 : 40)}V${yAxis}`, stroke: INK, 'stroke-opacity': 0.5, 'stroke-dasharray': '4 4' }, svg);
+  const s = strands(small);
+  for (let b = Z.land; b <= 7; b++) {
+    const a = Math.max(edges[b - 1], Z.sbc1), e = edges[b];
+    if (e <= a) continue;
+    const xa = x(a), xe = x(e), ya = y(cost(b, a)), ye = y(cost(b, e));
+    run(svg, 'pen-run-' + b, 900 + b * 7, xa, xe, px => ya + (ye - ya) * (px - xa) / (xe - xa), TINT.sage, s);
+  }
+  // the two cliffs: one centavo above the minimum wage, and one centavo above 4 UMA
+  const xJ = x(Z.sbc0), y0 = y(S.c0), y1 = y(S.c1), xU = x(C.bounds[C.bounds.length - 1]), yA = y(S.u0), yB = y(S.u1);
+  el('path', {
+    d: `M${n1(xJ)} ${n1(y0 - 7)}V${n1(y1 + 9)}M${n1(xJ - 4.5)} ${n1(y1 + 15)}L${n1(xJ)} ${n1(y1 + 8)}L${n1(xJ + 4.5)} ${n1(y1 + 15)}`,
+    fill: 'none', stroke: INK, 'stroke-width': 1.3, 'stroke-linejoin': 'round',
+  }, svg);
+  el('path', { d: `M${n1(xU)} ${n1(yA - 6)}V${n1(yB + 6)}`, fill: 'none', stroke: INK, 'stroke-width': 1.3 }, svg);
+  [[xJ, y0], [xJ, y1], [xU, yA], [xU, yB]].forEach(([cx, cy]) => el('circle', { cx: n1(cx), cy: n1(cy), r: 4.5, fill: PAPER, stroke: INK, 'stroke-width': 1.4 }, svg));
+  label(svg, xJ - 12, (y0 + y1) / 2 + 5, small ? S.jump_small : S.jump_label, { 'text-anchor': 'end', fill: INK, 'font-weight': 600, 'font-size': small ? 13 : 15.5 });
+  label(svg, xJ - 12, y0 + 21, small ? S.min_small : S.min_label, { 'text-anchor': 'end', fill: TEXT.sage, 'font-weight': 600, 'font-size': fs });
+  label(svg, xU - 10, yB - 11, small ? S.uma_small : S.uma_label, { 'text-anchor': 'end', fill: INK, 'font-weight': 600, 'font-size': fb });
+  label(svg, xW - 8, yAxis - 9, small ? S.wage_small : S.wage_label, { 'text-anchor': 'end', fill: INK, 'font-size': fs });
+}
+
+// LISR art. 151: the cap follows 15% of income until it meets five yearly UMA and stays flat; a dashed
+// ceiling shows the same five units in minimum wages.
+function lisrChart(box, C) {
+  const svg = $('svg', box);
+  const W = box.clientWidth, small = W < 640, H = small ? 340 : 440;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.style.height = H + 'px';
+  svg.replaceChildren();
+  const mL = small ? 46 : 84, mR = small ? 8 : 24, mT = 26, mB = small ? 40 : 46, yAxis = H - mB;
+  const fs = small ? 11.5 : 12.5, fb = small ? 12 : 13.5, L = C.labels;
+  const x = c => mL + (c - C.x0) / (C.x1 - C.x0) * (W - mL - mR);
+  const y = c => mT + (C.y1 - c) / C.y1 * (yAxis - mT);
+  const fmtY = small ? c => '$' + c / 1e5 + 'k' : peso, fmtX = small ? c => '$' + c / 1e8 + 'M' : peso;
+  for (let v = 0; v <= C.y1; v += C.ystep) {
+    el('path', { d: `M${mL} ${n1(y(v))}H${W - mR}`, stroke: INK, 'stroke-opacity': 0.16, 'stroke-dasharray': '1 7', 'stroke-linecap': 'round' }, svg);
+    if (v) label(svg, mL - 10, y(v) + 4, fmtY(v), { 'text-anchor': 'end', 'font-size': fs });
+  }
+  const last = Math.round((C.x1 - C.x0) / C.xstep);
+  for (let i = 0; i <= last; i++) {
+    const v = C.x0 + i * C.xstep;
+    el('path', { d: `M${n1(x(v))} ${yAxis + 4}v6`, stroke: INK, 'stroke-opacity': 0.35 }, svg);
+    if (small && i % 2) continue;
+    label(svg, x(v), yAxis + 27, fmtX(v), { 'font-size': fs, 'text-anchor': i === last ? 'end' : (i === 0 ? 'start' : 'middle') });
+  }
+  const slope = c => y(15 * c / 100);
+  const xA = x(C.x0), xK = x(C.cross), xE = x(C.x1), yCap = y(C.cap), ySmg = y(C.smg_cap), yA = slope(C.x0), yE = slope(C.x1);
+  const wash = el('g', { filter: 'url(#crayon)' }, svg);
+  el('path', { d: `M${n1(xK)} ${n1(yCap)}L${n1(xE)} ${n1(yE)}V${n1(yCap)}Z`, fill: TINT.ochre[1], 'fill-opacity': 0.34 }, wash);
+  el('path', { d: `M${n1(xK)} ${n1(yCap)}L${n1(xE)} ${n1(yE)}`, fill: 'none', stroke: MUTED, 'stroke-width': 1.5, 'stroke-dasharray': '6 5' }, svg);
+  el('path', { d: `M${mL} ${n1(ySmg)}H${W - mR}`, fill: 'none', stroke: MUTED, 'stroke-width': 1.5, 'stroke-dasharray': '6 5' }, svg);
+  const s = strands(small);
+  run(svg, 'pen-slope', 961, xA, xK, px => yA + (yCap - yA) * (px - xA) / (xK - xA), TINT.sage, s);
+  run(svg, 'pen-flat', 971, xK, xE, () => yCap, TINT.sage, s);
+  el('circle', { cx: n1(xK), cy: n1(yCap), r: 8, fill: 'none', stroke: INK, 'stroke-width': 1.3 }, svg);
+  // the distance between the two ceilings, bracketed at the right edge
+  const xG = xE - (small ? 3 : 6);
+  el('path', { d: `M${n1(xG - 5)} ${n1(ySmg + 5)}h10M${n1(xG)} ${n1(ySmg + 5)}V${n1(yCap - 9)}M${n1(xG - 5)} ${n1(yCap - 9)}h10`, fill: 'none', stroke: INK, 'stroke-width': 1.2 }, svg);
+  label(svg, xG - 11, (ySmg + yE) / 2 + 2, small ? L.gap_small : L.gap, { 'text-anchor': 'end', fill: INK, 'font-weight': 600, 'font-size': small ? 13 : 15.5 });
+  label(svg, mL + 8, ySmg - 10, small ? L.smg_small : L.smg, { 'text-anchor': 'start', fill: INK, 'font-size': fs });
+  label(svg, xE, yCap + (small ? 24 : 27), small ? L.cap_small : L.cap, { 'text-anchor': 'end', fill: TEXT.sage, 'font-weight': 600, 'font-size': fb });
+  if (small) {
+    label(svg, xK - 6, yCap - 30, L.cross_small[0], { 'text-anchor': 'end', fill: INK, 'font-weight': 600, 'font-size': fs });
+    label(svg, xK - 6, yCap - 16, L.cross_small[1], { 'text-anchor': 'end', fill: INK, 'font-weight': 600, 'font-size': fs });
+  } else {
+    label(svg, xK - 13, yCap - 29, L.cross, { 'text-anchor': 'end', fill: INK, 'font-weight': 600, 'font-size': fb });
+    label(svg, xK - 13, yCap - 12, L.cross_sub, { 'text-anchor': 'end', 'font-size': fs });
+    const xs = x(C.x0 + C.xstep * 1.2);
+    label(svg, xs + 14, yA + (yCap - yA) * (xs - xA) / (xK - xA) + 24, L.slope, { 'text-anchor': 'start', fill: TEXT.sage, 'font-weight': 600, 'font-size': fs });
+  }
+  return { x, y, yAxis, mark: el('g', {}, svg) };
+}
+
+let penTab = D.pen.initial, penYear = D.pen.year, penZone = D.pen.zone, penPick = D.pen.pick, pen = null;
+const press = (sel, key, value) => document.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', b.dataset[key] === value));
+function drawPen() {
+  const P = D.pen, V = P.views[penTab];
+  press('#pen-tabs button', 'tab', penTab);
+  document.querySelectorAll('[data-pen]').forEach(n => { n.hidden = n.dataset.pen !== penTab; });
+  $('#pen-note').textContent = V.note;
+  if (penTab === 'ceav') {
+    const S = P.ceav.cells[penYear + '|' + penZone];
+    press('#pen-year button', 'ceav', penYear);
+    press('#pen-zone button', 'zone', penZone);
+    $('#pen-title').textContent = S.title;
+    $('#pen-callout').innerHTML = S.callout;
+    $('#pen-chart svg').setAttribute('aria-label', S.aria);
+    pen = null;
+    ceavChart($('#pen-chart'), P.ceav, S, penZone, penYear);
+    $('#pen-bands').replaceChildren(...S.bands.map(b => {
+      const li = document.createElement('li');
+      li.className = b.state;
+      [['b', b.n + ' · ' + b.name], ['span', b.rate], ['em', b.status]].forEach(([tag, text]) => { li.appendChild(document.createElement(tag)).textContent = text; });
+      return li;
+    }));
+    ['min', 'plus', 'jump', 'uma4'].forEach(k => {
+      $('#pen-' + k).textContent = S[k];
+      $('#pen-' + k + '-u').textContent = S[k + '_u'];
+    });
+  } else {
+    $('#pen-title').textContent = V.title;
+    $('#pen-callout').innerHTML = V.callout;
+    $('#pen-curve svg').setAttribute('aria-label', V.aria);
+    pen = lisrChart($('#pen-curve'), P.lisr);
+    paintPen();
+  }
+}
+function paintPen() {
+  const P = D.pen.lisr.picks[penPick];
+  press('#pen-pills .pill', 'pick', penPick);
+  $('#pen-income').textContent = P.income;
+  $('#pen-pct').textContent = P.pct;
+  $('#pen-cap').textContent = P.cap;
+  $('#pen-cap-u').textContent = P.cap_u;
+  $('#pen-smg').textContent = P.smg;
+  $('#pen-smg-u').textContent = P.smg_u;
+  if (!pen) return;
+  const px = pen.x(P.g), ys = [...new Set([P.alt, P.max])].map(pen.y);
+  pen.mark.replaceChildren();
+  const g = el('g', { class: 'note' }, pen.mark);
+  el('path', { d: `M${n1(px)} ${n1(Math.min(...ys))}V${pen.yAxis + 4}`, stroke: INK, 'stroke-opacity': 0.55, 'stroke-dasharray': '2 4', 'stroke-linecap': 'round' }, g);
+  ys.forEach(cy => el('circle', { cx: n1(px), cy: n1(cy), r: 4.5, fill: PAPER, stroke: INK, 'stroke-width': 1.4 }, g));
+}
+document.querySelectorAll('#pen-tabs button').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.tab === penTab) return;
+  penTab = b.dataset.tab;
+  drawPen();
+  drawCanvasPaper();
+}));
+document.querySelectorAll('#pen-year button').forEach(b => b.addEventListener('click', () => { penYear = b.dataset.ceav; drawPen(); drawCanvasPaper(); }));
+document.querySelectorAll('#pen-zone button').forEach(b => b.addEventListener('click', () => { penZone = b.dataset.zone; drawPen(); drawCanvasPaper(); }));
+document.querySelectorAll('#pen-pills .pill').forEach(b => b.addEventListener('click', () => { penPick = b.dataset.pick; paintPen(); }));
+
 // ---- paper backgrounds and layout -----------------------------------------------------------
 function drawCanvasPaper() {
   document.querySelectorAll('.canvas').forEach(c => {
@@ -4264,6 +4924,7 @@ function drawAll() {
   drawLiq();
   drawSeats();
   drawWaffle();
+  drawPen();
   drawSalto();
   drawJuris();
   drawLinter();
@@ -4555,6 +5216,143 @@ cpeum_html = (
     "</div>"
     f'<p class="aside">Auditoría estrictamente textual y matemática de los {CPEUM_ARTICLES} artículos vigentes: no adopta postura política ni sustituye la interpretación constitucional de la Suprema Corte.</p>'
 )
+# Hallazgo 9: the whole section is built here, with its switches and static figures
+pen_tabs = tab_buttons(pen_views, PEN_DEFAULT)
+pen_year_buttons = "".join(
+    f'<button type="button" data-ceav="{y}" aria-pressed="{str(str(y) == PEN_DEFAULT_YEAR).lower()}">{y}</button>' for y in PEN_YEARS
+)
+pen_zone_buttons = "".join(
+    f'<button type="button" data-zone="{key}" aria-pressed="{str(key == PEN_DEFAULT_ZONE).lower()}">{esc(z["switch"])}</button>'
+    for key, z in pen_zone.items()
+)
+pen_pills = "".join(
+    f'<button class="pill" type="button" data-pick="{key}" aria-pressed="{str(key == LISR_DEFAULT_PICK).lower()}">{esc(p["pill"])}</button>'
+    for key, p in lisr_picks.items()
+)
+assert len(PEN_THEOREMS) == 6 and len(PEN_BAND_NAMES) == 8
+pen_last, pen_first = PEN_YEARS[-1], PEN_YEARS[0]
+pen_section_html = (
+    '<div class="head">'
+    '<p class="kicker">Hallazgo 9: Seguridad social y deducciones</p>'
+    "<h2>Bandas de cuotas que nadie puede ocupar y un escalón de un centavo en las pensiones del IMSS</h2>"
+    '<p class="stand">El artículo 168 de la Ley del Seguro Social reparte la cuota patronal de cesantía en edad avanzada y vejez en ocho bandas, '
+    f"con tasas que suben cada año de 2023 a {pen_last}. La primera banda se define con el salario mínimo; las otras siete, en UMA. "
+    f"Con las cifras de {pen_first}, {len(pz_g['dead'])} bandas quedan por debajo del salario mínimo general y {len(pz_z['dead'])} por debajo del de la frontera norte. "
+    "Una segunda vista revisa el tope de las deducciones personales del artículo 151 de la Ley del ISR, que también se mide en UMA.</p>"
+    "</div>"
+    '<div class="canvas" data-seed="59">'
+    '<svg class="paper" aria-hidden="true"></svg>'
+    '<div class="year-row"><div>'
+    '<p class="fig-title" id="pen-title"></p>'
+    '<p class="legend" data-pen="ceav">'
+    '<span><i class="dab sage"></i>Cuota patronal por 30 días</span>'
+    '<span><i class="dab hatch"></i>Banda inalcanzable</span>'
+    '<span><i class="dash"></i>Tarifa sin salarios posibles</span></p>'
+    '<p class="legend" data-pen="lisr" hidden>'
+    '<span><i class="dab sage"></i>Deducción máxima vigente</span>'
+    '<span><i class="dab ochre"></i>Lo que el tope en UMA deja fuera</span>'
+    '<span><i class="dash"></i>15% sin tope y cinco salarios mínimos anuales</span></p>'
+    "</div>"
+    f'<div class="seg wrap" id="pen-tabs" role="group" aria-label="Elegir vista">{pen_tabs}</div>'
+    "</div>"
+    '<div class="seg-row preset-row" data-pen="ceav">'
+    f'<div class="seg" id="pen-year" role="group" aria-label="Elegir año">{pen_year_buttons}</div>'
+    f'<div class="seg" id="pen-zone" role="group" aria-label="Elegir zona salarial">{pen_zone_buttons}</div>'
+    "</div>"
+    f'<div class="pills preset-row" id="pen-pills" data-pen="lisr" role="group" aria-label="Elegir ingreso anual" hidden>{pen_pills}</div>'
+    '<figure id="pen-chart" class="plot" data-pen="ceav"><svg role="img"></svg></figure>'
+    '<figure id="pen-curve" class="plot" data-pen="lisr" hidden><svg role="img"></svg></figure>'
+    '<ol class="bands" id="pen-bands" data-pen="ceav" aria-label="Las ocho bandas del artículo 168 y su tasa patronal"></ol>'
+    '<p class="fig-note" id="pen-note"></p>'
+    "</div>"
+    '<p class="callout" id="pen-callout" aria-live="polite"></p>'
+    '<div class="readout fine" data-pen="ceav">'
+    '<div><p class="k"><i class="dab sage"></i>Con el salario mínimo exacto</p><p class="v" id="pen-min"></p><p class="u" id="pen-min-u"></p></div>'
+    '<div><p class="k"><i class="dab sage"></i>Con un centavo más al día</p><p class="v" id="pen-plus"></p><p class="u" id="pen-plus-u"></p></div>'
+    '<div><p class="k"><i class="dab rose"></i>Escalón del salario mínimo</p><p class="v" id="pen-jump"></p><p class="u" id="pen-jump-u"></p></div>'
+    '<div><p class="k"><i class="dab ochre"></i>Escalón de 4 UMA</p><p class="v" id="pen-uma4"></p><p class="u" id="pen-uma4-u"></p></div>'
+    "</div>"
+    '<div class="readout fine" data-pen="lisr" hidden>'
+    '<div><p class="k">Ingreso anual</p><p class="v" id="pen-income"></p><p class="u">ingreso total del ejercicio</p></div>'
+    '<div><p class="k"><i class="dash"></i>15% del ingreso</p><p class="v" id="pen-pct"></p><p class="u">primer límite del artículo 151</p></div>'
+    '<div><p class="k"><i class="dab sage"></i>Deducción máxima vigente</p><p class="v" id="pen-cap"></p><p class="u" id="pen-cap-u"></p></div>'
+    '<div><p class="k"><i class="dab ochre"></i>Con cinco salarios mínimos anuales</p><p class="v" id="pen-smg"></p><p class="u" id="pen-smg-u"></p></div>'
+    "</div>"
+    '<div class="metrics joined">'
+    '<div class="metric">'
+    '<p class="k"><i class="dab rose"></i>Bandas inalcanzables</p>'
+    f'<p class="v wrap">{len(pz_g["dead"])}<small>y</small>{len(pz_z["dead"])}</p>'
+    f'<p class="u">de las {len(PEN_BAND_NAMES)} bandas del artículo 168, en la zona general y en la frontera norte</p>'
+    f'<p class="d">En la zona general quedan fuera las bandas {pz_g["dead"][0] + 1} a {pz_g["dead"][-1] + 1}; en la frontera norte, las bandas {pz_z["dead"][0] + 1} a {pz_z["dead"][-1] + 1}. '
+    f"La banda 2 es un intervalo vacío en ambas zonas: empieza en 1.01 salarios mínimos y termina, más abajo, en {uma_label(PEN_MULTIPLES[0])}.</p>"
+    "</div>"
+    '<div class="metric">'
+    f'<p class="k"><i class="dab ochre"></i>Un centavo más de salario, en {pen_last}</p>'
+    f'<p class="v wrap"><span class="nb">+{money(pz_g["jump"][pen_last])}</span><small>y</small><span class="nb">+{money(pz_z["jump"][pen_last])}</span></p>'
+    '<p class="u">al mes de cuota patronal, en la zona general y en la frontera norte</p>'
+    f'<p class="d">En {pen_first} el mismo centavo cuesta +{money(pz_g["jump"][pen_first])} y +{money(pz_z["jump"][pen_first])}. La tasa de la banda 1 queda fija en {rate_pct(PEN_RATES[pen_first][0])} '
+    f"y las demás suben hasta {pen_last}: la cuota llega a ser {times_ratio(pz_g['cost1'][pen_last], pz_g['cost0'][pen_last])} y "
+    f"{times_ratio(pz_z['cost1'][pen_last], pz_z['cost0'][pen_last])} veces la del salario mínimo.</p>"
+    "</div>"
+    '<div class="metric">'
+    '<p class="k"><i class="dab blue"></i>Tope de deducciones, LISR art. 151</p>'
+    f'<p class="v wrap"><span class="nb">−{money(lisr_erosion)}</span></p>'
+    '<p class="u">al año entre cinco UMA y cinco salarios mínimos anuales</p>'
+    f'<p class="d">Cinco UMA anuales son {money(lisr_cap)}; cinco salarios mínimos generales elevados al año, {money(lisr_smg_cap)}. '
+    f"Desde {money(lisr_cross)} de ingreso anual, la deducción máxima es la misma para cualquier ingreso.</p>"
+    "</div>"
+    "</div>"
+    '<p class="aside"><strong>Hasta dónde llega la prueba.</strong> Los seis teoremas de '
+    f'<a href="{REPO_URL}/blob/main/MxLaw/PensionesLss2030.lean">MxLaw/PensionesLss2030.lean</a> son aritmética sobre las tasas, la UMA y los salarios mínimos '
+    f"publicados para {pen_first}. No determinan la cuota de ninguna empresa ni la deducción de ninguna persona.</p>"
+)
+
+# Apartado especial, bloque F
+amparo_filters = [("all", "Todos", AMPARO_FINDINGS)] + [
+    (AMPARO_GROUPS[g][0], AMPARO_GROUPS[g][2], amparo_group_counts[g]) for g in AMPARO_GROUPS
+]
+assert [(label, n) for _, label, n in amparo_filters] == [
+    ("Todos", 8), ("Lógicos y procesales", 2), ("Citas desfasadas", 3), ("Órganos derogados", 3)]
+assert all(n == sum(key == "all" or c["group"] == key for c in amparo_cards) for key, _, n in amparo_filters)
+amparo_pills = "".join(
+    f'<button class="pill" type="button" data-filter="{key}" aria-pressed="{str(key == AMPARO_DEFAULT).lower()}">{label} ({n})</button>'
+    for key, label, n in amparo_filters
+)
+amparo_cards_html = "".join(
+    f'<article class="card" data-group="{c["group"]}"{"" if AMPARO_DEFAULT in ("all", c["group"]) else " hidden"}>'
+    f'<p class="card-top"><span class="tag">{esc(c["tag"])}</span><span class="where-pill">{esc(c["pill"])}</span>'
+    + ('<span class="count proved"><i class="dab sage"></i>Formalizado en Lean</span>' if c["formal"] else "")
+    + f'</p><h4>{esc(c["headline"])}</h4><p class="card-body">{esc(c["body"])}</p>'
+    + "".join(f'<blockquote lang="es">«{esc(q)}»<cite>{esc(where)}</cite></blockquote>' for where, q in c["quotes"])
+    + f'<dl><div><dt>Dónde</dt><dd>{esc(c["where"])}</dd></div>'
+    f'<div><dt>Verificación</dt><dd>Segunda lectura contra el texto vigente{", con enunciado en Lean" if c["formal"] else ""}</dd></div></dl></article>'
+    for c in amparo_cards
+)
+assert len(AMPARO_THEOREMS) == 5
+amparo_html = (
+    '<div class="head">'
+    f'<p class="bloque-tag"><b>F</b>Auditoría integral · Ley de Amparo ({AMPARO_ARTICLES} artículos)</p>'
+    f"<h3>Auditoría integral de la Ley de Amparo: {AMPARO_ARTICLES} artículos leídos, {AMPARO_FINDINGS} hallazgos con cita textual</h3>"
+    f'<p class="stand">Leímos completos los {AMPARO_ARTICLES} artículos de la Ley de Amparo, {AMPARO_CHARS:,} caracteres, y extrajimos {AMPARO_DEADLINES} plazos y umbrales. '
+    f"De {AMPARO_CANDIDATES} inconsistencias candidatas, {AMPARO_FINDINGS} resistieron una segunda lectura contra el texto, cada una con su cita textual: "
+    f"{amparo_group_counts['logical_or_procedural']} lógicas o procesales, {amparo_group_counts['broken_or_misnumbered']} citas desfasadas y "
+    f"{amparo_group_counts['residual_abolished']} menciones a órganos o normas que ya no existen. Cinco teoremas en Lean, sin axiomas adicionales, "
+    f"fijan el inventario y formalizan {len(AMPARO_FORMALIZED)} de los hallazgos.</p>"
+    "</div>"
+    '<div class="strip">'
+    f'<div><p class="n">{AMPARO_ARTICLES}</p><p class="l">artículos revisados, la ley completa</p></div>'
+    f'<div><p class="n">{AMPARO_DEADLINES}</p><p class="l">plazos y umbrales extraídos del texto</p></div>'
+    f'<div><p class="n">{AMPARO_FINDINGS}</p><p class="l">hallazgos verificados en segunda lectura, con cita textual</p></div>'
+    f'<div><p class="n">{len(AMPARO_THEOREMS)}</p><p class="l">teoremas en Lean, sin axiomas adicionales</p></div>'
+    "</div>"
+    f'<div class="head sub"><h4>Los {AMPARO_FINDINGS} hallazgos, con su cita textual</h4>'
+    f'<div class="pills" id="amparo-filters" role="group" aria-label="Filtrar hallazgos de la Ley de Amparo">{amparo_pills}</div></div>'
+    f'<div class="cards cpeum-cards" id="amparo-cards">{amparo_cards_html}</div>'
+    f'<p class="aside">Auditoría estrictamente textual y procesal de los {AMPARO_ARTICLES} artículos vigentes: no anticipa cómo resuelven los tribunales de amparo '
+    "una antinomia en un caso concreto. Los teoremas están en "
+    f'<a href="{REPO_URL}/blob/main/MxLaw/AmparoAuditoria.lean">MxLaw/AmparoAuditoria.lean</a> y los hallazgos, con sus citas, en '
+    f'<a href="{REPO_URL}/blob/main/reviews/amparo_audit.json">reviews/amparo_audit.json</a>.</p>'
+)
 organ_aria = "Menciones vigentes: " + spanish_list([f'{r["short"]}, {r["n"]}' for r in organ_rows]) + "."
 rt_a, rt_m = resico_top["annual"], resico_top["monthly"]
 xiii, xv = orphans["XIII"], orphans["XV"]
@@ -4571,6 +5369,7 @@ TOC_LAW = [
     ("liquidacion", "6", "Liquidación"),
     ("art54", "7", "Artículo 54"),
     ("cff", "8", "Código Fiscal"),
+    ("pensiones", "9", "Pensiones y deducciones"),
 ]
 TOC_SPECIAL = [
     ("frontera-salto", "A", "Error de salto"),
@@ -4578,10 +5377,11 @@ TOC_SPECIAL = [
     ("frontera-origen", "C", "Origen oficial (DOF)"),
     ("frontera-linter", "D", "Linter legislativo"),
     ("frontera-cpeum", "E", f"Constitución ({CPEUM_ARTICLES})"),
+    ("frontera-amparo", "F", f"Ley de Amparo ({AMPARO_ARTICLES})"),
 ]
-assert len(TOC_LAW) - 1 == len(STATUTORY_MODULES) == 8 and len(TOC_SPECIAL) == 5
-# every entry the scroll-spy follows: the nine of the law, the dossier label and its five blocks
-assert len(TOC_LAW) + 1 + len(TOC_SPECIAL) == 15
+assert len(TOC_LAW) - 1 == len(STATUTORY_MODULES) == 9 and len(TOC_SPECIAL) == 6
+# every entry the scroll-spy follows: the ten of the law, the dossier label and its six blocks
+assert len(TOC_LAW) + 1 + len(TOC_SPECIAL) == 17
 
 
 def toc_items(entries):
@@ -4626,7 +5426,7 @@ PAGE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Derecho mexicano en Lean: hallazgos y pruebas formales</title>
-<meta name="description" content="__LAWS__ leyes y códigos mexicanos verificados, __DEFECTS__ errores confirmados en el texto vigente y __N_FORMAL__ análisis formales en Lean 4: jornada laboral 2027, ISR e IMSS 2026, RESICO, aguinaldo y PTU, liquidación laboral, artículo 54 constitucional y Código Fiscal, más un apartado especial sobre jurisprudencia de la Suprema Corte, el origen oficial de los textos un linter que simula iniciativas antes de que se voten y una auditoría de los __CP_ARTICLES__ artículos de la Constitución.">
+<meta name="description" content="__LAWS__ leyes y códigos mexicanos verificados, __DEFECTS__ errores confirmados en el texto vigente y __N_FORMAL__ análisis formales en Lean 4: jornada laboral 2027, ISR e IMSS 2026, RESICO, aguinaldo y PTU, liquidación laboral, artículo 54 constitucional, Código Fiscal y cuotas de pensiones del IMSS, más un apartado especial sobre jurisprudencia de la Suprema Corte, el origen oficial de los textos, un linter que simula iniciativas antes de que se voten y auditorías completas de los __CP_ARTICLES__ artículos de la Constitución y los __AM_ARTICLES__ de la Ley de Amparo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet">
@@ -4663,7 +5463,7 @@ __TOC__
     <div class="hero-text">
       <h1>Verificamos __LAWS__ leyes mexicanas. Esto fue lo que encontramos.</h1>
       <p>Cotejamos el texto vigente de __LAWS__ leyes, reglamentos y códigos —federales y estatales— con las normas a las que remiten. Confirmamos __DEFECTS__ errores activos: remisiones a artículos y fracciones derogados o que nunca existieron, una de ellas en la propia Constitución.</p>
-      <p>Además, formalizamos en Lean 4 —un verificador de demostraciones matemáticas— la reforma laboral que arranca en 2027, el ISR y las cuotas del IMSS de 2026, el régimen RESICO, el aguinaldo y el reparto de utilidades, la liquidación laboral, el tope de sobrerrepresentación del artículo 54 constitucional y las multas del Código Fiscal. Las pruebas señalan dónde el texto admite dos lecturas incompatibles, dónde un centavo más de sueldo o un día más de antigüedad cambia todo el resultado y dónde se sanciona una falta que dejó de existir. Un apartado especial va más allá del texto: lo cruza con jurisprudencia obligatoria de la Suprema Corte, audita su origen en el Diario Oficial, simula una iniciativa antes de que se vote y lee completos los __CP_ARTICLES__ artículos de la Constitución.</p>
+      <p>Además, formalizamos en Lean 4 —un verificador de demostraciones matemáticas— la reforma laboral que arranca en 2027, el ISR y las cuotas del IMSS de 2026, el régimen RESICO, el aguinaldo y el reparto de utilidades, la liquidación laboral, el tope de sobrerrepresentación del artículo 54 constitucional, las multas del Código Fiscal y las cuotas patronales de pensiones del IMSS. Las pruebas señalan dónde el texto admite dos lecturas incompatibles, dónde un centavo más de sueldo o un día más de antigüedad cambia todo el resultado y dónde se sanciona una falta que dejó de existir. Un apartado especial va más allá del texto: lo cruza con jurisprudencia obligatoria de la Suprema Corte, audita su origen en el Diario Oficial, simula una iniciativa antes de que se vote y lee completos los __CP_ARTICLES__ artículos de la Constitución y los __AM_ARTICLES__ de la Ley de Amparo.</p>
       <div class="pills">
         <a class="pill" href="#hallazgos">Ver los hallazgos ↓</a>
         <a class="pill" href="#jornada">Explorar Jornada 2027</a>
@@ -4676,7 +5476,7 @@ __TOC__
     <div class="strip">
       <div><p class="n">__LAWS__</p><p class="l">leyes y códigos verificados, federales y estatales</p></div>
       <div><p class="n">__DEFECTS__</p><p class="l">errores confirmados en el texto vigente</p></div>
-      <div><p class="n">__N_FORMAL__</p><p class="l">análisis formales: ocho sobre el texto de las leyes, dos sobre jurisprudencia de la Suprema Corte, un linter de iniciativas y una auditoría de la Constitución</p></div>
+      <div><p class="n">__N_FORMAL__</p><p class="l">análisis formales: nueve sobre el texto de las leyes, dos sobre jurisprudencia de la Suprema Corte, un linter de iniciativas y dos auditorías completas, de la Constitución y de la Ley de Amparo</p></div>
       <div><p class="n">__N_MODULES__</p><p class="l">módulos en Lean 4, uno por cada ley y análisis</p></div>
     </div>
   </div>
@@ -5035,19 +5835,23 @@ __TOC__
     </div>
   </section>
 
+  <section class="finding shell" id="pensiones">
+    __PENSIONES__
+  </section>
+
   <section class="frontera" id="frontera" aria-labelledby="frontera-title">
     <div class="shell">
       <div class="dossier-head">
         <div>
           <p class="badge">Apartado especial · Más allá del texto de la ley</p>
           <h2 id="frontera-title">Frontera judicial y origen oficial</h2>
-          <p class="dossier-intro">Los ocho hallazgos anteriores revisan lo que dice el texto de las leyes. Este apartado va un paso distinto: cruza esas fórmulas con criterios obligatorios de la Suprema Corte —donde termina la aritmética y empieza el criterio judicial— y audita el origen oficial de los textos frente al Diario Oficial de la Federación. Sigue con un linter que simula una iniciativa antes de que se vote y cierra con una lectura completa de los __CP_ARTICLES__ artículos de la Constitución.</p>
+          <p class="dossier-intro">Los nueve hallazgos anteriores revisan lo que dice el texto de las leyes. Este apartado va un paso distinto: cruza esas fórmulas con criterios obligatorios de la Suprema Corte —donde termina la aritmética y empieza el criterio judicial— y audita el origen oficial de los textos frente al Diario Oficial de la Federación. Sigue con un linter que simula una iniciativa antes de que se vote y cierra con dos lecturas completas: los __CP_ARTICLES__ artículos de la Constitución y los __AM_ARTICLES__ de la Ley de Amparo.</p>
         </div>
         <nav class="strata" aria-label="Contenido del apartado especial">
           <div class="stratum top">
             <p class="s-k">Norma suprema</p>
-            <p class="s-t">Los __CP_ARTICLES__ artículos de la Constitución, leídos completos</p>
-            <p class="s-b"><a class="pill" href="#frontera-cpeum">E · Constitución (__CP_ARTICLES__)</a></p>
+            <p class="s-t">Los __CP_ARTICLES__ artículos de la Constitución y los __AM_ARTICLES__ de la Ley de Amparo, leídos completos</p>
+            <p class="s-b"><a class="pill" href="#frontera-cpeum">E · Constitución (__CP_ARTICLES__)</a><a class="pill" href="#frontera-amparo">F · Ley de Amparo (__AM_ARTICLES__)</a></p>
           </div>
           <div class="stratum">
             <p class="s-k">Criterio judicial</p>
@@ -5056,7 +5860,7 @@ __TOC__
           </div>
           <div class="stratum mid">
             <p class="s-k">Texto de la ley</p>
-            <p class="s-t">Lo que revisan los <a href="#hallazgos">hallazgos 1 a 8</a></p>
+            <p class="s-t">Lo que revisan los <a href="#hallazgos">hallazgos 1 a 9</a></p>
           </div>
           <div class="stratum">
             <p class="s-k">Origen oficial</p>
@@ -5200,6 +6004,10 @@ __TOC__
       <article class="bloque" id="frontera-cpeum">
         __CPEUM__
       </article>
+
+      <article class="bloque" id="frontera-amparo">
+        __AMPARO__
+      </article>
     </div>
   </section>
 
@@ -5289,6 +6097,9 @@ tokens = {
     "__L0_CARDS__": level0_cards_html,
     "__CPEUM__": cpeum_html,
     "__CP_ARTICLES__": str(CPEUM_ARTICLES),
+    "__AMPARO__": amparo_html,
+    "__AM_ARTICLES__": str(AMPARO_ARTICLES),
+    "__PENSIONES__": pen_section_html,
     "__BL_TABS__": linter_tabs,
     "__BL_CARDS__": linter_cards_html,
     "__BL_TIMES_G__": bill_g["times"],

@@ -4,12 +4,12 @@
 >
 > **Visual showcase (Spanish):** [https://coystan.github.io/lean-mexican-law/](https://coystan.github.io/lean-mexican-law/) (built from [docs/index.html](docs/index.html))
 
-A machine-checked **Level-1 structural index of 587 Mexican laws and state codes** (including per-fracción repeal checking across 9,022 fraction citations, a Level-0 official DOF vs. SCJN compilation audit, a Level-1.5 abolished-organs audit, a **pre-publication legislative bill linter** over all 587 laws, and a **complete 136-article typed-rule & logic audit of the Mexican Constitution**) paired with **twelve formal Lean 4 proof modules** — **eight Level-2/3 statutory modules**, **two Level-3.5 SCJN jurisprudence modules**, a **Lean 4 Bill Linter (`MxLaw.BillLinter`)**, and a **Full Constitutional Logic Audit (`MxLaw.CpeumAuditoria`)** — plus **127 official-source-verified live statutory defects** and a zero-dependency interactive editorial page ([docs/index.html](docs/index.html)).
+A machine-checked **Level-1 structural index of 587 Mexican laws and state codes** (including per-fracción repeal checking across 9,022 fraction citations, a Level-0 official DOF vs. SCJN compilation audit, a Level-1.5 abolished-organs audit, a **pre-publication legislative bill linter** over all 587 laws, a **complete 136-article typed-rule & logic audit of the Mexican Constitution**, and a **complete 272-article audit of the *Ley de Amparo***) paired with **fourteen formal Lean 4 proof modules** — **nine Level-2/3 statutory modules**, **two Level-3.5 SCJN jurisprudence modules**, a **Lean 4 Bill Linter (`MxLaw.BillLinter`)**, a **Full Constitutional Logic Audit (`MxLaw.CpeumAuditoria`)**, and a **Complete *Ley de Amparo* Audit (`MxLaw.AmparoAuditoria`)** — plus **127 official-source-verified live statutory defects** and a zero-dependency interactive editorial page ([docs/index.html](docs/index.html)).
 
 - **587 texts**: 462 federal laws, codes and regulations + 125 state codes
 - **208,151 articles**, **18,076 transitorios**, **188,039 fracciones** (with **1,737 individually repealed fracciones** tracked), **27,749 incisos**
 - **50,141 article citations** + **9,022 fracción-level checks** verified by the **Lean 4.36.0 kernel** (core Lean only, no Mathlib, zero `sorry`, zero `native_decide`)
-- **600 Lean modules** (`MxLaw.Basic`, 8 Level-2/3 statutory modules, 2 Level-3.5 SCJN jurisprudence modules, `MxLaw.BillLinter`, `MxLaw.CpeumAuditoria`, and 587 per-law modules)
+- **602 Lean modules** (`MxLaw.Basic`, 9 Level-2/3 statutory modules, 2 Level-3.5 SCJN jurisprudence modules, `MxLaw.BillLinter`, `MxLaw.CpeumAuditoria`, `MxLaw.AmparoAuditoria`, and 587 per-law modules)
 
 ---
 
@@ -62,7 +62,7 @@ Every row below was flagged by the structural/Lean pipeline, triaged, and checke
 
 ## 2. Level-2 & Level-3 Formal Statutory Proofs (Where Lean Goes Beyond Python)
 
-Unlike finite table checks, these eight standalone modules prove **universally quantified (`∀`) theorems** and **constructive counterexamples** directly over pinned statutory rules, with zero `sorry`, zero `native_decide`, and standard Lean axioms only.
+Unlike finite table checks, these nine standalone modules prove **universally quantified (`∀`) theorems** and **constructive counterexamples** directly over pinned statutory rules, with zero `sorry`, zero `native_decide`, and standard Lean axioms only.
 
 ### A. 2026–2030 Workweek Transition (`MxLaw/Jornada2027.lean`)
 Formalizes CPEUM Art. 123-A IV & XI (DOF `2026-03-03`, código `5781417`) and the LFT reform to Arts. 58–68 and transitorios Segundo, Cuarto, Quinto & Séptimo (DOF `2026-05-01`, código `5786537`), taking effect **1 January 2027**, in exact half-hour natural arithmetic (`HalfHours := Nat`).
@@ -136,13 +136,22 @@ Key machine-checked theorems (8 total):
 - `exact_orphan_sanctions`: across all 59 live brackets, *precisely* `cff82.xiii` and `cff82.xv` sanction fractions repealed in DOF 2013-12-09.
 - `rmf_update_preserves_coverage`, `rmf_update_preserves_orphans`, `rmf_cannot_fix_cff_orphans`: **`∀ upd : String → Nat × Nat`**, executive RMF Anexo 5 inflation updates can never alter the infraction-to-sanction graph or clear those two 2013 orphan sanctions — only a congressional decree can.
 
+### I. 2023–2030 Employer Pensions & Personal Deductions Cap (`MxLaw/PensionesLss2030.lean`)
+Formalizes the **LSS Art. 168 fr. II a) & Transitorio Segundo** (DOF `2020-12-16`) 8-band employer CEAV pension ramp (`2023→2030`), LSS Art. 168 fr. IV *Cuota Social*, and **LISR Art. 151 último párrafo** (`min(5 UMAs anuales, 15% ingresos)`) against 2026 INEGI UMA (`$117.31/day`, `$42,794.64/yr`) and CONASAMI minimum wages (`$315.04` General, `$440.87` ZLFN).
+
+Key machine-checked theorems (6 total):
+- `lss168_dead_bands_general_2026` & `lss168_dead_bands_zlfn_2026`: proves Row 2 (`[1.01 SM = $318.19, 1.50 UMA = $175.96]`) is **mathematically inverted/empty (`∅`)**, leaving **3 unreachable dead bands** in Zona General (`∀ sbc ≥ 31504, 4 ≤ ceavBand false sbc`) and **5 unreachable dead bands** in Border Zone ZLFN (`∀ sbc ≥ 44087, 6 ≤ ceavBand false sbc`).
+- `lss168_smg_employer_cliff_2026_and_2030`: paying `$0.01/day` above minimum wage (`SBC $330.57 → $330.58` General; `$462.60 → $462.61` ZLFN) jumps 30-day employer CEAV by **`+$285.24/mo`** (2026) and **`+$570.46/mo` (`2.83×`)** (2030) in General zone, and by **`+$480.62/mo`** (2026) and **`+$961.36/mo` (`3.20×`)** (2030) in ZLFN.
+- `lss168_4_uma_cliff_2026_and_2030` & `lss168_rates_strictly_increasing_across_bands`: crossing `4.00 UMA` (`$469.24 → $469.25` SBC) adds **`+$126.72/mo`** (2026) / **`+$253.15/mo`** (2030) in employer CEAV (plus loss of federal *Cuota Social*), with strictly rising rates across all 8 bands and `2026 → 2030`.
+- `lisr151_deduction_cap_crossover_and_erosion`: **`∀ income ≥ $1,426,488.00/yr` (`$118,874.00/mo`)**, LISR Art. 151 personal deductions freeze flat at **`$213,973.20/yr`** (`5 UMAs anuales`), reflecting **`-$360,974.80/yr`** in UMA erosion relative to literal `5 × 365 SMG` (`$574,948.00/yr`).
+
 ---
 
-## 2B. Beyond Statutory Text: SCJN Jurisprudence & Level-0 Official Provenance (Level 3.5 & Level 0)
+## 2B. Beyond Statutory Text: SCJN Jurisprudence, Bill Linter & Full-Statute Audits (Level 3.5 & Level 0)
 
-Unlike Sections 1–2 (which verify statutory text and formulas as written), these two modules and the Level-0 audit explicitly cross into the boundary where **Supreme Court jurisprudence reshapes statutory arithmetic** and where **official gazette promulgation diverges from consolidated repositories**. Lean proves the exact mathematical consequences of each judicial reading; deciding legal validity remains a human judicial (Level-4) act.
+Unlike Sections 1–2 (which verify statutory text and formulas as written), these modules and audits explicitly cross into the boundary where **Supreme Court jurisprudence reshapes statutory arithmetic**, where **official gazette promulgation diverges from consolidated repositories**, and where **entire foundational statutes (CPEUM & Ley de Amparo) are audited end-to-end**. Lean proves the exact mathematical consequences of each judicial reading; deciding legal validity remains a human judicial (Level-4) act.
 
-### I. SCJN "Error de Salto" Doctrine (`MxLaw/ErrorDeSaltoScjn.lean`)
+### J. SCJN "Error de Salto" Doctrine (`MxLaw/ErrorDeSaltoScjn.lean`)
 Imports `MxLaw.IsrTarifas`, `MxLaw.ImssNomina2026`, and `MxLaw.Resico` directly and tests them against a single formal specification of **SCJN Pleno Jurisprudencia `P./J. 90/99`** (Registro digital `193366`, CPEUM Art. 31 fr. IV — plus `P./J. 109/99` Reg. `192849` and `P./J. 10/2003` Reg. `184291`):
 
 Key machine-checked theorems (8 total):
@@ -151,17 +160,17 @@ Key machine-checked theorems (8 total):
 - `subsidio_empleo_2026_has_jump_error`, `imss_nomina_2026_has_two_distinct_jump_errors`, `resico_violates_no_jump_error_all_years`: constructive `HasJumpError` proofs on Subsidio (`-$535.64`), IMSS LSS Art. 36 (`-$235.52`) + Subsidio (`-$535.64`), and RESICO monthly (`-$1,041.66`) / annual (`-$12,499.99`) for both `2026` and `2027`.
 - `marginal_bracket_structure_prevents_jump_error` & `whole_base_rate_jump_forces_jump_error`: **universal design theorems** proving every exact marginal-excess tariff (`r₁, r₂ < 100%`) is mathematically immune to `error de salto`, whereas *any* whole-base rate jump where `(r₂ - r₁) × t > 10000` necessarily violates monotonicity. *(Level-4 caveat: proving a mathematical jump does not itself declare an opt-in regime or tax subsidy unconstitutional; courts evaluate holistic proportionality.)*
 
-### J. Binding SCJN Labor & Pension Precedent vs. Literal Text (`MxLaw/JurisprudenciaLaboral.lean`)
+### K. Binding SCJN Labor & Pension Precedent vs. Literal Text (`MxLaw/JurisprudenciaLaboral.lean`)
 Formalizes two landmark Segunda Sala jurisprudencias where judicial interpretation dramatically changes the statutory formula (8 theorems total):
 - **LFT Art. 48 (`2a./J. 165/2016 (10a.)`, Reg. `2013286` + `2a./J. 28/2016`, Reg. `2011180`):** compares SCJN's binding simple-interest reading (`2%/mo` on 15 months' salary) against literal monthly compounding of `"capitalizable al momento del pago"` (`art48_readings_agree_up_to_13_months`, `art48_compound_ge_simple`, `art48_scjn_vs_compound_witnesses_15k`: at `$15,000/mo`, gap grows from `+$6,354.36` at 24m to `+$28,898.25` at 36m and **`+$141,090.44` at 60m**). `art48_compound_overtakes_uncapped_at_month_118` proves that at **month 118**, literal monthly compounding (`$1,790,693.98`) actually overtakes pre-2012 uncapped full salary (`$1,770,000.00`), mathematically vindicating SCJN's rationale.
 - **ISSSTE 10-UMA Pension Cap (`2a./J. 30/2021 (10a.)`, CT `200/2020`, Reg. `2023299`):** compares binding `10 UMAs` (`$35,193.00/mo` in 2026) against the statutory text's literal `10 salarios mínimos` (`$94,512.00/mo`), proving a **`-$59,319.00/mo` (`-62.76%`, `-$711,828/yr`, `-$14,236,560` over 20 years)** reduction for all pensionable salaries `≥ 10 SMG` (`issste_2026_cap_divergence`, `issste_uma_cap_universal_impact`).
 
-### K. Level-0 Official Provenance Audit (`reviews/level0_dof_audit.json`)
+### L. Level-0 Official Provenance Audit (`reviews/level0_dof_audit.json`)
 Verifies official gazette fidelity against consolidated texts:
 - **Direct DOF-to-SCJN cotejo:** `11/11` substantive clauses and `11/11` transitorios from SHA-256-pinned DOF decrees (`2026-03-03` CPEUM 123-A, código `5781417`; `2026-05-01` LFT, código `5786537`) match SCJN consolidated text word-for-word — while flagging the **vacatio legis trap** where SCJN overwrote LFT Arts. 59 (`"cuarenta horas"`) and 66 (`"doce horas"`) immediately while keeping the active 2026–2029 gradual schedules solely in `decree:55` transitories.
 - **Corpus-wide Level-0 forensics across 587 laws:** **`3,597` articles across `352` laws (`60.0%`)** preserve verbatim official gazette typos marked `(SIC)`; **`6,195` articles across `140` laws** carry SCJN `N. DE E.` editorial warnings; `268` editions are from 2025–2026 while `188` predate 2020 (oldest: 1927), alongside documented compilation cases (Zacatecas `"II (SIC)."`, Campeche `"Artículo. 219 Quáter.-"`, LISR Art. 113-E premature `$5M` overwrite before `2027-01-01`, Sinaloa 1975 edition).
 
-### L. Legislative Bill Linter: Pre-Publication Checks (`MxLaw/BillLinter.lean` + `tools/lint_bill.py`)
+### M. Legislative Bill Linter: Pre-Publication Checks (`MxLaw/BillLinter.lean` + `tools/lint_bill.py`)
 Applies typed legislative amendment patches (`repealArticle`, `repealFraccion`, `addArticle`, `modifyArticle`, `set_parameter`) **before publication** across the 587-law citation graph (`tools/lint_bill.py`, stdlib-only, `<3 s`) and inside Lean 4 (`MxLaw/BillLinter.lean`, 9 theorems):
 - **Engine meta-theorems:** `applyBill_nil`, `applyBill_append`, `lintBill_empty_is_clean`.
 - **Historical DOF replays (proving pre-publication catch):**
@@ -179,7 +188,7 @@ python3 tools/lint_bill.py --self-test
 python3 tools/lint_bill.py examples/bills/iniciativa_aguinaldo_30_dias.json
 ```
 
-### M. Complete 136-Article Logic Audit of the Mexican Constitution (`MxLaw/CpeumAuditoria.lean` + `reviews/cpeum_rules.jsonl` + `reviews/cpeum_audit.json`)
+### N. Complete 136-Article Logic Audit of the Mexican Constitution (`MxLaw/CpeumAuditoria.lean` + `reviews/cpeum_rules.jsonl` + `reviews/cpeum_audit.json`)
 Covers **100% of all 136 articles** of the *Constitución Política de los Estados Unidos Mexicanos* (490,953 chars): **499 verbatim-quote-verified typed normative rules** ([reviews/cpeum_rules.jsonl](reviews/cpeum_rules.jsonl)) and **14 objective, second-reading-verified findings** ([reviews/cpeum_audit.json](reviews/cpeum_audit.json)) plus **16 official `(sic)` gazette typos across 12 articles**, with **8 machine-checked Lean 4 theorems**:
 - **Direct contradiction (`scjn_presidency_art94_vs_art97_contradiction`):** Art. 94 párr. 3 (DOF `2024-09-15`) mandates a **2-year rotating SCJN Presidency by popular vote**, while unamended Art. 97 párr. 5 still mandates a **4-year SCJN President elected by the Pleno**.
 - **Pigeonhole impossibility (`tdj_art100_pigeonhole_recusal_impossible`):** Art. 100 staffs the *Tribunal de Disciplina Judicial* with **5** magistrates, assigns first instance to **3**-judge commissions, and requires **4 votes** on appeal in the Pleno — leaving only `2` non-commission judges, so at least **2 of the 3 appealed judges must vote on their own appeal**.
@@ -188,6 +197,14 @@ Covers **100% of all 136 articles** of the *Constitución Política de los Estad
 - **Broken / off-by-one citations & duplicate labels (`art3_vi_paragraph_off_by_one`, `art72_and_art123b_duplicate_labels`):** Art. 3o fr. VI cites a nonexistent **12th paragraph** before Fr. I (only 11 exist); BOTH **Art. 79** and **Art. 122 Base IV** still cite repealed **Art. 95 fr. II**; Art. 27 fr. VIII inc. c) cites `"la fracción anterior"` instead of inciso b); Art. 72 duplicates inciso **`I (SIC).-`** (missing `J`); Art. 123-B duplicates fraction **`XI (SIC).-`** (missing `IX`).
 - **Residual abolished institutions:** `"Distrito Federal"` in 4 live articles (Arts. 26, 73, 79, 109) + `"Asamblea Legislativa del Distrito Federal"` (Art. 73, 10 years after 2016); `"auto de formal prisión"` (Art. 38 fr. II, 18 years after 2008); `"Consejos de las Judicaturas Locales"` (Art. 108 vs. Art. 110); Art. 89 fr. XVI vs. Art. 102-A FGR recess appointment clash.
 - **Quorum & amendment bounds (`constitutional_quorums_and_amendment_bounds`):** Art. 63 quorums (`251/500`, `65/128`), Art. 105 `33%` standing (`165`, `43`) & `6/9` SCJN invalidation, Art. 135 `2/3` of present Deputies (`168` at minimum quorum up to `334` full attendance) + `≥ 17/32` state legislatures.
+
+### O. Complete 272-Article Audit of the *Ley de Amparo* (`MxLaw/AmparoAuditoria.lean` + `reviews/amparo_audit.json`)
+Covers **100% of all 272 articles** of the *Ley de Amparo* (238,554 chars): **113 extracted procedural deadlines & thresholds** and **8 objective, second-reading-verified findings** ([reviews/amparo_audit.json](reviews/amparo_audit.json)) with **5 zero-axiom Lean 4 theorems**:
+- **Direct procedural antinomy (`extradition_art126_vs_art127_antinomy`):** Art. 126 mandates *suspensión de oficio y de plano* in the admission order for `extradición`, while Art. 127 fr. I mandates opening an *incidente de suspensión de oficio* under party-requested rules for the exact same `extradición` case (`¬ ∃ t, satisfiesBothExtraditionTracks t`).
+- **Wrong Title cross-reference (`art158_wrong_title_reference`):** Art. 158 directs suspension execution & compliance to **`Título Quinto`** (Fines & Crimes, Arts. 236–271) instead of **`Título Tercero`** (Compliance & Execution, Arts. 192–214).
+- **Paragraph off-by-one shifts (`art88_and_art129_paragraph_shifts`):** Art. 88 ¶4 sanctions omitting *"la transcripción a que se refiere el párrafo primero"* (located in **paragraph 2**); Art. 129 fr. XII still cites *"el párrafo segundo del artículo 22"* CPEUM for *extinción de dominio* (moved to **paragraph 3** since March 2019).
+- **Unitless fine (`art254_unitless_fine_vs_uma_clause`):** Art. 254 clause 1 imposes *"multa de cincuenta a quinientos días"* with **no statutory unit** (`none`), right before *"230 a 2,295 Unidades de Medida y Actualización"* (`some .uma`) in the very same sentence.
+- **Residual abolished bodies & texts:** Art. 107 fr. IX retains indirect amparo against extinguished `COFECE` & `IFT`; Arts. 107 fr. I c) & 232 still cite the abolished `Estatuto de Gobierno del Distrito Federal`; Art. 263 still lists *"las juntas"* (abolished labor boards) in criminal liability; Art. 232 retains plural verbs (*"Cuando el Pleno ... establezcan ... determinen"*) after Salas were deleted in March 2025.
 
 ---
 
@@ -238,14 +255,14 @@ AI verdicts live in `reviews/ai_review_*.csv`; rows remain `unverified` until ch
 # Regenerate all 587 L1 modules, faults/*.csv and summary.json (stdlib only, deterministic)
 python3 tools/generate.py
 
-# Build all 600 Lean 4.36.0 modules (size-tiered for laptop RAM)
+# Build all 602 Lean 4.36.0 modules (size-tiered for laptop RAM)
 ./tools/build_all.sh
 
 # Rebuild the zero-dependency Spanish showcase page (docs/index.html, GitHub Pages ready)
 python3 tools/build_site.py
 ```
 
-**Measured build:** All **600 modules** (`Build completed successfully`, `1204 jobs`) compile cleanly on Lean 4.36.0 with zero errors, zero warnings, zero `sorry`, and zero `native_decide` (full cold 592-module build: **54 min 20 s** / `3,260 s` in ultra-low-RAM mode `./tools/build_all.sh 1 1 2`; incremental addition of `MxLaw.CpeumAuditoria` + root `MxLaw`: `< 3 s`; largest single module `L_puebla_codigo_civil`: 1.65 GB peak RSS / 35.7 s).
+**Measured build:** All **602 modules** (`Build completed successfully`, `1208 jobs`) compile cleanly on Lean 4.36.0 with zero errors, zero warnings, zero `sorry`, and zero `native_decide` (full cold 592-module build: **54 min 20 s** / `3,260 s` in ultra-low-RAM mode `./tools/build_all.sh 1 1 2`; incremental addition of `MxLaw.PensionesLss2030` + `MxLaw.AmparoAuditoria` + root `MxLaw`: `4.84 s`; largest single module `L_puebla_codigo_civil`: 1.65 GB peak RSS / 35.7 s).
 
 **Mutation tests (verified non-vacuous):** Dropping a repealed fracción (`mut_a` on `L_cpeum`: Art. 79 → Art. 95 fr. II), altering a repealed article (`mut_b`), claiming an existing key is absent (`mut_c`), altering a missing fracción (`mut_d` on `RISAT` Art. 31 → Art. 12 fr. XLV), or faking a duplicate article (`mut_e`) are all rejected by Lean's `decide +kernel`.
 
