@@ -1,13 +1,13 @@
 {
   "audit_date": "2026-12-10",
   "base_commit": "a0ff5837f796c6f241fb40e164b31f0f5b206db9",
-  "hygiene_count": 12,
-  "alternatives_count": 5,
-  "total_proposals": 17,
+  "hygiene_count": 15,
+  "alternatives_count": 10,
+  "total_proposals": 25,
   "hygiene_by_subgroup": {
     "citas_rotas": 5,
     "polaridad_y_erratas": 4,
-    "sanciones_y_organos": 3
+    "sanciones_y_organos": 6
   },
   "hygiene_patches": [
     {
@@ -254,6 +254,69 @@
       "lean_ref": null,
       "law_group": "lamp",
       "law_group_label": "Ley de Amparo"
+    },
+    {
+      "id": "patch_cnpp_smg_to_uma",
+      "tier": "higiene_univoca",
+      "subgroup": "sanciones_y_organos",
+      "law_id": "cnpp",
+      "law_name": "CNPP",
+      "law_group": "cnpp",
+      "law_group_label": "CNPP",
+      "articles": [
+        "article:57",
+        "article:104",
+        "article:355",
+        "article:471"
+      ],
+      "title_es": "Desindexar multas de apremio y disciplina a UMA (arts. 57, 104, 355 y 471)",
+      "rationale_es": "El Transitorio Cuarto de la reforma constitucional del 27 de enero de 2016 ordenó sustituir toda referencia a salarios mínimos en multas por UMA en un plazo de un año; cuatro artículos del CNPP siguen tasando multas de hasta 5,000 salarios mínimos.",
+      "check_law": "cnpp",
+      "check_article": "article:355",
+      "texto_vigente": "II. Multa de veinte a cinco mil salarios mínimos;",
+      "texto_propuesto": "II. Multa de veinte a cinco mil Unidades de Medida y Actualización;",
+      "lean_verified": false,
+      "lean_ref": null
+    },
+    {
+      "id": "patch_lamp_art254_uma_unit",
+      "tier": "higiene_univoca",
+      "subgroup": "sanciones_y_organos",
+      "law_id": "lamp",
+      "law_name": "Ley de Amparo",
+      "law_group": "lamp",
+      "law_group_label": "Ley de Amparo",
+      "articles": [
+        "article:254"
+      ],
+      "title_es": "Especificar unidad UMA en la multa sin unidad («cincuenta a quinientos días», art. 254)",
+      "rationale_es": "Al actualizar las multas de los arts. 240–256 a UMA, la primera cláusula del art. 254 quedó como «cincuenta a quinientos días» sin unidad ni referencia, justo antes de fijar 230 a 2,295 UMAs en la misma oración.",
+      "check_law": "lamp",
+      "check_article": "article:254",
+      "texto_vigente": "se le impondrá multa de cincuenta a quinientos días; si a pesar de la solicitud del órgano jurisdiccional de amparo",
+      "texto_propuesto": "se le impondrá multa de cincuenta a quinientas Unidades de Medida y Actualización; si a pesar de la solicitud del órgano jurisdiccional de amparo",
+      "lean_verified": true,
+      "lean_ref": "MxLaw.AmparoAuditoria.art254_unitless_fine_vs_uma_clause"
+    },
+    {
+      "id": "patch_uma_498_transitorio_2016",
+      "tier": "higiene_univoca",
+      "subgroup": "sanciones_y_organos",
+      "law_id": "lgs",
+      "law_name": "Desindexación UMA (134 leyes · ej. LGS art. 421)",
+      "law_group": "uma",
+      "law_group_label": "Desindexación UMA (134 leyes)",
+      "articles": [
+        "article:421"
+      ],
+      "title_es": "Completar la desindexación constitucional de 2016 en 498 artículos activos (92 leyes federales y 42 códigos estatales)",
+      "rationale_es": "Diez años después del decreto constitucional del 27 de enero de 2016, 498 artículos vigentes en 134 ordenamientos (encabezados en el ámbito federal por la Ley General de Salud con 20 artículos y la Ley de Migración con 17) siguen expresando multas en «veces/días de salario mínimo».",
+      "check_law": "lgs",
+      "check_article": "article:421",
+      "texto_vigente": "Se sancionará con una multa equivalente de seis mil hasta doce mil veces el salario mínimo general diario vigente en la zona económica de que se trate",
+      "texto_propuesto": "Se sancionará con una multa equivalente de seis mil hasta doce mil veces el valor diario de la Unidad de Medida y Actualización",
+      "lean_verified": false,
+      "lean_ref": null
     }
   ],
   "design_alternatives": [
@@ -294,7 +357,7 @@
       "option_b_es": "Aplicar cada incremento de tasa solo al excedente del SBC sobre el umbral anterior, eliminando el salto brusco al rebasar el mínimo y las 4 UMAs.",
       "lean_ref": "MxLaw.ParchesVerificados.lss168_reanchored_bands_all_reachable",
       "law_group": "lss",
-      "law_group_label": "LSS · Pensiones"
+      "law_group_label": "Seguridad social (LSS e ISSSTE)"
     },
     {
       "id": "alt_antinomias_procesales",
@@ -321,14 +384,80 @@
       "lean_ref": "MxLaw.ParchesVerificados.cpeum_art100_tdj_recusal_fix_iff",
       "law_group": "cpeum",
       "law_group_label": "Constitución (CPEUM)"
+    },
+    {
+      "id": "alt_lss_art36_smg_phaseout",
+      "tier": "alternativa_diseno",
+      "law_name": "LSS art. 36 (cuota obrera IMSS sobre salario mínimo)",
+      "law_group": "lss",
+      "law_group_label": "Seguridad social (LSS e ISSSTE)",
+      "defect_summary_es": "Al ganar $0.01 arriba del salario mínimo mensual ($9,451.20 → $9,451.21), termina de golpe la absorción patronal de la cuota obrera y el neto cae -$235.52/mes (zona muerta de $271.87).",
+      "option_a_title": "Opción A · Desvanecimiento lineal de la absorción patronal ($500 sobre el mínimo)",
+      "option_a_es": "Reducir gradualmente la cuota obrera absorbida por el patrón a lo largo de $500.00 adicionales sobre el salario mínimo ($9,451.20 a $9,951.20/mes). Demostrado en Lean: elimina el escalón de -$235.52 y reduce la zona muerta de $271.87 a $0.00.",
+      "option_b_title": "Opción B · Aplicar la cuota obrera únicamente al excedente sobre el salario mínimo",
+      "option_b_es": "Exentar permanentemente el tramo equivalente a un salario mínimo y calcular la cuota obrera solo sobre el excedente salarial, evitando cualquier discontinuidad en cualquier nivel de ingreso.",
+      "lean_ref": "MxLaw.ParchesVerificados.lss_art36_phaseout_eliminates_cliff"
+    },
+    {
+      "id": "alt_lisr_art93_xiv_aguinaldo_smg",
+      "tier": "alternativa_diseno",
+      "law_name": "LISR art. 93 fr. XIV (aguinaldo, prima vacacional y PTU)",
+      "law_group": "lisr",
+      "law_group_label": "ISR y Subsidio",
+      "defect_summary_es": "La exención de 30 UMAs ($3,519.30) ya quedó debajo del aguinaldo mínimo legal de 15 días ($4,725.60 general; $6,613.05 frontera), y con la iniciativa de 30 días la base gravable salta 4.9× en zona general y 3.1× en frontera.",
+      "option_a_title": "Opción A · Restituir la referencia a 30 días de salario mínimo (y 15 SM en prima/PTU)",
+      "option_a_es": "Volver al texto literal del art. 93 fr. XIV vinculado al salario mínimo general ($9,451.20 en 2026). Demostrado en Lean: regresa a $0 la base gravable del aguinaldo mínimo tanto con 15 días como con la iniciativa de 30 días.",
+      "option_b_title": "Opción B · Elevar el umbral a 80 UMAs en aguinaldo y 40 UMAs en prima/PTU",
+      "option_b_es": "Mantener la unidad UMA pero actualizar los múltiplos para restablecer el poder adquisitivo real de la exención frente al salario mínimo actual sin re-indexar al salario mínimo.",
+      "lean_ref": "MxLaw.ParchesVerificados.aguinaldo_and_zlfn_uma_patches_verified"
+    },
+    {
+      "id": "alt_lisr_art93_xiii_liquidacion_zlfn",
+      "tier": "alternativa_diseno",
+      "law_name": "LISR art. 93 fr. XIII y LFT art. 162 (liquidación y prima de antigüedad)",
+      "law_group": "lisr",
+      "law_group_label": "ISR y Subsidio",
+      "defect_summary_es": "En Frontera Norte, la prima de antigüedad topada ($10,580.88/año) ya rebasa las 90 UMAs exentas ($10,557.90/año); además, renunciar voluntariamente al año 14 da $0 y al año 15 salta de golpe a $113,414 (general) o $158,713 (frontera).",
+      "option_a_title": "Opción A · Subir la exención a 100 UMAs/año (o 90 días de SM) y volver gradual la prima",
+      "option_a_es": "Elevar el tope de 90 a 100 UMAs ($11,731/año) elimina el cruce fiscal en frontera norte (demostrado en Lean: $10,580.88 ≤ $11,731.00); volver proporcional la prima por renuncia elimina el acantilado del año 15.",
+      "option_b_title": "Opción B · Exentar explícitamente la prima legal mínima de antigüedad",
+      "option_b_es": "Mantener el límite general de 90 UMAs por año de servicio pero declarar exento el monto mínimo legal del art. 162 LFT en cualquier zona salarial.",
+      "lean_ref": "MxLaw.ParchesVerificados.aguinaldo_and_zlfn_uma_patches_verified"
+    },
+    {
+      "id": "alt_lisr_art151_deducciones_uma",
+      "tier": "alternativa_diseno",
+      "law_name": "LISR art. 151 último párr. (tope de deducciones personales)",
+      "law_group": "lisr",
+      "law_group_label": "ISR y Subsidio",
+      "defect_summary_es": "Desde $1,426,488/año de ingreso, las deducciones personales se congelan en 5 UMAs anuales ($213,973.20) — una erosión de -$360,974.80/año frente al texto de 5 salarios mínimos anuales ($574,948.00).",
+      "option_a_title": "Opción A · Actualizar el techo a 10–13 UMAs anuales (o 5 salarios mínimos)",
+      "option_a_es": "Elevar el techo de 5 UMAs a 13 UMAs anuales ($556,330.32) o 5 salarios mínimos ($574,948.00) restituye el tope real previo a la brecha UMA–SM (demostrado en Lean).",
+      "option_b_title": "Opción B · Mantener 5 UMAs con tope porcentual único o gastos médicos fuera del techo",
+      "option_b_es": "Conservar el límite global de 5 UMAs para gastos generales y excluir del tope deducciones catastróficas de salud y aportaciones voluntarias al retiro.",
+      "lean_ref": "MxLaw.ParchesVerificados.lisr151_and_issste_cap_restoration_verified"
+    },
+    {
+      "id": "alt_issste_10uma_vs_10sm",
+      "tier": "alternativa_diseno",
+      "law_name": "Ley del ISSSTE y jurisprudencia 2a./J. 30/2021 (tope de pensión)",
+      "law_group": "lss",
+      "law_group_label": "Seguridad social (LSS e ISSSTE)",
+      "defect_summary_es": "El texto legal refiere 10 salarios mínimos ($94,512/mes en 2026), pero el criterio vinculante de la SCJN aplica 10 UMAs ($35,193/mes): una brecha de -$59,319/mes (-62.8%) entre texto y aplicación.",
+      "option_a_title": "Opción A · Armonizar el texto legal al criterio vigente o subir el tope en UMAs",
+      "option_a_es": "Escribir explícitamente en la ley la unidad aplicable (por ejemplo, homologar el techo con las 25 UMAs del IMSS = $87,982.50/mes en 2026, demostrado en Lean) para eliminar la divergencia entre ley y jurisprudencia.",
+      "option_b_title": "Opción B · Legislar explícitamente el tope en salarios mínimos con financiamiento actuarial",
+      "option_b_es": "Si el Congreso busca preservar el tope de 10 salarios mínimos, establecerlo expresamente en reforma legal con su regla de sostenibilidad fiscal y de cuotas.",
+      "lean_ref": "MxLaw.ParchesVerificados.lisr151_and_issste_cap_restoration_verified"
     }
   ],
   "proposals_by_law_group": {
     "cpeum": 3,
-    "cnpp": 7,
-    "lamp": 3,
+    "cnpp": 8,
+    "lamp": 4,
     "cff": 1,
-    "lisr": 2,
-    "lss": 1
+    "uma": 1,
+    "lisr": 5,
+    "lss": 3
   }
 }

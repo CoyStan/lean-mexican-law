@@ -10,6 +10,7 @@ import csv
 import datetime
 import difflib
 import html
+import itertools
 import json
 import re
 from collections import Counter, defaultdict
@@ -3211,8 +3212,8 @@ for law_id, unit_id, entity, tag, where in ORGAN_HIGHLIGHTS:
     organ_cards.append({"tag": tag, "where": where, "quote": ref["evidence_quote"].strip()})
 
 # ---------------------------------------------------------------------------------------------
-# Propuestas de ley: reviews/parches_legislativos.json holds the seventeen proposals (twelve one-answer
-# corrections, five design choices with two options each) and MxLaw/ParchesVerificados.lean the eight
+# Propuestas de ley: reviews/parches_legislativos.json holds the twenty-five proposals (fifteen one-answer
+# corrections, ten design choices with two options each) and MxLaw/ParchesVerificados.lean the eleven
 # theorems about them. Both files must agree on the inventory; the before/after figures are recomputed
 # here from the Lean definitions and matched against the statements the kernel checked.
 # ---------------------------------------------------------------------------------------------
@@ -3223,8 +3224,10 @@ parches = json.loads((root / "reviews/parches_legislativos.json").read_text("utf
 PARCHES_THEOREMS = [
     "parches_inventory", "subsidio_phaseout_eliminates_cliff", "resico_marginal_eliminates_all_cliffs",
     "lss168_reanchored_bands_all_reachable", "cff82_after_repeal_zero_orphans", "cnpp_art240_negation_fix",
-    "cnpp_art476_single_window_nonempty", "cpeum_art100_tdj_recusal_fix_iff",
+    "cnpp_art476_single_window_nonempty", "cpeum_art100_tdj_recusal_fix_iff", "lss_art36_phaseout_eliminates_cliff",
+    "aguinaldo_and_zlfn_uma_patches_verified", "lisr151_and_issste_cap_restoration_verified",
 ]
+assert len(PARCHES_THEOREMS) == 11
 assert re.findall(r"^theorem (\w+) :", parches_src, re.M) == PARCHES_THEOREMS
 parches_code = re.sub(r"`[^`\n]*`", "", parches_src)
 assert not re.search(r"\bsorry\b", parches_code) and not re.search(r"\bnative_decide\b", parches_code)
@@ -3234,18 +3237,18 @@ pr_inventory = {
     for name in ("hygienePatchCount", "citasRotasPatches", "designAlternativeCount", "totalProposalsCount",
                  "polaridadErratasPatches", "sancionesOrganosPatches")
 }
-assert list(pr_inventory.values()) == [12, 5, 5, 17, 4, 3], pr_inventory
-assert (parches["hygiene_count"], parches["alternatives_count"], parches["total_proposals"]) == (12, 5, 17)
-assert parches["hygiene_by_subgroup"] == dict(zip(PR_SUBGROUPS, (5, 4, 3)))
-assert parches["proposals_by_law_group"] == {"cnpp": 7, "cpeum": 3, "lamp": 3, "lisr": 2, "lss": 1, "cff": 1}
+assert list(pr_inventory.values()) == [15, 5, 10, 25, 4, 6], pr_inventory
+assert (parches["hygiene_count"], parches["alternatives_count"], parches["total_proposals"]) == (15, 10, 25)
+assert parches["hygiene_by_subgroup"] == dict(zip(PR_SUBGROUPS, (5, 4, 6)))
+assert parches["proposals_by_law_group"] == {"cnpp": 8, "lisr": 5, "lamp": 4, "cpeum": 3, "lss": 3, "cff": 1, "uma": 1}
 pr_hygiene, pr_alternatives = parches["hygiene_patches"], parches["design_alternatives"]
 assert all(p["tier"] == "higiene_univoca" for p in pr_hygiene) and all(p["tier"] == "alternativa_diseno" for p in pr_alternatives)
 PR_HYGIENE, PR_ALTERNATIVES, PR_TOTAL = len(pr_hygiene), len(pr_alternatives), len(pr_hygiene) + len(pr_alternatives)
-assert (PR_HYGIENE, PR_ALTERNATIVES, PR_TOTAL) == (12, 5, 17)
+assert (PR_HYGIENE, PR_ALTERNATIVES, PR_TOTAL) == (15, 10, 25)
 assert Counter(p["subgroup"] for p in pr_hygiene) == parches["hygiene_by_subgroup"]
 assert len({p["id"] for p in pr_hygiene + pr_alternatives}) == PR_TOTAL
 assert all(isinstance(p["lean_verified"], bool) and p["lean_verified"] == (p["lean_ref"] is not None) for p in pr_hygiene)
-# a proposal that cites this module must cite one of its eight theorems
+# a proposal that cites this module must cite one of its eleven theorems
 pr_refs = [p["lean_ref"] for p in pr_hygiene + pr_alternatives if p.get("lean_ref")]
 assert all(re.fullmatch(r"MxLaw\.\w+\.\w+", ref) for ref in pr_refs), pr_refs
 assert all(ref.rsplit(".", 1)[1] in PARCHES_THEOREMS for ref in pr_refs if ref.startswith("MxLaw.ParchesVerificados.")), pr_refs
@@ -3254,10 +3257,11 @@ for ref in pr_refs:
     module, theorem = ref.split(".")[1:]
     assert module in FORMAL_MODULES and f"theorem {theorem}" in (root / f"MxLaw/{module}.lean").read_text("utf8"), ref
 
-# filter order and short names of the six law groups; the long label of each group comes from the JSON
+# filter order (most proposals first) and short names of the seven law groups; the long label of each
+# group comes from the JSON
 PR_LAWS = [
-    ("cnpp", "CNPP"), ("cpeum", "Constitución"), ("lamp", "Ley de Amparo"), ("lisr", "ISR y Subsidio"),
-    ("lss", "LSS · Pensiones"), ("cff", "Código Fiscal"),
+    ("cnpp", "CNPP"), ("lisr", "ISR y Subsidio"), ("lamp", "Ley de Amparo"), ("cpeum", "Constitución"),
+    ("lss", "Seguridad social · LSS e ISSSTE"), ("cff", "Código Fiscal"), ("uma", f"Desindexación UMA · {UMA_SCAN_LAWS} leyes"),
 ]
 pr_groups = {key: {"short": short, "hygiene": [], "alternatives": []} for key, short in PR_LAWS}
 for p in pr_hygiene:
@@ -3267,9 +3271,16 @@ for p in pr_alternatives:
 for key, g in pr_groups.items():
     (g["label"],) = {p["law_group_label"] for p in g["hygiene"] + g["alternatives"]}
     assert len(g["hygiene"]) + len(g["alternatives"]) == parches["proposals_by_law_group"][key], key
-assert [(len(g["hygiene"]), len(g["alternatives"])) for g in pr_groups.values()] == [(6, 1), (2, 1), (3, 0), (0, 2), (0, 1), (1, 0)]
+assert [(len(g["hygiene"]), len(g["alternatives"])) for g in pr_groups.values()] == [(7, 1), (0, 5), (4, 0), (2, 1), (0, 3), (1, 0), (1, 0)]
 assert [g["label"] for g in pr_groups.values()] == [
-    "CNPP", "Constitución (CPEUM)", "Ley de Amparo", "ISR y Subsidio", "LSS · Pensiones", "Código Fiscal (CFF)"]
+    "CNPP", "ISR y Subsidio", "Ley de Amparo", "Constitución (CPEUM)", "Seguridad social (LSS e ISSSTE)", "Código Fiscal (CFF)",
+    f"Desindexación UMA ({UMA_SCAN_LAWS} leyes)"]
+pr_sizes = [len(g["hygiene"]) + len(g["alternatives"]) for g in pr_groups.values()]
+assert pr_sizes == sorted(pr_sizes, reverse=True) == [8, 5, 4, 3, 3, 1, 1] and set(pr_groups) == set(parches["proposals_by_law_group"])
+# the one proposal that spans many laws quotes a single example article and carries the totals of the UMA scan
+(pr_uma,) = pr_groups["uma"]["hygiene"]
+assert (pr_uma["law_id"], pr_uma["articles"]) == ("lgs", ["article:421"])
+assert f"{UMA_SCAN_ARTICLES} artículos" in pr_uma["title_es"] and f"{UMA_SCAN_LAWS} leyes" in pr_uma["law_name"]
 
 # Before and after, view 1: the 2026 subsidio as a linear phase-out (ParchesVerificados, section 2)
 phaseout_width = lean_nat(parches_src, "phaseoutWidth")
@@ -3322,7 +3333,70 @@ def ba_point(g, f):
     return {"g": g, "net": f(g)}
 
 
-# Before and after, view 2: the annual RESICO rates applied to the excess of each band (section 3)
+# Before and after, view 2: the employer's absorption of the worker quota at the minimum wage (LSS art. 36)
+# fading over 500 pesos instead of ending on one centavo (ParchesVerificados, section 9)
+lss36_width = lean_nat(parches_src, "lss36PhaseoutWidth")
+assert "def lss36PhaseoutEnd : Nat := MxLaw.ImssNomina2026.smgMonthly30 + lss36PhaseoutWidth" in parches_src
+lss36_end = smg_monthly + lss36_width
+assert (lss36_width, lss36_end) == (50000, 995120)
+assert "lss36PhaseoutWidth = 50000 := rfl" in parches_src and "lss36PhaseoutEnd = 995120 := rfl" in parches_src
+for definition in (
+    "def workerImssWithLss36Phaseout (g : Nat) : Nat :=\n  if g ≤ MxLaw.ImssNomina2026.smgMonthly30 then\n    0\n"
+    "  else if g < lss36PhaseoutEnd then\n    (MxLaw.ImssNomina2026.workerImssMonthlyFromGross g *\n"
+    "      (g - MxLaw.ImssNomina2026.smgMonthly30)) / lss36PhaseoutWidth\n  else\n"
+    "    MxLaw.ImssNomina2026.workerImssMonthlyFromGross g\n",
+    "def realNetPayWithLss36Phaseout (g : Nat) : Nat :=\n"
+    "  g - MxLaw.IsrTarifas.netIsrWithSubsidy g - workerImssWithLss36Phaseout g\n",
+):
+    assert definition in parches_src, definition
+
+
+def worker_imss_lss36(g):
+    if g <= smg_monthly:
+        return 0
+    return worker_imss(g) * (g - smg_monthly) // lss36_width if g < lss36_end else worker_imss(g)
+
+
+def real_net_lss36(g):
+    return g - isr_withheld(g) - worker_imss_lss36(g)
+
+
+for statement, value in (
+    (f"MxLaw.ImssNomina2026.realNetPayMonthly {smg_monthly} = 931755", real_net(smg_monthly)),
+    (f"MxLaw.ImssNomina2026.realNetPayMonthly {smg_step} = 908203", real_net(smg_step)),
+    (f"realNetPayWithLss36Phaseout {smg_monthly} = 931755", real_net_lss36(smg_monthly)),
+    (f"realNetPayWithLss36Phaseout {smg_step} = 931756", real_net_lss36(smg_step)),
+):
+    assert has_statement(parches_src, statement), statement
+    assert value == int(statement.rsplit("= ", 1)[1]), (statement, value)
+L36_LO, L36_HI = smg_monthly, subsidy_limit
+for statement in (
+    f"(∀ g : Nat, {L36_LO} ≤ g → g ≤ {L36_HI} → 931755 ≤ realNetPayWithLss36Phaseout g)",
+    f"(∀ g₁ g₂ : Nat, {L36_LO} ≤ g₁ → g₁ + 4 ≤ g₂ → g₂ ≤ {L36_HI} →\n      realNetPayWithLss36Phaseout g₁ ≤ realNetPayWithLss36Phaseout g₂)",
+    f"(∀ g₁ g₂ : Nat, {L36_LO} ≤ g₁ → g₁ ≤ g₂ → g₂ ≤ {L36_HI} →\n      realNetPayWithLss36Phaseout g₁ ≤ realNetPayWithLss36Phaseout g₂ + 2)",
+):
+    assert statement in parches_src, statement
+# the same three claims re-checked centavo by centavo against the model, over the whole range of the theorem
+l36_nets = [real_net_lss36(g) for g in range(L36_LO, L36_HI + 1)]
+assert min(l36_nets) == l36_nets[0] == real_net(smg_monthly)
+l36_peaks = list(itertools.accumulate(l36_nets, max))
+assert all(net + 2 >= peak for net, peak in zip(l36_nets, l36_peaks))
+assert all(net >= peak for net, peak in zip(l36_nets[4:], l36_peaks))
+BA_L36_X0, BA_L36_X1 = 920000, 1020000
+assert BA_L36_X0 < smg_monthly < imss_be1 < lss36_end < BA_L36_X1 <= L36_HI
+assert all(real_net_lss36(g) == real_net(g) for g in (BA_L36_X0, smg_monthly, lss36_end, BA_L36_X1))
+assert all(real_net_lss36(g) > real_net(g) for g in range(smg_step, lss36_end))
+assert (imss_drop1, imss_dead1, real_net_lss36(smg_step) - real_net_lss36(smg_monthly)) == (23552, 27187, 1)
+assert (money(lss36_width), money(lss36_end), money(imss_be1)) == ("$500.00", "$9,951.20", "$9,723.08")
+# current law is straight on each side of the gross where the contribution base crosses three UMA
+(l36_kink,) = [g for g in range(lss36_end, BA_L36_X1) if sbc_monthly(g) <= three_uma_monthly < sbc_monthly(g + 1)]
+assert not any(BA_L36_X0 < b["upper"] < BA_L36_X1 for b in isr_brackets if b["upper"] is not None)
+# the proposed curve bends (a quota that grows, times a share that grows): sampled every 25 pesos
+L36_STEP = 2500
+l36_curve = [ba_point(g, real_net_lss36) for g in range(smg_monthly, lss36_end + 1, L36_STEP)]
+assert l36_curve[-1]["g"] == lss36_end and all(a["net"] < b["net"] for a, b in zip(l36_curve, l36_curve[1:]))
+
+# Before and after, view 3: the annual RESICO rates applied to the excess of each band (section 3)
 RM_BANDS = re.findall(r"if g ≤ (\d+) then\n    (?:(\d+) \+ )?\(\(?g(?: - (\d+)\))? \* (\d+)\) / 10000", parches_src)
 RM_TOP = re.search(r"  else\n    (\d+) \+ \(\(g - (\d+)\) \* (\d+)\) / 10000\n\ndef resicoAnnualMarginalNet \(g : Nat\) : Nat :=\n  g - resicoAnnualMarginalTax g\n", parches_src)
 rm_bands = [(int(cap), int(fee or 0), int(base or 0), int(bps)) for cap, fee, base, bps in RM_BANDS]
@@ -3365,19 +3439,18 @@ assert rm_cliffs_now == 4 and len(rm_bands) + 1 == 5
 
 BA_COPY = {
     "subsidio": {
-        "tab": "Subsidio 2026: antes vs. después",
+        "tab": "Subsidio 2026",
         "title": "Sueldo neto mensual según el sueldo bruto: subsidio vigente y desvanecimiento lineal",
         "x0": BA_SUB_X0, "x1": BA_SUB_X1, "xt0": 1100000, "xstep": 40000, "y0": 1020000, "y1": 1260000, "ystep": 40000,
-        "mL": [52, 70], "compact": False,
+        "mL": [58, 70], "compact": False,
         "top": ba_point(subsidy_limit, net_pay), "bottom": ba_point(step_gross, net_pay), "be": ba_point(first_break_even, net_pay),
         "runs": [
             {"a": ba_point(BA_SUB_X0, net_pay), "b": ba_point(subsidy_limit, net_pay), "tint": "stone"},
             {"a": ba_point(step_gross, net_pay), "b": ba_point(ba_kink, net_pay), "tint": "rose"},
             {"a": ba_point(ba_kink, net_pay), "b": ba_point(phaseout_end, net_pay), "tint": "rose"},
-            {"a": ba_point(subsidy_limit, net_pay_phaseout), "b": ba_point(ba_kink, net_pay_phaseout), "tint": "sage"},
-            {"a": ba_point(ba_kink, net_pay_phaseout), "b": ba_point(phaseout_end, net_pay_phaseout), "tint": "sage"},
             {"a": ba_point(phaseout_end, net_pay), "b": ba_point(BA_SUB_X1, net_pay), "tint": "stone"},
         ],
+        "prop": [ba_point(g, net_pay_phaseout) for g in (subsidy_limit, ba_kink, phaseout_end)],
         "join": ba_point(phaseout_end, net_pay_phaseout),
         "labels": {
             "drop": f"−{money(cliff_drop)}", "dead": f"Zona muerta vigente: {money(dead_zone)}", "dead_short": money(dead_zone),
@@ -3398,24 +3471,63 @@ BA_COPY = {
         "aria": (
             f"Sueldo neto mensual para sueldos brutos de {BA_SUB_X0 // 100:,} a {BA_SUB_X1 // 100:,} pesos, con dos curvas. Con el texto vigente "
             f"el neto cae de {money(net_pay(subsidy_limit))} a {money(net_pay(step_gross))} al pasar de {money(subsidy_limit)} a {money(step_gross)} "
-            f"y no se recupera hasta {money(first_break_even)}. Con el desvanecimiento lineal el neto no cae: las dos curvas vuelven a "
+            f"y no se recupera hasta {money(first_break_even)}. Con el desvanecimiento lineal, dibujado en línea azul punteada, el neto no cae: las dos curvas vuelven a "
             f"coincidir en {money(phaseout_end)}."
         ),
     },
+    "lss36": {
+        "tab": "IMSS salario mínimo (art. 36)",
+        "title": "Neto real de bolsillo según el sueldo bruto mensual: cuota obrera vigente y desvanecimiento de $500",
+        "x0": BA_L36_X0, "x1": BA_L36_X1, "xstep": 20000, "y0": 880000, "y1": 1000000, "ystep": 20000,
+        "mL": [58, 70], "compact": False,
+        "top": ba_point(smg_monthly, real_net), "bottom": ba_point(smg_step, real_net), "be": ba_point(imss_be1, real_net),
+        "runs": [
+            {"a": ba_point(BA_L36_X0, real_net), "b": ba_point(smg_monthly, real_net), "tint": "stone"},
+            {"a": ba_point(smg_step, real_net), "b": ba_point(lss36_end, real_net), "tint": "rose"},
+            {"a": ba_point(lss36_end, real_net), "b": ba_point(l36_kink, real_net), "tint": "stone"},
+            {"a": ba_point(l36_kink, real_net), "b": ba_point(BA_L36_X1, real_net), "tint": "stone"},
+        ],
+        "prop": l36_curve,
+        "join": ba_point(lss36_end, real_net_lss36),
+        "labels": {
+            "drop": f"−{money(imss_drop1)}", "dead": f"Zona muerta vigente: {money(imss_dead1)}", "dead_short": money(imss_dead1),
+            "join": f"Cuota obrera completa desde {money(lss36_end)}", "join_short": f"Completa en {money(lss36_end)}",
+        },
+        "note": (
+            f"Neto real de bolsillo: sueldo bruto menos ISR y menos cuota obrera del IMSS. Texto vigente (LSS art. 36): con el salario mínimo "
+            f"exacto, {money(smg_monthly)} al mes, el patrón paga la cuota obrera; desde un centavo más, la paga completa el trabajador. "
+            f"Propuesta (Opción A): la parte a cargo del trabajador crece en línea recta a lo largo de {money(lss36_width)}, hasta "
+            f"{money(lss36_end)}. Fuera de ese tramo las dos curvas son la misma. Por el redondeo a centavos, Lean demuestra que ningún aumento "
+            f"de cuatro centavos o más reduce el neto entre {money(L36_LO)} y {money(L36_HI)}, y que ninguno lo reduce más de dos centavos. "
+            f"En ese tramo el patrón cubriría parte de la cuota; ese costo es parte de la decisión que corresponde al Congreso."
+        ),
+        "callout": (
+            f"<strong>Antes: un centavo de aumento cuesta {money(imss_drop1)}.</strong> Con el texto vigente, pasar de {money(smg_monthly)} a "
+            f"{money(smg_step)} de sueldo bruto deja de {money(real_net(smg_monthly))} a {money(real_net(smg_step))} de neto, y todo sueldo "
+            f"hasta {money(imss_be1 - 1)} deja menos. <strong>Después: la caída es de $0.00.</strong> Con el desvanecimiento de "
+            f"{money(lss36_width)}, ese mismo centavo deja {money(real_net_lss36(smg_step))}, y Lean demuestra que ningún sueldo de "
+            f"{money(L36_LO)} a {money(L36_HI)} deja menos neto que {money(real_net(smg_monthly))}."
+        ),
+        "aria": (
+            f"Neto real de bolsillo para sueldos brutos de {BA_L36_X0 // 100:,} a {BA_L36_X1 // 100:,} pesos al mes, con dos curvas. Con el "
+            f"texto vigente el neto cae de {money(real_net(smg_monthly))} a {money(real_net(smg_step))} al pasar de {money(smg_monthly)} a "
+            f"{money(smg_step)} y no se recupera hasta {money(imss_be1)}. Con el desvanecimiento, dibujado en línea azul punteada, el neto "
+            f"no cae: las dos curvas vuelven a coincidir en {money(lss36_end)}."
+        ),
+    },
     "resico": {
-        "tab": "RESICO anual: antes vs. después",
+        "tab": "RESICO anual",
         "title": "Ingreso neto anual en RESICO según lo facturado: tasa sobre el total y tasa sobre el excedente",
         "x0": BA_RS_X0, "x1": BA_RS_X1, "xt0": 249000000, "xstep": 1000000, "y0": 243000000, "y1": 248000000, "ystep": 1000000,
-        "mL": [58, 86], "compact": True,
+        "mL": [62, 86], "compact": True,
         "top": ba_point(rm_threshold, lambda g: resico_net("annual", g)),
         "bottom": ba_point(rm_threshold + 1, lambda g: resico_net("annual", g)),
         "be": ba_point(rm_be, lambda g: resico_net("annual", g)),
         "runs": [
             {"a": ba_point(BA_RS_X0, lambda g: resico_net("annual", g)), "b": ba_point(rm_threshold, lambda g: resico_net("annual", g)), "tint": "rose"},
             {"a": ba_point(rm_threshold + 1, lambda g: resico_net("annual", g)), "b": ba_point(BA_RS_X1, lambda g: resico_net("annual", g)), "tint": "rose"},
-            {"a": ba_point(BA_RS_X0, resico_marginal_net), "b": ba_point(rm_threshold, resico_marginal_net), "tint": "sage"},
-            {"a": ba_point(rm_threshold, resico_marginal_net), "b": ba_point(BA_RS_X1, resico_marginal_net), "tint": "sage"},
         ],
+        "prop": [ba_point(g, resico_marginal_net) for g in (BA_RS_X0, rm_threshold, BA_RS_X1)],
         "join": None,
         "labels": {
             "drop": f"−{money(resico_top['annual']['drop'])}", "dead": f"Zona muerta vigente: {money(resico_top['annual']['dead'])}",
@@ -3436,18 +3548,23 @@ BA_COPY = {
         "aria": (
             f"Ingreso neto anual para ingresos de {BA_RS_X0 // 100:,} a {BA_RS_X1 // 100:,} pesos, con dos curvas en la misma escala. Con el texto "
             f"vigente el neto cae de {money(resico_net('annual', rm_threshold))} a {money(resico_net('annual', rm_threshold + 1))} al rebasar "
-            f"{money(rm_threshold)} y no se recupera hasta {money(rm_be)}. Con la tasa sobre el excedente el neto sube sin caídas, de "
+            f"{money(rm_threshold)} y no se recupera hasta {money(rm_be)}. Con la tasa sobre el excedente, dibujada en línea azul punteada, el neto sube sin caídas, de "
             f"{money(resico_marginal_net(BA_RS_X0))} a {money(resico_marginal_net(BA_RS_X1))}."
         ),
     },
 }
 ba_views = BA_COPY
 for view in ba_views.values():
-    points = [view["top"], view["bottom"], view["be"]] + [pt for r in view["runs"] for pt in (r["a"], r["b"])]
+    points = [view["top"], view["bottom"], view["be"]] + [pt for r in view["runs"] for pt in (r["a"], r["b"])] + view["prop"]
+    # the proposal is drawn apart from the crayon runs of current law; where the two meet, it starts and ends on them
+    assert all(r["tint"] in ("rose", "stone") for r in view["runs"])
+    ends = [r[k] for r in view["runs"] for k in "ab"]
+    assert (view["prop"][0] in ends and view["prop"][-1] == view["join"] and view["join"] in ends) if view["join"] else "stone" not in {r["tint"] for r in view["runs"]}
+    assert all(a["g"] < b["g"] and a["net"] <= b["net"] for a, b in zip(view["prop"], view["prop"][1:])), view["tab"]
     assert all(view["x0"] <= pt["g"] <= view["x1"] and view["y0"] < pt["net"] < view["y1"] for pt in points), view["tab"]
     assert (view["y1"] - view["y0"]) % view["ystep"] == 0 and (view["x1"] - view.get("xt0", view["x0"])) % view["xstep"] == 0
 BA_DEFAULT = "subsidio"
-assert list(ba_views) == ["subsidio", "resico"]
+assert list(ba_views) == ["subsidio", "lss36", "resico"]
 
 # ---------------------------------------------------------------------------------------------
 # Cards
@@ -3606,7 +3723,7 @@ CSS = r"""
   --line: #E8E6DC; --line-2: #D1CFC5;
   --ink: #141413; --body: #30302E; --muted: #6B6A64; --faint: #87867F;
   --rose: #C96A76; --rose-2: #D9778A; --rose-ink: #A24857;
-  --sage: #788C5D; --sage-2: #8AA16D; --sage-ink: #55683D;
+  --sage: #788C5D; --sage-2: #8AA16D; --sage-ink: #55683D; --prop: #2B5B84;
   --blue: #5B8AB8; --blue-2: #6A9BCC; --blue-ink: #3D6A96;
   --ochre: #C89446; --ochre-2: #D4A359; --stone: #C8C5BA;
   --serif: "Newsreader", "Source Serif 4", Georgia, "Times New Roman", serif;
@@ -3762,6 +3879,9 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
 .dab.sage { background: var(--sage-2); } .dab.stone { background: var(--stone); }
 .dab.ochre { background: var(--ochre-2); }
 .dash { width: 16px; height: 0; border-top: 1.5px dashed var(--muted); display: inline-block; flex: none; }
+/* the proposal's swatch: its own class, since .prop is the proposal card */
+.dash-prop { width: 26px; height: 0; border-top: 3px dashed var(--prop); display: inline-block; flex: none; }
+.legend .prop-k { color: var(--prop); font-weight: 600; }
 .fig-note { margin-top: 14px; font: 400 13px/1.5 var(--sans); color: var(--muted); max-width: 78ch; }
 
 /* jornada */
@@ -3991,7 +4111,8 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
 .readout.quorum { margin-top: 0; }
 .frontera + footer .colophon { margin-top: 0; padding-top: 40px; border-top: 0; }
 
-/* propuestas de ley: sage for the one-answer corrections, dashed amber for the choices left to Congress */
+/* propuestas de ley: sage for the one-answer corrections, dashed amber for the choices left to Congress;
+   in the before/after chart the proposal is the one dashed blue line, apart from the green and rose of current law */
 .toc .toc-prop { padding: 13px 8px 8px; border-radius: 12px; background: #EEF3E6; border: 1px solid #CAD5B6; }
 .toc .toc-prop .toc-label { padding-left: 5px; color: var(--ink); }
 .toc .toc-prop .toc-label::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--sage); transform: translateY(-1px); }
@@ -4247,6 +4368,7 @@ const TINT = {
   stone: ['#B8B5A9', '#C8C5BA', '#D9D6CC'],
 };
 const TEXT = { rose: '#A24857', sage: '#55683D', blue: '#3D6A96', ochre: '#8A6223' };
+const PROP = '#2B5B84';
 const $ = (s, root) => (root || document).querySelector(s);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const n1 = v => Math.round(v * 10) / 10;
@@ -5448,6 +5570,10 @@ function drawBa() {
   const wash = el('g', { filter: 'url(#crayon)' }, svg);
   const z = deadZone(f, wash, V.top, V.bottom, V.be), s = strands(small);
   V.runs.forEach((r, i) => run(svg, 'ba-' + i, 431 + i * 10, f.x(r.a.g), f.x(r.b.g), between(f, r.a, r.b), TINT[r.tint], s));
+  // the proposal is the only ruled line on the page: dashed blue over a paper halo, never a crayon stream
+  const d = V.prop.map((p, i) => (i ? 'L' : 'M') + n1(f.x(p.g)) + ' ' + n1(f.y(p.net))).join('');
+  el('path', { d, fill: 'none', stroke: PAPER, 'stroke-width': small ? 6 : 7, 'stroke-opacity': 0.82, 'stroke-linejoin': 'round' }, svg);
+  el('path', { class: 'ba-prop', d, fill: 'none', stroke: PROP, 'stroke-width': small ? 2.6 : 3, 'stroke-dasharray': '7 5', 'stroke-linejoin': 'round' }, svg);
   dropMarks(f, z);
   // every label sits below and right, or above and left, of a rising line: clear of both curves
   label(svg, z.xT + 11, z.yBot + 21, L.drop, { 'text-anchor': 'start', fill: INK, 'font-weight': 600, 'font-size': small ? 13 : 15.5 });
@@ -5461,7 +5587,7 @@ function drawBa() {
   if (V.join) {
     const xj = f.x(V.join.g), yj = f.y(V.join.net);
     el('circle', { cx: n1(xj), cy: n1(yj), r: 4.5, fill: PAPER, stroke: INK, 'stroke-width': 1.4 }, svg);
-    label(svg, xj - 11, yj - 13, small ? L.join_short : L.join, { 'text-anchor': 'end', fill: TEXT.sage, 'font-weight': 600, 'font-size': fb });
+    label(svg, xj - 11, yj - 13, small ? L.join_short : L.join, { 'text-anchor': 'end', fill: PROP, 'font-weight': 600, 'font-size': fb });
   }
 }
 document.querySelectorAll('#ba-tabs button').forEach(b => b.addEventListener('click', () => {
@@ -6098,11 +6224,11 @@ rt_a, rt_m = resico_top["annual"], resico_top["monthly"]
 xiii, xv = orphans["XIII"], orphans["XV"]
 window_label = f"{ambiguous_years[0]}–{ambiguous_years[-1]}"
 
-# Propuestas de ley: the before/after canvas, then the seventeen proposals grouped by law
+# Propuestas de ley: the before/after canvas, then the twenty-five proposals grouped by law
 REPO_BLOB = "https://github.com/CoyStan/lean-mexican-law/blob/main/"
 PR_TIERS = [("higiene_univoca", "Correcciones unívocas", PR_HYGIENE), ("alternativa_diseno", "Múltiples soluciones", PR_ALTERNATIVES)]
 PR_LEAN = sum(p["lean_verified"] for p in pr_hygiene) + len(pr_alternatives)
-assert PR_LEAN == 14
+assert PR_LEAN == 20 and sum(p["lean_verified"] for p in pr_hygiene) == 10
 
 
 def word_diff(old, new):
@@ -6138,15 +6264,19 @@ LEAN_BADGE = '<span class="lean-ok">Verificado en Lean</span>'
 
 def pr_fix_card(p):
     old, new = word_diff(p["texto_vigente"], p["texto_propuesto"])
-    assert p["check_article"] in p["articles"] and p["check_law"] == p["law_id"] == p["law_group"], p["id"]
+    assert p["check_article"] in p["articles"] and p["check_law"] == p["law_id"], p["id"]
+    # a group is one law, except the UMA group: its card names the law its example article comes from
+    assert (p["law_group"] == p["law_id"]) != (p is pr_uma), p["id"]
+    law = "Ley General de Salud · " if p is pr_uma else ""
+    example = "ejemplo: Ley General de Salud, " if p is pr_uma else ""
     return (
         f'<article class="prop fix" id="{p["id"]}" data-law="{p["law_group"]}" data-tier="{p["tier"]}">'
         f'<p class="prop-top"><span class="tier-pill">Corrección unívoca</span>'
         f'<span class="sub-tag">{PR_SUBGROUPS[p["subgroup"]]}</span>'
-        f'<span class="where-pill">{pr_articles(p["articles"])}</span>{LEAN_BADGE if p["lean_verified"] else ""}</p>'
+        f'<span class="where-pill">{law}{pr_articles(p["articles"])}</span>{LEAN_BADGE if p["lean_verified"] else ""}</p>'
         f'<h4>{esc(p["title_es"])}</h4>'
         f'<p class="prop-body">{esc(p["rationale_es"])}</p>'
-        f'<div class="diff"><div><p class="diff-k">Texto vigente · {pr_articles([p["check_article"]]).lower()}</p>'
+        f'<div class="diff"><div><p class="diff-k">Texto vigente · {example}{pr_articles([p["check_article"]]).lower()}</p>'
         f'<p class="diff-t" lang="es">{old}</p></div>'
         f'<div><p class="diff-k">Texto propuesto</p><p class="diff-t" lang="es">{new}</p></div></div>'
         f"{pr_lean_ref(p)}</article>"
@@ -6198,19 +6328,32 @@ ba_readouts = {
     "subsidio": [
         ("rose", f"Caída al rebasar {money(subsidy_limit)}", f"−{money(cliff_drop)} → $0.00", "de sueldo neto mensual por un centavo más de sueldo bruto"),
         ("ochre", "Zona muerta", f"{money(dead_zone)} → $0.00", f"tramo de sueldos brutos que dejan menos neto que ganar {money(subsidy_limit)}"),
-        ("sage", "Tramo de desvanecimiento", money(phaseout_width), f"de {money(subsidy_limit)} a {money(phaseout_end)} de sueldo bruto mensual"),
+        ("prop", "Tramo de desvanecimiento", money(phaseout_width), f"de {money(subsidy_limit)} a {money(phaseout_end)} de sueldo bruto mensual"),
+    ],
+    "lss36": [
+        ("rose", f"Caída al rebasar {money(smg_monthly)}", f"−{money(imss_drop1)} → $0.00", "de neto real de bolsillo por un centavo más de sueldo bruto"),
+        ("ochre", "Zona muerta", f"{money(imss_dead1)} → $0.00", f"tramo de sueldos brutos que dejan menos neto que ganar {money(smg_monthly)}"),
+        ("prop", "Tramo de desvanecimiento", money(lss36_width), f"de {money(smg_monthly)} a {money(lss36_end)} de sueldo bruto mensual"),
     ],
     "resico": [
         ("rose", f"Caída al rebasar {money(rm_threshold)}", f"−{money(rs_a['drop'])} → $0.00", "de ingreso neto anual por facturar un centavo más"),
         ("ochre", "Zona muerta", f"{money(rs_a['dead'])} → $0.00", f"tramo de ingresos que dejan menos neto que facturar {money(rm_threshold)}"),
-        ("sage", "Escalones en la tarifa anual", f"{rm_cliffs_now} → 0", f"con las mismas cinco tasas, de {bps_pct(resico_bands['annual'][0][1])} a {bps_pct(resico_top_bps)}"),
+        ("prop", "Escalones en la tarifa anual", f"{rm_cliffs_now} → 0", f"con las mismas cinco tasas, de {bps_pct(resico_bands['annual'][0][1])} a {bps_pct(resico_top_bps)}"),
     ],
 }
 ba_legends = {
-    "subsidio": [("stone", "Ambas coinciden"), ("rose", "Texto vigente"), ("sage", "Propuesta verificada en Lean"), ("ochre", "Zona muerta vigente")],
-    "resico": [("rose", "Texto vigente"), ("sage", "Propuesta verificada en Lean"), ("ochre", "Zona muerta vigente")],
+    "subsidio": [("rose", "Texto vigente"), ("prop", "Propuesta verificada en Lean"), ("stone", "Ambas coinciden"), ("ochre", "Zona muerta vigente")],
+    "lss36": [("rose", "Texto vigente"), ("prop", "Propuesta verificada en Lean"), ("stone", "Ambas coinciden"), ("ochre", "Zona muerta vigente")],
+    "resico": [("rose", "Texto vigente"), ("prop", "Propuesta verificada en Lean"), ("ochre", "Zona muerta vigente")],
 }
 assert list(ba_readouts) == list(ba_legends) == list(ba_views)
+# a legend lists a tint only if the chart draws it; every view has exactly one dashed blue proposal
+for key, items in ba_legends.items():
+    assert {t for t, _ in items} == {r["tint"] for r in ba_views[key]["runs"]} | {"prop", "ochre"}, key
+
+
+def ba_swatch(tint):
+    return '<i class="dash-prop"></i>' if tint == "prop" else f'<i class="dab {tint}"></i>'
 
 
 def ba_hidden(key):
@@ -6222,19 +6365,20 @@ propuestas_html = (
     '<p class="kicker">Propuestas de ley · Técnica legislativa verificada</p>'
     "<h2>Propuestas de reforma por ley: correcciones unívocas y opciones de diseño</h2>"
     '<p class="stand">Algunos defectos tienen una sola corrección posible: una errata, una cita que apunta al párrafo equivocado o un órgano que '
-    "ya no existe. Otros son contradicciones o escalones fiscales con más de una salida, y elegir entre ellas corresponde al Congreso. "
+    "ya no existe. Otros son contradicciones, escalones fiscales o topes que la UMA dejó atrás, con más de una salida, y elegir entre ellas "
+    "corresponde al Congreso. "
     f"Las {PR_TOTAL} propuestas están agrupadas por ley, para trabajar una reforma ordenamiento por ordenamiento.</p>"
     "</div>"
     '<div class="strip">'
     f'<div><p class="n">{PR_TOTAL}</p><p class="l">propuestas verificadas contra el texto vigente; {PR_LEAN} con teorema en Lean</p></div>'
-    f'<div><p class="n">{PR_HYGIENE}</p><p class="l">correcciones unívocas: citas rotas, erratas y órganos extintos</p></div>'
+    f'<div><p class="n">{PR_HYGIENE}</p><p class="l">correcciones unívocas: citas rotas, erratas, órganos extintos y multas sin desindexar</p></div>'
     f'<div><p class="n">{PR_ALTERNATIVES}</p><p class="l">decisiones con alternativas: Opción A y Opción B</p></div>'
     f'<div><p class="n">{len(pr_groups)}</p><p class="l">ordenamientos agrupados, de la Constitución al Código Fiscal</p></div>'
     "</div>"
     '<div class="prop-key" role="group" aria-label="Cómo leer los colores">'
-    '<div class="fix"><b>Verde salvia, barra sólida: corrección unívoca</b>Errata literal, cita rota u órgano extinto. Hay una sola solución '
+    '<div class="fix"><b>Verde salvia, barra sólida: corrección unívoca</b>Errata literal, cita rota, órgano extinto o multa aún en salarios mínimos. Hay una sola solución '
     "técnica evidente y no cambia ninguna política pública.</div>"
-    '<div class="alt"><b>Ámbar, barra punteada: múltiples soluciones</b>Contradicción o escalón fiscal donde el Congreso debe elegir entre la '
+    '<div class="alt"><b>Ámbar, barra punteada: múltiples soluciones</b>Contradicción, escalón fiscal o tope rezagado donde el Congreso debe elegir entre la '
     "Opción A y la Opción B. Lean demuestra las propiedades de cada diseño formalizado; no recomienda ninguno.</div>"
     "</div>"
     '<div class="canvas ba" data-seed="412">'
@@ -6243,7 +6387,7 @@ propuestas_html = (
     '<p class="fig-title" id="ba-title"></p>'
     + "".join(
         f'<p class="legend" data-ba="{key}"{ba_hidden(key)}>'
-        + "".join(f'<span><i class="dab {tint}"></i>{text}</span>' for tint, text in items)
+        + "".join(f'<span{" class=" + chr(34) + "prop-k" + chr(34) if tint == "prop" else ""}>{ba_swatch(tint)}{text}</span>' for tint, text in items)
         + "</p>"
         for key, items in ba_legends.items()
     )
@@ -6261,7 +6405,7 @@ propuestas_html = (
     + "".join(
         f'<div class="readout fine tri ba" data-ba="{key}"{ba_hidden(key)}>'
         + "".join(
-            f'<div><p class="k"><i class="dab {tint}"></i>{esc(k)}</p><p class="v">{esc(v)}</p><p class="u">{esc(u)}</p></div>'
+            f'<div><p class="k">{ba_swatch(tint)}{esc(k)}</p><p class="v">{esc(v)}</p><p class="u">{esc(u)}</p></div>'
             for tint, k, v, u in rows
         )
         + "</div>"
@@ -6284,6 +6428,7 @@ propuestas_html = (
 )
 assert propuestas_html.count('class="prop fix"') == PR_HYGIENE and propuestas_html.count('class="prop alt"') == PR_ALTERNATIVES
 assert propuestas_html.count(LEAN_BADGE) == PR_LEAN
+assert len(pr_groups) == 7 and propuestas_html.count('class="prop-group"') == 7 and propuestas_html.count('<i class="dash-prop"></i>') == 2 * len(ba_views)
 
 # Page index: the same entries feed the rail, the sheet and the numbered strip, in page order.
 TOC_LAW = [
