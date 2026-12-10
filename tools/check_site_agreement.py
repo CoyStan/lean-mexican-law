@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
-"""Parity verifier between the static editorial showcase (docs/index.html),
-the structured JSON contract (site/site-data.json), and the Lean 4 / JSON ground
-truth (summary.json, reviews/*.json, Audit.lean, MxLaw/*.lean).
+"""Parity verifier between the structured JSON contract (site/site-data.json),
+the GitHub Pages redirector (docs/index.html, docs/404.html), FINDINGS.md,
+and the Lean 4 / JSON ground truth (summary.json, reviews/*.json, Audit.lean, MxLaw/*.lean).
 
 Ensures that headline corpus counts, Lean-proven monetary cliff/dead-zone figures,
-defect card totals, proposals, and theorem line pointers agree exactly with the
-formal modules. Zero external dependencies (Python 3.11+ stdlib only).
+defect card totals, proposals, theorem line pointers, and redirect targets agree
+exactly with the formal modules. Zero external dependencies (Python 3.11+ stdlib only).
 """
 import json
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-html = (ROOT / "docs" / "index.html").read_text("utf8")
+redirect_html = (ROOT / "docs" / "index.html").read_text("utf8")
+redirect_404 = (ROOT / "docs" / "404.html").read_text("utf8")
+findings_md = (ROOT / "FINDINGS.md").read_text("utf8")
 site_raw = (ROOT / "site" / "site-data.json").read_text("utf8")
 site = json.loads(site_raw)
 summary = json.loads((ROOT / "summary.json").read_text("utf8"))
@@ -22,35 +24,7 @@ audit_lean = (ROOT / "Audit.lean").read_text("utf8")
 
 confirmed_total = summary["confirmed_defects"] + 2  # +2 CFF Art. 82 orphan sanctions
 
-required_tokens = [
-    # Corpus & Level-1 structural counts from summary.json
-    f"{summary['laws']:,}",
-    f"{summary['references']:,}",
-    f"{summary['references_intra_law']:,}",
-    f"{summary['references_cross_law']:,}",
-    f"{summary['units_with_hierarchy']:,}",
-    f"{confirmed_total:,}",
-    f"{zombies['total_live_articles']:,}",
-    f"{zombies['total_distinct_live_laws']:,}",
-    f"{dups['confirmed_gazette_duplicates']:,}",
-    # Lean-proven Level-3 monetary cliff & dead-zone constants (exact MXN figures)
-    "535.64",    # MxLaw.IsrTarifas.subsidio_empleo_cliff_2026
-    "601.03",    # MxLaw.IsrTarifas.dead_zone_theorem_2026
-    "235.52",    # MxLaw.ImssNomina2026.lss_art36_smg_cliff_2026
-    "271.87",    # MxLaw.ImssNomina2026.lss_art36_dead_zone_2026
-    "621.34",    # MxLaw.ImssNomina2026.combined_subsidio_dead_zone_2026
-    "12,499.99", # MxLaw.Resico.resico_annual_four_cliffs
-    "12,820.50", # MxLaw.Resico.resico_annual_top_dead_zone
-    "961.36",    # MxLaw.PensionesLss2030.lss168_smg_employer_cliff_2026_and_2030
-    "Audit.lean",
-    "tools/audit.sh",
-]
-
-missing = [tok for tok in required_tokens if tok not in html]
-if missing:
-    raise SystemExit(f"Site-to-Lean parity failure; missing tokens in docs/index.html: {missing}")
-
-# Structured contract verification for site/site-data.json
+# 1. Structured contract verification for site/site-data.json
 assert site["schema_version"] == 1, site.get("schema_version")
 counts = site["counts"]
 assert counts["laws"] == summary["laws"]
@@ -79,14 +53,37 @@ for t in site["theorems"]:
     lean_lines = (ROOT / t["file"]).read_text("utf8").splitlines()
     assert 1 <= t["line"] <= len(lean_lines) and t["theorem"] in lean_lines[t["line"] - 1], t
 
-for figure in ("535.64", "601.03", "235.52", "271.87", "621.34", "12,499.99", "12,820.50", "961.36"):
+lean_figures = ("535.64", "601.03", "235.52", "271.87", "621.34", "12,499.99", "12,820.50", "961.36")
+for figure in lean_figures:
     assert figure in site_raw, f"Missing Lean-proven figure {figure} in site/site-data.json"
+    assert figure in findings_md, f"Missing Lean-proven figure {figure} in FINDINGS.md"
 
-for banned in ("100" + "vh", "/ho" + "me/", "hydr" + "ogen", "ne" + "on", "fa" + "ble", "cla" + "ude", "gem" + "ini"):
-    assert banned not in site_raw.lower(), f"Banned token in site/site-data.json: {banned}"
+# 2. GitHub Pages redirector & FINDINGS.md checks
+assert redirect_html == redirect_404, "docs/index.html and docs/404.html must match"
+for needle in (
+    'rel="canonical" href="https://radar-normativo.com.mx/"',
+    'window.location.replace("https://radar-normativo.com.mx/" + target)',
+    '"jornada-2027":"jornada"',
+    'https://radar-normativo.com.mx/#salario-minimo',
+    'https://radar-normativo.com.mx/#propuestas',
+):
+    assert needle in redirect_html, f"Missing redirector contract token: {needle}"
+
+for tok in (
+    f"{summary['laws']:,}",
+    f"{summary['references']:,}",
+    f"{confirmed_total:,}",
+    f"{zombies['total_live_articles']:,}",
+    f"{dups['confirmed_gazette_duplicates']:,}",
+):
+    assert tok in findings_md, f"Missing corpus count {tok} in FINDINGS.md"
+
+for label, content in (("site/site-data.json", site_raw), ("docs/index.html", redirect_html), ("FINDINGS.md", findings_md)):
+    for banned in ("100" + "vh", "/ho" + "me/", "hydr" + "ogen", "ne" + "on", "fa" + "ble", "cla" + "ude", "gem" + "ini"):
+        assert banned not in content.lower(), f"Banned token {banned} in {label}"
 
 print(
-    f"Site-to-Lean parity passed: {len(required_tokens)} HTML checks + "
-    f"site-data.json v{site['schema_version']} ({len(cards)} cards, {confirmed_total} refs, "
-    f"{len(site['theorems'])} audited theorems)."
+    f"Site-to-Lean parity passed: site-data.json v{site['schema_version']} "
+    f"({len(cards)} cards, {confirmed_total} refs, {len(site['theorems'])} audited theorems), "
+    f"redirectors (docs/index.html + 404.html), and FINDINGS.md."
 )

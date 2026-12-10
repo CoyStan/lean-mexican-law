@@ -72,15 +72,15 @@ jobs:
           echo "Site data determinism verified: $D1"
           git diff --exit-code site/site-data.json
 
-      - name: Verify deterministic static site build
+      - name: Verify deterministic GitHub Pages redirector and FINDINGS.md
         run: |
-          python3 tools/build_site.py
-          H1=$(sha256sum docs/index.html | awk '{print $1}')
-          python3 tools/build_site.py
-          H2=$(sha256sum docs/index.html | awk '{print $1}')
+          python3 tools/build_pages_redirect.py
+          H1=$(sha256sum docs/index.html docs/404.html FINDINGS.md | sha256sum | awk '{print $1}')
+          python3 tools/build_pages_redirect.py
+          H2=$(sha256sum docs/index.html docs/404.html FINDINGS.md | sha256sum | awk '{print $1}')
           test "$H1" = "$H2"
-          echo "Site determinism verified: $H1"
-          git diff --exit-code docs/index.html
+          echo "Redirector and FINDINGS.md determinism verified: $H1"
+          git diff --exit-code docs/index.html docs/404.html FINDINGS.md
 
       - name: Verify site-to-Lean numerical parity
         run: python3 tools/check_site_agreement.py

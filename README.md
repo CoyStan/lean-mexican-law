@@ -2,7 +2,7 @@
 
 [![Lean 4 CI](https://github.com/CoyStan/lean-mexican-law/actions/workflows/lean.yml/badge.svg)](https://github.com/CoyStan/lean-mexican-law/actions/workflows/lean.yml)
 
-> **Interactive visual showcase (Spanish):** [coystan.github.io/lean-mexican-law](https://coystan.github.io/lean-mexican-law/)
+> **Interactive platform & live law reader (Spanish):** [radar-normativo.com.mx](https://radar-normativo.com.mx/) · **Plain findings table:** [FINDINGS.md](FINDINGS.md)
 >
 > **Work in progress:** Corrections, issues, and PRs are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) and our public [CORRECTIONS.md](CORRECTIONS.md) log.
 
@@ -100,11 +100,13 @@ bash tools/audit.sh
 python3 tools/lint_bill.py --self-test
 python3 tools/lint_bill.py examples/bills/iniciativa_aguinaldo_30_dias.json
 
-# 4. Regenerate Lean modules / faults and rebuild the deterministic static site
+# 4. Regenerate Lean modules / faults, site-data.json contract, and Pages redirector
 python3 tools/generate.py
-python3 tools/build_site.py
+python3 tools/export_site_data.py
+python3 tools/build_pages_redirect.py
+python3 tools/check_site_agreement.py
 
-# 5. Optional: RAM-safe tiered kernel rebuild of all 776 modules (16 GB RAM laptop)
+# 5. Optional: RAM-safe tiered kernel rebuild of all 777 modules (16 GB RAM laptop)
 ./tools/build_all.sh 1 2 3
 ```
 
@@ -112,11 +114,12 @@ python3 tools/build_site.py
 
 ## Repository Layout
 
-- `MxLaw/` — 18 formal proof modules + `MxLaw/Gen/` (758 generated per-law modules)
+- `MxLaw/` — 19 hand-written Lean 4 modules + `MxLaw/Gen/` (758 generated per-law modules)
 - `Audit.lean` & `tools/audit.sh` — automated `#print axioms` verification gate
+- `site/site-data.json` & `FINDINGS.md` — theorem-verified JSON contract and plain Markdown findings table
 - `data/` — pinned CSV exports (`laws.csv`, `units.csv`, `references.csv`, `definitions.csv`, `provenance.json`)
 - `faults/` — kernel-checked defect tables (`confirmed_defects.csv`, `unresolved.csv`, `repealed_targets.csv`, `repealed_fracciones.csv`, `missing_fracciones.csv`, `duplicate_keys.csv`)
 - `reviews/` — official-source verifications, duplicate-key audit, UMA scan, abolished-organs & abrogated-laws audits, full-statute JSON audits, and 25 legislative patches
-- `tools/` — `generate.py`, `lint_bill.py`, `build_site.py`, `build_all.sh`, `audit.sh`
+- `tools/` — `generate.py`, `lint_bill.py`, `export_site_data.py`, `build_pages_redirect.py`, `check_site_agreement.py`, `build_all.sh`, `audit.sh`
 - `docs/index.html` — zero-dependency static editorial showcase (hand-written inline SVG, no external scripts)
 - [CONTRIBUTING.md](CONTRIBUTING.md) · [CORRECTIONS.md](CORRECTIONS.md) · [CITATION.cff](CITATION.cff)
