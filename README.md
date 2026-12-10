@@ -4,12 +4,12 @@
 >
 > **Visual showcase (Spanish):** [https://coystan.github.io/lean-mexican-law/](https://coystan.github.io/lean-mexican-law/) (built from [docs/index.html](docs/index.html))
 
-A machine-checked **Level-1 structural index of 587 Mexican laws and state codes** (including per-fracción repeal checking across 9,022 fraction citations, a Level-0 official DOF vs. SCJN compilation audit, a Level-1.5 abolished-organs audit, a **pre-publication legislative bill linter** over all 587 laws, and complete end-to-end audits of the **Mexican Constitution**, ***Ley de Amparo***, and **CNPP**) paired with **fifteen formal Lean 4 proof modules** — **nine Level-2/3 statutory modules**, **two Level-3.5 SCJN jurisprudence modules**, a **Lean 4 Bill Linter (`MxLaw.BillLinter`)**, and **three full-statute audits (`MxLaw.CpeumAuditoria`, `MxLaw.AmparoAuditoria`, `MxLaw.CnppAuditoria`)** — plus **127 official-source-verified live statutory defects** and a zero-dependency interactive editorial page ([docs/index.html](docs/index.html)).
+A machine-checked **Level-1 structural index of 587 Mexican laws and state codes** (including per-fracción repeal checking across 9,022 fraction citations, a Level-0 official DOF vs. SCJN compilation audit, a Level-1.5 abolished-organs audit, a **pre-publication legislative bill linter** over all 587 laws, complete end-to-end audits of the **Mexican Constitution**, ***Ley de Amparo***, and **CNPP**, and **17 verified legislative hygiene & design patches**) paired with **sixteen formal Lean 4 proof modules** — **nine Level-2/3 statutory modules**, **two Level-3.5 SCJN jurisprudence modules**, a **Lean 4 Bill Linter (`MxLaw.BillLinter`)**, **three full-statute audits (`MxLaw.CpeumAuditoria`, `MxLaw.AmparoAuditoria`, `MxLaw.CnppAuditoria`)**, and **Before/After Verified Patches (`MxLaw.ParchesVerificados`)** — plus **127 official-source-verified live statutory defects** and a zero-dependency interactive editorial page ([docs/index.html](docs/index.html)).
 
 - **587 texts**: 462 federal laws, codes and regulations + 125 state codes
 - **208,151 articles**, **18,076 transitorios**, **188,039 fracciones** (with **1,737 individually repealed fracciones** tracked), **27,749 incisos**
 - **50,141 article citations** + **9,022 fracción-level checks** verified by the **Lean 4.36.0 kernel** (core Lean only, no Mathlib, zero `sorry`, zero `native_decide`)
-- **603 Lean modules** (`MxLaw.Basic`, 9 Level-2/3 statutory modules, 2 Level-3.5 SCJN jurisprudence modules, `MxLaw.BillLinter`, `MxLaw.CpeumAuditoria`, `MxLaw.AmparoAuditoria`, `MxLaw.CnppAuditoria`, and 587 per-law modules)
+- **604 Lean modules** (`MxLaw.Basic`, 9 Level-2/3 statutory modules, 2 Level-3.5 SCJN jurisprudence modules, `MxLaw.BillLinter`, `MxLaw.CpeumAuditoria`, `MxLaw.AmparoAuditoria`, `MxLaw.CnppAuditoria`, `MxLaw.ParchesVerificados`, and 587 per-law modules)
 
 ---
 
@@ -215,6 +215,13 @@ Covers **100% of all 490 articles** of Mexico's *Código Nacional de Procedimien
 - **Paragraph shifts & PPO constitutional drift (`art187_192_art471_shifts_and_core_timelines`):** BOTH Arts. 187 and 192 bar alternative justice for *"fracciones I, II y III del párrafo séptimo del artículo 167"* (¶7 has `0` fractions; tax-crime fractions I–III sit in ¶6); Art. 471 ¶5 cites ¶2 instead of ¶3; Art. 167 ¶6 fr. II retains *defraudación fiscal* PPO absent from CPEUM Art. 19 ¶2.
 - **Residual abolished institutions & SMG fines:** Art. 365 alone retains **three** abolished bodies (`Procurador General de la República`, `Consejeros del IFE`, `Asamblea Legislativa del Distrito Federal`); Arts. 3o, 291 & 437 retain `CJF` and live wiretap/international-assistance powers for `PGR`; Arts. 57, 104, 355 & 471 retain fines up to `5,000` *salarios mínimos*; Art. 178 retains *"riesgo objetivo en (sic) inminente de fuga"*.
 
+### Q. Legislative Hygiene & Verified Before/After Patches (`MxLaw/ParchesVerificados.lean` + `reviews/parches_legislativos.json`)
+Separates **12 unambiguous legislative hygiene patches** (verbatim Congress-style *texto vigente → texto propuesto* diffs fixing broken citations, inverted polarity, duplicate labels, 2013 orphan fines, and defunct agencies with zero policy shift) from **5 structured design alternatives** (Option A vs. Option B where Congress chooses the policy) with **8 machine-checked Lean 4 theorems**:
+- `subsidio_phaseout_eliminates_cliff`: proves a linear `$1,500` phase-out (`$11,492.66 → $12,992.66`) eliminates the `-$535.64` Subsidio cliff (`1113690 → 1113690`), cuts the `$601.03` dead zone to `$0.00` universally (`∀ g ≥ 1149266`), and achieves strict exact-unit monotonicity across `[1000000, 1400000]`.
+- `resico_marginal_eliminates_all_cliffs`: proves applying the exact same 5 statutory LISR Art. 113-F rates (`1.0%–2.5%`) to bracket excess eliminates all 4 annual cliffs (`∀ g₁ ≤ g₂, resicoAnnualMarginalNet g₁ ≤ resicoAnnualMarginalNet g₂`, `$2,500,000.00 → $2,500,000.01` becomes `+$0.01` instead of `-$12,499.99`).
+- `lss168_reanchored_bands_all_reachable`: proves re-anchoring all 8 LSS Art. 168 pension bands to consistent `SMG` multiples makes all 8 bands reachable (`0` dead bands) for any `smg ≥ $1.00`.
+- `cff82_after_repeal_zero_orphans`, `cnpp_art240_negation_fix`, `cnpp_art476_single_window_nonempty`, `cpeum_art100_tdj_recusal_fix_iff`: prove repealing CFF Art. 82 frs. XIII & XV leaves `0` orphans and `40/40` active coverage; negating CNPP Art. 240 restores an exact release/seizure partition; dropping CNPP Art. 476 ¶2 restores `11` valid hearing days; and `total - comm ≥ votes ↔ total ≥ comm + votes` (`7 - 3 ≥ 4` or `5 - 1 ≥ 4`) eliminates TDJ self-review under CPEUM Art. 100.
+
 ---
 
 ## 3. Level-1 Structural Verification Across All 587 Texts
@@ -264,14 +271,14 @@ AI verdicts live in `reviews/ai_review_*.csv`; rows remain `unverified` until ch
 # Regenerate all 587 L1 modules, faults/*.csv and summary.json (stdlib only, deterministic)
 python3 tools/generate.py
 
-# Build all 603 Lean 4.36.0 modules (size-tiered for laptop RAM)
+# Build all 604 Lean 4.36.0 modules (size-tiered for laptop RAM)
 ./tools/build_all.sh
 
 # Rebuild the zero-dependency Spanish showcase page (docs/index.html, GitHub Pages ready)
 python3 tools/build_site.py
 ```
 
-**Measured build:** All **603 modules** (`Build completed successfully`, `1210 jobs`) compile cleanly on Lean 4.36.0 with zero errors, zero warnings, zero `sorry`, and zero `native_decide` (full cold 592-module build: **54 min 20 s** / `3,260 s` in ultra-low-RAM mode `./tools/build_all.sh 1 1 2`; incremental addition of `MxLaw.CnppAuditoria` + root `MxLaw`: `< 4 s`; largest single module `L_puebla_codigo_civil`: 1.65 GB peak RSS / 35.7 s).
+**Measured build:** All **604 modules** (`Build completed successfully`, `1212 jobs`) compile cleanly on Lean 4.36.0 with zero errors, zero warnings, zero `sorry`, and zero `native_decide` (full cold 592-module build: **54 min 20 s** / `3,260 s` in ultra-low-RAM mode `./tools/build_all.sh 1 1 2`; incremental addition of `MxLaw.ParchesVerificados` + root `MxLaw`: `< 8 s`; largest single module `L_puebla_codigo_civil`: 1.65 GB peak RSS / 35.7 s).
 
 **Mutation tests (verified non-vacuous):** Dropping a repealed fracción (`mut_a` on `L_cpeum`: Art. 79 → Art. 95 fr. II), altering a repealed article (`mut_b`), claiming an existing key is absent (`mut_c`), altering a missing fracción (`mut_d` on `RISAT` Art. 31 → Art. 12 fr. XLV), or faking a duplicate article (`mut_e`) are all rejected by Lean's `decide +kernel`.
 

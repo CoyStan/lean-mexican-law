@@ -1,0 +1,334 @@
+{
+  "audit_date": "2026-12-10",
+  "base_commit": "a0ff5837f796c6f241fb40e164b31f0f5b206db9",
+  "hygiene_count": 12,
+  "alternatives_count": 5,
+  "total_proposals": 17,
+  "hygiene_by_subgroup": {
+    "citas_rotas": 5,
+    "polaridad_y_erratas": 4,
+    "sanciones_y_organos": 3
+  },
+  "hygiene_patches": [
+    {
+      "id": "patch_cpeum_art79_122_art95_ii",
+      "tier": "higiene_univoca",
+      "subgroup": "citas_rotas",
+      "law_id": "cpeum",
+      "law_name": "Constitución (CPEUM)",
+      "articles": [
+        "article:79",
+        "article:122"
+      ],
+      "title_es": "Retirar remisión a la derogada fracción II del art. 95 (arts. 79 y 122)",
+      "rationale_es": "La reforma judicial del 15 de septiembre de 2024 derogó la fracción II del art. 95 (edad mínima de 35 años), pero los arts. 79 (titular de la ASF) y 122 Base IV siguen exigiéndola.",
+      "check_law": "cpeum",
+      "check_article": "article:79",
+      "texto_vigente": "además de los requisitos establecidos en las fracciones I, II, IV, V y VI del artículo 95 de esta Constitución",
+      "texto_propuesto": "además de los requisitos establecidos en las fracciones I, IV, V y VI del artículo 95 de esta Constitución",
+      "lean_verified": true,
+      "lean_ref": "MxLaw.BillLinter.replay_dof_2024_09_15_cpeum_art95_caught",
+      "law_group": "cpeum",
+      "law_group_label": "Constitución (CPEUM)"
+    },
+    {
+      "id": "patch_cnpp_arts187_192_para6",
+      "tier": "higiene_univoca",
+      "subgroup": "citas_rotas",
+      "law_id": "cnpp",
+      "law_name": "CNPP",
+      "articles": [
+        "article:187",
+        "article:192"
+      ],
+      "title_es": "Corregir «párrafo séptimo» por «párrafo sexto» del art. 167 (arts. 187 y 192)",
+      "rationale_es": "El párrafo séptimo del art. 167 no contiene fracciones (regula la sustitución de prisión preventiva); las fracciones I, II y III fiscales están en el párrafo sexto.",
+      "check_law": "cnpp",
+      "check_article": "article:187",
+      "texto_vigente": "LAS FRACCIONES I, II Y III DEL PÁRRAFO SÉPTIMO DEL ARTÍCULO 167 DEL PRESENTE CÓDIGO.",
+      "texto_propuesto": "LAS FRACCIONES I, II Y III DEL PÁRRAFO SEXTO DEL ARTÍCULO 167 DEL PRESENTE CÓDIGO.",
+      "lean_verified": true,
+      "lean_ref": "MxLaw.CnppAuditoria.art187_192_art471_shifts_and_core_timelines",
+      "law_group": "cnpp",
+      "law_group_label": "CNPP"
+    },
+    {
+      "id": "patch_cnpp_art471_para3",
+      "tier": "higiene_univoca",
+      "subgroup": "citas_rotas",
+      "law_id": "cnpp",
+      "law_name": "CNPP",
+      "articles": [
+        "article:471"
+      ],
+      "title_es": "Corregir «segundo párrafo» por «tercer párrafo» en apelación (art. 471 párr. 5)",
+      "rationale_es": "El párrafo segundo fija plazos de apelación (3 y 10 días); la regla para señalar domicilio o medios de notificación se ubica en el párrafo tercero.",
+      "check_law": "cnpp",
+      "check_article": "article:471",
+      "texto_vigente": "y señalen domicilio o medios en los términos del segundo párrafo del presente artículo.",
+      "texto_propuesto": "y señalen domicilio o medios en los términos del tercer párrafo del presente artículo.",
+      "lean_verified": true,
+      "lean_ref": "MxLaw.CnppAuditoria.art187_192_art471_shifts_and_core_timelines",
+      "law_group": "cnpp",
+      "law_group_label": "CNPP"
+    },
+    {
+      "id": "patch_lamp_art158_titulo3",
+      "tier": "higiene_univoca",
+      "subgroup": "citas_rotas",
+      "law_id": "lamp",
+      "law_name": "Ley de Amparo",
+      "articles": [
+        "article:158"
+      ],
+      "title_es": "Re-apuntar ejecución de la suspensión al Título Tercero en vez del Quinto (art. 158)",
+      "rationale_es": "El Título Quinto regula multas y delitos (arts. 236–271); las reglas de cumplimiento y ejecución están en el Título Tercero (arts. 192–214).",
+      "check_law": "lamp",
+      "check_article": "article:158",
+      "texto_vigente": "Para la ejecución y cumplimiento del auto de suspensión se observarán las disposiciones relativas al Título Quinto de esta Ley.",
+      "texto_propuesto": "Para la ejecución y cumplimiento del auto de suspensión se observarán las disposiciones relativas al Título Tercero de esta Ley.",
+      "lean_verified": true,
+      "lean_ref": "MxLaw.AmparoAuditoria.art158_wrong_title_reference",
+      "law_group": "lamp",
+      "law_group_label": "Ley de Amparo"
+    },
+    {
+      "id": "patch_lamp_art88_and_art129",
+      "tier": "higiene_univoca",
+      "subgroup": "citas_rotas",
+      "law_id": "lamp",
+      "law_name": "Ley de Amparo",
+      "articles": [
+        "article:88",
+        "article:129"
+      ],
+      "title_es": "Corregir párrafos desfasados en revisión y extinción de dominio (arts. 88 y 129 fr. XII)",
+      "rationale_es": "En el art. 88 la transcripción constitucional está en el párrafo segundo (no primero); en el art. 22 CPEUM la extinción de dominio pasó al párrafo tercero desde marzo de 2019.",
+      "check_law": "lamp",
+      "check_article": "article:88",
+      "texto_vigente": "Cuando no se haga la transcripción a que se refiere el párrafo primero o no se exhiban las copias",
+      "texto_propuesto": "Cuando no se haga la transcripción a que se refiere el párrafo segundo o no se exhiban las copias",
+      "lean_verified": true,
+      "lean_ref": "MxLaw.AmparoAuditoria.art88_and_art129_paragraph_shifts",
+      "law_group": "lamp",
+      "law_group_label": "Ley de Amparo"
+    },
+    {
+      "id": "patch_cnpp_art417_inimputable",
+      "tier": "higiene_univoca",
+      "subgroup": "polaridad_y_erratas",
+      "law_id": "cnpp",
+      "law_name": "CNPP",
+      "articles": [
+        "article:417"
+      ],
+      "title_es": "Corregir «imputable» por «inimputable» en el capítulo de inimputables (art. 417 párr. 2)",
+      "rationale_es": "El artículo regula medidas cautelares para personas inimputables; escribir «imputable» invierte literalmente el sujeto protegido por la regla.",
+      "check_law": "cnpp",
+      "check_article": "article:417",
+      "texto_vigente": "El solo hecho de ser imputable no será razón suficiente para imponer medidas cautelares.",
+      "texto_propuesto": "El solo hecho de ser inimputable no será razón suficiente para imponer medidas cautelares.",
+      "lean_verified": true,
+      "lean_ref": "MxLaw.CnppAuditoria.art417_imputable_polarity_inversion",
+      "law_group": "cnpp",
+      "law_group_label": "CNPP"
+    },
+    {
+      "id": "patch_cnpp_art240_negation",
+      "tier": "higiene_univoca",
+      "subgroup": "polaridad_y_erratas",
+      "law_id": "cnpp",
+      "law_name": "CNPP",
+      "articles": [
+        "article:240"
+      ],
+      "title_es": "Corregir polaridad lógica en aseguramiento de vehículos (art. 240)",
+      "rationale_es": "El art. 239 lista los 4 requisitos para entregar un vehículo; el art. 240 debe ordenar el aseguramiento cuando NO se cumpla alguno de ellos, no cuando se cumplan.",
+      "check_law": "cnpp",
+      "check_article": "article:240",
+      "texto_vigente": "En caso de que se presente alguno de los supuestos anteriores, el Ministerio Público podrá ordenar el aseguramiento y resguardo del vehículo",
+      "texto_propuesto": "En caso de que no se cumpla alguno de los supuestos previstos en el artículo anterior, el Ministerio Público podrá ordenar el aseguramiento y resguardo del vehículo",
+      "lean_verified": true,
+      "lean_ref": "MxLaw.ParchesVerificados.cnpp_art240_negation_fix",
+      "law_group": "cnpp",
+      "law_group_label": "CNPP"
+    },
+    {
+      "id": "patch_cpeum_art72_123b_labels",
+      "tier": "higiene_univoca",
+      "subgroup": "polaridad_y_erratas",
+      "law_id": "cpeum",
+      "law_name": "Constitución (CPEUM)",
+      "articles": [
+        "article:72",
+        "article:123"
+      ],
+      "title_es": "Renumerar inciso «I (SIC).-» → «J.-» (art. 72) y fracción «XI (SIC).-» → «IX.-» (art. 123-B)",
+      "rationale_es": "El texto vigente duplica la letra I en el art. 72 (omitiendo la J) y duplica el numeral XI en el art. 123 Apartado B (omitiendo el IX).",
+      "check_law": "cpeum",
+      "check_article": "article:72",
+      "texto_vigente": "I (SIC).- El Ejecutivo de la Unión no puede hacer observaciones a las resoluciones del Congreso",
+      "texto_propuesto": "J.- El Ejecutivo de la Unión no puede hacer observaciones a las resoluciones del Congreso",
+      "lean_verified": true,
+      "lean_ref": "MxLaw.CpeumAuditoria.art72_and_art123b_duplicate_labels",
+      "law_group": "cpeum",
+      "law_group_label": "Constitución (CPEUM)"
+    },
+    {
+      "id": "patch_cnpp_art178_sic",
+      "tier": "higiene_univoca",
+      "subgroup": "polaridad_y_erratas",
+      "law_id": "cnpp",
+      "law_name": "CNPP",
+      "articles": [
+        "article:178"
+      ],
+      "title_es": "Corregir errata oficial «en (sic) inminente» → «e inminente» (art. 178)",
+      "rationale_es": "Errata tipográfica preservada desde la publicación original en el DOF.",
+      "check_law": "cnpp",
+      "check_article": "article:178",
+      "texto_vigente": "advierta que existe un riesgo objetivo en (sic) inminente de fuga o de afectación a la integridad personal",
+      "texto_propuesto": "advierta que existe un riesgo objetivo e inminente de fuga o de afectación a la integridad personal",
+      "lean_verified": false,
+      "lean_ref": null,
+      "law_group": "cnpp",
+      "law_group_label": "CNPP"
+    },
+    {
+      "id": "patch_cff_art82_xiii_xv_orphans",
+      "tier": "higiene_univoca",
+      "subgroup": "sanciones_y_organos",
+      "law_id": "cff",
+      "law_name": "Código Fiscal (CFF)",
+      "articles": [
+        "article:82"
+      ],
+      "title_es": "Derogar las dos multas huérfanas de 2013 (art. 82 frs. XIII y XV)",
+      "rationale_es": "Las infracciones correspondientes del art. 81 frs. XIII y XV fueron derogadas en diciembre de 2013, pero sus multas siguen vigentes y actualizándose cada año por inflación en la RMF.",
+      "check_law": "cff",
+      "check_article": "article:82",
+      "texto_vigente": "XIII. De $15,200.00 a $50,710.00, para la establecida en la fracción XIII.",
+      "texto_propuesto": "XIII. (Se deroga).",
+      "lean_verified": true,
+      "lean_ref": "MxLaw.ParchesVerificados.cff82_after_repeal_zero_orphans",
+      "law_group": "cff",
+      "law_group_label": "Código Fiscal (CFF)"
+    },
+    {
+      "id": "patch_cnpp_art365_ife_pgr_aldf",
+      "tier": "higiene_univoca",
+      "subgroup": "sanciones_y_organos",
+      "law_id": "cnpp",
+      "law_name": "CNPP",
+      "articles": [
+        "article:365"
+      ],
+      "title_es": "Actualizar IFE, PGR y Asamblea Legislativa del DF en un solo artículo (art. 365)",
+      "rationale_es": "El artículo conserva simultáneamente tres instituciones extintas desde 2014–2018: PGR, IFE y Asamblea Legislativa del Distrito Federal.",
+      "check_law": "cnpp",
+      "check_article": "article:365",
+      "texto_vigente": "el Procurador General de la República; los Ministros de la Suprema Corte de Justicia de la Nación, y los Diputados y Senadores del Congreso de la Unión; los Magistrados del Tribunal Electoral del Poder Judicial de la Federación y los Consejeros del Instituto Federal Electoral;",
+      "texto_propuesto": "la persona titular de la Fiscalía General de la República; las Ministras y Ministros de la Suprema Corte de Justicia de la Nación, y las Diputadas, Diputados, Senadoras y Senadores del Congreso de la Unión; las Magistradas y Magistrados del Tribunal Electoral del Poder Judicial de la Federación y las Consejeras y Consejeros del Instituto Nacional Electoral;",
+      "lean_verified": false,
+      "lean_ref": null,
+      "law_group": "cnpp",
+      "law_group_label": "CNPP"
+    },
+    {
+      "id": "patch_lamp_arts107_232_cdmx",
+      "tier": "higiene_univoca",
+      "subgroup": "sanciones_y_organos",
+      "law_id": "lamp",
+      "law_name": "Ley de Amparo",
+      "articles": [
+        "article:107",
+        "article:232"
+      ],
+      "title_es": "Sustituir «Estatuto de Gobierno del Distrito Federal» por Constitución de la CDMX (arts. 107 y 232)",
+      "rationale_es": "El Estatuto de Gobierno del Distrito Federal fue sustituido en 2018 por la Constitución Política de la Ciudad de México.",
+      "check_law": "lamp",
+      "check_article": "article:107",
+      "texto_vigente": "c) Las constituciones de los Estados y el Estatuto de Gobierno del Distrito Federal;",
+      "texto_propuesto": "c) Las constituciones de los Estados y la Constitución Política de la Ciudad de México;",
+      "lean_verified": false,
+      "lean_ref": null,
+      "law_group": "lamp",
+      "law_group_label": "Ley de Amparo"
+    }
+  ],
+  "design_alternatives": [
+    {
+      "id": "alt_subsidio_empleo_phaseout",
+      "tier": "alternativa_diseno",
+      "law_name": "Decreto Subsidio al Empleo 2026 / LISR art. 96",
+      "defect_summary_es": "Escalón abrupto de -$535.64 al ganar $0.01 arriba de $11,492.66/mes (zona muerta de $601.03 solo ISR; $621.34 con IMSS).",
+      "option_a_title": "Opción A · Desvanecimiento lineal gradual (phase-out)",
+      "option_a_es": "Mantener $535.65 hasta $11,492.66 y reducirlo linealmente hasta $0 a lo largo de $1,500.00 adicionales (hasta $12,992.66/mes). Demostrado en Lean: elimina por completo el escalón y reduce la zona muerta de $601.03 a $0.00.",
+      "option_b_title": "Opción B · Integrar el beneficio a la tabla marginal del art. 96",
+      "option_b_es": "Absorber el subsidio ajustando la tasa del primer tramo del art. 96, heredando la inmunidad matemática al error de salto de las tarifas marginales.",
+      "lean_ref": "MxLaw.ParchesVerificados.subsidio_phaseout_eliminates_cliff",
+      "law_group": "lisr",
+      "law_group_label": "ISR y Subsidio"
+    },
+    {
+      "id": "alt_resico_marginal",
+      "tier": "alternativa_diseno",
+      "law_name": "LISR arts. 113-E y 113-F (RESICO)",
+      "defect_summary_es": "Aplicar la tasa al 100% del ingreso crea 4 escalones (hasta -$12,499.99 por facturar $0.01 más en $2,500,000.01, con zona muerta de $12,820.50).",
+      "option_a_title": "Opción A · Aplicar las mismas tasas (1.0%–2.5%) de forma marginal por excedente",
+      "option_a_es": "Cada tasa se aplica solo al excedente dentro de su tramo. Demostrado en Lean para todo ingreso natural (∀ g₁ ≤ g₂): elimina los 4 escalones y deja cero zona muerta.",
+      "option_b_title": "Opción B · Tabla con cuota fija + tasa marginal por tramo",
+      "option_b_es": "Mantener una recaudación similar en el tramo alto añadiendo cuota fija por tramo, preservando continuidad estricta en cada frontera.",
+      "lean_ref": "MxLaw.ParchesVerificados.resico_marginal_eliminates_all_cliffs",
+      "law_group": "lisr",
+      "law_group_label": "ISR y Subsidio"
+    },
+    {
+      "id": "alt_pensiones_lss168",
+      "tier": "alternativa_diseno",
+      "law_name": "LSS art. 168 fr. II a) (Pensiones 2023–2030)",
+      "defect_summary_es": "Mezclar salario mínimo con UMA deja 3 bandas muertas en zona general y 5 en frontera norte, con saltos patronales de +$570.46 a +$961.36/mes por $0.01 en 2030.",
+      "option_a_title": "Opción A · Re-anclar los 8 límites a múltiplos de salario mínimo",
+      "option_a_es": "Expresar las 8 bandas en múltiplos consistentes de la misma unidad elimina las bandas invertidas y reactiva las 8 franjas tanto en zona general como en frontera.",
+      "option_b_title": "Opción B · Cuota patronal progresiva por tramos marginales",
+      "option_b_es": "Aplicar cada incremento de tasa solo al excedente del SBC sobre el umbral anterior, eliminando el salto brusco al rebasar el mínimo y las 4 UMAs.",
+      "lean_ref": "MxLaw.ParchesVerificados.lss168_reanchored_bands_all_reachable",
+      "law_group": "lss",
+      "law_group_label": "LSS · Pensiones"
+    },
+    {
+      "id": "alt_antinomias_procesales",
+      "tier": "alternativa_diseno",
+      "law_name": "CNPP arts. 82/87 y 476 · Ley de Amparo arts. 126/127",
+      "defect_summary_es": "Párrafos en contradicción directa: audiencia del art. 476 CNPP sin día válido (∅), notificaciones electrónicas (+1 vs. +0 días) y extradición en doble vía en Ley de Amparo.",
+      "option_a_title": "Opción A · Unificar cada regla en un solo criterio explícito",
+      "option_a_es": "Suprimir el párr. 2 duplicado del art. 476 CNPP (devuelve 11 días válidos: 5 a 15 días tras la adhesión, probado en Lean); armonizar arts. 82 y 87 en «mismo día» o «día siguiente»; y dejar extradición solo en suspensión de plano (art. 126) o solo en incidente (art. 127).",
+      "option_b_title": "Opción B · Mantener la regla especial con salvedad expresa",
+      "option_b_es": "Insertar «salvo lo previsto en el artículo 87» en el art. 82 CNPP y delimitar supuestos distintos entre los arts. 126 y 127 de la Ley de Amparo.",
+      "lean_ref": "MxLaw.ParchesVerificados.cnpp_art476_single_window_nonempty",
+      "law_group": "cnpp",
+      "law_group_label": "CNPP"
+    },
+    {
+      "id": "alt_cpeum_art94_97_100",
+      "tier": "alternativa_diseno",
+      "law_name": "Constitución (CPEUM) arts. 94, 97 y 100",
+      "defect_summary_es": "Art. 94 (presidencia SCJN rotativa de 2 años) contradice art. 97 (4 años por el Pleno); art. 100 (TDJ: 5 magistrados, comisiones de 3, mayoría de 4) obliga a 2 jueces a votar su propia apelación.",
+      "option_a_title": "Opción A · Armonizar art. 97 al art. 94 y ajustar composición/instancia del TDJ",
+      "option_a_es": "Alinear el art. 97 a la presidencia de 2 años del art. 94; y en el art. 100, pasar a primera instancia unitaria (1 magistrado → 4 ajenos disponibles) o ampliar el Pleno a 7 magistrados (7 − 3 = 4 ajenos, demostrado en Lean).",
+      "option_b_title": "Opción B · Ajustar la mayoría de apelación o restaurar el régimen previo",
+      "option_b_es": "Permitir que el Pleno del TDJ resuelva apelaciones solo con los magistrados ajenos a la comisión (o armonizar el art. 94 al art. 97 si el Constituyente opta por elección interna).",
+      "lean_ref": "MxLaw.ParchesVerificados.cpeum_art100_tdj_recusal_fix_iff",
+      "law_group": "cpeum",
+      "law_group_label": "Constitución (CPEUM)"
+    }
+  ],
+  "proposals_by_law_group": {
+    "cpeum": 3,
+    "cnpp": 7,
+    "lamp": 3,
+    "cff": 1,
+    "lisr": 2,
+    "lss": 1
+  }
+}
