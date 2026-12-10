@@ -1,0 +1,78 @@
+name: Lean 4 Formal Modules & Site CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-formal-and-site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan & pinned Lean 4 toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" show
+
+      - name: Cache Lake build artifacts
+        uses: actions/cache@v4
+        with:
+          path: .lake/build
+          key: lake-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'MxLaw/Basic.lean', 'MxLaw/*.lean') }}
+          restore-keys: |
+            lake-
+
+      - name: Build MxLaw.Basic and all formal Lean 4 proof modules
+        run: |
+          lake build \
+            MxLaw.Basic \
+            MxLaw.Jornada2027 \
+            MxLaw.IsrTarifas \
+            MxLaw.ImssNomina2026 \
+            MxLaw.Resico \
+            MxLaw.AguinaldoPtu2026 \
+            MxLaw.LiquidacionLft \
+            MxLaw.Art54Pluris \
+            MxLaw.CffArt81_82 \
+            MxLaw.ErrorDeSaltoScjn \
+            MxLaw.JurisprudenciaLaboral \
+            MxLaw.BillLinter \
+            MxLaw.CpeumAuditoria \
+            MxLaw.PensionesLss2030 \
+            MxLaw.AmparoAuditoria \
+            MxLaw.CnppAuditoria \
+            MxLaw.ParchesVerificados
+
+      - name: Check zero sorry and zero native_decide in formal modules
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          bad = []
+          for p in sorted(Path("MxLaw").glob("*.lean")):
+              code = re.sub(r"`[^`\n]*`", "", p.read_text("utf8"))
+              if re.search(r"\bsorry\b|\bnative_decide\b", code):
+                  bad.append(str(p))
+          if bad:
+              raise SystemExit(f"Forbidden sorry/native_decide in: {bad}")
+          print("Formal modules clean: zero sorry, zero native_decide.")
+          PY
+
+      - name: Run CLI Bill Linter self-test
+        run: python3 tools/lint_bill.py --self-test
+
+      - name: Verify deterministic static site build
+        run: |
+          python3 tools/build_site.py
+          H1=$(sha256sum docs/index.html | awk '{print $1}')
+          python3 tools/build_site.py
+          H2=$(sha256sum docs/index.html | awk '{print $1}')
+          test "$H1" = "$H2"
+          echo "Site determinism verified: $H1"
+          git diff --exit-code docs/index.html

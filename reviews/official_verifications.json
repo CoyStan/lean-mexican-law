@@ -2704,6 +2704,304 @@
       ],
       "verified_date": "2026-12-09",
       "verified_by": "official-source-and-corpus-verification"
+    },
+    {
+      "fault_kind": "repealed_fracciones",
+      "ref_key": "guanajuato-constitucion|article:66|6208|0|guanajuato-constitucion|85",
+      "family": "guanajuato_constitucion_art66_art85_ii",
+      "law_id": "guanajuato-constitucion",
+      "unit_id": "article:66",
+      "target_law_id": "guanajuato-constitucion",
+      "cited_key": "85",
+      "cited_fraccion": "II",
+      "status": "confirmed_defect",
+      "title": "Constitución de Guanajuato art. 66 → art. 85 fr. II derogada (reforma judicial 2025)",
+      "summary": "Espejo estatal exacto del fallo en el art. 79 de la Constitución federal: el art. 66 sigue exigiendo al titular de la Auditoría Superior del Estado cumplir «las fracciones I, II, V y VI del artículo 85», pero la fracción II del art. 85 fue derogada por la reforma judicial local (P.O. 15 ago. 2025).",
+      "citing_quote": "El titular de la Auditoría Superior del Estado de Guanajuato deberá cumplir con los requisitos señalados en las fracciones I, II, V y VI del artículo 85 de esta Constitución",
+      "target_finding": "Art. 85 fr. II: «II. (DEROGADA, P.O. 15 DE AGOSTO DE 2025)» (edición SCJN 2026-11-06).",
+      "official_dates": [
+        "P.O. Guanajuato 2025-08-15",
+        "Edición SCJN 2026-11-06"
+      ],
+      "verified_date": "2026-12-10",
+      "verified_by": "SCJN consolidated text & state gazette citation check"
+    },
+    {
+      "fault_kind": "unresolved",
+      "ref_key": "campeche-constitucion|article:71|5656|0|campeche-constitucion|57-bis",
+      "family": "campeche_constitucion_art71_57bis",
+      "law_id": "campeche-constitucion",
+      "unit_id": "article:71",
+      "target_law_id": "campeche-constitucion",
+      "cited_key": "57-bis",
+      "cited_fraccion": "",
+      "status": "confirmed_defect",
+      "title": "Constitución de Campeche art. 71 fr. XXXV → inexistente art. 57 bis",
+      "summary": "La fracción XXXV ordena al Ejecutivo presentar las iniciativas de Ley de Ingresos y Presupuesto «dentro del plazo previsto en el primer párrafo del Artículo 57 bis de esta Constitución»; no existe art. 57 bis (el plazo del 19 de noviembre está en el artículo 54 Bis).",
+      "citing_quote": "dentro del plazo previsto en el primer párrafo del Artículo 57 bis de esta Constitución, para su examen, discusión y aprobación, las iniciativas de Ley de Ingresos y de Ley de Presupuesto de Egresos",
+      "target_finding": "La Constitución de Campeche salta de art. 57 a art. 58 sin 57 bis; el plazo presupuestal está en el art. 54 Bis (edición SCJN 2026-10-12).",
+      "official_dates": [
+        "Edición SCJN 2026-10-12"
+      ],
+      "verified_date": "2026-12-10",
+      "verified_by": "SCJN consolidated text check"
+    },
+    {
+      "fault_kind": "missing_fracciones",
+      "ref_key": "colima-ley-de-movilidad|article:305|230|0|colima-ley-de-movilidad|279",
+      "family": "colima_movilidad_art305_279_vii",
+      "law_id": "colima-ley-de-movilidad",
+      "unit_id": "article:305",
+      "target_law_id": "colima-ley-de-movilidad",
+      "cited_key": "279",
+      "cited_fraccion": "VII",
+      "status": "confirmed_defect",
+      "title": "Ley de Movilidad de Colima art. 305 → inexistente art. 279 fr. VII",
+      "summary": "El art. 305 exceptúa «la fracción VII del artículo 279 para el caso de permisos emergentes», pero el artículo 279 solo contiene las fracciones I a V.",
+      "citing_quote": "a excepción de la fracción VII del artículo 279 para el caso de permisos emergentes.",
+      "target_finding": "El art. 279 concluye en la fracción V (edición SCJN 2026-08-01).",
+      "official_dates": [
+        "Edición SCJN 2026-08-01"
+      ],
+      "verified_date": "2026-12-10",
+      "verified_by": "SCJN consolidated text check"
+    },
+    {
+      "fault_kind": "repealed_fracciones",
+      "ref_key": "sinaloa-ley-de-hacienda-municipal|article:19|56|0|sinaloa-ley-de-hacienda-municipal|15",
+      "family": "sinaloa_hacienda_muni_art19_15_ii",
+      "law_id": "sinaloa-ley-de-hacienda-municipal",
+      "unit_id": "article:19",
+      "target_law_id": "sinaloa-ley-de-hacienda-municipal",
+      "cited_key": "15",
+      "cited_fraccion": "II",
+      "status": "confirmed_defect",
+      "title": "Ley de Hacienda Municipal de Sinaloa art. 19 → art. 15 fr. II derogada",
+      "summary": "El art. 19 fija plazo y base para «el impuesto a que se refieren las fracciones I y II del artículo 15» (y la fr. III), pero las fracciones II y III del art. 15 fueron derogadas en 2016.",
+      "citing_quote": "El impuesto a que se refieren las fracciones I y II del artículo 15, deberán enterarse a más tardar 30 días posteriores",
+      "target_finding": "Art. 15 frs. II y III: «(DEROGADA, P.O. 13 DE DICIEMBRE DE 2016)».",
+      "official_dates": [
+        "P.O. Sinaloa 2016-12-13"
+      ],
+      "verified_date": "2026-12-10",
+      "verified_by": "SCJN consolidated text & state gazette citation check"
+    },
+    {
+      "fault_kind": "repealed_fracciones",
+      "ref_key": "sonora-ley-de-hacienda|article:83|86|0|sonora-ley-de-hacienda|69",
+      "family": "sonora_hacienda_art83_69_iv",
+      "law_id": "sonora-ley-de-hacienda",
+      "unit_id": "article:83",
+      "target_law_id": "sonora-ley-de-hacienda",
+      "cited_key": "69",
+      "cited_fraccion": "IV",
+      "status": "confirmed_defect",
+      "title": "Ley de Hacienda de Sonora art. 83 → art. 69 fr. IV derogada en 1979",
+      "summary": "El art. 83 restringe deducciones sobre ingresos comprendidos en la «Fracción IV del Artículo 69», derogada desde el 31 de diciembre de 1979.",
+      "citing_quote": "Las personas que perciban ingresos por operaciones comprendidas en la Fracción IV del Artículo 69, no podrán verificar deducción alguna",
+      "target_finding": "Art. 69 fr. IV: «(DEROGADA, B.O. 31 DE DICIEMBRE DE 1979)» (edición SCJN 2025-12-26).",
+      "official_dates": [
+        "B.O. Sonora 1979-12-31",
+        "Edición SCJN 2025-12-26"
+      ],
+      "verified_date": "2026-12-10",
+      "verified_by": "SCJN consolidated text & state gazette citation check"
+    },
+    {
+      "fault_kind": "repealed_targets",
+      "ref_key": "reglamento-ley-federal-proteccion-propiedad-industrial|article:182|radar|0|lfppi|405",
+      "family": "rlfppi_lfppi_405",
+      "law_id": "reglamento-ley-federal-proteccion-propiedad-industrial",
+      "unit_id": "article:182",
+      "target_law_id": "lfppi",
+      "cited_key": "405",
+      "cited_fraccion": "",
+      "status": "confirmed_defect",
+      "title": "Reglamento LFPPI arts. 182 y 183 → LFPPI art. 405 derogado (DOF nov. 2026)",
+      "summary": "Los arts. 182 y 183 del Reglamento regulan el dictamen técnico del IMPI «al que se refiere el artículo 405 de la Ley», pero el art. 405 de la LFPPI fue derogado el 13 de noviembre de 2026.",
+      "citing_quote": "Para la emisión del dictamen técnico al que se refiere el artículo 405 de la Ley, el Instituto podrá tomar en cuenta los registros marcarios",
+      "target_finding": "LFPPI art. 405: «(DEROGADO, D.O.F. 13 DE NOVIEMBRE DE 2026)».",
+      "official_dates": [
+        "DOF 2026-11-13"
+      ],
+      "verified_date": "2026-12-10",
+      "verified_by": "SCJN consolidated text & DOF citation check"
+    },
+    {
+      "fault_kind": "repealed_targets",
+      "ref_key": "reglamento-ley-federal-proteccion-propiedad-industrial|article:183|radar|0|lfppi|405",
+      "family": "rlfppi_lfppi_405",
+      "law_id": "reglamento-ley-federal-proteccion-propiedad-industrial",
+      "unit_id": "article:183",
+      "target_law_id": "lfppi",
+      "cited_key": "405",
+      "cited_fraccion": "",
+      "status": "confirmed_defect",
+      "title": "Reglamento LFPPI arts. 182 y 183 → LFPPI art. 405 derogado (DOF nov. 2026)",
+      "summary": "Segunda remisión reglamentaria al dictamen técnico del art. 405 LFPPI, derogado el 13 de noviembre de 2026.",
+      "citing_quote": "artículo 405 de la Ley",
+      "target_finding": "LFPPI art. 405: «(DEROGADO, D.O.F. 13 DE NOVIEMBRE DE 2026)».",
+      "official_dates": [
+        "DOF 2026-11-13"
+      ],
+      "verified_date": "2026-12-10",
+      "verified_by": "SCJN consolidated text & DOF citation check"
+    },
+    {
+      "fault_kind": "repealed_targets",
+      "ref_key": "reglamento-ley-aguas-nacionales|article:66|radar|0|ley-de-aguas-nacionales|34",
+      "family": "rlan_lan_34_35_2025",
+      "law_id": "reglamento-ley-aguas-nacionales",
+      "unit_id": "article:66",
+      "target_law_id": "ley-de-aguas-nacionales",
+      "cited_key": "34",
+      "cited_fraccion": "",
+      "status": "confirmed_defect",
+      "title": "Reglamento LAN arts. 66 y 72 → LAN arts. 34 y 35 derogados (DOF dic. 2025)",
+      "summary": "El Reglamento de la Ley de Aguas Nacionales sigue remitiendo a la transmisión de derechos de agua bajo los arts. 34 y 35 de la Ley, ambos derogados en la reforma hídrica del 11 de diciembre de 2025.",
+      "citing_quote": "a que se refieran los acuerdos que publique \"La Comisión\", en los términos del artículo 34 de la \"Ley\"",
+      "target_finding": "LAN art. 34: «(DEROGADO, D.O.F. 11 DE DICIEMBRE DE 2025)».",
+      "official_dates": [
+        "DOF 2025-12-11"
+      ],
+      "verified_date": "2026-12-10",
+      "verified_by": "SCJN consolidated text & DOF citation check"
+    },
+    {
+      "fault_kind": "repealed_targets",
+      "ref_key": "reglamento-ley-aguas-nacionales|article:72|radar|0|ley-de-aguas-nacionales|35",
+      "family": "rlan_lan_34_35_2025",
+      "law_id": "reglamento-ley-aguas-nacionales",
+      "unit_id": "article:72",
+      "target_law_id": "ley-de-aguas-nacionales",
+      "cited_key": "35",
+      "cited_fraccion": "",
+      "status": "confirmed_defect",
+      "title": "Reglamento LAN arts. 66 y 72 → LAN arts. 34 y 35 derogados (DOF dic. 2025)",
+      "summary": "El art. 72 del Reglamento regula la transmisión de derechos de aguas del subsuelo «Para efectos del segundo párrafo del artículo 35 de la Ley», derogado el 11 de diciembre de 2025.",
+      "citing_quote": "Para efectos del segundo párrafo del artículo 35 de la \"Ley\", la transmisión temporal o definitiva, total o parcial",
+      "target_finding": "LAN art. 35: «(DEROGADO, D.O.F. 11 DE DICIEMBRE DE 2025)».",
+      "official_dates": [
+        "DOF 2025-12-11"
+      ],
+      "verified_date": "2026-12-10",
+      "verified_by": "SCJN consolidated text & DOF citation check"
+    },
+    {
+      "fault_kind": "repealed_targets",
+      "ref_key": "reglamento-ley-general-victimas|article:72|radar|0|ley-general-de-victimas|137",
+      "family": "rlgv_fideicomiso_2020",
+      "law_id": "reglamento-ley-general-victimas",
+      "unit_id": "article:72",
+      "target_law_id": "ley-general-de-victimas",
+      "cited_key": "137",
+      "cited_fraccion": "",
+      "status": "confirmed_defect",
+      "title": "Reglamento LGV arts. 72, 74 y 75 → LGV arts. 135, 137 y 138 derogados (fideicomiso 2020)",
+      "summary": "El Reglamento de la Ley General de Víctimas sigue ordenando constituir y operar el fideicomiso del Fondo de Ayuda bajo los arts. 135, 137 y 138 de la Ley, todos derogados en el decreto de extinción de fideicomisos del 6 de noviembre de 2020.",
+      "citing_quote": "Para efectos del artículo 137 de la Ley, la Comisión Ejecutiva constituirá... un fideicomiso público de administración y pago",
+      "target_finding": "LGV art. 137: «(DEROGADO, D.O.F. 6 DE NOVIEMBRE DE 2020)».",
+      "official_dates": [
+        "DOF 2020-11-06"
+      ],
+      "verified_date": "2026-12-10",
+      "verified_by": "SCJN consolidated text & DOF citation check"
+    },
+    {
+      "fault_kind": "repealed_targets",
+      "ref_key": "reglamento-ley-general-victimas|article:74|radar|0|ley-general-de-victimas|135",
+      "family": "rlgv_fideicomiso_2020",
+      "law_id": "reglamento-ley-general-victimas",
+      "unit_id": "article:74",
+      "target_law_id": "ley-general-de-victimas",
+      "cited_key": "135",
+      "cited_fraccion": "",
+      "status": "confirmed_defect",
+      "title": "Reglamento LGV arts. 72, 74 y 75 → LGV arts. 135, 137 y 138 derogados (fideicomiso 2020)",
+      "summary": "Ordena crear la subcuenta del fondo de emergencia «a que se refiere el artículo 135 de la Ley», derogado el 6 de noviembre de 2020.",
+      "citing_quote": "el fondo de emergencia a que se refiere el artículo 135 de la Ley.",
+      "target_finding": "LGV art. 135: «(DEROGADO, D.O.F. 6 DE NOVIEMBRE DE 2020)».",
+      "official_dates": [
+        "DOF 2020-11-06"
+      ],
+      "verified_date": "2026-12-10",
+      "verified_by": "SCJN consolidated text & DOF citation check"
+    },
+    {
+      "fault_kind": "repealed_targets",
+      "ref_key": "reglamento-ley-general-victimas|article:75|radar|0|ley-general-de-victimas|138",
+      "family": "rlgv_fideicomiso_2020",
+      "law_id": "reglamento-ley-general-victimas",
+      "unit_id": "article:75",
+      "target_law_id": "ley-general-de-victimas",
+      "cited_key": "138",
+      "cited_fraccion": "",
+      "status": "confirmed_defect",
+      "title": "Reglamento LGV arts. 72, 74 y 75 → LGV arts. 135, 137 y 138 derogados (fideicomiso 2020)",
+      "summary": "Fija las facultades del titular de la unidad a cargo del Fondo «a que se refiere el artículo 138 de la Ley», derogado el 6 de noviembre de 2020.",
+      "citing_quote": "El titular de la unidad administrativa a cargo del Fondo a que se refiere el artículo 138 de la Ley",
+      "target_finding": "LGV art. 138: «(DEROGADO, D.O.F. 6 DE NOVIEMBRE DE 2020)».",
+      "official_dates": [
+        "DOF 2020-11-06"
+      ],
+      "verified_date": "2026-12-10",
+      "verified_by": "SCJN consolidated text & DOF citation check"
+    },
+    {
+      "fault_kind": "missing_fracciones",
+      "ref_key": "guanajuato-ley-de-movilidad|article:266|416|0|guanajuato-ley-de-movilidad|249",
+      "family": "non_defect_guanajuato_movilidad_249_vii",
+      "law_id": "guanajuato-ley-de-movilidad",
+      "unit_id": "article:266",
+      "target_law_id": "guanajuato-ley-de-movilidad",
+      "cited_key": "249",
+      "cited_fraccion": "VII",
+      "status": "corpus_gap",
+      "title": "No es defecto: Ley de Movilidad de Guanajuato art. 249 sí tiene fracción VII (sin punto)",
+      "summary": "La fracción VII existe en el texto («VII Cancelación de la licencia de conducir;»), pero la ausencia del punto tras «VII» impidió que el parser la registrara como fracción separada.",
+      "citing_quote": "fracciones III, IV y VII del artículo 249 de esta Ley.",
+      "target_finding": "Art. 249 contiene «VII Cancelación de la licencia de conducir;» (corpus_gap).",
+      "official_dates": [
+        "Edición SCJN 2026-11-10"
+      ],
+      "verified_date": "2026-12-10",
+      "verified_by": "SCJN consolidated text check"
+    },
+    {
+      "fault_kind": "unresolved",
+      "ref_key": "rliva|article:51|124|0|liva|61",
+      "family": "non_defect_rliva_51_aduanera",
+      "law_id": "rliva",
+      "unit_id": "article:51",
+      "target_law_id": "liva",
+      "cited_key": "61",
+      "cited_fraccion": "",
+      "status": "extractor_error",
+      "title": "No es defecto: RLIVA art. 51 cita el art. 61 de la Ley Aduanera (no de la LIVA)",
+      "summary": "El texto dice expresamente «artículo 61, fracción VIII de la Ley Aduanera»; el extractor lo atribuyó erróneamente a la LIVA.",
+      "citing_quote": "mercancías a que se refiere el artículo 61, fracción VIII de la Ley Aduanera",
+      "target_finding": "Cita válida a otra ley (Ley Aduanera).",
+      "official_dates": [],
+      "verified_date": "2026-12-10",
+      "verified_by": "SCJN consolidated text check"
+    },
+    {
+      "fault_kind": "unresolved",
+      "ref_key": "reglamento-ley-federal-derecho-autor|article:177|130|0|lfda|199-bis",
+      "family": "non_defect_rlfda_177_lpi",
+      "law_id": "reglamento-ley-federal-derecho-autor",
+      "unit_id": "article:177",
+      "target_law_id": "lfda",
+      "cited_key": "199-bis",
+      "cited_fraccion": "",
+      "status": "extractor_error",
+      "title": "No es defecto: Reglamento LFDA art. 177 cita los arts. 199 bis y 212 bis de la Ley de la Propiedad Industrial",
+      "summary": "El texto remite a la Ley de la Propiedad Industrial (no a la LFDA); atribución errónea del extractor.",
+      "citing_quote": "artículos 199 bis y 212 bis de la Ley de la Propiedad Industrial",
+      "target_finding": "Cita dirigida a la Ley de la Propiedad Industrial (abrogada y sustituida por LFPPI).",
+      "official_dates": [],
+      "verified_date": "2026-12-10",
+      "verified_by": "SCJN consolidated text check"
     }
   ]
 }

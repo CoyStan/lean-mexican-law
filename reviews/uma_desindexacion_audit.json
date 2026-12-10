@@ -1,12 +1,12 @@
 {
-  "base_commit": "a0ff5837f796c6f241fb40e164b31f0f5b206db9",
+  "base_commit": "94600072479d9f0d21af69424f789f601e0305a3",
   "reform_reference": "D.O.F. 2016-01-27 (Decreto de desindexación del salario mínimo / creación de la UMA)",
   "pattern": "\\b(?:veces|d[ií]as(?:\\s+de)?)\\s+(?:el\\s+|de\\s+|del\\s+)?salarios?\\s+m[ií]nimos?\\b",
-  "active_articles": 498,
-  "laws_affected": 134,
+  "active_articles": 550,
+  "laws_affected": 158,
   "federal_laws": 92,
-  "state_codes": 42,
-  "note": "Read-only regex scan over non-repealed articles in the pinned 587-law snapshot. Counts textual references to 'veces/días de salario(s) mínimo(s)' and is not a legal determination of vigencia or applicability.",
+  "state_codes": 66,
+  "note": "Read-only regex scan over non-repealed articles in the pinned 758-law snapshot. Counts textual references to 'veces/días de salario(s) mínimo(s)' and is not a legal determination of vigencia or applicability.",
   "top_laws": [
     {
       "law_id": "chiapas-codigo-de-procedimientos-civiles",
@@ -56,6 +56,13 @@
       "level": "federal",
       "jurisdiction": "Federal",
       "active_articles": 17
+    },
+    {
+      "law_id": "campeche-ley-de-hacienda-municipal",
+      "title": "Ley de Hacienda de los Municipios del Estado de Campeche",
+      "level": "estatal",
+      "jurisdiction": "Campeche",
+      "active_articles": 13
     },
     {
       "law_id": "guerrero-codigo-civil",
@@ -139,13 +146,6 @@
       "title": "Ley del Seguro Social / Nómina y seguridad social",
       "level": "federal",
       "jurisdiction": "Federal",
-      "active_articles": 7
-    },
-    {
-      "law_id": "morelos-codigo-penal",
-      "title": "Código Penal para el Estado de Morelos",
-      "level": "estatal",
-      "jurisdiction": "Morelos",
       "active_articles": 7
     }
   ]

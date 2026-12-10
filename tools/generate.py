@@ -132,8 +132,10 @@ def chunked_defs(prefix, items, render, type_name):
 
 
 gen.mkdir(parents=True, exist_ok=True)
+expected_gen = {f"{n}.lean" for n in names}
 for old in gen.glob("*.lean"):
-    old.unlink()
+    if old.name not in expected_gen:
+        old.unlink()
 
 fault_rows = {"unresolved": [], "repealed_targets": [], "repealed_fracciones": [], "missing_fracciones": [], "duplicate_keys": []}
 totals = defaultdict(int)
@@ -225,8 +227,12 @@ for law, name in zip(laws, names):
         f"end MxLaw.Gen.{name}",
         "",
     ]
-    (gen / f"{name}.lean").write_text("\n".join(lines), "utf8")
+    out_path = gen / f"{name}.lean"
+    content = "\n".join(lines)
+    if not out_path.exists() or out_path.read_text("utf8") != content:
+        out_path.write_text(content, "utf8")
     totals["laws"] += 1
+    totals["federal_laws" if law.get("level") == "federal" else "state_laws"] += 1
     totals["articles"] += len(articles)
     totals["transitorios"] += len(transitorios)
     totals["fracciones"] += sum(len(parse_frac_list(u["fractions"])) for u in articles + transitorios)
@@ -234,6 +240,8 @@ for law, name in zip(laws, names):
     totals["incisos"] += sum(len([m for m in u["incisos"].split("|") if m]) for u in articles + transitorios)
     totals["parrafos"] += sum(int(u["paragraphs"]) for u in articles + transitorios)
     totals["references"] += len(refs)
+    totals["references_intra_law"] += sum(1 for r in raw_refs if r["law_id"] == r["target_law_id"])
+    totals["references_cross_law"] += sum(1 for r in raw_refs if r["law_id"] != r["target_law_id"])
     totals["unresolved"] += len(unresolved)
     totals["repealed_targets"] += len(repealed)
     totals["repealed_fracciones"] += len(repealed_fracs)
@@ -292,6 +300,10 @@ with confirmed_path.open("w", encoding="utf8", newline="") as handle:
 
 totals["references_prepass"] = sum(len([r for r in v if r["source"] == "prepass"]) for v in refs_by_target.values())
 totals["references_radar_links"] = totals["references"] - totals["references_prepass"]
+totals["cross_law_unresolved"] = sum(1 for r in fault_rows["unresolved"] if r["law_id"] != r["target_law_id"])
+totals["cross_law_repealed_targets"] = sum(1 for r in fault_rows["repealed_targets"] if r["law_id"] != r["target_law_id"])
+totals["cross_law_repealed_fracciones"] = sum(1 for r in fault_rows["repealed_fracciones"] if r["law_id"] != r["target_law_id"])
+totals["cross_law_missing_fracciones"] = sum(1 for r in fault_rows["missing_fracciones"] if r["law_id"] != r["target_law_id"])
 totals["confirmed_defects"] = len(confirmed)
 totals["confirmed_defect_families"] = len({e["family"] for e in confirmed})
 (root / "summary.json").write_text(json.dumps(dict(sorted(totals.items())), indent=1) + "\n", "utf8")

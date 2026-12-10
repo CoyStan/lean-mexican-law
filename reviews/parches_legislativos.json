@@ -303,14 +303,14 @@
       "tier": "higiene_univoca",
       "subgroup": "sanciones_y_organos",
       "law_id": "lgs",
-      "law_name": "Desindexación UMA (134 leyes · ej. LGS art. 421)",
+      "law_name": "Desindexación UMA (158 leyes · ej. LGS art. 421)",
       "law_group": "uma",
-      "law_group_label": "Desindexación UMA (134 leyes)",
+      "law_group_label": "Desindexación UMA (158 leyes)",
       "articles": [
         "article:421"
       ],
-      "title_es": "Completar la desindexación constitucional de 2016 en 498 artículos activos (92 leyes federales y 42 códigos estatales)",
-      "rationale_es": "Diez años después del decreto constitucional del 27 de enero de 2016, 498 artículos vigentes en 134 ordenamientos (encabezados en el ámbito federal por la Ley General de Salud con 20 artículos y la Ley de Migración con 17) siguen expresando multas en «veces/días de salario mínimo».",
+      "title_es": "Completar la desindexación constitucional de 2016 en 550 artículos activos (92 leyes federales y 66 leyes estatales)",
+      "rationale_es": "Diez años después del decreto constitucional del 27 de enero de 2016, 550 artículos vigentes en 158 ordenamientos (encabezados en el ámbito federal por la Ley General de Salud con 20 artículos y la Ley de Migración con 17) siguen expresando multas en «veces/días de salario mínimo».",
       "check_law": "lgs",
       "check_article": "article:421",
       "texto_vigente": "Se sancionará con una multa equivalente de seis mil hasta doce mil veces el salario mínimo general diario vigente en la zona económica de que se trate",

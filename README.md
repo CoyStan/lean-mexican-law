@@ -1,19 +1,21 @@
 # Mexican Law in Lean 4
 
-> **Work in progress:** This repository is an active, evolving research project. Comments, corrections, issues, and PRs are very welcome — we plan to keep expanding both the coverage of Mexican federal and state legislation and deeper Level-2 formal analyses.
+[![Lean 4 CI](https://github.com/CoyStan/lean-mexican-law/actions/workflows/lean.yml/badge.svg)](https://github.com/CoyStan/lean-mexican-law/actions/workflows/lean.yml)
+
+> **Work in progress:** This repository is an active, evolving research project. Comments, corrections, issues, and PRs are very welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) and our public [CORRECTIONS.md](CORRECTIONS.md) log.
 >
 > **Visual showcase (Spanish):** [https://coystan.github.io/lean-mexican-law/](https://coystan.github.io/lean-mexican-law/) (built from [docs/index.html](docs/index.html))
 
-A machine-checked **Level-1 structural index of 587 Mexican laws and state codes** (including per-fracción repeal checking across 9,022 fraction citations, a Level-0 official DOF vs. SCJN compilation audit, a Level-1.5 abolished-organs audit, a **pre-publication legislative bill linter** over all 587 laws, complete end-to-end audits of the **Mexican Constitution**, ***Ley de Amparo***, and **CNPP**, and **25 verified legislative hygiene & design patches**) paired with **sixteen formal Lean 4 proof modules** — **nine Level-2/3 statutory modules**, **two Level-3.5 SCJN jurisprudence modules**, a **Lean 4 Bill Linter (`MxLaw.BillLinter`)**, **three full-statute audits (`MxLaw.CpeumAuditoria`, `MxLaw.AmparoAuditoria`, `MxLaw.CnppAuditoria`)**, and **Before/After Verified Patches (`MxLaw.ParchesVerificados`)** — plus **127 official-source-verified live statutory defects** and a zero-dependency interactive editorial page ([docs/index.html](docs/index.html)).
+A machine-checked **Level-1 structural index of 758 Mexican laws, state constitutions and state codes** (including both intra-law and cross-law reference verification, per-fracción repeal checking across 10,805 fraction citations, a Level-0 official DOF vs. SCJN compilation audit, a Level-1.5 abolished-organs audit, a **pre-publication legislative bill linter** over all 758 laws, complete end-to-end audits of the **Mexican Constitution**, ***Ley de Amparo***, and **CNPP**, and **25 verified legislative hygiene & design patches**) paired with **sixteen formal Lean 4 proof modules** — **nine Level-2/3 statutory modules**, **two Level-3.5 SCJN jurisprudence modules**, a **Lean 4 Bill Linter (`MxLaw.BillLinter`)**, **three full-statute audits (`MxLaw.CpeumAuditoria`, `MxLaw.AmparoAuditoria`, `MxLaw.CnppAuditoria`)**, and **Before/After Verified Patches (`MxLaw.ParchesVerificados`)** — plus **139 official-source-verified live statutory defects** and a zero-dependency interactive editorial page ([docs/index.html](docs/index.html)).
 
-- **587 texts**: 462 federal laws, codes and regulations + 125 state codes
-- **208,151 articles**, **18,076 transitorios**, **188,039 fracciones** (with **1,737 individually repealed fracciones** tracked), **27,749 incisos**
-- **50,141 article citations** + **9,022 fracción-level checks** verified by the **Lean 4.36.0 kernel** (core Lean only, no Mathlib, zero `sorry`, zero `native_decide`)
-- **604 Lean modules** (`MxLaw.Basic`, 9 Level-2/3 statutory modules, 2 Level-3.5 SCJN jurisprudence modules, `MxLaw.BillLinter`, `MxLaw.CpeumAuditoria`, `MxLaw.AmparoAuditoria`, `MxLaw.CnppAuditoria`, `MxLaw.ParchesVerificados`, and 587 per-law modules)
+- **758 texts**: 462 federal laws, codes and regulations + **296 state constitutions, codes and everyday state laws** (all 32 states)
+- **247,266 articles**, **37,389 transitorios**, **259,348 fracciones** (with **2,628 individually repealed fracciones** tracked), **44,972 incisos**
+- **57,936 article citations** (**49,545 intra-law** + **8,391 cross-law**) + **10,805 fracción-level checks** verified by the **Lean 4.36.0 kernel** (core Lean only, no Mathlib, zero `sorry`, zero `native_decide`)
+- **775 Lean modules** (`MxLaw.Basic`, 9 Level-2/3 statutory modules, 2 Level-3.5 SCJN jurisprudence modules, `MxLaw.BillLinter`, `MxLaw.CpeumAuditoria`, `MxLaw.AmparoAuditoria`, `MxLaw.CnppAuditoria`, `MxLaw.ParchesVerificados`, and **758 per-law modules**)
 
 ---
 
-## 1. Confirmed Live Statutory Defects (127 across 37 families)
+## 1. Confirmed Live Statutory Defects (139 across 45 families)
 
 Every row below was flagged by the structural/Lean pipeline, triaged, and checked against official gazette dates and current texts ([faults/confirmed_defects.csv](faults/confirmed_defects.csv), [reviews/official_verifications.json](reviews/official_verifications.json)).
 
@@ -33,14 +35,18 @@ Every row below was flagged by the structural/Lean pipeline, triaged, and checke
 | **Federal (Reglamento)** | **RLFPRH** Art. 120-A | Repealed fracción *(v2)* | Directs federal ADEFAS registration under *"artículo 107, fracción VIII"*, repealed **DOF 2009-09-04**. |
 | **Federal (Reglamento)** | **RLISR** Arts. 133, 141, 186 (6 refs) | Repealed targets | Still cites LISR Art. 84 (repealed DOF 2020-12-08) and Art. 111 (RIF, repealed DOF 2021-11-12; grandfathered RIF caveat applies). |
 | **Federal (Reglamento)** | **RLIVA** Arts. 1 fr. IV, 22-B (4 refs) | Repealed target | Last reformed 2014-09-25; still cites LIVA Art. 5o.-E (repealed DOF 2021-11-12, eff. 2022-01-01). |
-| **Federal (Reglamento)** | **Reglamento de la Ley de Aguas Nacionales** Arts. 46–49 (4 refs) | Repealed target | Still invokes LAN Art. 27 frs. II, III, V — **repealed DOF 2004-04-29** (22 years ago). |
-| **Federal (Reglamento)** | **Reglamento de la Ley General de Víctimas** Arts. 29, 32 (4 refs) | Repealed targets | Still cites Junta Directiva Arts. 175–177, repealed DOF 2017-01-03. |
+| **Federal (Reglamento)** | **Reglamento de la Ley de Aguas Nacionales** Arts. 46–49, 66 & 72 (6 refs) | Cross-law repealed targets | Arts. 46–49 invoke LAN Art. 27 frs. II, III, V (repealed DOF 2004-04-29); Arts. 66 & 72 still cite **LAN Arts. 34 & 35, repealed DOF 2025-12-11**. |
+| **Federal (Reglamento)** | **Reglamento LFPPI** Arts. 182 & 183 (2 refs) | Cross-law repealed target | Regulate IMPI technical opinions under **LFPPI Art. 405 — repealed DOF 2026-11-13**. |
+| **Federal (Reglamento)** | **Reglamento de la Ley General de Víctimas** Arts. 29, 32, 72, 74 & 75 (7 refs) | Cross-law repealed targets | Arts. 29 & 32 cite Junta Directiva Arts. 175–177 (repealed DOF 2017-01-03); Arts. 72, 74 & 75 still mandate operating the **Fondo de Ayuda fideicomiso under LGV Arts. 135, 137 & 138 (repealed DOF 2020-11-06)**. |
 | **Federal (Law)** | **LVGC** Art. 29 fr. X (2 refs) | Repealed targets | Reformed DOF 2025-07-16, yet still cites Arts. 102–103 repealed by LCPAF transitorio (DOF 1993-12-22). |
 
-### State Penal & Civil Codes
+### State Constitutions, Codes & Everyday State Laws
 
 | Jurisdiction | Instrument & Citing Provision | Defect Class | What Is Broken |
 | --- | --- | --- | --- |
+| **State (Constitution)** | **Constitución de Guanajuato** Art. 66 *(ed. 2026-11-06)* | Repealed fracción *(exact mirror of federal CPEUM Art. 79)* | Requires the head of Guanajuato's *Auditoría Superior* to meet *"las fracciones I, II, V y VI del artículo 85"* — **Art. 85 fr. II was repealed by Guanajuato's local judicial reform (P.O. 2025-08-15)**. |
+| **State (Constitution)** | **Constitución de Campeche** Art. 71 fr. XXXV *(ed. 2026-10-12)* | Nonexistent article | Directs the Governor to submit annual budget bills *"dentro del plazo previsto en el primer párrafo del Artículo 57 bis"* — **Art. 57 bis does not exist** (the Nov 19 deadline is in **Art. 54 Bis**). |
+| **State (Mobility / Hacienda)** | **Colima Movilidad** Art. 305, **Sinaloa Hacienda Municipal** Art. 19, **Sonora Hacienda** Art. 83 | Missing / repealed fracciones | Colima Mobility Art. 305 cites nonexistent Art. 279 fr. VII (ends at V); Sinaloa Hacienda Art. 19 cites Art. 15 fr. II (repealed P.O. 2016-12-13); Sonora Hacienda Art. 83 cites Art. 69 fr. IV (repealed B.O. 1979-12-31). |
 | **State (Penal)** | **Aguascalientes Código Penal** Art. 163-A | Nonexistent article | Reformed 2024-01-08; directs judges to apply *"el artículo 163 Ter de este Código"*, which **does not exist** (Capítulo X runs `163-A → 163-B → 163-C → 164`). |
 | **State (Penal)** | **Estado de México Código Penal** Art. 9 (7 refs) | Repealed targets | Reformed **2026-02-04** (Decreto 268), yet still lists *feminicidio* under repealed Art. 242 Bis (G.G. 2016-03-14, moved to Art. 281) and 6 articles repealed in G.G. 2017-05-30. |
 | **State (Penal)** | **CDMX Código Penal** Art. 71 Ter (2 refs) & Art. 76 (2 refs, *v2*) | Repealed targets / fr. | Art. 71 Ter excludes repealed torture Arts. 294–295 (G.O.D.F. 2012-06-06); Art. 76 twice cites repealed Art. 259 fr. IV (G.O.CDMX 2021-06-07). |
@@ -52,9 +58,9 @@ Every row below was flagged by the structural/Lean pipeline, triaged, and checke
 | **State (Civil)** | **Sonora Código Civil** (32 live refs across 16 arts.) | Repealed targets | Systematic omission: *Código de Familia* (Ley No. 261, B.O. 2009-10-15) repealed family-law articles without updating surviving Civil Code cross-references. |
 | **State (Civil)** | **Hidalgo Código Civil** (19 live refs across 14 arts.) | Repealed targets | Systematic omission since *Código Familiar* (P.O. 1983-11-08) left 19 live internal references pointing to repealed family-law articles. |
 
-**Honest non-defects logged during verification (13 rows):** We also record candidates that turned out *not* to be statutory bugs — e.g. `campeche-codigo-penal` Art. 219 Quáter (`corpus_gap`: exists in Decreto 53, P.O. 2019-06-10, but a stray period in `"Artículo. 219 Quáter.-"` prevented article splitting), `ley-de-coordinacion-fiscal` Art. 25 (`corpus_gap`), `sinaloa-codigo-civil` Art. 625 (`corpus_gap`: pinned 1975 edition superseded by Sinaloa's 2013 *Código Familiar*), and 10 cross-law citations misattributed to the citing law (`extractor_error`). Likewise, multi-apartado articles where a fraction marker is repealed in one *apartado* but live in another (such as CDMX Penal Code Art. 224 fr. III) are explicitly excluded from `repealed_fractions` to avoid false positives.
+**Honest non-defects logged during verification (16 rows):** We also record candidates that turned out *not* to be statutory bugs — e.g. `campeche-codigo-penal` Art. 219 Quáter (`corpus_gap`), `guanajuato-ley-de-movilidad` Art. 249 fr. VII (`corpus_gap`: missing period after `"VII"`), `ley-de-coordinacion-fiscal` Art. 25 (`corpus_gap`), `sinaloa-codigo-civil` Art. 625 (`corpus_gap`: pinned 1975 edition superseded by Sinaloa's 2013 *Código Familiar*), and 12 cross-law citations misattributed to the citing law (`extractor_error`, including `rliva` Art. 51 → *Ley Aduanera* and `reglamento-lfda` Art. 177 → *Ley de la Propiedad Industrial*). See [CORRECTIONS.md](CORRECTIONS.md) for the full methodological log.
 
-**Complementary UMA desindexación scan:** A read-only structural scan across the same 587 texts ([reviews/uma_desindexacion_audit.json](reviews/uma_desindexacion_audit.json)) found **498 active articles across 134 laws** (92 federal, 42 state codes) that still index amounts or fines to *veces/días de salario mínimo* ten years after the 2016 constitutional UMA reform (DOF 2016-01-27).
+**Complementary UMA desindexación scan:** A read-only structural scan across all **758 texts** ([reviews/uma_desindexacion_audit.json](reviews/uma_desindexacion_audit.json)) found **550 active articles across 158 laws** (92 federal, 66 state laws and codes) that still index amounts or fines to *veces/días de salario mínimo* ten years after the 2016 constitutional UMA reform (DOF 2016-01-27).
 
 **Complementary Level-1.5 abolished-organs & abrogated-codes audit:** A triaged scan ([reviews/zombie_organs_audit.json](reviews/zombie_organs_audit.json)) flagged **162 live references across 79 active laws** to extinguished federal bodies or the abrogated 1934 CFPP — including **Código Penal Federal Art. 254-bis** (still requiring criminal antitrust *querella* from COFECE/IFT), **CFF Art. 69** (tax-secrecy exception for COFECE/IFT), **Ley de Amparo Art. 107**, **CNPCF Art. 865**, **LFCE Art. 138** (requiring IFT opinion), **CNPP Arts. 291 & 437** (wiretaps & international legal assistance assigned to PGR), **Ley de Migración Art. 81** (Policía Federal), **LGDNNA Art. 132** (CONEVAL), **LFT Art. 590-D** (INAI), and **LGS Art. 480 / LFDA Art. 200** (1934 CFPP). *(Legal caveat: transitory decrees generally instruct that references to abolished organs be read as referring to their successor agencies; this audit measures un-updated statutory text, not legal invalidity.)*
 
@@ -225,17 +231,17 @@ Separates **15 unambiguous legislative hygiene patches** (verbatim Congress-styl
 
 ---
 
-## 3. Level-1 Structural Verification Across All 587 Texts
+## 3. Level-1 Structural Verification Across All 758 Texts
 
-`lake build` proves four kernel-checked theorems per law (`MxLaw/Gen/L_<law_id>.lean`), backed by **6 inductive soundness and completeness meta-theorems** in [MxLaw/Basic.lean](MxLaw/Basic.lean):
+`lake build` proves four kernel-checked theorems per law (`MxLaw/Gen/L_<law_id>.lean`) covering **49,545 intra-law** and **8,391 cross-law** citations (**57,936 total**), backed by **6 inductive soundness and completeness meta-theorems** in [MxLaw/Basic.lean](MxLaw/Basic.lean):
 
-| Check | Total Flagged | Confirmed Defects | File | Lean Guarantee |
-| --- | --- | --- | --- | --- |
-| Unresolved article citations | 442 | 7 | [faults/unresolved.csv](faults/unresolved.csv) | `scan_eq` + `unresolved_absent` + `absent_of_scanDups` |
-| Citations to repealed articles | 561 | 81 | [faults/repealed_targets.csv](faults/repealed_targets.csv) | `scan_eq` (`repealed` in single pass) |
-| Citations to repealed fracciones *(of 9,022 checked)* | 40 | 26 | [faults/repealed_fracciones.csv](faults/repealed_fracciones.csv) | `scan_eq` (`repealedFracs` against `Unit.repealedFracciones`) |
-| Missing fracciones *(of 9,022 checked)* | 71 | 11 | [faults/missing_fracciones.csv](faults/missing_fracciones.csv) | `scan_eq` (`missingFracs` against active `Unit.fracciones`) |
-| Duplicate article numbers | 45 | — | [faults/duplicate_keys.csv](faults/duplicate_keys.csv) | `dups_complete_eq` (`duplicates_complete`) + `duplicates_sound` (`isDuplicate_sound`) |
+| Check | Total Flagged | Cross-Law Flagged | Confirmed Defects | File | Lean Guarantee |
+| --- | --- | --- | --- | --- | --- |
+| Unresolved article citations | 590 | 18 | 8 | [faults/unresolved.csv](faults/unresolved.csv) | `scan_eq` + `unresolved_absent` + `absent_of_scanDups` |
+| Citations to repealed articles | 770 | 47 | 88 | [faults/repealed_targets.csv](faults/repealed_targets.csv) | `scan_eq` (`repealed` in single pass) |
+| Citations to repealed fracciones *(of 10,805 checked)* | 63 | 0 | 29 | [faults/repealed_fracciones.csv](faults/repealed_fracciones.csv) | `scan_eq` (`repealedFracs` against `Unit.repealedFracciones`) |
+| Missing fracciones *(of 10,805 checked)* | 102 | 2 | 12 | [faults/missing_fracciones.csv](faults/missing_fracciones.csv) | `scan_eq` (`missingFracs` against active `Unit.fracciones`) |
+| Duplicate article numbers | 47 | — | — | [faults/duplicate_keys.csv](faults/duplicate_keys.csv) | `dups_complete_eq` (`duplicates_complete`) + `duplicates_sound` (`isDuplicate_sound`) |
 
 ### Kernel Engineering: 4.4× Lower Peak RAM + Completeness Proofs
 Earlier naive O(N × M) list indexing inside `decide +kernel` caused large civil codes (`L_puebla_codigo_civil`, 3,569 articles) to consume **7.3 GB RAM** and **139.4 s** each, and only checked soundness (not completeness) of duplicate keys.
@@ -269,21 +275,21 @@ AI verdicts live in `reviews/ai_review_*.csv`; rows remain `unverified` until ch
 ## 6. Reproduce & Explore
 
 ```bash
-# Regenerate all 587 L1 modules, faults/*.csv and summary.json (stdlib only, deterministic)
+# Regenerate all 758 L1 modules, faults/*.csv and summary.json (stdlib only, deterministic)
 python3 tools/generate.py
 
-# Build all 604 Lean 4.36.0 modules (size-tiered for laptop RAM)
+# Build all 775 Lean 4.36.0 modules (size-tiered for laptop RAM)
 ./tools/build_all.sh
 
 # Rebuild the zero-dependency Spanish showcase page (docs/index.html, GitHub Pages ready)
 python3 tools/build_site.py
 ```
 
-**Measured build:** All **604 modules** (`Build completed successfully`, `1212 jobs`) compile cleanly on Lean 4.36.0 with zero errors, zero warnings, zero `sorry`, and zero `native_decide` (full cold 592-module build: **54 min 20 s** / `3,260 s` in ultra-low-RAM mode `./tools/build_all.sh 1 1 2`; incremental addition of `MxLaw.ParchesVerificados` + root `MxLaw`: `< 8 s`; largest single module `L_puebla_codigo_civil`: 1.65 GB peak RSS / 35.7 s).
+**Measured build:** All **775 modules** (`Build completed successfully`, `1554 jobs`) compile cleanly on Lean 4.36.0 with zero errors, zero warnings, zero `sorry`, and zero `native_decide` (incremental addition of 171 new state laws & constitutions + 36 updated modules + root `MxLaw`: `~8.5 min` in safe 2-job RAM mode; largest single module `L_puebla_codigo_civil`: 1.65 GB peak RSS / 35.7 s).
 
 **Mutation tests (verified non-vacuous):** Dropping a repealed fracción (`mut_a` on `L_cpeum`: Art. 79 → Art. 95 fr. II), altering a repealed article (`mut_b`), claiming an existing key is absent (`mut_c`), altering a missing fracción (`mut_d` on `RISAT` Art. 31 → Art. 12 fr. XLV), or faking a duplicate article (`mut_e`) are all rejected by Lean's `decide +kernel`.
 
 ### Sources & Related Work
-- **Texts:** SCJN consolidated legislation via `radar-normativo-mx` (`a0ff5837f796c6f241fb40e164b31f0f5b206db9`) and pinned DOF decrees (`2025-12-28`, `2025-12-31`, `2026-03-03`, `2026-05-01`). Mexican legislative texts are excluded from copyright (LFDA Art. 14 fr. VIII).
+- **Texts:** SCJN consolidated legislation via `radar-normativo-mx` (`94600072479d9f0d21af69424f789f601e0305a3`, 758 texts) and pinned DOF decrees (`2025-12-28`, `2025-12-31`, `2026-03-03`, `2026-05-01`). Mexican legislative texts are excluded from copyright (LFDA Art. 14 fr. VIII).
 - **Related work:** Richardson Dackam ([lean-canadian-law](https://github.com/richardsondx/lean-canadian-law)) for the L1 structural paradigm; Lexifina ([mexico-law](https://github.com/lexifina/mexico-law)) for Mexican legislation as git history.
 - **Comments & contributions welcome:** This is a work in progress and we are actively expanding legislative coverage and formal analyses. Open an issue or PR with a `ref_key` and official gazette citation to move any `unverified` row to `confirmed_defect`, `extractor_error`, or `corpus_gap`, or to suggest new statutes and formal checks.
