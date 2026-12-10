@@ -1,0 +1,277 @@
+{
+  "audit_date": "2026-12-10",
+  "base_commit": "a0ff5837f796c6f241fb40e164b31f0f5b206db9",
+  "law_id": "cnpp",
+  "published_at": "2025-11-28",
+  "articles_total": 490,
+  "chars_total": 404651,
+  "deadlines_and_thresholds_extracted": 158,
+  "pass1_candidates_total": 77,
+  "verified_findings_total": 12,
+  "verified_findings_by_group": {
+    "broken_or_misnumbered": 3,
+    "logical_or_procedural": 6,
+    "residual_abolished": 3
+  },
+  "findings": [
+    {
+      "id": "cnpp_art476_disjoint_hearing_windows",
+      "group": "logical_or_procedural",
+      "severity": "high",
+      "articles": [
+        "article:476"
+      ],
+      "title_es": "Plazos disjuntos (sin día válido) para la audiencia de alegatos en apelación (art. 476 párrs. 1 y 2)",
+      "summary_es": "El primer párrafo exige celebrar la audiencia de alegatos aclaratorios entre 5 y 15 días después de que venza el plazo de adhesión, pero el segundo párrafo ordena celebrarla dentro de los 5 días posteriores a la admisión del recurso. En cuanto el vencimiento de la adhesión cae después de la admisión, ambos intervalos son matemáticamente disjuntos (ningún día cumple ambos párrafos); además, el párrafo 2 repite «citará a audiencia de alegatos para la celebración de la audiencia».",
+      "quotes": [
+        {
+          "article_id": "article:476",
+          "quote": "decretará lugar y fecha para la celebración de la audiencia, la que deberá tener lugar dentro de los cinco y quince días después de que fenezca el término para la adhesión."
+        },
+        {
+          "article_id": "article:476",
+          "quote": "citará a audiencia de alegatos para la celebración de la audiencia para que las partes expongan oralmente sus alegatos aclaratorios sobre agravios, la que deberá tener lugar dentro de los cinco días después de admitido el recurso."
+        }
+      ]
+    },
+    {
+      "id": "cnpp_art82_vs_87_notif_electronica",
+      "group": "logical_or_procedural",
+      "severity": "high",
+      "articles": [
+        "article:82",
+        "article:87"
+      ],
+      "title_es": "Choque en notificaciones electrónicas: «al día siguiente» (art. 82) frente a «el mismo día» (art. 87)",
+      "summary_es": "El artículo 82 incluye las notificaciones por medios tecnológicos en su fracción I (inciso b) y ordena que toda la fracción I surta efectos al día siguiente; cinco artículos después, el artículo 87 ordena que la notificación electrónica surta efectos el mismo día en que el sistema confirma la recepción, desplazando un día entero el cómputo de plazos de apelación.",
+      "quotes": [
+        {
+          "article_id": "article:82",
+          "quote": "Las notificaciones previstas en la fracción I de este artículo surtirán efectos al día siguiente en que hubieren sido practicadas"
+        },
+        {
+          "article_id": "article:87",
+          "quote": "La notificación realizada por medios electrónicos surtirá efecto el mismo día a aquel en que por sistema se confirme que recibió el archivo electrónico correspondiente."
+        }
+      ]
+    },
+    {
+      "id": "cnpp_art417_imputable_inversion",
+      "group": "logical_or_procedural",
+      "severity": "high",
+      "articles": [
+        "article:417"
+      ],
+      "title_es": "Palabra invertida en el capítulo de inimputables: dice «imputable» en lugar de «inimputable» (art. 417 párr. 2)",
+      "summary_es": "Bajo el título «Medidas cautelares aplicables a inimputables», el párrafo primero regula las medidas para personas inimputables, pero el párrafo segundo invierte el predicado y escribe «El solo hecho de ser imputable no será razón suficiente para imponer medidas cautelares».",
+      "quotes": [
+        {
+          "article_id": "article:417",
+          "quote": "Se podrán imponer medidas cautelares a personas inimputables, de conformidad con las reglas del proceso ordinario"
+        },
+        {
+          "article_id": "article:417",
+          "quote": "El solo hecho de ser imputable no será razón suficiente para imponer medidas cautelares."
+        }
+      ]
+    },
+    {
+      "id": "cnpp_art239_vs_240_inverted_polarity",
+      "group": "logical_or_procedural",
+      "severity": "high",
+      "articles": [
+        "article:239",
+        "article:240"
+      ],
+      "title_es": "Polaridad lógica invertida al asegurar vehículos: ordena asegurar cuando se cumplen los requisitos de entrega (arts. 239 y 240)",
+      "summary_es": "El artículo 239 fija cuatro requisitos negativos para entregar un vehículo en delitos culposos de tránsito (que no tenga reporte de robo, que no esté ligado a otro delito, oportunidad pericial y sin oposición fundada). El artículo 240 ordena asegurar el vehículo «En caso de que se presente alguno de los supuestos anteriores», invirtiendo literalmente la condición de entrega en causa de aseguramiento.",
+      "quotes": [
+        {
+          "article_id": "article:239",
+          "quote": "Previo a la entrega del vehículo, el Ministerio Público debe cerciorarse:\nI. Que el vehículo no tenga reporte de robo;\nII. Que el vehículo no se encuentre relacionado con otro hecho delictivo;"
+        },
+        {
+          "article_id": "article:240",
+          "quote": "En caso de que se presente alguno de los supuestos anteriores, el Ministerio Público podrá ordenar el aseguramiento y resguardo del vehículo hasta en tanto se esclarecen los hechos"
+        }
+      ]
+    },
+    {
+      "id": "cnpp_art337_discovery_cost_contradiction",
+      "group": "logical_or_procedural",
+      "severity": "high",
+      "articles": [
+        "article:337"
+      ],
+      "title_es": "Quién paga las copias de la defensa: «a su costa» en el párr. 1 frente a «con costo a cargo del MP» en el párr. 3 (art. 337)",
+      "summary_es": "En el mismo artículo sobre descubrimiento probatorio, el primer párrafo obliga al imputado o su defensor a entregar copia de los registros al Ministerio Público «a su costa», mientras el tercer párrafo ordena que el acusado o su defensor entreguen esas copias «con costo a cargo del Ministerio Público».",
+      "quotes": [
+        {
+          "article_id": "article:337",
+          "quote": "En el caso del imputado o su defensor, consiste en entregar materialmente copia de los registros al Ministerio Público a su costa"
+        },
+        {
+          "article_id": "article:337",
+          "quote": "La víctima u ofendido, el asesor jurídico y el acusado o su Defensor, deberán descubrir los medios de prueba que pretendan ofrecer en la audiencia del juicio, en los plazos establecidos en los artículos 338 y 340, respectivamente, para lo cual, deberán entregar materialmente copia de los registros y acceso a los medios de prueba, con costo a cargo del Ministerio Público."
+        }
+      ]
+    },
+    {
+      "id": "cnpp_art410_vs_422_corporate_culpability",
+      "group": "logical_or_procedural",
+      "severity": "high",
+      "articles": [
+        "article:410",
+        "article:422"
+      ],
+      "title_es": "Sanciones a personas morales: «solamente» gravedad (art. 410) frente a «art. 410 y grado de culpabilidad» (art. 422)",
+      "summary_es": "El artículo 410 ordena individualizar las consecuencias jurídicas a personas morales tomando «solamente» la gravedad de la conducta típica y antijurídica; el artículo 422 remite al propio artículo 410 y añade en la misma oración «y el grado de culpabilidad correspondiente».",
+      "quotes": [
+        {
+          "article_id": "article:410",
+          "quote": "las consecuencias jurídicas aplicables a las personas morales, serán individualizadas tomando solamente en consideración la gravedad de la conducta típica y antijurídica."
+        },
+        {
+          "article_id": "article:422",
+          "quote": "el Órgano jurisdiccional deberá tomar en consideración lo establecido en el artículo 410 de este ordenamiento y el grado de culpabilidad correspondiente"
+        }
+      ]
+    },
+    {
+      "id": "cnpp_art187_192_para7_shift",
+      "group": "broken_or_misnumbered",
+      "severity": "high",
+      "articles": [
+        "article:187",
+        "article:192",
+        "article:167"
+      ],
+      "title_es": "Doble cita desfasada al «párrafo séptimo» del art. 167 (que no tiene fracciones; las I–III están en el sexto)",
+      "summary_es": "Tanto el artículo 187 (acuerdos reparatorios) como el artículo 192 (suspensión condicional del proceso) prohíben salidas alternas en «las fracciones I, II y III del párrafo séptimo del artículo 167». El párrafo séptimo del art. 167 no tiene fracciones (regula la sustitución de prisión preventiva): las tres fracciones fiscales están en el párrafo sexto.",
+      "quotes": [
+        {
+          "article_id": "article:187",
+          "quote": "TAMPOCO SERÁN PROCEDENTES LOS ACUERDOS REPARATORIOS PARA LAS HIPÓTESIS PREVISTAS EN LAS FRACCIONES I, II Y III DEL PÁRRAFO SÉPTIMO DEL ARTÍCULO 167 DEL PRESENTE CÓDIGO."
+        },
+        {
+          "article_id": "article:192",
+          "quote": "LA SUSPENSIÓN CONDICIONAL SERÁ IMPROCEDENTE PARA LAS HIPÓTESIS PREVISTAS EN LAS FRACCIONES I, II Y III DEL PÁRRAFO SÉPTIMO DEL ARTÍCULO 167 DEL PRESENTE CÓDIGO."
+        }
+      ]
+    },
+    {
+      "id": "cnpp_art471_para2_vs_para3",
+      "group": "broken_or_misnumbered",
+      "severity": "high",
+      "articles": [
+        "article:471"
+      ],
+      "title_es": "Cita desfasada al «segundo párrafo» en lugar del tercero para domicilio en apelación (art. 471 párr. 5)",
+      "summary_es": "El quinto párrafo del artículo 471 ordena a las partes señalar domicilio o medios de notificación «en los términos del segundo párrafo del presente artículo», pero el segundo párrafo fija los plazos de apelación (3 y 10 días); la obligación de señalar domicilio está en el tercer párrafo.",
+      "quotes": [
+        {
+          "article_id": "article:471",
+          "quote": "y señalen domicilio o medios en los términos del segundo párrafo del presente artículo."
+        },
+        {
+          "article_id": "article:471",
+          "quote": "En el escrito de interposición de recurso deberá señalarse el domicilio o autorizar el medio para ser notificado;"
+        }
+      ]
+    },
+    {
+      "id": "cnpp_art167_vs_cpeum19_ppo_mismatch",
+      "group": "broken_or_misnumbered",
+      "severity": "high",
+      "articles": [
+        "article:167"
+      ],
+      "title_es": "Desfase en prisión preventiva oficiosa fiscal: art. 167 párr. 6 fr. II conserva defraudación fiscal ausente en CPEUM art. 19",
+      "summary_es": "Aunque el párrafo tercero del artículo 167 se armonizó con el artículo 19 constitucional (contrabando y falsos comprobantes fiscales), el párrafo sexto fracción II conserva todavía la defraudación fiscal y su equiparable (arts. 108 y 109 CFF) en el catálogo de prisión preventiva oficiosa; además, los párrafos séptimo y octavo permiten sustituirla frente a la cláusula literalista añadida al art. 19 constitucional.",
+      "quotes": [
+        {
+          "article_id": "article:167",
+          "quote": "II. DEFRAUDACIÓN FISCAL Y SU EQUIPARABLE, DE CONFORMIDAD CON LO DISPUESTO EN LOS ARTÍCULOS 108 Y 109, CUANDO EL MONTO DE LO DEFRAUDADO SUPERE 3 VECES LO DISPUESTO EN LA FRACCIÓN III DEL ARTÍCULO 108 DEL CÓDIGO FISCAL DE LA FEDERACIÓN"
+        },
+        {
+          "article_id": "article:167",
+          "quote": "El juez no impondrá la prisión preventiva oficiosa y la sustituirá por otra medida cautelar, únicamente cuando lo solicite el Ministerio Público por no resultar proporcional"
+        }
+      ]
+    },
+    {
+      "id": "cnpp_art365_ife_pgr_aldf",
+      "group": "residual_abolished",
+      "severity": "high",
+      "articles": [
+        "article:365"
+      ],
+      "title_es": "Tres órganos extintos en un solo artículo: IFE, PGR y Asamblea Legislativa del DF (art. 365)",
+      "summary_es": "El catálogo vigente de servidores públicos exceptuados de comparecer en juicio oral todavía nombra en un mismo artículo al «Procurador General de la República», a los «Consejeros del Instituto Federal Electoral» (sustituido por el INE en 2014) y a los «integrantes de la Asamblea Legislativa del Distrito Federal» (hoy Congreso de la CDMX).",
+      "quotes": [
+        {
+          "article_id": "article:365",
+          "quote": "el Procurador General de la República; los Ministros de la Suprema Corte de Justicia de la Nación, y los Diputados y Senadores del Congreso de la Unión; los Magistrados del Tribunal Electoral del Poder Judicial de la Federación y los Consejeros del Instituto Federal Electoral;"
+        },
+        {
+          "article_id": "article:365",
+          "quote": "los Diputados de los Congresos locales e integrantes de la Asamblea Legislativa del Distrito Federal;"
+        }
+      ]
+    },
+    {
+      "id": "cnpp_pgr_cjf_live_powers",
+      "group": "residual_abolished",
+      "severity": "high",
+      "articles": [
+        "article:3o",
+        "article:291",
+        "article:437"
+      ],
+      "title_es": "Facultades vigentes asignadas a la PGR y mención al CJF en el glosario (arts. 3o, 291 y 437)",
+      "summary_es": "El glosario del Código (art. 3o frs. III, XIII y XIV) mantiene al extinto Consejo de la Judicatura Federal y a la Procuraduría General de la República; además, el art. 291 faculta al Titular de la PGR para solicitar intervención de comunicaciones privadas y el art. 437 designa a la PGR como Autoridad Central en asistencia jurídica internacional.",
+      "quotes": [
+        {
+          "article_id": "article:3o",
+          "quote": "III. Consejo: El Consejo de la Judicatura Federal, los Consejos de las Judicaturas de las Entidades federativas"
+        },
+        {
+          "article_id": "article:291",
+          "quote": "el Titular de la Procuraduría General de la República, o en quienes éste delegue esta facultad, así como los Procuradores de las entidades federativas, podrán solicitar al Juez federal de control competente"
+        },
+        {
+          "article_id": "article:437",
+          "quote": "La Autoridad Central en materia de asistencia jurídica internacional será la Procuraduría General de la República quien ejercerá las atribuciones establecidas en este Código."
+        }
+      ]
+    },
+    {
+      "id": "cnpp_unindexed_smg_fines_and_sic",
+      "group": "residual_abolished",
+      "severity": "medium",
+      "articles": [
+        "article:57",
+        "article:104",
+        "article:355",
+        "article:471",
+        "article:178"
+      ],
+      "title_es": "Multas procesales en «salarios mínimos» (hasta 5,000 días) y errata oficial «(sic)» (arts. 57, 104, 355, 471 y 178)",
+      "summary_es": "Cuatro artículos vigentes del CNPP siguen tasando multas de apremio y disciplina en días de salario mínimo (10–50 en art. 57, 20–1,000 y 20–5,000 en art. 104, 20–5,000 en art. 355 y 10–150 días de salario en art. 471) diez años después de la desindexación constitucional a UMA; y el art. 178 conserva la errata oficial «riesgo objetivo en (sic) inminente de fuga».",
+      "quotes": [
+        {
+          "article_id": "article:104",
+          "quote": "Multa de veinte a cinco mil días de salario mínimo vigente en el momento y lugar en que se cometa la falta"
+        },
+        {
+          "article_id": "article:355",
+          "quote": "II. Multa de veinte a cinco mil salarios mínimos;"
+        },
+        {
+          "article_id": "article:178",
+          "quote": "advierta que existe un riesgo objetivo en (sic) inminente de fuga o de afectación a la integridad personal"
+        }
+      ]
+    }
+  ]
+}

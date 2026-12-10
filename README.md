@@ -4,12 +4,12 @@
 >
 > **Visual showcase (Spanish):** [https://coystan.github.io/lean-mexican-law/](https://coystan.github.io/lean-mexican-law/) (built from [docs/index.html](docs/index.html))
 
-A machine-checked **Level-1 structural index of 587 Mexican laws and state codes** (including per-fracción repeal checking across 9,022 fraction citations, a Level-0 official DOF vs. SCJN compilation audit, a Level-1.5 abolished-organs audit, a **pre-publication legislative bill linter** over all 587 laws, a **complete 136-article typed-rule & logic audit of the Mexican Constitution**, and a **complete 272-article audit of the *Ley de Amparo***) paired with **fourteen formal Lean 4 proof modules** — **nine Level-2/3 statutory modules**, **two Level-3.5 SCJN jurisprudence modules**, a **Lean 4 Bill Linter (`MxLaw.BillLinter`)**, a **Full Constitutional Logic Audit (`MxLaw.CpeumAuditoria`)**, and a **Complete *Ley de Amparo* Audit (`MxLaw.AmparoAuditoria`)** — plus **127 official-source-verified live statutory defects** and a zero-dependency interactive editorial page ([docs/index.html](docs/index.html)).
+A machine-checked **Level-1 structural index of 587 Mexican laws and state codes** (including per-fracción repeal checking across 9,022 fraction citations, a Level-0 official DOF vs. SCJN compilation audit, a Level-1.5 abolished-organs audit, a **pre-publication legislative bill linter** over all 587 laws, and complete end-to-end audits of the **Mexican Constitution**, ***Ley de Amparo***, and **CNPP**) paired with **fifteen formal Lean 4 proof modules** — **nine Level-2/3 statutory modules**, **two Level-3.5 SCJN jurisprudence modules**, a **Lean 4 Bill Linter (`MxLaw.BillLinter`)**, and **three full-statute audits (`MxLaw.CpeumAuditoria`, `MxLaw.AmparoAuditoria`, `MxLaw.CnppAuditoria`)** — plus **127 official-source-verified live statutory defects** and a zero-dependency interactive editorial page ([docs/index.html](docs/index.html)).
 
 - **587 texts**: 462 federal laws, codes and regulations + 125 state codes
 - **208,151 articles**, **18,076 transitorios**, **188,039 fracciones** (with **1,737 individually repealed fracciones** tracked), **27,749 incisos**
 - **50,141 article citations** + **9,022 fracción-level checks** verified by the **Lean 4.36.0 kernel** (core Lean only, no Mathlib, zero `sorry`, zero `native_decide`)
-- **602 Lean modules** (`MxLaw.Basic`, 9 Level-2/3 statutory modules, 2 Level-3.5 SCJN jurisprudence modules, `MxLaw.BillLinter`, `MxLaw.CpeumAuditoria`, `MxLaw.AmparoAuditoria`, and 587 per-law modules)
+- **603 Lean modules** (`MxLaw.Basic`, 9 Level-2/3 statutory modules, 2 Level-3.5 SCJN jurisprudence modules, `MxLaw.BillLinter`, `MxLaw.CpeumAuditoria`, `MxLaw.AmparoAuditoria`, `MxLaw.CnppAuditoria`, and 587 per-law modules)
 
 ---
 
@@ -206,6 +206,15 @@ Covers **100% of all 272 articles** of the *Ley de Amparo* (238,554 chars): **11
 - **Unitless fine (`art254_unitless_fine_vs_uma_clause`):** Art. 254 clause 1 imposes *"multa de cincuenta a quinientos días"* with **no statutory unit** (`none`), right before *"230 a 2,295 Unidades de Medida y Actualización"* (`some .uma`) in the very same sentence.
 - **Residual abolished bodies & texts:** Art. 107 fr. IX retains indirect amparo against extinguished `COFECE` & `IFT`; Arts. 107 fr. I c) & 232 still cite the abolished `Estatuto de Gobierno del Distrito Federal`; Art. 263 still lists *"las juntas"* (abolished labor boards) in criminal liability; Art. 232 retains plural verbs (*"Cuando el Pleno ... establezcan ... determinen"*) after Salas were deleted in March 2025.
 
+### P. Complete 490-Article Audit of the CNPP (`MxLaw/CnppAuditoria.lean` + `reviews/cnpp_audit.json`)
+Covers **100% of all 490 articles** of Mexico's *Código Nacional de Procedimientos Penales* (SCJN `2025-11-28` edition, `404,651` chars): **158 extracted deadlines & thresholds** and **12 objective, second-reading-verified findings** ([reviews/cnpp_audit.json](reviews/cnpp_audit.json)) with **7 machine-checked Lean 4 theorems**:
+- **Disjoint appellate hearing windows (`art476_hearing_windows_disjoint`):** `∀ admissionDay adhesionEnd hearingDay`, whenever `adhesionEnd > admissionDay`, Art. 476 ¶1 (`[adhesionEnd + 5, adhesionEnd + 15]`) and Art. 476 ¶2 (`[admissionDay, admissionDay + 5]`) are **strictly disjoint (`∅`)** — no calendar day can satisfy both paragraphs simultaneously (plus verbatim duplication *"citará a audiencia de alegatos para la celebración de la audiencia"*).
+- **Electronic-notification offset clash (`electronic_notification_art82_vs_art87_clash`):** Art. 82 fr. I b) & ¶final sets technological-means notifications to take effect **the following day (`+1`)**, while Art. 87 ¶1 sets electronic notifications to take effect **the same day (`+0`)**, shifting every appeal deadline by 1 full day.
+- **Inverted predicate & boolean polarity (`art417_imputable_polarity_inversion`, `art239_art240_seizure_polarity_inversion`):** Art. 417 ¶2 (*Medidas cautelares aplicables a inimputables*) literally writes **`imputable`** instead of `inimputable`; Art. 240 triggers vehicle seizure *"En caso de que se presente alguno de los supuestos anteriores"* right after Art. 239's four conditions for **releasing** the vehicle (`∀ v, qualifiesForRelease v → literalTriggersSeizure v`).
+- **Internal contradictions (`art337_cost_bearer_and_art410_422_contradictions`):** Art. 337 orders defense discovery copies *"a su costa"* (¶1) vs. *"con costo a cargo del Ministerio Público"* (¶3); Art. 410 ¶2 individualizes corporate sanctions *"solamente"* by gravity of the act while Art. 422 ¶2 cites Art. 410 and adds *"y el grado de culpabilidad correspondiente"*.
+- **Paragraph shifts & PPO constitutional drift (`art187_192_art471_shifts_and_core_timelines`):** BOTH Arts. 187 and 192 bar alternative justice for *"fracciones I, II y III del párrafo séptimo del artículo 167"* (¶7 has `0` fractions; tax-crime fractions I–III sit in ¶6); Art. 471 ¶5 cites ¶2 instead of ¶3; Art. 167 ¶6 fr. II retains *defraudación fiscal* PPO absent from CPEUM Art. 19 ¶2.
+- **Residual abolished institutions & SMG fines:** Art. 365 alone retains **three** abolished bodies (`Procurador General de la República`, `Consejeros del IFE`, `Asamblea Legislativa del Distrito Federal`); Arts. 3o, 291 & 437 retain `CJF` and live wiretap/international-assistance powers for `PGR`; Arts. 57, 104, 355 & 471 retain fines up to `5,000` *salarios mínimos*; Art. 178 retains *"riesgo objetivo en (sic) inminente de fuga"*.
+
 ---
 
 ## 3. Level-1 Structural Verification Across All 587 Texts
@@ -255,14 +264,14 @@ AI verdicts live in `reviews/ai_review_*.csv`; rows remain `unverified` until ch
 # Regenerate all 587 L1 modules, faults/*.csv and summary.json (stdlib only, deterministic)
 python3 tools/generate.py
 
-# Build all 602 Lean 4.36.0 modules (size-tiered for laptop RAM)
+# Build all 603 Lean 4.36.0 modules (size-tiered for laptop RAM)
 ./tools/build_all.sh
 
 # Rebuild the zero-dependency Spanish showcase page (docs/index.html, GitHub Pages ready)
 python3 tools/build_site.py
 ```
 
-**Measured build:** All **602 modules** (`Build completed successfully`, `1208 jobs`) compile cleanly on Lean 4.36.0 with zero errors, zero warnings, zero `sorry`, and zero `native_decide` (full cold 592-module build: **54 min 20 s** / `3,260 s` in ultra-low-RAM mode `./tools/build_all.sh 1 1 2`; incremental addition of `MxLaw.PensionesLss2030` + `MxLaw.AmparoAuditoria` + root `MxLaw`: `4.84 s`; largest single module `L_puebla_codigo_civil`: 1.65 GB peak RSS / 35.7 s).
+**Measured build:** All **603 modules** (`Build completed successfully`, `1210 jobs`) compile cleanly on Lean 4.36.0 with zero errors, zero warnings, zero `sorry`, and zero `native_decide` (full cold 592-module build: **54 min 20 s** / `3,260 s` in ultra-low-RAM mode `./tools/build_all.sh 1 1 2`; incremental addition of `MxLaw.CnppAuditoria` + root `MxLaw`: `< 4 s`; largest single module `L_puebla_codigo_civil`: 1.65 GB peak RSS / 35.7 s).
 
 **Mutation tests (verified non-vacuous):** Dropping a repealed fracción (`mut_a` on `L_cpeum`: Art. 79 → Art. 95 fr. II), altering a repealed article (`mut_b`), claiming an existing key is absent (`mut_c`), altering a missing fracción (`mut_d` on `RISAT` Art. 31 → Art. 12 fr. XLV), or faking a duplicate article (`mut_e`) are all rejected by Lean's `decide +kernel`.
 

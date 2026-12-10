@@ -2,9 +2,10 @@
 # confirmed findings and formal proofs from Mexican Law in Lean 4. Stdlib only, zero mock data.
 # Every number on the page comes from summary.json, data/laws.csv, reviews/official_verifications.json,
 # reviews/zombie_organs_audit.json, reviews/level0_dof_audit.json, reviews/cpeum_audit.json,
-# reviews/cpeum_rules.jsonl, reviews/amparo_audit.json or the fourteen formal Lean modules (nine statutory
-# analyses, two of SCJN jurisprudence, the bill linter and the audits of the Constitution and of the
-# Ley de Amparo); a changed field or count crashes the build instead of drifting.
+# reviews/cpeum_rules.jsonl, reviews/amparo_audit.json, reviews/cnpp_audit.json or the fifteen formal Lean
+# modules (nine statutory analyses, two of SCJN jurisprudence, the bill linter and the audits of the
+# Constitution, of the Ley de Amparo and of the Código Nacional de Procedimientos Penales); a changed
+# field or count crashes the build instead of drifting.
 import csv
 import datetime
 import html
@@ -2935,6 +2936,184 @@ assert len(amparo_cards) == AMPARO_FINDINGS and sum(c["formal"] for c in amparo_
 AMPARO_DEFAULT = "all"
 
 # ---------------------------------------------------------------------------------------------
+# Apartado especial, bloque G: full reading of the Código Nacional de Procedimientos Penales.
+# reviews/cnpp_audit.json holds the findings that survived a second reading, each with its quote, and
+# MxLaw/CnppAuditoria.lean the inventory and the formalized findings. Both files must agree on every
+# count shown, and each figure of the block is drawn from the Lean definitions it illustrates.
+# ---------------------------------------------------------------------------------------------
+
+cnpp_src = (root / "MxLaw/CnppAuditoria.lean").read_text("utf8")
+cnpp_audit = json.loads((root / "reviews/cnpp_audit.json").read_text("utf8"))
+
+
+def cnpp_nat(name):
+    return int(re.search(rf"^def {name} : Nat := (\d+)\b", cnpp_src, re.M).group(1))
+
+
+CNPP_ARTICLES = cnpp_audit["articles_total"]
+CNPP_CHARS = cnpp_audit["chars_total"]
+CNPP_DEADLINES = cnpp_audit["deadlines_and_thresholds_extracted"]
+CNPP_CANDIDATES = cnpp_audit["pass1_candidates_total"]
+CNPP_FINDINGS = cnpp_audit["verified_findings_total"]
+assert (CNPP_ARTICLES, CNPP_CHARS, CNPP_DEADLINES, CNPP_CANDIDATES, CNPP_FINDINGS) == (490, 404651, 158, 77, 12)
+assert cnpp_audit["law_id"] == "cnpp" and laws["cnpp"]["short_title"] == "Código Nacional de Procedimientos Penales"
+assert int(laws["cnpp"]["articles"]) == CNPP_ARTICLES
+assert cnpp_audit["published_at"] == laws["cnpp"]["edition_published_at"] == "2025-11-28" and "published 2025-11-28" in cnpp_src
+CNPP_EDITION = spanish_date(cnpp_audit["published_at"])
+cnpp_group_counts = cnpp_audit["verified_findings_by_group"]
+assert cnpp_group_counts == {"broken_or_misnumbered": 3, "logical_or_procedural": 6, "residual_abolished": 3}
+assert tuple(cnpp_nat(n) for n in (
+    "cnppArticleCount", "cnppDeadlinesExtracted", "cnppVerifiedFindings",
+    "cnppLogicalFindings", "cnppBrokenCitationFindings", "cnppResidualAbolishedFindings",
+)) == (
+    CNPP_ARTICLES, CNPP_DEADLINES, CNPP_FINDINGS,
+    cnpp_group_counts["logical_or_procedural"], cnpp_group_counts["broken_or_misnumbered"], cnpp_group_counts["residual_abolished"],
+) == (490, 158, 12, 6, 3, 3)
+assert f"{CNPP_ARTICLES} articles ({CNPP_CHARS:,} chars)" in cnpp_src
+CNPP_THEOREMS = [
+    "cnpp_audit_counts", "art476_hearing_windows_disjoint", "electronic_notification_art82_vs_art87_clash",
+    "art417_imputable_polarity_inversion", "art239_art240_seizure_polarity_inversion",
+    "art337_cost_bearer_and_art410_422_contradictions", "art187_192_art471_shifts_and_core_timelines",
+]
+assert re.findall(r"^theorem (\w+)", cnpp_src, re.M) == CNPP_THEOREMS and len(CNPP_THEOREMS) == 7
+assert not re.findall(r"^import ", cnpp_src, re.M)
+assert not re.search(r"\bsorry\b", cnpp_src) and not re.search(r"\bnative_decide\b", cnpp_src)
+
+CNPP_GROUPS = {
+    # group in the audit file: (filter key, tag on the card, filter pill)
+    "logical_or_procedural": ("logic", "Lógico o procesal", "Lógicos y procesales"),
+    "broken_or_misnumbered": ("cites", "Cita o desfase", "Citas y desfase"),
+    "residual_abolished": ("extinct", "Órganos y multas", "Órganos y multas"),
+}
+# finding of the audit file -> theorem of the Lean module that formalizes it
+CNPP_FORMALIZED = {
+    "cnpp_art476_disjoint_hearing_windows": "art476_hearing_windows_disjoint",
+    "cnpp_art82_vs_87_notif_electronica": "electronic_notification_art82_vs_art87_clash",
+    "cnpp_art417_imputable_inversion": "art417_imputable_polarity_inversion",
+    "cnpp_art239_vs_240_inverted_polarity": "art239_art240_seizure_polarity_inversion",
+    "cnpp_art337_discovery_cost_contradiction": "art337_cost_bearer_and_art410_422_contradictions",
+    "cnpp_art410_vs_422_corporate_culpability": "art337_cost_bearer_and_art410_422_contradictions",
+    "cnpp_art187_192_para7_shift": "art187_192_art471_shifts_and_core_timelines",
+    "cnpp_art471_para2_vs_para3": "art187_192_art471_shifts_and_core_timelines",
+}
+assert set(CNPP_FORMALIZED.values()) == set(CNPP_THEOREMS[1:])
+cnpp_findings = cnpp_audit["findings"]
+assert [(f["id"], f["group"]) for f in cnpp_findings] == [
+    ("cnpp_art476_disjoint_hearing_windows", "logical_or_procedural"),
+    ("cnpp_art82_vs_87_notif_electronica", "logical_or_procedural"),
+    ("cnpp_art417_imputable_inversion", "logical_or_procedural"),
+    ("cnpp_art239_vs_240_inverted_polarity", "logical_or_procedural"),
+    ("cnpp_art337_discovery_cost_contradiction", "logical_or_procedural"),
+    ("cnpp_art410_vs_422_corporate_culpability", "logical_or_procedural"),
+    ("cnpp_art187_192_para7_shift", "broken_or_misnumbered"),
+    ("cnpp_art471_para2_vs_para3", "broken_or_misnumbered"),
+    ("cnpp_art167_vs_cpeum19_ppo_mismatch", "broken_or_misnumbered"),
+    ("cnpp_art365_ife_pgr_aldf", "residual_abolished"),
+    ("cnpp_pgr_cjf_live_powers", "residual_abolished"),
+    ("cnpp_unindexed_smg_fines_and_sic", "residual_abolished"),
+]
+assert len(cnpp_findings) == CNPP_FINDINGS and dict(Counter(f["group"] for f in cnpp_findings)) == cnpp_group_counts
+# every finding of the logical group is formalized, plus the two paragraph shifts
+assert {f["id"] for f in cnpp_findings if f["group"] == "logical_or_procedural"} < set(CNPP_FORMALIZED) <= {f["id"] for f in cnpp_findings}
+for f in cnpp_findings:
+    assert f["quotes"] and f["title_es"].strip() and f["summary_es"].strip() and f["severity"] in ("high", "medium"), f["id"]
+    assert all(q["article_id"] in f["articles"] and q["quote"].strip() for q in f["quotes"]), f["id"]
+    assert all(1 <= article_number(a) <= CNPP_ARTICLES for a in f["articles"]), f["id"]
+cf = {f["id"].removeprefix("cnpp_"): f for f in cnpp_findings}
+
+
+def cnpp_quotes(key):
+    return [q["quote"] for q in cf[key]["quotes"]]
+
+
+# art. 476: the two windows of satisfiesArt476Para1 / satisfiesArt476Para2, against the words of the quotes
+a476_p1 = re.search(r"adhesionEnd \+ (\d+) ≤ hearingDay ∧ hearingDay ≤ adhesionEnd \+ (\d+)$", cnpp_src, re.M)
+a476_p2 = re.search(r"admissionDay ≤ hearingDay ∧ hearingDay ≤ admissionDay \+ (\d+)$", cnpp_src, re.M)
+A476_LO, A476_HI, A476_ADMISSION = int(a476_p1.group(1)), int(a476_p1.group(2)), int(a476_p2.group(1))
+assert (A476_LO, A476_HI, A476_ADMISSION) == (5, 15, 5)
+q476 = cnpp_quotes("art476_disjoint_hearing_windows")
+assert "dentro de los cinco y quince días después de que fenezca el término para la adhesión" in q476[0]
+assert "dentro de los cinco días después de admitido el recurso" in q476[1]
+# art476_hearing_windows_disjoint, re-checked day by day with the admission on day 0
+assert not any(
+    end + A476_LO <= day <= end + A476_HI and day <= A476_ADMISSION for end in range(1, 120) for day in range(0, 240)
+)
+# the figure takes the three days of adhesion the module cites from art. 473 as its example
+assert "Art. 473 grants 3 days for adhesion" in cnpp_src
+A476_ADHESION = 3
+a476_from, a476_to = A476_ADHESION + A476_LO, A476_ADHESION + A476_HI
+assert (a476_from, a476_to) == (8, 18) and A476_ADMISSION < a476_from
+
+# arts. 82 and 87: deadlineFromOffset with the three-day appeal of art. 471
+NOTIF_OFFSET = {82: cnpp_nat("art82EffectOffset"), 87: cnpp_nat("art87EffectOffset")}
+assert NOTIF_OFFSET == {82: 1, 87: 0}
+assert "notifDay + offset + windowDays" in cnpp_src and "(e.g. 3 days under Art. 471)" in cnpp_src
+assert "(3 y 10 días)" in cf["art471_para2_vs_para3"]["summary_es"]
+NOTIF_WINDOW = 3
+q82, q87 = cnpp_quotes("art82_vs_87_notif_electronica")
+assert "surtirán efectos al día siguiente" in q82 and "surtirá efecto el mismo día" in q87
+notif_due = {art: off + NOTIF_WINDOW for art, off in NOTIF_OFFSET.items()}
+assert notif_due == {82: 4, 87: 3} and notif_due[82] - notif_due[87] == 1
+
+# arts. 239 and 240: the four conditions of VehicleCheck, all of them (release) or any of them (seizure)
+VEHICLE_CHECKS = [
+    ("noTheftReport", "sin robo", "no tenga reporte de robo"),
+    ("noOtherCrimeLink", "sin otro delito", "no esté ligado a otro delito"),
+    ("expertExamOpportunity", "peritajes", "oportunidad pericial"),
+    ("noFoundedOpposition", "sin oposición", "sin oposición fundada"),
+]
+assert re.findall(r"^  (\w+) : Bool$", cnpp_src, re.M) == [field for field, _, _ in VEHICLE_CHECKS]
+assert "v.noTheftReport && v.noOtherCrimeLink && v.expertExamOpportunity && v.noFoundedOpposition" in cnpp_src
+assert "v.noTheftReport || v.noOtherCrimeLink || v.expertExamOpportunity || v.noFoundedOpposition" in cnpp_src
+assert all(words in cf["art239_vs_240_inverted_polarity"]["summary_es"] for _, _, words in VEHICLE_CHECKS)
+q239, q240 = cnpp_quotes("art239_vs_240_inverted_polarity")
+assert "Previo a la entrega del vehículo" in q239 and "podrá ordenar el aseguramiento" in q240
+A240_TRIGGER = "alguno de los supuestos anteriores"
+assert A240_TRIGGER in q240
+
+# arts. 187 and 192 -> art. 167, and art. 471: cited paragraph against the paragraph that holds the rule
+A167_CITED, A167_ACTUAL = cnpp_nat("art187And192CitedParaOf167"), cnpp_nat("art167ActualTaxFracsPara")
+A167_FRACS = {A167_ACTUAL: cnpp_nat("art167Para6FracCount"), A167_CITED: cnpp_nat("art167Para7FracCount")}
+assert (A167_CITED, A167_ACTUAL) == (7, 6) and A167_FRACS == {6: 3, 7: 0}
+assert all("FRACCIONES I, II Y III DEL PÁRRAFO SÉPTIMO DEL ARTÍCULO 167" in q for q in cnpp_quotes("art187_192_para7_shift"))
+assert cf["art187_192_para7_shift"]["articles"] == ["article:187", "article:192", "article:167"]
+assert "regula la sustitución de prisión preventiva" in cf["art187_192_para7_shift"]["summary_es"]
+assert "las tres fracciones fiscales están en el párrafo sexto" in cf["art187_192_para7_shift"]["summary_es"]
+assert (cnpp_nat("art471Para5CitedPara"), cnpp_nat("art471ActualAddressPara")) == (2, 3)
+assert "en los términos del segundo párrafo del presente artículo" in cnpp_quotes("art471_para2_vs_para3")[0]
+# the remaining formalized findings, each against the words of its quotes
+assert "def art417ChapterSubject : LegalCapacity := .inimputable" in cnpp_src
+assert "def art417Para2LiteralWord : LegalCapacity := .imputable" in cnpp_src
+q417 = cnpp_quotes("art417_imputable_inversion")
+assert "personas inimputables" in q417[0] and "El solo hecho de ser imputable" in q417[1]
+assert "def art337Para1DefenseCost : DiscoveryCostBearer := .defenseAtOwnCost" in cnpp_src
+assert "def art337Para3DefenseCost : DiscoveryCostBearer := .ministerioPublicoPays" in cnpp_src
+q337 = cnpp_quotes("art337_discovery_cost_contradiction")
+assert "a su costa" in q337[0] and "con costo a cargo del Ministerio Público" in q337[1]
+assert "def art410Para2Rule : CorporateIndividualizationRule := .onlyGravityOfAct" in cnpp_src
+assert "def art422Para2Rule : CorporateIndividualizationRule := .gravityAndCulpability" in cnpp_src
+q410 = cnpp_quotes("art410_vs_422_corporate_culpability")
+assert "tomando solamente en consideración la gravedad" in q410[0] and "y el grado de culpabilidad correspondiente" in q410[1]
+
+cnpp_cards = [
+    {
+        "group": CNPP_GROUPS[f["group"]][0],
+        "tag": CNPP_GROUPS[f["group"]][1],
+        "pill": article_label(f["articles"]),
+        "formal": f["id"] in CNPP_FORMALIZED,
+        "headline": f["title_es"],
+        "body": f["summary_es"],
+        "quotes": [(article_label([q["article_id"]]), q["quote"]) for q in f["quotes"]],
+        "where": "CNPP, " + article_label(f["articles"]).replace("Arts.", "artículos").replace("Art.", "artículo"),
+    }
+    for group in CNPP_GROUPS
+    for f in cnpp_findings
+    if f["group"] == group
+]
+assert len(cnpp_cards) == CNPP_FINDINGS and sum(c["formal"] for c in cnpp_cards) == len(CNPP_FORMALIZED) == 8
+CNPP_DEFAULT = "all"
+
+# ---------------------------------------------------------------------------------------------
 # Corpus of Lean modules and edition notes
 # ---------------------------------------------------------------------------------------------
 
@@ -2944,8 +3123,8 @@ STATUTORY_MODULES = [
 ]
 JURISPRUDENCE_MODULES = ["ErrorDeSaltoScjn", "JurisprudenciaLaboral"]
 LINTER_MODULES = ["BillLinter"]
-AUDIT_MODULES = ["CpeumAuditoria", "AmparoAuditoria"]
-# in the order MxLaw.lean imports them: the two modules of this edition come last
+AUDIT_MODULES = ["CpeumAuditoria", "AmparoAuditoria", "CnppAuditoria"]
+# in the order MxLaw.lean imports them: the newest modules come last
 FORMAL_MODULES = (
     STATUTORY_MODULES[:8] + JURISPRUDENCE_MODULES + LINTER_MODULES + AUDIT_MODULES[:1] + STATUTORY_MODULES[8:] + AUDIT_MODULES[1:]
 )
@@ -2955,11 +3134,11 @@ for module in FORMAL_MODULES:
     assert not re.search(r"\bsorry\b", code) and not re.search(r"\bnative_decide\b", code), module
 n_modules = len(list((root / "MxLaw").rglob("*.lean")))
 # one generated module per law, the shared Basic module, the nine statutory analyses, the two of
-# jurisprudence, the bill linter and the audits of the Constitution and of the Ley de Amparo
-assert (len(STATUTORY_MODULES), len(JURISPRUDENCE_MODULES), len(LINTER_MODULES), len(AUDIT_MODULES)) == (9, 2, 1, 2)
-assert len(FORMAL_MODULES) == len(set(FORMAL_MODULES)) == 14
-assert FORMAL_MODULES[-2:] == ["PensionesLss2030", "AmparoAuditoria"]
-assert n_modules == summary["laws"] + 1 + len(FORMAL_MODULES) == 602, n_modules
+# jurisprudence, the bill linter and the audits of the Constitution, the Ley de Amparo and the CNPP
+assert (len(STATUTORY_MODULES), len(JURISPRUDENCE_MODULES), len(LINTER_MODULES), len(AUDIT_MODULES)) == (9, 2, 1, 3)
+assert len(FORMAL_MODULES) == len(set(FORMAL_MODULES)) == 15
+assert FORMAL_MODULES[-3:] == ["PensionesLss2030", "AmparoAuditoria", "CnppAuditoria"]
+assert n_modules == summary["laws"] + 1 + len(FORMAL_MODULES) == 603, n_modules
 imports = re.findall(r"^import MxLaw\.(\S+)$", (root / "MxLaw.lean").read_text("utf8"), re.M)
 assert imports[: 1 + len(FORMAL_MODULES)] == ["Basic"] + FORMAL_MODULES, imports[:10]
 assert len(imports) == n_modules and all(m.startswith("Gen.L_") for m in imports[1 + len(FORMAL_MODULES):])
@@ -3535,6 +3714,33 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
 .pf-split .void { background: repeating-linear-gradient(135deg, #EBC2C8 0 6px, #F3D8DB 6px 12px); }
 .pf-verdict { margin-top: auto; padding-top: 16px; font: 600 13px/1.4 var(--sans); color: var(--ink); }
 .pf-verdict::before { content: ""; display: block; margin-bottom: 12px; border-top: 1px dashed var(--pl); }
+/* bloque G: day lines, a fork of two outcomes and a paragraph map, in the same tinted figures */
+.proof-fig .ochre { background: var(--ochre-2); }
+.pf-track i.void, .pf-fork .void, .pf-block.void { background: repeating-linear-gradient(135deg, #EBC2C8 0 6px, #F3D8DB 6px 12px); }
+.pf-track i.void { border-radius: 0; opacity: 1; }
+.pf-track i.lag { border-radius: 6px 0 0 6px; background: none; opacity: 1; box-shadow: inset 0 0 0 1.5px var(--rose-2); }
+.pf-track span.mid { left: auto; transform: translateX(-50%); }
+.pf-ticks { position: relative; height: 16px; margin-top: 7px; font-size: 12px; line-height: 16px; }
+.pf-ticks span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.pf-ticks span:first-child { transform: none; } .pf-ticks span:last-child { transform: translateX(-100%); }
+.pf-note { margin-top: 8px; font-size: 12px; line-height: 1.4; }
+.pf-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.pf-chips span { padding: 6px 10px; border-radius: 7px; background: #DCE6CE; font: 600 12.5px/1.2 var(--sans); color: var(--ink); white-space: nowrap; }
+.pf-chips span::before { content: "✓"; margin-right: 6px; color: var(--sage-ink); }
+.pf-fork { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.pf-fork > div { padding: 11px 12px 12px; border-radius: 7px; color: var(--body); }
+.pf-fork .ok, .pf-block.ok { background: #C7D5B2; }
+.pf-fork b, .pf-fork strong { display: block; }
+.pf-fork strong { margin-top: 6px; font: 600 15px/1.2 var(--sans); color: var(--ink); }
+.pf-map { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 10px; align-items: center; }
+.pf-from { font: 600 12.5px/1.3 var(--sans); color: var(--ink); white-space: nowrap; }
+.pf-from i { margin-left: 8px; font-style: normal; font-size: 16px; color: var(--rose-ink); }
+.pf-block { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 12px 11px; border-radius: 7px; color: var(--body); }
+.pf-block b { margin-right: 4px; }
+.pf-block .fr { display: inline-flex; gap: 6px; }
+.pf-block em { display: inline-grid; place-items: center; min-width: 24px; height: 22px; padding: 0 5px; border-radius: 5px; background: var(--paper); font: 600 12px/1 var(--sans); font-style: normal; color: var(--ink); }
+.pf-block small { flex-basis: 100%; font-size: 12px; line-height: 1.35; }
+.pf-block.void { box-shadow: inset 0 0 0 1.5px var(--rose-2); }
 .frontera .cards.cpeum-cards { margin-top: 0; }
 .card blockquote cite { display: block; margin-top: 4px; font: 500 12px/1.4 var(--sans); font-style: normal; color: var(--muted); }
 .count.proved { display: inline-flex; align-items: center; gap: 7px; color: var(--sage-ink); font-weight: 500; }
@@ -3914,6 +4120,14 @@ document.querySelectorAll('#amparo-filters .pill').forEach(btn => btn.addEventLi
   document.querySelectorAll('#amparo-filters .pill').forEach(b => b.setAttribute('aria-pressed', b === btn));
   const f = btn.dataset.filter;
   amparoCards.forEach(c => { c.hidden = !(f === 'all' || c.dataset.group === f); });
+}));
+
+// ---- Apartado especial G: CNPP, filters ------------------------------------------------------
+const cnppCards = [...document.querySelectorAll('#cnpp-cards .card')];
+document.querySelectorAll('#cnpp-filters .pill').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('#cnpp-filters .pill').forEach(b => b.setAttribute('aria-pressed', b === btn));
+  const f = btn.dataset.filter;
+  cnppCards.forEach(c => { c.hidden = !(f === 'all' || c.dataset.group === f); });
 }));
 
 // ---- Hallazgo 2: jornada --------------------------------------------------------------------
@@ -5353,6 +5567,157 @@ amparo_html = (
     f'<a href="{REPO_URL}/blob/main/MxLaw/AmparoAuditoria.lean">MxLaw/AmparoAuditoria.lean</a> y los hallazgos, con sus citas, en '
     f'<a href="{REPO_URL}/blob/main/reviews/amparo_audit.json">reviews/amparo_audit.json</a>.</p>'
 )
+# Apartado especial, bloque G: four of the formalized findings as figures, then the twelve cards
+def pct(part, whole):
+    return f"{100 * part / whole:.2f}%"
+
+
+a476_span = a476_to
+notif_span = notif_due[82]
+cnpp_proofs = [
+    {
+        "tint": "blue", "where": "Art. 476", "kind": "Plazos disjuntos",
+        "headline": "Ningún día cumple a la vez los dos párrafos del artículo 476",
+        "aria": (
+            f"El párrafo segundo fija la audiencia dentro de los {A476_ADMISSION} días posteriores a la admisión del recurso. El párrafo primero, "
+            f"entre {A476_LO} y {A476_HI} días después de que venza la adhesión. Si la adhesión vence el día {A476_ADHESION}, "
+            f"los intervalos son del día 0 al {A476_ADMISSION} y del {a476_from} al {a476_to}: no comparten ningún día."
+        ),
+        "fig": (
+            f'<div class="pf-row"><p class="pf-l"><b>Párr. 2</b> · dentro de los {A476_ADMISSION} días posteriores a la admisión</p>'
+            f'<div class="pf-track"><i class="blue" style="width:{pct(A476_ADMISSION, a476_span)}"></i>'
+            f'<i class="void" style="left:{pct(A476_ADMISSION, a476_span)};width:{pct(a476_from - A476_ADMISSION, a476_span)}"></i>'
+            f"<span>días 0 a {A476_ADMISSION}</span></div></div>"
+            f'<div class="pf-row"><p class="pf-l"><b>Párr. 1</b> · de {A476_LO} a {A476_HI} días después de que venza la adhesión</p>'
+            f'<div class="pf-track"><i class="void" style="left:{pct(A476_ADMISSION, a476_span)};width:{pct(a476_from - A476_ADMISSION, a476_span)}"></i>'
+            f'<i class="rose" style="left:{pct(a476_from, a476_span)};width:{pct(a476_to - a476_from, a476_span)}"></i>'
+            f'<span class="mid" style="left:{pct((A476_ADMISSION + a476_from) / 2, a476_span)}">∅</span>'
+            f'<span style="left:calc({pct(a476_from, a476_span)} + 10px)">días {a476_from} a {a476_to}</span></div></div>'
+            '<p class="pf-ticks">'
+            + "".join(f'<span style="left:{pct(d, a476_span)}">{d}</span>' for d in (0, A476_ADHESION, A476_ADMISSION, a476_from, a476_to))
+            + "</p>"
+            f'<p class="pf-note">Días desde la admisión del recurso. Ejemplo: la adhesión vence el día {A476_ADHESION}.</p>'
+        ),
+        "verdict": "Si la adhesión vence después de la admisión, los dos intervalos no comparten ningún día.",
+        "body": "Los dos primeros párrafos del artículo fijan la fecha de la misma audiencia de alegatos con puntos de partida distintos.",
+    },
+    {
+        "tint": "ochre", "where": "Arts. 82 y 87", "kind": "Choque de cómputo",
+        "headline": "La misma notificación electrónica surte efectos en dos días distintos",
+        "aria": (
+            f"Con una notificación en el día 0 y un plazo de {NOTIF_WINDOW} días, el artículo 82 lleva el vencimiento al día {notif_due[82]} "
+            f"y el artículo 87 al día {notif_due[87]}."
+        ),
+        "fig": (
+            f'<div class="pf-row"><p class="pf-l"><b>Art. 82</b> · surte efectos al día siguiente (+{NOTIF_OFFSET[82]})</p>'
+            f'<div class="pf-track"><i class="lag" style="width:{pct(NOTIF_OFFSET[82], notif_span)}"></i>'
+            f'<i class="rose" style="left:{pct(NOTIF_OFFSET[82], notif_span)};width:{pct(NOTIF_WINDOW, notif_span)}"></i>'
+            f'<span class="mid" style="left:{pct(NOTIF_OFFSET[82] / 2, notif_span)}">+{NOTIF_OFFSET[82]}</span>'
+            f'<span style="left:calc({pct(NOTIF_OFFSET[82], notif_span)} + 10px)">vence el día {notif_due[82]}</span></div></div>'
+            f'<div class="pf-row"><p class="pf-l"><b>Art. 87</b> · surte efectos el mismo día (+{NOTIF_OFFSET[87]})</p>'
+            f'<div class="pf-track"><i class="sage" style="width:{pct(NOTIF_WINDOW, notif_span)}"></i>'
+            f"<span>vence el día {notif_due[87]}</span></div></div>"
+            '<p class="pf-ticks">' + "".join(f'<span style="left:{pct(d, notif_span)}">{d}</span>' for d in range(notif_span + 1)) + "</p>"
+            f'<p class="pf-note">Días desde la notificación, con el plazo de apelación de {NOTIF_WINDOW} días del artículo 471.</p>'
+        ),
+        "verdict": f"Cada plazo de {NOTIF_WINDOW} días vence un día después según el artículo 82; la diferencia se repite con cualquier plazo.",
+        "body": "El artículo 82 incluye los medios tecnológicos entre las notificaciones que surten efectos al día siguiente; el 87 fija el mismo día para la electrónica.",
+    },
+    {
+        "tint": "rose", "where": "Arts. 239 y 240", "kind": "Polaridad invertida",
+        "headline": "Cumplir los requisitos para recuperar un vehículo es, a la letra, causa para asegurarlo",
+        "aria": (
+            "El artículo 239 exige cuatro condiciones para entregar el vehículo: " + spanish_list([short for _, short, _ in VEHICLE_CHECKS])
+            + f". El artículo 240 ordena asegurarlo si se presenta «{A240_TRIGGER}»."
+        ),
+        "fig": (
+            f'<p class="pf-l"><b>Art. 239</b> · {len(VEHICLE_CHECKS)} condiciones para entregar el vehículo</p>'
+            '<p class="pf-chips">' + "".join(f"<span>{esc(short)}</span>" for _, short, _ in VEHICLE_CHECKS) + "</p>"
+            '<span class="brace"></span>'
+            '<div class="pf-fork">'
+            f'<div class="ok"><b>Art. 239</b>si se cumplen las {len(VEHICLE_CHECKS)}<strong>→ entregar</strong></div>'
+            f'<div class="void"><b>Art. 240</b>si se presenta «{A240_TRIGGER}»<strong>→ asegurar</strong></div>'
+            "</div>"
+        ),
+        "verdict": f"Todo vehículo que cumple las {len(VEHICLE_CHECKS)} condiciones de entrega activa también la causa literal de aseguramiento.",
+        "body": "El artículo 240 remite a «los supuestos anteriores», que son las condiciones del 239 para devolver el vehículo, no los impedimentos.",
+    },
+    {
+        "tint": "sage", "where": "Arts. 187 y 192 → Art. 167", "kind": "Párrafo desfasado",
+        "headline": "Dos artículos remiten a fracciones de un párrafo que no las tiene",
+        "aria": (
+            f"Los artículos 187 y 192 citan las fracciones I, II y III del párrafo {A167_CITED} del artículo 167. "
+            f"El párrafo {A167_CITED} tiene {A167_FRACS[A167_CITED]} fracciones; las {A167_FRACS[A167_ACTUAL]} fracciones fiscales están en el párrafo {A167_ACTUAL}."
+        ),
+        "fig": (
+            '<p class="pf-l"><b>Art. 167</b> · dónde cae la cita a «las fracciones I, II y III del párrafo séptimo»</p>'
+            '<div class="pf-map">'
+            f'<span></span><div class="pf-block ok"><b>Párrafo {A167_ACTUAL}</b>'
+            + '<span class="fr">' + "".join(f"<em>{r}</em>" for r in ("I", "II", "III")[: A167_FRACS[A167_ACTUAL]]) + "</span>"
+            + f"<small>{A167_FRACS[A167_ACTUAL]} fracciones fiscales</small></div>"
+            f'<span class="pf-from">Arts. 187 y 192<i>→</i></span><div class="pf-block void"><b>Párrafo {A167_CITED}</b>'
+            f"<small>{A167_FRACS[A167_CITED]} fracciones · sustitución de la prisión preventiva oficiosa</small></div>"
+            "</div>"
+        ),
+        "verdict": f"{A167_CITED} ≠ {A167_ACTUAL}. El párrafo citado no tiene fracciones; las tres están en el anterior.",
+        "body": "Los artículos sobre acuerdos reparatorios y suspensión condicional excluyen supuestos fiscales con una remisión que cae un párrafo más abajo.",
+    },
+]
+assert len(cnpp_proofs) == 4 and [c["tint"] for c in cnpp_proofs] == ["blue", "ochre", "rose", "sage"]
+cnpp_proofs_html = "".join(
+    f'<article class="proof {c["tint"]}"><p class="proof-k"><span>{esc(c["where"])}</span><em>{esc(c["kind"])}</em></p>'
+    f'<h4>{esc(c["headline"])}</h4>'
+    f'<div class="proof-fig" role="img" aria-label="{esc(c["aria"])}">{c["fig"]}<p class="pf-verdict">{esc(c["verdict"])}</p></div>'
+    f'<p class="proof-d">{esc(c["body"])}</p></article>'
+    for c in cnpp_proofs
+)
+cnpp_filters = [("all", "Todos", CNPP_FINDINGS)] + [
+    (CNPP_GROUPS[g][0], CNPP_GROUPS[g][2], cnpp_group_counts[g]) for g in CNPP_GROUPS
+]
+assert [(label, n) for _, label, n in cnpp_filters] == [
+    ("Todos", 12), ("Lógicos y procesales", 6), ("Citas y desfase", 3), ("Órganos y multas", 3)]
+assert all(n == sum(key == "all" or c["group"] == key for c in cnpp_cards) for key, _, n in cnpp_filters)
+cnpp_pills = "".join(
+    f'<button class="pill" type="button" data-filter="{key}" aria-pressed="{str(key == CNPP_DEFAULT).lower()}">{label} ({n})</button>'
+    for key, label, n in cnpp_filters
+)
+cnpp_cards_html = "".join(
+    f'<article class="card" data-group="{c["group"]}"{"" if CNPP_DEFAULT in ("all", c["group"]) else " hidden"}>'
+    f'<p class="card-top"><span class="tag">{esc(c["tag"])}</span><span class="where-pill">{esc(c["pill"])}</span>'
+    + ('<span class="count proved"><i class="dab sage"></i>Formalizado en Lean</span>' if c["formal"] else "")
+    + f'</p><h4>{esc(c["headline"])}</h4><p class="card-body">{esc(c["body"])}</p>'
+    + "".join(f'<blockquote lang="es">«{esc(q).replace(chr(10), "<br>")}»<cite>{esc(where)}</cite></blockquote>' for where, q in c["quotes"])
+    + f'<dl><div><dt>Dónde</dt><dd>{esc(c["where"])}</dd></div>'
+    f'<div><dt>Verificación</dt><dd>Segunda lectura contra el texto vigente{", con enunciado en Lean" if c["formal"] else ""}</dd></div></dl></article>'
+    for c in cnpp_cards
+)
+cnpp_html = (
+    '<div class="head">'
+    f'<p class="bloque-tag"><b>G</b>Auditoría integral · Código Nacional de Procedimientos Penales ({CNPP_ARTICLES} artículos)</p>'
+    f"<h3>Auditoría integral del Código Nacional de Procedimientos Penales: {CNPP_ARTICLES} artículos leídos, {CNPP_FINDINGS} hallazgos con cita textual</h3>"
+    f'<p class="stand">Leímos completos los {CNPP_ARTICLES} artículos del Código, {CNPP_CHARS:,} caracteres, en la edición consolidada de la Suprema Corte del {CNPP_EDITION}, '
+    f"y extrajimos {CNPP_DEADLINES} plazos y umbrales. De {CNPP_CANDIDATES} inconsistencias candidatas, {CNPP_FINDINGS} resistieron una segunda lectura contra el texto, "
+    f"cada una con su cita textual: {cnpp_group_counts['logical_or_procedural']} lógicas o procesales, {cnpp_group_counts['broken_or_misnumbered']} citas o párrafos desfasados y "
+    f"{cnpp_group_counts['residual_abolished']} sobre órganos extintos y multas en salarios mínimos. Siete teoremas en Lean fijan el inventario y formalizan "
+    f"{len(CNPP_FORMALIZED)} de los hallazgos.</p>"
+    "</div>"
+    '<div class="strip">'
+    f'<div><p class="n">{CNPP_ARTICLES}</p><p class="l">artículos revisados, el Código completo</p></div>'
+    f'<div><p class="n">{CNPP_DEADLINES}</p><p class="l">plazos y umbrales extraídos del texto</p></div>'
+    f'<div><p class="n">{CNPP_FINDINGS}</p><p class="l">hallazgos verificados en segunda lectura, con cita textual</p></div>'
+    f'<div><p class="n">{len(CNPP_THEOREMS)}</p><p class="l">teoremas en Lean, sin pasos pendientes de demostrar</p></div>'
+    "</div>"
+    '<div class="head sub"><h4>Cuatro hallazgos, en figuras</h4>'
+    "<p>Cada figura resume un enunciado formalizado en Lean. Las citas textuales están en las tarjetas de abajo.</p></div>"
+    f'<div class="proofs">{cnpp_proofs_html}</div>'
+    f'<div class="head sub"><h4>Los {CNPP_FINDINGS} hallazgos, con su cita textual</h4>'
+    f'<div class="pills" id="cnpp-filters" role="group" aria-label="Filtrar hallazgos del Código Nacional de Procedimientos Penales">{cnpp_pills}</div></div>'
+    f'<div class="cards cpeum-cards" id="cnpp-cards">{cnpp_cards_html}</div>'
+    f'<p class="aside">Auditoría estrictamente textual y procesal de los {CNPP_ARTICLES} artículos vigentes: no anticipa cómo resuelven los tribunales penales '
+    "una antinomia en un caso concreto. Los teoremas están en "
+    f'<a href="{REPO_URL}/blob/main/MxLaw/CnppAuditoria.lean">MxLaw/CnppAuditoria.lean</a> y los hallazgos, con sus citas, en '
+    f'<a href="{REPO_URL}/blob/main/reviews/cnpp_audit.json">reviews/cnpp_audit.json</a>.</p>'
+)
 organ_aria = "Menciones vigentes: " + spanish_list([f'{r["short"]}, {r["n"]}' for r in organ_rows]) + "."
 rt_a, rt_m = resico_top["annual"], resico_top["monthly"]
 xiii, xv = orphans["XIII"], orphans["XV"]
@@ -5378,10 +5743,11 @@ TOC_SPECIAL = [
     ("frontera-linter", "D", "Linter legislativo"),
     ("frontera-cpeum", "E", f"Constitución ({CPEUM_ARTICLES})"),
     ("frontera-amparo", "F", f"Ley de Amparo ({AMPARO_ARTICLES})"),
+    ("frontera-cnpp", "G", f"CNPP ({CNPP_ARTICLES})"),
 ]
-assert len(TOC_LAW) - 1 == len(STATUTORY_MODULES) == 9 and len(TOC_SPECIAL) == 6
-# every entry the scroll-spy follows: the ten of the law, the dossier label and its six blocks
-assert len(TOC_LAW) + 1 + len(TOC_SPECIAL) == 17
+assert len(TOC_LAW) - 1 == len(STATUTORY_MODULES) == 9 and len(TOC_SPECIAL) == 7
+# every entry the scroll-spy follows: the ten of the law, the dossier label and its seven blocks
+assert len(TOC_LAW) + 1 + len(TOC_SPECIAL) == 18
 
 
 def toc_items(entries):
@@ -5426,7 +5792,7 @@ PAGE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Derecho mexicano en Lean: hallazgos y pruebas formales</title>
-<meta name="description" content="__LAWS__ leyes y códigos mexicanos verificados, __DEFECTS__ errores confirmados en el texto vigente y __N_FORMAL__ análisis formales en Lean 4: jornada laboral 2027, ISR e IMSS 2026, RESICO, aguinaldo y PTU, liquidación laboral, artículo 54 constitucional, Código Fiscal y cuotas de pensiones del IMSS, más un apartado especial sobre jurisprudencia de la Suprema Corte, el origen oficial de los textos, un linter que simula iniciativas antes de que se voten y auditorías completas de los __CP_ARTICLES__ artículos de la Constitución y los __AM_ARTICLES__ de la Ley de Amparo.">
+<meta name="description" content="__LAWS__ leyes y códigos mexicanos verificados, __DEFECTS__ errores confirmados en el texto vigente y __N_FORMAL__ análisis formales en Lean 4: jornada laboral 2027, ISR e IMSS 2026, RESICO, aguinaldo y PTU, liquidación laboral, artículo 54 constitucional, Código Fiscal y cuotas de pensiones del IMSS, más un apartado especial sobre jurisprudencia de la Suprema Corte, el origen oficial de los textos, un linter que simula iniciativas antes de que se voten y auditorías completas de los __CP_ARTICLES__ artículos de la Constitución, los __AM_ARTICLES__ de la Ley de Amparo y los __CN_ARTICLES__ del Código Nacional de Procedimientos Penales.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet">
@@ -5463,7 +5829,7 @@ __TOC__
     <div class="hero-text">
       <h1>Verificamos __LAWS__ leyes mexicanas. Esto fue lo que encontramos.</h1>
       <p>Cotejamos el texto vigente de __LAWS__ leyes, reglamentos y códigos —federales y estatales— con las normas a las que remiten. Confirmamos __DEFECTS__ errores activos: remisiones a artículos y fracciones derogados o que nunca existieron, una de ellas en la propia Constitución.</p>
-      <p>Además, formalizamos en Lean 4 —un verificador de demostraciones matemáticas— la reforma laboral que arranca en 2027, el ISR y las cuotas del IMSS de 2026, el régimen RESICO, el aguinaldo y el reparto de utilidades, la liquidación laboral, el tope de sobrerrepresentación del artículo 54 constitucional, las multas del Código Fiscal y las cuotas patronales de pensiones del IMSS. Las pruebas señalan dónde el texto admite dos lecturas incompatibles, dónde un centavo más de sueldo o un día más de antigüedad cambia todo el resultado y dónde se sanciona una falta que dejó de existir. Un apartado especial va más allá del texto: lo cruza con jurisprudencia obligatoria de la Suprema Corte, audita su origen en el Diario Oficial, simula una iniciativa antes de que se vote y lee completos los __CP_ARTICLES__ artículos de la Constitución y los __AM_ARTICLES__ de la Ley de Amparo.</p>
+      <p>Además, formalizamos en Lean 4 —un verificador de demostraciones matemáticas— la reforma laboral que arranca en 2027, el ISR y las cuotas del IMSS de 2026, el régimen RESICO, el aguinaldo y el reparto de utilidades, la liquidación laboral, el tope de sobrerrepresentación del artículo 54 constitucional, las multas del Código Fiscal y las cuotas patronales de pensiones del IMSS. Las pruebas señalan dónde el texto admite dos lecturas incompatibles, dónde un centavo más de sueldo o un día más de antigüedad cambia todo el resultado y dónde se sanciona una falta que dejó de existir. Un apartado especial va más allá del texto: lo cruza con jurisprudencia obligatoria de la Suprema Corte, audita su origen en el Diario Oficial, simula una iniciativa antes de que se vote y lee completos los __CP_ARTICLES__ artículos de la Constitución, los __AM_ARTICLES__ de la Ley de Amparo y los __CN_ARTICLES__ del Código Nacional de Procedimientos Penales.</p>
       <div class="pills">
         <a class="pill" href="#hallazgos">Ver los hallazgos ↓</a>
         <a class="pill" href="#jornada">Explorar Jornada 2027</a>
@@ -5476,7 +5842,7 @@ __TOC__
     <div class="strip">
       <div><p class="n">__LAWS__</p><p class="l">leyes y códigos verificados, federales y estatales</p></div>
       <div><p class="n">__DEFECTS__</p><p class="l">errores confirmados en el texto vigente</p></div>
-      <div><p class="n">__N_FORMAL__</p><p class="l">análisis formales: nueve sobre el texto de las leyes, dos sobre jurisprudencia de la Suprema Corte, un linter de iniciativas y dos auditorías completas, de la Constitución y de la Ley de Amparo</p></div>
+      <div><p class="n">__N_FORMAL__</p><p class="l">análisis formales: nueve sobre el texto de las leyes, dos sobre jurisprudencia de la Suprema Corte, un linter de iniciativas y tres auditorías completas: Constitución, Ley de Amparo y Código Nacional de Procedimientos Penales</p></div>
       <div><p class="n">__N_MODULES__</p><p class="l">módulos en Lean 4, uno por cada ley y análisis</p></div>
     </div>
   </div>
@@ -5845,13 +6211,13 @@ __TOC__
         <div>
           <p class="badge">Apartado especial · Más allá del texto de la ley</p>
           <h2 id="frontera-title">Frontera judicial y origen oficial</h2>
-          <p class="dossier-intro">Los nueve hallazgos anteriores revisan lo que dice el texto de las leyes. Este apartado va un paso distinto: cruza esas fórmulas con criterios obligatorios de la Suprema Corte —donde termina la aritmética y empieza el criterio judicial— y audita el origen oficial de los textos frente al Diario Oficial de la Federación. Sigue con un linter que simula una iniciativa antes de que se vote y cierra con dos lecturas completas: los __CP_ARTICLES__ artículos de la Constitución y los __AM_ARTICLES__ de la Ley de Amparo.</p>
+          <p class="dossier-intro">Los nueve hallazgos anteriores revisan lo que dice el texto de las leyes. Este apartado va un paso distinto: cruza esas fórmulas con criterios obligatorios de la Suprema Corte —donde termina la aritmética y empieza el criterio judicial— y audita el origen oficial de los textos frente al Diario Oficial de la Federación. Sigue con un linter que simula una iniciativa antes de que se vote y cierra con tres lecturas completas: los __CP_ARTICLES__ artículos de la Constitución, los __AM_ARTICLES__ de la Ley de Amparo y los __CN_ARTICLES__ del Código Nacional de Procedimientos Penales.</p>
         </div>
         <nav class="strata" aria-label="Contenido del apartado especial">
           <div class="stratum top">
-            <p class="s-k">Norma suprema</p>
-            <p class="s-t">Los __CP_ARTICLES__ artículos de la Constitución y los __AM_ARTICLES__ de la Ley de Amparo, leídos completos</p>
-            <p class="s-b"><a class="pill" href="#frontera-cpeum">E · Constitución (__CP_ARTICLES__)</a><a class="pill" href="#frontera-amparo">F · Ley de Amparo (__AM_ARTICLES__)</a></p>
+            <p class="s-k">Norma suprema y leyes procesales</p>
+            <p class="s-t">La Constitución, la Ley de Amparo y el Código Nacional de Procedimientos Penales, leídos completos</p>
+            <p class="s-b"><a class="pill" href="#frontera-cpeum">E · Constitución (__CP_ARTICLES__)</a><a class="pill" href="#frontera-amparo">F · Ley de Amparo (__AM_ARTICLES__)</a><a class="pill" href="#frontera-cnpp">G · CNPP (__CN_ARTICLES__)</a></p>
           </div>
           <div class="stratum">
             <p class="s-k">Criterio judicial</p>
@@ -6008,6 +6374,10 @@ __TOC__
       <article class="bloque" id="frontera-amparo">
         __AMPARO__
       </article>
+
+      <article class="bloque" id="frontera-cnpp">
+        __CNPP__
+      </article>
     </div>
   </section>
 
@@ -6099,6 +6469,8 @@ tokens = {
     "__CP_ARTICLES__": str(CPEUM_ARTICLES),
     "__AMPARO__": amparo_html,
     "__AM_ARTICLES__": str(AMPARO_ARTICLES),
+    "__CNPP__": cnpp_html,
+    "__CN_ARTICLES__": str(CNPP_ARTICLES),
     "__PENSIONES__": pen_section_html,
     "__BL_TABS__": linter_tabs,
     "__BL_CARDS__": linter_cards_html,
