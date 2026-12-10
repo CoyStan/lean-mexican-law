@@ -4,17 +4,19 @@
 # reviews/official_verifications.json, reviews/uma_desindexacion_audit.json, reviews/parches_legislativos.json,
 # reviews/zombie_organs_audit.json, reviews/level0_dof_audit.json, reviews/cpeum_audit.json,
 # reviews/cpeum_rules.jsonl, reviews/amparo_audit.json, reviews/cnpp_audit.json,
-# reviews/zombie_laws_audit.json, reviews/duplicate_keys_audit.json or the sixteen formal Lean
-# modules (nine statutory analyses, two of SCJN jurisprudence, the bill linter, the audits of the
+# reviews/zombie_laws_audit.json, reviews/duplicate_keys_audit.json,
+# reviews/salario_minimo_260_leyes.json or the seventeen formal Lean
+# modules (ten statutory analyses, two of SCJN jurisprudence, the bill linter, the audits of the
 # Constitution, of the Ley de Amparo and of the Código Nacional de Procedimientos Penales, and the
 # verified patch proposals); a changed field or count crashes the build instead of drifting.
 # v11: the Level-1 corpus of 758 laws (462 federal, 296 state constitutions, codes and everyday laws).
-# reviews/level0_dof_audit.json and reviews/zombie_organs_audit.json were captured on the earlier
-# 587-law snapshot and keep their own totals.
+# reviews/zombie_organs_audit.json was triaged on the earlier 587-law snapshot and keeps its own total.
 # v12: Level-1 closure. Every confirmed family gets a card: the curated ones below, and the rest are
 # written from the fields of reviews/official_verifications.json, so a new confirmed family needs no
 # copy here. Adds the abrogated laws still cited, the confirmed gazette duplicates, the mutation
 # tests (MxLaw/Mutation.lean) and the axiom audit (Audit.lean, tools/audit.sh).
+# v13: Hallazgo 10, the minimum-wage cascade (MxLaw/SalarioMinimoCascada.lean and
+# reviews/salario_minimo_260_leyes.json), and the level-0 forensics rerun on all 758 laws.
 import csv
 import datetime
 import difflib
@@ -1909,14 +1911,13 @@ JURIS_DEFAULT = "interes"
 # ---------------------------------------------------------------------------------------------
 # Apartado especial, bloque C: provenance of the texts (reviews/level0_dof_audit.json). Two pinned
 # DOF decrees compared clause by clause with the consolidated text, and the editorial marks,
-# edition dates and documented divergences of the 587 captures. This audit ran on the earlier 587-law
-# snapshot, before the corpus grew to state constitutions and everyday laws: its counts are shown
-# against its own total (L0_LAWS), never against summary["laws"].
+# edition dates and documented divergences of the captures. Since v13 the forensics cover the whole
+# corpus, so L0_LAWS must equal summary["laws"].
 # ---------------------------------------------------------------------------------------------
 
 level0 = json.loads((root / "reviews/level0_dof_audit.json").read_text("utf8"))
 L0_LAWS = level0["laws_scanned"]
-assert L0_LAWS == 587 < summary["laws"]
+assert L0_LAWS == summary["laws"] == 758
 l0_dof, l0_corpus = level0["dof_to_scjn_verification"], level0["corpus_level0_forensics"]
 l0_decrees = {d["dof_codigo"]: d["dof_date"] for d in l0_dof["pinned_decrees"]}
 assert l0_decrees == {"5781417": "2026-03-03", "5786537": "2026-05-01"}, l0_decrees
@@ -1938,19 +1939,20 @@ assert (ordinary[2030], literal_66) == (40, 12)
 
 L0_SIC, L0_SIC_LAWS, L0_NDE, L0_NDE_LAWS = (l0_corpus[k] for k in ("sic_articles", "sic_laws", "nde_articles", "nde_laws"))
 L0_RECENT, L0_OLD = l0_corpus["editions_2025_2026"], l0_corpus["editions_pre_2020"]
-assert (L0_SIC, L0_SIC_LAWS, L0_NDE, L0_NDE_LAWS, L0_RECENT, L0_OLD) == (3597, 352, 6195, 140, 268, 188)
-assert l0_corpus["sic_share_pct"] == 60.0 and (1000 * L0_SIC_LAWS + L0_LAWS // 2) // L0_LAWS == 600
-L0_SIC_PCT = 60
+assert (L0_SIC, L0_SIC_LAWS, L0_NDE, L0_NDE_LAWS, L0_RECENT, L0_OLD) == (4999, 516, 6430, 176, 410, 194)
+l0_sic_tenths = (1000 * L0_SIC_LAWS + L0_LAWS // 2) // L0_LAWS
+assert l0_corpus["sic_share_pct"] == 68.1 and l0_sic_tenths == 681
+L0_SIC_PCT = f"{l0_sic_tenths // 10}.{l0_sic_tenths % 10}"
 for rows, key, total in ((l0_corpus["top_sic_laws"], "articles_with_sic", L0_SIC), (l0_corpus["top_nde_laws"], "articles_with_nde", L0_NDE)):
     assert all(r["law_id"] in laws for r in rows) and [r[key] for r in rows] == sorted((r[key] for r in rows), reverse=True) and sum(r[key] for r in rows) < total
-# data/laws.csv now holds the editions of the larger corpus, so the 587-capture edition counts can only
-# be bounded by it: every capture is still in the corpus, a few with a newer edition
+# the audit and data/laws.csv describe the same 758 editions, so the edition counts must match exactly
 edition_years = [int(r["edition_published_at"][:4]) for r in laws.values()]
-assert L0_RECENT + L0_OLD < L0_LAWS and L0_RECENT <= sum(y in (2025, 2026) for y in edition_years)
+assert len(edition_years) == L0_LAWS and L0_RECENT == sum(y in (2025, 2026) for y in edition_years)
+assert L0_OLD == sum(y < 2020 for y in edition_years)
 l0_oldest = l0_corpus["oldest_editions"][0]
 assert l0_oldest["edition_published_at"] == min(r["edition_published_at"] for r in laws.values()) == laws[l0_oldest["law_id"]]["edition_published_at"]
-L0_OLDEST_YEAR, L0_OLDEST_TITLE = int(l0_oldest["edition_published_at"][:4]), l0_oldest["title"]
-assert (L0_OLDEST_YEAR, L0_OLDEST_TITLE) == (1927, "Ley de Reclamaciones por Daños Provenientes de la Revolución")
+L0_OLDEST_ISO, L0_OLDEST_TITLE = l0_oldest["edition_published_at"], l0_oldest["title"]
+assert (L0_OLDEST_ISO, L0_OLDEST_TITLE) == ("1927-03-26", "Ley de Reclamaciones por Daños Provenientes de la Revolución")
 
 
 def spanish_date(iso):
@@ -3259,42 +3261,230 @@ assert len(cnpp_cards) == CNPP_FINDINGS and sum(c["formal"] for c in cnpp_cards)
 CNPP_DEFAULT = "all"
 
 # ---------------------------------------------------------------------------------------------
+# Hallazgo 10: the minimum-wage cascade. MxLaw/SalarioMinimoCascada.lean proves what changes one
+# centavo above the minimum wage (overtime_cliff_general_9h_and_12h,
+# overtime_cliff_zlfn_hits_5uma_cap_in_2030, fonacot_cap_doubles_above_smg,
+# rent_and_infonavit_caps_relax_above_smg, prevision_social_floor_prevents_cliff,
+# prevision_social_uma_erosion_2026, workplace_death_indemnity_2026_general_vs_zlfn,
+# smg_plus_one_cent_quadruple_shock_2026); reviews/salario_minimo_260_leyes.json classifies every
+# live article that still names the minimum wage. The model mirrors the definitions and must
+# reproduce every value the kernel proved.
+# ---------------------------------------------------------------------------------------------
+
+smc_src = (root / "MxLaw/SalarioMinimoCascada.lean").read_text("utf8")
+smc_flat = re.sub(r"\s+", " ", smc_src)
+SMC_THEOREMS = re.findall(r"^theorem (\w+)", smc_src, re.M)
+assert SMC_THEOREMS == [
+    "overtime_smg_fully_exempt", "overtime_above_smg_always_taxable", "overtime_cliff_general_9h_and_12h",
+    "overtime_cliff_zlfn_hits_5uma_cap_in_2030", "fonacot_cap_doubles_above_smg", "rent_and_infonavit_caps_relax_above_smg",
+    "prevision_social_floor_prevents_cliff", "prevision_social_uma_erosion_2026",
+    "workplace_death_indemnity_2026_general_vs_zlfn", "art486_scales_monotone_in_smg", "smg_plus_one_cent_quadruple_shock_2026",
+], SMC_THEOREMS
+smc_uma, smc_uma_annual, smc_smg, smc_zlfn = (lean_nat(smc_src, n) for n in ("uma2026", "umaAnnual2026", "smgGeneral2026", "smgZlfn2026"))
+# the same published figures the payroll and pension modules pin
+assert (smc_uma, smc_smg, smc_zlfn) == (uma_daily, smg_daily, pz_z["wage"]) and pz_g["wage"] == smc_smg
+smc_month = {"general": 30 * smc_smg, "zlfn": 30 * smc_zlfn}
+assert smc_month["general"] == smg_monthly and (money(smc_month["general"]), money(smc_month["zlfn"])) == ("$9,451.20", "$13,226.10")
+for body in (
+    "def weeklyOvertimePay (dailyWage hours : Nat) : Centavos :=\n  (dailyWage * 2 * hours) / 8",
+    "  if isExactSmg then pay else min (pay / 2) (5 * uma2026)",
+    "def maxFonacotPct (isExactSmg : Bool) : Nat :=\n  if isExactSmg then 10 else 20",
+    "  if salary + prev ≤ cap7 then prev\n  else min prev (max cap1 (cap7 - salary))",
+    "def art486Base (smg dailyWage : Nat) : Centavos :=\n  min dailyWage (2 * smg)",
+    "  5000 * art486Base smg dailyWage",
+    "  1095 * art486Base smg dailyWage",
+):
+    assert body in smc_src, body
+
+
+def smc_overtime_pay(daily_wage, hours):
+    return daily_wage * 2 * hours // 8
+
+
+def smc_overtime_taxable(exact, pay):
+    return 0 if exact else pay - min(pay // 2, 5 * smc_uma)
+
+
+def smc_fonacot(exact, monthly_wage):
+    return monthly_wage * (10 if exact else 20) // 100
+
+
+def smc_prevision_exempt(cap7, cap1, salary, prev):
+    return prev if salary + prev <= cap7 else min(prev, max(cap1, cap7 - salary))
+
+
+smc_ot = {
+    (zone, hours): {
+        "pay0": smc_overtime_pay(wage, hours), "pay1": smc_overtime_pay(wage + 1, hours),
+        "taxable": smc_overtime_taxable(False, smc_overtime_pay(wage + 1, hours)),
+    }
+    for zone, wage in (("general", smc_smg), ("zlfn", smc_zlfn)) for hours in (9, 12)
+}
+smc_ot_cap = 5 * smc_uma
+smc_cap7 = {"uma": 7 * smc_uma_annual, "general": 7 * 365 * smc_smg, "zlfn": 7 * 365 * smc_zlfn}
+smc_death = {zone: 5000 * 2 * wage for zone, wage in (("general", smc_smg), ("zlfn", smc_zlfn))}
+smc_disability = {zone: 1095 * 2 * wage for zone, wage in (("general", smc_smg), ("zlfn", smc_zlfn))}
+SMC_PROVEN = [
+    ("weeklyOvertimePay smgGeneral2026 9 = 70884", smc_ot["general", 9]["pay0"]),
+    ("weeklyOvertimePay (smgGeneral2026 + 1) 9 = 70886", smc_ot["general", 9]["pay1"]),
+    ("overtimeTaxable false (weeklyOvertimePay (smgGeneral2026 + 1) 9) = 35443", smc_ot["general", 9]["taxable"]),
+    ("weeklyOvertimePay (smgGeneral2026 + 1) 12 = 94515", smc_ot["general", 12]["pay1"]),
+    ("overtimeTaxable false (weeklyOvertimePay (smgGeneral2026 + 1) 12) = 47258", smc_ot["general", 12]["taxable"]),
+    ("weeklyOvertimePay (smgZlfn2026 + 1) 12 = 132264", smc_ot["zlfn", 12]["pay1"]),
+    ("5 * uma2026 = 58655", smc_ot_cap),
+    ("overtimeTaxable false (weeklyOvertimePay (smgZlfn2026 + 1) 12) = 73609", smc_ot["zlfn", 12]["taxable"]),
+    ("maxFonacotMonthly true 945120 = 94512", smc_fonacot(True, smc_month["general"])),
+    ("maxFonacotMonthly false 945121 = 189024", smc_fonacot(False, smc_month["general"] + 1)),
+    ("maxFonacotMonthly true 1322610 = 132261", smc_fonacot(True, smc_month["zlfn"])),
+    ("maxFonacotMonthly false 1322611 = 264522", smc_fonacot(False, smc_month["zlfn"] + 1)),
+    ("lss36WorkerImss30 false 945121 = 23553", worker_imss(smg_step)),
+    ("netPayAfterImss30 true 945120 - netPayAfterImss30 false 945121 = 23552", imss_drop1),
+    ("lss168EmployerCeav30 false false (smgGeneral2026 + 1) - lss168EmployerCeav30 false true smgGeneral2026 = 28524", pz_g["jump"][2026]),
+    ("lss168EmployerCeav30 true false (smgGeneral2026 + 1) - lss168EmployerCeav30 true true smgGeneral2026 = 57046", pz_g["jump"][2030]),
+    ("lss168EmployerCeav30 false false (smgZlfn2026 + 1) - lss168EmployerCeav30 false true smgZlfn2026 = 48062", pz_z["jump"][2026]),
+    ("lss168EmployerCeav30 true false (smgZlfn2026 + 1) - lss168EmployerCeav30 true true smgZlfn2026 = 96136", pz_z["jump"][2030]),
+    ("cap7Uma = 29956248", smc_cap7["uma"]),
+    ("cap7Gen = 80492720", smc_cap7["general"]),
+    ("cap7Gen - cap7Uma = 50536472", smc_cap7["general"] - smc_cap7["uma"]),
+    ("cap7Zlfn - cap7Uma = 82686037", smc_cap7["zlfn"] - smc_cap7["uma"]),
+    ("deathIndemnity smgGeneral2026 (2 * smgGeneral2026) = 315040000", smc_death["general"]),
+    ("deathIndemnity smgZlfn2026 (2 * smgZlfn2026) = 440870000", smc_death["zlfn"]),
+    ("deathIndemnity smgZlfn2026 (2 * smgZlfn2026) - deathIndemnity smgGeneral2026 (2 * smgGeneral2026) = 125830000", smc_death["zlfn"] - smc_death["general"]),
+    ("permanentTotalDisabilityIndemnity smgZlfn2026 (2 * smgZlfn2026) - permanentTotalDisabilityIndemnity smgGeneral2026 (2 * smgGeneral2026) = 27556770",
+     smc_disability["zlfn"] - smc_disability["general"]),
+]
+for statement, value in SMC_PROVEN:
+    assert has_statement(smc_flat, statement), statement
+    assert value == int(statement.rsplit("= ", 1)[1]), (statement, value)
+for statement in (
+    "overtimeTaxable true (weeklyOvertimePay smgGeneral2026 9) = 0",
+    "overtimeTaxable true (weeklyOvertimePay smgZlfn2026 12) = 0",
+    "100 * overtimeTaxable false (weeklyOvertimePay (smgZlfn2026 + 1) 12) > 55 * weeklyOvertimePay (smgZlfn2026 + 1) 12",
+    "(∀ w : Nat, 2 * maxFonacotMonthly true w ≤ maxFonacotMonthly false w)",
+    "maxRentPct true = 10 ∧ maxRentPct false = 15",
+    "infonavitLoanPctCap true = some 20 ∧ infonavitLoanPctCap false = none",
+    "∀ cap7 cap1 s₁ s₂ prev : Nat, cap1 ≤ cap7 → s₁ ≤ s₂ → s₁ + previsionSocialExempt cap7 cap1 s₁ prev ≤ s₂ + previsionSocialExempt cap7 cap1 s₂ prev",
+    "100 * (cap7Gen - cap7Uma) > 62 * cap7Gen",
+):
+    assert statement in smc_flat, statement
+assert 100 * smc_ot["zlfn", 12]["taxable"] > 55 * smc_ot["zlfn", 12]["pay1"] and smc_ot["zlfn", 12]["pay1"] // 2 > smc_ot_cap
+assert 2 * smc_ot["general", 12]["taxable"] in (smc_ot["general", 12]["pay1"], smc_ot["general", 12]["pay1"] + 1)
+assert 100 * (smc_cap7["general"] - smc_cap7["uma"]) > 62 * smc_cap7["general"]
+# the floor clause, re-checked on the 2026 UMA caps around the seven-unit ceiling
+assert all(
+    s + smc_prevision_exempt(smc_cap7["uma"], smc_uma_annual, s, prev) <= s + 1 + smc_prevision_exempt(smc_cap7["uma"], smc_uma_annual, s + 1, prev)
+    for prev in (1, smc_uma_annual - 1, smc_uma_annual, 2 * smc_uma_annual, smc_cap7["uma"])
+    for s in range(smc_cap7["uma"] - prev - 300, smc_cap7["uma"] - prev + 300) if s >= 0
+)
+# the 12 weekly hours are the ceiling Hallazgo 2 parses from Jornada2027.lean for 2030
+assert cuarto[2030] == 12 and literal_66 == 12
+SMC_AUDITED = len(re.findall(r"^#print axioms MxLaw\.SalarioMinimoCascada\.", (root / "Audit.lean").read_text("utf8"), re.M))
+assert SMC_AUDITED == 8 and len(SMC_THEOREMS) == 11
+
+smg_scan = json.loads((root / "reviews/salario_minimo_260_leyes.json").read_text("utf8"))
+smg_entries = smg_scan["entries"]
+SMG_ARTICLES, SMG_LAWS = smg_scan["total_articles"], smg_scan["total_laws"]
+assert (SMG_ARTICLES, SMG_LAWS) == (938, 260)
+assert len(smg_entries) == len({(e["law_id"], e["unit_id"]) for e in smg_entries}) == SMG_ARTICLES
+assert len({e["law_id"] for e in smg_entries}) == SMG_LAWS
+assert all(e["law_id"] in laws and laws[e["law_id"]]["level"] == e["level"] and e["quote"] for e in smg_entries)
+# display order: what still follows the wage, what collides with the UMA, what the UMA replaced,
+# procedural thresholds, and plain mentions
+SMG_CATEGORIES = [
+    ("active_smg_wage_or_benefit", "sage", "Sí siguen al salario mínimo",
+     "Salarios, prestaciones, cuotas y pensiones que suben cuando la CONASAMI fija el salario"),
+    ("smg_vs_uma_tax_or_social_cap", "ochre", "Topes fiscales y sociales en disputa",
+     "Exenciones y topes escritos en salarios mínimos que hoy se calculan en UMA"),
+    ("obsolete_smg_fine_or_fee_post_2016", "stone", "Multas y tarifas obsoletas",
+     "Sanciones, derechos y tarifas que desde 2016 se leen en UMA"),
+    ("procedural_threshold_or_jurisdiction", "blue", "Umbrales procesales y daño civil",
+     "Cuantías de juicio, competencia, fianzas e indemnizaciones civiles"),
+    ("definitional_or_institutional", "plain", "Menciones institucionales",
+     "Definiciones y reglas sobre la CONASAMI y la fijación del salario"),
+]
+assert {c[0] for c in SMG_CATEGORIES} == set(smg_scan["counts_by_category"]) and len(SMG_CATEGORIES) == 5
+smg_rows = []
+for key, tint, name, what in SMG_CATEGORIES:
+    by_level = Counter(e["level"] for e in smg_entries if e["category"] == key)
+    n = smg_scan["counts_by_category"][key]
+    assert (by_level["federal"], by_level["estatal"]) == (smg_scan["federal_counts_by_category"][key], smg_scan["state_counts_by_category"][key])
+    assert n == sum(by_level.values())
+    tenths = (1000 * n + SMG_ARTICLES // 2) // SMG_ARTICLES
+    smg_rows.append({"key": key, "tint": tint, "name": name, "what": what, "n": n, "federal": by_level["federal"],
+                     "state": by_level["estatal"], "pct": f"{tenths // 10}.{tenths % 10}", "tenths": tenths})
+assert [(r["n"], r["pct"]) for r in smg_rows] == [(108, "11.5"), (99, "10.6"), (475, "50.6"), (201, "21.4"), (55, "5.9")]
+assert sum(r["n"] for r in smg_rows) == SMG_ARTICLES and sum(r["tenths"] for r in smg_rows) == 1000
+smg_confidence = Counter(e["confidence"] for e in smg_entries)
+assert set(smg_confidence) == {"high", "medium"}
+smg_active = smg_rows[0]
+# federal laws with articles that still follow the wage, most articles first
+SMG_LAW_NAMES = {
+    "reforma-laboral": "Ley Federal del Trabajo",
+    "lss": "Ley del Seguro Social",
+    "racerf": "Reglamento de afiliación y recaudación del IMSS",
+    "ley-reglamentaria-de-la-fraccion-xiii-bis-del-apartado-b-del-articulo-123-de-la": "Ley reglamentaria del 123-B, fr. XIII bis (banca)",
+    "codigo-civil-federal": "Código Civil Federal",
+    "cpeum": "Constitución federal",
+    "codigo-nacional-de-procedimientos-civiles-y-familiares": "Código Nacional de Procedimientos Civiles y Familiares",
+    "ley-federal-de-los-trabajadores-al-servicio-del-estado-reglamentaria-del-apartad": "Ley Federal de los Trabajadores al Servicio del Estado",
+    "ley-del-instituto-de-seguridad-social-para-las-fuerzas-armadas-mexicanas": "Ley del ISSFAM",
+    "lissste": "Ley del ISSSTE",
+    "lisr": "Ley del ISR",
+    "rlisr": "Reglamento de la Ley del ISR",
+    "reglamento-ley-migracion": "Reglamento de la Ley de Migración",
+}
+smg_fed_units = defaultdict(list)
+for e in smg_entries:
+    if e["category"] == smg_active["key"] and e["level"] == "federal":
+        smg_fed_units[e["law_id"]].append(e["unit_id"].removeprefix("article:"))
+assert set(smg_fed_units) == set(SMG_LAW_NAMES) and sum(len(u) for u in smg_fed_units.values()) == smg_active["federal"] == 39
+smg_fed_laws = [
+    {"name": SMG_LAW_NAMES[law_id], "n": len(smg_fed_units[law_id]),
+     "meta": f"{len(units)} artículos" if len(units) > 2 else ("arts. " if len(units) == 2 else "art. ") + " y ".join(sorted(units, key=int))}
+    for law_id, units in ((law_id, smg_fed_units[law_id]) for law_id in SMG_LAW_NAMES)
+]
+assert [r["n"] for r in smg_fed_laws] == [16, 6, 4, 3, 2, 1, 1, 1, 1, 1, 1, 1, 1]
+assert [r["meta"] for r in smg_fed_laws[4:8]] == ["arts. 311 y 2192", "art. 123", "art. 564", "art. 32"]
+smg_state_active_laws = len({e["law_id"] for e in smg_entries if e["category"] == smg_active["key"] and e["level"] == "estatal"})
+
+# ---------------------------------------------------------------------------------------------
 # Corpus of Lean modules and edition notes
 # ---------------------------------------------------------------------------------------------
 
 STATUTORY_MODULES = [
     "Jornada2027", "IsrTarifas", "ImssNomina2026", "Resico", "AguinaldoPtu2026", "LiquidacionLft", "Art54Pluris", "CffArt81_82",
-    "PensionesLss2030",
+    "PensionesLss2030", "SalarioMinimoCascada",
 ]
 JURISPRUDENCE_MODULES = ["ErrorDeSaltoScjn", "JurisprudenciaLaboral"]
 LINTER_MODULES = ["BillLinter"]
 AUDIT_MODULES = ["CpeumAuditoria", "AmparoAuditoria", "CnppAuditoria"]
 PATCH_MODULES = ["ParchesVerificados"]
-# in the order MxLaw.lean imports them: the newest modules come last
+# in the order MxLaw.lean imports them: the newest modules come last (v13 adds SalarioMinimoCascada after Mutation)
 FORMAL_MODULES = (
-    STATUTORY_MODULES[:8] + JURISPRUDENCE_MODULES + LINTER_MODULES + AUDIT_MODULES[:1] + STATUTORY_MODULES[8:] + AUDIT_MODULES[1:]
-    + PATCH_MODULES
+    STATUTORY_MODULES[:8] + JURISPRUDENCE_MODULES + LINTER_MODULES + AUDIT_MODULES[:1] + STATUTORY_MODULES[8:9] + AUDIT_MODULES[1:]
+    + PATCH_MODULES + STATUTORY_MODULES[9:]
 )
 for module in FORMAL_MODULES:
     # prose in backticks may name the tactic or the placeholder; the proofs may not use either
     code = re.sub(r"`[^`\n]*`", "", (root / f"MxLaw/{module}.lean").read_text("utf8"))
     assert not re.search(r"\bsorry\b", code) and not re.search(r"\bnative_decide\b", code), module
 n_modules = len(list((root / "MxLaw").rglob("*.lean")))
-# one generated module per law, the shared Basic module, the nine statutory analyses, the two of
+# one generated module per law, the shared Basic module, the ten statutory analyses, the two of
 # jurisprudence, the bill linter, the audits of the Constitution, the Ley de Amparo and the CNPP, and
 # the verified patch proposals
-assert (len(STATUTORY_MODULES), len(JURISPRUDENCE_MODULES), len(LINTER_MODULES), len(AUDIT_MODULES), len(PATCH_MODULES)) == (9, 2, 1, 3, 1)
-assert len(FORMAL_MODULES) == len(set(FORMAL_MODULES)) == 16
-assert FORMAL_MODULES[-4:] == ["PensionesLss2030", "AmparoAuditoria", "CnppAuditoria", "ParchesVerificados"]
-# v12: MxLaw/Mutation.lean holds the negative tests of the checker; with Basic it makes 18 hand-written modules
+assert (len(STATUTORY_MODULES), len(JURISPRUDENCE_MODULES), len(LINTER_MODULES), len(AUDIT_MODULES), len(PATCH_MODULES)) == (10, 2, 1, 3, 1)
+assert len(FORMAL_MODULES) == len(set(FORMAL_MODULES)) == 17
+assert FORMAL_MODULES[-5:] == ["PensionesLss2030", "AmparoAuditoria", "CnppAuditoria", "ParchesVerificados", "SalarioMinimoCascada"]
+# v12: MxLaw/Mutation.lean holds the negative tests of the checker; with Basic and the seventeen analyses
+# it makes 19 hand-written modules, listed here in import order
 TEST_MODULES = ["Mutation"]
-HAND_MODULES = ["Basic"] + FORMAL_MODULES + TEST_MODULES
+HAND_MODULES = ["Basic"] + FORMAL_MODULES[:-1] + TEST_MODULES + FORMAL_MODULES[-1:]
 mutation_src = (root / "MxLaw/Mutation.lean").read_text("utf8")
 mutation_code = re.sub(r"`[^`\n]*`", "", mutation_src)
 assert not re.search(r"\bsorry\b", mutation_code) and not re.search(r"\bnative_decide\b", mutation_code)
 MUTATION_TESTS = re.findall(r"^theorem (mutation_\w+)", mutation_src, re.M)
 assert len(MUTATION_TESTS) == len(set(MUTATION_TESTS)) == 8 and "theorem baseline_is_clean" in mutation_src, MUTATION_TESTS
-assert n_modules == summary["laws"] + len(HAND_MODULES) == 776 and len(HAND_MODULES) == 18, n_modules
+assert n_modules == summary["laws"] + len(HAND_MODULES) == 777 and len(HAND_MODULES) == 19, n_modules
 imports = re.findall(r"^import MxLaw\.(\S+)$", (root / "MxLaw.lean").read_text("utf8"), re.M)
 assert imports[: len(HAND_MODULES)] == HAND_MODULES, imports[:20]
 assert len(imports) == n_modules and all(m.startswith("Gen.L_") for m in imports[len(HAND_MODULES):])
@@ -3303,6 +3493,7 @@ assert len(imports) == n_modules and all(m.startswith("Gen.L_") for m in imports
 audit_src = (root / "Audit.lean").read_text("utf8")
 assert re.findall(r"^import MxLaw\.(\S+)$", audit_src, re.M) == HAND_MODULES
 AUDIT_THEOREMS = len(re.findall(r"^#print axioms ", audit_src, re.M))
+assert AUDIT_THEOREMS == 77, AUDIT_THEOREMS
 assert AUDIT_THEOREMS >= len(HAND_MODULES) and all(f"#print axioms MxLaw.Mutation.{t}" in audit_src for t in MUTATION_TESTS)
 STANDARD_AXIOMS = ["propext", "Classical.choice", "Quot.sound"]
 audit_sh = (root / "tools/audit.sh").read_text("utf8")
@@ -3322,8 +3513,11 @@ assert UMA_SCAN_FEDERAL + UMA_SCAN_STATE == UMA_SCAN_LAWS and f"{summary['laws']
 # procedural code (reviews/zombie_organs_audit.json). Transitory decrees generally redirect these
 # mentions to successor bodies, so this counts un-updated text, not invalid provisions.
 organs_audit = json.loads((root / "reviews/zombie_organs_audit.json").read_text("utf8"))
-# like the level-0 audit, this scan ran on the earlier 587-law snapshot and is labelled as such
-assert organs_audit["base_commit"] == level0["base_commit"]
+# this scan was triaged on the earlier 587-law snapshot (its base commit predates the 758-law pin) and
+# is labelled as such on the page
+assert organs_audit["base_commit"] == "a0ff5837f796c6f241fb40e164b31f0f5b206db9" != level0["base_commit"]
+ORG_SCAN_LAWS = 587
+assert ORG_SCAN_LAWS < summary["laws"]
 organ_refs = organs_audit["live_references"]
 ORGAN_NAMES = {
     "pgr": ("PGR", "Procuraduría General de la República"),
@@ -4785,6 +4979,33 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
 .toc-special li a b { color: var(--muted); }
 .toc-special li a[aria-current] { border-left-color: var(--ochre); color: var(--ink); }
 .toc.in-dossier .toc-special { background: var(--paper); border-color: var(--dossier-rule); }
+/* salario mínimo: four shocks as before-and-after bars, then every mention as one split bar */
+.shock .rose { --pc: var(--rose-2); } .shock .ochre { --pc: var(--ochre-2); }
+.shock .blue { --pc: var(--blue-2); } .shock .sage { --pc: var(--sage-2); }
+.shock .proof-fig { flex: none; }
+.shock + .fig-note { margin: 18px auto 0; max-width: 700px; }
+.sm-key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 14px; }
+.sm-key span { display: inline-flex; align-items: center; gap: 7px; }
+.sm-key i { width: 16px; height: 8px; border-radius: 4px; background: var(--pc); }
+.sm-key i.to { opacity: .4; }
+.sm-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; align-items: baseline; }
+.sm-row + .sm-row { margin-top: 13px; }
+.sm-row > b { font-size: 13.5px; white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; }
+.sm-bar { grid-column: 1 / -1; position: relative; height: 12px; margin-top: 5px; border-radius: 6px; overflow: hidden; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.sm-bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--pc); }
+.sm-bar i.to { opacity: .4; }
+.sm-bar i.open { opacity: 1; background: repeating-linear-gradient(135deg, var(--pc) 0 2px, transparent 2px 6px); }
+.share { display: flex; gap: 2px; height: 46px; margin-top: 18px; border-radius: 8px; overflow: hidden; }
+.share span { display: grid; place-items: center; min-width: 0; font: 600 12.5px/1 var(--sans); color: var(--ink); font-variant-numeric: tabular-nums lining-nums; }
+.share .sage { background: var(--sage-2); } .share .ochre { background: var(--ochre-2); } .share .stone { background: var(--stone); }
+.share .blue { background: var(--blue-2); } .share .plain, .dab.plain { background: var(--line); box-shadow: inset 0 0 0 1px var(--line-2); }
+.share + .legend { margin-top: 14px; }
+.canvas + .ledger { margin-top: 8px; }
+.ledger tbody th .dab { margin-right: 10px; }
+.lawlist { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; margin: 12px 0 0; padding: 0; list-style: none; font: 400 14px/1.35 var(--sans); color: var(--ink); }
+.lawlist li { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.lawlist em { flex: none; font-style: normal; color: var(--muted); white-space: nowrap; }
+.lawlist + .fig-note { margin-top: 16px; }
 @media (min-width: 1180px) {
   :root { --rail: 220px; --bar: 0px; --vw: calc(100vw - 220px); --hero-text: 468px; }
   body { padding-left: var(--rail); }
@@ -4853,6 +5074,7 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
   .readout.tri .u { max-width: none; }
   .proofs { grid-template-columns: minmax(0, 1fr); }
   .bands { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lawlist { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
   .head.sub { margin-top: 56px; }
   .prop-key { grid-template-columns: minmax(0, 1fr); }
   .prop-dir { margin-top: 64px; }
@@ -4902,6 +5124,9 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
   .prop-group-head h3, .prop-dir h3 { font-size: 22px; }
   .lean-ok { margin-left: 0; }
   .readout.ba .v { font-size: 22px; }
+  .lawlist { grid-template-columns: minmax(0, 1fr); }
+  .share { height: 40px; }
+  .share span { font-size: 11.5px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -6621,6 +6846,170 @@ pen_section_html = (
     f"publicados para {pen_first}. No determinan la cuota de ninguna empresa ni la deducción de ninguna persona.</p>"
 )
 
+# Hallazgo 10
+def smc_pct(share):
+    return f"{share:.2f}".rstrip("0").rstrip(".")
+
+
+def smc_row(label, value, was=None, now=None, open_cap=False):
+    bar = ""
+    if now is not None:
+        bar = (
+            '<span class="sm-bar" aria-hidden="true">'
+            f'<i class="to{" open" if open_cap else ""}" style="width:{smc_pct(now)}%"></i><i style="width:{smc_pct(was)}%"></i></span>'
+        )
+    return f'<div class="sm-row"><span>{label}</span><b>{value}</b>{bar}</div>'
+
+
+def smc_card(tint, number, kind, where, headline, key, rows, note, body):
+    return (
+        f'<article class="proof {tint}"><p class="proof-k">{number} · {kind}<em>{where}</em></p><h4>{headline}</h4>'
+        f'<div class="proof-fig"><p class="sm-key"><span><i></i>{key[0]}</span><span><i class="to"></i>{key[1]}</span></p>'
+        + "".join(rows)
+        + (f'<p class="pf-note">{note}</p>' if note else "")
+        + f'</div><p class="proof-d">{body}</p></article>'
+    )
+
+
+smc_g, smc_z = smc_month["general"], smc_month["zlfn"]
+smc_ceav_scale = pz_z["cost1"][2030]
+smc_cap_scale = 25
+smc_ot_share = {k: v["taxable"] / v["pay1"] for k, v in smc_ot.items()}
+smc_cards = [
+    smc_card(
+        "rose", 1, "Cuota obrera del IMSS", "LSS, art. 36",
+        f"El trabajador recibe {money(imss_drop1)} menos al mes",
+        ("Salario mínimo exacto", "Un centavo más"),
+        [
+            smc_row("Cuota obrera al mes", f"{money(worker_imss(smg_monthly))} → {money(worker_imss(smg_step))}", 0, 100),
+            smc_row("Sueldo neto al mes", f"{money(real_net(smg_monthly))} → {money(real_net(smg_step))}"),
+            smc_row("Sueldo bruto que recupera ese neto", money(imss_be1)),
+        ],
+        "",
+        "Con el salario mínimo exacto, el patrón paga íntegra la cuota del trabajador. Con un centavo más, la cuota pasa al trabajador, "
+        f"y el neto no se recupera hasta ganar {money(imss_be1)} brutos: una zona muerta de {money(imss_dead1)}.",
+    ),
+    smc_card(
+        "ochre", 2, "Cuota patronal de retiro", "LSS, art. 168",
+        f"El patrón paga hasta {money(pz_z['jump'][2030])} más al mes en 2030",
+        ("Salario mínimo exacto", "Un centavo más al día"),
+        [
+            smc_row(f"{name}, 2030", f"{money(z['cost0'][2030])} → {money(z['cost1'][2030])}",
+                    100 * z["cost0"][2030] / smc_ceav_scale, 100 * z["cost1"][2030] / smc_ceav_scale)
+            for name, z in (("Zona general", pz_g), ("Frontera norte", pz_z))
+        ],
+        "",
+        f"El centavo saca al trabajador de la primera banda, la única que se mide en salarios mínimos, y lo deja en la banda {pz_g['land'] + 1} en la zona general "
+        f"y en la {pz_z['land'] + 1} en la frontera norte, porque las {len(pz_g['dead'])} y {len(pz_z['dead'])} bandas intermedias son inalcanzables. "
+        f"La cuota sube {money(pz_g['jump'][2030])} y {money(pz_z['jump'][2030])} al mes en 2030; en 2026, {money(pz_g['jump'][2026])} y {money(pz_z['jump'][2026])}.",
+    ),
+    smc_card(
+        "blue", 3, "ISR de las horas extra", "LISR, art. 93, fr. I",
+        "Las horas extra pasan de exentas a gravadas por mitad",
+        ("Parte gravada con el mínimo exacto: nada", "Parte gravada con un centavo más al día"),
+        [
+            smc_row(label, f"$0 → {money(smc_ot[k]['taxable'])}", 0, 100 * smc_ot_share[k])
+            for label, k in (
+                ("Zona general, 9 horas a la semana", ("general", 9)),
+                ("Zona general, 12 horas", ("general", 12)),
+                ("Frontera norte, 12 horas", ("zlfn", 12)),
+            )
+        ],
+        "Pesos gravados por semana; la barra completa es el pago semanal de horas extra.",
+        "Quien gana el salario mínimo no paga ISR por sus horas extra dentro del límite legal. Para los demás, la exención es de 50% y no puede pasar de "
+        f"cinco UMA a la semana ({money(smc_ot_cap)}). Con las 12 horas que la reforma laboral permitirá en 2030, ese tope alcanza al salario de la frontera norte: "
+        f"de {money(smc_ot['zlfn', 12]['pay1'])} quedan gravados {money(smc_ot['zlfn', 12]['taxable'])}, más de 55%.",
+    ),
+    smc_card(
+        "sage", 4, "Descuentos en nómina", "LFT, arts. 97 y 110",
+        "Los topes a los descuentos del salario se abren",
+        ("Tope con el salario mínimo", "Tope con cualquier otro salario"),
+        [
+            smc_row("Créditos FONACOT", "10% → 20%", 100 * 10 / smc_cap_scale, 100 * 20 / smc_cap_scale),
+            smc_row("Renta de la habitación", "10% → 15%", 100 * 10 / smc_cap_scale, 100 * 15 / smc_cap_scale),
+            smc_row("Crédito del INFONAVIT", "20% → sin tope", 100 * 20 / smc_cap_scale, 100, True),
+        ],
+        f"La barra completa equivale a {smc_cap_scale}% del salario.",
+        "El artículo 97 protege el salario mínimo y el 110 rige para todos los demás. El descuento máximo por créditos FONACOT pasa de "
+        f"{money(smc_fonacot(True, smc_g))} a {money(smc_fonacot(False, smc_g + 1))} al mes en la zona general, y el de un crédito del INFONAVIT "
+        "deja de tener un porcentaje máximo en la ley: basta la aceptación libre del trabajador.",
+    ),
+]
+assert [money(v) for v in (imss_drop1, imss_dead1, real_net(smg_monthly), real_net(smg_step), pz_g["jump"][2030], pz_z["jump"][2030])] == [
+    "$235.52", "$271.87", "$9,317.55", "$9,082.03", "$570.46", "$961.36"]
+assert [money(smc_ot[k]["taxable"]) for k in (("general", 9), ("general", 12), ("zlfn", 12))] == ["$354.43", "$472.58", "$736.09"]
+assert (money(smc_ot_cap), money(smc_fonacot(True, smc_g)), money(smc_fonacot(False, smc_g + 1))) == ("$586.55", "$945.12", "$1,890.24")
+assert (len(pz_g["dead"]), len(pz_z["dead"])) == (3, 5)
+smg_share_html = (
+    f'<div class="share" role="img" aria-label="{esc("; ".join(f"{r["name"]}: {r["n"]} artículos, {r["pct"]}%" for r in smg_rows))}.">'
+    + "".join(f'<span class="{r["tint"]}" style="flex:{r["n"]} 1 0">{r["n"]}</span>' for r in smg_rows)
+    + "</div>"
+    '<p class="legend">'
+    + "".join(f'<span><i class="dab {r["tint"]}"></i>{esc(r["name"])} · {r["pct"]}%</span>' for r in smg_rows)
+    + "</p>"
+)
+smg_table_html = (
+    '<div class="ledger"><table><thead><tr><th scope="col">Qué hace hoy la mención</th><th scope="col" class="opt">Qué contiene</th>'
+    '<th scope="col" class="num opt">Federales</th><th scope="col" class="num opt">Estatales</th>'
+    '<th scope="col" class="num">Artículos</th><th scope="col" class="num">Parte</th></tr></thead><tbody>'
+    + "".join(
+        f'<tr><th scope="row"><i class="dab {r["tint"]}"></i>{esc(r["name"])}</th><td class="opt">{esc(r["what"])}</td>'
+        f'<td class="num opt">{r["federal"]}</td><td class="num opt">{r["state"]}</td>'
+        f'<td class="num"><b>{r["n"]}</b></td><td class="num">{r["pct"]}%</td></tr>'
+        for r in smg_rows
+    )
+    + "</tbody></table></div>"
+)
+smg_lawlist_html = '<ul class="lawlist">' + "".join(f'<li><span>{esc(r["name"])}</span><em>{esc(r["meta"])}</em></li>' for r in smg_fed_laws) + "</ul>"
+smc_section_html = (
+    '<div class="head">'
+    '<p class="kicker">Hallazgo 10: Cascada del salario mínimo</p>'
+    "<h2>Un centavo arriba del salario mínimo activa cuatro reglas a la vez</h2>"
+    '<p class="stand">La Ley del Seguro Social, la del ISR y la Federal del Trabajo tratan distinto a quien gana exactamente el salario mínimo y a quien gana un centavo más. '
+    f"Con las cifras de 2026, el salario mínimo es de {money(smc_g)} al mes en la zona general y de {money(smc_z)} en la frontera norte. "
+    f"Lean calcula al centavo qué cambia al pasar a {money(smc_g + 1)} y a {money(smc_z + 1)}: la cuota obrera del IMSS, la cuota patronal de retiro, "
+    "el ISR de las horas extra y los topes a los descuentos en nómina.</p>"
+    "</div>"
+    f'<div class="proofs shock">{"".join(smc_cards)}</div>'
+    '<p class="fig-note">Cuotas y sueldos por 30 días con las cifras de 2026; las horas extra, por semana y pagadas al doble. '
+    "Las tasas patronales de 2030 son las del calendario del artículo 168, aplicadas a los salarios y la UMA de 2026.</p>"
+    '<div class="takeaways">'
+    "<div>"
+    "<h3>En la previsión social, el Congreso sí puso un piso</h3>"
+    "<p>Para los vales de despensa y otras prestaciones de previsión social, el penúltimo párrafo del artículo 93 de la Ley del ISR incluye una cláusula que impide el salto: "
+    "Lean demuestra, para cualquier salario, que ganar más nunca reduce la suma de salario y prestación exenta. El límite, en cambio, se encogió: "
+    f"siete UMA anuales son {money(smc_cap7['uma'])}, {money(smc_cap7['general'] - smc_cap7['uma'])} menos (más de 62%) que siete salarios mínimos generales al año, "
+    f"y {money(smc_cap7['zlfn'] - smc_cap7['uma'])} menos que siete de la frontera norte.</p>"
+    "</div>"
+    "<div>"
+    "<h3>La indemnización por muerte en el trabajo depende de la zona</h3>"
+    "<p>Los artículos 486, 495 y 502 de la Ley Federal del Trabajo topan el salario base en el doble del salario mínimo de la zona. "
+    f"La indemnización máxima por muerte, de 5,000 días, es de {money(smc_death['general'])} en la zona general y de {money(smc_death['zlfn'])} en la frontera norte: "
+    f"{money(smc_death['zlfn'] - smc_death['general'])} de diferencia. La de incapacidad permanente total, de 1,095 días, difiere en "
+    f"{money(smc_disability['zlfn'] - smc_disability['general'])}.</p>"
+    "</div>"
+    "</div>"
+    '<div class="head sub">'
+    f"<h4>{SMG_ARTICLES} artículos vigentes de {SMG_LAWS} leyes todavía nombran al salario mínimo</h4>"
+    f"<p>Solo {smg_active['n']} ({smg_active['pct']}%) siguen de verdad al salario que fija la CONASAMI: {smg_active['federal']} federales, en {len(smg_fed_laws)} leyes, "
+    f"y {smg_active['state']} estatales, en {smg_state_active_laws}. El resto son topes que hoy se disputan con la UMA, multas que la UMA ya sustituyó, umbrales procesales y menciones institucionales.</p>"
+    "</div>"
+    '<div class="canvas" data-seed="61">'
+    '<svg class="paper" aria-hidden="true"></svg>'
+    f'<p class="fig-title">Los {SMG_ARTICLES} artículos, según lo que hoy hace su mención al salario mínimo</p>'
+    + smg_share_html
+    + "</div>"
+    + smg_table_html
+    + f'<p class="fig-title sub">Las {len(smg_fed_laws)} leyes federales con artículos que sí siguen al salario mínimo ({smg_active["federal"]} artículos)</p>'
+    + smg_lawlist_html
+    + f'<p class="aside"><strong>Hasta dónde llega la prueba.</strong> Los {len(SMC_THEOREMS)} teoremas de '
+    f'<a href="{REPO_URL}/blob/main/MxLaw/SalarioMinimoCascada.lean">MxLaw/SalarioMinimoCascada.lean</a>, {SMC_AUDITED} de ellos listados en <i>Audit.lean</i>, '
+    "son aritmética sobre las reglas transcritas y las cifras publicadas para 2026: no determinan el sueldo, la cuota ni el impuesto de ninguna persona. "
+    f"La clasificación de los {SMG_ARTICLES} artículos (<a href=\"{REPO_URL}/blob/main/reviews/salario_minimo_260_leyes.json\">reviews/salario_minimo_260_leyes.json</a>) "
+    f"es una lectura automatizada de menciones textuales, {smg_confidence['high']} con confianza alta y {smg_confidence['medium']} con confianza media; "
+    "no decide qué unidad debe aplicarse en ningún caso.</p>"
+)
+
 # Apartado especial, bloque F
 amparo_filters = [("all", "Todos", AMPARO_FINDINGS)] + [
     (AMPARO_GROUPS[g][0], AMPARO_GROUPS[g][2], amparo_group_counts[g]) for g in AMPARO_GROUPS
@@ -7046,6 +7435,7 @@ TOC_LAW = [
     ("art54", "7", "Artículo 54"),
     ("cff", "8", "Código Fiscal"),
     ("pensiones", "9", "Pensiones y deducciones"),
+    ("salario-minimo", "10", "Salario mínimo"),
 ]
 TOC_SPECIAL = [
     ("frontera-salto", "A", "Error de salto"),
@@ -7057,10 +7447,10 @@ TOC_SPECIAL = [
     ("frontera-cnpp", "G", f"CNPP ({CNPP_ARTICLES})"),
 ]
 TOC_PROPOSALS = [("propuestas", "P", f"Propuestas de ley ({PR_TOTAL})")]
-assert len(TOC_LAW) - 1 == len(STATUTORY_MODULES) == 9 and len(TOC_SPECIAL) == 7
-# every entry the scroll-spy follows: the ten of the law, the dossier label, its seven blocks and the
-# proposals section that closes the page
-assert len(TOC_LAW) + 1 + len(TOC_SPECIAL) + len(TOC_PROPOSALS) == 19
+assert len(TOC_LAW) - 1 == len(STATUTORY_MODULES) == 10 and len(TOC_SPECIAL) == 7
+# every entry the scroll-spy follows: the start of the page, the ten findings, the dossier label, its
+# seven blocks and the proposals section that closes the page (19 without the start)
+assert len(TOC_LAW) + 1 + len(TOC_SPECIAL) + len(TOC_PROPOSALS) == 20
 
 
 def toc_items(entries):
@@ -7107,7 +7497,7 @@ PAGE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Derecho mexicano en Lean: hallazgos y pruebas formales</title>
-<meta name="description" content="__LAWS__ leyes, constituciones y códigos mexicanos verificados (__LAWS_FEDERAL__ federales y __LAWS_STATE__ estatales), con __REFS_INTRA__ remisiones internas y __REFS_CROSS__ entre leyes comprobadas en Lean 4; __DEFECTS__ errores confirmados en el texto vigente y __N_FORMAL__ análisis formales en Lean 4: jornada laboral 2027, ISR e IMSS 2026, RESICO, aguinaldo y PTU, liquidación laboral, artículo 54 constitucional, Código Fiscal y cuotas de pensiones del IMSS, más un apartado especial sobre jurisprudencia de la Suprema Corte, el origen oficial de los textos, un linter que simula iniciativas antes de que se voten y auditorías completas de los __CP_ARTICLES__ artículos de la Constitución, los __AM_ARTICLES__ de la Ley de Amparo y los __CN_ARTICLES__ del Código Nacional de Procedimientos Penales. Cierra con __PR_TOTAL__ propuestas de reforma agrupadas por ley.">
+<meta name="description" content="__LAWS__ leyes, constituciones y códigos mexicanos verificados (__LAWS_FEDERAL__ federales y __LAWS_STATE__ estatales), con __REFS_INTRA__ remisiones internas y __REFS_CROSS__ entre leyes comprobadas en Lean 4; __DEFECTS__ errores confirmados en el texto vigente y __N_FORMAL__ análisis formales en Lean 4: jornada laboral 2027, ISR e IMSS 2026, RESICO, aguinaldo y PTU, liquidación laboral, artículo 54 constitucional, Código Fiscal, cuotas de pensiones del IMSS y cascada del salario mínimo, más un apartado especial sobre jurisprudencia de la Suprema Corte, el origen oficial de los textos, un linter que simula iniciativas antes de que se voten y auditorías completas de los __CP_ARTICLES__ artículos de la Constitución, los __AM_ARTICLES__ de la Ley de Amparo y los __CN_ARTICLES__ del Código Nacional de Procedimientos Penales. Cierra con __PR_TOTAL__ propuestas de reforma agrupadas por ley.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet">
@@ -7144,7 +7534,7 @@ __TOC__
     <div class="hero-text">
       <h1>Verificamos __LAWS__ leyes mexicanas. Esto fue lo que encontramos.</h1>
       <p>Cotejamos el texto vigente de __LAWS__ leyes, reglamentos, constituciones y códigos —__LAWS_FEDERAL__ federales y __LAWS_STATE__ de los __N_STATES__ estados— con las normas a las que remiten. Verificamos __REFS_TOTAL__ remisiones (__REFS_INTRA__ dentro de la misma ley y __REFS_CROSS__ entre leyes distintas) sobre __HIER__ artículos ubicados en su libro, título, capítulo y sección. Confirmamos __DEFECTS__ defectos activos: remisiones a artículos y fracciones derogados o que nunca existieron, una en la Constitución federal y otra, idéntica, en la de Guanajuato.</p>
-      <p>Además, formalizamos en Lean 4 —un verificador de demostraciones matemáticas— la reforma laboral que arranca en 2027, el ISR y las cuotas del IMSS de 2026, el régimen RESICO, el aguinaldo y el reparto de utilidades, la liquidación laboral, el tope de sobrerrepresentación del artículo 54 constitucional, las multas del Código Fiscal y las cuotas patronales de pensiones del IMSS. Las pruebas señalan dónde el texto admite dos lecturas incompatibles, dónde un centavo más de sueldo o un día más de antigüedad cambia todo el resultado y dónde se sanciona una falta que dejó de existir. Un apartado especial va más allá del texto: lo cruza con jurisprudencia obligatoria de la Suprema Corte, audita su origen en el Diario Oficial, simula una iniciativa antes de que se vote y lee completos los __CP_ARTICLES__ artículos de la Constitución, los __AM_ARTICLES__ de la Ley de Amparo y los __CN_ARTICLES__ del Código Nacional de Procedimientos Penales.</p>
+      <p>Además, formalizamos en Lean 4 —un verificador de demostraciones matemáticas— la reforma laboral que arranca en 2027, el ISR y las cuotas del IMSS de 2026, el régimen RESICO, el aguinaldo y el reparto de utilidades, la liquidación laboral, el tope de sobrerrepresentación del artículo 54 constitucional, las multas del Código Fiscal, las cuotas patronales de pensiones del IMSS y las reglas que cambian un centavo arriba del salario mínimo. Las pruebas señalan dónde el texto admite dos lecturas incompatibles, dónde un centavo más de sueldo o un día más de antigüedad cambia todo el resultado y dónde se sanciona una falta que dejó de existir. Un apartado especial va más allá del texto: lo cruza con jurisprudencia obligatoria de la Suprema Corte, audita su origen en el Diario Oficial, simula una iniciativa antes de que se vote y lee completos los __CP_ARTICLES__ artículos de la Constitución, los __AM_ARTICLES__ de la Ley de Amparo y los __CN_ARTICLES__ del Código Nacional de Procedimientos Penales.</p>
       <div class="pills">
         <a class="pill" href="#hallazgos">Ver los hallazgos ↓</a>
         <a class="pill" href="#jornada">Explorar Jornada 2027</a>
@@ -7189,7 +7579,7 @@ __TOC__
         <svg class="paper" aria-hidden="true"></svg>
         <p class="fig-title">Menciones en artículos vigentes, por órgano extinto o código abrogado</p>
         <figure id="org-chart" class="plot"><svg role="img" aria-label="__ORG_ARIA__"></svg></figure>
-        <p class="fig-note">De __ORG_TRIAGED__ menciones revisadas se excluyeron __ORG_ABROGATED__ que están en leyes ya abrogadas y __ORG_HISTORICAL__ en artículos transitorios o de contexto histórico. El barrido se hizo sobre la captura anterior de __L0_LAWS__ leyes.</p>
+        <p class="fig-note">De __ORG_TRIAGED__ menciones revisadas se excluyeron __ORG_ABROGATED__ que están en leyes ya abrogadas y __ORG_HISTORICAL__ en artículos transitorios o de contexto histórico. El barrido se hizo sobre la captura anterior de __ORG_SCAN_LAWS__ leyes.</p>
       </div>
       <div class="minis">__ORG_CARDS__</div>
       <p class="aside">Los artículos transitorios de los decretos de extinción ordenan, por lo general, que estas menciones se entiendan hechas a los órganos sucesores: el conteo mide texto sin actualizar en artículos vigentes, no la invalidez de esas normas ni la falta de atribuciones de ninguna autoridad.</p>
@@ -7532,13 +7922,17 @@ __TOC__
     __PENSIONES__
   </section>
 
+  <section class="finding shell" id="salario-minimo">
+    __SALARIO_MINIMO__
+  </section>
+
   <section class="frontera" id="frontera" aria-labelledby="frontera-title">
     <div class="shell">
       <div class="dossier-head">
         <div>
           <p class="badge">Apartado especial · Más allá del texto de la ley</p>
           <h2 id="frontera-title">Frontera judicial y origen oficial</h2>
-          <p class="dossier-intro">Los nueve hallazgos anteriores revisan lo que dice el texto de las leyes. Este apartado va un paso distinto: cruza esas fórmulas con criterios obligatorios de la Suprema Corte —donde termina la aritmética y empieza el criterio judicial— y audita el origen oficial de los textos frente al Diario Oficial de la Federación. Sigue con un linter que simula una iniciativa antes de que se vote y cierra con tres lecturas completas: los __CP_ARTICLES__ artículos de la Constitución, los __AM_ARTICLES__ de la Ley de Amparo y los __CN_ARTICLES__ del Código Nacional de Procedimientos Penales.</p>
+          <p class="dossier-intro">Los diez hallazgos anteriores revisan lo que dice el texto de las leyes. Este apartado va un paso distinto: cruza esas fórmulas con criterios obligatorios de la Suprema Corte —donde termina la aritmética y empieza el criterio judicial— y audita el origen oficial de los textos frente al Diario Oficial de la Federación. Sigue con un linter que simula una iniciativa antes de que se vote y cierra con tres lecturas completas: los __CP_ARTICLES__ artículos de la Constitución, los __AM_ARTICLES__ de la Ley de Amparo y los __CN_ARTICLES__ del Código Nacional de Procedimientos Penales.</p>
         </div>
         <nav class="strata" aria-label="Contenido del apartado especial">
           <div class="stratum top">
@@ -7553,7 +7947,7 @@ __TOC__
           </div>
           <div class="stratum mid">
             <p class="s-k">Texto de la ley</p>
-            <p class="s-t">Lo que revisan los <a href="#hallazgos">hallazgos 1 a 9</a></p>
+            <p class="s-t">Lo que revisan los <a href="#hallazgos">hallazgos 1 a 10</a></p>
           </div>
           <div class="stratum">
             <p class="s-k">Origen oficial</p>
@@ -7645,7 +8039,7 @@ __TOC__
         <div class="head">
           <p class="bloque-tag"><b>C</b>Origen oficial · Antes del análisis</p>
           <h3>Origen oficial (Nivel 0): el DOF frente al texto consolidado</h3>
-          <p class="stand">Todo análisis supone que el texto revisado es el que se publicó. Para comprobarlo, cotejamos dos decretos del Diario Oficial de la Federación (DOF), del __L0_DATES__, contra el texto consolidado de la Suprema Corte, y contamos las marcas editoriales en las __L0_LAWS__ leyes de la captura anterior del corpus, antes de ampliarlo a __LAWS__.</p>
+          <p class="stand">Todo análisis supone que el texto revisado es el que se publicó. Para comprobarlo, cotejamos dos decretos del Diario Oficial de la Federación (DOF), del __L0_DATES__, contra el texto consolidado de la Suprema Corte, y contamos las marcas editoriales en las __L0_LAWS__ leyes del corpus.</p>
         </div>
         <div class="strip trio">
           <div><p class="n">__L0_MATCH__</p><p class="l">cláusulas de los decretos del DOF coinciden palabra por palabra con el texto consolidado de la Suprema Corte, igual que __L0_TRANS__ transitorios</p></div>
@@ -7653,7 +8047,7 @@ __TOC__
           <div><p class="n">__L0_NDE__</p><p class="l">artículos llevan notas editoriales «N. DE E.» de la Suprema Corte, en __L0_NDE_LAWS__ leyes</p></div>
         </div>
         <div class="cards">__L0_CARDS__</div>
-        <p class="aside">Este cotejo se hizo sobre la captura de __L0_LAWS__ leyes. De esas ediciones, __L0_RECENT__ son de 2025–2026 y __L0_OLD__ son anteriores a 2020; la más antigua, de __L0_OLDEST_YEAR__, es la __L0_OLDEST_TITLE__. Los decretos cotejados son las notas __L0_CODES__ del DOF. Una marca «(SIC)» o una nota «N. DE E.» no invalida ninguna norma: indica que el texto consolidado reproduce la publicación oficial tal como salió.</p>
+        <p class="aside">De las __L0_LAWS__ ediciones del corpus, __L0_RECENT__ son de 2025–2026 y __L0_OLD__ son anteriores a 2020; la más antigua, del __L0_OLDEST_DATE__, es la __L0_OLDEST_TITLE__. Los decretos cotejados son las notas __L0_CODES__ del DOF. Una marca «(SIC)» o una nota «N. DE E.» no invalida ninguna norma: indica que el texto consolidado reproduce la publicación oficial tal como salió.</p>
       </article>
 
       <article class="bloque" id="frontera-linter">
@@ -7774,6 +8168,8 @@ tokens = {
     "__DUP_ARTIFACTS__": str(DUP_ARTIFACTS),
     "__EPI_ROWS__": epi_html,
     "__L0_LAWS__": str(L0_LAWS),
+    "__ORG_SCAN_LAWS__": str(ORG_SCAN_LAWS),
+    "__SALARIO_MINIMO__": smc_section_html,
     "__UMA_FEDERAL__": str(UMA_SCAN_FEDERAL),
     "__UMA_STATE__": str(UMA_SCAN_STATE),
     "__DEFECTS__": str(confirmed_total),
@@ -7826,12 +8222,12 @@ tokens = {
     "__L0_TRANS__": f"{l0_dof['transitional_articles_exact_match']} de {l0_dof['transitional_articles_checked']}",
     "__L0_SIC__": f"{L0_SIC:,}",
     "__L0_SIC_LAWS__": str(L0_SIC_LAWS),
-    "__L0_SIC_PCT__": str(L0_SIC_PCT),
+    "__L0_SIC_PCT__": L0_SIC_PCT,
     "__L0_NDE__": f"{L0_NDE:,}",
     "__L0_NDE_LAWS__": str(L0_NDE_LAWS),
     "__L0_RECENT__": str(L0_RECENT),
     "__L0_OLD__": str(L0_OLD),
-    "__L0_OLDEST_YEAR__": str(L0_OLDEST_YEAR),
+    "__L0_OLDEST_DATE__": spanish_date(L0_OLDEST_ISO),
     "__L0_OLDEST_TITLE__": esc(L0_OLDEST_TITLE),
     "__L0_CODES__": L0_CODES,
     "__L0_CARDS__": level0_cards_html,
