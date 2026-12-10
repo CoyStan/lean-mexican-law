@@ -16,6 +16,7 @@ import MxLaw.AmparoAuditoria
 import MxLaw.CnppAuditoria
 import MxLaw.ParchesVerificados
 import MxLaw.Mutation
+import MxLaw.SalarioMinimoCascada
 
 /-!
 # Audit.lean — Automated Axiom Audit for All Formal Lean 4 Proof Modules
@@ -115,3 +116,13 @@ three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) appears.
 #print axioms MxLaw.ParchesVerificados.lss_art36_phaseout_eliminates_cliff
 #print axioms MxLaw.ParchesVerificados.resico_marginal_eliminates_all_cliffs
 #print axioms MxLaw.ParchesVerificados.cpeum_art100_tdj_recusal_fix_iff
+
+-- 5. Minimum-wage quadruple shock & 2026–2030 cascade
+#print axioms MxLaw.SalarioMinimoCascada.overtime_above_smg_always_taxable
+#print axioms MxLaw.SalarioMinimoCascada.overtime_cliff_general_9h_and_12h
+#print axioms MxLaw.SalarioMinimoCascada.overtime_cliff_zlfn_hits_5uma_cap_in_2030
+#print axioms MxLaw.SalarioMinimoCascada.fonacot_cap_doubles_above_smg
+#print axioms MxLaw.SalarioMinimoCascada.prevision_social_floor_prevents_cliff
+#print axioms MxLaw.SalarioMinimoCascada.prevision_social_uma_erosion_2026
+#print axioms MxLaw.SalarioMinimoCascada.workplace_death_indemnity_2026_general_vs_zlfn
+#print axioms MxLaw.SalarioMinimoCascada.smg_plus_one_cent_quadruple_shock_2026

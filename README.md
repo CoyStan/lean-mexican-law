@@ -6,7 +6,7 @@
 >
 > **Work in progress:** Corrections, issues, and PRs are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) and our public [CORRECTIONS.md](CORRECTIONS.md) log.
 
-Machine-checked **structural compilation of 758 Mexican federal and state statutes** paired with **18 formal Lean 4 proof modules** (core Lean 4.36.0 only — no Mathlib, zero `sorry`, zero `native_decide`, standard axioms only, checked automatically via [Audit.lean](Audit.lean) and [tools/audit.sh](tools/audit.sh)).
+Machine-checked **structural compilation of 758 Mexican federal and state statutes** paired with **19 formal Lean 4 proof modules** (core Lean 4.36.0 only — no Mathlib, zero `sorry`, zero `native_decide`, standard axioms only, checked automatically via [Audit.lean](Audit.lean) and [tools/audit.sh](tools/audit.sh)).
 
 ---
 
@@ -18,8 +18,8 @@ Machine-checked **structural compilation of 758 Mexican federal and state statut
 | **Structural units & AST** | **247,266** articles (`246,026` with `Libro/Título/Capítulo/Sección` AST paths), **37,389** transitorios, **259,348** fracciones, **44,972** incisos | [data/units.csv](data/units.csv) |
 | **Kernel-verified citations** | **64,410** (**49,518** intra-law + **14,892** cross-law) + **12,032** fracción checks (`41` Apartado-qualified units) | [data/references.csv](data/references.csv) |
 | **Confirmed live citation defects** | **224** across **101 families** (`222` verified citations + `2` CFF Art. 82 orphan sanctions; **0 unverified cross-law rows**) | [faults/confirmed_defects.csv](faults/confirmed_defects.csv) |
-| **Other structural audits** | **36** confirmed gazette duplicate article keys · **550** un-deindexed UMA articles (`158` laws) · **520** active articles citing `16` abrogated federal laws · **162** live abolished-organ refs (`79` laws) | [reviews/](reviews/) |
-| **Formal proof modules** | **18** modules (`MxLaw.Basic`, `16` statutory/jurisprudence/linter/audit/patch modules, `MxLaw.Mutation`) + **758** per-law modules (**776 total**) | [MxLaw/](MxLaw/) |
+| **Other structural audits** | **36** confirmed gazette duplicate article keys · **938** active *salario mínimo* articles classified across `260` laws (`108` genuinely moving with CONASAMI, `99` SMG/UMA tax & social caps, `475` obsolete fines) · **520** active articles citing `16` abrogated federal laws · **162** live abolished-organ refs (`79` laws) | [reviews/](reviews/) |
+| **Formal proof modules** | **19** modules (`MxLaw.Basic`, `17` statutory/jurisprudence/linter/audit/patch modules, `MxLaw.Mutation`) + **758** per-law modules (**777 total**) | [MxLaw/](MxLaw/) |
 
 ---
 
@@ -39,12 +39,13 @@ Machine-checked **structural compilation of 758 Mexican federal and state statut
 
 ---
 
-## Formal Lean 4 Modules (18)
+## Formal Lean 4 Modules (19)
 
 | Module | Topic | Key Machine-Checked Result |
 | --- | --- | --- |
 | [Basic.lean](MxLaw/Basic.lean) | Core Level-1 AST & verifier | Single-pass `O(N+M)` `scanRefs`, `ByteTrie` `scanDups`, 6 soundness/completeness meta-theorems. |
 | [Mutation.lean](MxLaw/Mutation.lean) | Negative / mutation tests | Proves `scanRefs`, `scanDups`, Apartado checks, and `BillLinter` catch 8 injected failure modes. |
+| [SalarioMinimoCascada.lean](MxLaw/SalarioMinimoCascada.lean) | Minimum-wage quadruple shock | Proves `SMG + $0.01` simultaneously triggers 4 shocks (LSS 36, LSS 168, LISR 93-I overtime, LFT 97/110 FONACOT/INFONAVIT) + LISR 93 anti-cliff guard & LFT 486/502 death indemnity gap (`$1.26M`). |
 | [Jornada2027.lean](MxLaw/Jornada2027.lean) | 2026–2030 LFT workweek | Hours conservation, 2027–2029 Art. 68 divergence witnesses, universal 2030 convergence. |
 | [IsrTarifas.lean](MxLaw/IsrTarifas.lean) | RMF 2026 ISR + Subsidio | Bracket partition, `-$535.64` cliff, `$601.03` dead zone, unique `-$0.01` rounding cliff at `$141,880.67`. |
 | [ImssNomina2026.lean](MxLaw/ImssNomina2026.lean) | Real net pay (ISR + IMSS) | Dual cliffs (`-$235.52` at SMG + `-$535.64` at Subsidio), `$621.34` combined dead zone, 25-UMA cap. |
@@ -84,12 +85,13 @@ Lean proves *exactly* what is written in each theorem, nothing more:
 Requires [elan](https://github.com/leanprover/elan) (pins `leanprover/lean4:v4.36.0`) and Python 3.11+ (stdlib only, no pip installs, no Mathlib).
 
 ```bash
-# 1. Build core + all 18 formal proof modules (~10 s)
+# 1. Build core + all 19 formal proof modules (~10 s)
 lake build MxLaw.Basic MxLaw.Jornada2027 MxLaw.IsrTarifas MxLaw.ImssNomina2026 \
   MxLaw.Resico MxLaw.AguinaldoPtu2026 MxLaw.LiquidacionLft MxLaw.Art54Pluris \
   MxLaw.CffArt81_82 MxLaw.ErrorDeSaltoScjn MxLaw.JurisprudenciaLaboral \
   MxLaw.BillLinter MxLaw.CpeumAuditoria MxLaw.PensionesLss2030 \
-  MxLaw.AmparoAuditoria MxLaw.CnppAuditoria MxLaw.ParchesVerificados MxLaw.Mutation
+  MxLaw.AmparoAuditoria MxLaw.CnppAuditoria MxLaw.ParchesVerificados \
+  MxLaw.Mutation MxLaw.SalarioMinimoCascada
 
 # 2. Run the automated axiom & trust-minimization audit (#print axioms)
 bash tools/audit.sh

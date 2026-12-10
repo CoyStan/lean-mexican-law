@@ -48,7 +48,8 @@ jobs:
             MxLaw.AmparoAuditoria \
             MxLaw.CnppAuditoria \
             MxLaw.ParchesVerificados \
-            MxLaw.Mutation
+            MxLaw.Mutation \
+            MxLaw.SalarioMinimoCascada
 
       - name: Run axiom and trust-minimization audit (Audit.lean)
         run: bash tools/audit.sh
