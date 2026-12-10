@@ -331,7 +331,11 @@
       "option_b_es": "Absorber el subsidio ajustando la tasa del primer tramo del art. 96, heredando la inmunidad matemática al error de salto de las tarifas marginales.",
       "lean_ref": "MxLaw.ParchesVerificados.subsidio_phaseout_eliminates_cliff",
       "law_group": "lisr",
-      "law_group_label": "ISR y Subsidio"
+      "law_group_label": "ISR y Subsidio",
+      "texto_vigente_ref": "Decreto Subsidio para el Empleo (DOF 31 dic. 2025), art. 2o",
+      "texto_vigente": "Se otorga el subsidio para el empleo mensual a los trabajadores cuyos ingresos mensuales no excedan de $11,492.66, por un monto equivalente al 15.02% del valor mensual de la UMA ($535.65); a partir de $11,492.67 el subsidio es de $0.00.",
+      "redaccion_opcion_a": "Los trabajadores con ingresos mensuales de hasta $11,492.66 recibirán un subsidio mensual equivalente al 15.02% de la UMA mensual ($535.65). Cuando los ingresos excedan de $11,492.66 y no rebasen de $12,992.66, el subsidio se reducirá de forma lineal y proporcional sobre el excedente hasta llegar a cero en $12,992.66.",
+      "redaccion_opcion_b": "Se incorpora el beneficio del subsidio directamente en la tarifa marginal del artículo 96 de la Ley del ISR, ajustando la tasa del primer tramo salarial y suprimiendo el monto fijo con corte abrupto."
     },
     {
       "id": "alt_resico_marginal",
@@ -344,7 +348,11 @@
       "option_b_es": "Mantener una recaudación similar en el tramo alto añadiendo cuota fija por tramo, preservando continuidad estricta en cada frontera.",
       "lean_ref": "MxLaw.ParchesVerificados.resico_marginal_eliminates_all_cliffs",
       "law_group": "lisr",
-      "law_group_label": "ISR y Subsidio"
+      "law_group_label": "ISR y Subsidio",
+      "texto_vigente_ref": "LISR, art. 113-F párr. 1",
+      "texto_vigente": "considerando el total de los ingresos que perciban por las actividades a que se refiere el primer párrafo del artículo 113-E de esta Ley en el ejercicio y estén amparados por los comprobantes fiscales digitales por Internet efectivamente cobrados, sin incluir el impuesto al valor agregado, y sin aplicar deducción alguna, conforme a la siguiente tabla:",
+      "redaccion_opcion_a": "considerando los ingresos efectivamente cobrados en el ejercicio sin incluir el IVA ni deducción alguna; la tasa aplicable de cada renglón de la tabla se aplicará únicamente al excedente del límite inferior del tramo correspondiente, sumando el impuesto causado en los tramos previos:",
+      "redaccion_opcion_b": "considerando los ingresos efectivamente cobrados en el ejercicio sin incluir el IVA ni deducción alguna; al excedente del límite inferior de cada tramo se aplicará la tasa marginal correspondiente y al resultado se sumará la cuota fija fijada en la tabla anual:"
     },
     {
       "id": "alt_pensiones_lss168",
@@ -357,7 +365,11 @@
       "option_b_es": "Aplicar cada incremento de tasa solo al excedente del SBC sobre el umbral anterior, eliminando el salto brusco al rebasar el mínimo y las 4 UMAs.",
       "lean_ref": "MxLaw.ParchesVerificados.lss168_reanchored_bands_all_reachable",
       "law_group": "lss",
-      "law_group_label": "Seguridad social (LSS e ISSSTE)"
+      "law_group_label": "Seguridad social (LSS e ISSSTE)",
+      "texto_vigente_ref": "LSS, art. 168 fr. II inc. a)",
+      "texto_vigente": "Salario base de cotización del trabajador Cuota Patronal\n1.01 SM a 1.50 UMA** 4.202%",
+      "redaccion_opcion_a": "Salario base de cotización del trabajador (en múltiplos del salario mínimo general o de la zona correspondiente) / Cuota Patronal: 1.00 SM → 3.150%; de 1.01 a 1.50 SM → 4.202%; de 1.51 a 2.00 SM → 6.552%; … más de 4.00 SM → 11.875%.",
+      "redaccion_opcion_b": "La cuota patronal de cesantía en edad avanzada y vejez se calculará de manera marginal: sobre el tramo equivalente a un salario mínimo se aplicará 3.150%, y cada porcentaje superior se aplicará exclusivamente al excedente del salario base de cotización que quede dentro de cada banda."
     },
     {
       "id": "alt_antinomias_procesales",
@@ -370,7 +382,11 @@
       "option_b_es": "Insertar «salvo lo previsto en el artículo 87» en el art. 82 CNPP y delimitar supuestos distintos entre los arts. 126 y 127 de la Ley de Amparo.",
       "lean_ref": "MxLaw.ParchesVerificados.cnpp_art476_single_window_nonempty",
       "law_group": "cnpp",
-      "law_group_label": "CNPP"
+      "law_group_label": "CNPP",
+      "texto_vigente_ref": "CNPP, art. 476 párrs. 1 y 2",
+      "texto_vigente": "citará a audiencia de alegatos para la celebración de la audiencia para que las partes expongan oralmente sus alegatos aclaratorios sobre agravios, la que deberá tener lugar dentro de los cinco días después de admitido el recurso.",
+      "redaccion_opcion_a": "[Se deroga el segundo párrafo del artículo 476 del CNPP, dejando una sola ventana de 5 a 15 días posteriores al vencimiento de la adhesión]; y en el art. 82 párr. final se añade: «salvo las notificaciones electrónicas previstas en el artículo 87, que surtirán efectos el mismo día».",
+      "redaccion_opcion_b": "El Tribunal de alzada decretará lugar y fecha para la audiencia de alegatos aclaratorios, la cual deberá celebrarse dentro de los diez días siguientes a que fenezca el término para la adhesión; todas las notificaciones personales y electrónicas surtirán efectos al día hábil siguiente."
     },
     {
       "id": "alt_cpeum_art94_97_100",
@@ -383,7 +399,11 @@
       "option_b_es": "Permitir que el Pleno del TDJ resuelva apelaciones solo con los magistrados ajenos a la comisión (o armonizar el art. 94 al art. 97 si el Constituyente opta por elección interna).",
       "lean_ref": "MxLaw.ParchesVerificados.cpeum_art100_tdj_recusal_fix_iff",
       "law_group": "cpeum",
-      "law_group_label": "Constitución (CPEUM)"
+      "law_group_label": "Constitución (CPEUM)",
+      "texto_vigente_ref": "CPEUM, art. 97 párr. 5 (y art. 100 párr. 2)",
+      "texto_vigente": "Cada cuatro años, el Pleno elegirá de entre sus miembros al Presidente de la Suprema Corte de Justicia de la Nación, el cual no podrá ser reelecto para el período inmediato posterior.",
+      "redaccion_opcion_a": "La Presidencia de la Suprema Corte de Justicia de la Nación se renovará cada dos años de manera rotatoria conforme al artículo 94 de esta Constitución. [En el art. 100:] El Tribunal de Disciplina Judicial se integrará por siete personas magistradas (o resolverá primera instancia en forma unitaria), de modo que ninguna participe en la revisión de su propia resolución.",
+      "redaccion_opcion_b": "Cada cuatro años, el Pleno elegirá de entre sus integrantes a quien ocupe la Presidencia de la Suprema Corte de Justicia de la Nación, armonizando en el mismo sentido el artículo 94. [En el art. 100:] En apelación, el Pleno resolverá exclusivamente con las personas magistradas ajenas a la comisión de primera instancia."
     },
     {
       "id": "alt_lss_art36_smg_phaseout",
@@ -396,7 +416,11 @@
       "option_a_es": "Reducir gradualmente la cuota obrera absorbida por el patrón a lo largo de $500.00 adicionales sobre el salario mínimo ($9,451.20 a $9,951.20/mes). Demostrado en Lean: elimina el escalón de -$235.52 y reduce la zona muerta de $271.87 a $0.00.",
       "option_b_title": "Opción B · Aplicar la cuota obrera únicamente al excedente sobre el salario mínimo",
       "option_b_es": "Exentar permanentemente el tramo equivalente a un salario mínimo y calcular la cuota obrera solo sobre el excedente salarial, evitando cualquier discontinuidad en cualquier nivel de ingreso.",
-      "lean_ref": "MxLaw.ParchesVerificados.lss_art36_phaseout_eliminates_cliff"
+      "lean_ref": "MxLaw.ParchesVerificados.lss_art36_phaseout_eliminates_cliff",
+      "texto_vigente_ref": "LSS, art. 36",
+      "texto_vigente": "Corresponde al patrón pagar íntegramente la cuota señalada para los trabajadores, en los casos en que éstos perciban como cuota diaria el salario mínimo.",
+      "redaccion_opcion_a": "Corresponde al patrón pagar íntegramente la cuota señalada para los trabajadores cuando perciban el salario mínimo. Cuando el salario mensual exceda el salario mínimo hasta por $500.00 adicionales, la cuota obrera a cargo del trabajador se incorporará de forma lineal y proporcional hasta cubrirse íntegra al rebasar dicho monto.",
+      "redaccion_opcion_b": "Corresponde al patrón cubrir la cuota obrera correspondiente al tramo equivalente a un salario mínimo; para salarios superiores, la cuota a cargo del trabajador se calculará exclusivamente sobre el excedente que supere un salario mínimo."
     },
     {
       "id": "alt_lisr_art93_xiv_aguinaldo_smg",
@@ -409,7 +433,11 @@
       "option_a_es": "Volver al texto literal del art. 93 fr. XIV vinculado al salario mínimo general ($9,451.20 en 2026). Demostrado en Lean: regresa a $0 la base gravable del aguinaldo mínimo tanto con 15 días como con la iniciativa de 30 días.",
       "option_b_title": "Opción B · Elevar el umbral a 80 UMAs en aguinaldo y 40 UMAs en prima/PTU",
       "option_b_es": "Mantener la unidad UMA pero actualizar los múltiplos para restablecer el poder adquisitivo real de la exención frente al salario mínimo actual sin re-indexar al salario mínimo.",
-      "lean_ref": "MxLaw.ParchesVerificados.aguinaldo_and_zlfn_uma_patches_verified"
+      "lean_ref": "MxLaw.ParchesVerificados.aguinaldo_and_zlfn_uma_patches_verified",
+      "texto_vigente_ref": "LISR, art. 93 fr. XIV",
+      "texto_vigente": "XIV. Las gratificaciones que reciban los trabajadores de sus patrones, durante un año de calendario, hasta el equivalente del salario mínimo general del área geográfica del trabajador elevado a 30 días, cuando dichas gratificaciones se otorguen en forma general;",
+      "redaccion_opcion_a": "XIV. Las gratificaciones anuales (aguinaldo) que reciban las personas trabajadoras, hasta por el equivalente a treinta días de salario mínimo general vigente en el área geográfica del trabajador —aplicándose expresamente el salario mínimo como unidad de referencia laboral y no la UMA—; así como las primas vacacionales y la PTU hasta por quince días de salario mínimo.",
+      "redaccion_opcion_b": "XIV. Las gratificaciones anuales (aguinaldo) que reciban las personas trabajadoras, hasta por el equivalente a ochenta veces el valor diario de la Unidad de Medida y Actualización; así como las primas vacacionales y la participación en las utilidades hasta por cuarenta veces el valor diario de la Unidad de Medida y Actualización."
     },
     {
       "id": "alt_lisr_art93_xiii_liquidacion_zlfn",
@@ -422,7 +450,11 @@
       "option_a_es": "Elevar el tope de 90 a 100 UMAs ($11,731/año) elimina el cruce fiscal en frontera norte (demostrado en Lean: $10,580.88 ≤ $11,731.00); volver proporcional la prima por renuncia elimina el acantilado del año 15.",
       "option_b_title": "Opción B · Exentar explícitamente la prima legal mínima de antigüedad",
       "option_b_es": "Mantener el límite general de 90 UMAs por año de servicio pero declarar exento el monto mínimo legal del art. 162 LFT en cualquier zona salarial.",
-      "lean_ref": "MxLaw.ParchesVerificados.aguinaldo_and_zlfn_uma_patches_verified"
+      "lean_ref": "MxLaw.ParchesVerificados.aguinaldo_and_zlfn_uma_patches_verified",
+      "texto_vigente_ref": "LISR, art. 93 fr. XIII",
+      "texto_vigente": "hasta por el equivalente a noventa veces el salario mínimo general del área geográfica del contribuyente por cada año de servicio o de contribución",
+      "redaccion_opcion_a": "hasta por el equivalente a cien veces el valor diario de la Unidad de Medida y Actualización (o noventa días de salario mínimo vigente en el área geográfica) por cada año de servicio; [y en el art. 162 fr. III LFT:] en caso de separación voluntaria, la prima de antigüedad se cubrirá de forma proporcional a los años laborados.",
+      "redaccion_opcion_b": "hasta por el equivalente a noventa veces el valor diario de la Unidad de Medida y Actualización por cada año de servicio; en todo caso quedará íntegramente exento el monto mínimo legal de la prima de antigüedad establecido en el artículo 162 de la Ley Federal del Trabajo."
     },
     {
       "id": "alt_lisr_art151_deducciones_uma",
@@ -435,7 +467,11 @@
       "option_a_es": "Elevar el techo de 5 UMAs a 13 UMAs anuales ($556,330.32) o 5 salarios mínimos ($574,948.00) restituye el tope real previo a la brecha UMA–SM (demostrado en Lean).",
       "option_b_title": "Opción B · Mantener 5 UMAs con tope porcentual único o gastos médicos fuera del techo",
       "option_b_es": "Conservar el límite global de 5 UMAs para gastos generales y excluir del tope deducciones catastróficas de salud y aportaciones voluntarias al retiro.",
-      "lean_ref": "MxLaw.ParchesVerificados.lisr151_and_issste_cap_restoration_verified"
+      "lean_ref": "MxLaw.ParchesVerificados.lisr151_and_issste_cap_restoration_verified",
+      "texto_vigente_ref": "LISR, art. 151 último párr.",
+      "texto_vigente": "El monto total de las deducciones que podrán efectuar los contribuyentes en los términos de este artículo, no podrá exceder de la cantidad que resulte menor entre cinco veces el valor anual de la Unidad de Medida y Actualización, o del 15% del total de los ingresos del contribuyente",
+      "redaccion_opcion_a": "El monto total de las deducciones que podrán efectuar los contribuyentes en los términos de este artículo, no podrá exceder de la cantidad que resulte menor entre trece veces el valor anual de la Unidad de Medida y Actualización (o cinco salarios mínimos generales anuales), o del 15% del total de los ingresos del contribuyente",
+      "redaccion_opcion_b": "El monto total de las deducciones que podrán efectuar los contribuyentes no podrá exceder de cinco veces el valor anual de la Unidad de Medida y Actualización o del 15% de los ingresos totales, exceptuando de dicho límite los gastos médicos mayores y las aportaciones voluntarias para el retiro."
     },
     {
       "id": "alt_issste_10uma_vs_10sm",
@@ -448,7 +484,11 @@
       "option_a_es": "Escribir explícitamente en la ley la unidad aplicable (por ejemplo, homologar el techo con las 25 UMAs del IMSS = $87,982.50/mes en 2026, demostrado en Lean) para eliminar la divergencia entre ley y jurisprudencia.",
       "option_b_title": "Opción B · Legislar explícitamente el tope en salarios mínimos con financiamiento actuarial",
       "option_b_es": "Si el Congreso busca preservar el tope de 10 salarios mínimos, establecerlo expresamente en reforma legal con su regla de sostenibilidad fiscal y de cuotas.",
-      "lean_ref": "MxLaw.ParchesVerificados.lisr151_and_issste_cap_restoration_verified"
+      "lean_ref": "MxLaw.ParchesVerificados.lisr151_and_issste_cap_restoration_verified",
+      "texto_vigente_ref": "Ley del ISSSTE, art. 17 párr. 3",
+      "texto_vigente": "Las Cuotas y Aportaciones establecidas en esta Ley se efectuarán sobre el Sueldo Básico, estableciéndose como límite inferior un Salario Mínimo y como límite superior, el equivalente a diez veces dicho Salario Mínimo.",
+      "redaccion_opcion_a": "Las Cuotas y Aportaciones establecidas en esta Ley se efectuarán sobre el Sueldo Básico, estableciéndose como límite inferior un Salario Mínimo y como límite superior el equivalente a veinticinco veces el valor diario de la Unidad de Medida y Actualización, homologándolo con el límite aplicable al régimen de la Ley del Seguro Social.",
+      "redaccion_opcion_b": "Las Cuotas y Aportaciones establecidas en esta Ley se efectuarán sobre el Sueldo Básico, con límite inferior de un Salario Mínimo y límite superior expresamente equivalente a diez veces el Salario Mínimo General vigente, acompañado de la reserva actuarial y esquema de cuotas correspondiente."
     }
   ],
   "proposals_by_law_group": {

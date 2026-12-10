@@ -3248,6 +3248,7 @@ assert (PR_HYGIENE, PR_ALTERNATIVES, PR_TOTAL) == (15, 10, 25)
 assert Counter(p["subgroup"] for p in pr_hygiene) == parches["hygiene_by_subgroup"]
 assert len({p["id"] for p in pr_hygiene + pr_alternatives}) == PR_TOTAL
 assert all(isinstance(p["lean_verified"], bool) and p["lean_verified"] == (p["lean_ref"] is not None) for p in pr_hygiene)
+assert all(all(p.get(k) for k in ("texto_vigente_ref", "texto_vigente", "redaccion_opcion_a", "redaccion_opcion_b")) for p in pr_alternatives)
 # a proposal that cites this module must cite one of its eleven theorems
 pr_refs = [p["lean_ref"] for p in pr_hygiene + pr_alternatives if p.get("lean_ref")]
 assert all(re.fullmatch(r"MxLaw\.\w+\.\w+", ref) for ref in pr_refs), pr_refs
@@ -4166,6 +4167,10 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
 .opt-k { display: inline-block; padding: 5px 9px; border-radius: 7px; background: var(--ink); color: var(--paper); font: 600 12px/1 var(--sans); letter-spacing: .02em; }
 .opt-h { margin-top: 12px; font-size: 18px; line-height: 1.3; color: var(--ink); }
 .opt-d { margin-top: 8px; font-size: 15.5px; line-height: 1.5; }
+.alt-vigente { padding: 13px 16px 14px; border-radius: 10px; background: var(--white); border: 1px solid var(--alt-line); border-left: 3px solid var(--rose-2); }
+.opt-draft { margin-top: 12px; padding: 10px 12px 11px; border-radius: 8px; background: #F5F8FB; border-left: 3px dashed #2B5B84; }
+.opt-draft-k { margin-bottom: 5px; font: 600 10.5px/1.3 var(--sans); letter-spacing: .07em; text-transform: uppercase; color: #2B5B84; }
+.opt-draft-t { font-size: 14.5px; line-height: 1.55; color: var(--body); overflow-wrap: break-word; }
 .prop-ref { padding-top: 12px; border-top: 1px solid var(--fix-line); font: 400 12.5px/1.45 var(--sans); color: var(--muted); overflow-wrap: anywhere; }
 .alt .prop-ref { border-top-color: var(--alt-line); }
 .prop-empty { margin-top: 28px; padding: 30px 24px; border: 1px dashed var(--line-2); border-radius: 14px; text-align: center; font: 400 14.5px/1.5 var(--sans); color: var(--muted); }
@@ -6286,9 +6291,12 @@ def pr_fix_card(p):
 def pr_option(p, letter):
     tag, title = p[f"option_{letter}_title"].split(" · ", 1)
     assert tag == f"Opción {letter.upper()}", p["id"]
+    draft = esc(p[f"redaccion_opcion_{letter}"])
     return (
         f'<div class="opt"><p class="opt-k">{tag}</p><p class="opt-h">{esc(title)}</p>'
-        f'<p class="opt-d">{esc(p[f"option_{letter}_es"])}</p></div>'
+        f'<p class="opt-d">{esc(p[f"option_{letter}_es"])}</p>'
+        f'<div class="opt-draft"><p class="opt-draft-k">Redacción ilustrativa</p>'
+        f'<p class="opt-draft-t" lang="es">{draft}</p></div></div>'
     )
 
 
@@ -6298,6 +6306,8 @@ def pr_alt_card(p):
         f'<p class="prop-top"><span class="tier-pill">Múltiples soluciones · decisión del Congreso</span>{LEAN_BADGE}</p>'
         f'<h4>{esc(p["law_name"])}</h4>'
         f'<p class="prop-body"><b>Defecto.</b> {esc(p["defect_summary_es"])}</p>'
+        f'<div class="alt-vigente"><p class="diff-k">Texto vigente · {esc(p["texto_vigente_ref"])}</p>'
+        f'<p class="diff-t" lang="es">{esc(p["texto_vigente"])}</p></div>'
         f'<div class="opts">{pr_option(p, "a")}{pr_option(p, "b")}</div>'
         f"{pr_lean_ref(p)}</article>"
     )
