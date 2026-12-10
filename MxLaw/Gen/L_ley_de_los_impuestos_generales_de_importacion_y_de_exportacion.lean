@@ -7,11 +7,12 @@ set_option maxRecDepth 100000
 namespace MxLaw.Gen.L_ley_de_los_impuestos_generales_de_importacion_y_de_exportacion
 open MxLaw
 
-def articles_0 : List MxLaw.Unit := [{ key := "1", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 2 }, { key := "2", repealed := false, fracciones := ["I", "II"], incisos := ["b", "a", "b", "c", "a", "b", "a", "b", "c", "i", "d", "a", "b", "a", "b", "c", "d", "a", "b", "a", "b"], parrafos := 73 }]
+def h_0 : String := "chapter:87-pza-ex-ex"
+def articles_0 : List MxLaw.Unit := [{ key := "1", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 2 }, { key := "2", repealed := false, fracciones := ["I", "II"], incisos := ["b", "a", "b", "c", "a", "b", "a", "b", "c", "i", "d", "a", "b", "a", "b", "c", "d", "a", "b", "a", "b"], parrafos := 73, sectionPath := h_0 }]
 def articles : List MxLaw.Unit := articles_0
 def transitorios_0 : List MxLaw.Unit := [{ key := "Primero", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }, { key := "Segundo", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }, { key := "Tercero", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }, { key := "Cuarto", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }, { key := "Quinto", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }, { key := "Sexto", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }, { key := "Séptimo", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }]
 def transitorios : List MxLaw.Unit := transitorios_0
-def law : Law := { id := "ley-de-los-impuestos-generales-de-importacion-y-de-exportacion", articles := articles, transitorios := transitorios }
+def law : Law := { id := "ley-de-los-impuestos-generales-de-importacion-y-de-exportacion", edition := "2026-10-13", sections := [h_0], articles := articles, transitorios := transitorios }
 def refs_0 : List MxLaw.Ref := [{ pos := 0, site := "ley-de-los-impuestos-generales-de-importacion-y-de-exportacion/article:2o", citedKey := "1" }, { pos := 1, site := "ley-de-los-impuestos-generales-de-importacion-y-de-exportacion/transitory:cuarto", citedKey := "2", citedFracs := ["II"] }, { pos := 1, site := "ley-de-los-impuestos-generales-de-importacion-y-de-exportacion/transitory:quinto", citedKey := "2", citedFracs := ["II"] }, { pos := 1, site := "ley-de-los-impuestos-generales-de-importacion-y-de-exportacion/transitory:tercero", citedKey := "2", citedFracs := ["II"] }]
 def refs : List MxLaw.Ref := refs_0
 def trie_0 : ByteTrie := (ByteTrie.node (some 0) [])

@@ -11,7 +11,7 @@ def articles_0 : List MxLaw.Unit := [{ key := "1", repealed := false, fracciones
 def articles : List MxLaw.Unit := articles_0
 def transitorios_0 : List MxLaw.Unit := [{ key := "PRIMERO", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }, { key := "SEGUNDO", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }, { key := "TERCERO", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }]
 def transitorios : List MxLaw.Unit := transitorios_0
-def law : Law := { id := "ley-que-crea-la-universidad-del-ejercito-y-fuerza-aerea", articles := articles, transitorios := transitorios }
+def law : Law := { id := "ley-que-crea-la-universidad-del-ejercito-y-fuerza-aerea", edition := "1975-12-29", sections := ([] : List String), articles := articles, transitorios := transitorios }
 def refs : List MxLaw.Ref := ([] : List MxLaw.Ref)
 def trie_0 : ByteTrie := (ByteTrie.node (some 0) [])
 def trie_1 : ByteTrie := (ByteTrie.node (some 1) [])

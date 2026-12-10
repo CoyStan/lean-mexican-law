@@ -10,7 +10,7 @@ open MxLaw
 def articles_0 : List MxLaw.Unit := [{ key := "1", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }, { key := "2", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }, { key := "3", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }, { key := "4", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 4 }]
 def articles : List MxLaw.Unit := articles_0
 def transitorios : List MxLaw.Unit := ([] : List MxLaw.Unit)
-def law : Law := { id := "ley-que-senala-el-destino-final-de-los-bienes-ocupados-a-los-subditos-y-nativos", articles := articles, transitorios := transitorios }
+def law : Law := { id := "ley-que-senala-el-destino-final-de-los-bienes-ocupados-a-los-subditos-y-nativos", edition := "1948-12-31", sections := ([] : List String), articles := articles, transitorios := transitorios }
 def refs : List MxLaw.Ref := ([] : List MxLaw.Ref)
 def trie_0 : ByteTrie := (ByteTrie.node (some 0) [])
 def trie_1 : ByteTrie := (ByteTrie.node (some 1) [])

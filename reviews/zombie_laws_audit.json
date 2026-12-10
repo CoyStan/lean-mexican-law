@@ -1,0 +1,964 @@
+{
+  "total_abrogated_laws_tracked": 16,
+  "total_live_articles": 520,
+  "total_distinct_live_laws": 186,
+  "total_orphan_reglamento_articles": 21,
+  "orphan_reglamentos": [
+    "reglamento-ley-federal-radio-television-materia-concesiones-permisos-contenido-t",
+    "reglamento-ley-federal-telecomunicaciones-radiodifusion-materia-capacidad-sateli",
+    "reglamento-ley-federal-transparencia-acceso-informacion-publica-gubernamental"
+  ],
+  "laws": [
+    {
+      "key": "lfrasp",
+      "abrogated_law": "Ley Federal de Responsabilidades Administrativas de los Servidores Públicos",
+      "abrogation_dof": "2016-07-18 (vigencia 2017-07-19)",
+      "replacement": "LGRA",
+      "live_articles": 91,
+      "live_laws": 63,
+      "live_federal_laws": 63,
+      "live_state_laws": 0,
+      "orphan_reglamento_articles": 0,
+      "orphan_reglamentos": [],
+      "sample_live": [
+        {
+          "law_id": "reforma-laboral",
+          "law_title": "Ley Federal del Trabajo / Trabajo, teletrabajo e IA",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2026-05-14",
+          "unit_id": "article:899-f",
+          "number": "899-F",
+          "quote": "sancionado con pena corporal; y Observar lo dispuesto por el artículo 707 de esta Ley, así como las disposiciones de la Ley Federal de Responsabilidades Administrativas de los Servidores Públicos, en lo que respecta a las causas de impedimento y excusa. Si durante el lapso de seis meses alguno de los peritos médicos incumple en más d"
+        },
+        {
+          "law_id": "lfce",
+          "law_title": "LFCE / Competencia económica y mercados digitales",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2025-11-14",
+          "unit_id": "article:31",
+          "number": "31",
+          "quote": "el desempeño de su responsabilidad. El incumplimiento a esta disposición se sancionará en términos del artículo 8 de la Ley Federal de Responsabilidades Administrativas de los Servidores Públicos."
+        },
+        {
+          "law_id": "lfce",
+          "law_title": "LFCE / Competencia económica y mercados digitales",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2025-11-14",
+          "unit_id": "article:32",
+          "number": "32",
+          "quote": "as responsabilidades a que se refiere el Título Cuarto de la Constitución Política de los Estados Unidos Mexicanos y la Ley Federal de Responsabilidades Administrativas de los Servidores Públicos."
+        },
+        {
+          "law_id": "lfce",
+          "law_title": "LFCE / Competencia económica y mercados digitales",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2025-11-14",
+          "unit_id": "article:35",
+          "number": "35",
+          "quote": "Para efectos de esta Ley, además de los supuestos establecidos en la Ley Federal de Responsabilidades Administrativas de los Servidores Públicos, la persona titular de la Autoridad Investigadora podrá ser destituida del cargo por las siguientes causas de responsabilidad administrativ"
+        },
+        {
+          "law_id": "lss",
+          "law_title": "Ley del Seguro Social / Nómina y seguridad social",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2026-01-15",
+          "unit_id": "article:272",
+          "number": "272",
+          "quote": "que resultará aplicable la Ley Federal de Presupuesto y Responsabilidad Hacendaria, sin perjuicio de lo dispuesto en la Ley Federal de Responsabilidades Administrativas de los Servidores Públicos y en la Ley de Fiscalización Superior de la Federación. Corresponderá a la Secretaría de la Función Pública, por sí o a través del órgano i"
+        }
+      ]
+    },
+    {
+      "key": "lftaipg",
+      "abrogated_law": "Ley Federal de Transparencia y Acceso a la Información Pública Gubernamental",
+      "abrogation_dof": "2016-05-09",
+      "replacement": "LFTAIP (2016, abrogada 2025)",
+      "live_articles": 96,
+      "live_laws": 54,
+      "live_federal_laws": 53,
+      "live_state_laws": 1,
+      "orphan_reglamento_articles": 2,
+      "orphan_reglamentos": [
+        "reglamento-ley-federal-transparencia-acceso-informacion-publica-gubernamental"
+      ],
+      "sample_live": [
+        {
+          "law_id": "cff",
+          "law_title": "Código Fiscal de la Federación / Obligaciones digitales",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2026-04-09",
+          "unit_id": "article:17-d",
+          "number": "17-D",
+          "quote": "or lo tanto dichos datos no quedarán comprendidos dentro de lo dispuesto por los artículos 69 de este Código y 18 de la Ley Federal de Transparencia y Acceso a la Información Pública Gubernamental. Para los efectos fiscales, los certificados tendrán una vigencia máxima de cuatro años, contados a partir de la fecha en que se hayan expe"
+        },
+        {
+          "law_id": "cff",
+          "law_title": "Código Fiscal de la Federación / Obligaciones digitales",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2026-04-09",
+          "unit_id": "article:69",
+          "number": "69",
+          "quote": "de Estadística y Geografía, en términos de la Ley del Sistema Nacional de Información Estadística y Geográfica y de la Ley Federal de Transparencia y Acceso a la Información Pública Gubernamental. Sólo podrá ser objeto de difusión pública la información estadística que el Instituto Nacional de Estadística y Geografía obtenga con los"
+        },
+        {
+          "law_id": "lfpc",
+          "law_title": "Ley Federal de Protección al Consumidor / Comercio y clientes",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2025-12-23",
+          "unit_id": "article:13",
+          "number": "13",
+          "quote": "z. La Procuraduría considerará como información reservada, confidencial o comercial reservada aquella que establezca la Ley Federal de Transparencia y Acceso a la Información Pública Gubernamental. Se considerará infracción de los proveedores de bienes, productos o servicios la consistente en obstaculizar o impedir, por sí o por inter"
+        },
+        {
+          "law_id": "ccom",
+          "law_title": "Código de Comercio / Actos de comercio y juicios mercantiles",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2026-02-18",
+          "unit_id": "article:1390-bis-23",
+          "number": "1390 Bis 23",
+          "quote": "iguiendo en lo que les sean aplicables las reglas del artículo 1080 de este Código y las disposiciones aplicables de la Ley Federal de Transparencia y Acceso a la Información Pública Gubernamental. N. DE E. EN RELACION CON LA ENTRADA EN VIGOR DEL PRESENTE PARRAFO, VEASE TRANSITORIO PRIMERO DEL DECRETO QUE MODIFICA EL CODIGO. El juez o"
+        },
+        {
+          "law_id": "ley-de-comercio-exterior",
+          "law_title": "Ley de Comercio Exterior",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2026-05-01",
+          "unit_id": "article:6o",
+          "number": "6o",
+          "quote": ". Asimismo, las dependencias y entidades de la Administración Pública Federal deberán hacer públicos, en términos de la Ley Federal de Transparencia y Acceso a la Información Pública Gubernamental y de la Ley Federal de Procedimiento Administrativo, los anteproyectos de disposiciones derivadas de la presente Ley. Las organizaciones em"
+        }
+      ]
+    },
+    {
+      "key": "lfmn",
+      "abrogated_law": "Ley Federal sobre Metrología y Normalización",
+      "abrogation_dof": "2020-07-01 (vigencia 2020-08-30)",
+      "replacement": "Ley de Infraestructura de la Calidad",
+      "live_articles": 112,
+      "live_laws": 44,
+      "live_federal_laws": 40,
+      "live_state_laws": 4,
+      "orphan_reglamento_articles": 0,
+      "orphan_reglamentos": [],
+      "sample_live": [
+        {
+          "law_id": "lfpc",
+          "law_title": "Ley Federal de Protección al Consumidor / Comercio y clientes",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2025-12-23",
+          "unit_id": "article:24",
+          "number": "24",
+          "quote": "ar y verificar el cumplimiento de las disposiciones contenidas en esta ley y, en el ámbito de su competencia, las de la Ley Federal sobre Metrología y Normalización, así como de las normas oficiales mexicanas y demás disposiciones aplicables, y en su caso determinar los criterios para la verificación de"
+        },
+        {
+          "law_id": "lfpc",
+          "law_title": "Ley Federal de Protección al Consumidor / Comercio y clientes",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2025-12-23",
+          "unit_id": "article:25-bis",
+          "number": "25 BIS",
+          "quote": "aduría y dentro del procedimiento correspondiente en términos de lo dispuesto en el artículo 57 y demás relativos de la Ley Federal sobre Metrología y Normalización; así como cuando se advierta que se afecta o se puede afectar la economía de una colectividad de consumidores en los casos a que se refiere"
+        },
+        {
+          "law_id": "lfpc",
+          "law_title": "Ley Federal de Protección al Consumidor / Comercio y clientes",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2025-12-23",
+          "unit_id": "article:95",
+          "number": "95",
+          "quote": "a evaluación de la conformidad del mismo emitido por alguna de las personas acreditadas o aprobadas a que se refiere la Ley Federal sobre Metrología y Normalización, tales personas deberán cubrir al proveedor la bonificación o compensación que corresponda."
+        },
+        {
+          "law_id": "lfpc",
+          "law_title": "Ley Federal de Protección al Consumidor / Comercio y clientes",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2025-12-23",
+          "unit_id": "article:96",
+          "number": "96",
+          "quote": "La Procuraduría, con objeto de aplicar y hacer cumplir las disposiciones de esta ley y de la Ley Federal sobre Metrología y Normalización, cuando no corresponda a otra dependencia, practicará la vigilancia y verificación necesarias en los lugares donde se administren, almacene"
+        },
+        {
+          "law_id": "lfpc",
+          "law_title": "Ley Federal de Protección al Consumidor / Comercio y clientes",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2025-12-23",
+          "unit_id": "article:97",
+          "number": "97",
+          "quote": "Cualquier persona podrá denunciar ante la Procuraduría las violaciones a las disposiciones de esta ley, la Ley Federal sobre Metrología y Normalización, normas oficiales mexicanas y demás disposiciones aplicables. En la denuncia se deberá indicar lo siguiente: Nombre y domicilio del denunci"
+        }
+      ]
+    },
+    {
+      "key": "cfpp",
+      "abrogated_law": "Código Federal de Procedimientos Penales",
+      "abrogation_dof": "2014-03-05 (vigencia 2016-06-18)",
+      "replacement": "CNPP",
+      "live_articles": 41,
+      "live_laws": 20,
+      "live_federal_laws": 19,
+      "live_state_laws": 1,
+      "orphan_reglamento_articles": 0,
+      "orphan_reglamentos": [],
+      "sample_live": [
+        {
+          "law_id": "cff",
+          "law_title": "Código Fiscal de la Federación / Obligaciones digitales",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2026-04-09",
+          "unit_id": "article:92",
+          "number": "92",
+          "quote": ", excepto tratándose de los delitos graves previstos en este Código, para efectos de lo previsto en el artículo 194 del Código Federal de Procedimientos Penales, el monto de la caución que fije la autoridad judicial comprenderá, en su caso, la suma de la cuantificación antes mencionada y las contrib"
+        },
+        {
+          "law_id": "lfda",
+          "law_title": "Ley Federal del Derecho de Autor / Software y contenidos",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2026-05-14",
+          "unit_id": "article:200",
+          "number": "200",
+          "quote": "dido a su favor y que se encuentre inscrito en el Instituto, sin que sea aplicable lo dispuesto por el artículo 120 del Código Federal de Procedimientos Penales y sin perjuicio de que los autores y que los titulares de derechos derivados puedan coadyuvar personalmente con la sociedad de gestión cole"
+        },
+        {
+          "law_id": "lgs",
+          "law_title": "Ley General de Salud / Regulación sanitaria",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2026-01-15",
+          "unit_id": "article:480",
+          "number": "480",
+          "quote": "para fines del otorgamiento de la libertad provisional bajo caución, en los cuales se observarán las disposiciones del Código Federal de Procedimientos Penales. El juez o la jueza ordenará la prisión preventiva de manera oficiosa a las y los imputados por los delitos previstos en los párrafos segun"
+        },
+        {
+          "law_id": "lmv",
+          "law_title": "Ley del Mercado de Valores / Emisoras, valores e intermediarios",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2025-11-14",
+          "unit_id": "article:388",
+          "number": "388",
+          "quote": "con hechos ilícitos que afecten al sistema financiero; que no se trate de delito grave en términos del artículo 194 del Código Federal de Procedimientos Penales, y que a juicio de la Comisión los probables responsables hubiesen colaborado eficazmente, proporcionando información veraz para la investi"
+        },
+        {
+          "law_id": "lgeepa",
+          "law_title": "Ley General del Equilibrio Ecológico y la Protección al Ambiente / Medio ambiente",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2026-01-19",
+          "unit_id": "article:182",
+          "number": "182",
+          "quote": "la comisión de delitos ambientales. La Secretaría será coadyuvante del Ministerio Público Federal, en los términos del Código Federal de Procedimientos Penales. Lo anterior, sin perjuicio de la coadyuvancia que pueda hacer la víctima o el ofendido directo del ilícito, por sí mismo o a través de su"
+        }
+      ]
+    },
+    {
+      "key": "lftaip_2016",
+      "abrogated_law": "Ley Federal de Transparencia y Acceso a la Información Pública (abrogada 2025)",
+      "abrogation_dof": "2025-03-20",
+      "replacement": "LGTAI (2025)",
+      "live_articles": 32,
+      "live_laws": 20,
+      "live_federal_laws": 20,
+      "live_state_laws": 0,
+      "orphan_reglamento_articles": 0,
+      "orphan_reglamentos": [],
+      "sample_live": [
+        {
+          "law_id": "ley-de-aviacion-civil",
+          "law_title": "Ley de Aviación Civil",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2025-11-14",
+          "unit_id": "article:78-bis-6",
+          "number": "78 Bis 6",
+          "quote": "itución Política de los Estados Unidos Mexicanos, la Ley General de Transparencia y Acceso a la Información Pública, la Ley Federal de Transparencia y Acceso a la Información Pública, así como a lo dispuesto en los tratados."
+        },
+        {
+          "law_id": "ley-de-aviacion-civil",
+          "law_title": "Ley de Aviación Civil",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2025-11-14",
+          "unit_id": "article:81-ter",
+          "number": "81 Ter",
+          "quote": "itución Política de los Estados Unidos Mexicanos, la Ley General de Transparencia y Acceso a la Información Pública, la Ley Federal de Transparencia y Acceso a la Información Pública, así como a lo dispuesto en los tratados en los que el Estado mexicano sea parte. Respecto a la información relacionada con accidentes o in"
+        },
+        {
+          "law_id": "ley-de-fomento-a-la-confianza-ciudadana",
+          "law_title": "Ley de Fomento a la Confianza Ciudadana",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2020-01-20",
+          "unit_id": "article:4",
+          "number": "4",
+          "quote": "n el Padrón deberá sujetarse a lo establecido por la Ley General de Transparencia y Acceso a la Información Pública, la Ley Federal de Transparencia y Acceso a la Información Pública y la Ley General de Protección de Datos Personales en Posesión de Sujetos Obligados."
+        },
+        {
+          "law_id": "ley-de-la-fiscalia-general-de-la-republica",
+          "law_title": "Ley de la Fiscalía General de la República",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2025-11-14",
+          "unit_id": "article:97",
+          "number": "97",
+          "quote": "o confidencial, en términos de lo dispuesto por la Ley General de Transparencia y Acceso a la Información Pública o la Ley Federal de Transparencia y Acceso a la Información Pública, en cuyo caso únicamente podrán ser consultadas, revisadas o transmitidas para los fines y propósitos del ejercicio de las facultades const"
+        },
+        {
+          "law_id": "ley-federal-de-austeridad-republicana",
+          "law_title": "Ley Federal de Austeridad Republicana",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2025-04-16",
+          "unit_id": "article:6",
+          "number": "6",
+          "quote": "ponsabilidad Hacendaria, en la Ley de Ingresos de la Federación, en el Presupuesto de Egresos de la Federación, y en la Ley Federal de Transparencia y Acceso a la Información Pública, conforme a los objetivos señalados en la presente Ley y de acuerdo con las demás disposiciones aplicables en la materia."
+        }
+      ]
+    },
+    {
+      "key": "lh_2014",
+      "abrogated_law": "Ley de Hidrocarburos (abrogada 2025)",
+      "abrogation_dof": "2025-03-18",
+      "replacement": "Ley del Sector Hidrocarburos",
+      "live_articles": 32,
+      "live_laws": 13,
+      "live_federal_laws": 13,
+      "live_state_laws": 0,
+      "orphan_reglamento_articles": 0,
+      "orphan_reglamentos": [],
+      "sample_live": [
+        {
+          "law_id": "lisr",
+          "law_title": "Ley del Impuesto sobre la Renta / Cambios fiscales empresariales",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2026-11-13",
+          "unit_id": "article:27",
+          "number": "27",
+          "quote": "$2,000.00 y en el comprobante fiscal deberá constar la información del permiso vigente, expedido en los términos de la Ley de Hidrocarburos al proveedor del combustible y que, en su caso, dicho permiso no se encuentre suspendido, al momento de la expedición del comprobante fisca"
+        },
+        {
+          "law_id": "ley-de-la-agencia-nacional-de-seguridad-industrial-y-de-proteccion-al-medio-ambi",
+          "law_title": "Ley de la Agencia Nacional de Seguridad Industrial y de Protección al Medio Ambiente del Sector Hidrocarburos",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2022-05-11",
+          "unit_id": "article:3o",
+          "number": "3o",
+          "quote": "Además de las definiciones contempladas en la Ley de Hidrocarburos y en la Ley General del Equilibrio Ecológico y la Protección al Ambiente, para los efectos de esta Ley se entenderá, en singular o plural,"
+        },
+        {
+          "law_id": "ley-de-la-agencia-nacional-de-seguridad-industrial-y-de-proteccion-al-medio-ambi",
+          "law_title": "Ley de la Agencia Nacional de Seguridad Industrial y de Protección al Medio Ambiente del Sector Hidrocarburos",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2022-05-11",
+          "unit_id": "article:4o",
+          "number": "4o",
+          "quote": "En lo no previsto por la presente Ley, se aplicarán de manera supletoria las disposiciones contenidas en la Ley de Hidrocarburos, la Ley General del Equilibrio Ecológico y la Protección al Ambiente, la Ley General para la Prevención y Gestión Integral de los Residuos,"
+        },
+        {
+          "law_id": "ley-de-la-agencia-nacional-de-seguridad-industrial-y-de-proteccion-al-medio-ambi",
+          "law_title": "Ley de la Agencia Nacional de Seguridad Industrial y de Protección al Medio Ambiente del Sector Hidrocarburos",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2022-05-11",
+          "unit_id": "article:11",
+          "number": "11",
+          "quote": "us derivados, así como al transporte, almacenamiento, distribución de los mismos, de conformidad con lo dispuesto en la Ley de Hidrocarburos. La Agencia informará a la Secretaría de Salud sobre cualquier actividad del Sector que represente un riesgo potencial a la salud pública."
+        },
+        {
+          "law_id": "ley-de-la-agencia-nacional-de-seguridad-industrial-y-de-proteccion-al-medio-ambi",
+          "law_title": "Ley de la Agencia Nacional de Seguridad Industrial y de Protección al Medio Ambiente del Sector Hidrocarburos",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2022-05-11",
+          "unit_id": "article:25",
+          "number": "25",
+          "quote": "ral diario vigente en el Distrito Federal, en el momento de cometerse la infracción, y Las violaciones a esta Ley, a la Ley de Hidrocarburos y a sus disposiciones reglamentarias, así como a la regulación, lineamientos y disposiciones administrativas, que sean competencia de la Ag"
+        }
+      ]
+    },
+    {
+      "key": "lftr_2014",
+      "abrogated_law": "Ley Federal de Telecomunicaciones y Radiodifusión (abrogada 2025)",
+      "abrogation_dof": "2025-07-16",
+      "replacement": "Ley en Materia de Telecomunicaciones y Radiodifusión",
+      "live_articles": 19,
+      "live_laws": 12,
+      "live_federal_laws": 12,
+      "live_state_laws": 0,
+      "orphan_reglamento_articles": 1,
+      "orphan_reglamentos": [
+        "reglamento-ley-federal-telecomunicaciones-radiodifusion-materia-capacidad-sateli"
+      ],
+      "sample_live": [
+        {
+          "law_id": "lfda",
+          "law_title": "Ley Federal del Derecho de Autor / Software y contenidos",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2026-05-14",
+          "unit_id": "article:27",
+          "number": "27",
+          "quote": "y de la obligación de los concesionarios de televisión restringida de retransmitirla en los términos establecidos en la Ley Federal de Telecomunicaciones y Radiodifusión y sin menoscabo de los derechos de autor y conexos que correspondan."
+        },
+        {
+          "law_id": "lfda",
+          "law_title": "Ley Federal del Derecho de Autor / Software y contenidos",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2026-05-14",
+          "unit_id": "article:114-octies",
+          "number": "114 Octies",
+          "quote": "erecho de autor o los derechos conexos protegidos por esta Ley y que ocurran en línea. En atención a lo dispuesto en la Ley Federal de Telecomunicaciones y Radiodifusión, los Proveedores de Servicios de Internet podrán realizar un monitoreo proactivo para la identificación de contenidos que atenten contra la"
+        },
+        {
+          "law_id": "lfda",
+          "law_title": "Ley Federal del Derecho de Autor / Software y contenidos",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2026-05-14",
+          "unit_id": "article:144",
+          "number": "144",
+          "quote": "y de la obligación de los concesionarios de televisión restringida de retransmitirla en los términos establecidos en la Ley Federal de Telecomunicaciones y Radiodifusión y sin menoscabo de los derechos de autor y conexos que correspondan."
+        },
+        {
+          "law_id": "cnpp",
+          "law_title": "Código Nacional de Procedimientos Penales / Procedimiento penal",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2025-11-28",
+          "unit_id": "article:303",
+          "number": "303",
+          "quote": "ocurador, o el servidor público en quien se delegue la facultad podrá requerir a los sujetos obligados que establece la Ley Federal de Telecomunicaciones y Radiodifusión, la conservación inmediata de datos contenidos en redes, sistemas o equipos de informática, hasta por un tiempo máximo de noventa días, lo"
+        },
+        {
+          "law_id": "codigo-militar-de-procedimientos-penales",
+          "law_title": "Código Militar de Procedimientos Penales",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2025-11-14",
+          "unit_id": "article:299",
+          "number": "299",
+          "quote": "Militar, o el servidor público en quien se delegue la facultad podrá requerir a los sujetos obligados que establece la Ley Federal de Telecomunicaciones y Radiodifusión, la conservación inmediata de datos contenidos en redes, sistemas o equipos de informática, hasta por un tiempo máximo de noventa días, lo"
+        }
+      ]
+    },
+    {
+      "key": "lpi",
+      "abrogated_law": "Ley de la Propiedad Industrial",
+      "abrogation_dof": "2020-07-01 (vigencia 2020-11-05)",
+      "replacement": "LFPPI",
+      "live_articles": 12,
+      "live_laws": 7,
+      "live_federal_laws": 7,
+      "live_state_laws": 0,
+      "orphan_reglamento_articles": 0,
+      "orphan_reglamentos": [],
+      "sample_live": [
+        {
+          "law_id": "lfda",
+          "law_title": "Ley Federal del Derecho de Autor / Software y contenidos",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2026-05-14",
+          "unit_id": "article:234",
+          "number": "234",
+          "quote": "ones materia de comercio con arreglo al procedimiento y las formalidades previstas en los Títulos Sexto y Séptimo de la Ley de la Propiedad Industrial. El Instituto Mexicano de la Propiedad Industrial podrá adoptar las medidas precautorias previstas en la Ley de Propiedad Industrial. Para"
+        },
+        {
+          "law_id": "lfda",
+          "law_title": "Ley Federal del Derecho de Autor / Software y contenidos",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2026-05-14",
+          "unit_id": "article:238",
+          "number": "238",
+          "quote": "o administrativo, a una instancia o resuelvan un expediente, podrán interponer los medios de defensa establecidos en la Ley de la Propiedad Industrial."
+        },
+        {
+          "law_id": "cnpp",
+          "law_title": "Código Nacional de Procedimientos Penales / Procedimiento penal",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2025-11-28",
+          "unit_id": "article:243",
+          "number": "243",
+          "quote": "constituirá causa justa para que el franquiciante pueda dar por terminados los contratos respectivos en términos de la Ley de la Propiedad Industrial, y tratándose del permisionario, el otorgante del permiso pueda revocarlo. Para lo anterior, previamente la autoridad ministerial o judicia"
+        },
+        {
+          "law_id": "ley-federal-para-la-administracion-y-enajenacion-de-bienes-del-sector-publico",
+          "law_title": "Ley Federal para la Administración y Enajenación de Bienes del Sector Público",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2024-04-30",
+          "unit_id": "article:75",
+          "number": "75",
+          "quote": "resolución definitiva firme que declare que se ha cometido una infracción administrativa o un delito, en términos de la Ley de la Propiedad Industrial y la Ley Federal del Derecho de Autor, y que el Instituto Mexicano de la Propiedad Industrial o, en su caso, el Instituto Nacional del Dere"
+        },
+        {
+          "law_id": "reglamento-interior-tribunal-federal-justicia-administrativa",
+          "law_title": "Reglamento Interior del Tribunal Federal de Justicia Administrativa",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2026-03-18",
+          "unit_id": "article:50",
+          "number": "50",
+          "quote": "que se refiere el artículo 3, fracciones I, IV, XII, XIII, XV, y último párrafo de la Ley, dictadas en aplicación de la Ley de la Propiedad Industrial, la Ley Federal del Derecho de Autor, la Ley Federal de Variedades Vegetales, así como de otros ordenamientos jurídicos nacionales o intern"
+        }
+      ]
+    },
+    {
+      "key": "cofipe",
+      "abrogated_law": "Código Federal de Instituciones y Procedimientos Electorales (COFIPE)",
+      "abrogation_dof": "2014-05-23",
+      "replacement": "LGIPE",
+      "live_articles": 22,
+      "live_laws": 8,
+      "live_federal_laws": 8,
+      "live_state_laws": 0,
+      "orphan_reglamento_articles": 0,
+      "orphan_reglamentos": [],
+      "sample_live": [
+        {
+          "law_id": "cff",
+          "law_title": "Código Fiscal de la Federación / Obligaciones digitales",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2026-04-09",
+          "unit_id": "article:69",
+          "number": "69",
+          "quote": "onsejo General del Instituto Federal Electoral, en los términos establecidos por los párrafos 3 y 4 del artículo 79 del Código Federal de Instituciones y Procedimientos Electorales, ni a las Salas del Tribunal Electoral del Poder Judicial de la Federación en los asuntos contenciosos directamente relacionados con la fis"
+        },
+        {
+          "law_id": "lic",
+          "law_title": "Ley de Instituciones de Crédito / Banca y servicios financieros",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2025-11-14",
+          "unit_id": "article:142",
+          "number": "142",
+          "quote": "eral del Instituto Federal Electoral, para el ejercicio de sus atribuciones legales, en los términos establecidos en el Código Federal de Instituciones y Procedimientos Electorales. Las autoridades electorales de las entidades federativas solicitarán y obtendrán la información que resulte necesaria también para el ejer"
+        },
+        {
+          "law_id": "ley-de-ahorro-y-credito-popular",
+          "law_title": "Ley de Ahorro y Crédito Popular",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2025-11-14",
+          "unit_id": "article:34",
+          "number": "34",
+          "quote": "eral del Instituto Federal Electoral, para el ejercicio de sus atribuciones legales, en los términos establecidos en el Código Federal de Instituciones y Procedimientos Electorales. Las autoridades electorales de las entidades federativas solicitarán y obtendrán la información que resulte necesaria también para el ejer"
+        },
+        {
+          "law_id": "ley-de-fondos-de-inversion",
+          "law_title": "Ley de Fondos de Inversión",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2025-11-14",
+          "unit_id": "article:55",
+          "number": "55",
+          "quote": "eral del Instituto Federal Electoral, para el ejercicio de sus atribuciones legales, en los términos establecidos en el Código Federal de Instituciones y Procedimientos Electorales. Las autoridades electorales de las entidades federativas solicitarán y obtendrán la información que resulte necesaria también para el ejer"
+        },
+        {
+          "law_id": "ley-general-del-sistema-de-medios-de-impugnacion-en-materia-electoral",
+          "law_title": "Ley General del Sistema de Medios de Impugnación en Materia Electoral",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2025-11-14",
+          "unit_id": "article:12",
+          "number": "12",
+          "quote": "s, la representación legal se acreditará en los términos del convenio respectivo, de conformidad con lo dispuesto en el Código Federal de Instituciones y Procedimientos Electorales."
+        }
+      ]
+    },
+    {
+      "key": "lfrt",
+      "abrogated_law": "Ley Federal de Radio y Televisión",
+      "abrogation_dof": "2014-07-14",
+      "replacement": "LFTR (2014) -> LMTR (2025)",
+      "live_articles": 3,
+      "live_laws": 2,
+      "live_federal_laws": 2,
+      "live_state_laws": 0,
+      "orphan_reglamento_articles": 18,
+      "orphan_reglamentos": [
+        "reglamento-ley-federal-radio-television-materia-concesiones-permisos-contenido-t"
+      ],
+      "sample_live": [
+        {
+          "law_id": "ley-de-aguas-nacionales",
+          "law_title": "Ley de Aguas Nacionales",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2025-12-11",
+          "unit_id": "article:84-bis-1",
+          "number": "84 BIS 1",
+          "quote": "spondan, con el propósito de utilizar medios masivos de comunicación para su difusión, en los términos dispuestos en la Ley Federal de Radio y Televisión."
+        },
+        {
+          "law_id": "ley-de-aguas-nacionales",
+          "law_title": "Ley de Aguas Nacionales",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2025-12-11",
+          "unit_id": "article:84-bis-2",
+          "number": "84 BIS 2",
+          "quote": "ecursos naturales, así como la protección de ecosistemas vitales y del medio ambiente, en los términos dispuestos en la Ley Federal de Radio y Televisión."
+        },
+        {
+          "law_id": "reglamento-ley-federal-cinematografia",
+          "law_title": "Reglamento de la Ley Federal de Cinematografia",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2001-03-29",
+          "unit_id": "article:6",
+          "number": "6",
+          "quote": "distribución, emisión o difusión de películas a través de cualquier medio electrónico, se estará a lo dispuesto por la Ley Federal de Radio y Televisión, la Ley Federal de Telecomunicaciones y sus respectivos Reglamentos."
+        }
+      ]
+    },
+    {
+      "key": "lisuv",
+      "abrogated_law": "Ley del Impuesto sobre Tenencia o Uso de Vehículos",
+      "abrogation_dof": "2007-12-21 (vigencia 2012-01-01)",
+      "replacement": "Derogada federalmente (impuesto estatal)",
+      "live_articles": 1,
+      "live_laws": 1,
+      "live_federal_laws": 1,
+      "live_state_laws": 0,
+      "orphan_reglamento_articles": 0,
+      "orphan_reglamentos": [],
+      "sample_live": [
+        {
+          "law_id": "cff",
+          "law_title": "Código Fiscal de la Federación / Obligaciones digitales",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2026-04-09",
+          "unit_id": "article:81",
+          "number": "81",
+          "quote": "por el artículo 31, sexto párrafo de este Código. No presentar la información a que se refieren los artículos 17 de la Ley del Impuesto sobre Tenencia o Uso de Vehículos o 19, fracciones VIII, IX y XII, de la Ley del Impuesto Especial sobre Producción y Servicios, dentro del plazo previsto en dichos precepto"
+        }
+      ]
+    },
+    {
+      "key": "lgisms",
+      "abrogated_law": "Ley General de Instituciones y Sociedades Mutualistas de Seguros",
+      "abrogation_dof": "2013-04-04 (vigencia 2015-04-04)",
+      "replacement": "LISF",
+      "live_articles": 14,
+      "live_laws": 9,
+      "live_federal_laws": 8,
+      "live_state_laws": 1,
+      "orphan_reglamento_articles": 0,
+      "orphan_reglamentos": [],
+      "sample_live": [
+        {
+          "law_id": "lic",
+          "law_title": "Ley de Instituciones de Crédito / Banca y servicios financieros",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2025-11-14",
+          "unit_id": "article:46",
+          "number": "46",
+          "quote": "diversos medios de pago; Intervenir en la contratación de seguros para lo cual deberán cumplir con lo establecido en la Ley General de Instituciones y Sociedades Mutualistas de Seguros y en las disposiciones de carácter general que de la misma emanen, y Las análogas o conexas que autorice la Secretaría de Hacienda y Crédit"
+        },
+        {
+          "law_id": "rliva",
+          "law_title": "Reglamento de la Ley del Impuesto al Valor Agregado / Fiscal",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2014-09-25",
+          "unit_id": "article:36",
+          "number": "36",
+          "quote": "ectos del artículo 15, fracción IX de la Ley, se entiende por seguros de vida, los que bajo esta denominación señale la Ley General de Instituciones y Sociedades Mutualistas de Seguros."
+        },
+        {
+          "law_id": "baja-california-ley-de-movilidad",
+          "law_title": "Ley de Movilidad Sustentable y Transporte del Estado de Baja California",
+          "level": "estatal",
+          "jurisdiction": "Baja California",
+          "edition": "2025-10-03",
+          "unit_id": "article:2",
+          "number": "2",
+          "quote": "de accidentes o daños personales o contra terceros, las cuales se encuentran autorizadas obligatoriamente conforme a la Ley General de Instituciones y Sociedades Mutualistas de Seguros, y por la Comisión Nacional para la Protección y Defensa de los Usuarios de Servicios Financieros; Subsistema: Es cada uno de los elementos"
+        },
+        {
+          "law_id": "ley-de-ahorro-y-credito-popular",
+          "law_title": "Ley de Ahorro y Crédito Popular",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2025-11-14",
+          "unit_id": "article:36",
+          "number": "36",
+          "quote": "cuenta de alguna institución de seguros o Sociedad mutualista de seguros, debidamente autorizada de conformidad con la Ley General de Instituciones y Sociedades Mutualistas de Seguros y sujetándose a lo establecido en el Artículo 41 de la referida Ley. Distribuir fianzas, en términos de las disposiciones aplicables a dich"
+        },
+        {
+          "law_id": "ley-de-fondos-de-aseguramiento-agropecuario-y-rural",
+          "law_title": "Ley de Fondos de Aseguramiento Agropecuario y Rural",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2025-11-14",
+          "unit_id": "article:2o",
+          "number": "2o",
+          "quote": "como Fondos de Aseguramiento Agropecuario y Rural, en los términos de esta Ley y de lo previsto en el artículo 13 de la Ley General de Instituciones y Sociedades Mutualistas de Seguros; Agroasemex, a AGROASEMEX, S.A., Institución Nacional de Seguros; Organismo Integrador, en singular o plural, a las Asociaciones de Fondos"
+        }
+      ]
+    },
+    {
+      "key": "lfif",
+      "abrogated_law": "Ley Federal de Instituciones de Fianzas",
+      "abrogation_dof": "2013-04-04 (vigencia 2015-04-04)",
+      "replacement": "LISF",
+      "live_articles": 10,
+      "live_laws": 10,
+      "live_federal_laws": 5,
+      "live_state_laws": 5,
+      "orphan_reglamento_articles": 0,
+      "orphan_reglamentos": [],
+      "sample_live": [
+        {
+          "law_id": "cdmx-codigo-civil",
+          "law_title": "Código Civil para el Distrito Federal",
+          "level": "estatal",
+          "jurisdiction": "Ciudad de México",
+          "edition": "2026-08-20",
+          "unit_id": "article:3043",
+          "number": "3043",
+          "quote": "lo establecido en el artículo 2852 de este Código, así como las fianzas a que se refieren los artículos 31 y 100 de la Ley Federal de Instituciones de Fianzas. Los convenios emanados del procedimiento de mediación que cumplan con los requisitos previstos por el artículo 38 de la Ley de Justicia Al"
+        },
+        {
+          "law_id": "colima-codigo-fiscal",
+          "law_title": "Código Fiscal del Estado de Colima",
+          "level": "estatal",
+          "jurisdiction": "Colima",
+          "edition": "2025-07-12",
+          "unit_id": "article:135",
+          "number": "135",
+          "quote": "rgadas para garantizar obligaciones fiscales a cargo de terceros, al hacerse exigibles, se aplicará lo dispuesto por la Ley Federal de Instituciones de Fianzas."
+        },
+        {
+          "law_id": "durango-codigo-fiscal",
+          "law_title": "Código Fiscal del Estado de Durango",
+          "level": "estatal",
+          "jurisdiction": "Durango",
+          "edition": "2025-12-14",
+          "unit_id": "article:151",
+          "number": "151",
+          "quote": "uen a favor del Estado, se harán efectivas a través del procedimiento administrativo de ejecución, o en su caso, por la Ley Federal de Instituciones de Fianzas. La póliza en que se haga constar la fianza, deberá quedar en poder y guarda de la autoridad recaudadora que sea competente para cobrar el"
+        },
+        {
+          "law_id": "nayarit-codigo-fiscal",
+          "law_title": "Código Fiscal del Estado de Nayarit",
+          "level": "estatal",
+          "jurisdiction": "Nayarit",
+          "edition": "2022-12-19",
+          "unit_id": "article:109",
+          "number": "109",
+          "quote": "rgadas para garantizar obligaciones fiscales a cargo de terceros, al hacerse exigibles, se aplicará lo dispuesto por la Ley Federal de Instituciones de Fianzas."
+        },
+        {
+          "law_id": "reglamento-articulo-95-ley-federal-instituciones-fianzas-cobro-fianzas-otorgadas",
+          "law_title": "Reglamento del Articulo 95 de la Ley Federal de Instituciones de Fianzas, para el Cobro de Fianzas Otorgadas a Favor de la Federación, del Distrito Federal, de los Estados y de los Municipios, Distintas de las que Garantizan Obligaciones Fiscales Federales a Cargo de Terceros",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "1991-01-15",
+          "unit_id": "article:3o",
+          "number": "3o",
+          "quote": "de las inversiones de la reserva de fianzas en vigor, en los términos señalados por el artículo 55, fracción IV, de la Ley Federal de Instituciones de Fianzas, bastantes para cubrir el importe de lo reclamado, mismo que se pondrá a disposición de la oficina ejecutora. En caso de que la institución"
+        }
+      ]
+    },
+    {
+      "key": "lsi",
+      "abrogated_law": "Ley de Sociedades de Inversión",
+      "abrogation_dof": "2014-01-10",
+      "replacement": "Ley de Fondos de Inversión",
+      "live_articles": 9,
+      "live_laws": 6,
+      "live_federal_laws": 6,
+      "live_state_laws": 0,
+      "orphan_reglamento_articles": 0,
+      "orphan_reglamentos": [],
+      "sample_live": [
+        {
+          "law_id": "lic",
+          "law_title": "Ley de Instituciones de Crédito / Banca y servicios financieros",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2025-11-14",
+          "unit_id": "article:106",
+          "number": "106",
+          "quote": "e Valores; Desempeñar los fideicomisos, mandatos o comisiones a que se refiere el segundo párrafo del artículo 88 de la Ley de Sociedades de Inversión; Actuar en fideicomisos, mandatos o comisiones a través de los cuales se evadan limitaciones o prohibiciones contenidas en las leyes financ"
+        },
+        {
+          "law_id": "lmv",
+          "law_title": "Ley del Mercado de Valores / Emisoras, valores e intermediarios",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2025-11-14",
+          "unit_id": "article:22",
+          "number": "22",
+          "quote": "deuda, de renta variable y especializadas en fondos para el retiro, las cuales estarán sujetas, según corresponda, a la Ley de Sociedades de Inversión, a la Ley de los Sistemas de Ahorro para el Retiro y a las disposiciones de carácter general que emanen de dichas leyes. La revelación de i"
+        },
+        {
+          "law_id": "ley-de-instituciones-de-seguros-y-de-fianzas",
+          "law_title": "Ley de Instituciones de Seguros y de Fianzas",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2025-11-14",
+          "unit_id": "article:118",
+          "number": "118",
+          "quote": "oporcionar de manera directa a las sociedades de inversión servicios de distribución de acciones, en los términos de la Ley de Sociedades de Inversión; Adquirir, construir y administrar viviendas de interés social e inmuebles urbanos de productos regulares; Adquirir los bienes muebles e in"
+        },
+        {
+          "law_id": "ley-de-instituciones-de-seguros-y-de-fianzas",
+          "law_title": "Ley de Instituciones de Seguros y de Fianzas",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2025-11-14",
+          "unit_id": "article:294",
+          "number": "294",
+          "quote": "eyes financieras; Actuar como fiduciarias en los fideicomisos a que se refiere el segundo párrafo del artículo 88 de la Ley de Sociedades de Inversión, y Celebrar fideicomisos en los que se administren sumas de dinero que aporten periódicamente grupos de consumidores integrados mediante si"
+        },
+        {
+          "law_id": "ley-de-instituciones-de-seguros-y-de-fianzas",
+          "law_title": "Ley de Instituciones de Seguros y de Fianzas",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2025-11-14",
+          "unit_id": "article:295",
+          "number": "295",
+          "quote": "eyes financieras; Actuar como fiduciarias en los fideicomisos a que se refiere el segundo párrafo del artículo 88 de la Ley de Sociedades de Inversión, y Celebrar fideicomisos en los que se administren sumas de dinero que aporten periódicamente grupos de consumidores integrados mediante si"
+        }
+      ]
+    },
+    {
+      "key": "lspee",
+      "abrogated_law": "Ley del Servicio Público de Energía Eléctrica",
+      "abrogation_dof": "2014-08-11",
+      "replacement": "LIE (2014) -> LSE (2025)",
+      "live_articles": 3,
+      "live_laws": 3,
+      "live_federal_laws": 3,
+      "live_state_laws": 0,
+      "orphan_reglamento_articles": 0,
+      "orphan_reglamentos": [],
+      "sample_live": [
+        {
+          "law_id": "ley-de-energia-para-el-campo",
+          "law_title": "Ley de Energía para el Campo",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2012-12-28",
+          "unit_id": "article:5o",
+          "number": "5o",
+          "quote": "l e internacional. También se observarán las disposiciones señaladas en los artículos 12 fracciones VI y VII y 31 de la Ley del Servicio Público de Energía Eléctrica. Los precios y tarifas de estímulo que se autoricen para las diferentes actividades agropecuarias, serán iguales para todos los productores"
+        },
+        {
+          "law_id": "reglamento-ley-aguas-nacionales",
+          "law_title": "Reglamento de la Ley de Aguas Nacionales",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2014-08-25",
+          "unit_id": "article:120",
+          "number": "120",
+          "quote": "rior, las personas físicas o morales a que se refiere este artículo deberán cumplir, en todo caso, con lo dispuesto en la Ley del Servicio Público de Energía Eléctrica y su Reglamento."
+        },
+        {
+          "law_id": "reglamento-ley-servicio-publico-energia-electrica-materia-aportaciones",
+          "law_title": "Reglamento de la Ley del Servicio Público de Energía Eléctrica, en Materia de Aportaciones",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2014-10-31",
+          "unit_id": "article:3o",
+          "number": "3o",
+          "quote": "rporen al sistema eléctrico nacional, elaboradas por el suministrador y aprobadas por la Secretaría de Energía; Ley: La Ley del Servicio Público de Energía Eléctrica; Media tensión: La tensión de suministro a niveles mayores a un kilovolt, pero menores o iguales a 35 kilovolts; Modificación: Las obras de"
+        }
+      ]
+    },
+    {
+      "key": "lrspbc",
+      "abrogated_law": "Ley Reglamentaria del Servicio Público de Banca y Crédito",
+      "abrogation_dof": "1990-07-18",
+      "replacement": "Ley de Instituciones de Crédito",
+      "live_articles": 23,
+      "live_laws": 4,
+      "live_federal_laws": 4,
+      "live_state_laws": 0,
+      "orphan_reglamento_articles": 0,
+      "orphan_reglamentos": [],
+      "sample_live": [
+        {
+          "law_id": "ley-organica-de-nacional-financiera",
+          "law_title": "Ley Orgánica de Nacional Financiera",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2014-01-10",
+          "unit_id": "article:12",
+          "number": "12",
+          "quote": "ita por el Gobierno Federal y por personas físicas o morales mexicanas, apegado a lo dispuesto por el Artículo 15 de la Ley Reglamentaria del Servicio Público de Banca y Crédito. La Secretaría de Hacienda y Crédito Público podrá autorizar qué entidades de la Administración Pública Federal y los gobiernos de las enti"
+        },
+        {
+          "law_id": "ley-organica-de-nacional-financiera",
+          "law_title": "Ley Orgánica de Nacional Financiera",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2014-01-10",
+          "unit_id": "article:13",
+          "number": "13",
+          "quote": "El capital neto a que se refiere el artículo 34 de la Ley Reglamentaria del Servicio Público de Banca y Crédito, será el que fije la Secretaría de Hacienda y Crédito Público oyendo la opinión del Banco de México y de la Comisión Nacional Bancaria y de"
+        },
+        {
+          "law_id": "ley-organica-de-nacional-financiera",
+          "law_title": "Ley Orgánica de Nacional Financiera",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2014-01-10",
+          "unit_id": "article:20",
+          "number": "20",
+          "quote": "El Consejo dirigirá a la Sociedad en los términos de lo previsto por el artículo 20 y demás relativos de la Ley Reglamentaria del Servicio Público de Banca y Crédito. El Consejo Directivo podrá acordar la realización de las operaciones inherentes al objeto de la Sociedad. Los acuerdos que en su caso dict"
+        },
+        {
+          "law_id": "ley-organica-de-nacional-financiera",
+          "law_title": "Ley Orgánica de Nacional Financiera",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2014-01-10",
+          "unit_id": "article:22",
+          "number": "22",
+          "quote": "rédito Público, debiendo recaer ese nombramiento en persona que reúna los requisitos que establece el artículo 24 de la Ley Reglamentaria del Servicio Público de Banca y Crédito."
+        },
+        {
+          "law_id": "ley-organica-de-nacional-financiera",
+          "law_title": "Ley Orgánica de Nacional Financiera",
+          "level": "federal",
+          "jurisdiction": "Federal",
+          "edition": "2014-01-10",
+          "unit_id": "article:28",
+          "number": "28",
+          "quote": "Las operaciones y servicios de la Sociedad, se regirán por lo dispuesto en la presente Ley, por la Ley Reglamentaria del Servicio Público de Banca y Crédito, por la Ley Orgánica del Banco de México y por las demás disposiciones legales aplicables."
+        }
+      ]
+    }
+  ],
+  "verified_date": "2026-12-10"
+}

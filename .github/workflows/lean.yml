@@ -47,22 +47,16 @@ jobs:
             MxLaw.PensionesLss2030 \
             MxLaw.AmparoAuditoria \
             MxLaw.CnppAuditoria \
-            MxLaw.ParchesVerificados
+            MxLaw.ParchesVerificados \
+            MxLaw.Mutation
 
-      - name: Check zero sorry and zero native_decide in formal modules
+      - name: Run axiom and trust-minimization audit (Audit.lean)
+        run: bash tools/audit.sh
+
+      - name: Verify generated Lean modules, faults, and summary are up to date
         run: |
-          python3 - <<'PY'
-          import re
-          from pathlib import Path
-          bad = []
-          for p in sorted(Path("MxLaw").glob("*.lean")):
-              code = re.sub(r"`[^`\n]*`", "", p.read_text("utf8"))
-              if re.search(r"\bsorry\b|\bnative_decide\b", code):
-                  bad.append(str(p))
-          if bad:
-              raise SystemExit(f"Forbidden sorry/native_decide in: {bad}")
-          print("Formal modules clean: zero sorry, zero native_decide.")
-          PY
+          python3 tools/generate.py
+          git diff --exit-code -- MxLaw/Gen MxLaw.lean faults summary.json
 
       - name: Run CLI Bill Linter self-test
         run: python3 tools/lint_bill.py --self-test
@@ -76,3 +70,6 @@ jobs:
           test "$H1" = "$H2"
           echo "Site determinism verified: $H1"
           git diff --exit-code docs/index.html
+
+      - name: Verify site-to-Lean numerical parity
+        run: python3 tools/check_site_agreement.py

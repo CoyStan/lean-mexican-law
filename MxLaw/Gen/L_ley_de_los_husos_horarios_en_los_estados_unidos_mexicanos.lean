@@ -7,11 +7,14 @@ set_option maxRecDepth 100000
 namespace MxLaw.Gen.L_ley_de_los_husos_horarios_en_los_estados_unidos_mexicanos
 open MxLaw
 
-def articles_0 : List MxLaw.Unit := [{ key := "1", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }, { key := "2", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }, { key := "3", repealed := false, fracciones := ["I", "II", "III", "IV", "V"], incisos := ([] : List String), parrafos := 1 }, { key := "4", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }, { key := "5", repealed := false, fracciones := ["I", "II", "III"], incisos := ([] : List String), parrafos := 2 }, { key := "6", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 4 }, { key := "7", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }]
+def h_0 : String := "chapter:primero"
+def h_1 : String := "chapter:segundo"
+def h_2 : String := "chapter:tercero"
+def articles_0 : List MxLaw.Unit := [{ key := "1", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1, sectionPath := h_0 }, { key := "2", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1, sectionPath := h_0 }, { key := "3", repealed := false, fracciones := ["I", "II", "III", "IV", "V"], incisos := ([] : List String), parrafos := 1, sectionPath := h_0 }, { key := "4", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1, sectionPath := h_0 }, { key := "5", repealed := false, fracciones := ["I", "II", "III"], incisos := ([] : List String), parrafos := 2, sectionPath := h_1 }, { key := "6", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 4, sectionPath := h_2 }, { key := "7", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1, sectionPath := h_2 }]
 def articles : List MxLaw.Unit := articles_0
 def transitorios_0 : List MxLaw.Unit := [{ key := "Primero", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }, { key := "Segundo", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }, { key := "Tercero", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }, { key := "Cuarto", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }]
 def transitorios : List MxLaw.Unit := transitorios_0
-def law : Law := { id := "ley-de-los-husos-horarios-en-los-estados-unidos-mexicanos", articles := articles, transitorios := transitorios }
+def law : Law := { id := "ley-de-los-husos-horarios-en-los-estados-unidos-mexicanos", edition := "2022-11-29", sections := [h_0, h_1, h_2], articles := articles, transitorios := transitorios }
 def refs : List MxLaw.Ref := ([] : List MxLaw.Ref)
 def trie_0 : ByteTrie := (ByteTrie.node (some 0) [])
 def trie_1 : ByteTrie := (ByteTrie.node (some 1) [])

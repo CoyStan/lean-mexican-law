@@ -11,8 +11,8 @@ def articles_0 : List MxLaw.Unit := [{ key := "1", repealed := false, fracciones
 def articles : List MxLaw.Unit := articles_0
 def transitorios_0 : List MxLaw.Unit := [{ key := "UNICO", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }]
 def transitorios : List MxLaw.Unit := transitorios_0
-def law : Law := { id := "ley-sobre-la-celebracion-de-tratados", articles := articles, transitorios := transitorios }
-def refs_0 : List MxLaw.Ref := [{ pos := 7, site := "ley-sobre-la-celebracion-de-tratados/article:10o", citedKey := "8" }, { pos := 7, site := "ley-sobre-la-celebracion-de-tratados/article:11", citedKey := "8" }, { pos := 7, site := "ley-sobre-la-celebracion-de-tratados/article:9o", citedKey := "8" }]
+def law : Law := { id := "ley-sobre-la-celebracion-de-tratados", edition := "2025-11-14", sections := ([] : List String), articles := articles, transitorios := transitorios }
+def refs_0 : List MxLaw.Ref := [{ pos := 1, site := "ley-de-aviacion-civil/article:2", citedKey := "2", citedFracs := ["I"] }, { pos := 1, site := "ley-de-cooperacion-internacional-para-el-desarrollo/article:4", citedKey := "2", citedFracs := ["I"] }, { pos := 1, site := "reglamento-ley-federal-proteccion-propiedad-industrial/article:2", citedKey := "2", citedFracs := ["II"] }, { pos := 7, site := "ley-sobre-la-celebracion-de-tratados/article:10o", citedKey := "8" }, { pos := 7, site := "ley-sobre-la-celebracion-de-tratados/article:11", citedKey := "8" }, { pos := 7, site := "ley-sobre-la-celebracion-de-tratados/article:9o", citedKey := "8" }]
 def refs : List MxLaw.Ref := refs_0
 def trie_0 : ByteTrie := (ByteTrie.node (some 0) [(48, (ByteTrie.node (some 9) [])), (49, (ByteTrie.node (some 10) []))])
 def trie_1 : ByteTrie := (ByteTrie.node (some 1) [])

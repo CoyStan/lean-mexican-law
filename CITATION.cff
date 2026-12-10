@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "Mexican Law in Lean 4 (lean-mexican-law)"
+message: "If you use this corpus, formal proofs, or defect dataset, please cite it as below."
+type: software
+authors:
+  - given-names: Quetzali
+    family-names: Ramírez Guillén
+repository-code: "https://github.com/CoyStan/lean-mexican-law"
+url: "https://coystan.github.io/lean-mexican-law/"
+abstract: >-
+  Machine-checked structural index of 758 Mexican federal and state statutes (247,266 articles,
+  64,410 verified intra-law and cross-law citations, AST hierarchy paths, and 6,399 statutory
+  definitions) paired with 18 formal Lean 4 proof modules covering fiscal, labor, pension,
+  electoral, constitutional, amparo, criminal-procedure, and legislative bill-linting properties.
+keywords:
+  - Lean 4
+  - formal verification
+  - Mexican law
+  - computational law
+  - rules as code
+  - legal informatics
+date-released: "2026-12-10"

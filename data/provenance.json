@@ -3,15 +3,16 @@
  "base_repo": "../radar-normativo-mx",
  "counts": {
   "corrections": {
-   "extended_key": 871,
+   "extended_key": 896,
    "retargeted_by_full_title": 258,
-   "thousands_separator": 483
+   "thousands_separator": 485
   },
+  "definitions": 6399,
   "laws": 758,
-  "references": 57936,
-  "references_prepass": 53277,
+  "references": 64410,
+  "references_prepass": 59751,
   "units": 284655,
-  "unresolved_prepass": 590
+  "unresolved_prepass": 671
  },
  "upstream_manifests": {
   "05_deterministic_enrichment": {
@@ -22,12 +23,12 @@
    },
    "edges_enriched": {
     "path": "build/tables/edges_enriched.parquet",
-    "rows": 128224,
-    "sha256": "88ef4b8456d663861000a24e33b134d240ac5f3070ce0c77bd45e93f1dd1d0f2"
+    "rows": 134849,
+    "sha256": "7b581729df6161b230dddaecc6bb21ffcaf824fc97a47831e9c8718e60344363"
    },
    "extractor_audit_tax": {
     "path": "reports/extractor_audit_tax.md",
-    "sha256": "5b839a37bf80f7e08180155df10910d1d2053a9ed6c19ddf447939a6af1368fc"
+    "sha256": "d0fdb519f387fb7892042cdddf293689bd7af61fbd9aabb1923bb3483f364d76"
    },
    "extractor_disagreements": {
     "path": "build/tables/extractor_disagreements.parquet",
@@ -46,8 +47,8 @@
    },
    "unresolved_refs": {
     "path": "build/tables/unresolved_refs.parquet",
-    "rows": 935,
-    "sha256": "ec1c81a1daf78e199c10fac01a79584d22374f2a7829deba3650f68982108ea9"
+    "rows": 1017,
+    "sha256": "22933f67d9dab41725175f9b5b89befb3e659a1f2dec22498876f0d7ae594214"
    }
   }
  }

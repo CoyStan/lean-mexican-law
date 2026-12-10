@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Mexican Legislative Bill Linter (587-law structural + hygiene + quantitative ripple checker).
+"""Mexican Legislative Bill Linter (structural + hygiene + quantitative ripple checker).
 
-Applies a JSON bill patch to the pinned 587-law corpus in data/ (208,151 articles, 50,141
-citations) and reports:
+Applies a JSON bill patch to the pinned statutory corpus in data/ and reports:
   1. Blast radius: active intra-law and cross-law citations broken by repealing an article/fraccion.
   2. Dangling citations introduced by new or modified article text.
   3. Duplicate article keys introduced by adding an existing article number.
   4. Drafting hygiene on new/modified text:
        - salario minimo indexing (violates 2016 constitutional UMA reform)
-       - mentions of extinguished federal organs (COFECE, IFT, INAI, CONEVAL, PGR, Policia Federal, CFPP 1934)
+       - mentions of extinguished federal organs (COFECE, IFT, INAI, CONEVAL, PGR, Policia Federal)
+       - citations to major abrogated federal statutes (CFPP 1934, LFRASP, LFTAIPG, LFMN, COFIPE, LPI, LFRT)
        - digit-vs-word numerical mismatches (e.g. "30 (veinte)")
   5. Cross-statute quantitative ripple checks mirrored from MxLaw/BillLinter.lean
      (e.g. pending LFT Art. 87 30-day aguinaldo bill -> LISR Art. 93 fr. XIV & IMSS SBC impact).
@@ -40,6 +40,12 @@ EXTINCT_ORGANS = [
     ("policia_federal", re.compile(r"\bPolic[ií]a\s+Federal(?:\s+Preventiva)?\b", re.I)),
     ("pgr", re.compile(r"\bProcuradur[ií]a\s+General\s+de\s+la\s+Rep[uú]blica\b", re.I)),
     ("cfpp_1934", re.compile(r"\bC[oó]digo\s+Federal\s+de\s+Procedimientos\s+Penales\b", re.I)),
+    ("lfrasp_2002", re.compile(r"\bLey\s+Federal\s+de\s+Responsabilidades\s+Administrativas\s+de\s+los\s+Servidores\s+P[uú]blicos\b", re.I)),
+    ("lftaipg_2002", re.compile(r"\bLey\s+Federal\s+de\s+Transparencia\s+y\s+Acceso\s+a\s+la\s+Informaci[oó]n\s+P[uú]blica\s+Gubernamental\b", re.I)),
+    ("lfmn_1992", re.compile(r"\bLey\s+Federal\s+sobre\s+Metrolog[ií]a\s+y\s+Normalizaci[oó]n\b", re.I)),
+    ("cofipe_2008", re.compile(r"\bC[oó]digo\s+Federal\s+de\s+Instituciones\s+y\s+Procedimientos\s+Electorales\b", re.I)),
+    ("lpi_1991", re.compile(r"\bLey\s+de\s+la\s+Propiedad\s+Industrial\b", re.I)),
+    ("lfrt_1960", re.compile(r"\bLey\s+Federal\s+de\s+Radio\s+y\s+Televisi[oó]n\b", re.I)),
 ]
 
 SMG_INDEX_RE = re.compile(
@@ -299,7 +305,7 @@ def lint_bill(bill: dict, corpus=None) -> dict:
         kind = op["op"]
         lid = op["law_id"]
         if lid not in laws:
-            raise ValueError(f"Operation #{idx}: unknown law_id '{lid}' (not in 587-law corpus)")
+            raise ValueError(f"Operation #{idx}: unknown law_id '{lid}' (not in {len(laws)}-law corpus)")
 
         if kind == "repeal_article":
             key = norm_key(op["article_key"])

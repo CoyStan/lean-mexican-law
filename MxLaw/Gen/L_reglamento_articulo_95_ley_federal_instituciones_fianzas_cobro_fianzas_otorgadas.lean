@@ -11,7 +11,7 @@ def articles_0 : List MxLaw.Unit := [{ key := "1", repealed := false, fracciones
 def articles : List MxLaw.Unit := articles_0
 def transitorios_0 : List MxLaw.Unit := [{ key := "PRIMERO", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }, { key := "SEGUNDO", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }, { key := "TERCERO", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 2 }]
 def transitorios : List MxLaw.Unit := transitorios_0
-def law : Law := { id := "reglamento-articulo-95-ley-federal-instituciones-fianzas-cobro-fianzas-otorgadas", articles := articles, transitorios := transitorios }
+def law : Law := { id := "reglamento-articulo-95-ley-federal-instituciones-fianzas-cobro-fianzas-otorgadas", edition := "1991-01-15", sections := ([] : List String), articles := articles, transitorios := transitorios }
 def refs_0 : List MxLaw.Ref := [{ pos := 0, site := "reglamento-articulo-95-ley-federal-instituciones-fianzas-cobro-fianzas-otorgadas/article:3o", citedKey := "1" }, { pos := 2, site := "reglamento-articulo-95-ley-federal-instituciones-fianzas-cobro-fianzas-otorgadas/article:4o", citedKey := "3", citedFracs := ["IV"] }]
 def refs : List MxLaw.Ref := refs_0
 def trie_0 : ByteTrie := (ByteTrie.node (some 0) [])

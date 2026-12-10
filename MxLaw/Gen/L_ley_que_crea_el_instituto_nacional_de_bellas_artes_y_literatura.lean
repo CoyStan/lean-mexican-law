@@ -11,7 +11,7 @@ def articles_0 : List MxLaw.Unit := [{ key := "1", repealed := false, fracciones
 def articles : List MxLaw.Unit := articles_0
 def transitorios_0 : List MxLaw.Unit := [{ key := "PRIMERO", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }, { key := "SEGUNDO", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }, { key := "TERCERO", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 3 }]
 def transitorios : List MxLaw.Unit := transitorios_0
-def law : Law := { id := "ley-que-crea-el-instituto-nacional-de-bellas-artes-y-literatura", articles := articles, transitorios := transitorios }
+def law : Law := { id := "ley-que-crea-el-instituto-nacional-de-bellas-artes-y-literatura", edition := "2015-12-17", sections := ([] : List String), articles := articles, transitorios := transitorios }
 def refs_0 : List MxLaw.Ref := [{ pos := 1, site := "ley-que-crea-el-instituto-nacional-de-bellas-artes-y-literatura/article:4", citedKey := "2" }]
 def refs : List MxLaw.Ref := refs_0
 def trie_0 : ByteTrie := (ByteTrie.node (some 0) [(48, (ByteTrie.node (some 9) [])), (49, (ByteTrie.node (some 10) [])), (50, (ByteTrie.node (some 11) [])), (51, (ByteTrie.node (some 12) [])), (52, (ByteTrie.node (some 13) [])), (53, (ByteTrie.node (some 14) [])), (54, (ByteTrie.node (some 15) []))])

@@ -11,8 +11,8 @@ def articles_0 : List MxLaw.Unit := [{ key := "1", repealed := false, fracciones
 def articles : List MxLaw.Unit := articles_0
 def transitorios_0 : List MxLaw.Unit := [{ key := "Primero", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }, { key := "Segundo", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }, { key := "Tercero", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }]
 def transitorios : List MxLaw.Unit := transitorios_0
-def law : Law := { id := "ley-para-determinar-el-valor-de-la-unidad-de-medida-y-actualizacion", articles := articles, transitorios := transitorios }
-def refs_0 : List MxLaw.Ref := [{ pos := 1, site := "reglamento-ley-federal-juegos-sorteos/article:3", citedKey := "2", citedFracs := ["III"] }, { pos := 3, site := "ley-para-determinar-el-valor-de-la-unidad-de-medida-y-actualizacion/transitory:tercero", citedKey := "4" }, { pos := 4, site := "ley-para-determinar-el-valor-de-la-unidad-de-medida-y-actualizacion/transitory:segundo", citedKey := "5" }]
+def law : Law := { id := "ley-para-determinar-el-valor-de-la-unidad-de-medida-y-actualizacion", edition := "2016-12-30", sections := ([] : List String), articles := articles, transitorios := transitorios }
+def refs_0 : List MxLaw.Ref := [{ pos := 1, site := "reglamento-ley-federal-juegos-sorteos/article:3", citedKey := "2", citedFracs := ["III"] }, { pos := 2, site := "quintana-roo-codigo-fiscal/article:18", citedKey := "3" }, { pos := 3, site := "ley-para-determinar-el-valor-de-la-unidad-de-medida-y-actualizacion/transitory:tercero", citedKey := "4" }, { pos := 4, site := "ley-para-determinar-el-valor-de-la-unidad-de-medida-y-actualizacion/transitory:segundo", citedKey := "5" }, { pos := 4, site := "quintana-roo-codigo-fiscal/article:18", citedKey := "5" }]
 def refs : List MxLaw.Ref := refs_0
 def trie_0 : ByteTrie := (ByteTrie.node (some 0) [])
 def trie_1 : ByteTrie := (ByteTrie.node (some 1) [])

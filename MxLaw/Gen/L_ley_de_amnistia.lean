@@ -11,7 +11,7 @@ def articles_0 : List MxLaw.Unit := [{ key := "1", repealed := false, fracciones
 def articles : List MxLaw.Unit := articles_0
 def transitorios_0 : List MxLaw.Unit := [{ key := "Primero", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 2 }, { key := "Segundo", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }, { key := "Tercero", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }, { key := "Cuarto", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }, { key := "Quinto", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }]
 def transitorios : List MxLaw.Unit := transitorios_0
-def law : Law := { id := "ley-de-amnistia", articles := articles, transitorios := transitorios }
+def law : Law := { id := "ley-de-amnistia", edition := "2024-06-14", sections := ([] : List String), articles := articles, transitorios := transitorios }
 def refs_0 : List MxLaw.Ref := [{ pos := 0, site := "ley-de-amnistia/article:2", citedKey := "1", citedFracs := ["I", "II"] }, { pos := 0, site := "ley-de-amnistia/article:3", citedKey := "1" }, { pos := 0, site := "ley-de-amnistia/article:3", citedKey := "1", citedFracs := ["VI"] }, { pos := 0, site := "ley-de-amnistia/article:4", citedKey := "1" }, { pos := 0, site := "ley-de-amnistia/article:5", citedKey := "1" }, { pos := 1, site := "ley-de-amnistia/article:9", citedKey := "2" }, { pos := 2, site := "ley-de-amnistia/transitory:primero", citedKey := "3" }]
 def refs : List MxLaw.Ref := refs_0
 def trie_0 : ByteTrie := (ByteTrie.node (some 0) [])

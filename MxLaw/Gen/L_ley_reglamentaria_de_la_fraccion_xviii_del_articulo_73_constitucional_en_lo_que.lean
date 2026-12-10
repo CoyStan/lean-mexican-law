@@ -11,7 +11,7 @@ def articles_0 : List MxLaw.Unit := [{ key := "primero", repealed := false, frac
 def articles : List MxLaw.Unit := articles_0
 def transitorios_0 : List MxLaw.Unit := [{ key := "UNICO", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }]
 def transitorios : List MxLaw.Unit := transitorios_0
-def law : Law := { id := "ley-reglamentaria-de-la-fraccion-xviii-del-articulo-73-constitucional-en-lo-que", articles := articles, transitorios := transitorios }
+def law : Law := { id := "ley-reglamentaria-de-la-fraccion-xviii-del-articulo-73-constitucional-en-lo-que", edition := "1982-12-27", sections := ([] : List String), articles := articles, transitorios := transitorios }
 def refs : List MxLaw.Ref := ([] : List MxLaw.Ref)
 def trie_0 : ByteTrie := (ByteTrie.node none [(114, (ByteTrie.node none [(105, (ByteTrie.node none [(109, (ByteTrie.node none [(101, (ByteTrie.node none [(114, (ByteTrie.node none [(111, (ByteTrie.node (some 0) []))]))]))]))]))]))])
 def trie_1 : ByteTrie := (ByteTrie.node none [(101, (ByteTrie.node none [(103, (ByteTrie.node none [(117, (ByteTrie.node none [(110, (ByteTrie.node none [(100, (ByteTrie.node none [(111, (ByteTrie.node (some 1) []))]))]))]))]))]))])

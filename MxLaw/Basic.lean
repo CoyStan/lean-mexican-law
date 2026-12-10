@@ -24,7 +24,8 @@ To keep Lean 4 kernel checking laptop-friendly even on 3,500-article civil codes
 
 namespace MxLaw
 
-/-- One article or transitorio. `key` is the normalised number. -/
+/-- One article or transitorio. `key` is the normalised number; `sectionPath` records its
+    structural AST path (`book/.../title/.../chapter/.../section/...`) when parsed. -/
 structure Unit where
   key : String
   repealed : Bool
@@ -32,11 +33,15 @@ structure Unit where
   repealedFracciones : List String := []
   incisos : List String
   parrafos : Nat
+  sectionPath : String := ""
   deriving Repr, DecidableEq
 
-/-- One text: its identifier in radar-normativo-mx, articles and transitorios in document order. -/
+/-- One text: its identifier in radar-normativo-mx, edition date, AST section paths,
+    articles and transitorios in document order. -/
 structure Law where
   id : String
+  edition : String := ""
+  sections : List String := []
   articles : List Unit
   transitorios : List Unit
   deriving Repr, DecidableEq

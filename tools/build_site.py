@@ -3,13 +3,18 @@
 # Every number on the page comes from summary.json, data/laws.csv, faults/confirmed_defects.csv,
 # reviews/official_verifications.json, reviews/uma_desindexacion_audit.json, reviews/parches_legislativos.json,
 # reviews/zombie_organs_audit.json, reviews/level0_dof_audit.json, reviews/cpeum_audit.json,
-# reviews/cpeum_rules.jsonl, reviews/amparo_audit.json, reviews/cnpp_audit.json or the sixteen formal Lean
+# reviews/cpeum_rules.jsonl, reviews/amparo_audit.json, reviews/cnpp_audit.json,
+# reviews/zombie_laws_audit.json, reviews/duplicate_keys_audit.json or the sixteen formal Lean
 # modules (nine statutory analyses, two of SCJN jurisprudence, the bill linter, the audits of the
 # Constitution, of the Ley de Amparo and of the Código Nacional de Procedimientos Penales, and the
 # verified patch proposals); a changed field or count crashes the build instead of drifting.
 # v11: the Level-1 corpus of 758 laws (462 federal, 296 state constitutions, codes and everyday laws).
 # reviews/level0_dof_audit.json and reviews/zombie_organs_audit.json were captured on the earlier
 # 587-law snapshot and keep their own totals.
+# v12: Level-1 closure. Every confirmed family gets a card: the curated ones below, and the rest are
+# written from the fields of reviews/official_verifications.json, so a new confirmed family needs no
+# copy here. Adds the abrogated laws still cited, the confirmed gazette duplicates, the mutation
+# tests (MxLaw/Mutation.lean) and the axiom audit (Audit.lean, tools/audit.sh).
 import csv
 import datetime
 import difflib
@@ -90,14 +95,34 @@ EDITORIAL_ORDER = [
     "lvgc_stale_102_103",
     "sonora_cc_family_split",
     "hidalgo_cc_family_split",
+    "lge_to_cpeum",
+    "sonora_constitucion_to_cpeum",
+    "tabasco_constitucion_art_61",
+    "cff_to_lisr",
+    "ley_reglamentaria_de_las_fracciones_i_y_ii_del_articulo_105_de_la_constitucion_p_to_cpeum",
+    "rlisr_to_lisr",
+    "ley_organica_de_la_procuraduria_de_la_defensa_del_contribuyente_to_cff",
 ]
-FEATURED = set(EDITORIAL_ORDER[:11])
+# the curated families of the Level-1 closure: citations to the federal Constitution, between tax
+# statutes and inside a state constitution
+V12_FAMILIES = EDITORIAL_ORDER[42:]
+# the order of the featured view; every other card follows in EDITORIAL_ORDER, then the synthesized ones
+FEATURED_ORDER = (
+    EDITORIAL_ORDER[:2] + V12_FAMILIES[:3] + EDITORIAL_ORDER[2:3] + V12_FAMILIES[3:4] + EDITORIAL_ORDER[3:5]
+    + V12_FAMILIES[4:5] + EDITORIAL_ORDER[5:11]
+)
+FEATURED = set(FEATURED_ORDER)
 # Families shown inside another family's card: the same regulation citing a second batch of repealed
 # articles, and two state revenue laws with the same defect. Counts stay per reference.
 CARD_MERGE = {
     "rlan_lan_34_35_2025": "rlan_stale_lan_27",
     "rlgv_fideicomiso_2020": "rglv_stale_lgv_175_177",
     "sonora_hacienda_art83_69_iv": "sinaloa_hacienda_muni_art19_15_ii",
+    # the same repealed target cited from a second instrument, or a second repealed target of the same citing text
+    "ley_reglamentaria_del_articulo_3_de_la_constitucion_politica_de_los_estados_unid_to_cpeum": "lge_to_cpeum",
+    "tamaulipas_constitucion_to_cpeum": "sonora_constitucion_to_cpeum",
+    "tabasco_constitucion_art_69": "tabasco_constitucion_art_61",
+    "cff_to_liva": "cff_to_lisr",
 }
 # the Level-1 expansion to state constitutions and everyday laws, and to regulation-to-statute citations
 L1_FAMILIES = EDITORIAL_ORDER[1:2] + EDITORIAL_ORDER[5:6] + EDITORIAL_ORDER[10:11] + EDITORIAL_ORDER[31:33]
@@ -118,6 +143,8 @@ V4_FAMILIES = EDITORIAL_ORDER[19:31]
 # {y0}/{y1} = jurisdictions and first/last repeal year of a multi-state family (all computed).
 # {date}/{month_year}/{year} = the single official date of a family (repeal, or the consolidated text checked).
 # "quote_law" picks which law's citing quote the card shows when the first entry is not the clearest.
+# "evidence" lists the official dates a card states in words; each must appear in the verification
+# entries of its family, so a changed finding crashes the build.
 EDITORIAL_COPY = {
     "cpeum_art79_repealed_95_ii": {
         "tag": "Fracción derogada",
@@ -407,6 +434,64 @@ EDITORIAL_COPY = {
         "takeaway": "Hidalgo separó el derecho de familia de su Código Civil en 1983, pero dejó {units} artículos vigentes apuntando a la numeración derogada.",
         "where": "Código Civil para el Estado de Hidalgo, {units} artículos",
         "reality": "Artículos de familia derogados desde el Periódico Oficial del 8 de noviembre de 1983. El art. 2476 se derogó en 2017.",
+    },
+    "lge_to_cpeum": {
+        "tag": "Fracción derogada",
+        "headline": "Dos leyes educativas se apoyan en una fracción del artículo 3o. constitucional derogada en 2024",
+        "takeaway": "El artículo 111 de la Ley General de Educación y los artículos 3, 31 y 43 de la ley reglamentaria de mejora continua de la educación remiten a la fracción IX del artículo 3o. de la Constitución, que creaba el sistema y el organismo de mejora continua. La reforma que extinguió a MEJOREDU derogó esa fracción.",
+        "where": "Ley General de Educación, art. 111; Ley Reglamentaria del Artículo 3o. de la Constitución en Materia de Mejora Continua de la Educación, arts. 3, 31 y 43",
+        "reality": "Fracción IX del art. 3o. constitucional derogada en el DOF del 20 de diciembre de 2024.",
+        "evidence": ["article:3o fr. IX: (DEROGADA, D.O.F. 20 DE DICIEMBRE DE 2024)"],
+    },
+    "sonora_constitucion_to_cpeum": {
+        "tag": "Fracción derogada",
+        "headline": "Las constituciones de Sonora y Tamaulipas invocan una fracción de la Constitución federal derogada en 2019",
+        "takeaway": "El artículo 64 de la Constitución de Sonora y el 91 de la de Tamaulipas facultan a sus autoridades con sujeción a la fracción XV del artículo 73 de la Constitución federal, sobre la antigua Guardia Nacional. Esa fracción se derogó con la reforma que creó la Guardia Nacional actual.",
+        "where": "Constitución Política del Estado de Sonora, art. 64; Constitución Política del Estado de Tamaulipas, art. 91",
+        "reality": "Fracción XV del art. 73 constitucional derogada en el DOF del 26 de marzo de 2019.",
+        "evidence": ["article:73 fr. XV: (DEROGADA, D.O.F. 26 DE MARZO DE 2019)"],
+    },
+    "tabasco_constitucion_art_61": {
+        "tag": "Artículos derogados",
+        "headline": "La Constitución de Tabasco remite a dos de sus propios artículos, derogados en 2018 y 2024",
+        "takeaway": "El artículo 36 faculta al Congreso local para expedir la ley reglamentaria del artículo 61, derogado en diciembre de 2024. El artículo 72, reformado en 2023, remite a los encargos del artículo 69, derogado desde 2018.",
+        "where": "Constitución Política del Estado Libre y Soberano de Tabasco, arts. 36 y 72",
+        "reality": "Art. 61 derogado en el Periódico Oficial del 16 de diciembre de 2024. Art. 69 derogado en el del 13 de octubre de 2018.",
+        "evidence": ["el art. 61 fue derogado (P.O. 16/12/2024)", "el art. 69 fue derogado (P.O. 13/10/2018)", "reformado P.O. 04/11/2023"],
+    },
+    "cff_to_lisr": {
+        "tag": "Artículos derogados",
+        "headline": "El Código Fiscal remite a cinco artículos del ISR y a una fracción del IVA que ya se derogaron",
+        "takeaway": "Los artículos 36 Bis y 81 del Código citan los artículos 59, 63, 66 y 68 de la Ley del ISR, del régimen opcional para grupos de sociedades, derogados en noviembre de 2026. El artículo 81 cita además la fracción VIII del artículo 29 de la Ley del IVA, derogada en 2002, y los artículos 83 y 84 conservan la remisión al artículo 84 de la Ley del ISR, derogado en 2020.",
+        "where": "Código Fiscal de la Federación, arts. 36 Bis, 81, 83 y 84",
+        "reality": "Arts. 59, 63, 66 y 68 de la LISR derogados en el DOF del 13 de noviembre de 2026. Art. 84 de la LISR, en el del 8 de diciembre de 2020. Fracción VIII del art. 29 de la LIVA, en el del 30 de diciembre de 2002.",
+        "quote_unit": "article:81",
+        "quote_key": "66",
+        "evidence": ["(DEROGADO, D.O.F. 13 DE NOVIEMBRE DE 2026)", "(DEROGADO, D.O.F. 8 DE DICIEMBRE DE 2020)", "article:29 fr. VIII: (DEROGADA, D.O.F. 30 DE DICIEMBRE DE 2002)"],
+    },
+    "ley_reglamentaria_de_las_fracciones_i_y_ii_del_articulo_105_de_la_constitucion_p_to_cpeum": {
+        "tag": "Fracción derogada",
+        "headline": "La ley de las controversias constitucionales fija un plazo a partir de una fracción derogada en 2005",
+        "takeaway": "El artículo 21 de la Ley Reglamentaria del Artículo 105 constitucional da sesenta días para demandar en los conflictos de límites «distintos de los previstos en el artículo 73, fracción IV», de la Constitución. Esa fracción se derogó en 2005.",
+        "where": "Ley Reglamentaria de las Fracciones I y II del Artículo 105 de la Constitución, art. 21",
+        "reality": "Fracción IV del art. 73 constitucional derogada en el DOF del 8 de diciembre de 2005.",
+        "evidence": ["article:73 fr. IV: (DEROGADA, D.O.F. 8 DE DICIEMBRE DE 2005)"],
+    },
+    "rlisr_to_lisr": {
+        "tag": "Reglamento desactualizado",
+        "headline": "El Reglamento del ISR regula a las sociedades integradoras con cuatro artículos de la ley derogados en 2026",
+        "takeaway": "Los artículos 20 y 97 del reglamento remiten a los artículos 61, 63, 68 y 69 de la Ley del ISR, del régimen opcional para grupos de sociedades. Los cuatro se derogaron en noviembre de 2026.",
+        "where": "Reglamento de la Ley del ISR, arts. 20 y 97",
+        "reality": "Arts. 61, 63, 68 y 69 de la LISR derogados en el DOF del 13 de noviembre de 2026.",
+        "evidence": ["Artículo 61. (DEROGADO, D.O.F. 13 DE NOVIEMBRE DE 2026)", "Artículo 69. (DEROGADO, D.O.F. 13 DE NOVIEMBRE DE 2026)"],
+    },
+    "ley_organica_de_la_procuraduria_de_la_defensa_del_contribuyente_to_cff": {
+        "tag": "Artículo derogado",
+        "headline": "La ley de la PRODECON ordena valorar pruebas conforme a un artículo del Código Fiscal derogado en 2005",
+        "takeaway": "El artículo 21 de la Ley Orgánica de la Procuraduría de la Defensa del Contribuyente remite a «los artículos 130 y 234 del Código Fiscal de la Federación». El 234 se derogó cuando el juicio contencioso pasó a la Ley Federal de Procedimiento Contencioso Administrativo.",
+        "where": "Ley Orgánica de la Procuraduría de la Defensa del Contribuyente, art. 21",
+        "reality": "Art. 234 derogado por el segundo transitorio de la Ley Federal de Procedimiento Contencioso Administrativo, DOF del 1 de diciembre de 2005.",
+        "evidence": ["SEGUNDO TRANSITORIO DE LA LEY FEDERAL DE PROCEDIMIENTO CONTENCIOSO ADMINISTRATIVO, D.O.F. 1 DE DICIEMBRE DE 2005"],
     },
 }
 
@@ -3201,10 +3286,27 @@ n_modules = len(list((root / "MxLaw").rglob("*.lean")))
 assert (len(STATUTORY_MODULES), len(JURISPRUDENCE_MODULES), len(LINTER_MODULES), len(AUDIT_MODULES), len(PATCH_MODULES)) == (9, 2, 1, 3, 1)
 assert len(FORMAL_MODULES) == len(set(FORMAL_MODULES)) == 16
 assert FORMAL_MODULES[-4:] == ["PensionesLss2030", "AmparoAuditoria", "CnppAuditoria", "ParchesVerificados"]
-assert n_modules == summary["laws"] + 1 + len(FORMAL_MODULES) == 775, n_modules
+# v12: MxLaw/Mutation.lean holds the negative tests of the checker; with Basic it makes 18 hand-written modules
+TEST_MODULES = ["Mutation"]
+HAND_MODULES = ["Basic"] + FORMAL_MODULES + TEST_MODULES
+mutation_src = (root / "MxLaw/Mutation.lean").read_text("utf8")
+mutation_code = re.sub(r"`[^`\n]*`", "", mutation_src)
+assert not re.search(r"\bsorry\b", mutation_code) and not re.search(r"\bnative_decide\b", mutation_code)
+MUTATION_TESTS = re.findall(r"^theorem (mutation_\w+)", mutation_src, re.M)
+assert len(MUTATION_TESTS) == len(set(MUTATION_TESTS)) == 8 and "theorem baseline_is_clean" in mutation_src, MUTATION_TESTS
+assert n_modules == summary["laws"] + len(HAND_MODULES) == 776 and len(HAND_MODULES) == 18, n_modules
 imports = re.findall(r"^import MxLaw\.(\S+)$", (root / "MxLaw.lean").read_text("utf8"), re.M)
-assert imports[: 1 + len(FORMAL_MODULES)] == ["Basic"] + FORMAL_MODULES, imports[:10]
-assert len(imports) == n_modules and all(m.startswith("Gen.L_") for m in imports[1 + len(FORMAL_MODULES):])
+assert imports[: len(HAND_MODULES)] == HAND_MODULES, imports[:20]
+assert len(imports) == n_modules and all(m.startswith("Gen.L_") for m in imports[len(HAND_MODULES):])
+# Audit.lean prints the axioms of the headline theorems of every hand-written module; tools/audit.sh
+# fails on anything beyond Lean's three standard axioms. The page describes that check, it does not run it.
+audit_src = (root / "Audit.lean").read_text("utf8")
+assert re.findall(r"^import MxLaw\.(\S+)$", audit_src, re.M) == HAND_MODULES
+AUDIT_THEOREMS = len(re.findall(r"^#print axioms ", audit_src, re.M))
+assert AUDIT_THEOREMS >= len(HAND_MODULES) and all(f"#print axioms MxLaw.Mutation.{t}" in audit_src for t in MUTATION_TESTS)
+STANDARD_AXIOMS = ["propext", "Classical.choice", "Quot.sound"]
+audit_sh = (root / "tools/audit.sh").read_text("utf8")
+assert "lean Audit.lean" in audit_sh and all(a in audit_sh and a in audit_src for a in STANDARD_AXIOMS)
 lean_version = re.fullmatch(r"leanprover/lean4:v(\d+\.\d+\.\d+)", (root / "lean-toolchain").read_text("utf8").strip()).group(1)
 assert lean_version == "4.36.0", lean_version
 
@@ -3254,6 +3356,61 @@ organ_rows = [
     for k, n in sorted(organ_counts.items(), key=lambda kv: (-kv[1], ORGAN_NAMES[kv[0]][0]))
 ]
 assert [r["short"] for r in organ_rows] == ["PGR", "COFECE", "CFPP de 1934", "CONEVAL", "IFT", "INAI", "Policía Federal"]
+
+# Complementary scan on the current corpus: live articles that still cite, by name, federal laws that
+# were abrogated (reviews/zombie_laws_audit.json). Like the bodies above, this counts un-updated text.
+zl_audit = json.loads((root / "reviews/zombie_laws_audit.json").read_text("utf8"))
+zl_laws = sorted(zl_audit["laws"], key=lambda r: (-r["live_articles"], -r["live_laws"], r["key"]))
+ZL_TRACKED, ZL_ARTICLES, ZL_LAWS = zl_audit["total_abrogated_laws_tracked"], zl_audit["total_live_articles"], zl_audit["total_distinct_live_laws"]
+assert ZL_TRACKED == len(zl_laws) == len({r["key"] for r in zl_laws}) == 16
+assert ZL_ARTICLES == sum(r["live_articles"] for r in zl_laws) == summary["zombie_law_active_articles"] == 520
+assert ZL_LAWS == summary["zombie_law_distinct_laws"] == 186 and max(r["live_laws"] for r in zl_laws) <= ZL_LAWS
+assert all(r["live_laws"] == r["live_federal_laws"] + r["live_state_laws"] <= r["live_articles"] for r in zl_laws)
+ZL_ORPHAN_ARTICLES, ZL_ORPHAN_REGS = zl_audit["total_orphan_reglamento_articles"], len(zl_audit["orphan_reglamentos"])
+assert ZL_ORPHAN_ARTICLES == sum(r["orphan_reglamento_articles"] for r in zl_laws) == 21 and ZL_ORPHAN_REGS == 3
+assert set(zl_audit["orphan_reglamentos"]) == {x for r in zl_laws for x in r["orphan_reglamentos"]} <= set(laws)
+ZL_TOP = zl_laws[:8]
+assert [(r["key"], r["live_articles"], r["live_laws"]) for r in ZL_TOP] == [
+    ("lfmn", 112, 44), ("lftaipg", 96, 54), ("lfrasp", 91, 63), ("cfpp", 41, 20),
+    ("lftaip_2016", 32, 20), ("lh_2014", 32, 13), ("lrspbc", 23, 4), ("cofipe", 22, 8)]
+ZL_TOP_ARTICLES = sum(r["live_articles"] for r in ZL_TOP)
+MONTHS_SHORT = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+
+
+def zl_row(r):
+    y, m, d = (int(x) for x in re.match(r"(\d{4})-(\d{2})-(\d{2})", r["abrogation_dof"]).groups())
+    return {
+        # the audit tags two names with the year of abrogation and one with its acronym
+        "name": re.sub(r"\s*\([^)]*\)$", "", r["abrogated_law"]),
+        "date": f"{d} {MONTHS_SHORT[m - 1]} {y}",
+        "replacement": r["replacement"],
+        "articles": r["live_articles"],
+        "laws": r["live_laws"],
+    }
+
+
+zl_rows = [zl_row(r) for r in ZL_TOP]
+assert len({r["name"] for r in zl_rows}) == len(zl_rows)
+
+# Article numbers that appear twice in one law (faults/duplicate_keys.csv), each read against the
+# official text (reviews/duplicate_keys_audit.json): real duplicates in the gazette, or capture artifacts.
+dup_audit = json.loads((root / "reviews/duplicate_keys_audit.json").read_text("utf8"))
+dup_confirmed = [e for e in dup_audit["entries"] if e["verdict"] == "confirmed_gazette_duplicate"]
+DUP_TOTAL, DUP_CONFIRMED, DUP_ARTIFACTS = dup_audit["total_duplicate_keys"], len(dup_confirmed), dup_audit["parser_or_capture_artifacts"]
+assert DUP_TOTAL == len(dup_audit["entries"]) == summary["duplicate_keys"] == len(read_csv("faults/duplicate_keys.csv")) == 47
+assert DUP_CONFIRMED == dup_audit["confirmed_gazette_duplicates"] == summary["confirmed_gazette_duplicates"] == 36
+assert DUP_CONFIRMED + DUP_ARTIFACTS == DUP_TOTAL and Counter(e["verdict"] for e in dup_audit["entries"]) == {
+    "confirmed_gazette_duplicate": 36, "parser_or_capture_artifact": 11}
+DUP_LAWS = len({e["law_id"] for e in dup_confirmed})
+assert DUP_LAWS == 18 and all(laws[e["law_id"]]["level"] == "estatal" for e in dup_confirmed)
+assert len({e["law_id"] for e in dup_audit["entries"]}) == 27
+# the two examples the page names, with the subjects the audit read in the official text
+for law_id, key, needles in [
+    ("colima-codigo-penal", "275-bis", ("archivos", "lesiones a policías")),
+    ("quintana-roo-codigo-penal", "179-quater", ("sustracción de animal de compañía", "uso indebido de suelo")),
+]:
+    (dup,) = [e for e in dup_confirmed if (e["law_id"], e["article_key"]) == (law_id, key)]
+    assert dup["confidence"] == "high" and all(n in dup["note_es"] for n in needles), (law_id, dup["note_es"])
 
 # (law, unit, entity) of each highlight card, the body it names and how the page cites the article
 ORGAN_HIGHLIGHTS = [
@@ -3638,11 +3795,231 @@ assert list(ba_views) == ["subsidio", "lss36", "resico"]
 # confirmed_defects.csv is the published ledger of the same confirmed references
 defect_rows = read_csv("faults/confirmed_defects.csv")
 assert sorted((r["ref_key"], r["family"]) for r in defect_rows) == sorted((e["ref_key"], e["family"]) for g in fam_groups.values() for e in g)
+# Level-1 closure: every fault row that cites another law has a verdict in the verifications
+verified_keys = {e["ref_key"] for e in verifications}
+for fault_kind in FAULT_GROUP:
+    cross_rows = [r for r in read_csv(f"faults/{fault_kind}.csv") if r["target_law_id"] != r["law_id"]]
+    assert len(cross_rows) == summary[f"cross_law_{fault_kind}"] and all(r["ref_key"] in verified_keys for r in cross_rows), fault_kind
+STATE_JURISDICTIONS = len({r["jurisdiction"] for r in laws.values() if r["level"] == "estatal"})
+assert STATE_JURISDICTIONS == 32
+
 card_groups = defaultdict(list)
-for fam, group in fam_groups.items():
+# hosts first, so a merged card opens with the entries of the family that names it
+for fam, group in sorted(fam_groups.items(), key=lambda kv: kv[0] in CARD_MERGE):
     card_groups[CARD_MERGE.get(fam, fam)].extend(group)
 assert set(CARD_MERGE) <= set(fam_groups) and not set(CARD_MERGE) & set(CARD_MERGE.values())
 assert all(card_groups[host][0]["family"] == host for host in CARD_MERGE.values())
+
+# --- readable names and numbers for the synthesized cards -----------------------------------
+LAW_GENDER = {"Código": "m", "Reglamento": "m", "Estatuto": "m", "Decreto": "m", "Ley": "f", "Constitución": "f"}
+SAME_LAW = {"Código": "del mismo código", "Reglamento": "del mismo reglamento", "Estatuto": "del mismo estatuto",
+            "Decreto": "del mismo decreto", "Ley": "de la misma ley", "Constitución": "de la misma constitución"}
+GAZETTES = {"D.O.F.": "el DOF", "P.O.": "el Periódico Oficial", "B.O.": "el Boletín Oficial", "G.O.": "la Gaceta Oficial"}
+MONTH_NUMBER = {m.upper(): n for n, m in enumerate(MONTHS, 1)}
+# what each fault_kind of generate.py points at, and the filter it belongs to
+FAULT_SHAPE = {
+    "repealed_targets": ("article", "repealed"),
+    "repealed_fracciones": ("fraction", "repealed"),
+    "unresolved": ("article", "missing"),
+    "missing_fracciones": ("fraction", "missing"),
+}
+assert {k: v[1] for k, v in FAULT_SHAPE.items()} == FAULT_GROUP
+
+
+def law_name(law_id):
+    # laws.csv short titles, minus the capture suffixes: «(Campeche)», «, Número 499», a mis-cased «Ii»
+    name = re.sub(r"\s*\(([^)]+)\)$", r" de \1", laws[law_id]["short_title"])
+    name = re.sub(r", Número \d+$", "", name).replace(" Ii ", " II ")
+    assert name.split()[0] in LAW_GENDER, (law_id, name)
+    return name
+
+
+def law_brief(law_id):
+    # headline form: without the «en Materia de…» tail of a regulation
+    return re.split(r",? en Materia de ", law_name(law_id))[0]
+
+
+def with_article(name, cap=False):
+    art = {"m": "el", "f": "la"}[LAW_GENDER[name.split()[0]]]
+    return f"{art.capitalize() if cap else art} {name}"
+
+
+def contract(text):
+    return re.sub(r"\b([Dd])e el ", r"\1el ", re.sub(r"\ba el ", "al ", text))
+
+
+def key_label(key):
+    # "163-ter" → "163 Ter", "45-k" → "45-K", "9o" → "9o.", "114-quater" → "114 Quáter"
+    head, *tail = key.split("-")
+    assert re.fullmatch(r"\d+o?", head), key
+    label = head + "." if head.endswith("o") else head
+    for part in tail:
+        label += f"-{part.upper()}" if len(part) == 1 or part.isdigit() else " " + {"quater": "Quáter"}.get(part, part.capitalize())
+    return label
+
+
+def key_order(key):
+    return (int(re.match(r"\d+", key).group()), key)
+
+
+def roman(numeral):
+    vals = [{"I": 1, "V": 5, "X": 10, "L": 50, "C": 100}[c] for c in numeral]
+    return sum(-v if v < nxt else v for v, nxt in zip(vals, vals[1:] + [0]))
+
+
+def repeal_date(entry):
+    # the gazette and date of the repeal, as the verification quotes them from the consolidated text
+    text = entry["target_finding"] + " " + entry["summary"]
+    m = re.search(r"DEROGAD[OA][^()]*?(D\.O\.F\.|P\.O\.|B\.O\.|G\.O\.) (\d{1,2}) DE ([A-ZÁÉÍÓÚ]+) DE (\d{4})\)", text)
+    if m:
+        return GAZETTES[m.group(1)], int(m.group(2)), MONTH_NUMBER[m.group(3)], int(m.group(4))
+    m = re.search(r"derogad[oa][^()]*\((D\.O\.F\.|P\.O\.|B\.O\.|G\.O\.) (\d{2})/(\d{2})/(\d{4})\)", text)
+    if m:
+        return GAZETTES[m.group(1)], int(m.group(2)), int(m.group(3)), int(m.group(4))
+    return None
+
+
+def targets_phrase(targets, shape, owner, short=False):
+    # targets: {cited_key: [fractions]} in key order; owner: "su" for the citing law itself, or "de la Ley…"
+    art, arts = ("art.", "arts.") if short else ("artículo", "artículos")
+    own = owner == "su"
+    tail = "" if own or not owner else " " + owner
+    if shape == "article":
+        keys = [key_label(k) for k in targets]
+        if len(keys) == 1:
+            return (f"su {art} {keys[0]}" if own else f"el {art} {keys[0]}") + tail
+        return (f"sus {arts} " if own else f"los {arts} ") + spanish_list(keys) + tail
+    parts = []
+    for key, fracs in targets.items():
+        of = f"de su {art} {key_label(key)}" if own else f"del {art} {key_label(key)}"
+        parts.append((f"la fracción {fracs[0]} " if len(fracs) == 1 else f"las fracciones {spanish_list(fracs)} ") + of)
+    return (parts[0] if len(parts) == 1 else spanish_list(parts)) + tail
+
+
+def clean_quote(entry):
+    # the verification keeps a window of the citing text: show the line that names the target, cut on whole words
+    lines = [" ".join(line.split()) for line in entry["citing_quote"].splitlines() if line.strip()]
+    number = re.match(r"\d+", entry["cited_key"]).group()
+    line = next((ln for ln in lines if re.search(rf"\b{number}\b", ln)), max(lines, key=len))
+    if not re.search(r"[.;:,)»]$", line):
+        line = line.rsplit(" ", 1)[0].rstrip(",;:") + "…"
+    return line if line[0].isupper() or not line[0].isalpha() else "…" + line
+
+
+def clean_finding(text):
+    # target_finding of a nonexistent target explains what the official text holds instead; the page
+    # shows it once the corpus identifiers are replaced by names. Returns None when any is left.
+    text = re.sub(r"^Defecto confirmado[^:]*:\s*", "", " ".join(text.split()))
+    text = re.sub(r";?\s*verificado también en [^);]*", "", text)
+    m = re.match(r"([a-z0-9]+(?:-[a-z0-9]+)*) (?:article:(\S+) )?\([^)]*\) ", text)
+    if m and m.group(1) in laws:
+        subject = with_article(law_name(m.group(1)))
+        subject = f"el art. {key_label(m.group(2))} de {subject}" if m.group(2) else subject
+        text = subject + " " + text[m.end():]
+    text = re.sub(r"article:(\d+o?(?:-[a-z0-9]+)*)", lambda k: "el art. " + key_label(k.group(1)), text)
+    text = contract(re.sub(r"'([^']*)'", r"«\1»", text))
+    if re.search(r"article:|\.json|[a-z]{3,}-[a-z]{3,}", text):
+        return None
+    text = text[0].upper() + text[1:]
+    return text if text.endswith(".") else text + "."
+
+
+def synthesized_card(law_id, target_law_id, fault_kind, items):
+    shape, kind = FAULT_SHAPE[fault_kind]
+    name, same = law_name(law_id), law_id == target_law_id
+    noun = name.split()[0]
+    feminine = shape == "fraction"
+    targets = defaultdict(list)
+    for i in sorted(items, key=lambda i: key_order(i["cited_key"])):
+        frac = i.get("cited_fraccion") if shape == "fraction" else None
+        assert (frac is not None) == (shape == "fraction"), i["ref_key"]
+        if frac not in targets[i["cited_key"]]:
+            targets[i["cited_key"]].append(frac)
+    for fracs in targets.values():
+        fracs.sort(key=lambda f: roman(f) if f else 0)
+    n_targets = sum(len(f) for f in targets.values())
+    plural = n_targets > 1
+    units = sorted({i["unit_id"] for i in items}, key=lambda u: key_order(u.split(":", 1)[1]))
+    assert all(u.startswith("article:") for u in units), units
+    unit_labels = [key_label(u.split(":", 1)[1]) for u in units]
+    owner = "su" if same else contract("de " + with_article(law_name(target_law_id)))
+    owner_brief = "su" if same else contract("de " + with_article(law_brief(target_law_id)))
+    if name.startswith(contract("Reglamento de " + with_article(law_name(target_law_id)))):
+        # a regulation citing its own statute: the headline does not repeat the statute's name
+        owner_brief = "de la ley que reglamenta"
+
+    dates = {}
+    if kind == "repealed":
+        for i in items:
+            dates.setdefault(repeal_date(i), []).append(i)
+    years = sorted({d[3] for d in dates if d})
+    ending = ("as" if feminine else "os") if plural else ("a" if feminine else "o")
+    if kind == "repealed":
+        when = f" en {years[0]}" if len(years) == 1 and None not in dates else ""
+        headline_tail = f", derogad{ending}{when}"
+        tag = {("article", False): "Artículo derogado", ("article", True): "Artículos derogados",
+               ("fraction", False): "Fracción derogada", ("fraction", True): "Fracciones derogadas"}[shape, plural]
+    else:
+        headline_tail = ", que no existen" if plural else ", que no existe"
+        tag = {("article", False): "Artículo inexistente", ("article", True): "Artículos inexistentes",
+               ("fraction", False): "Fracción inexistente", ("fraction", True): "Fracciones inexistentes"}[shape, plural]
+    headline = contract(f"{with_article(law_brief(law_id), cap=True)} remite a {targets_phrase(targets, shape, owner_brief)}") + headline_tail
+
+    subject = f"El artículo {unit_labels[0]}" if len(units) == 1 else f"Los artículos {spanish_list(unit_labels)}"
+    verb = "remite" if len(units) == 1 else "remiten"
+    cited = targets_phrase(targets, shape, "" if same else owner) + (" " + SAME_LAW[noun] if same else "")
+    takeaway = contract(f"{subject} {verb} a {cited}.")
+    that = {("article", False): "ese artículo", ("article", True): "esos artículos",
+            ("fraction", False): "esa fracción", ("fraction", True): "esas fracciones"}[shape, plural]
+    if kind == "repealed":
+        if len(years) == 1 and None not in dates:
+            takeaway += f" La remisión no se actualizó cuando {that} se {'derogaron' if plural else 'derogó'}, en {years[0]}."
+        elif years and None not in dates:
+            takeaway += f" La remisión no se actualizó cuando {that} se derogaron, entre {years[0]} y {years[-1]}."
+        else:
+            takeaway += f" En el texto vigente, {that} {'aparecen' if plural else 'aparece'} como derogad{ending}."
+        sentences = []
+        for date, dated in sorted(dates.items(), key=lambda kv: (kv[0] is None, kv[0][3:0:-1] if kv[0] else ())):
+            sub = defaultdict(list)
+            for i in sorted(dated, key=lambda i: key_order(i["cited_key"])):
+                frac = i.get("cited_fraccion") if shape == "fraction" else None
+                if frac not in sub[i["cited_key"]]:
+                    sub[i["cited_key"]].append(frac)
+            many = sum(len(f) for f in sub.values()) > 1
+            what = targets_phrase(sub, shape, "", short=True).split(" ", 1)[1]
+            what = what[0].upper() + what[1:]
+            done = "derogad" + (("as" if feminine else "os") if many else ("a" if feminine else "o"))
+            sentences.append(
+                f"{what} {done} en {date[0]} del {date[1]} de {MONTHS[date[2] - 1]} de {date[3]}." if date
+                else f"{what} {done} en el texto vigente.")
+        reality = " ".join(sentences)
+    else:
+        takeaway += f" {that.capitalize()} no {'figuran' if plural else 'figura'} en el texto vigente."
+        findings = []
+        for i in items:
+            finding = clean_finding(i["target_finding"])
+            if finding and finding not in findings:
+                findings.append(finding)
+        what = targets_phrase(targets, shape, "", short=True).split(" ", 1)[1]
+        reality = " ".join(findings) if findings and all(clean_finding(i["target_finding"]) for i in items) else (
+            f"El texto vigente no contiene {'las' if feminine else 'los'} {what}." if plural
+            else f"El texto vigente no contiene {'la' if feminine else 'el'} {what}.")
+    return {
+        "family": "+".join(sorted({i["family"] for i in items})),
+        "level": {"federal": "federal", "estatal": "state"}[laws[law_id]["level"]],
+        "kind": kind,
+        "jurisdiction": laws[law_id]["jurisdiction"],
+        "tag": tag,
+        "count": len(items),
+        "count_noun": "remisiones",
+        "headline": headline,
+        "takeaway": takeaway,
+        "where": f"{name}, {'art.' if len(units) == 1 else 'arts.'} {spanish_list(unit_labels) if len(units) > 1 else unit_labels[0]}",
+        "quote": clean_quote(items[0]),
+        "reality": reality,
+        "synthesized": True,
+    }
+
 
 cards = []
 for fam in EDITORIAL_ORDER:
@@ -3679,20 +4056,24 @@ for fam in EDITORIAL_ORDER:
     if len(places) > 1:
         # one family spread over several state codes: the pill counts them instead of naming one
         assert level == "state", fam
+        fmt.update({"states": spanish_list(places), "states_n": NUMBER_WORD[len(places)].lower(), "states_word": NUMBER_WORD[len(places)]})
         repeal_years = sorted(int(re.search(r"(\d{4})-\d{2}-\d{2}", d).group(1)) for i in items for d in i["official_dates"])
-        fmt.update({
-            "states": spanish_list(places),
-            "states_n": NUMBER_WORD[len(places)].lower(),
-            "states_word": NUMBER_WORD[len(places)],
-            "y0": repeal_years[0],
-            "y1": repeal_years[-1],
-        })
+        if repeal_years:
+            fmt.update({"y0": repeal_years[0], "y1": repeal_years[-1]})
         jurisdiction = f"{len(places)} estados"
     else:
         jurisdiction = places[0]
-    copy = {k: v.format(**fmt) for k, v in EDITORIAL_COPY[fam].items()}
+    raw = dict(EDITORIAL_COPY[fam])
+    evidence = raw.pop("evidence", [])
+    quote_unit, quote_key = raw.pop("quote_unit", None), raw.pop("quote_key", None)
+    copy = {k: v.format(**fmt) for k, v in raw.items()}
     quote_law = copy.pop("quote_law", items[0]["law_id"])
-    quoted = next(i for i in items if i["law_id"] == quote_law)
+    quoted = next(
+        i for i in items
+        if i["law_id"] == quote_law and quote_unit in (None, i["unit_id"]) and quote_key in (None, i["cited_key"])
+    )
+    record = " ".join(i["target_finding"] + " " + i["summary"] for i in items)
+    assert all(needle in record for needle in evidence), (fam, [n for n in evidence if n not in record])
     cards.append({
         "family": fam,
         "level": level,
@@ -3700,24 +4081,46 @@ for fam in EDITORIAL_ORDER:
         "jurisdiction": jurisdiction,
         "count": len(items),
         "count_noun": "remisiones",
-        "quote": quoted["citing_quote"],
+        # the v12 verifications keep a window of the citing text instead of a trimmed sentence
+        "quote": clean_quote(quoted) if fam in V12_FAMILIES else quoted["citing_quote"],
         **copy,
     })
-assert len(cards) == len(EDITORIAL_ORDER) and set(card_groups) | {"cff_82_orphan_sanctions"} == set(EDITORIAL_ORDER)
-assert set(EDITORIAL_COPY) == set(card_groups), set(EDITORIAL_COPY) ^ set(card_groups)
+assert len(cards) == len(EDITORIAL_ORDER) and set(EDITORIAL_COPY) | {"cff_82_orphan_sanctions"} == set(EDITORIAL_ORDER)
+assert set(EDITORIAL_COPY) <= set(card_groups), set(EDITORIAL_COPY) - set(card_groups)
+N_CURATED = len(cards)
+
+# Every confirmed family without curated copy: one card per citing law, cited law and kind of fault,
+# written from the fields of its verification entries. Federal instruments first, then states by name.
+tail_groups = defaultdict(list)
+for fam in sorted(set(card_groups) - set(EDITORIAL_COPY)):
+    for i in card_groups[fam]:
+        tail_groups[i["law_id"], i["target_law_id"], i["fault_kind"]].append(i)
+tail_cards = [synthesized_card(*key, items) for key, items in tail_groups.items()]
+tail_cards.sort(key=lambda c: (c["level"] != "federal", c["jurisdiction"], c["where"], c["kind"], c["headline"]))
+cards += tail_cards
+assert len({c["family"] for c in cards}) == len(cards)
+# the featured view opens the page: its own order first, every other card after it
+cards.sort(key=lambda c: FEATURED_ORDER.index(c["family"]) if c["family"] in FEATURED else len(FEATURED_ORDER))
+assert [c["family"] for c in cards[:len(FEATURED_ORDER)]] == FEATURED_ORDER
 
 confirmed_total = summary["confirmed_defects"] + len(orphans)
+# holds for any corpus: every confirmed reference sits in exactly one card
 assert confirmed_total == sum(c["count"] for c in cards), confirmed_total
 N_FAMILIES = len(fam_groups) + 1
-assert summary["confirmed_defect_families"] == len(fam_groups) and len(cards) == N_FAMILIES - len(CARD_MERGE)
-# this edition: 137 structural references in 44 families plus the 2 orphan CFF fines, shown as 42 cards
-assert (summary["confirmed_defects"], len(defect_rows), len(fam_groups), N_FAMILIES) == (137, 137, 44, 45)
-assert (summary["laws"], confirmed_total, len(cards)) == (758, 139, 42), (summary["laws"], confirmed_total, len(cards))
+N_TAIL_FAMILIES = len(set(card_groups) - set(EDITORIAL_COPY))
+assert summary["confirmed_defect_families"] == len(fam_groups) == len(EDITORIAL_COPY) + len(CARD_MERGE) + N_TAIL_FAMILIES
+# this edition: 222 structural references in 100 families plus the 2 orphan CFF fines; 49 curated cards
+# and one synthesized card for each remaining pair of citing and cited law
+assert (summary["confirmed_defects"], len(defect_rows), len(fam_groups), N_FAMILIES) == (222, 222, 100, 101)
+assert (summary["laws"], confirmed_total, N_CURATED, len(cards)) == (758, 224, 49, 49 + len(tail_cards)), (confirmed_total, N_CURATED, len(cards))
 assert (summary["federal_laws"], summary["state_laws"], summary["articles"]) == (462, 296, 247266)
 assert Counter(r["level"] for r in laws.values()) == {"federal": summary["federal_laws"], "estatal": summary["state_laws"]}
 assert sum(int(r["articles"]) for r in laws.values()) == summary["articles"]
-assert (summary["references"], summary["references_intra_law"], summary["references_cross_law"]) == (57936, 49545, 8391)
+assert (summary["references"], summary["references_intra_law"], summary["references_cross_law"]) == (64410, 49518, 14892)
 assert summary["references_intra_law"] + summary["references_cross_law"] == summary["references"]
+assert (summary["units_with_hierarchy"], summary["distinct_sections"]) == (246026, 31221) and summary["units_with_hierarchy"] <= summary["articles"]
+assert (summary["transitorios"], summary["definitions"], summary["apartado_qualified_units"]) == (37389, 6399, 41)
+assert sum(int(r["transitorios"]) for r in laws.values()) == summary["transitorios"]
 l1_cards = {c["family"]: c for c in cards if c["family"] in L1_FAMILIES}
 assert [(f, l1_cards[f]["level"], l1_cards[f]["kind"], l1_cards[f]["count"], f in FEATURED) for f in L1_FAMILIES] == [
     ("guanajuato_constitucion_art66_art85_ii", "state", "repealed", 1, True),
@@ -3727,18 +4130,28 @@ assert [(f, l1_cards[f]["level"], l1_cards[f]["kind"], l1_cards[f]["count"], f i
     ("sinaloa_hacienda_muni_art19_15_ii", "state", "repealed", 2, False),
 ]
 assert {c["family"]: c["count"] for c in cards if c["family"] in CARD_MERGE.values()} == {
-    "rlan_stale_lan_27": 6, "rglv_stale_lgv_175_177": 7, "sinaloa_hacienda_muni_art19_15_ii": 2}
+    "rlan_stale_lan_27": 6, "rglv_stale_lgv_175_177": 7, "sinaloa_hacienda_muni_art19_15_ii": 2,
+    "lge_to_cpeum": 4, "sonora_constitucion_to_cpeum": 2, "tabasco_constitucion_art_61": 2, "cff_to_lisr": 7}
 assert len(V4_FAMILIES) == 12 and all(len(fam_groups[f]) == 1 and "{date}" in EDITORIAL_COPY[f]["reality"] for f in V4_FAMILIES)
 v4_cards = [c for c in cards if c["family"] in V4_FAMILIES]
 assert all(c["level"] == "state" for c in v4_cards) and sorted(c["kind"] for c in v4_cards) == ["missing"] * 5 + ["repealed"] * 7
-assert summary["fraction_references_checked"] == 10805
+v12_cards = {c["family"]: c for c in cards if c["family"] in V12_FAMILIES}
+assert [(v12_cards[f]["level"], v12_cards[f]["count"], f in FEATURED) for f in V12_FAMILIES] == [
+    ("federal", 4, True), ("state", 2, True), ("state", 2, True), ("federal", 7, True), ("federal", 1, True),
+    ("federal", 8, False), ("federal", 1, False)]
+assert all(c["kind"] == "repealed" and "evidence" in EDITORIAL_COPY[f] for f, c in v12_cards.items())
+assert summary["fraction_references_checked"] == 12032
 n_featured = sum(c["family"] in FEATURED for c in cards)
 n_federal = sum(c["level"] == "federal" for c in cards)
 n_state = sum(c["level"] == "state" for c in cards)
 n_repealed = sum(c["kind"] == "repealed" for c in cards)
 n_missing = sum(c["kind"] == "missing" for c in cards)
-assert n_featured == len(FEATURED) == 11 and n_federal + n_state == n_repealed + n_missing == len(cards)
-assert (n_federal, n_state, n_repealed, n_missing) == (16, 26, 28, 14), (n_federal, n_state, n_repealed, n_missing)
+assert n_featured == len(FEATURED) == 16 and n_federal + n_state == n_repealed + n_missing == len(cards)
+# no synthesized card may show a corpus identifier or an unfinished sentence
+for c in tail_cards:
+    text = " ".join(c[k] for k in ("headline", "takeaway", "where", "reality"))
+    assert not re.search(r"article:|[a-z]{3,}-[a-z]{3,}|\bNone\b|  ", text), (c["family"], text)
+    assert c["reality"].endswith(".") and c["takeaway"].endswith(".") and c["quote"], c["family"]
 # distinct instruments that carry at least one confirmed defect (the CFF is one of them)
 n_instruments = len({i["law_id"] for items in fam_groups.values() for i in items} | {"cff"})
 assert "cff" in laws
@@ -3958,6 +4371,37 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
 .mini h3 { font-size: 18px; line-height: 1.3; }
 .mini blockquote { font-size: 15px; line-height: 1.48; }
 
+/* abrogated laws still cited: a ledger under the abolished bodies */
+.also-sub { margin-top: 88px; scroll-margin-top: calc(var(--bar) + 24px); }
+.ledger { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 6px 26px 8px; }
+.ledger table { width: 100%; border-collapse: collapse; font: 400 14.5px/1.4 var(--sans); color: var(--body); }
+.ledger th, .ledger td { padding: 13px 16px 13px 0; text-align: left; vertical-align: baseline; border-bottom: 1px solid var(--line); }
+.ledger tbody tr:last-child > * { border-bottom: 0; }
+.ledger thead th { font: 500 12.5px/1.3 var(--sans); color: var(--muted); padding-block: 14px 11px; border-bottom-color: var(--line-2); }
+.ledger tbody th { font: 400 17px/1.3 var(--serif); color: var(--ink); }
+.ledger .num { text-align: right; padding-right: 0; padding-left: 16px; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+.ledger td.num b { font: 400 21px/1 var(--serif); color: var(--ink); letter-spacing: -.01em; }
+.ledger td.opt { color: var(--muted); }
+.ledger + .fig-note { margin-inline: auto; max-width: 700px; margin-top: 18px; }
+
+/* what the kernel certifies and what it does not */
+.alcance { padding-top: 128px; scroll-margin-top: calc(var(--bar) - 64px); }
+.epi { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 4px 30px 6px; }
+.epi-head, .epi-row { display: grid; grid-template-columns: 168px minmax(0, 1fr) minmax(0, 1fr); gap: 0 32px; }
+.epi-head { padding: 16px 0 12px; border-bottom: 1px solid var(--line-2); font: 500 12.5px/1.3 var(--sans); color: var(--muted); }
+.epi-head .yes { color: var(--sage-ink); }
+.epi-head .no { color: var(--rose-ink); }
+.epi-row { padding: 20px 0 21px; }
+.epi-row + .epi-row { border-top: 1px solid var(--line); }
+.epi-row h3 { font-size: 19px; line-height: 1.3; }
+.epi-row p { font-size: 16px; line-height: 1.5; padding-left: 15px; border-left: 1px solid var(--sage-2); }
+.epi-row p.no { border-left-color: var(--rose-2); }
+.epi-row i { color: var(--ink); }
+.epi-l { display: none; font: 500 12.5px/1.3 var(--sans); font-style: normal; margin-bottom: 5px; }
+.yes .epi-l { color: var(--sage-ink); }
+.no .epi-l { color: var(--rose-ink); }
+.alcance + footer .colophon { margin-top: 96px; }
+
 /* graph-paper canvases */
 .canvas { position: relative; padding: 44px 52px 40px; }
 .canvas > .paper { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -4106,6 +4550,8 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
 .frontera .canvas > .paper { border-radius: inherit; }
 .frontera .cards { margin-top: 32px; }
 .strip.trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.strip.five { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 24px; }
+.strip.five .n { font-size: 34px; }
 .strip.trio .l { max-width: 36ch; }
 .readout.fine .v { font-size: 28px; }
 .readout.tri { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -4367,6 +4813,15 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
   .hero-text { padding: 20px var(--gutter) 36px; max-width: 640px; }
   .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .strip > div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .strip.five { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .strip.five > div:nth-child(-n+4) { border-bottom: 1px solid var(--line); }
+  .also-sub { margin-top: 64px; }
+  .alcance { padding-top: 88px; }
+  .epi { padding: 0 22px 2px; }
+  .epi-head { display: none; }
+  .epi-row { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .epi-l { display: block; }
+  .ledger { padding: 4px 18px 6px; }
   .finding { padding-top: 88px; }
   .cards { grid-template-columns: 1fr; }
   .minis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -4418,6 +4873,9 @@ h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.006em; }
   .seg-row .seg { flex: 1 1 auto; }
   .card dl div { grid-template-columns: 1fr; gap: 1px; }
   .count { margin-left: 0; }
+  .strip.five .n { font-size: 29px; }
+  .ledger .opt { display: none; }
+  .ledger tbody th { font-size: 16px; }
   .metric .v { font-size: 38px; }
   .metric .v.wrap { font-size: 30px; }
   .readout .v { font-size: 25px; }
@@ -5866,6 +6324,52 @@ def tab_buttons(views, default):
 
 agui_tabs = tab_buttons(agui_views, AGUI_DEFAULT)
 liq_tabs = tab_buttons(liq_views, LIQ_DEFAULT)
+zl_table_html = (
+    '<div class="ledger"><table><thead><tr><th scope="col">Ley abrogada</th><th scope="col" class="opt">Abrogación (DOF)</th>'
+    '<th scope="col" class="opt">Hoy rige</th><th scope="col" class="num">Artículos</th><th scope="col" class="num">Leyes</th></tr></thead><tbody>'
+    + "".join(
+        f'<tr><th scope="row">{esc(r["name"])}</th><td class="opt">{esc(r["date"])}</td><td class="opt">{esc(r["replacement"])}</td>'
+        f'<td class="num"><b>{r["articles"]}</b></td><td class="num">{r["laws"]}</td></tr>'
+        for r in zl_rows
+    )
+    + "</tbody></table></div>"
+)
+EPI_ROWS = [
+    (
+        "Remisiones",
+        f"Las {summary['references']:,} remisiones se resuelven contra el texto capturado: cada una apunta a un artículo que existe y no está "
+        f"derogado, o queda en la lista de fallas. {summary['fraction_references_checked']:,} se comprueban hasta la fracción citada.",
+        f"Si una falla es un defecto real. Las {confirmed_total} confirmadas se cotejaron una por una contra el texto oficial; las demás "
+        "resultaron citas desde artículos sin vigencia, errores de extracción o leyes que faltan en el corpus.",
+    ),
+    (
+        "Cálculos y lecturas",
+        f"Que las consecuencias de los {len(FORMAL_MODULES)} análisis formales —saltos de tarifa, topes, lecturas que se contradicen— se siguen "
+        "de las reglas tal como quedaron transcritas.",
+        "Que la transcripción sea fiel al texto oficial, y cuál de dos lecturas debe prevalecer. Lo segundo lo resuelve un tribunal.",
+    ),
+    (
+        "Axiomas",
+        f"<i>Audit.lean</i> imprime con <i>#print axioms</i> los axiomas de {AUDIT_THEOREMS} teoremas de los {len(HAND_MODULES)} módulos formales, "
+        f"y <i>tools/audit.sh</i> falla si aparece alguno fuera de los tres estándar de Lean ({spanish_list(STANDARD_AXIOMS)}), "
+        "un «sorry» o un atajo de cómputo.",
+        "Que el enunciado de cada teorema capture la pregunta jurídica que importa. Eso se revisa leyendo el enunciado, no la prueba.",
+    ),
+    (
+        "Pruebas negativas",
+        f"<i>MxLaw.Mutation</i> altera a propósito un fragmento limpio de {len(MUTATION_TESTS)} maneras —borra o deroga un artículo citado, "
+        "deroga o quita una fracción, cruza apartados, duplica una clave, corrompe el índice y omite el ajuste de una iniciativa— y demuestra "
+        "que el verificador detecta cada una.",
+        "Vigencia, validez constitucional e interpretación (Nivel 4). Ninguna prueba formal sustituye a un juez, y nada de esto es asesoría legal.",
+    ),
+]
+assert len(EPI_ROWS) == 4
+epi_html = "".join(
+    f'<div class="epi-row" role="row"><h3 role="rowheader">{esc(topic)}</h3>'
+    f'<p class="yes" role="cell"><span class="epi-l">Lo certifica el núcleo de Lean</span>{yes}</p>'
+    f'<p class="no" role="cell"><span class="epi-l">Queda fuera: criterio humano o judicial</span>{no}</p></div>'
+    for topic, yes, no in EPI_ROWS
+)
 organ_cards_html = "".join(
     f'<article class="card mini"><p class="card-top"><span class="tag">{esc(c["tag"])}</span></p>'
     f'<h3>{esc(c["where"])}</h3><blockquote lang="es">«…{esc(c["quote"])}…»</blockquote></article>'
@@ -6639,7 +7143,7 @@ __TOC__
     </figure>
     <div class="hero-text">
       <h1>Verificamos __LAWS__ leyes mexicanas. Esto fue lo que encontramos.</h1>
-      <p>Cotejamos el texto vigente de __LAWS__ leyes, reglamentos, constituciones y códigos —__LAWS_FEDERAL__ federales y __LAWS_STATE__ estatales— con las normas a las que remiten: __REFS_INTRA__ remisiones dentro de la misma ley y __REFS_CROSS__ entre leyes distintas. Confirmamos __DEFECTS__ errores activos: remisiones a artículos y fracciones derogados o que nunca existieron, una en la Constitución federal y otra, idéntica, en la de Guanajuato.</p>
+      <p>Cotejamos el texto vigente de __LAWS__ leyes, reglamentos, constituciones y códigos —__LAWS_FEDERAL__ federales y __LAWS_STATE__ de los __N_STATES__ estados— con las normas a las que remiten. Verificamos __REFS_TOTAL__ remisiones (__REFS_INTRA__ dentro de la misma ley y __REFS_CROSS__ entre leyes distintas) sobre __HIER__ artículos ubicados en su libro, título, capítulo y sección. Confirmamos __DEFECTS__ defectos activos: remisiones a artículos y fracciones derogados o que nunca existieron, una en la Constitución federal y otra, idéntica, en la de Guanajuato.</p>
       <p>Además, formalizamos en Lean 4 —un verificador de demostraciones matemáticas— la reforma laboral que arranca en 2027, el ISR y las cuotas del IMSS de 2026, el régimen RESICO, el aguinaldo y el reparto de utilidades, la liquidación laboral, el tope de sobrerrepresentación del artículo 54 constitucional, las multas del Código Fiscal y las cuotas patronales de pensiones del IMSS. Las pruebas señalan dónde el texto admite dos lecturas incompatibles, dónde un centavo más de sueldo o un día más de antigüedad cambia todo el resultado y dónde se sanciona una falta que dejó de existir. Un apartado especial va más allá del texto: lo cruza con jurisprudencia obligatoria de la Suprema Corte, audita su origen en el Diario Oficial, simula una iniciativa antes de que se vote y lee completos los __CP_ARTICLES__ artículos de la Constitución, los __AM_ARTICLES__ de la Ley de Amparo y los __CN_ARTICLES__ del Código Nacional de Procedimientos Penales.</p>
       <div class="pills">
         <a class="pill" href="#hallazgos">Ver los hallazgos ↓</a>
@@ -6650,11 +7154,12 @@ __TOC__
   </section>
 
   <div class="shell">
-    <div class="strip">
-      <div><p class="n">__LAWS__</p><p class="l">leyes, constituciones y códigos verificados, federales y estatales</p></div>
-      <div><p class="n">__DEFECTS__</p><p class="l">errores confirmados en el texto vigente</p></div>
-      <div><p class="n">__N_FORMAL__</p><p class="l">análisis formales: nueve sobre el texto de las leyes, dos sobre jurisprudencia de la Suprema Corte, un linter de iniciativas, tres auditorías completas (Constitución, Ley de Amparo y Código Nacional de Procedimientos Penales) y un módulo de propuestas de reforma</p></div>
-      <div><p class="n">__N_MODULES__</p><p class="l">módulos en Lean 4, uno por cada ley y análisis</p></div>
+    <div class="strip five">
+      <div><p class="n">__LAWS__</p><p class="l">leyes, constituciones y códigos: __LAWS_FEDERAL__ federales y __LAWS_STATE__ estatales</p></div>
+      <div><p class="n">__DEFECTS__</p><p class="l">defectos confirmados en el texto vigente</p></div>
+      <div><p class="n">__REFS_TOTAL__</p><p class="l">remisiones verificadas: __REFS_INTRA__ internas y __REFS_CROSS__ entre leyes</p></div>
+      <div><p class="n">__HIER__</p><p class="l">artículos con jerarquía de libro, título, capítulo y sección</p></div>
+      <div><p class="n">__N_MODULES__</p><p class="l">módulos en Lean 4: __N_HAND__ formales y __LAWS__ de leyes</p></div>
     </div>
   </div>
 
@@ -6662,7 +7167,7 @@ __TOC__
     <div class="head">
       <p class="kicker">Hallazgo 1: Remisiones rotas</p>
       <h2>Leyes vigentes remiten a artículos derogados o que nunca existieron</h2>
-      <p class="stand">Son __DEFECTS__ errores en __N_INSTRUMENTS__ leyes, reglamentos y códigos, agrupados en __N_ALL__ casos. Cada uno fue cotejado contra el texto oficial y el decreto que derogó o reformó la norma citada. Aparte, contamos <a href="#organos">__ORG_TOTAL__ menciones a órganos extintos</a>.</p>
+      <p class="stand">Son __DEFECTS__ defectos confirmados en __N_INSTRUMENTS__ leyes, reglamentos y códigos, agrupados en __N_ALL__ casos, entre __REFS_TOTAL__ remisiones verificadas (__REFS_INTRA__ internas y __REFS_CROSS__ entre leyes). Cada uno fue cotejado contra el texto oficial y el decreto que derogó o reformó la norma citada, y ya no queda ninguna falla entre leyes sin revisar. Aparte, contamos <a href="#organos">__ORG_TOTAL__ menciones a órganos extintos</a>, <a href="#leyes-abrogadas">__ZL_ARTICLES__ artículos que citan leyes abrogadas</a> y __DUP_CONFIRMED__ artículos con el número repetido.</p>
       <div class="pills" id="filters" role="group" aria-label="Filtrar hallazgos">
         <button class="pill" type="button" data-filter="featured" aria-pressed="true">Destacados (__N_FEATURED__)</button>
         <button class="pill" type="button" data-filter="all" aria-pressed="false">Todos (__N_ALL__)</button>
@@ -6688,6 +7193,17 @@ __TOC__
       </div>
       <div class="minis">__ORG_CARDS__</div>
       <p class="aside">Los artículos transitorios de los decretos de extinción ordenan, por lo general, que estas menciones se entiendan hechas a los órganos sucesores: el conteo mide texto sin actualizar en artículos vigentes, no la invalidez de esas normas ni la falta de atribuciones de ninguna autoridad.</p>
+
+      <div class="also-sub" id="leyes-abrogadas">
+        <div class="head">
+          <p class="kicker">También: __ZL_TRACKED__ leyes federales abrogadas</p>
+          <h2>__ZL_ARTICLES__ artículos vigentes de __ZL_LAWS__ leyes todavía citan leyes que ya no rigen</h2>
+          <p class="stand">Buscamos por su nombre __ZL_TRACKED__ leyes federales abrogadas en el corpus actual de __LAWS__ leyes. Las ocho más citadas concentran __ZL_TOP_ARTICLES__ de los __ZL_ARTICLES__ artículos.</p>
+        </div>
+        __ZL_TABLE__
+        <p class="fig-note">Artículos: artículos vigentes que nombran la ley abrogada. Leyes: ordenamientos vigentes donde aparecen. Las otras __ZL_REST__ leyes abrogadas suman __ZL_REST_ARTICLES__ artículos más. Aparte, __ZL_ORPHAN_ARTICLES__ artículos de __ZL_ORPHAN_REGS__ reglamentos siguen citando a la ley abrogada que reglamentaban. Como con los órganos extintos, el conteo mide texto sin actualizar, no la invalidez de esas normas.</p>
+        <p class="aside"><strong>__DUP_CONFIRMED__ artículos duplicados en periódicos oficiales.</strong> En __DUP_LAWS__ leyes estatales hay dos artículos vigentes distintos con el mismo número, tal como se publicaron. El Código Penal de Colima tiene dos artículos 275 Bis, uno sobre archivos y otro sobre lesiones a policías; el de Quintana Roo, dos 179 Quáter, uno sobre la sustracción de animales de compañía y otro sobre el uso indebido de suelo. Revisamos las __DUP_TOTAL__ claves repetidas del corpus contra el texto oficial: las otras __DUP_ARTIFACTS__ eran errores de captura.</p>
+      </div>
     </div>
   </section>
 
@@ -7196,11 +7712,23 @@ __TOC__
     __PROPUESTAS__
   </section>
 
+  <section class="shell alcance" id="alcance">
+    <div class="head">
+      <p class="kicker">Alcance</p>
+      <h2>Qué demuestra Lean y qué no</h2>
+      <p class="stand">Una prueba formal garantiza que la conclusión se sigue de las premisas. No garantiza que las premisas sean el derecho vigente ni dice cómo debe interpretarse.</p>
+    </div>
+    <div class="epi" role="table" aria-label="Qué certifica el núcleo de Lean y qué queda fuera">
+      <div class="epi-head" role="row"><span role="columnheader">Tema</span><span role="columnheader" class="yes">Lo certifica el núcleo de Lean</span><span role="columnheader" class="no">Queda fuera: criterio humano o judicial</span></div>
+      __EPI_ROWS__
+    </div>
+  </section>
+
   <footer class="shell">
     <div class="colophon">
       <div>
         <p>Fuentes: textos consolidados de la Suprema Corte de Justicia de la Nación, decretos publicados en el Diario Oficial de la Federación y en los periódicos oficiales de los estados, anexos de la Resolución Miscelánea Fiscal 2026, la UMA 2026 del INEGI, los salarios mínimos 2026 de la CONASAMI y jurisprudencia del Semanario Judicial de la Federación.</p>
-        <p>Lean comprueba __REFS_INTRA__ remisiones dentro de la misma ley y __REFS_CROSS__ entre leyes distintas en las __LAWS__ leyes del corpus. Los __N_MODULES__ módulos compilan en Lean __LEAN_VERSION__ sin ningún «sorry» (paso pendiente de demostrar) ni axiomas adicionales; los __N_FORMAL__ análisis formales tampoco usan atajos de cómputo fuera del núcleo verificador. Un barrido complementario contó además __UMA_ARTICLES__ artículos vigentes en __UMA_LAWS__ leyes (__UMA_FEDERAL__ federales y __UMA_STATE__ estatales) que aún remiten al salario mínimo en lugar de la UMA.</p>
+        <p>Lean comprueba __REFS_INTRA__ remisiones dentro de la misma ley y __REFS_CROSS__ entre leyes distintas en las __LAWS__ leyes del corpus. Los __N_MODULES__ módulos compilan en Lean __LEAN_VERSION__ sin ningún «sorry» (paso pendiente de demostrar) ni axiomas adicionales (<a href="#alcance" style="color:var(--ink);text-decoration-color:var(--line-2);text-underline-offset:3px;">qué demuestra Lean y qué no</a>); los __N_FORMAL__ análisis formales tampoco usan atajos de cómputo fuera del núcleo verificador. Un barrido complementario contó además __UMA_ARTICLES__ artículos vigentes en __UMA_LAWS__ leyes (__UMA_FEDERAL__ federales y __UMA_STATE__ estatales) que aún remiten al salario mínimo en lugar de la UMA.</p>
         <p>Proyecto en desarrollo: comentarios, correcciones y sugerencias son bienvenidos en <a href="https://github.com/CoyStan/lean-mexican-law" style="color:var(--ink);text-decoration-color:var(--line-2);text-underline-offset:3px;">el repositorio</a>, donde seguimos ampliando la cobertura de leyes y análisis formales.</p>
       </div>
       <p class="right">Investigación en curso con fines informativos. No constituye asesoría legal ni fiscal, ni una determinación sobre la vigencia de ninguna norma.</p>
@@ -7227,6 +7755,24 @@ tokens = {
     "__LAWS_STATE__": str(summary["state_laws"]),
     "__REFS_INTRA__": f"{summary['references_intra_law']:,}",
     "__REFS_CROSS__": f"{summary['references_cross_law']:,}",
+    "__REFS_TOTAL__": f"{summary['references']:,}",
+    "__HIER__": f"{summary['units_with_hierarchy']:,}",
+    "__N_STATES__": str(STATE_JURISDICTIONS),
+    "__N_HAND__": str(len(HAND_MODULES)),
+    "__ZL_TRACKED__": str(ZL_TRACKED),
+    "__ZL_ARTICLES__": str(ZL_ARTICLES),
+    "__ZL_LAWS__": str(ZL_LAWS),
+    "__ZL_TOP_ARTICLES__": str(ZL_TOP_ARTICLES),
+    "__ZL_REST__": NUMBER_WORD[len(zl_laws) - len(ZL_TOP)].lower(),
+    "__ZL_REST_ARTICLES__": str(ZL_ARTICLES - ZL_TOP_ARTICLES),
+    "__ZL_ORPHAN_ARTICLES__": str(ZL_ORPHAN_ARTICLES),
+    "__ZL_ORPHAN_REGS__": str(ZL_ORPHAN_REGS),
+    "__ZL_TABLE__": zl_table_html,
+    "__DUP_CONFIRMED__": str(DUP_CONFIRMED),
+    "__DUP_LAWS__": str(DUP_LAWS),
+    "__DUP_TOTAL__": str(DUP_TOTAL),
+    "__DUP_ARTIFACTS__": str(DUP_ARTIFACTS),
+    "__EPI_ROWS__": epi_html,
     "__L0_LAWS__": str(L0_LAWS),
     "__UMA_FEDERAL__": str(UMA_SCAN_FEDERAL),
     "__UMA_STATE__": str(UMA_SCAN_STATE),

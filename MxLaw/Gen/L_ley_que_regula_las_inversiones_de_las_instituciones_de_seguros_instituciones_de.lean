@@ -11,7 +11,7 @@ def articles_0 : List MxLaw.Unit := [{ key := "1", repealed := false, fracciones
 def articles : List MxLaw.Unit := articles_0
 def transitorios_0 : List MxLaw.Unit := [{ key := "1°", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }, { key := "2°", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 4 }]
 def transitorios : List MxLaw.Unit := transitorios_0
-def law : Law := { id := "ley-que-regula-las-inversiones-de-las-instituciones-de-seguros-instituciones-de", articles := articles, transitorios := transitorios }
+def law : Law := { id := "ley-que-regula-las-inversiones-de-las-instituciones-de-seguros-instituciones-de", edition := "1947-12-31", sections := ([] : List String), articles := articles, transitorios := transitorios }
 def refs : List MxLaw.Ref := ([] : List MxLaw.Ref)
 def trie_0 : ByteTrie := (ByteTrie.node (some 0) [])
 def trie_1 : ByteTrie := (ByteTrie.node (some 1) [])

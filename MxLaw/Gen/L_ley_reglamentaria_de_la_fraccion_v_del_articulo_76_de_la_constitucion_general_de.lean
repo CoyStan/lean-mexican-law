@@ -11,7 +11,7 @@ def articles_0 : List MxLaw.Unit := [{ key := "1", repealed := false, fracciones
 def articles : List MxLaw.Unit := articles_0
 def transitorios_0 : List MxLaw.Unit := [{ key := "UNICO", repealed := false, fracciones := ([] : List String), incisos := ([] : List String), parrafos := 1 }]
 def transitorios : List MxLaw.Unit := transitorios_0
-def law : Law := { id := "ley-reglamentaria-de-la-fraccion-v-del-articulo-76-de-la-constitucion-general-de", articles := articles, transitorios := transitorios }
+def law : Law := { id := "ley-reglamentaria-de-la-fraccion-v-del-articulo-76-de-la-constitucion-general-de", edition := "1978-12-29", sections := ([] : List String), articles := articles, transitorios := transitorios }
 def refs_0 : List MxLaw.Ref := [{ pos := 4, site := "ley-reglamentaria-de-la-fraccion-v-del-articulo-76-de-la-constitucion-general-de/article:7o", citedKey := "5" }]
 def refs : List MxLaw.Ref := refs_0
 def trie_0 : ByteTrie := (ByteTrie.node (some 0) [(48, (ByteTrie.node (some 9) [])), (49, (ByteTrie.node (some 10) [])), (50, (ByteTrie.node (some 11) [])), (51, (ByteTrie.node (some 12) [])), (52, (ByteTrie.node (some 13) [])), (53, (ByteTrie.node (some 14) []))])
