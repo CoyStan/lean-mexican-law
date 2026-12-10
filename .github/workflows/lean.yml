@@ -62,6 +62,16 @@ jobs:
       - name: Run CLI Bill Linter self-test
         run: python3 tools/lint_bill.py --self-test
 
+      - name: Verify deterministic site-data.json contract export
+        run: |
+          python3 tools/export_site_data.py
+          D1=$(sha256sum site/site-data.json | awk '{print $1}')
+          python3 tools/export_site_data.py
+          D2=$(sha256sum site/site-data.json | awk '{print $1}')
+          test "$D1" = "$D2"
+          echo "Site data determinism verified: $D1"
+          git diff --exit-code site/site-data.json
+
       - name: Verify deterministic static site build
         run: |
           python3 tools/build_site.py
