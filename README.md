@@ -123,3 +123,8 @@ python3 tools/check_site_agreement.py
 - `tools/` — `generate.py`, `lint_bill.py`, `export_site_data.py`, `build_pages_redirect.py`, `check_site_agreement.py`, `build_all.sh`, `audit.sh`
 - `docs/index.html` — zero-dependency static editorial showcase (hand-written inline SVG, no external scripts)
 - [CONTRIBUTING.md](CONTRIBUTING.md) · [CORRECTIONS.md](CORRECTIONS.md) · [CITATION.cff](CITATION.cff)
+
+## License
+
+- **Code** (`MxLaw/`, `Audit.lean`, `tools/`): [MIT License](LICENSE)
+- **Compiled datasets & audits** (`data/`, `faults/`, `reviews/`, `site/site-data.json`): [CC0 1.0 Universal](DATA-LICENSE.md) (Mexican statutes and judicial texts are also outside copyright under LFDA Art. 14 fr. VIII)
