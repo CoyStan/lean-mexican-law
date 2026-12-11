@@ -46,6 +46,7 @@ EXTINCT_ORGANS = [
     ("cofipe_2008", re.compile(r"\bC[oó]digo\s+Federal\s+de\s+Instituciones\s+y\s+Procedimientos\s+Electorales\b", re.I)),
     ("lpi_1991", re.compile(r"\bLey\s+de\s+la\s+Propiedad\s+Industrial\b", re.I)),
     ("lfrt_1960", re.compile(r"\bLey\s+Federal\s+de\s+Radio\s+y\s+Televisi[oó]n\b", re.I)),
+    ("lgmr_2018", re.compile(r"\bLey\s+General\s+de\s+Mejora\s+Regulatoria\b", re.I)),
 ]
 
 SMG_INDEX_RE = re.compile(

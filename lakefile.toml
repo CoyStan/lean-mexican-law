@@ -5,3 +5,7 @@ defaultTargets = ["MxLaw"]
 [[lean_lib]]
 name = "MxLaw"
 globs = ["MxLaw", "MxLaw.Basic", "MxLaw.Gen.+"]
+
+[[lean_lib]]
+name = "Iniciativas"
+globs = ["Iniciativas.+"]

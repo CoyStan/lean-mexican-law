@@ -1,0 +1,1974 @@
+{
+  "schema_version": 1,
+  "quarantine_policy": "Proposed legislative initiative quarantined from enacted law (MxLaw/Gen and summary.json). Verified ONLY against the pinned 824-law enacted corpus; NOT cross-verified against other pending initiatives.",
+  "iniciativa": {
+    "id": "ley_general_ia_2026_12_10",
+    "title": "Ley General para Regular y Fomentar el Uso de la Inteligencia Artificial en México",
+    "legislative_status": "proposed_bill",
+    "chamber": "Senado de la República",
+    "legislature": "LXVI",
+    "gaceta_id": "LXVI/3PPO-383/165643",
+    "introduced_date": "2026-12-10",
+    "snapshot_timestamp_utc": "2026-12-11T18:32:22Z",
+    "source_pdf_sha256": "3c1d8f48f56c9334fedb990afb5a20f42d89cb291faf9982501f2ea342abaabe",
+    "source_pdf_pages": 257,
+    "enacted_corpus_laws": 824,
+    "cross_initiative_verified": false,
+    "lean_module": "Iniciativas.LeyGeneralIA_2026_12_10"
+  },
+  "structure": {
+    "titles_count": 14,
+    "articles_count": 240,
+    "transitorios_count": 11,
+    "missing_articles": [],
+    "duplicate_articles": [],
+    "titles": [
+      {
+        "id": 1,
+        "label": "TÍTULO PRIMERO",
+        "name": "Disposiciones Generales",
+        "min_art": 1,
+        "max_art": 10,
+        "count": 10
+      },
+      {
+        "id": 2,
+        "label": "TÍTULO SEGUNDO",
+        "name": "Principios Éticos, Derechos Humanos y Neuroderechos",
+        "min_art": 11,
+        "max_art": 29,
+        "count": 19
+      },
+      {
+        "id": 3,
+        "label": "TÍTULO TERCERO",
+        "name": "Gobernanza y Coordinación Multinivel en Inteligencia Artificial",
+        "min_art": 30,
+        "max_art": 54,
+        "count": 25
+      },
+      {
+        "id": 4,
+        "label": "TITULO CUARTO",
+        "name": "Estrategia Nacional y Politica Pública en Inteligencia Artificial",
+        "min_art": 55,
+        "max_art": 67,
+        "count": 13
+      },
+      {
+        "id": 5,
+        "label": "TÍTULO QUINTO",
+        "name": "De las Instituciones Rectoras en Materia de Inteligencia Artificial",
+        "min_art": 68,
+        "max_art": 79,
+        "count": 12
+      },
+      {
+        "id": 6,
+        "label": "TÍTULO SEXTO",
+        "name": "Educación, Capacitación y Cultura Digital en Inteligencia Artificial",
+        "min_art": 80,
+        "max_art": 92,
+        "count": 13
+      },
+      {
+        "id": 7,
+        "label": "TÍTULO SÉPTIMO",
+        "name": "Perspectiva de Género, Inclusión y No Discriminación en la Inteligencia Artificial",
+        "min_art": 93,
+        "max_art": 110,
+        "count": 18
+      },
+      {
+        "id": 8,
+        "label": "TÍTULO OCTAVO",
+        "name": "Fomento al Desarrollo, Innovación y Capacidades Nacionales en Inteligencia",
+        "min_art": 111,
+        "max_art": 137,
+        "count": 27
+      },
+      {
+        "id": 9,
+        "label": "TÍTULO NOVENO",
+        "name": "Evaluación, Clasificación y Gestión de Riesgos en Sistemas de Inteligencia",
+        "min_art": 138,
+        "max_art": 157,
+        "count": 20
+      },
+      {
+        "id": 10,
+        "label": "TÍTULO DÉCIMO",
+        "name": "Aplicaciones Prohibidas y de Alto Riesgo de la Inteligencia Artificial",
+        "min_art": 158,
+        "max_art": 172,
+        "count": 15
+      },
+      {
+        "id": 11,
+        "label": "TITULO DÉCIMO PRIMERO",
+        "name": "Derechos y Obligaciones",
+        "min_art": 173,
+        "max_art": 192,
+        "count": 20
+      },
+      {
+        "id": 12,
+        "label": "TÍTULO DÉCIMO SEGUNDO",
+        "name": "Transparencia, Rendición de Cuentas y Datos Abiertos",
+        "min_art": 193,
+        "max_art": 204,
+        "count": 12
+      },
+      {
+        "id": 13,
+        "label": "TÍTULO DÉCIMO TERCERO",
+        "name": "Procedimientos Administrativos en Materia de Inteligencia Artificial",
+        "min_art": 205,
+        "max_art": 222,
+        "count": 18
+      },
+      {
+        "id": 14,
+        "label": "TÍTULO DÉCIMO CUARTO",
+        "name": "Del Cumplimiento, la Corrección, las Responsabilidades y las Sanciones",
+        "min_art": 223,
+        "max_art": 240,
+        "count": 18
+      }
+    ]
+  },
+  "internal_citation_graph": {
+    "total_edges": 144,
+    "cross_title_edges": 84,
+    "intra_title_edges": 60,
+    "broken_out_of_range_targets": 0,
+    "top_hubs": [
+      {
+        "art": 161,
+        "title_id": 10,
+        "in_degree": 14,
+        "preview": "Para efectos de esta Ley, se consideran aplicaciones prohibidas de IA, de manera exclusiva, las siguientes:  I. Sistemas que empleen deliberadamente técnicas subliminales, engañosa"
+      },
+      {
+        "art": 16,
+        "title_id": 2,
+        "in_degree": 11,
+        "preview": "Ninguna disposición de esta Ley podrá interpretarse o aplicarse para: I. Establecer censura previa o exigir autorización previa para crear, generar,  editar, publicar, difundir, re"
+      },
+      {
+        "art": 17,
+        "title_id": 2,
+        "in_degree": 11,
+        "preview": "Las autoridades no podrán realizar gestiones informales, ejercer presiones, formular  amenazas,  condicionar  beneficios  públicos  o  utilizar sus  facultades  regulatorias, presu"
+      },
+      {
+        "art": 240,
+        "title_id": 14,
+        "in_degree": 10,
+        "preview": "Las resoluciones definitivas emitidas  por la Autoridad Nacional que  pongan fin a un procedimiento, resuelvan una instancia o determinen de manera definitiva derechos, obligacione"
+      },
+      {
+        "art": 224,
+        "title_id": 14,
+        "in_degree": 8,
+        "preview": "La Autoridad Nacional no será competente para determinar la verdad o falsedad de contenidos, la licitud de opiniones o críticas ni la actualización de delitos,  infracciones electo"
+      },
+      {
+        "art": 235,
+        "title_id": 14,
+        "in_degree": 8,
+        "preview": "Las sanciones administrativas previstas en esta Ley podrán consistir en: I. Amonestación privada o pública;  II. Multa proporcional, conforme a los siguientes intervalos: a) De cie"
+      },
+      {
+        "art": 157,
+        "title_id": 9,
+        "in_degree": 6,
+        "preview": "Tratándose de sistemas utilizados por instituciones financieras reguladas  o en actividades financieras reguladas, la suspensión temporal prevista en el artículo 156 requerirá en t"
+      },
+      {
+        "art": 150,
+        "title_id": 9,
+        "in_degree": 5,
+        "preview": "Todo sistema de IA clasificado como de alto riesgo deberá obtener la  certificación correspondiente dentro del  Sistema Nacional  de  Certificación,  con  independencia de la natur"
+      },
+      {
+        "art": 143,
+        "title_id": 9,
+        "in_degree": 5,
+        "preview": "Un sistema de IA será clasificado como de alto riesgo cuando:  I. Sea utilizado o esté destinado a utilizarse en alguno de los contextos previstos  en el artículo 164 o en una cate"
+      },
+      {
+        "art": 167,
+        "title_id": 10,
+        "in_degree": 4,
+        "preview": "La Autoridad Nacional podrá actualizar, mediante disposiciones de carácter general, las categorías de sistemas de IA que podrán ser consideradas para efectos de la clasificación de"
+      },
+      {
+        "art": 219,
+        "title_id": 13,
+        "in_degree": 4,
+        "preview": "Durante la tramitación de los procedimientos previstos en este Capítulo  únicamente podrán ordenarse medidas cautelares cuando existan indicios objetivos y verificables del posible"
+      },
+      {
+        "art": 144,
+        "title_id": 9,
+        "in_degree": 4,
+        "preview": "La Autoridad Nacional establecerá, mediante disposiciones de carácter  general, el procedimiento técnico-jurídico para la clasificación de los sistemas de IA como de alto riesgo, e"
+      },
+      {
+        "art": 228,
+        "title_id": 14,
+        "in_degree": 4,
+        "preview": "No serán susceptibles de cierre por subsanación simple y podrán dar lugar a medidas cautelares, correctivas o al inicio del procedimiento sancionador previsto en esta Ley, los hech"
+      },
+      {
+        "art": 156,
+        "title_id": 9,
+        "in_degree": 3,
+        "preview": "La Autoridad Nacional podrá ordenar, mediante resolución debidamente  fundada y motivada, la suspensión temporal del uso de sistemas de IA clasificados como de alto riesgo, cuando:"
+      },
+      {
+        "art": 199,
+        "title_id": 12,
+        "in_degree": 3,
+        "preview": "La información pública a la que se refiere el artículo anterior comprenderá, de manera proporcional a la naturaleza, finalidad, nivel de riesgo e impacto del sistema, al menos:  I."
+      }
+    ],
+    "edges": [
+      {
+        "source": "art:4",
+        "source_title": 1,
+        "target": "art:161",
+        "target_num": 161,
+        "target_title": 10,
+        "cross_title": true
+      },
+      {
+        "source": "art:4",
+        "source_title": 1,
+        "target": "art:6",
+        "target_num": 6,
+        "target_title": 1,
+        "cross_title": false
+      },
+      {
+        "source": "art:4",
+        "source_title": 1,
+        "target": "art:16",
+        "target_num": 16,
+        "target_title": 2,
+        "cross_title": true
+      },
+      {
+        "source": "art:4",
+        "source_title": 1,
+        "target": "art:224",
+        "target_num": 224,
+        "target_title": 14,
+        "cross_title": true
+      },
+      {
+        "source": "art:9",
+        "source_title": 1,
+        "target": "art:6",
+        "target_num": 6,
+        "target_title": 1,
+        "cross_title": false
+      },
+      {
+        "source": "art:13",
+        "source_title": 2,
+        "target": "art:12",
+        "target_num": 12,
+        "target_title": 2,
+        "cross_title": false
+      },
+      {
+        "source": "art:15",
+        "source_title": 2,
+        "target": "art:161",
+        "target_num": 161,
+        "target_title": 10,
+        "cross_title": true
+      },
+      {
+        "source": "art:19",
+        "source_title": 2,
+        "target": "art:150",
+        "target_num": 150,
+        "target_title": 9,
+        "cross_title": true
+      },
+      {
+        "source": "art:20",
+        "source_title": 2,
+        "target": "art:1",
+        "target_num": 1,
+        "target_title": 1,
+        "cross_title": true
+      },
+      {
+        "source": "art:26",
+        "source_title": 2,
+        "target": "art:29",
+        "target_num": 29,
+        "target_title": 2,
+        "cross_title": false
+      },
+      {
+        "source": "art:44",
+        "source_title": 3,
+        "target": "art:240",
+        "target_num": 240,
+        "target_title": 14,
+        "cross_title": true
+      },
+      {
+        "source": "art:50",
+        "source_title": 3,
+        "target": "art:11",
+        "target_num": 11,
+        "target_title": 2,
+        "cross_title": true
+      },
+      {
+        "source": "art:98",
+        "source_title": 7,
+        "target": "art:161",
+        "target_num": 161,
+        "target_title": 10,
+        "cross_title": true
+      },
+      {
+        "source": "art:99",
+        "source_title": 7,
+        "target": "art:224",
+        "target_num": 224,
+        "target_title": 14,
+        "cross_title": true
+      },
+      {
+        "source": "art:100",
+        "source_title": 7,
+        "target": "art:16",
+        "target_num": 16,
+        "target_title": 2,
+        "cross_title": true
+      },
+      {
+        "source": "art:100",
+        "source_title": 7,
+        "target": "art:17",
+        "target_num": 17,
+        "target_title": 2,
+        "cross_title": true
+      },
+      {
+        "source": "art:137",
+        "source_title": 8,
+        "target": "art:133",
+        "target_num": 133,
+        "target_title": 8,
+        "cross_title": false
+      },
+      {
+        "source": "art:139",
+        "source_title": 9,
+        "target": "art:138",
+        "target_num": 138,
+        "target_title": 9,
+        "cross_title": false
+      },
+      {
+        "source": "art:140",
+        "source_title": 9,
+        "target": "art:150",
+        "target_num": 150,
+        "target_title": 9,
+        "cross_title": false
+      },
+      {
+        "source": "art:143",
+        "source_title": 9,
+        "target": "art:164",
+        "target_num": 164,
+        "target_title": 10,
+        "cross_title": true
+      },
+      {
+        "source": "art:143",
+        "source_title": 9,
+        "target": "art:167",
+        "target_num": 167,
+        "target_title": 10,
+        "cross_title": true
+      },
+      {
+        "source": "art:144",
+        "source_title": 9,
+        "target": "art:143",
+        "target_num": 143,
+        "target_title": 9,
+        "cross_title": false
+      },
+      {
+        "source": "art:144",
+        "source_title": 9,
+        "target": "art:167",
+        "target_num": 167,
+        "target_title": 10,
+        "cross_title": true
+      },
+      {
+        "source": "art:144",
+        "source_title": 9,
+        "target": "art:240",
+        "target_num": 240,
+        "target_title": 14,
+        "cross_title": true
+      },
+      {
+        "source": "art:145",
+        "source_title": 9,
+        "target": "art:150",
+        "target_num": 150,
+        "target_title": 9,
+        "cross_title": false
+      },
+      {
+        "source": "art:149",
+        "source_title": 9,
+        "target": "art:150",
+        "target_num": 150,
+        "target_title": 9,
+        "cross_title": false
+      },
+      {
+        "source": "art:149",
+        "source_title": 9,
+        "target": "art:151",
+        "target_num": 151,
+        "target_title": 9,
+        "cross_title": false
+      },
+      {
+        "source": "art:149",
+        "source_title": 9,
+        "target": "art:152",
+        "target_num": 152,
+        "target_title": 9,
+        "cross_title": false
+      },
+      {
+        "source": "art:149",
+        "source_title": 9,
+        "target": "art:153",
+        "target_num": 153,
+        "target_title": 9,
+        "cross_title": false
+      },
+      {
+        "source": "art:150",
+        "source_title": 9,
+        "target": "art:149",
+        "target_num": 149,
+        "target_title": 9,
+        "cross_title": false
+      },
+      {
+        "source": "art:150",
+        "source_title": 9,
+        "target": "art:152",
+        "target_num": 152,
+        "target_title": 9,
+        "cross_title": false
+      },
+      {
+        "source": "art:155",
+        "source_title": 9,
+        "target": "art:154",
+        "target_num": 154,
+        "target_title": 9,
+        "cross_title": false
+      },
+      {
+        "source": "art:156",
+        "source_title": 9,
+        "target": "art:219",
+        "target_num": 219,
+        "target_title": 13,
+        "cross_title": true
+      },
+      {
+        "source": "art:156",
+        "source_title": 9,
+        "target": "art:220",
+        "target_num": 220,
+        "target_title": 13,
+        "cross_title": true
+      },
+      {
+        "source": "art:156",
+        "source_title": 9,
+        "target": "art:157",
+        "target_num": 157,
+        "target_title": 9,
+        "cross_title": false
+      },
+      {
+        "source": "art:156",
+        "source_title": 9,
+        "target": "art:235",
+        "target_num": 235,
+        "target_title": 14,
+        "cross_title": true
+      },
+      {
+        "source": "art:156",
+        "source_title": 9,
+        "target": "art:161",
+        "target_num": 161,
+        "target_title": 10,
+        "cross_title": true
+      },
+      {
+        "source": "art:156",
+        "source_title": 9,
+        "target": "art:240",
+        "target_num": 240,
+        "target_title": 14,
+        "cross_title": true
+      },
+      {
+        "source": "art:157",
+        "source_title": 9,
+        "target": "art:156",
+        "target_num": 156,
+        "target_title": 9,
+        "cross_title": false
+      },
+      {
+        "source": "art:157",
+        "source_title": 9,
+        "target": "art:235",
+        "target_num": 235,
+        "target_title": 14,
+        "cross_title": true
+      },
+      {
+        "source": "art:157",
+        "source_title": 9,
+        "target": "art:161",
+        "target_num": 161,
+        "target_title": 10,
+        "cross_title": true
+      },
+      {
+        "source": "art:158",
+        "source_title": 10,
+        "target": "art:161",
+        "target_num": 161,
+        "target_title": 10,
+        "cross_title": false
+      },
+      {
+        "source": "art:160",
+        "source_title": 10,
+        "target": "art:157",
+        "target_num": 157,
+        "target_title": 9,
+        "cross_title": true
+      },
+      {
+        "source": "art:162",
+        "source_title": 10,
+        "target": "art:240",
+        "target_num": 240,
+        "target_title": 14,
+        "cross_title": true
+      },
+      {
+        "source": "art:162",
+        "source_title": 10,
+        "target": "art:161",
+        "target_num": 161,
+        "target_title": 10,
+        "cross_title": false
+      },
+      {
+        "source": "art:163",
+        "source_title": 10,
+        "target": "art:161",
+        "target_num": 161,
+        "target_title": 10,
+        "cross_title": false
+      },
+      {
+        "source": "art:164",
+        "source_title": 10,
+        "target": "art:143",
+        "target_num": 143,
+        "target_title": 9,
+        "cross_title": true
+      },
+      {
+        "source": "art:164",
+        "source_title": 10,
+        "target": "art:144",
+        "target_num": 144,
+        "target_title": 9,
+        "cross_title": true
+      },
+      {
+        "source": "art:164",
+        "source_title": 10,
+        "target": "art:165",
+        "target_num": 165,
+        "target_title": 10,
+        "cross_title": false
+      },
+      {
+        "source": "art:164",
+        "source_title": 10,
+        "target": "art:166",
+        "target_num": 166,
+        "target_title": 10,
+        "cross_title": false
+      },
+      {
+        "source": "art:164",
+        "source_title": 10,
+        "target": "art:167",
+        "target_num": 167,
+        "target_title": 10,
+        "cross_title": false
+      },
+      {
+        "source": "art:165",
+        "source_title": 10,
+        "target": "art:143",
+        "target_num": 143,
+        "target_title": 9,
+        "cross_title": true
+      },
+      {
+        "source": "art:165",
+        "source_title": 10,
+        "target": "art:144",
+        "target_num": 144,
+        "target_title": 9,
+        "cross_title": true
+      },
+      {
+        "source": "art:166",
+        "source_title": 10,
+        "target": "art:143",
+        "target_num": 143,
+        "target_title": 9,
+        "cross_title": true
+      },
+      {
+        "source": "art:166",
+        "source_title": 10,
+        "target": "art:144",
+        "target_num": 144,
+        "target_title": 9,
+        "cross_title": true
+      },
+      {
+        "source": "art:166",
+        "source_title": 10,
+        "target": "art:164",
+        "target_num": 164,
+        "target_title": 10,
+        "cross_title": false
+      },
+      {
+        "source": "art:166",
+        "source_title": 10,
+        "target": "art:167",
+        "target_num": 167,
+        "target_title": 10,
+        "cross_title": false
+      },
+      {
+        "source": "art:167",
+        "source_title": 10,
+        "target": "art:143",
+        "target_num": 143,
+        "target_title": 9,
+        "cross_title": true
+      },
+      {
+        "source": "art:167",
+        "source_title": 10,
+        "target": "art:144",
+        "target_num": 144,
+        "target_title": 9,
+        "cross_title": true
+      },
+      {
+        "source": "art:179",
+        "source_title": 11,
+        "target": "art:240",
+        "target_num": 240,
+        "target_title": 14,
+        "cross_title": true
+      },
+      {
+        "source": "art:179",
+        "source_title": 11,
+        "target": "art:16",
+        "target_num": 16,
+        "target_title": 2,
+        "cross_title": true
+      },
+      {
+        "source": "art:179",
+        "source_title": 11,
+        "target": "art:17",
+        "target_num": 17,
+        "target_title": 2,
+        "cross_title": true
+      },
+      {
+        "source": "art:181",
+        "source_title": 11,
+        "target": "art:180",
+        "target_num": 180,
+        "target_title": 11,
+        "cross_title": false
+      },
+      {
+        "source": "art:184",
+        "source_title": 11,
+        "target": "art:224",
+        "target_num": 224,
+        "target_title": 14,
+        "cross_title": true
+      },
+      {
+        "source": "art:186",
+        "source_title": 11,
+        "target": "art:16",
+        "target_num": 16,
+        "target_title": 2,
+        "cross_title": true
+      },
+      {
+        "source": "art:186",
+        "source_title": 11,
+        "target": "art:17",
+        "target_num": 17,
+        "target_title": 2,
+        "cross_title": true
+      },
+      {
+        "source": "art:186",
+        "source_title": 11,
+        "target": "art:185",
+        "target_num": 185,
+        "target_title": 11,
+        "cross_title": false
+      },
+      {
+        "source": "art:193",
+        "source_title": 12,
+        "target": "art:32",
+        "target_num": 32,
+        "target_title": 3,
+        "cross_title": true
+      },
+      {
+        "source": "art:195",
+        "source_title": 12,
+        "target": "art:32",
+        "target_num": 32,
+        "target_title": 3,
+        "cross_title": true
+      },
+      {
+        "source": "art:197",
+        "source_title": 12,
+        "target": "art:198",
+        "target_num": 198,
+        "target_title": 12,
+        "cross_title": false
+      },
+      {
+        "source": "art:197",
+        "source_title": 12,
+        "target": "art:199",
+        "target_num": 199,
+        "target_title": 12,
+        "cross_title": false
+      },
+      {
+        "source": "art:197",
+        "source_title": 12,
+        "target": "art:200",
+        "target_num": 200,
+        "target_title": 12,
+        "cross_title": false
+      },
+      {
+        "source": "art:197",
+        "source_title": 12,
+        "target": "art:201",
+        "target_num": 201,
+        "target_title": 12,
+        "cross_title": false
+      },
+      {
+        "source": "art:197",
+        "source_title": 12,
+        "target": "art:202",
+        "target_num": 202,
+        "target_title": 12,
+        "cross_title": false
+      },
+      {
+        "source": "art:198",
+        "source_title": 12,
+        "target": "art:199",
+        "target_num": 199,
+        "target_title": 12,
+        "cross_title": false
+      },
+      {
+        "source": "art:199",
+        "source_title": 12,
+        "target": "art:198",
+        "target_num": 198,
+        "target_title": 12,
+        "cross_title": false
+      },
+      {
+        "source": "art:200",
+        "source_title": 12,
+        "target": "art:199",
+        "target_num": 199,
+        "target_title": 12,
+        "cross_title": false
+      },
+      {
+        "source": "art:202",
+        "source_title": 12,
+        "target": "art:154",
+        "target_num": 154,
+        "target_title": 9,
+        "cross_title": true
+      },
+      {
+        "source": "art:202",
+        "source_title": 12,
+        "target": "art:155",
+        "target_num": 155,
+        "target_title": 9,
+        "cross_title": true
+      },
+      {
+        "source": "art:202",
+        "source_title": 12,
+        "target": "art:156",
+        "target_num": 156,
+        "target_title": 9,
+        "cross_title": true
+      },
+      {
+        "source": "art:202",
+        "source_title": 12,
+        "target": "art:157",
+        "target_num": 157,
+        "target_title": 9,
+        "cross_title": true
+      },
+      {
+        "source": "art:202",
+        "source_title": 12,
+        "target": "art:17",
+        "target_num": 17,
+        "target_title": 2,
+        "cross_title": true
+      },
+      {
+        "source": "art:211",
+        "source_title": 13,
+        "target": "art:235",
+        "target_num": 235,
+        "target_title": 14,
+        "cross_title": true
+      },
+      {
+        "source": "art:211",
+        "source_title": 13,
+        "target": "art:162",
+        "target_num": 162,
+        "target_title": 10,
+        "cross_title": true
+      },
+      {
+        "source": "art:211",
+        "source_title": 13,
+        "target": "art:163",
+        "target_num": 163,
+        "target_title": 10,
+        "cross_title": true
+      },
+      {
+        "source": "art:216",
+        "source_title": 13,
+        "target": "art:161",
+        "target_num": 161,
+        "target_title": 10,
+        "cross_title": true
+      },
+      {
+        "source": "art:218",
+        "source_title": 13,
+        "target": "art:219",
+        "target_num": 219,
+        "target_title": 13,
+        "cross_title": false
+      },
+      {
+        "source": "art:219",
+        "source_title": 13,
+        "target": "art:161",
+        "target_num": 161,
+        "target_title": 10,
+        "cross_title": true
+      },
+      {
+        "source": "art:219",
+        "source_title": 13,
+        "target": "art:16",
+        "target_num": 16,
+        "target_title": 2,
+        "cross_title": true
+      },
+      {
+        "source": "art:219",
+        "source_title": 13,
+        "target": "art:17",
+        "target_num": 17,
+        "target_title": 2,
+        "cross_title": true
+      },
+      {
+        "source": "art:219",
+        "source_title": 13,
+        "target": "art:240",
+        "target_num": 240,
+        "target_title": 14,
+        "cross_title": true
+      },
+      {
+        "source": "art:220",
+        "source_title": 13,
+        "target": "art:161",
+        "target_num": 161,
+        "target_title": 10,
+        "cross_title": true
+      },
+      {
+        "source": "art:220",
+        "source_title": 13,
+        "target": "art:221",
+        "target_num": 221,
+        "target_title": 13,
+        "cross_title": false
+      },
+      {
+        "source": "art:220",
+        "source_title": 13,
+        "target": "art:235",
+        "target_num": 235,
+        "target_title": 14,
+        "cross_title": true
+      },
+      {
+        "source": "art:220",
+        "source_title": 13,
+        "target": "art:16",
+        "target_num": 16,
+        "target_title": 2,
+        "cross_title": true
+      },
+      {
+        "source": "art:220",
+        "source_title": 13,
+        "target": "art:17",
+        "target_num": 17,
+        "target_title": 2,
+        "cross_title": true
+      },
+      {
+        "source": "art:220",
+        "source_title": 13,
+        "target": "art:224",
+        "target_num": 224,
+        "target_title": 14,
+        "cross_title": true
+      },
+      {
+        "source": "art:220",
+        "source_title": 13,
+        "target": "art:157",
+        "target_num": 157,
+        "target_title": 9,
+        "cross_title": true
+      },
+      {
+        "source": "art:220",
+        "source_title": 13,
+        "target": "art:240",
+        "target_num": 240,
+        "target_title": 14,
+        "cross_title": true
+      },
+      {
+        "source": "art:224",
+        "source_title": 14,
+        "target": "art:16",
+        "target_num": 16,
+        "target_title": 2,
+        "cross_title": true
+      },
+      {
+        "source": "art:224",
+        "source_title": 14,
+        "target": "art:17",
+        "target_num": 17,
+        "target_title": 2,
+        "cross_title": true
+      },
+      {
+        "source": "art:224",
+        "source_title": 14,
+        "target": "art:219",
+        "target_num": 219,
+        "target_title": 13,
+        "cross_title": true
+      },
+      {
+        "source": "art:224",
+        "source_title": 14,
+        "target": "art:240",
+        "target_num": 240,
+        "target_title": 14,
+        "cross_title": false
+      },
+      {
+        "source": "art:225",
+        "source_title": 14,
+        "target": "art:228",
+        "target_num": 228,
+        "target_title": 14,
+        "cross_title": false
+      },
+      {
+        "source": "art:225",
+        "source_title": 14,
+        "target": "art:235",
+        "target_num": 235,
+        "target_title": 14,
+        "cross_title": false
+      },
+      {
+        "source": "art:228",
+        "source_title": 14,
+        "target": "art:161",
+        "target_num": 161,
+        "target_title": 10,
+        "cross_title": true
+      },
+      {
+        "source": "art:228",
+        "source_title": 14,
+        "target": "art:224",
+        "target_num": 224,
+        "target_title": 14,
+        "cross_title": false
+      },
+      {
+        "source": "art:230",
+        "source_title": 14,
+        "target": "art:228",
+        "target_num": 228,
+        "target_title": 14,
+        "cross_title": false
+      },
+      {
+        "source": "art:231",
+        "source_title": 14,
+        "target": "art:228",
+        "target_num": 228,
+        "target_title": 14,
+        "cross_title": false
+      },
+      {
+        "source": "art:231",
+        "source_title": 14,
+        "target": "art:230",
+        "target_num": 230,
+        "target_title": 14,
+        "cross_title": false
+      },
+      {
+        "source": "art:232",
+        "source_title": 14,
+        "target": "art:161",
+        "target_num": 161,
+        "target_title": 10,
+        "cross_title": true
+      },
+      {
+        "source": "art:232",
+        "source_title": 14,
+        "target": "art:156",
+        "target_num": 156,
+        "target_title": 9,
+        "cross_title": true
+      },
+      {
+        "source": "art:232",
+        "source_title": 14,
+        "target": "art:157",
+        "target_num": 157,
+        "target_title": 9,
+        "cross_title": true
+      },
+      {
+        "source": "art:232",
+        "source_title": 14,
+        "target": "art:224",
+        "target_num": 224,
+        "target_title": 14,
+        "cross_title": false
+      },
+      {
+        "source": "art:232",
+        "source_title": 14,
+        "target": "art:240",
+        "target_num": 240,
+        "target_title": 14,
+        "cross_title": false
+      },
+      {
+        "source": "art:232",
+        "source_title": 14,
+        "target": "art:16",
+        "target_num": 16,
+        "target_title": 2,
+        "cross_title": true
+      },
+      {
+        "source": "art:232",
+        "source_title": 14,
+        "target": "art:17",
+        "target_num": 17,
+        "target_title": 2,
+        "cross_title": true
+      },
+      {
+        "source": "art:232",
+        "source_title": 14,
+        "target": "art:219",
+        "target_num": 219,
+        "target_title": 13,
+        "cross_title": true
+      },
+      {
+        "source": "art:233",
+        "source_title": 14,
+        "target": "art:235",
+        "target_num": 235,
+        "target_title": 14,
+        "cross_title": false
+      },
+      {
+        "source": "art:233",
+        "source_title": 14,
+        "target": "art:238",
+        "target_num": 238,
+        "target_title": 14,
+        "cross_title": false
+      },
+      {
+        "source": "art:233",
+        "source_title": 14,
+        "target": "art:157",
+        "target_num": 157,
+        "target_title": 9,
+        "cross_title": true
+      },
+      {
+        "source": "art:233",
+        "source_title": 14,
+        "target": "art:16",
+        "target_num": 16,
+        "target_title": 2,
+        "cross_title": true
+      },
+      {
+        "source": "art:233",
+        "source_title": 14,
+        "target": "art:17",
+        "target_num": 17,
+        "target_title": 2,
+        "cross_title": true
+      },
+      {
+        "source": "art:233",
+        "source_title": 14,
+        "target": "art:232",
+        "target_num": 232,
+        "target_title": 14,
+        "cross_title": false
+      },
+      {
+        "source": "art:235",
+        "source_title": 14,
+        "target": "art:227",
+        "target_num": 227,
+        "target_title": 14,
+        "cross_title": false
+      },
+      {
+        "source": "art:235",
+        "source_title": 14,
+        "target": "art:228",
+        "target_num": 228,
+        "target_title": 14,
+        "cross_title": false
+      },
+      {
+        "source": "art:235",
+        "source_title": 14,
+        "target": "art:161",
+        "target_num": 161,
+        "target_title": 10,
+        "cross_title": true
+      },
+      {
+        "source": "art:235",
+        "source_title": 14,
+        "target": "art:162",
+        "target_num": 162,
+        "target_title": 10,
+        "cross_title": true
+      },
+      {
+        "source": "art:235",
+        "source_title": 14,
+        "target": "art:163",
+        "target_num": 163,
+        "target_title": 10,
+        "cross_title": true
+      },
+      {
+        "source": "art:235",
+        "source_title": 14,
+        "target": "art:16",
+        "target_num": 16,
+        "target_title": 2,
+        "cross_title": true
+      },
+      {
+        "source": "art:235",
+        "source_title": 14,
+        "target": "art:17",
+        "target_num": 17,
+        "target_title": 2,
+        "cross_title": true
+      },
+      {
+        "source": "art:235",
+        "source_title": 14,
+        "target": "art:224",
+        "target_num": 224,
+        "target_title": 14,
+        "cross_title": false
+      },
+      {
+        "source": "art:235",
+        "source_title": 14,
+        "target": "art:232",
+        "target_num": 232,
+        "target_title": 14,
+        "cross_title": false
+      },
+      {
+        "source": "art:235",
+        "source_title": 14,
+        "target": "art:236",
+        "target_num": 236,
+        "target_title": 14,
+        "cross_title": false
+      },
+      {
+        "source": "art:235",
+        "source_title": 14,
+        "target": "art:240",
+        "target_num": 240,
+        "target_title": 14,
+        "cross_title": false
+      },
+      {
+        "source": "art:236",
+        "source_title": 14,
+        "target": "art:235",
+        "target_num": 235,
+        "target_title": 14,
+        "cross_title": false
+      },
+      {
+        "source": "art:238",
+        "source_title": 14,
+        "target": "art:235",
+        "target_num": 235,
+        "target_title": 14,
+        "cross_title": false
+      },
+      {
+        "source": "art:238",
+        "source_title": 14,
+        "target": "art:16",
+        "target_num": 16,
+        "target_title": 2,
+        "cross_title": true
+      },
+      {
+        "source": "art:238",
+        "source_title": 14,
+        "target": "art:17",
+        "target_num": 17,
+        "target_title": 2,
+        "cross_title": true
+      },
+      {
+        "source": "art:238",
+        "source_title": 14,
+        "target": "art:224",
+        "target_num": 224,
+        "target_title": 14,
+        "cross_title": false
+      },
+      {
+        "source": "art:238",
+        "source_title": 14,
+        "target": "art:232",
+        "target_num": 232,
+        "target_title": 14,
+        "cross_title": false
+      },
+      {
+        "source": "trans:5",
+        "source_title": 15,
+        "target": "art:47",
+        "target_num": 47,
+        "target_title": 3,
+        "cross_title": true
+      },
+      {
+        "source": "trans:7",
+        "source_title": 15,
+        "target": "art:195",
+        "target_num": 195,
+        "target_title": 12,
+        "cross_title": true
+      },
+      {
+        "source": "trans:7",
+        "source_title": 15,
+        "target": "art:150",
+        "target_num": 150,
+        "target_title": 9,
+        "cross_title": true
+      }
+    ]
+  },
+  "external_statute_bridges": {
+    "total_named_statutes": 49,
+    "resolved_enacted_in_force": 48,
+    "abrogated_cited": 1,
+    "statutes": [
+      {
+        "ref_code": "CPEUM",
+        "statute_name": "Constitución Política de los Estados Unidos Mexicanos",
+        "corpus_law_id": "cpeum",
+        "status": "enacted_in_force",
+        "cited_in": "Arts. 1, 3, 4, 9, 14, 20, 24, 55",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#1",
+        "statute_name": "Ley General en Materia de Humanidades, Ciencias, Tecnologías e Innovación",
+        "corpus_law_id": "ley-general-en-materia-de-humanidades-ciencias-tecnologias-e-innovacion",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #1",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#2",
+        "statute_name": "Ley General de Protección de Datos Personales en Posesión de Sujetos Obligados",
+        "corpus_law_id": "lgpdppso",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #2",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#3",
+        "statute_name": "Ley General de Transparencia y Acceso a la Información Pública",
+        "corpus_law_id": "lgtaip",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #3",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#4",
+        "statute_name": "Ley General de Comunicación Social",
+        "corpus_law_id": "ley-general-de-comunicacion-social",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #4",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#5",
+        "statute_name": "Ley Reglamentaria del Artículo 6o., Párrafo Primero, de la CPEUM (Derecho de Réplica)",
+        "corpus_law_id": "ley-reglamentaria-del-articulo-6-parrafo-primero-de-la-constitucion-politica-de",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #5",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#6",
+        "statute_name": "Ley General de Archivos",
+        "corpus_law_id": "ley-general-de-archivos",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #6",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#7",
+        "statute_name": "Ley General de Protección Civil",
+        "corpus_law_id": "ley-general-de-proteccion-civil",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #7",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#8",
+        "statute_name": "Ley General del Equilibrio Ecológico y la Protección al Ambiente",
+        "corpus_law_id": "lgeepa",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #8",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#9",
+        "statute_name": "Ley General de Cambio Climático",
+        "corpus_law_id": "ley-general-de-cambio-climatico",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #9",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#10",
+        "statute_name": "Ley General de Salud",
+        "corpus_law_id": "lgs",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #10",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#11",
+        "statute_name": "Ley General de Educación",
+        "corpus_law_id": "lge",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #11",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#12",
+        "statute_name": "Ley General de Educación Superior",
+        "corpus_law_id": "ley-general-de-educacion-superior",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #12",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#13",
+        "statute_name": "Ley General del Sistema Nacional de Seguridad Pública",
+        "corpus_law_id": "ley-general-del-sistema-nacional-de-seguridad-publica",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #13",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#14",
+        "statute_name": "Ley Federal para Prevenir y Eliminar la Discriminación",
+        "corpus_law_id": "ley-federal-para-prevenir-y-eliminar-la-discriminacion",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #14",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#15",
+        "statute_name": "Ley General de los Derechos de Niñas, Niños y Adolescentes",
+        "corpus_law_id": "ley-general-de-los-derechos-de-ninas-ninos-y-adolescentes",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #15",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#16",
+        "statute_name": "Ley General para la Inclusión de las Personas con Discapacidad",
+        "corpus_law_id": "ley-general-para-la-inclusion-de-las-personas-con-discapacidad",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #16",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#17",
+        "statute_name": "Ley General de Víctimas",
+        "corpus_law_id": "ley-general-de-victimas",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #17",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#18",
+        "statute_name": "Ley General de Mejora Regulatoria",
+        "corpus_law_id": "",
+        "status": "abrogated",
+        "cited_in": "Art. 9 #18",
+        "note": "Abrogada DOF 2025-07-16 (Transitorio Segundo de la Ley Nacional para Eliminar Trámites Burocráticos, law_id=ley-nacional-para-eliminar-tramites-burocraticos)"
+      },
+      {
+        "ref_code": "Art.9#19",
+        "statute_name": "Ley Orgánica de la Administración Pública Federal",
+        "corpus_law_id": "loapf",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #19",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#20",
+        "statute_name": "Ley Federal de Protección de Datos Personales en Posesión de los Particulares",
+        "corpus_law_id": "lfpdppp",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #20",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#21",
+        "statute_name": "Ley en Materia de Telecomunicaciones y Radiodifusión",
+        "corpus_law_id": "ley-en-materia-de-telecomunicaciones-y-radiodifusion",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #21",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#22",
+        "statute_name": "Ley de Infraestructura de la Calidad",
+        "corpus_law_id": "ley-de-infraestructura-de-la-calidad",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #22",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#23",
+        "statute_name": "Ley Federal de Protección al Consumidor",
+        "corpus_law_id": "lfpc",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #23",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#24",
+        "statute_name": "Ley Federal del Derecho de Autor",
+        "corpus_law_id": "lfda",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #24",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#25",
+        "statute_name": "Ley Federal de Protección a la Propiedad Industrial",
+        "corpus_law_id": "lfppi",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #25",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#26",
+        "statute_name": "Ley del Sistema Nacional de Información Estadística y Geográfica",
+        "corpus_law_id": "ley-del-sistema-nacional-de-informacion-estadistica-y-geografica",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #26",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#27",
+        "statute_name": "Ley Federal de Responsabilidad Ambiental",
+        "corpus_law_id": "ley-federal-de-responsabilidad-ambiental",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #27",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#28",
+        "statute_name": "Ley Federal del Trabajo",
+        "corpus_law_id": "reforma-laboral",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #28",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#29",
+        "statute_name": "Ley del Seguro Social",
+        "corpus_law_id": "lss",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #29",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#30",
+        "statute_name": "Ley del Instituto de Seguridad y Servicios Sociales de los Trabajadores del Estado",
+        "corpus_law_id": "lissste",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #30",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#31",
+        "statute_name": "Ley Federal de Competencia Económica",
+        "corpus_law_id": "lfce",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #31",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#32",
+        "statute_name": "Ley para Regular las Instituciones de Tecnología Financiera",
+        "corpus_law_id": "ley-para-regular-las-instituciones-de-tecnologia-financiera",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #32",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#33",
+        "statute_name": "Ley de Instituciones de Crédito",
+        "corpus_law_id": "lic",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #33",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#34",
+        "statute_name": "Ley del Mercado de Valores",
+        "corpus_law_id": "lmv",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #34",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#35",
+        "statute_name": "Ley de Protección y Defensa al Usuario de Servicios Financieros",
+        "corpus_law_id": "ley-de-proteccion-y-defensa-al-usuario-de-servicios-financieros",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #35",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#36",
+        "statute_name": "Ley Aduanera",
+        "corpus_law_id": "ley-aduanera",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #36",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#37",
+        "statute_name": "Ley de Migración",
+        "corpus_law_id": "ley-de-migracion",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #37",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#38",
+        "statute_name": "Ley de Seguridad Nacional",
+        "corpus_law_id": "ley-de-seguridad-nacional",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #38",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#39",
+        "statute_name": "Ley de Adquisiciones, Arrendamientos y Servicios del Sector Público",
+        "corpus_law_id": "laassp",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #39",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#40",
+        "statute_name": "Ley de Obras Públicas y Servicios Relacionados con las Mismas",
+        "corpus_law_id": "ley-de-obras-publicas-y-servicios-relacionados-con-las-mismas",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #40",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#41",
+        "statute_name": "Código Civil Federal",
+        "corpus_law_id": "codigo-civil-federal",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #41",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#42",
+        "statute_name": "Código Penal Federal",
+        "corpus_law_id": "codigo-penal-federal",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #42",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#43",
+        "statute_name": "Código Nacional de Procedimientos Penales",
+        "corpus_law_id": "cnpp",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #43",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#44",
+        "statute_name": "Código de Comercio",
+        "corpus_law_id": "ccom",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #44",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.9#45",
+        "statute_name": "Ley para la Protección de Personas Defensoras de Derechos Humanos y Periodistas",
+        "corpus_law_id": "ley-para-la-proteccion-de-personas-defensoras-de-derechos-humanos-y-periodistas",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 9 #45",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.55",
+        "statute_name": "Ley de Planeación",
+        "corpus_law_id": "ley-de-planeacion",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 55",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.210",
+        "statute_name": "Ley Federal de Procedimiento Administrativo",
+        "corpus_law_id": "lfpa",
+        "status": "enacted_in_force",
+        "cited_in": "Arts. 210, 230, 240",
+        "note": ""
+      },
+      {
+        "ref_code": "Art.240",
+        "statute_name": "Ley Federal de Procedimiento Contencioso Administrativo",
+        "corpus_law_id": "ley-federal-de-procedimiento-contencioso-administrativo",
+        "status": "enacted_in_force",
+        "cited_in": "Art. 240",
+        "note": ""
+      }
+    ]
+  },
+  "pre_vote_findings": {
+    "abrogated_statutes_cited": [
+      {
+        "location": "Art. 9, numeral 18",
+        "cited_statute": "Ley General de Mejora Regulatoria",
+        "abrogated_dof": "2025-07-16",
+        "replacement": "Ley Nacional para Eliminar Trámites Burocráticos",
+        "replacement_corpus_law_id": "ley-nacional-para-eliminar-tramites-burocraticos"
+      }
+    ],
+    "restarted_fraction_articles": [
+      {
+        "art": 99,
+        "lists": 2,
+        "fracs": [
+          "I",
+          "II",
+          "III",
+          "IV",
+          "I",
+          "II",
+          "III",
+          "IV"
+        ]
+      },
+      {
+        "art": 134,
+        "lists": 2,
+        "fracs": [
+          "I",
+          "II",
+          "III",
+          "IV",
+          "V",
+          "I",
+          "II",
+          "III",
+          "IV",
+          "V",
+          "VI"
+        ]
+      },
+      {
+        "art": 145,
+        "lists": 2,
+        "fracs": [
+          "I",
+          "II",
+          "III",
+          "IV",
+          "V",
+          "VI",
+          "VII",
+          "VIII",
+          "IX",
+          "I",
+          "II",
+          "III",
+          "IV",
+          "V",
+          "VI",
+          "VII",
+          "VIII"
+        ]
+      },
+      {
+        "art": 175,
+        "lists": 2,
+        "fracs": [
+          "I",
+          "II",
+          "III",
+          "IV",
+          "V",
+          "I",
+          "II",
+          "III",
+          "IV",
+          "V",
+          "VI"
+        ]
+      },
+      {
+        "art": 202,
+        "lists": 2,
+        "fracs": [
+          "I",
+          "II",
+          "III",
+          "I",
+          "II",
+          "III",
+          "IV",
+          "V",
+          "VI",
+          "VII",
+          "VIII"
+        ]
+      },
+      {
+        "art": 232,
+        "lists": 3,
+        "fracs": [
+          "I",
+          "II",
+          "III",
+          "IV",
+          "I",
+          "II",
+          "III",
+          "IV",
+          "V",
+          "I",
+          "II",
+          "III",
+          "IV",
+          "V",
+          "VI"
+        ]
+      },
+      {
+        "art": 233,
+        "lists": 2,
+        "fracs": [
+          "I",
+          "II",
+          "III",
+          "IV",
+          "V",
+          "VI",
+          "VII",
+          "VIII",
+          "I",
+          "II",
+          "III",
+          "IV",
+          "V",
+          "VI"
+        ]
+      },
+      {
+        "art": 236,
+        "lists": 2,
+        "fracs": [
+          "I",
+          "II",
+          "III",
+          "IV",
+          "V",
+          "VI",
+          "I",
+          "II",
+          "III",
+          "IV",
+          "V",
+          "VI",
+          "VII",
+          "VIII",
+          "IX"
+        ]
+      }
+    ],
+    "abolished_organs_cited": 0,
+    "uma_fine_bands": {
+      "article": 235,
+      "art227_min_uma": 100,
+      "art227_max_uma": 160000,
+      "art228_min_uma": 200,
+      "art228_max_uma": 320000,
+      "overlap_min_uma": 200,
+      "overlap_max_uma": 160000,
+      "non_accumulation_clause": true,
+      "uma_2026_centavos": 11731,
+      "max_fine_2026_centavos": 3753920000
+    },
+    "transitorio_septimo_days": {
+      "transition_plan_days": 180,
+      "general_doc_eval_days": 365,
+      "general_cert_days": 540,
+      "financial_doc_eval_days": 540,
+      "financial_cert_days": 730
+    }
+  }
+}

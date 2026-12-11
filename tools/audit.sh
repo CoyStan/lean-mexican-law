@@ -13,7 +13,11 @@ import re
 from pathlib import Path
 
 bad = []
-for p in sorted(Path("MxLaw").glob("*.lean")) + [Path("Audit.lean")]:
+for p in (
+    sorted(Path("MxLaw").glob("*.lean"))
+    + sorted(Path("Iniciativas").glob("*.lean"))
+    + [Path("Audit.lean"), Path("AuditIniciativas.lean")]
+):
     if not p.exists():
         continue
     # Strip backtick-quoted inline doc identifiers so prose mentions like `native_decide` don't false-trigger.
@@ -31,7 +35,16 @@ out=$("$LAKE" env lean Audit.lean)
 echo "$out"
 extra=$(echo "$out" | tr '\n' ' ' | grep -oE '\[[^]]*\]' | tr -d '[] ' | tr ',' '\n' | sort -u | grep -vE '^(propext|Classical\.choice|Quot\.sound|)$' || true)
 if [ -n "$extra" ]; then
-  echo "Unexpected axioms detected: $extra" >&2
+  echo "Unexpected axioms detected in Audit.lean: $extra" >&2
   exit 1
+fi
+if [ -f AuditIniciativas.lean ]; then
+  out_inic=$("$LAKE" env lean AuditIniciativas.lean)
+  echo "$out_inic"
+  extra_inic=$(echo "$out_inic" | tr '\n' ' ' | grep -oE '\[[^]]*\]' | tr -d '[] ' | tr ',' '\n' | sort -u | grep -vE '^(propext|Classical\.choice|Quot\.sound|)$' || true)
+  if [ -n "$extra_inic" ]; then
+    echo "Unexpected axioms detected in AuditIniciativas.lean: $extra_inic" >&2
+    exit 1
+  fi
 fi
 echo "[2/2] Axiom audit passed: all audited theorems depend only on Lean's standard axioms."
