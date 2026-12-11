@@ -1,7 +1,7 @@
 {
-  "verified_date": "2026-12-10",
-  "total_duplicate_keys": 47,
-  "confirmed_gazette_duplicates": 36,
+  "verified_date": "2026-12-11",
+  "total_duplicate_keys": 50,
+  "confirmed_gazette_duplicates": 39,
   "parser_or_capture_artifacts": 11,
   "entries": [
     {
@@ -14,6 +14,17 @@
       "first_quote": "Todos los integrantes de la familia, tienen derecho a que los demás miembros les respeten su integridad física, psíquica y emocional, con el objeto de",
       "second_quote": "Las medidas que se dicten para salvaguardar la integridad y seguridad de las personas víctimas de violencia familiar, deberán ser suficientes para sal",
       "note_es": "Duplicado real en el texto consolidado/SCJN (Título Sexto, Cap. III): el art. 347 Quinquies (adicionado P.O. 23-sep-2024) y el art. 347 Quinquies (SIC) (adicionado P.O. 16-jun-2025) son dos artículos vigentes distintos que llevan el mismo número."
+    },
+    {
+      "law_id": "aguascalientes-constitucion",
+      "article_key": "59-a",
+      "first_unit_id": "article:59-a",
+      "second_unit_id": "article:59-a#2",
+      "verdict": "confirmed_gazette_duplicate",
+      "confidence": "high",
+      "first_quote": "Para proteger los derechos de las mujeres a una vida libre de violencias, las instituciones de procuración de justicia deberán contar con fiscalías ",
+      "second_quote": "El Ministerio Público se organizará en una Fiscalía General del Estado como órgano autónomo con personalidad jurídica y patrimonio propio, misma que",
+      "note_es": "Duplicación real en el Periódico Oficial: el Congreso de Aguascalientes adicionó un Artículo 59 A (P.O. 21 de julio de 2025, fiscalías de violencia de género) y cinco meses después adicionó otro Artículo 59 A (sic) (P.O. 4 de diciembre de 2025, Fiscalía General del Estado)."
     },
     {
       "law_id": "baja-california-codigo-civil",
@@ -39,17 +50,6 @@
     },
     {
       "law_id": "chiapas-codigo-civil",
-      "article_key": "157",
-      "first_unit_id": "article:157",
-      "second_unit_id": "article:157#2",
-      "verdict": "confirmed_gazette_duplicate",
-      "confidence": "high",
-      "first_quote": "(DEROGADO, P.O. 6 DE ABRIL DE 2016)",
-      "second_quote": "DECLARADA LA NULIDAD DEL MATRIMONIO SE PROCEDERA A LA DIVISION DE LOS BIENES COMUNES. LOS PRODUCTOS REPARTIBLES, SI LOS DOS CONYUGES HUBIEREN PROCEDID",
-      "note_es": "Numeración duplicada en texto consolidado/SCJN: la primera ocurrencia es el art. 157 (entre 156 y 158, derogado P.O. 06-abr-2016) y la segunda es 'ART. 157 (SIC)' en el lugar del art. 257 (entre 256 BIS y 258, Cap. IX). No es sustitución del 157 sino errata tipográfica original conservada."
-    },
-    {
-      "law_id": "chiapas-codigo-civil",
       "article_key": "1392",
       "first_unit_id": "article:1392",
       "second_unit_id": "article:1392#2",
@@ -69,6 +69,17 @@
       "first_quote": "SI EL HEREDERO O EL LEGATARIO RENUNCIARE A LA SUCESION, LA CARGA QUE SE LES HAYA IMPUESTO, SE PAGARA SOLAMENTE CON LA CANTIDAD A QUE TIENE DERECHO EL ",
       "second_quote": "EL NOTARIO QUE HUBIERE AUTORIZADO EL TESTAMENTO, DEBE DAR AVISO A LOS INTERESADOS, LUEGO QUE SEPA LA MUERTE DEL TESTADOR. SI NO LO HACE, ES RESPONSABL",
       "note_es": "Errata de numeración en texto oficial/SCJN: el art. 1403 aparece en su sitio (entre 1402 y 1404) y una segunda disposición entre 1492 y 1494 lleva literalmente 'ART. 1403 (SIC)' (en lugar de 1493)."
+    },
+    {
+      "law_id": "chiapas-codigo-civil",
+      "article_key": "157",
+      "first_unit_id": "article:157",
+      "second_unit_id": "article:157#2",
+      "verdict": "confirmed_gazette_duplicate",
+      "confidence": "high",
+      "first_quote": "(DEROGADO, P.O. 6 DE ABRIL DE 2016)",
+      "second_quote": "DECLARADA LA NULIDAD DEL MATRIMONIO SE PROCEDERA A LA DIVISION DE LOS BIENES COMUNES. LOS PRODUCTOS REPARTIBLES, SI LOS DOS CONYUGES HUBIEREN PROCEDID",
+      "note_es": "Numeración duplicada en texto consolidado/SCJN: la primera ocurrencia es el art. 157 (entre 156 y 158, derogado P.O. 06-abr-2016) y la segunda es 'ART. 157 (SIC)' en el lugar del art. 257 (entre 256 BIS y 258, Cap. IX). No es sustitución del 157 sino errata tipográfica original conservada."
     },
     {
       "law_id": "chiapas-codigo-civil",
@@ -113,17 +124,6 @@
       "first_quote": "Cuando en cualquier momento de la ejecución de los contratos a que se refiere el artículo anterior, varíen las condiciones generales del medio en que ",
       "second_quote": "Si el interesado optare por la rescisión del contrato, se estará a lo previsto en el artículo 2189.",
       "note_es": "Duplicado en texto oficial/SCJN (ambos adicionados P.O. 14-oct-2000): el art. 1691-B aparece entre 1691-A y 1691-C, y tras 1691-C aparece '1691-B (SIC)' (en lugar de 1691-D, antes de 1691-E)."
-    },
-    {
-      "law_id": "chihuahua-codigo-penal",
-      "article_key": "193",
-      "first_unit_id": "article:193",
-      "second_unit_id": "article:193#2",
-      "verdict": "parser_or_capture_artifact",
-      "confidence": "high",
-      "first_quote": "A quien ejerza algún acto abusivo de poder u omisión intencional, dirigido a dominar, controlar o agredir de manera física, psicológica, patrimonial, ",
-      "second_quote": "Bis.",
-      "note_es": "Error de normalización del parser: en SCJN la segunda ocurrencia es 'ARTÍCULO 193 (SIC) BIS' ('Artículo 193 (Sic) Bis.' en Cap. II Fraude Familiar). Al limpiar '(Sic)', el parser perdió el sufijo 'Bis' y dejó 'Bis.' dentro del cuerpo, colisionando con el art. 193."
     },
     {
       "law_id": "codigo-de-justicia-militar",
@@ -182,6 +182,17 @@
     },
     {
       "law_id": "durango-codigo-civil",
+      "article_key": "1293",
+      "first_unit_id": "article:1293",
+      "second_unit_id": "article:1293#2",
+      "verdict": "confirmed_gazette_duplicate",
+      "confidence": "high",
+      "first_quote": "No puede el legatario ocupar por su propia autoridad la cosa legada, debiendo pedir su entrega y posesión al albacea o al ejecutor especial.",
+      "second_quote": "Si el legatario adquiere la cosa legada después de otorgado el testamento, se entiende legado su precio.",
+      "note_es": "Errata de numeración en texto oficial/SCJN: el art. 1293 está entre 1292 y 1294 (orden 1465) y el artículo situado entre 1322 y 1324 lleva literalmente 'ART. 1293 (SIC)' (orden 1495, en lugar de 1323)."
+    },
+    {
+      "law_id": "durango-codigo-civil",
       "article_key": "312",
       "first_unit_id": "article:312",
       "second_unit_id": "article:312#2",
@@ -212,17 +223,6 @@
       "first_quote": "En caso de que el ausente haya dejado o nombrado apoderado general para la administración de sus bienes, no podrá pedirse la declaración de ausencia s",
       "second_quote": "Pasados dos años, que se contarán del modo establecido en el artículo 664, el Ministerio Público y las personas que designa el artículo siguiente, pue",
       "note_es": "Errata de numeración en texto oficial/SCJN: entre 663 y 665 aparece 'ART. 666 (SIC)' (orden 779, en lugar de 664) y luego el art. 666 ordinario entre 665 y 667 (orden 781)."
-    },
-    {
-      "law_id": "durango-codigo-civil",
-      "article_key": "1293",
-      "first_unit_id": "article:1293",
-      "second_unit_id": "article:1293#2",
-      "verdict": "confirmed_gazette_duplicate",
-      "confidence": "high",
-      "first_quote": "No puede el legatario ocupar por su propia autoridad la cosa legada, debiendo pedir su entrega y posesión al albacea o al ejecutor especial.",
-      "second_quote": "Si el legatario adquiere la cosa legada después de otorgado el testamento, se entiende legado su precio.",
-      "note_es": "Errata de numeración en texto oficial/SCJN: el art. 1293 está entre 1292 y 1294 (orden 1465) y el artículo situado entre 1322 y 1324 lleva literalmente 'ART. 1293 (SIC)' (orden 1495, en lugar de 1323)."
     },
     {
       "law_id": "durango-codigo-de-procedimientos-civiles",
@@ -292,14 +292,14 @@
     },
     {
       "law_id": "oaxaca-codigo-civil",
-      "article_key": "388",
-      "first_unit_id": "article:388",
-      "second_unit_id": "article:388#2",
-      "verdict": "parser_or_capture_artifact",
+      "article_key": "2269",
+      "first_unit_id": "article:2269",
+      "second_unit_id": "article:2269#2",
+      "verdict": "confirmed_gazette_duplicate",
       "confidence": "high",
-      "first_quote": "(DEROGADO, P.O. 4 DE DICIEMBRE DE 2021)",
-      "second_quote": "(DEROGADO, P.O. 4 DE DICIEMBRE DE 2021)",
-      "note_es": "Error de captura/transcripción en SCJN: la primera ocurrencia (orden 439, entre 367 y 369) tiene referencia SCJN 'ARTÍCULO 368', pero su contenido capturó por error 'Artículo 388.- (DEROGADO, P.O. 4 DE DICIEMBRE DE 2021)' sin '(sic)'."
+      "first_quote": "El interés es legal o convencional.",
+      "second_quote": "Si la renta se ha constituído para alimentos, no podrá ser embargada sino en la parte que a juicio del juez exceda de la cantidad que sea necesaria pa",
+      "note_es": "Errata de numeración en texto oficial/SCJN: el art. 2269 está entre 2268 y 2270 (orden 2537) y en el lugar del 2669 (referencia SCJN 'ARTÍCULO 2669', entre 2668 y 2670) el texto oficial imprime literalmente 'Artículo 2269 (sic)'."
     },
     {
       "law_id": "oaxaca-codigo-civil",
@@ -314,14 +314,14 @@
     },
     {
       "law_id": "oaxaca-codigo-civil",
-      "article_key": "2269",
-      "first_unit_id": "article:2269",
-      "second_unit_id": "article:2269#2",
-      "verdict": "confirmed_gazette_duplicate",
+      "article_key": "388",
+      "first_unit_id": "article:388",
+      "second_unit_id": "article:388#2",
+      "verdict": "parser_or_capture_artifact",
       "confidence": "high",
-      "first_quote": "El interés es legal o convencional.",
-      "second_quote": "Si la renta se ha constituído para alimentos, no podrá ser embargada sino en la parte que a juicio del juez exceda de la cantidad que sea necesaria pa",
-      "note_es": "Errata de numeración en texto oficial/SCJN: el art. 2269 está entre 2268 y 2270 (orden 2537) y en el lugar del 2669 (referencia SCJN 'ARTÍCULO 2669', entre 2668 y 2670) el texto oficial imprime literalmente 'Artículo 2269 (sic)'."
+      "first_quote": "(DEROGADO, P.O. 4 DE DICIEMBRE DE 2021)",
+      "second_quote": "(DEROGADO, P.O. 4 DE DICIEMBRE DE 2021)",
+      "note_es": "Error de captura/transcripción en SCJN: la primera ocurrencia (orden 439, entre 367 y 369) tiene referencia SCJN 'ARTÍCULO 368', pero su contenido capturó por error 'Artículo 388.- (DEROGADO, P.O. 4 DE DICIEMBRE DE 2021)' sin '(sic)'."
     },
     {
       "law_id": "oaxaca-codigo-fiscal",
@@ -357,6 +357,17 @@
       "note_es": "Error de captura/transcripción en SCJN: la segunda ocurrencia (orden 3226, entre 2926 y 2928) tiene referencia SCJN 'ARTÍCULO 2927', pero su contenido repitió por error 'Artículo 2926. (DEROGADO, P.O. 1 DE JUNIO DE 2020)' sin '(sic)'."
     },
     {
+      "law_id": "quintana-roo-codigo-civil",
+      "article_key": "2558",
+      "first_unit_id": "article:2558",
+      "second_unit_id": "article:2558#2",
+      "verdict": "confirmed_gazette_duplicate",
+      "confidence": "high",
+      "first_quote": "Por virtud del beneficio de competencia el deudor no puede ser obligado a pagar más de lo que buenamente pueda, dejándosele, en consecuencia, lo ind",
+      "second_quote": "Sólo los bienes que existan en la naturaleza, sean determinados o determinables en cuanto a su especie y no estén fuera del comercio, pueden ser mat",
+      "note_es": "Duplicación impresa en el texto oficial: el artículo correspondiente al 2258 (beneficio de competencia) aparece encabezado literalmente como 'Artículo 2558.-', colisionando con el verdadero Artículo 2558 (objeto de la compraventa)."
+    },
+    {
       "law_id": "quintana-roo-codigo-fiscal",
       "article_key": "15",
       "first_unit_id": "article:15",
@@ -377,28 +388,6 @@
       "first_quote": "Se impondrá de seis meses a tres años de prisión y de diez a cincuenta días de multa, al que sustraiga a un animal de compañía, sin derecho y sin cons",
       "second_quote": "Se le impondrán de tres a nueve años de prisión y de mil a cinco mil días multa, a quien dolosamente haga un uso distinto al permitido del uso de suel",
       "note_es": "Duplicado real en texto oficial/SCJN (ambos adicionados P.O. 13-sep-2019): entre 179-TER-3 y 179-QUINQUIES existen dos delitos consecutivos distintos numerados '179-QUÁTER' (sustracción de animal de compañía) y '179-QUÁTER (SIC)' (uso indebido de suelo)."
-    },
-    {
-      "law_id": "san-luis-potosi-codigo-civil",
-      "article_key": "847",
-      "first_unit_id": "article:847",
-      "second_unit_id": "article:847#2",
-      "verdict": "confirmed_gazette_duplicate",
-      "confidence": "high",
-      "first_quote": "El dueño del terreno en que se edifique, siembre o plante de buena fe, tendrá derecho de hacer suya la obra, siembra o plantación, previa la indemniza",
-      "second_quote": "El dueño del terreno en que se haya edificado con mala fe, podrá pedir la demolición de la obra, y la reposición de las cosas a su estado primitivo, a",
-      "note_es": "Errata de numeración en texto oficial/SCJN: entre 844 y 846 figura literalmente 'ART. 847 (SIC)' (orden 990, en lugar de 845), duplicando el número del art. 847 (orden 992, entre 846 y 848)."
-    },
-    {
-      "law_id": "san-luis-potosi-codigo-civil",
-      "article_key": "958",
-      "first_unit_id": "article:958",
-      "second_unit_id": "article:958#2",
-      "verdict": "confirmed_gazette_duplicate",
-      "confidence": "high",
-      "first_quote": "El usufructuario, dada la fianza, tendrá derecho a todos los frutos de la cosa, desde el día en que, conforme al título constitutivo del usufructo, de",
-      "second_quote": "Si el usufructo se constituye sobre ganados, el usufructuario está obligado a reemplazar con las crías las cabezas que falten por cualquier causa.",
-      "note_es": "Errata de numeración en texto oficial/SCJN: entre 955 y 957 figura literalmente 'ART. 958 (SIC)' (orden 1108, en lugar de 956), duplicando el número del art. 958 (orden 1110, entre 957 y 959)."
     },
     {
       "law_id": "san-luis-potosi-codigo-civil",
@@ -434,26 +423,37 @@
       "note_es": "Error de captura/transcripción en SCJN: la segunda ocurrencia ocupa el lugar del art. 2515 (entre 2514 y 2516) y SCJN la cataloga con referencia 'ARTÍCULO 2515', pero el contenido dice 'ART. 2415.-' sin '(sic)'."
     },
     {
+      "law_id": "san-luis-potosi-codigo-civil",
+      "article_key": "847",
+      "first_unit_id": "article:847",
+      "second_unit_id": "article:847#2",
+      "verdict": "confirmed_gazette_duplicate",
+      "confidence": "high",
+      "first_quote": "El dueño del terreno en que se edifique, siembre o plante de buena fe, tendrá derecho de hacer suya la obra, siembra o plantación, previa la indemniza",
+      "second_quote": "El dueño del terreno en que se haya edificado con mala fe, podrá pedir la demolición de la obra, y la reposición de las cosas a su estado primitivo, a",
+      "note_es": "Errata de numeración en texto oficial/SCJN: entre 844 y 846 figura literalmente 'ART. 847 (SIC)' (orden 990, en lugar de 845), duplicando el número del art. 847 (orden 992, entre 846 y 848)."
+    },
+    {
+      "law_id": "san-luis-potosi-codigo-civil",
+      "article_key": "958",
+      "first_unit_id": "article:958",
+      "second_unit_id": "article:958#2",
+      "verdict": "confirmed_gazette_duplicate",
+      "confidence": "high",
+      "first_quote": "El usufructuario, dada la fianza, tendrá derecho a todos los frutos de la cosa, desde el día en que, conforme al título constitutivo del usufructo, de",
+      "second_quote": "Si el usufructo se constituye sobre ganados, el usufructuario está obligado a reemplazar con las crías las cabezas que falten por cualquier causa.",
+      "note_es": "Errata de numeración en texto oficial/SCJN: entre 955 y 957 figura literalmente 'ART. 958 (SIC)' (orden 1108, en lugar de 956), duplicando el número del art. 958 (orden 1110, entre 957 y 959)."
+    },
+    {
       "law_id": "sinaloa-codigo-civil",
       "article_key": "138",
       "first_unit_id": "article:138",
       "second_unit_id": "article:138#2",
       "verdict": "confirmed_gazette_duplicate",
       "confidence": "high",
-      "first_quote": "La sentencia que cause ejecutoria se comunicará al Oficial del Registro Civil, y éste hará una referencia de ella al margen del acta impugnada, sea qu",
-      "second_quote": "La nulidad por falta de consentimiento de los ascendientes solo podrá alegarse por aquel o aquellos a quienes tocaba prestar dicho consentimiento, y d",
-      "note_es": "Errata de numeración en texto oficial/SCJN: el art. 138 está entre 137 y 139 (orden 156) y en el lugar del 238 (referencia SCJN 'ARTÍCULO 238', entre 237 y 239) el texto oficial imprime literalmente 'Artículo 138 (sic)'."
-    },
-    {
-      "law_id": "sinaloa-codigo-civil",
-      "article_key": "774",
-      "first_unit_id": "article:774",
-      "second_unit_id": "article:774#2",
-      "verdict": "confirmed_gazette_duplicate",
-      "confidence": "high",
-      "first_quote": "El tutor no puede dar en arrendamiento los bienes del incapacitado, por mas de cinco años, sino en caso de necesidad o utilidad, previo el consentimie",
-      "second_quote": "Los extranjeros y las personas morales para adquirir la propiedad de bienes inmuebles, observarán lo dispuesto en el artículo 27 de la Constitución de",
-      "note_es": "Errata de numeración en texto oficial/SCJN: en el lugar del art. 574 (referencia SCJN 'ARTÍCULO 574', entre 573 y 575) el texto oficial imprime literalmente 'Artículo 774 (sic)', colisionando con el art. 774 (orden 852)."
+      "first_quote": "(DEROGADO POR EL ARTÍCULO TRANSITORIO SEGUNDO DEL CÓDIGO FAMILIAR DEL ESTADO DE SINALOA, P.O. 6 DE FEBRERO DE 2013)\nN. DE E. EN RELACIÓN CON LA ENTR",
+      "second_quote": "(DEROGADO POR EL ARTÍCULO TRANSITORIO SEGUNDO DEL CÓDIGO FAMILIAR DEL ESTADO DE SINALOA, P.O. 6 DE FEBRERO DE 2013)\nN. DE E. EN RELACIÓN CON LA ENTR",
+      "note_es": "Errata de numeración en texto oficial/SCJN (ed. 2022-03-11): ambos bloques con clave '138' conservan la duplicación de encabezado y aparecen derogados por el Código Familiar de Sinaloa (P.O. 6 de febrero de 2013)."
     },
     {
       "law_id": "sinaloa-codigo-civil",
@@ -462,9 +462,9 @@
       "second_unit_id": "article:1578#2",
       "verdict": "confirmed_gazette_duplicate",
       "confidence": "high",
-      "first_quote": "Si el heredero repudia la herencia en perjuicio de sus acreedores, pueden estos pedir al juez que los autorice para aceptar en nombre de aquél.",
-      "second_quote": "Cuando los albaceas fueren mancomunados sólo valdrá lo que todos hagan de consuno; lo que haga uno de ellos, legalmente autorizado por los demás, o lo",
-      "note_es": "Errata de numeración en texto oficial/SCJN: en el lugar del art. 1558 (referencia SCJN 'ARTÍCULO 1558', entre 1557 y 1559) el texto oficial imprime literalmente 'Artículo 1578(sic)', colisionando con el art. 1578 de Cap. IV (orden 1724)."
+      "first_quote": "(DEROGADO POR EL ARTÍCULO TRANSITORIO SEGUNDO DEL CÓDIGO FAMILIAR DEL ESTADO DE SINALOA, P.O. 6 DE FEBRERO DE 2013)\nN. DE E. EN RELACIÓN CON LA ENTR",
+      "second_quote": "(DEROGADO POR EL ARTÍCULO TRANSITORIO SEGUNDO DEL CÓDIGO FAMILIAR DEL ESTADO DE SINALOA, P.O. 6 DE FEBRERO DE 2013)\nN. DE E. EN RELACIÓN CON LA ENTR",
+      "note_es": "Errata de numeración en texto oficial/SCJN (ed. 2022-03-11): ambos bloques con clave '1578' conservan la duplicación de encabezado y aparecen derogados por el Código Familiar de Sinaloa (P.O. 6 de febrero de 2013)."
     },
     {
       "law_id": "sinaloa-codigo-civil",
@@ -473,9 +473,9 @@
       "second_unit_id": "article:1579#2",
       "verdict": "confirmed_gazette_duplicate",
       "confidence": "high",
-      "first_quote": "En el caso del artículo anterior, la aceptación sólo aprovechará a los acreedores para el pago de sus créditos; pero si la herencia excediere del impo",
-      "second_quote": "En los casos de suma urgencia, puede uno de los albaceas mancomunados practicar, bajo su responsabilidad personal, los actos que fueren necesarios, da",
-      "note_es": "Errata de numeración en texto oficial/SCJN: en el lugar del art. 1559 (referencia SCJN 'ARTÍCULO 1559', entre 1558 y 1560) el texto oficial imprime literalmente 'Artículo 1579(sic)', colisionando con el art. 1579 de Cap. IV (orden 1725)."
+      "first_quote": "(DEROGADO POR EL ARTÍCULO TRANSITORIO SEGUNDO DEL CÓDIGO FAMILIAR DEL ESTADO DE SINALOA, P.O. 6 DE FEBRERO DE 2013)\nN. DE E. EN RELACIÓN CON LA ENTR",
+      "second_quote": "(DEROGADO POR EL ARTÍCULO TRANSITORIO SEGUNDO DEL CÓDIGO FAMILIAR DEL ESTADO DE SINALOA, P.O. 6 DE FEBRERO DE 2013)\nN. DE E. EN RELACIÓN CON LA ENTR",
+      "note_es": "Errata de numeración en texto oficial/SCJN (ed. 2022-03-11): ambos bloques con clave '1579' conservan la duplicación de encabezado y aparecen derogados por el Código Familiar de Sinaloa (P.O. 6 de febrero de 2013)."
     },
     {
       "law_id": "sinaloa-codigo-civil",
@@ -487,6 +487,28 @@
       "first_quote": "Las acciones que nacen del transporte, sean en pro o en contra de los porteadores, no duran más de seis meses, después de concluído el viaje.",
       "second_quote": "El aparcero de ganados no podrá disponer de ninguna cabeza, ni de las crías, sin consentimiento del propietario, ni éste sin el de aquél.",
       "note_es": "Errata de numeración en texto oficial/SCJN: en el lugar del art. 2539 (referencia SCJN 'ARTÍCULO 2539', entre 2538 y 2540) el texto oficial imprime literalmente 'Artículo 2639 (sic)', colisionando con el art. 2639 de Cap. VII (orden 2893)."
+    },
+    {
+      "law_id": "sinaloa-codigo-civil",
+      "article_key": "460",
+      "first_unit_id": "article:460",
+      "second_unit_id": "article:460#2",
+      "verdict": "confirmed_gazette_duplicate",
+      "confidence": "high",
+      "first_quote": "(DEROGADO POR EL ARTÍCULO TRANSITORIO SEGUNDO DEL CÓDIGO FAMILIAR DEL ESTADO DE SINALOA, P.O. 6 DE FEBRERO DE 2013)\nN. DE E. EN RELACIÓN CON LA ENTR",
+      "second_quote": "(DEROGADO POR EL ARTÍCULO TRANSITORIO SEGUNDO DEL CÓDIGO FAMILIAR DEL ESTADO DE SINALOA, P.O. 6 DE FEBRERO DE 2013)\nN. DE E. EN RELACIÓN CON LA ENTR",
+      "note_es": "Errata impresa en el texto oficial/SCJN (ed. 2022-03-11): en el lugar del art. 461 (referencia SCJN 'ARTÍCULO 461', entre 460 y 462) el cuerpo dice literalmente 'Artículo 460.-', ambos derogados por el Código Familiar de Sinaloa (P.O. 6 de febrero de 2013)."
+    },
+    {
+      "law_id": "sinaloa-codigo-civil",
+      "article_key": "774",
+      "first_unit_id": "article:774",
+      "second_unit_id": "article:774#2",
+      "verdict": "confirmed_gazette_duplicate",
+      "confidence": "high",
+      "first_quote": "(DEROGADO POR EL ARTÍCULO TRANSITORIO SEGUNDO DEL CÓDIGO FAMILIAR DEL ESTADO DE SINALOA, P.O. 6 DE FEBRERO DE 2013)\nN. DE E. EN RELACIÓN CON LA ENTR",
+      "second_quote": "Los extranjeros y las personas morales para adquirir la propiedad de bienes inmuebles, observarán lo dispuesto en el artículo 27 de la Constitución ",
+      "note_es": "Errata de numeración en texto oficial/SCJN (ed. 2022-03-11): en el lugar del art. 574 aparece 'Artículo 774 (sic).-' (derogado por el Código Familiar de 2013), colisionando con el art. 774 vigente sobre adquisición de inmuebles por extranjeros."
     },
     {
       "law_id": "sinaloa-codigo-fiscal",
@@ -509,6 +531,17 @@
       "first_quote": "Los animales sin marca que se encuentren en tierras de propiedad particular que exploten en común varios, se presumen del dueño de la cría de la misma",
       "second_quote": "Los gastos, costas y condenas de los pleitos sostenidos sobre el usufructo son de cuenta del propietario si el usufructo se ha constituído por título ",
       "note_es": "Errata de numeración en texto oficial/SCJN: en el lugar del art. 1025 (referencia SCJN 'ARTÍCULO 1025', entre 1024 y 1026) el texto oficial imprime literalmente 'Art. 1205 (sic)', colisionando con el art. 1205 de Cap. III (orden 1334)."
+    },
+    {
+      "law_id": "sonora-codigo-penal",
+      "article_key": "30",
+      "first_unit_id": "article:30",
+      "second_unit_id": "article:30#2",
+      "verdict": "parser_or_capture_artifact",
+      "confidence": "high",
+      "first_quote": "Tienen derecho a la reparación de daños, en orden preferente:\nLa víctima o el ofendido, y quienes realicen gastos aplicados directamente a la repara",
+      "second_quote": "1-K.- (DEROGADO, B.O. 26 DE DICIEMBRE DE 2017)",
+      "note_es": "Artefacto de espaciado en la captura SCJN: la referencia es 'ARTÍCULO 301-K' (derogado el 26 de diciembre de 2017), pero el contenido dice 'ARTICULO 30 1-K.-' con un espacio interno, por lo que el parser extrajo 'article:30#2'."
     },
     {
       "law_id": "tlaxcala-constitucion",

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "base_commit": "94600072479d9f0d21af69424f789f601e0305a3",
-  "audit_cutoff_date": "2026-12-10",
+  "base_commit": "0740098c9684809fecf199f57acdddb00d219231",
+  "audit_cutoff_date": "2026-12-11",
   "lean_version": "4.36.0",
   "standard_axioms": [
     "propext",
@@ -9,33 +9,33 @@
     "Quot.sound"
   ],
   "counts": {
-    "laws": 758,
-    "federal_laws": 462,
-    "state_laws": 296,
+    "laws": 824,
+    "federal_laws": 475,
+    "state_laws": 349,
     "state_jurisdictions": 32,
-    "articles": 247266,
-    "transitorios": 37389,
-    "units_with_hierarchy": 246026,
-    "distinct_sections": 31221,
-    "definitions": 6399,
-    "apartado_qualified_units": 41,
-    "references": 64410,
-    "references_intra_law": 49518,
-    "references_cross_law": 14892,
-    "fraction_references_checked": 12032,
-    "confirmed_defects_structural": 222,
+    "articles": 261217,
+    "transitorios": 42912,
+    "units_with_hierarchy": 259816,
+    "distinct_sections": 33453,
+    "definitions": 7042,
+    "apartado_qualified_units": 45,
+    "references": 67591,
+    "references_intra_law": 52017,
+    "references_cross_law": 15574,
+    "fraction_references_checked": 12721,
+    "confirmed_defects_structural": 253,
     "confirmed_defects_orphan": 2,
-    "confirmed_defects_total": 224,
-    "confirmed_defect_families": 101,
-    "defect_cards_total": 92,
+    "confirmed_defects_total": 255,
+    "confirmed_defect_families": 114,
+    "defect_cards_total": 101,
     "defect_cards_featured": 16,
     "defect_cards_curated": 49,
-    "defect_cards_federal": 29,
-    "defect_cards_state": 63,
-    "defect_cards_repealed": 62,
-    "defect_cards_missing": 30,
-    "instruments_with_defects": 92,
-    "lean_modules_total": 777,
+    "defect_cards_federal": 31,
+    "defect_cards_state": 70,
+    "defect_cards_repealed": 68,
+    "defect_cards_missing": 33,
+    "instruments_with_defects": 101,
+    "lean_modules_total": 843,
     "hand_modules": 19,
     "formal_modules": 17,
     "mutation_tests": 8,
@@ -48,9 +48,9 @@
     "zombie_live_laws": 186,
     "zombie_orphan_articles": 21,
     "zombie_orphan_reglamentos": 3,
-    "dup_total": 47,
-    "dup_confirmed": 36,
-    "dup_laws": 18,
+    "dup_total": 50,
+    "dup_confirmed": 39,
+    "dup_laws": 20,
     "dup_artifacts": 11,
     "organs_total": 162,
     "organs_laws": 79,
@@ -61,11 +61,11 @@
     "uma_scan_state": 66,
     "smg_articles": 938,
     "smg_laws": 260,
-    "level0_laws": 758,
-    "level0_sic_articles": 4999,
-    "level0_sic_laws": 516,
-    "level0_nde_articles": 6430,
-    "level0_nde_laws": 176,
+    "level0_laws": 824,
+    "level0_sic_articles": 5363,
+    "level0_sic_laws": 573,
+    "level0_nde_articles": 7660,
+    "level0_nde_laws": 186,
     "cpeum_articles": 136,
     "amparo_articles": 272,
     "cnpp_articles": 490
@@ -149,6 +149,8 @@
       "d-rlisr_to_lisr",
       "d-ley_organica_de_la_procuraduria_de_la_defensa_del_contribuyente_to_cff",
       "d-cff_to_ley_general_de_organizaciones_y_actividades_auxiliares_del_credito",
+      "d-lfd_191_f_derogados+lfd_244_k_derogado+lfd_29_j_derogado+lfd_49_derogado",
+      "d-lcf_26_to_lge_12_fx",
       "d-lic_to_ley_para_regular_las_agrupaciones_financieras",
       "d-reglamento_interior_junta_federal_conciliacion_arbitraje_to_reforma_laboral",
       "d-reglamento_ley_federal_radio_television_materia_concesiones_permisos_contenido_t_to_loapf",
@@ -159,6 +161,7 @@
       "d-baja_california_codigo_penal_art_23",
       "d-baja_california_codigo_de_procedimientos_civiles_to_baja_california_codigo_civil",
       "d-baja_california_ley_de_hacienda_to_liva",
+      "d-bc_condominio_80_art29_fix_fx",
       "d-baja_california_sur_codigo_fiscal_to_lisr",
       "d-campeche_codigo_penal_art_33",
       "d-campeche_codigo_de_procedimientos_civiles_to_cdmx_codigo_civil",
@@ -171,6 +174,8 @@
       "d-colima_ley_de_hacienda_art_52",
       "d-durango_codigo_penal_art_28",
       "d-edomex_codigo_financiero_to_lisr",
+      "d-edomex_municipal_147j_fvii",
+      "d-edomex_condominio_47_art20_fv",
       "d-guanajuato_codigo_de_procedimientos_civiles_to_guanajuato_codigo_civil",
       "d-guerrero_codigo_penal_art_26",
       "d-morelos_codigo_familiar_art_73+morelos_codigo_familiar_art_81",
@@ -178,12 +183,16 @@
       "d-morelos_ley_de_hacienda_municipal_art_93",
       "d-morelos_ley_de_transparencia_art_168",
       "d-morelos_ley_de_transparencia_to_morelos_constitucion",
+      "d-nayarit_condominio_58_art9_fvi",
       "d-oaxaca_codigo_familiar_to_oaxaca_constitucion",
       "d-oaxaca_codigo_penal_to_oaxaca_constitucion",
       "d-oaxaca_ley_organica_municipal_art_75_quater",
       "d-oaxaca_ley_de_hacienda_municipal_art_171",
       "d-queretaro_codigo_fiscal_to_queretaro_ley_de_hacienda",
       "d-san_luis_potosi_ley_de_transparencia_art_50",
+      "d-sinaloa_cc_2013_cf_derogados",
+      "d-sonora_cp_296_derogado+sonora_cp_57_derogado",
+      "d-sonora_cf_105_cc_derogados",
       "d-sonora_codigo_de_procedimientos_civiles_to_sonora_codigo_civil",
       "d-sonora_ley_de_hacienda_art_285+sonora_ley_de_hacienda_art_286",
       "d-sonora_ley_de_transito_art_34",
@@ -2434,7 +2443,7 @@
             "tab": "Errores que se habrían evitado (DOF 2024 y 2025)",
             "title": "Dos reformas ya publicadas, repetidas en Lean sobre el texto anterior a cada decreto",
             "note": "Cada repetición parte de un texto sin citas rotas, aplica solo la derogación que publicó el Diario Oficial de la Federación y compara las citas antes y después. El resultado está demostrado en Lean, no estimado.",
-            "callout": "<strong>Las dos citas siguen rotas en el texto vigente.</strong> Son parte de los 224 errores confirmados del Hallazgo 1. El linter las habría señalado al revisar la iniciativa, antes de la votación y de la publicación."
+            "callout": "<strong>Las dos citas siguen rotas en el texto vigente.</strong> Son parte de los 255 errores confirmados del Hallazgo 1. El linter las habría señalado al revisar la iniciativa, antes de la votación y de la publicación."
           }
         },
         "initial": "aguinaldo"
@@ -3535,7 +3544,7 @@
           "cited_fraccion": "XIII",
           "link_target": true,
           "fault_kind": "orphan_sanction",
-          "verified_date": "2026-12-10",
+          "verified_date": "2026-12-11",
           "source_family": "cff_82_orphan_sanctions"
         },
         {
@@ -3547,7 +3556,7 @@
           "cited_fraccion": "XV",
           "link_target": true,
           "fault_kind": "orphan_sanction",
-          "verified_date": "2026-12-10",
+          "verified_date": "2026-12-11",
           "source_family": "cff_82_orphan_sanctions"
         }
       ]
@@ -4126,7 +4135,7 @@
       "takeaway": "En Chiapas, Chihuahua, Colima, Guanajuato, Guerrero, Nayarit, Nuevo León y Tamaulipas, 9 artículos regulan quién puede pedir la nulidad del matrimonio por un impedimento que el propio código ya derogó.",
       "quote": "La acción de nulidad que nace de la fracción IX del artículo 417",
       "where": "Códigos civiles de ocho estados, 9 artículos",
-      "reality": "Fracciones derogadas en los periódicos oficiales de cada estado entre 2007 y 2022.",
+      "reality": "Fracciones derogadas en los periódicos oficiales de cada estado entre 2007 y 2026.",
       "refs": [
         {
           "law_id": "chiapas-codigo-civil",
@@ -4233,7 +4242,7 @@
           "cited_fraccion": "X",
           "link_target": true,
           "fault_kind": "repealed_fracciones",
-          "verified_date": "2026-12-09",
+          "verified_date": "2026-12-11",
           "source_family": "state_cc_marriage_nullity_repealed_fracs"
         }
       ]
@@ -6048,6 +6057,128 @@
       ]
     },
     {
+      "id": "d-lfd_191_f_derogados+lfd_244_k_derogado+lfd_29_j_derogado+lfd_49_derogado",
+      "family": "lfd_191_f_derogados+lfd_244_k_derogado+lfd_29_j_derogado+lfd_49_derogado",
+      "featured": false,
+      "curated": false,
+      "level": "federal",
+      "kind": "repealed",
+      "tag": "Artículos derogados",
+      "jurisdiction": "Federal",
+      "count": 5,
+      "count_noun": "remisiones",
+      "headline": "La Ley Federal de Derechos remite a sus artículos 29-C, 50, 191-D, 191-E y 244-E-1, derogados",
+      "takeaway": "Los artículos 29-J, 49, 191-F y 244-K remiten a los artículos 29-C, 50, 191-D, 191-E y 244-E-1 de la misma ley. La remisión no se actualizó cuando esos artículos se derogaron, entre 2004 y 2026.",
+      "quote": "…gan por el cobro de los derechos a que se refieren los artículos 191-D y 191-E de esta Sección, percibirán la totalidad de los ingresos que se generen por…",
+      "where": "Ley Federal de Derechos, arts. 29-J, 49, 191-F y 244-K",
+      "reality": "Art. 50 derogado en el DOF del 1 de diciembre de 2004. Art. 191-D derogado en el DOF del 24 de diciembre de 2007. Art. 29-C derogado en el DOF del 13 de noviembre de 2008. Art. 191-E derogado en el DOF del 18 de noviembre de 2010. Art. 244-E-1 derogado en el DOF del 13 de noviembre de 2026.",
+      "refs": [
+        {
+          "law_id": "ley-federal-de-derechos",
+          "unit_id": "article:191-f",
+          "target_law_id": "ley-federal-de-derechos",
+          "target_unit_id": "article:191-d",
+          "cited_key": "191-d",
+          "cited_fraccion": null,
+          "link_target": true,
+          "fault_kind": "repealed_targets",
+          "verified_date": "2026-12-11",
+          "source_family": "lfd_191_f_derogados"
+        },
+        {
+          "law_id": "ley-federal-de-derechos",
+          "unit_id": "article:191-f",
+          "target_law_id": "ley-federal-de-derechos",
+          "target_unit_id": "article:191-e",
+          "cited_key": "191-e",
+          "cited_fraccion": null,
+          "link_target": true,
+          "fault_kind": "repealed_targets",
+          "verified_date": "2026-12-11",
+          "source_family": "lfd_191_f_derogados"
+        },
+        {
+          "law_id": "ley-federal-de-derechos",
+          "unit_id": "article:244-k",
+          "target_law_id": "ley-federal-de-derechos",
+          "target_unit_id": "article:244-e-1",
+          "cited_key": "244-e-1",
+          "cited_fraccion": null,
+          "link_target": true,
+          "fault_kind": "repealed_targets",
+          "verified_date": "2026-12-11",
+          "source_family": "lfd_244_k_derogado"
+        },
+        {
+          "law_id": "ley-federal-de-derechos",
+          "unit_id": "article:29-j",
+          "target_law_id": "ley-federal-de-derechos",
+          "target_unit_id": "article:29-c",
+          "cited_key": "29-c",
+          "cited_fraccion": null,
+          "link_target": true,
+          "fault_kind": "repealed_targets",
+          "verified_date": "2026-12-11",
+          "source_family": "lfd_29_j_derogado"
+        },
+        {
+          "law_id": "ley-federal-de-derechos",
+          "unit_id": "article:49",
+          "target_law_id": "ley-federal-de-derechos",
+          "target_unit_id": "article:50",
+          "cited_key": "50",
+          "cited_fraccion": null,
+          "link_target": true,
+          "fault_kind": "repealed_targets",
+          "verified_date": "2026-12-11",
+          "source_family": "lfd_49_derogado"
+        }
+      ]
+    },
+    {
+      "id": "d-lcf_26_to_lge_12_fx",
+      "family": "lcf_26_to_lge_12_fx",
+      "featured": false,
+      "curated": false,
+      "level": "federal",
+      "kind": "missing",
+      "tag": "Fracción inexistente",
+      "jurisdiction": "Federal",
+      "count": 2,
+      "count_noun": "remisiones",
+      "headline": "La Ley de Coordinación Fiscal remite a la fracción X del artículo 12 de la Ley General de Educación, que no existe",
+      "takeaway": "Los artículos 26 y 26-A remiten a la fracción X del artículo 12 de la Ley General de Educación. Esa fracción no figura en el texto vigente.",
+      "quote": "…de Información y Gestión Educativa a que se refiere el artículo 12, fracción X, de la Ley General de Educación;",
+      "where": "Ley de Coordinación Fiscal, arts. 26 y 26-A",
+      "reality": "El art. 12 de la Ley General de Educación enumera únicamente fracciones I a V (fines de la educación); la fracción X no existe.",
+      "refs": [
+        {
+          "law_id": "ley-de-coordinacion-fiscal",
+          "unit_id": "article:26-a",
+          "target_law_id": "lge",
+          "target_unit_id": "article:12",
+          "cited_key": "12",
+          "cited_fraccion": "X",
+          "link_target": true,
+          "fault_kind": "missing_fracciones",
+          "verified_date": "2026-12-11",
+          "source_family": "lcf_26_to_lge_12_fx"
+        },
+        {
+          "law_id": "ley-de-coordinacion-fiscal",
+          "unit_id": "article:26",
+          "target_law_id": "lge",
+          "target_unit_id": "article:12",
+          "cited_key": "12",
+          "cited_fraccion": "X",
+          "link_target": true,
+          "fault_kind": "missing_fracciones",
+          "verified_date": "2026-12-11",
+          "source_family": "lcf_26_to_lge_12_fx"
+        }
+      ]
+    },
+    {
       "id": "d-lic_to_ley_para_regular_las_agrupaciones_financieras",
       "family": "lic_to_ley_para_regular_las_agrupaciones_financieras",
       "featured": false,
@@ -6426,6 +6557,49 @@
           "fault_kind": "repealed_targets",
           "verified_date": "2026-12-10",
           "source_family": "baja_california_ley_de_hacienda_to_liva"
+        }
+      ]
+    },
+    {
+      "id": "d-bc_condominio_80_art29_fix_fx",
+      "family": "bc_condominio_80_art29_fix_fx",
+      "featured": false,
+      "curated": false,
+      "level": "state",
+      "kind": "missing",
+      "tag": "Fracciones inexistentes",
+      "jurisdiction": "Baja California",
+      "count": 2,
+      "count_noun": "remisiones",
+      "headline": "La Ley sobre el Régimen de Propiedad en Condominio de Inmuebles para el Estado Libre y Soberano de Baja California remite a las fracciones IX y X de su artículo 29, que no existen",
+      "takeaway": "El artículo 80 remite a las fracciones IX y X del artículo 29 de la misma ley. Esas fracciones no figuran en el texto vigente.",
+      "quote": "…cido en las fracciones I, V, VI, VII, VIII, IX y X del Artículo 29 de esta Ley, serán determinadas por la asamblea que al efecto convoque el…",
+      "where": "Ley sobre el Régimen de Propiedad en Condominio de Inmuebles para el Estado Libre y Soberano de Baja California, art. 80",
+      "reality": "El art. 29 de la Ley sobre el Régimen de Propiedad en Condominio de Inmuebles para el Estado Libre y Soberano de Baja California enumera únicamente fracciones I a VIII.",
+      "refs": [
+        {
+          "law_id": "baja-california-ley-de-condominio",
+          "unit_id": "article:80",
+          "target_law_id": "baja-california-ley-de-condominio",
+          "target_unit_id": "article:29",
+          "cited_key": "29",
+          "cited_fraccion": "IX",
+          "link_target": true,
+          "fault_kind": "missing_fracciones",
+          "verified_date": "2026-12-11",
+          "source_family": "bc_condominio_80_art29_fix_fx"
+        },
+        {
+          "law_id": "baja-california-ley-de-condominio",
+          "unit_id": "article:80",
+          "target_law_id": "baja-california-ley-de-condominio",
+          "target_unit_id": "article:29",
+          "cited_key": "29",
+          "cited_fraccion": "X",
+          "link_target": true,
+          "fault_kind": "missing_fracciones",
+          "verified_date": "2026-12-11",
+          "source_family": "bc_condominio_80_art29_fix_fx"
         }
       ]
     },
@@ -6814,6 +6988,68 @@
       ]
     },
     {
+      "id": "d-edomex_municipal_147j_fvii",
+      "family": "edomex_municipal_147j_fvii",
+      "featured": false,
+      "curated": false,
+      "level": "state",
+      "kind": "repealed",
+      "tag": "Fracción derogada",
+      "jurisdiction": "Estado de México",
+      "count": 1,
+      "count_noun": "remisiones",
+      "headline": "La Ley Orgánica Municipal del Estado de México remite a la fracción VII de su artículo 147-A, derogada",
+      "takeaway": "El artículo 147-J remite a la fracción VII del artículo 147-A de la misma ley. En el texto vigente, esa fracción aparece como derogada.",
+      "quote": "…establecen las fracciones II, III, IV, V, VI y VII del artículo 147 A de esta Ley; en tanto, nombrará un encargado del despacho durante el periodo…",
+      "where": "Ley Orgánica Municipal del Estado de México, art. 147-J",
+      "reality": "Fracción VII del art. 147-A derogada en el texto vigente.",
+      "refs": [
+        {
+          "law_id": "edomex-ley-organica-municipal",
+          "unit_id": "article:147-j",
+          "target_law_id": "edomex-ley-organica-municipal",
+          "target_unit_id": "article:147-a",
+          "cited_key": "147-a",
+          "cited_fraccion": "VII",
+          "link_target": true,
+          "fault_kind": "repealed_fracciones",
+          "verified_date": "2026-12-11",
+          "source_family": "edomex_municipal_147j_fvii"
+        }
+      ]
+    },
+    {
+      "id": "d-edomex_condominio_47_art20_fv",
+      "family": "edomex_condominio_47_art20_fv",
+      "featured": false,
+      "curated": false,
+      "level": "state",
+      "kind": "repealed",
+      "tag": "Fracción derogada",
+      "jurisdiction": "Estado de México",
+      "count": 1,
+      "count_noun": "remisiones",
+      "headline": "La Ley que Regula el Régimen de Propiedad en Condominio en el Estado de México remite a la fracción V de su artículo 20, derogada",
+      "takeaway": "El artículo 47 remite a la fracción V del artículo 20 de la misma ley. En el texto vigente, esa fracción aparece como derogada.",
+      "quote": "…e lo establecido en las fracciones V, VIII, IX y X del artículo 20 de esta Ley.",
+      "where": "Ley que Regula el Régimen de Propiedad en Condominio en el Estado de México, art. 47",
+      "reality": "Fracción V del art. 20 derogada en el texto vigente.",
+      "refs": [
+        {
+          "law_id": "edomex-ley-de-condominio",
+          "unit_id": "article:47",
+          "target_law_id": "edomex-ley-de-condominio",
+          "target_unit_id": "article:20",
+          "cited_key": "20",
+          "cited_fraccion": "V",
+          "link_target": true,
+          "fault_kind": "repealed_fracciones",
+          "verified_date": "2026-12-11",
+          "source_family": "edomex_condominio_47_art20_fv"
+        }
+      ]
+    },
+    {
       "id": "d-guanajuato_codigo_de_procedimientos_civiles_to_guanajuato_codigo_civil",
       "family": "guanajuato_codigo_de_procedimientos_civiles_to_guanajuato_codigo_civil",
       "featured": false,
@@ -7091,6 +7327,37 @@
       ]
     },
     {
+      "id": "d-nayarit_condominio_58_art9_fvi",
+      "family": "nayarit_condominio_58_art9_fvi",
+      "featured": false,
+      "curated": false,
+      "level": "state",
+      "kind": "missing",
+      "tag": "Fracción inexistente",
+      "jurisdiction": "Nayarit",
+      "count": 1,
+      "count_noun": "remisiones",
+      "headline": "La Ley que Regula el Régimen de Propiedad en Condominio de Bienes Inmuebles para el Estado de Nayarit remite a la fracción VI de su artículo 9, que no existe",
+      "takeaway": "El artículo 58 remite a la fracción VI del artículo 9 de la misma ley. Esa fracción no figura en el texto vigente.",
+      "quote": "…inio, siempre que el valor nominal a que se refiere el artículo 9 fracción VI de esta ley, no exceda de la cantidad que para tal efecto fije la ley de…",
+      "where": "Ley que Regula el Régimen de Propiedad en Condominio de Bienes Inmuebles para el Estado de Nayarit, art. 58",
+      "reality": "El texto vigente no contiene la fracción VI del art. 9.",
+      "refs": [
+        {
+          "law_id": "nayarit-ley-de-condominio",
+          "unit_id": "article:58",
+          "target_law_id": "nayarit-ley-de-condominio",
+          "target_unit_id": "article:9",
+          "cited_key": "9",
+          "cited_fraccion": "VI",
+          "link_target": true,
+          "fault_kind": "missing_fracciones",
+          "verified_date": "2026-12-11",
+          "source_family": "nayarit_condominio_58_art9_fvi"
+        }
+      ]
+    },
+    {
       "id": "d-oaxaca_codigo_familiar_to_oaxaca_constitucion",
       "family": "oaxaca_codigo_familiar_to_oaxaca_constitucion",
       "featured": false,
@@ -7273,6 +7540,291 @@
           "fault_kind": "repealed_targets",
           "verified_date": "2026-12-10",
           "source_family": "san_luis_potosi_ley_de_transparencia_art_50"
+        }
+      ]
+    },
+    {
+      "id": "d-sinaloa_cc_2013_cf_derogados",
+      "family": "sinaloa_cc_2013_cf_derogados",
+      "featured": false,
+      "curated": false,
+      "level": "state",
+      "kind": "repealed",
+      "tag": "Artículos derogados",
+      "jurisdiction": "Sinaloa",
+      "count": 10,
+      "count_noun": "remisiones",
+      "headline": "El Código Civil para el Estado de Sinaloa remite a sus artículos 338, 429, 435, 521, 639, 671, 672, 673 y 1462, derogados en 2013",
+      "takeaway": "Los artículos 1004, 2118, 2160, 2239, 2241, 2477, 2816 y 2882 remiten a los artículos 338, 429, 435, 521, 639, 671, 672, 673 y 1462 del mismo código. La remisión no se actualizó cuando esos artículos se derogaron, en 2013.",
+      "quote": "…erioradas por su negligencia, salvo lo dispuesto en el artículo 435.",
+      "where": "Código Civil para el Estado de Sinaloa, arts. 1004, 2118, 2160, 2239, 2241, 2477, 2816 y 2882",
+      "reality": "Arts. 338, 429, 435, 521, 639, 671, 672, 673 y 1462 derogados en el Periódico Oficial del 6 de febrero de 2013.",
+      "refs": [
+        {
+          "law_id": "sinaloa-codigo-civil",
+          "unit_id": "article:1004",
+          "target_law_id": "sinaloa-codigo-civil",
+          "target_unit_id": "article:435",
+          "cited_key": "435",
+          "cited_fraccion": null,
+          "link_target": true,
+          "fault_kind": "repealed_targets",
+          "verified_date": "2026-12-11",
+          "source_family": "sinaloa_cc_2013_cf_derogados"
+        },
+        {
+          "law_id": "sinaloa-codigo-civil",
+          "unit_id": "article:2118",
+          "target_law_id": "sinaloa-codigo-civil",
+          "target_unit_id": "article:639",
+          "cited_key": "639",
+          "cited_fraccion": null,
+          "link_target": true,
+          "fault_kind": "repealed_targets",
+          "verified_date": "2026-12-11",
+          "source_family": "sinaloa_cc_2013_cf_derogados"
+        },
+        {
+          "law_id": "sinaloa-codigo-civil",
+          "unit_id": "article:2160",
+          "target_law_id": "sinaloa-codigo-civil",
+          "target_unit_id": "article:429",
+          "cited_key": "429",
+          "cited_fraccion": null,
+          "link_target": true,
+          "fault_kind": "repealed_targets",
+          "verified_date": "2026-12-11",
+          "source_family": "sinaloa_cc_2013_cf_derogados"
+        },
+        {
+          "law_id": "sinaloa-codigo-civil",
+          "unit_id": "article:2239",
+          "target_law_id": "sinaloa-codigo-civil",
+          "target_unit_id": "article:338",
+          "cited_key": "338",
+          "cited_fraccion": null,
+          "link_target": true,
+          "fault_kind": "repealed_targets",
+          "verified_date": "2026-12-11",
+          "source_family": "sinaloa_cc_2013_cf_derogados"
+        },
+        {
+          "law_id": "sinaloa-codigo-civil",
+          "unit_id": "article:2241",
+          "target_law_id": "sinaloa-codigo-civil",
+          "target_unit_id": "article:338",
+          "cited_key": "338",
+          "cited_fraccion": null,
+          "link_target": true,
+          "fault_kind": "repealed_targets",
+          "verified_date": "2026-12-11",
+          "source_family": "sinaloa_cc_2013_cf_derogados"
+        },
+        {
+          "law_id": "sinaloa-codigo-civil",
+          "unit_id": "article:2477",
+          "target_law_id": "sinaloa-codigo-civil",
+          "target_unit_id": "article:671",
+          "cited_key": "671",
+          "cited_fraccion": null,
+          "link_target": true,
+          "fault_kind": "repealed_targets",
+          "verified_date": "2026-12-11",
+          "source_family": "sinaloa_cc_2013_cf_derogados"
+        },
+        {
+          "law_id": "sinaloa-codigo-civil",
+          "unit_id": "article:2477",
+          "target_law_id": "sinaloa-codigo-civil",
+          "target_unit_id": "article:672",
+          "cited_key": "672",
+          "cited_fraccion": null,
+          "link_target": true,
+          "fault_kind": "repealed_targets",
+          "verified_date": "2026-12-11",
+          "source_family": "sinaloa_cc_2013_cf_derogados"
+        },
+        {
+          "law_id": "sinaloa-codigo-civil",
+          "unit_id": "article:2477",
+          "target_law_id": "sinaloa-codigo-civil",
+          "target_unit_id": "article:673",
+          "cited_key": "673",
+          "cited_fraccion": null,
+          "link_target": true,
+          "fault_kind": "repealed_targets",
+          "verified_date": "2026-12-11",
+          "source_family": "sinaloa_cc_2013_cf_derogados"
+        },
+        {
+          "law_id": "sinaloa-codigo-civil",
+          "unit_id": "article:2816",
+          "target_law_id": "sinaloa-codigo-civil",
+          "target_unit_id": "article:521",
+          "cited_key": "521",
+          "cited_fraccion": null,
+          "link_target": true,
+          "fault_kind": "repealed_targets",
+          "verified_date": "2026-12-11",
+          "source_family": "sinaloa_cc_2013_cf_derogados"
+        },
+        {
+          "law_id": "sinaloa-codigo-civil",
+          "unit_id": "article:2882",
+          "target_law_id": "sinaloa-codigo-civil",
+          "target_unit_id": "article:1462",
+          "cited_key": "1462",
+          "cited_fraccion": null,
+          "link_target": true,
+          "fault_kind": "repealed_targets",
+          "verified_date": "2026-12-11",
+          "source_family": "sinaloa_cc_2013_cf_derogados"
+        }
+      ]
+    },
+    {
+      "id": "d-sonora_cp_296_derogado+sonora_cp_57_derogado",
+      "family": "sonora_cp_296_derogado+sonora_cp_57_derogado",
+      "featured": false,
+      "curated": false,
+      "level": "state",
+      "kind": "repealed",
+      "tag": "Artículos derogados",
+      "jurisdiction": "Sonora",
+      "count": 4,
+      "count_noun": "remisiones",
+      "headline": "El Código Penal para el Estado de Sonora remite a sus artículos 57 y 296, derogados",
+      "takeaway": "Los artículos 25, 69, 152 y 301-E remiten a los artículos 57 y 296 del mismo código. La remisión no se actualizó cuando esos artículos se derogaron, entre 2015 y 2017.",
+      "quote": "…datos, para la perpetración del delito previsto en el artículo 296, la sanción será de dos a nueve años de prisión, independientemente de las…",
+      "where": "Código Penal para el Estado de Sonora, arts. 25, 69, 152 y 301-E",
+      "reality": "Art. 57 derogado en el Boletín Oficial del 9 de noviembre de 2015. Art. 296 derogado en el Boletín Oficial del 26 de diciembre de 2017.",
+      "refs": [
+        {
+          "law_id": "sonora-codigo-penal",
+          "unit_id": "article:152",
+          "target_law_id": "sonora-codigo-penal",
+          "target_unit_id": "article:296",
+          "cited_key": "296",
+          "cited_fraccion": null,
+          "link_target": true,
+          "fault_kind": "repealed_targets",
+          "verified_date": "2026-12-11",
+          "source_family": "sonora_cp_296_derogado"
+        },
+        {
+          "law_id": "sonora-codigo-penal",
+          "unit_id": "article:301-e",
+          "target_law_id": "sonora-codigo-penal",
+          "target_unit_id": "article:296",
+          "cited_key": "296",
+          "cited_fraccion": null,
+          "link_target": true,
+          "fault_kind": "repealed_targets",
+          "verified_date": "2026-12-11",
+          "source_family": "sonora_cp_296_derogado"
+        },
+        {
+          "law_id": "sonora-codigo-penal",
+          "unit_id": "article:25",
+          "target_law_id": "sonora-codigo-penal",
+          "target_unit_id": "article:57",
+          "cited_key": "57",
+          "cited_fraccion": null,
+          "link_target": true,
+          "fault_kind": "repealed_targets",
+          "verified_date": "2026-12-11",
+          "source_family": "sonora_cp_57_derogado"
+        },
+        {
+          "law_id": "sonora-codigo-penal",
+          "unit_id": "article:69",
+          "target_law_id": "sonora-codigo-penal",
+          "target_unit_id": "article:57",
+          "cited_key": "57",
+          "cited_fraccion": null,
+          "link_target": true,
+          "fault_kind": "repealed_targets",
+          "verified_date": "2026-12-11",
+          "source_family": "sonora_cp_57_derogado"
+        }
+      ]
+    },
+    {
+      "id": "d-sonora_cf_105_cc_derogados",
+      "family": "sonora_cf_105_cc_derogados",
+      "featured": false,
+      "curated": false,
+      "level": "state",
+      "kind": "repealed",
+      "tag": "Artículos derogados",
+      "jurisdiction": "Sonora",
+      "count": 5,
+      "count_noun": "remisiones",
+      "headline": "El Código de Familia para el Estado de Sonora remite a los artículos 189, 190, 192, 194 y 195 del Código Civil para el Estado de Sonora, derogados en 2014",
+      "takeaway": "El artículo 105 remite a los artículos 189, 190, 192, 194 y 195 del Código Civil para el Estado de Sonora. La remisión no se actualizó cuando esos artículos se derogaron, en 2014.",
+      "quote": "Que se haya celebrado en contravención a lo dispuesto en los artículos 189, 190, 192, 194 y 195 del Código Civil para el Estado de Sonora.",
+      "where": "Código de Familia para el Estado de Sonora, art. 105",
+      "reality": "Arts. 189, 190, 192, 194 y 195 derogados en el Boletín Oficial del 9 de enero de 2014.",
+      "refs": [
+        {
+          "law_id": "sonora-codigo-de-familia",
+          "unit_id": "article:105",
+          "target_law_id": "sonora-codigo-civil",
+          "target_unit_id": "article:189",
+          "cited_key": "189",
+          "cited_fraccion": null,
+          "link_target": true,
+          "fault_kind": "repealed_targets",
+          "verified_date": "2026-12-11",
+          "source_family": "sonora_cf_105_cc_derogados"
+        },
+        {
+          "law_id": "sonora-codigo-de-familia",
+          "unit_id": "article:105",
+          "target_law_id": "sonora-codigo-civil",
+          "target_unit_id": "article:190",
+          "cited_key": "190",
+          "cited_fraccion": null,
+          "link_target": true,
+          "fault_kind": "repealed_targets",
+          "verified_date": "2026-12-11",
+          "source_family": "sonora_cf_105_cc_derogados"
+        },
+        {
+          "law_id": "sonora-codigo-de-familia",
+          "unit_id": "article:105",
+          "target_law_id": "sonora-codigo-civil",
+          "target_unit_id": "article:192",
+          "cited_key": "192",
+          "cited_fraccion": null,
+          "link_target": true,
+          "fault_kind": "repealed_targets",
+          "verified_date": "2026-12-11",
+          "source_family": "sonora_cf_105_cc_derogados"
+        },
+        {
+          "law_id": "sonora-codigo-de-familia",
+          "unit_id": "article:105",
+          "target_law_id": "sonora-codigo-civil",
+          "target_unit_id": "article:194",
+          "cited_key": "194",
+          "cited_fraccion": null,
+          "link_target": true,
+          "fault_kind": "repealed_targets",
+          "verified_date": "2026-12-11",
+          "source_family": "sonora_cf_105_cc_derogados"
+        },
+        {
+          "law_id": "sonora-codigo-de-familia",
+          "unit_id": "article:105",
+          "target_law_id": "sonora-codigo-civil",
+          "target_unit_id": "article:195",
+          "cited_key": "195",
+          "cited_fraccion": null,
+          "link_target": true,
+          "fault_kind": "repealed_targets",
+          "verified_date": "2026-12-11",
+          "source_family": "sonora_cf_105_cc_derogados"
         }
       ]
     },
@@ -7621,6 +8173,38 @@
         "fault_kind": "missing_fracciones"
       }
     ],
+    "baja-california-ley-de-condominio": [
+      {
+        "unit_id": "article:80",
+        "card_id": "d-bc_condominio_80_art29_fix_fx",
+        "family": "bc_condominio_80_art29_fix_fx",
+        "headline": "La Ley sobre el Régimen de Propiedad en Condominio de Inmuebles para el Estado Libre y Soberano de Baja California remite a las fracciones IX y X de su artículo 29, que no existen",
+        "tag": "Fracciones inexistentes",
+        "kind": "missing",
+        "quote": "…cido en las fracciones I, V, VI, VII, VIII, IX y X del Artículo 29 de esta Ley, serán determinadas por la asamblea que al efecto convoque el…",
+        "verified_date": "2026-12-11",
+        "target_law_id": "baja-california-ley-de-condominio",
+        "target_unit_id": "article:29",
+        "cited_key": "29",
+        "cited_fraccion": "IX",
+        "fault_kind": "missing_fracciones"
+      },
+      {
+        "unit_id": "article:80",
+        "card_id": "d-bc_condominio_80_art29_fix_fx",
+        "family": "bc_condominio_80_art29_fix_fx",
+        "headline": "La Ley sobre el Régimen de Propiedad en Condominio de Inmuebles para el Estado Libre y Soberano de Baja California remite a las fracciones IX y X de su artículo 29, que no existen",
+        "tag": "Fracciones inexistentes",
+        "kind": "missing",
+        "quote": "…cido en las fracciones I, V, VI, VII, VIII, IX y X del Artículo 29 de esta Ley, serán determinadas por la asamblea que al efecto convoque el…",
+        "verified_date": "2026-12-11",
+        "target_law_id": "baja-california-ley-de-condominio",
+        "target_unit_id": "article:29",
+        "cited_key": "29",
+        "cited_fraccion": "X",
+        "fault_kind": "missing_fracciones"
+      }
+    ],
     "baja-california-ley-de-hacienda": [
       {
         "unit_id": "article:42",
@@ -7931,7 +8515,7 @@
         "tag": "Multas sin infracción",
         "kind": "repealed",
         "quote": "De $126,820.00 a $253,640.00, para la establecida en la fracción XV.",
-        "verified_date": "2026-12-10",
+        "verified_date": "2026-12-11",
         "target_law_id": "cff",
         "target_unit_id": "article:81",
         "cited_key": "81",
@@ -7946,7 +8530,7 @@
         "tag": "Multas sin infracción",
         "kind": "repealed",
         "quote": "De $126,820.00 a $253,640.00, para la establecida en la fracción XV.",
-        "verified_date": "2026-12-10",
+        "verified_date": "2026-12-11",
         "target_law_id": "cff",
         "target_unit_id": "article:81",
         "cited_key": "81",
@@ -8359,6 +8943,40 @@
         "cited_key": "242-bis",
         "cited_fraccion": null,
         "fault_kind": "repealed_targets"
+      }
+    ],
+    "edomex-ley-de-condominio": [
+      {
+        "unit_id": "article:47",
+        "card_id": "d-edomex_condominio_47_art20_fv",
+        "family": "edomex_condominio_47_art20_fv",
+        "headline": "La Ley que Regula el Régimen de Propiedad en Condominio en el Estado de México remite a la fracción V de su artículo 20, derogada",
+        "tag": "Fracción derogada",
+        "kind": "repealed",
+        "quote": "…e lo establecido en las fracciones V, VIII, IX y X del artículo 20 de esta Ley.",
+        "verified_date": "2026-12-11",
+        "target_law_id": "edomex-ley-de-condominio",
+        "target_unit_id": "article:20",
+        "cited_key": "20",
+        "cited_fraccion": "V",
+        "fault_kind": "repealed_fracciones"
+      }
+    ],
+    "edomex-ley-organica-municipal": [
+      {
+        "unit_id": "article:147-j",
+        "card_id": "d-edomex_municipal_147j_fvii",
+        "family": "edomex_municipal_147j_fvii",
+        "headline": "La Ley Orgánica Municipal del Estado de México remite a la fracción VII de su artículo 147-A, derogada",
+        "tag": "Fracción derogada",
+        "kind": "repealed",
+        "quote": "…establecen las fracciones II, III, IV, V, VI y VII del artículo 147 A de esta Ley; en tanto, nombrará un encargado del despacho durante el periodo…",
+        "verified_date": "2026-12-11",
+        "target_law_id": "edomex-ley-organica-municipal",
+        "target_unit_id": "article:147-a",
+        "cited_key": "147-a",
+        "cited_fraccion": "VII",
+        "fault_kind": "repealed_fracciones"
       }
     ],
     "guanajuato-codigo-civil": [
@@ -8780,6 +9398,38 @@
         "fault_kind": "missing_fracciones"
       }
     ],
+    "ley-de-coordinacion-fiscal": [
+      {
+        "unit_id": "article:26",
+        "card_id": "d-lcf_26_to_lge_12_fx",
+        "family": "lcf_26_to_lge_12_fx",
+        "headline": "La Ley de Coordinación Fiscal remite a la fracción X del artículo 12 de la Ley General de Educación, que no existe",
+        "tag": "Fracción inexistente",
+        "kind": "missing",
+        "quote": "…de Información y Gestión Educativa a que se refiere el artículo 12, fracción X, de la Ley General de Educación;",
+        "verified_date": "2026-12-11",
+        "target_law_id": "lge",
+        "target_unit_id": "article:12",
+        "cited_key": "12",
+        "cited_fraccion": "X",
+        "fault_kind": "missing_fracciones"
+      },
+      {
+        "unit_id": "article:26-a",
+        "card_id": "d-lcf_26_to_lge_12_fx",
+        "family": "lcf_26_to_lge_12_fx",
+        "headline": "La Ley de Coordinación Fiscal remite a la fracción X del artículo 12 de la Ley General de Educación, que no existe",
+        "tag": "Fracción inexistente",
+        "kind": "missing",
+        "quote": "…de Información y Gestión Educativa a que se refiere el artículo 12, fracción X, de la Ley General de Educación;",
+        "verified_date": "2026-12-11",
+        "target_law_id": "lge",
+        "target_unit_id": "article:12",
+        "cited_key": "12",
+        "cited_fraccion": "X",
+        "fault_kind": "missing_fracciones"
+      }
+    ],
     "ley-de-vias-generales-de-comunicacion": [
       {
         "unit_id": "article:29",
@@ -8827,6 +9477,83 @@
         "cited_key": "77",
         "cited_fraccion": "V",
         "fault_kind": "missing_fracciones"
+      }
+    ],
+    "ley-federal-de-derechos": [
+      {
+        "unit_id": "article:191-f",
+        "card_id": "d-lfd_191_f_derogados+lfd_244_k_derogado+lfd_29_j_derogado+lfd_49_derogado",
+        "family": "lfd_191_f_derogados+lfd_244_k_derogado+lfd_29_j_derogado+lfd_49_derogado",
+        "headline": "La Ley Federal de Derechos remite a sus artículos 29-C, 50, 191-D, 191-E y 244-E-1, derogados",
+        "tag": "Artículos derogados",
+        "kind": "repealed",
+        "quote": "…gan por el cobro de los derechos a que se refieren los artículos 191-D y 191-E de esta Sección, percibirán la totalidad de los ingresos que se generen por…",
+        "verified_date": "2026-12-11",
+        "target_law_id": "ley-federal-de-derechos",
+        "target_unit_id": "article:191-d",
+        "cited_key": "191-d",
+        "cited_fraccion": null,
+        "fault_kind": "repealed_targets"
+      },
+      {
+        "unit_id": "article:191-f",
+        "card_id": "d-lfd_191_f_derogados+lfd_244_k_derogado+lfd_29_j_derogado+lfd_49_derogado",
+        "family": "lfd_191_f_derogados+lfd_244_k_derogado+lfd_29_j_derogado+lfd_49_derogado",
+        "headline": "La Ley Federal de Derechos remite a sus artículos 29-C, 50, 191-D, 191-E y 244-E-1, derogados",
+        "tag": "Artículos derogados",
+        "kind": "repealed",
+        "quote": "…gan por el cobro de los derechos a que se refieren los artículos 191-D y 191-E de esta Sección, percibirán la totalidad de los ingresos que se generen por…",
+        "verified_date": "2026-12-11",
+        "target_law_id": "ley-federal-de-derechos",
+        "target_unit_id": "article:191-e",
+        "cited_key": "191-e",
+        "cited_fraccion": null,
+        "fault_kind": "repealed_targets"
+      },
+      {
+        "unit_id": "article:244-k",
+        "card_id": "d-lfd_191_f_derogados+lfd_244_k_derogado+lfd_29_j_derogado+lfd_49_derogado",
+        "family": "lfd_191_f_derogados+lfd_244_k_derogado+lfd_29_j_derogado+lfd_49_derogado",
+        "headline": "La Ley Federal de Derechos remite a sus artículos 29-C, 50, 191-D, 191-E y 244-E-1, derogados",
+        "tag": "Artículos derogados",
+        "kind": "repealed",
+        "quote": "…gan por el cobro de los derechos a que se refieren los artículos 191-D y 191-E de esta Sección, percibirán la totalidad de los ingresos que se generen por…",
+        "verified_date": "2026-12-11",
+        "target_law_id": "ley-federal-de-derechos",
+        "target_unit_id": "article:244-e-1",
+        "cited_key": "244-e-1",
+        "cited_fraccion": null,
+        "fault_kind": "repealed_targets"
+      },
+      {
+        "unit_id": "article:29-j",
+        "card_id": "d-lfd_191_f_derogados+lfd_244_k_derogado+lfd_29_j_derogado+lfd_49_derogado",
+        "family": "lfd_191_f_derogados+lfd_244_k_derogado+lfd_29_j_derogado+lfd_49_derogado",
+        "headline": "La Ley Federal de Derechos remite a sus artículos 29-C, 50, 191-D, 191-E y 244-E-1, derogados",
+        "tag": "Artículos derogados",
+        "kind": "repealed",
+        "quote": "…gan por el cobro de los derechos a que se refieren los artículos 191-D y 191-E de esta Sección, percibirán la totalidad de los ingresos que se generen por…",
+        "verified_date": "2026-12-11",
+        "target_law_id": "ley-federal-de-derechos",
+        "target_unit_id": "article:29-c",
+        "cited_key": "29-c",
+        "cited_fraccion": null,
+        "fault_kind": "repealed_targets"
+      },
+      {
+        "unit_id": "article:49",
+        "card_id": "d-lfd_191_f_derogados+lfd_244_k_derogado+lfd_29_j_derogado+lfd_49_derogado",
+        "family": "lfd_191_f_derogados+lfd_244_k_derogado+lfd_29_j_derogado+lfd_49_derogado",
+        "headline": "La Ley Federal de Derechos remite a sus artículos 29-C, 50, 191-D, 191-E y 244-E-1, derogados",
+        "tag": "Artículos derogados",
+        "kind": "repealed",
+        "quote": "…gan por el cobro de los derechos a que se refieren los artículos 191-D y 191-E de esta Sección, percibirán la totalidad de los ingresos que se generen por…",
+        "verified_date": "2026-12-11",
+        "target_law_id": "ley-federal-de-derechos",
+        "target_unit_id": "article:50",
+        "cited_key": "50",
+        "cited_fraccion": null,
+        "fault_kind": "repealed_targets"
       }
     ],
     "ley-general-de-los-derechos-de-ninas-ninos-y-adolescentes": [
@@ -9152,6 +9879,23 @@
         "target_unit_id": "article:68",
         "cited_key": "68",
         "cited_fraccion": "VIII",
+        "fault_kind": "missing_fracciones"
+      }
+    ],
+    "nayarit-ley-de-condominio": [
+      {
+        "unit_id": "article:58",
+        "card_id": "d-nayarit_condominio_58_art9_fvi",
+        "family": "nayarit_condominio_58_art9_fvi",
+        "headline": "La Ley que Regula el Régimen de Propiedad en Condominio de Bienes Inmuebles para el Estado de Nayarit remite a la fracción VI de su artículo 9, que no existe",
+        "tag": "Fracción inexistente",
+        "kind": "missing",
+        "quote": "…inio, siempre que el valor nominal a que se refiere el artículo 9 fracción VI de esta ley, no exceda de la cantidad que para tal efecto fije la ley de…",
+        "verified_date": "2026-12-11",
+        "target_law_id": "nayarit-ley-de-condominio",
+        "target_unit_id": "article:9",
+        "cited_key": "9",
+        "cited_fraccion": "VI",
         "fault_kind": "missing_fracciones"
       }
     ],
@@ -10212,6 +10956,158 @@
         "fault_kind": "repealed_targets"
       }
     ],
+    "sinaloa-codigo-civil": [
+      {
+        "unit_id": "article:1004",
+        "card_id": "d-sinaloa_cc_2013_cf_derogados",
+        "family": "sinaloa_cc_2013_cf_derogados",
+        "headline": "El Código Civil para el Estado de Sinaloa remite a sus artículos 338, 429, 435, 521, 639, 671, 672, 673 y 1462, derogados en 2013",
+        "tag": "Artículos derogados",
+        "kind": "repealed",
+        "quote": "…erioradas por su negligencia, salvo lo dispuesto en el artículo 435.",
+        "verified_date": "2026-12-11",
+        "target_law_id": "sinaloa-codigo-civil",
+        "target_unit_id": "article:435",
+        "cited_key": "435",
+        "cited_fraccion": null,
+        "fault_kind": "repealed_targets"
+      },
+      {
+        "unit_id": "article:2118",
+        "card_id": "d-sinaloa_cc_2013_cf_derogados",
+        "family": "sinaloa_cc_2013_cf_derogados",
+        "headline": "El Código Civil para el Estado de Sinaloa remite a sus artículos 338, 429, 435, 521, 639, 671, 672, 673 y 1462, derogados en 2013",
+        "tag": "Artículos derogados",
+        "kind": "repealed",
+        "quote": "…erioradas por su negligencia, salvo lo dispuesto en el artículo 435.",
+        "verified_date": "2026-12-11",
+        "target_law_id": "sinaloa-codigo-civil",
+        "target_unit_id": "article:639",
+        "cited_key": "639",
+        "cited_fraccion": null,
+        "fault_kind": "repealed_targets"
+      },
+      {
+        "unit_id": "article:2160",
+        "card_id": "d-sinaloa_cc_2013_cf_derogados",
+        "family": "sinaloa_cc_2013_cf_derogados",
+        "headline": "El Código Civil para el Estado de Sinaloa remite a sus artículos 338, 429, 435, 521, 639, 671, 672, 673 y 1462, derogados en 2013",
+        "tag": "Artículos derogados",
+        "kind": "repealed",
+        "quote": "…erioradas por su negligencia, salvo lo dispuesto en el artículo 435.",
+        "verified_date": "2026-12-11",
+        "target_law_id": "sinaloa-codigo-civil",
+        "target_unit_id": "article:429",
+        "cited_key": "429",
+        "cited_fraccion": null,
+        "fault_kind": "repealed_targets"
+      },
+      {
+        "unit_id": "article:2239",
+        "card_id": "d-sinaloa_cc_2013_cf_derogados",
+        "family": "sinaloa_cc_2013_cf_derogados",
+        "headline": "El Código Civil para el Estado de Sinaloa remite a sus artículos 338, 429, 435, 521, 639, 671, 672, 673 y 1462, derogados en 2013",
+        "tag": "Artículos derogados",
+        "kind": "repealed",
+        "quote": "…erioradas por su negligencia, salvo lo dispuesto en el artículo 435.",
+        "verified_date": "2026-12-11",
+        "target_law_id": "sinaloa-codigo-civil",
+        "target_unit_id": "article:338",
+        "cited_key": "338",
+        "cited_fraccion": null,
+        "fault_kind": "repealed_targets"
+      },
+      {
+        "unit_id": "article:2241",
+        "card_id": "d-sinaloa_cc_2013_cf_derogados",
+        "family": "sinaloa_cc_2013_cf_derogados",
+        "headline": "El Código Civil para el Estado de Sinaloa remite a sus artículos 338, 429, 435, 521, 639, 671, 672, 673 y 1462, derogados en 2013",
+        "tag": "Artículos derogados",
+        "kind": "repealed",
+        "quote": "…erioradas por su negligencia, salvo lo dispuesto en el artículo 435.",
+        "verified_date": "2026-12-11",
+        "target_law_id": "sinaloa-codigo-civil",
+        "target_unit_id": "article:338",
+        "cited_key": "338",
+        "cited_fraccion": null,
+        "fault_kind": "repealed_targets"
+      },
+      {
+        "unit_id": "article:2477",
+        "card_id": "d-sinaloa_cc_2013_cf_derogados",
+        "family": "sinaloa_cc_2013_cf_derogados",
+        "headline": "El Código Civil para el Estado de Sinaloa remite a sus artículos 338, 429, 435, 521, 639, 671, 672, 673 y 1462, derogados en 2013",
+        "tag": "Artículos derogados",
+        "kind": "repealed",
+        "quote": "…erioradas por su negligencia, salvo lo dispuesto en el artículo 435.",
+        "verified_date": "2026-12-11",
+        "target_law_id": "sinaloa-codigo-civil",
+        "target_unit_id": "article:671",
+        "cited_key": "671",
+        "cited_fraccion": null,
+        "fault_kind": "repealed_targets"
+      },
+      {
+        "unit_id": "article:2477",
+        "card_id": "d-sinaloa_cc_2013_cf_derogados",
+        "family": "sinaloa_cc_2013_cf_derogados",
+        "headline": "El Código Civil para el Estado de Sinaloa remite a sus artículos 338, 429, 435, 521, 639, 671, 672, 673 y 1462, derogados en 2013",
+        "tag": "Artículos derogados",
+        "kind": "repealed",
+        "quote": "…erioradas por su negligencia, salvo lo dispuesto en el artículo 435.",
+        "verified_date": "2026-12-11",
+        "target_law_id": "sinaloa-codigo-civil",
+        "target_unit_id": "article:672",
+        "cited_key": "672",
+        "cited_fraccion": null,
+        "fault_kind": "repealed_targets"
+      },
+      {
+        "unit_id": "article:2477",
+        "card_id": "d-sinaloa_cc_2013_cf_derogados",
+        "family": "sinaloa_cc_2013_cf_derogados",
+        "headline": "El Código Civil para el Estado de Sinaloa remite a sus artículos 338, 429, 435, 521, 639, 671, 672, 673 y 1462, derogados en 2013",
+        "tag": "Artículos derogados",
+        "kind": "repealed",
+        "quote": "…erioradas por su negligencia, salvo lo dispuesto en el artículo 435.",
+        "verified_date": "2026-12-11",
+        "target_law_id": "sinaloa-codigo-civil",
+        "target_unit_id": "article:673",
+        "cited_key": "673",
+        "cited_fraccion": null,
+        "fault_kind": "repealed_targets"
+      },
+      {
+        "unit_id": "article:2816",
+        "card_id": "d-sinaloa_cc_2013_cf_derogados",
+        "family": "sinaloa_cc_2013_cf_derogados",
+        "headline": "El Código Civil para el Estado de Sinaloa remite a sus artículos 338, 429, 435, 521, 639, 671, 672, 673 y 1462, derogados en 2013",
+        "tag": "Artículos derogados",
+        "kind": "repealed",
+        "quote": "…erioradas por su negligencia, salvo lo dispuesto en el artículo 435.",
+        "verified_date": "2026-12-11",
+        "target_law_id": "sinaloa-codigo-civil",
+        "target_unit_id": "article:521",
+        "cited_key": "521",
+        "cited_fraccion": null,
+        "fault_kind": "repealed_targets"
+      },
+      {
+        "unit_id": "article:2882",
+        "card_id": "d-sinaloa_cc_2013_cf_derogados",
+        "family": "sinaloa_cc_2013_cf_derogados",
+        "headline": "El Código Civil para el Estado de Sinaloa remite a sus artículos 338, 429, 435, 521, 639, 671, 672, 673 y 1462, derogados en 2013",
+        "tag": "Artículos derogados",
+        "kind": "repealed",
+        "quote": "…erioradas por su negligencia, salvo lo dispuesto en el artículo 435.",
+        "verified_date": "2026-12-11",
+        "target_law_id": "sinaloa-codigo-civil",
+        "target_unit_id": "article:1462",
+        "cited_key": "1462",
+        "cited_fraccion": null,
+        "fault_kind": "repealed_targets"
+      }
+    ],
     "sinaloa-ley-de-hacienda-municipal": [
       {
         "unit_id": "article:19",
@@ -10711,6 +11607,83 @@
         "fault_kind": "repealed_targets"
       }
     ],
+    "sonora-codigo-de-familia": [
+      {
+        "unit_id": "article:105",
+        "card_id": "d-sonora_cf_105_cc_derogados",
+        "family": "sonora_cf_105_cc_derogados",
+        "headline": "El Código de Familia para el Estado de Sonora remite a los artículos 189, 190, 192, 194 y 195 del Código Civil para el Estado de Sonora, derogados en 2014",
+        "tag": "Artículos derogados",
+        "kind": "repealed",
+        "quote": "Que se haya celebrado en contravención a lo dispuesto en los artículos 189, 190, 192, 194 y 195 del Código Civil para el Estado de Sonora.",
+        "verified_date": "2026-12-11",
+        "target_law_id": "sonora-codigo-civil",
+        "target_unit_id": "article:189",
+        "cited_key": "189",
+        "cited_fraccion": null,
+        "fault_kind": "repealed_targets"
+      },
+      {
+        "unit_id": "article:105",
+        "card_id": "d-sonora_cf_105_cc_derogados",
+        "family": "sonora_cf_105_cc_derogados",
+        "headline": "El Código de Familia para el Estado de Sonora remite a los artículos 189, 190, 192, 194 y 195 del Código Civil para el Estado de Sonora, derogados en 2014",
+        "tag": "Artículos derogados",
+        "kind": "repealed",
+        "quote": "Que se haya celebrado en contravención a lo dispuesto en los artículos 189, 190, 192, 194 y 195 del Código Civil para el Estado de Sonora.",
+        "verified_date": "2026-12-11",
+        "target_law_id": "sonora-codigo-civil",
+        "target_unit_id": "article:190",
+        "cited_key": "190",
+        "cited_fraccion": null,
+        "fault_kind": "repealed_targets"
+      },
+      {
+        "unit_id": "article:105",
+        "card_id": "d-sonora_cf_105_cc_derogados",
+        "family": "sonora_cf_105_cc_derogados",
+        "headline": "El Código de Familia para el Estado de Sonora remite a los artículos 189, 190, 192, 194 y 195 del Código Civil para el Estado de Sonora, derogados en 2014",
+        "tag": "Artículos derogados",
+        "kind": "repealed",
+        "quote": "Que se haya celebrado en contravención a lo dispuesto en los artículos 189, 190, 192, 194 y 195 del Código Civil para el Estado de Sonora.",
+        "verified_date": "2026-12-11",
+        "target_law_id": "sonora-codigo-civil",
+        "target_unit_id": "article:192",
+        "cited_key": "192",
+        "cited_fraccion": null,
+        "fault_kind": "repealed_targets"
+      },
+      {
+        "unit_id": "article:105",
+        "card_id": "d-sonora_cf_105_cc_derogados",
+        "family": "sonora_cf_105_cc_derogados",
+        "headline": "El Código de Familia para el Estado de Sonora remite a los artículos 189, 190, 192, 194 y 195 del Código Civil para el Estado de Sonora, derogados en 2014",
+        "tag": "Artículos derogados",
+        "kind": "repealed",
+        "quote": "Que se haya celebrado en contravención a lo dispuesto en los artículos 189, 190, 192, 194 y 195 del Código Civil para el Estado de Sonora.",
+        "verified_date": "2026-12-11",
+        "target_law_id": "sonora-codigo-civil",
+        "target_unit_id": "article:194",
+        "cited_key": "194",
+        "cited_fraccion": null,
+        "fault_kind": "repealed_targets"
+      },
+      {
+        "unit_id": "article:105",
+        "card_id": "d-sonora_cf_105_cc_derogados",
+        "family": "sonora_cf_105_cc_derogados",
+        "headline": "El Código de Familia para el Estado de Sonora remite a los artículos 189, 190, 192, 194 y 195 del Código Civil para el Estado de Sonora, derogados en 2014",
+        "tag": "Artículos derogados",
+        "kind": "repealed",
+        "quote": "Que se haya celebrado en contravención a lo dispuesto en los artículos 189, 190, 192, 194 y 195 del Código Civil para el Estado de Sonora.",
+        "verified_date": "2026-12-11",
+        "target_law_id": "sonora-codigo-civil",
+        "target_unit_id": "article:195",
+        "cited_key": "195",
+        "cited_fraccion": null,
+        "fault_kind": "repealed_targets"
+      }
+    ],
     "sonora-codigo-de-procedimientos-civiles": [
       {
         "unit_id": "article:106",
@@ -10803,6 +11776,68 @@
         "cited_key": "194",
         "cited_fraccion": "III",
         "fault_kind": "missing_fracciones"
+      }
+    ],
+    "sonora-codigo-penal": [
+      {
+        "unit_id": "article:152",
+        "card_id": "d-sonora_cp_296_derogado+sonora_cp_57_derogado",
+        "family": "sonora_cp_296_derogado+sonora_cp_57_derogado",
+        "headline": "El Código Penal para el Estado de Sonora remite a sus artículos 57 y 296, derogados",
+        "tag": "Artículos derogados",
+        "kind": "repealed",
+        "quote": "…datos, para la perpetración del delito previsto en el artículo 296, la sanción será de dos a nueve años de prisión, independientemente de las…",
+        "verified_date": "2026-12-11",
+        "target_law_id": "sonora-codigo-penal",
+        "target_unit_id": "article:296",
+        "cited_key": "296",
+        "cited_fraccion": null,
+        "fault_kind": "repealed_targets"
+      },
+      {
+        "unit_id": "article:25",
+        "card_id": "d-sonora_cp_296_derogado+sonora_cp_57_derogado",
+        "family": "sonora_cp_296_derogado+sonora_cp_57_derogado",
+        "headline": "El Código Penal para el Estado de Sonora remite a sus artículos 57 y 296, derogados",
+        "tag": "Artículos derogados",
+        "kind": "repealed",
+        "quote": "…datos, para la perpetración del delito previsto en el artículo 296, la sanción será de dos a nueve años de prisión, independientemente de las…",
+        "verified_date": "2026-12-11",
+        "target_law_id": "sonora-codigo-penal",
+        "target_unit_id": "article:57",
+        "cited_key": "57",
+        "cited_fraccion": null,
+        "fault_kind": "repealed_targets"
+      },
+      {
+        "unit_id": "article:301-e",
+        "card_id": "d-sonora_cp_296_derogado+sonora_cp_57_derogado",
+        "family": "sonora_cp_296_derogado+sonora_cp_57_derogado",
+        "headline": "El Código Penal para el Estado de Sonora remite a sus artículos 57 y 296, derogados",
+        "tag": "Artículos derogados",
+        "kind": "repealed",
+        "quote": "…datos, para la perpetración del delito previsto en el artículo 296, la sanción será de dos a nueve años de prisión, independientemente de las…",
+        "verified_date": "2026-12-11",
+        "target_law_id": "sonora-codigo-penal",
+        "target_unit_id": "article:296",
+        "cited_key": "296",
+        "cited_fraccion": null,
+        "fault_kind": "repealed_targets"
+      },
+      {
+        "unit_id": "article:69",
+        "card_id": "d-sonora_cp_296_derogado+sonora_cp_57_derogado",
+        "family": "sonora_cp_296_derogado+sonora_cp_57_derogado",
+        "headline": "El Código Penal para el Estado de Sonora remite a sus artículos 57 y 296, derogados",
+        "tag": "Artículos derogados",
+        "kind": "repealed",
+        "quote": "…datos, para la perpetración del delito previsto en el artículo 296, la sanción será de dos a nueve años de prisión, independientemente de las…",
+        "verified_date": "2026-12-11",
+        "target_law_id": "sonora-codigo-penal",
+        "target_unit_id": "article:57",
+        "cited_key": "57",
+        "cited_fraccion": null,
+        "fault_kind": "repealed_targets"
       }
     ],
     "sonora-constitucion": [
@@ -10991,7 +12026,7 @@
         "tag": "Fracciones derogadas",
         "kind": "repealed",
         "quote": "La acción de nulidad que nace de la fracción IX del artículo 417",
-        "verified_date": "2026-12-09",
+        "verified_date": "2026-12-11",
         "target_law_id": "tamaulipas-codigo-civil",
         "target_unit_id": "article:138",
         "cited_key": "138",
@@ -12239,10 +13274,10 @@
       ]
     },
     "duplicate_keys": {
-      "verified_date": "2026-12-10",
-      "total": 47,
-      "confirmed": 36,
-      "laws": 18,
+      "verified_date": "2026-12-11",
+      "total": 50,
+      "confirmed": 39,
+      "laws": 20,
       "artifacts": 11,
       "confirmed_entries": [
         {
@@ -12254,20 +13289,20 @@
           "note_es": "Duplicado real en el texto consolidado/SCJN (Título Sexto, Cap. III): el art. 347 Quinquies (adicionado P.O. 23-sep-2024) y el art. 347 Quinquies (SIC) (adicionado P.O. 16-jun-2025) son dos artículos vigentes distintos que llevan el mismo número."
         },
         {
+          "law_id": "aguascalientes-constitucion",
+          "article_key": "59-a",
+          "first_unit_id": "article:59-a",
+          "second_unit_id": "article:59-a#2",
+          "confidence": "high",
+          "note_es": "Duplicación real en el Periódico Oficial: el Congreso de Aguascalientes adicionó un Artículo 59 A (P.O. 21 de julio de 2025, fiscalías de violencia de género) y cinco meses después adicionó otro Artículo 59 A (sic) (P.O. 4 de diciembre de 2025, Fiscalía General del Estado)."
+        },
+        {
           "law_id": "baja-california-codigo-civil",
           "article_key": "1975",
           "first_unit_id": "article:1975",
           "second_unit_id": "article:1975#2",
           "confidence": "medium",
           "note_es": "Duplicado literal en el texto consolidado/SCJN entre art. 1974 y art. 1976: SCJN registra dos entradas consecutivas (orden 2182 'ARTÍCULO 1975' y orden 2183 'ARTÍCULO 1975 (SIC)') con texto idéntico."
-        },
-        {
-          "law_id": "chiapas-codigo-civil",
-          "article_key": "157",
-          "first_unit_id": "article:157",
-          "second_unit_id": "article:157#2",
-          "confidence": "high",
-          "note_es": "Numeración duplicada en texto consolidado/SCJN: la primera ocurrencia es el art. 157 (entre 156 y 158, derogado P.O. 06-abr-2016) y la segunda es 'ART. 157 (SIC)' en el lugar del art. 257 (entre 256 BIS y 258, Cap. IX). No es sustitución del 157 sino errata tipográfica original conservada."
         },
         {
           "law_id": "chiapas-codigo-civil",
@@ -12284,6 +13319,14 @@
           "second_unit_id": "article:1403#2",
           "confidence": "high",
           "note_es": "Errata de numeración en texto oficial/SCJN: el art. 1403 aparece en su sitio (entre 1402 y 1404) y una segunda disposición entre 1492 y 1494 lleva literalmente 'ART. 1403 (SIC)' (en lugar de 1493)."
+        },
+        {
+          "law_id": "chiapas-codigo-civil",
+          "article_key": "157",
+          "first_unit_id": "article:157",
+          "second_unit_id": "article:157#2",
+          "confidence": "high",
+          "note_es": "Numeración duplicada en texto consolidado/SCJN: la primera ocurrencia es el art. 157 (entre 156 y 158, derogado P.O. 06-abr-2016) y la segunda es 'ART. 157 (SIC)' en el lugar del art. 257 (entre 256 BIS y 258, Cap. IX). No es sustitución del 157 sino errata tipográfica original conservada."
         },
         {
           "law_id": "chiapas-codigo-civil",
@@ -12335,6 +13378,14 @@
         },
         {
           "law_id": "durango-codigo-civil",
+          "article_key": "1293",
+          "first_unit_id": "article:1293",
+          "second_unit_id": "article:1293#2",
+          "confidence": "high",
+          "note_es": "Errata de numeración en texto oficial/SCJN: el art. 1293 está entre 1292 y 1294 (orden 1465) y el artículo situado entre 1322 y 1324 lleva literalmente 'ART. 1293 (SIC)' (orden 1495, en lugar de 1323)."
+        },
+        {
+          "law_id": "durango-codigo-civil",
           "article_key": "312",
           "first_unit_id": "article:312",
           "second_unit_id": "article:312#2",
@@ -12356,14 +13407,6 @@
           "second_unit_id": "article:666#2",
           "confidence": "high",
           "note_es": "Errata de numeración en texto oficial/SCJN: entre 663 y 665 aparece 'ART. 666 (SIC)' (orden 779, en lugar de 664) y luego el art. 666 ordinario entre 665 y 667 (orden 781)."
-        },
-        {
-          "law_id": "durango-codigo-civil",
-          "article_key": "1293",
-          "first_unit_id": "article:1293",
-          "second_unit_id": "article:1293#2",
-          "confidence": "high",
-          "note_es": "Errata de numeración en texto oficial/SCJN: el art. 1293 está entre 1292 y 1294 (orden 1465) y el artículo situado entre 1322 y 1324 lleva literalmente 'ART. 1293 (SIC)' (orden 1495, en lugar de 1323)."
         },
         {
           "law_id": "durango-codigo-de-procedimientos-civiles",
@@ -12415,19 +13458,19 @@
         },
         {
           "law_id": "oaxaca-codigo-civil",
-          "article_key": "2517",
-          "first_unit_id": "article:2517",
-          "second_unit_id": "article:2517#2",
-          "confidence": "high",
-          "note_es": "Errata de numeración en texto oficial/SCJN: el art. 2517 está entre 2516 y 2518 (orden 2810) y en el lugar del 2617 (referencia SCJN 'ARTÍCULO 2617', entre 2616 y 2618) el texto oficial imprime literalmente 'Artículo 2517 (sic)'."
-        },
-        {
-          "law_id": "oaxaca-codigo-civil",
           "article_key": "2269",
           "first_unit_id": "article:2269",
           "second_unit_id": "article:2269#2",
           "confidence": "high",
           "note_es": "Errata de numeración en texto oficial/SCJN: el art. 2269 está entre 2268 y 2270 (orden 2537) y en el lugar del 2669 (referencia SCJN 'ARTÍCULO 2669', entre 2668 y 2670) el texto oficial imprime literalmente 'Artículo 2269 (sic)'."
+        },
+        {
+          "law_id": "oaxaca-codigo-civil",
+          "article_key": "2517",
+          "first_unit_id": "article:2517",
+          "second_unit_id": "article:2517#2",
+          "confidence": "high",
+          "note_es": "Errata de numeración en texto oficial/SCJN: el art. 2517 está entre 2516 y 2518 (orden 2810) y en el lugar del 2617 (referencia SCJN 'ARTÍCULO 2617', entre 2616 y 2618) el texto oficial imprime literalmente 'Artículo 2517 (sic)'."
         },
         {
           "law_id": "puebla-codigo-civil",
@@ -12436,6 +13479,14 @@
           "second_unit_id": "article:3205#2",
           "confidence": "high",
           "note_es": "Errata de numeración en texto oficial/SCJN: entre 3104 y 3106 figura literalmente 'Artículo 3205 (sic)' (orden 3421, en lugar de 3105), duplicando el número del art. 3205 de la Sección Séptima (orden 3534)."
+        },
+        {
+          "law_id": "quintana-roo-codigo-civil",
+          "article_key": "2558",
+          "first_unit_id": "article:2558",
+          "second_unit_id": "article:2558#2",
+          "confidence": "high",
+          "note_es": "Duplicación impresa en el texto oficial: el artículo correspondiente al 2258 (beneficio de competencia) aparece encabezado literalmente como 'Artículo 2558.-', colisionando con el verdadero Artículo 2558 (objeto de la compraventa)."
         },
         {
           "law_id": "quintana-roo-codigo-fiscal",
@@ -12455,22 +13506,6 @@
         },
         {
           "law_id": "san-luis-potosi-codigo-civil",
-          "article_key": "847",
-          "first_unit_id": "article:847",
-          "second_unit_id": "article:847#2",
-          "confidence": "high",
-          "note_es": "Errata de numeración en texto oficial/SCJN: entre 844 y 846 figura literalmente 'ART. 847 (SIC)' (orden 990, en lugar de 845), duplicando el número del art. 847 (orden 992, entre 846 y 848)."
-        },
-        {
-          "law_id": "san-luis-potosi-codigo-civil",
-          "article_key": "958",
-          "first_unit_id": "article:958",
-          "second_unit_id": "article:958#2",
-          "confidence": "high",
-          "note_es": "Errata de numeración en texto oficial/SCJN: entre 955 y 957 figura literalmente 'ART. 958 (SIC)' (orden 1108, en lugar de 956), duplicando el número del art. 958 (orden 1110, entre 957 y 959)."
-        },
-        {
-          "law_id": "san-luis-potosi-codigo-civil",
           "article_key": "1439",
           "first_unit_id": "article:1439",
           "second_unit_id": "article:1439#2",
@@ -12486,20 +13521,28 @@
           "note_es": "Errata de numeración en texto oficial/SCJN: entre 1687 y 1689 aparece primero 'ART. 1689 (SIC)' (orden 1918, en lugar de 1688) seguido del art. 1689 ordinario (orden 1919)."
         },
         {
+          "law_id": "san-luis-potosi-codigo-civil",
+          "article_key": "847",
+          "first_unit_id": "article:847",
+          "second_unit_id": "article:847#2",
+          "confidence": "high",
+          "note_es": "Errata de numeración en texto oficial/SCJN: entre 844 y 846 figura literalmente 'ART. 847 (SIC)' (orden 990, en lugar de 845), duplicando el número del art. 847 (orden 992, entre 846 y 848)."
+        },
+        {
+          "law_id": "san-luis-potosi-codigo-civil",
+          "article_key": "958",
+          "first_unit_id": "article:958",
+          "second_unit_id": "article:958#2",
+          "confidence": "high",
+          "note_es": "Errata de numeración en texto oficial/SCJN: entre 955 y 957 figura literalmente 'ART. 958 (SIC)' (orden 1108, en lugar de 956), duplicando el número del art. 958 (orden 1110, entre 957 y 959)."
+        },
+        {
           "law_id": "sinaloa-codigo-civil",
           "article_key": "138",
           "first_unit_id": "article:138",
           "second_unit_id": "article:138#2",
           "confidence": "high",
-          "note_es": "Errata de numeración en texto oficial/SCJN: el art. 138 está entre 137 y 139 (orden 156) y en el lugar del 238 (referencia SCJN 'ARTÍCULO 238', entre 237 y 239) el texto oficial imprime literalmente 'Artículo 138 (sic)'."
-        },
-        {
-          "law_id": "sinaloa-codigo-civil",
-          "article_key": "774",
-          "first_unit_id": "article:774",
-          "second_unit_id": "article:774#2",
-          "confidence": "high",
-          "note_es": "Errata de numeración en texto oficial/SCJN: en el lugar del art. 574 (referencia SCJN 'ARTÍCULO 574', entre 573 y 575) el texto oficial imprime literalmente 'Artículo 774 (sic)', colisionando con el art. 774 (orden 852)."
+          "note_es": "Errata de numeración en texto oficial/SCJN (ed. 2022-03-11): ambos bloques con clave '138' conservan la duplicación de encabezado y aparecen derogados por el Código Familiar de Sinaloa (P.O. 6 de febrero de 2013)."
         },
         {
           "law_id": "sinaloa-codigo-civil",
@@ -12507,7 +13550,7 @@
           "first_unit_id": "article:1578",
           "second_unit_id": "article:1578#2",
           "confidence": "high",
-          "note_es": "Errata de numeración en texto oficial/SCJN: en el lugar del art. 1558 (referencia SCJN 'ARTÍCULO 1558', entre 1557 y 1559) el texto oficial imprime literalmente 'Artículo 1578(sic)', colisionando con el art. 1578 de Cap. IV (orden 1724)."
+          "note_es": "Errata de numeración en texto oficial/SCJN (ed. 2022-03-11): ambos bloques con clave '1578' conservan la duplicación de encabezado y aparecen derogados por el Código Familiar de Sinaloa (P.O. 6 de febrero de 2013)."
         },
         {
           "law_id": "sinaloa-codigo-civil",
@@ -12515,7 +13558,7 @@
           "first_unit_id": "article:1579",
           "second_unit_id": "article:1579#2",
           "confidence": "high",
-          "note_es": "Errata de numeración en texto oficial/SCJN: en el lugar del art. 1559 (referencia SCJN 'ARTÍCULO 1559', entre 1558 y 1560) el texto oficial imprime literalmente 'Artículo 1579(sic)', colisionando con el art. 1579 de Cap. IV (orden 1725)."
+          "note_es": "Errata de numeración en texto oficial/SCJN (ed. 2022-03-11): ambos bloques con clave '1579' conservan la duplicación de encabezado y aparecen derogados por el Código Familiar de Sinaloa (P.O. 6 de febrero de 2013)."
         },
         {
           "law_id": "sinaloa-codigo-civil",
@@ -12524,6 +13567,22 @@
           "second_unit_id": "article:2639#2",
           "confidence": "high",
           "note_es": "Errata de numeración en texto oficial/SCJN: en el lugar del art. 2539 (referencia SCJN 'ARTÍCULO 2539', entre 2538 y 2540) el texto oficial imprime literalmente 'Artículo 2639 (sic)', colisionando con el art. 2639 de Cap. VII (orden 2893)."
+        },
+        {
+          "law_id": "sinaloa-codigo-civil",
+          "article_key": "460",
+          "first_unit_id": "article:460",
+          "second_unit_id": "article:460#2",
+          "confidence": "high",
+          "note_es": "Errata impresa en el texto oficial/SCJN (ed. 2022-03-11): en el lugar del art. 461 (referencia SCJN 'ARTÍCULO 461', entre 460 y 462) el cuerpo dice literalmente 'Artículo 460.-', ambos derogados por el Código Familiar de Sinaloa (P.O. 6 de febrero de 2013)."
+        },
+        {
+          "law_id": "sinaloa-codigo-civil",
+          "article_key": "774",
+          "first_unit_id": "article:774",
+          "second_unit_id": "article:774#2",
+          "confidence": "high",
+          "note_es": "Errata de numeración en texto oficial/SCJN (ed. 2022-03-11): en el lugar del art. 574 aparece 'Artículo 774 (sic).-' (derogado por el Código Familiar de 2013), colisionando con el art. 774 vigente sobre adquisición de inmuebles por extranjeros."
         },
         {
           "law_id": "sonora-codigo-civil",
@@ -12536,18 +13595,18 @@
       ]
     },
     "level0_dof": {
-      "audit_date": "2026-12-10",
-      "base_commit": "94600072479d9f0d21af69424f789f601e0305a3",
-      "laws_scanned": 758,
-      "sic_articles": 4999,
-      "sic_laws": 516,
-      "sic_pct": "68.1",
-      "nde_articles": 6430,
-      "nde_laws": 176,
-      "recent_editions": 410,
-      "old_editions": 194,
-      "oldest_iso": "1927-03-26",
-      "oldest_date_es": "26 de marzo de 1927",
+      "audit_date": "2026-12-11",
+      "base_commit": "0740098c9684809fecf199f57acdddb00d219231",
+      "laws_scanned": 824,
+      "sic_articles": 5363,
+      "sic_laws": 573,
+      "sic_pct": "69.5",
+      "nde_articles": 7660,
+      "nde_laws": 186,
+      "recent_editions": 441,
+      "old_editions": 211,
+      "oldest_iso": "1927-05-30",
+      "oldest_date_es": "30 de mayo de 1927",
       "oldest_title": "Ley de Reclamaciones por Daños Provenientes de la Revolución",
       "cards": [
         {
@@ -12575,12 +13634,12 @@
           "lesson": "El texto consolidado puede adelantarse a la vigencia real igual que puede atrasarse."
         },
         {
-          "tag": "Punto intruso y edición histórica",
+          "tag": "Punto intruso y edición corregida",
           "place": "Campeche y Sinaloa",
-          "headline": "Un punto de más ocultó un artículo vigente, y una captura de 1975 obligó a descartar un falso defecto",
-          "body": "En el Código Penal de Campeche, el encabezado «Artículo. 219 Quáter.-» rompió la división automática del texto: el artículo parecía no existir hasta cotejarlo con el Periódico Oficial del 10 de junio de 2019. En Sinaloa, la captura del Código Civil es de 1975, anterior al Código Familiar de 2013: lo registramos como hueco del corpus, no como error de la ley.",
-          "where": "Código Penal de Campeche, artículo 219 Quáter; Código Civil de Sinaloa, artículo 625",
-          "lesson": "Antes de reportar un defecto hay que descartar que venga de la captura."
+          "headline": "Un punto de más ocultó un artículo vigente, y corregir una captura de 1975 destapó 10 citas rotas",
+          "body": "En el Código Penal de Campeche, el encabezado «Artículo. 219 Quáter.-» rompió la división automática del texto: el artículo parecía no existir hasta cotejarlo con el Periódico Oficial del 10 de junio de 2019. En Sinaloa, la captura inicial del Código Civil era de 1975 por un ordenamiento de reformas en la SCJN; al actualizarla a la edición 2022, el art. 625 resultó derogado por el Código Familiar de 2013.",
+          "where": "Código Penal de Campeche, artículo 219 Quáter; Código Civil de Sinaloa (ed. 2022-03-11)",
+          "lesson": "Antes de reportar un defecto hay que verificar tanto el formato como la fecha real de la captura."
         }
       ]
     },

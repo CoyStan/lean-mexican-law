@@ -141,9 +141,9 @@ def build_defect_cards_and_index(by_law_uid, by_law_key):
             "refs": refs,
         })
 
-    assert len(defect_cards) == len(core.cards) == 92
-    assert sum(c["count"] for c in defect_cards) == core.confirmed_total == 224
-    assert sum(len(c["refs"]) for c in defect_cards) == 224
+    assert len(defect_cards) == len(core.cards) == 101
+    assert sum(c["count"] for c in defect_cards) == core.confirmed_total == 255
+    assert sum(len(c["refs"]) for c in defect_cards) == 255
 
     by_law_sorted = {
         law_id: sorted(
@@ -152,7 +152,7 @@ def build_defect_cards_and_index(by_law_uid, by_law_key):
         )
         for law_id, entries in sorted(by_law.items())
     }
-    assert sum(len(v) for v in by_law_sorted.values()) == 224
+    assert sum(len(v) for v in by_law_sorted.values()) == 255
     assert set(by_law_sorted) <= set(core.laws)
     return defect_cards, by_law_sorted
 

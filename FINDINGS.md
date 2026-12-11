@@ -1,7 +1,7 @@
 # Findings Summary (`lean-mexican-law`)
 
 > **Interactive platform & live law reader:** [https://radar-normativo.com.mx](https://radar-normativo.com.mx/)
-> **Audit cutoff:** `2026-12-10` · **Lean toolchain:** `v4.36.0` · **Pinned corpus commit:** `94600072479d`
+> **Audit cutoff:** `2026-12-11` · **Lean toolchain:** `v4.36.0` · **Pinned corpus commit:** `0740098c9684`
 
 Generated deterministically from [site/site-data.json](site/site-data.json) by `tools/build_pages_redirect.py`.
 
@@ -9,17 +9,17 @@ Generated deterministically from [site/site-data.json](site/site-data.json) by `
 
 | Metric | Count |
 | --- | ---: |
-| Statutes compiled in Lean 4 (`federal` + `estatal`) | **758** (462 + 296) |
-| Articles (`units_with_hierarchy`) | **247,266** (246,026) |
-| Transitorios | **37,389** |
-| Kernel-verified citations (`intra` + `cross`) | **64,410** (49,518 + 14,892) |
-| Fraction references checked | **12,032** |
-| Confirmed live defects (`families` / `cards`) | **224** (101 / 92) |
+| Statutes compiled in Lean 4 (`federal` + `estatal`) | **824** (475 + 349) |
+| Articles (`units_with_hierarchy`) | **261,217** (259,816) |
+| Transitorios | **42,912** |
+| Kernel-verified citations (`intra` + `cross`) | **67,591** (52,017 + 15,574) |
+| Fraction references checked | **12,721** |
+| Confirmed live defects (`families` / `cards`) | **255** (114 / 101) |
 | Active articles citing 16 abrogated federal laws | **520** across **186** laws |
-| Confirmed gazette duplicate article keys | **36** across **18** state laws |
+| Confirmed gazette duplicate article keys | **39** across **20** state laws |
 | Active *salario mínimo* articles classified | **938** across **260** laws |
 | Verified legislative proposals (`hygiene` + `alternatives`) | **25** (15 + 10) |
-| Total Lean modules (`hand-written` + `per-law`) | **777** (19 + 758) |
+| Total Lean modules (`hand-written` + `per-law`) | **843** (19 + 824) |
 | Axiom-audited theorems (`Audit.lean`) | **77** (standard axioms only) |
 
 ## Key Machine-Checked Monetary & Structural Figures

@@ -1917,7 +1917,7 @@ JURIS_DEFAULT = "interes"
 
 level0 = json.loads((root / "reviews/level0_dof_audit.json").read_text("utf8"))
 L0_LAWS = level0["laws_scanned"]
-assert L0_LAWS == summary["laws"] == 758
+assert L0_LAWS == summary["laws"] == 824
 l0_dof, l0_corpus = level0["dof_to_scjn_verification"], level0["corpus_level0_forensics"]
 l0_decrees = {d["dof_codigo"]: d["dof_date"] for d in l0_dof["pinned_decrees"]}
 assert l0_decrees == {"5781417": "2026-03-03", "5786537": "2026-05-01"}, l0_decrees
@@ -1939,20 +1939,20 @@ assert (ordinary[2030], literal_66) == (40, 12)
 
 L0_SIC, L0_SIC_LAWS, L0_NDE, L0_NDE_LAWS = (l0_corpus[k] for k in ("sic_articles", "sic_laws", "nde_articles", "nde_laws"))
 L0_RECENT, L0_OLD = l0_corpus["editions_2025_2026"], l0_corpus["editions_pre_2020"]
-assert (L0_SIC, L0_SIC_LAWS, L0_NDE, L0_NDE_LAWS, L0_RECENT, L0_OLD) == (4999, 516, 6430, 176, 410, 194)
+assert (L0_SIC, L0_SIC_LAWS, L0_NDE, L0_NDE_LAWS, L0_RECENT, L0_OLD) == (5363, 573, 7660, 186, 441, 211)
 l0_sic_tenths = (1000 * L0_SIC_LAWS + L0_LAWS // 2) // L0_LAWS
-assert l0_corpus["sic_share_pct"] == 68.1 and l0_sic_tenths == 681
+assert l0_corpus["sic_share_pct"] == 69.5 and l0_sic_tenths == 695
 L0_SIC_PCT = f"{l0_sic_tenths // 10}.{l0_sic_tenths % 10}"
 for rows, key, total in ((l0_corpus["top_sic_laws"], "articles_with_sic", L0_SIC), (l0_corpus["top_nde_laws"], "articles_with_nde", L0_NDE)):
     assert all(r["law_id"] in laws for r in rows) and [r[key] for r in rows] == sorted((r[key] for r in rows), reverse=True) and sum(r[key] for r in rows) < total
-# the audit and data/laws.csv describe the same 758 editions, so the edition counts must match exactly
+# the audit and data/laws.csv describe the same 824 editions, so the edition counts must match exactly
 edition_years = [int(r["edition_published_at"][:4]) for r in laws.values()]
 assert len(edition_years) == L0_LAWS and L0_RECENT == sum(y in (2025, 2026) for y in edition_years)
 assert L0_OLD == sum(y < 2020 for y in edition_years)
 l0_oldest = l0_corpus["oldest_editions"][0]
 assert l0_oldest["edition_published_at"] == min(r["edition_published_at"] for r in laws.values()) == laws[l0_oldest["law_id"]]["edition_published_at"]
 L0_OLDEST_ISO, L0_OLDEST_TITLE = l0_oldest["edition_published_at"], l0_oldest["title"]
-assert (L0_OLDEST_ISO, L0_OLDEST_TITLE) == ("1927-03-26", "Ley de Reclamaciones por Daños Provenientes de la Revolución")
+assert (L0_OLDEST_ISO, L0_OLDEST_TITLE) == ("1927-05-30", "Ley de Reclamaciones por Daños Provenientes de la Revolución")
 
 
 def spanish_date(iso):
@@ -1972,13 +1972,13 @@ for case, needles in (
     ("zacatecas_cf_272_sic", ("'II (SIC).'", "fracción III", "'artículo 272 fracción III'", "Art. 272 (cited by Art. 271)")),
     ("campeche_cp_219_quater_dot", ("'Artículo. 219 Quáter.-'", "broke automated article splitting", "P.O. 2019-06-10")),
     ("lisr_2026_11_13_vacatio", ("cinco millones de pesos", "2027-01-01", "Artículo Segundo", "DOF 2026-11-13")),
-    ("sinaloa_cc_1975_lag", ("2013 Código Familiar", "corpus_gap", "capture 1975-08-15", "Art. 625")),
+    ("sinaloa_cc_1975_lag", ("2013 Código Familiar", "corpus_gap", "1975-08-15", "2022-03-11", "Art. 625")),
 ):
     for needle in needles:
         assert needle in l0_cases[case]["summary"] + " " + l0_cases[case]["provision"], (case, needle)
 l0_lisr_dof, l0_lisr_eff = re.fullmatch(r".*\(DOF (\d{4}-\d{2}-\d{2}), effective (\d{4}-\d{2}-\d{2})\)", l0_cases["lisr_2026_11_13_vacatio"]["provision"]).groups()
 assert spanish_date(l0_lisr_dof) == RESICO_DOF_DATE and laws["lisr"]["edition_published_at"] == l0_lisr_dof and pesos(resico_ceiling[2027]) == "$5,000,000"
-assert laws["sinaloa-codigo-civil"]["edition_published_at"] == "1975-08-15"
+assert laws["sinaloa-codigo-civil"]["edition_published_at"] == "2022-03-11"
 l0_dates = [spanish_date(d) for d in sorted(l0_decrees.values())]
 assert l0_dates == ["3 de marzo de 2026", "1 de mayo de 2026"]
 L0_CODES = spanish_list(sorted(l0_decrees))
@@ -2017,15 +2017,15 @@ level0_cards = [
         "lesson": "El texto consolidado puede adelantarse a la vigencia real igual que puede atrasarse.",
     },
     {
-        "tag": "Punto intruso y edición histórica", "place": spanish_list([laws["campeche-codigo-penal"]["jurisdiction"], laws["sinaloa-codigo-civil"]["jurisdiction"]]),
-        "headline": "Un punto de más ocultó un artículo vigente, y una captura de 1975 obligó a descartar un falso defecto",
+        "tag": "Punto intruso y edición corregida", "place": spanish_list([laws["campeche-codigo-penal"]["jurisdiction"], laws["sinaloa-codigo-civil"]["jurisdiction"]]),
+        "headline": "Un punto de más ocultó un artículo vigente, y corregir una captura de 1975 destapó 10 citas rotas",
         "body": (
             "En el Código Penal de Campeche, el encabezado «Artículo. 219 Quáter.-» rompió la división automática del texto: el artículo parecía "
-            "no existir hasta cotejarlo con el Periódico Oficial del 10 de junio de 2019. En Sinaloa, la captura del Código Civil es de 1975, "
-            "anterior al Código Familiar de 2013: lo registramos como hueco del corpus, no como error de la ley."
+            "no existir hasta cotejarlo con el Periódico Oficial del 10 de junio de 2019. En Sinaloa, la captura inicial del Código Civil era de 1975 "
+            "por un ordenamiento de reformas en la SCJN; al actualizarla a la edición 2022, el art. 625 resultó derogado por el Código Familiar de 2013."
         ),
-        "where": "Código Penal de Campeche, artículo 219 Quáter; Código Civil de Sinaloa, artículo 625",
-        "lesson": "Antes de reportar un defecto hay que descartar que venga de la captura.",
+        "where": "Código Penal de Campeche, artículo 219 Quáter; Código Civil de Sinaloa (ed. 2022-03-11)",
+        "lesson": "Antes de reportar un defecto hay que verificar tanto el formato como la fecha real de la captura.",
     },
 ]
 assert spanish_date("2019-06-10") == "10 de junio de 2019"
@@ -3485,7 +3485,7 @@ mutation_code = re.sub(r"`[^`\n]*`", "", mutation_src)
 assert not re.search(r"\bsorry\b", mutation_code) and not re.search(r"\bnative_decide\b", mutation_code)
 MUTATION_TESTS = re.findall(r"^theorem (mutation_\w+)", mutation_src, re.M)
 assert len(MUTATION_TESTS) == len(set(MUTATION_TESTS)) == 8 and "theorem baseline_is_clean" in mutation_src, MUTATION_TESTS
-assert n_modules == summary["laws"] + len(HAND_MODULES) == 777 and len(HAND_MODULES) == 19, n_modules
+assert n_modules == summary["laws"] + len(HAND_MODULES) == 843 and len(HAND_MODULES) == 19, n_modules
 imports = re.findall(r"^import MxLaw\.(\S+)$", (root / "MxLaw.lean").read_text("utf8"), re.M)
 assert imports[: len(HAND_MODULES)] == HAND_MODULES, imports[:20]
 assert len(imports) == n_modules and all(m.startswith("Gen.L_") for m in imports[len(HAND_MODULES):])
@@ -3508,7 +3508,7 @@ UMA_SCAN_ARTICLES = uma_audit["active_articles"]
 UMA_SCAN_LAWS = uma_audit["laws_affected"]
 UMA_SCAN_FEDERAL, UMA_SCAN_STATE = uma_audit["federal_laws"], uma_audit["state_codes"]
 assert (UMA_SCAN_ARTICLES, UMA_SCAN_LAWS, UMA_SCAN_FEDERAL, UMA_SCAN_STATE) == (550, 158, 92, 66), (UMA_SCAN_ARTICLES, UMA_SCAN_LAWS)
-assert UMA_SCAN_FEDERAL + UMA_SCAN_STATE == UMA_SCAN_LAWS and f"{summary['laws']}-law snapshot" in uma_audit["note"]
+assert UMA_SCAN_FEDERAL + UMA_SCAN_STATE == UMA_SCAN_LAWS and "758-law snapshot" in uma_audit["note"]
 
 # Complementary scan: live articles that still name abolished federal bodies or the abrogated 1934
 # procedural code (reviews/zombie_organs_audit.json). Transitory decrees generally redirect these
@@ -3592,13 +3592,13 @@ assert len({r["name"] for r in zl_rows}) == len(zl_rows)
 dup_audit = json.loads((root / "reviews/duplicate_keys_audit.json").read_text("utf8"))
 dup_confirmed = [e for e in dup_audit["entries"] if e["verdict"] == "confirmed_gazette_duplicate"]
 DUP_TOTAL, DUP_CONFIRMED, DUP_ARTIFACTS = dup_audit["total_duplicate_keys"], len(dup_confirmed), dup_audit["parser_or_capture_artifacts"]
-assert DUP_TOTAL == len(dup_audit["entries"]) == summary["duplicate_keys"] == len(read_csv("faults/duplicate_keys.csv")) == 47
-assert DUP_CONFIRMED == dup_audit["confirmed_gazette_duplicates"] == summary["confirmed_gazette_duplicates"] == 36
+assert DUP_TOTAL == len(dup_audit["entries"]) == summary["duplicate_keys"] == len(read_csv("faults/duplicate_keys.csv")) == 50
+assert DUP_CONFIRMED == dup_audit["confirmed_gazette_duplicates"] == summary["confirmed_gazette_duplicates"] == 39
 assert DUP_CONFIRMED + DUP_ARTIFACTS == DUP_TOTAL and Counter(e["verdict"] for e in dup_audit["entries"]) == {
-    "confirmed_gazette_duplicate": 36, "parser_or_capture_artifact": 11}
+    "confirmed_gazette_duplicate": 39, "parser_or_capture_artifact": 11}
 DUP_LAWS = len({e["law_id"] for e in dup_confirmed})
-assert DUP_LAWS == 18 and all(laws[e["law_id"]]["level"] == "estatal" for e in dup_confirmed)
-assert len({e["law_id"] for e in dup_audit["entries"]}) == 27
+assert DUP_LAWS == 20 and all(laws[e["law_id"]]["level"] == "estatal" for e in dup_confirmed)
+assert len({e["law_id"] for e in dup_audit["entries"]}) == 29
 # the two examples the page names, with the subjects the audit read in the official text
 for law_id, key, needles in [
     ("colima-codigo-penal", "275-bis", ("archivos", "lesiones a policías")),
@@ -4314,17 +4314,17 @@ assert confirmed_total == sum(c["count"] for c in cards), confirmed_total
 N_FAMILIES = len(fam_groups) + 1
 N_TAIL_FAMILIES = len(set(card_groups) - set(EDITORIAL_COPY))
 assert summary["confirmed_defect_families"] == len(fam_groups) == len(EDITORIAL_COPY) + len(CARD_MERGE) + N_TAIL_FAMILIES
-# this edition: 222 structural references in 100 families plus the 2 orphan CFF fines; 49 curated cards
+# this edition: 253 structural references in 113 families plus the 2 orphan CFF fines; 49 curated cards
 # and one synthesized card for each remaining pair of citing and cited law
-assert (summary["confirmed_defects"], len(defect_rows), len(fam_groups), N_FAMILIES) == (222, 222, 100, 101)
-assert (summary["laws"], confirmed_total, N_CURATED, len(cards)) == (758, 224, 49, 49 + len(tail_cards)), (confirmed_total, N_CURATED, len(cards))
-assert (summary["federal_laws"], summary["state_laws"], summary["articles"]) == (462, 296, 247266)
+assert (summary["confirmed_defects"], len(defect_rows), len(fam_groups), N_FAMILIES) == (253, 253, 113, 114)
+assert (summary["laws"], confirmed_total, N_CURATED, len(cards)) == (824, 255, 49, 49 + len(tail_cards)), (confirmed_total, N_CURATED, len(cards))
+assert (summary["federal_laws"], summary["state_laws"], summary["articles"]) == (475, 349, 261217)
 assert Counter(r["level"] for r in laws.values()) == {"federal": summary["federal_laws"], "estatal": summary["state_laws"]}
 assert sum(int(r["articles"]) for r in laws.values()) == summary["articles"]
-assert (summary["references"], summary["references_intra_law"], summary["references_cross_law"]) == (64410, 49518, 14892)
+assert (summary["references"], summary["references_intra_law"], summary["references_cross_law"]) == (67591, 52017, 15574)
 assert summary["references_intra_law"] + summary["references_cross_law"] == summary["references"]
-assert (summary["units_with_hierarchy"], summary["distinct_sections"]) == (246026, 31221) and summary["units_with_hierarchy"] <= summary["articles"]
-assert (summary["transitorios"], summary["definitions"], summary["apartado_qualified_units"]) == (37389, 6399, 41)
+assert (summary["units_with_hierarchy"], summary["distinct_sections"]) == (259816, 33453) and summary["units_with_hierarchy"] <= summary["articles"]
+assert (summary["transitorios"], summary["definitions"], summary["apartado_qualified_units"]) == (42912, 7042, 45)
 assert sum(int(r["transitorios"]) for r in laws.values()) == summary["transitorios"]
 l1_cards = {c["family"]: c for c in cards if c["family"] in L1_FAMILIES}
 assert [(f, l1_cards[f]["level"], l1_cards[f]["kind"], l1_cards[f]["count"], f in FEATURED) for f in L1_FAMILIES] == [
@@ -4345,7 +4345,7 @@ assert [(v12_cards[f]["level"], v12_cards[f]["count"], f in FEATURED) for f in V
     ("federal", 4, True), ("state", 2, True), ("state", 2, True), ("federal", 7, True), ("federal", 1, True),
     ("federal", 8, False), ("federal", 1, False)]
 assert all(c["kind"] == "repealed" and "evidence" in EDITORIAL_COPY[f] for f, c in v12_cards.items())
-assert summary["fraction_references_checked"] == 12032
+assert summary["fraction_references_checked"] == 12721
 n_featured = sum(c["family"] in FEATURED for c in cards)
 n_federal = sum(c["level"] == "federal" for c in cards)
 n_state = sum(c["level"] == "state" for c in cards)

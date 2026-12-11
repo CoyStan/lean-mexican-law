@@ -1,5 +1,6 @@
 law_id,article_key,unit_id,first_unit_id,position,first_position,status
 aguascalientes-codigo-civil,347-quinquies,article:347-quinquies#2,article:347-quinquies,373,372,confirmed_gazette_duplicate
+aguascalientes-constitucion,59-a,article:59-a#2,article:59-a,91,90,confirmed_gazette_duplicate
 baja-california-codigo-civil,1975,article:1975#2,article:1975,1999,1998,confirmed_gazette_duplicate
 campeche-codigo-civil,2414,article:2414#2,article:2414,2564,2464,parser_or_capture_artifact
 chiapas-codigo-civil,157,article:157#2,article:157,265,160,confirmed_gazette_duplicate
@@ -9,7 +10,6 @@ chiapas-codigo-civil,1662,article:1662#2,article:1662,1748,1718,confirmed_gazett
 chiapas-codigo-civil,2769,article:2769#2,article:2769,2838,2837,confirmed_gazette_duplicate
 chihuahua-codigo-civil,1468,article:1468#2,article:1468,1485,1484,confirmed_gazette_duplicate
 chihuahua-codigo-civil,1691-b,article:1691-b#2,article:1691-b,1730,1728,confirmed_gazette_duplicate
-chihuahua-codigo-penal,193,article:193#2,article:193,209,207,parser_or_capture_artifact
 codigo-de-justicia-militar,916,article:916#2,article:916,946,945,parser_or_capture_artifact
 codigo-militar-de-procedimientos-penales,396,article:396#2,article:396,397,396,parser_or_capture_artifact
 colima-codigo-civil,788,article:788#2,article:788,872,862,confirmed_gazette_duplicate
@@ -31,6 +31,7 @@ oaxaca-codigo-civil,2269,article:2269#2,article:2269,2714,2314,confirmed_gazette
 oaxaca-codigo-fiscal,249,article:249#2,article:249,259,258,parser_or_capture_artifact
 puebla-codigo-civil,3205,article:3205#2,article:3205,3221,3121,confirmed_gazette_duplicate
 queretaro-codigo-civil,2926,article:2926#2,article:2926,2931,2930,parser_or_capture_artifact
+quintana-roo-codigo-civil,2558,article:2558#2,article:2558,2596,2295,confirmed_gazette_duplicate
 quintana-roo-codigo-fiscal,15,article:15#2,article:15,18,17,confirmed_gazette_duplicate
 quintana-roo-codigo-penal,179-quater,article:179-quater#2,article:179-quater,257,256,confirmed_gazette_duplicate
 san-luis-potosi-codigo-civil,847,article:847#2,article:847,901,899,confirmed_gazette_duplicate
@@ -38,11 +39,13 @@ san-luis-potosi-codigo-civil,958,article:958#2,article:958,1013,1011,confirmed_g
 san-luis-potosi-codigo-civil,1439,article:1439#2,article:1439,1517,1497,confirmed_gazette_duplicate
 san-luis-potosi-codigo-civil,1689,article:1689#2,article:1689,1750,1749,confirmed_gazette_duplicate
 san-luis-potosi-codigo-civil,2415,article:2415#2,article:2415,2579,2479,parser_or_capture_artifact
-sinaloa-codigo-civil,138,article:138#2,article:138,237,137,confirmed_gazette_duplicate
-sinaloa-codigo-civil,774,article:774#2,article:774,773,573,confirmed_gazette_duplicate
-sinaloa-codigo-civil,1578,article:1578#2,article:1578,1577,1557,confirmed_gazette_duplicate
-sinaloa-codigo-civil,1579,article:1579#2,article:1579,1578,1558,confirmed_gazette_duplicate
-sinaloa-codigo-civil,2639,article:2639#2,article:2639,2638,2538,confirmed_gazette_duplicate
+sinaloa-codigo-civil,138,article:138#2,article:138,238,138,confirmed_gazette_duplicate
+sinaloa-codigo-civil,460,article:460#2,article:460,476,475,confirmed_gazette_duplicate
+sinaloa-codigo-civil,774,article:774#2,article:774,790,589,confirmed_gazette_duplicate
+sinaloa-codigo-civil,1578,article:1578#2,article:1578,1594,1574,confirmed_gazette_duplicate
+sinaloa-codigo-civil,1579,article:1579#2,article:1579,1595,1575,confirmed_gazette_duplicate
+sinaloa-codigo-civil,2639,article:2639#2,article:2639,2664,2564,confirmed_gazette_duplicate
 sinaloa-codigo-fiscal,29-bis-l,article:29-bis-l#2,article:29-bis-l,42,39,parser_or_capture_artifact
 sonora-codigo-civil,1205,article:1205#2,article:1205,1220,1040,confirmed_gazette_duplicate
+sonora-codigo-penal,30,article:30#2,article:30,411,31,parser_or_capture_artifact
 tlaxcala-constitucion,97,article:97#2,article:97,111,107,parser_or_capture_artifact

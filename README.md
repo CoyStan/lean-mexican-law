@@ -6,7 +6,7 @@
 >
 > **Work in progress:** Corrections, issues, and PRs are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) and our public [CORRECTIONS.md](CORRECTIONS.md) log.
 
-Machine-checked **structural compilation of 758 Mexican federal and state statutes** paired with **19 formal Lean 4 proof modules** (core Lean 4.36.0 only — no Mathlib, zero `sorry`, zero `native_decide`, standard axioms only, checked automatically via [Audit.lean](Audit.lean) and [tools/audit.sh](tools/audit.sh)).
+Machine-checked **structural compilation of 824 Mexican federal and state statutes** paired with **19 formal Lean 4 proof modules** (core Lean 4.36.0 only — no Mathlib, zero `sorry`, zero `native_decide`, standard axioms only, checked automatically via [Audit.lean](Audit.lean) and [tools/audit.sh](tools/audit.sh)).
 
 ---
 
@@ -14,12 +14,12 @@ Machine-checked **structural compilation of 758 Mexican federal and state statut
 
 | Metric | Value | Source |
 | --- | --- | --- |
-| **Statutes compiled in Lean 4** | **758** (`462` federal + `296` state across all 32 states) | [data/laws.csv](data/laws.csv) |
-| **Structural units & AST** | **247,266** articles (`246,026` with `Libro/Título/Capítulo/Sección` AST paths), **37,389** transitorios, **259,348** fracciones, **44,972** incisos | [data/units.csv](data/units.csv) |
-| **Kernel-verified citations** | **64,410** (**49,518** intra-law + **14,892** cross-law) + **12,032** fracción checks (`41` Apartado-qualified units) | [data/references.csv](data/references.csv) |
-| **Confirmed live citation defects** | **224** across **101 families** (`222` verified citations + `2` CFF Art. 82 orphan sanctions; **0 unverified cross-law rows**) | [faults/confirmed_defects.csv](faults/confirmed_defects.csv) |
-| **Other structural audits** | **36** confirmed gazette duplicate article keys · **938** active *salario mínimo* articles classified across `260` laws (`108` genuinely moving with CONASAMI, `99` SMG/UMA tax & social caps, `475` obsolete fines) · **520** active articles citing `16` abrogated federal laws · **162** live abolished-organ refs (`79` laws) | [reviews/](reviews/) |
-| **Formal proof modules** | **19** modules (`MxLaw.Basic`, `17` statutory/jurisprudence/linter/audit/patch modules, `MxLaw.Mutation`) + **758** per-law modules (**777 total**) | [MxLaw/](MxLaw/) |
+| **Statutes compiled in Lean 4** | **824** (`475` federal + `349` state across all 32 states, including all 32 state constitutions and 27 state condominium laws) | [data/laws.csv](data/laws.csv) |
+| **Structural units & AST** | **261,217** articles (`259,816` with `Libro/Título/Capítulo/Sección` AST paths), **42,912** transitorios, **280,022** fracciones, **48,777** incisos | [data/units.csv](data/units.csv) |
+| **Kernel-verified citations** | **67,591** (**52,017** intra-law + **15,574** cross-law) + **12,721** fracción checks (`45` Apartado-qualified units) | [data/references.csv](data/references.csv) |
+| **Confirmed live citation defects** | **255** across **114 families** (`253` verified citations + `2` CFF Art. 82 orphan sanctions; **0 unverified new rows**) | [faults/confirmed_defects.csv](faults/confirmed_defects.csv) |
+| **Other structural audits** | **39** confirmed gazette duplicate article keys · **938** active *salario mínimo* articles classified across `260` laws (`108` genuinely moving with CONASAMI, `99` SMG/UMA tax & social caps, `475` obsolete fines) · **520** active articles citing `16` abrogated federal laws · **162** live abolished-organ refs (`79` laws) | [reviews/](reviews/) |
+| **Formal proof modules** | **19** modules (`MxLaw.Basic`, `17` statutory/jurisprudence/linter/audit/patch modules, `MxLaw.Mutation`) + **824** per-law modules (**843 total**) | [MxLaw/](MxLaw/) |
 
 ---
 
@@ -31,7 +31,7 @@ Machine-checked **structural compilation of 758 Mexican federal and state statut
 | **RESICO whole-base cliffs** | LISR Arts. 113-E & 113-F | All 4 bracket thresholds drop net income (`-$12,499.99` on `$0.01` at `$2.5M`, **`$12,820.50`** annual dead zone); 2027 `$5M` cap unlocks `$1.10M` savings at 20% expenses. | [Resico.lean](MxLaw/Resico.lean) |
 | **Dead pension bands (2026–2030)** | LSS Art. 168 & LISR Art. 151 | Row 2 (`[1.01 SM, 1.50 UMA]`) is mathematically empty (`∅`), leaving **3** dead employer bands in Zona General and **5** in ZLFN; `+$0.01` above SMG spikes employer CEAV up to **`+$961.36/mo`** by 2030. | [PensionesLss2030.lean](MxLaw/PensionesLss2030.lean) |
 | **Mexican Constitution (136/136 arts.)** | CPEUM | Direct contradiction between Art. 94 (2-yr rotating SCJN Presidency) and Art. 97 (4-yr Pleno election); Art. 100 TDJ 5-judge / 3-commission / 4-vote pigeonhole impossibility; Art. 79 & Guanajuato Constitution Art. 66 mirror broken judicial-reform citations. | [CpeumAuditoria.lean](MxLaw/CpeumAuditoria.lean) |
-| **Cross-law broken citations** | Federal & State (14,892 refs) | `LGE` Art. 111 & `Ley Reglamentaria Art. 3o` cite repealed `CPEUM` Art. 3o fr. IX (2024); `CFF` Arts. 36-bis & 81 cite `LISR` Arts. 59/63/66/68 repealed Nov 2026 & `LIVA` Art. 29 fr. VIII repealed 2002; Sonora & Tamaulipas Constitutions cite repealed `CPEUM` Art. 73 fr. XV. | [confirmed_defects.csv](faults/confirmed_defects.csv) |
+| **Cross-law broken citations** | Federal & State (15,574 refs) | `LGE` Art. 111 & `Ley Reglamentaria Art. 3o` cite repealed `CPEUM` Art. 3o fr. IX (2024); `LCF` Arts. 26 & 26-A (FONE) cite nonexistent `LGE` Art. 12 fr. X (1993 numbering); `CFF` Arts. 36-bis & 81 cite `LISR` Arts. 59/63/66/68 repealed Nov 2026 & `LIVA` Art. 29 fr. VIII repealed 2002; Sonora Código de Familia Art. 105 cites 5 Sonora Civil Code articles repealed in 2014; Sonora & Tamaulipas Constitutions cite repealed `CPEUM` Art. 73 fr. XV. | [confirmed_defects.csv](faults/confirmed_defects.csv) |
 | **CNPP (490/490 arts.)** | Criminal Procedure | Art. 476 appellate hearing windows are strictly disjoint (`∅`); Art. 82 vs. Art. 87 electronic notifications clash by 1 day; Art. 417 (`imputable`) & Art. 240 (seizure) invert boolean polarity. | [CnppAuditoria.lean](MxLaw/CnppAuditoria.lean) |
 | **Ley de Amparo (272/272 arts.)** | Constitutional Litigation | Art. 126 (*de plano*) vs. Art. 127 (*incidente*) extradition antinomy; Art. 158 cites `Título Quinto` (Fines) instead of `Título Tercero` (Compliance); Art. 254 unitless fine. | [AmparoAuditoria.lean](MxLaw/AmparoAuditoria.lean) |
 | **2027–2030 Workweek Transition** | CPEUM 123-A & LFT Arts. 58–68 | Two literal readings of LFT Art. 68 ¶2 diverge in overtime pay during 2027–2029 and **provably converge in 2030** (`∀ w r`). | [Jornada2027.lean](MxLaw/Jornada2027.lean) |
@@ -71,7 +71,7 @@ Lean proves *exactly* what is written in each theorem, nothing more:
 
 | Layer | What the Lean 4 kernel certifies | What remains outside Lean (human / legal domain) |
 | --- | --- | --- |
-| **Level 1 (758 generated modules)** | Every `scan_eq`, `dups_complete_eq`, `unresolved_absent`, and `duplicates_sound` result matches `data/*.csv` with zero missed duplicates or hidden keys. | Whether a flagged citation is a real statutory bug vs. a capture/extraction artifact (audited separately in [reviews/official_verifications.json](reviews/official_verifications.json)). |
+| **Level 1 (824 generated modules)** | Every `scan_eq`, `dups_complete_eq`, `unresolved_absent`, and `duplicates_sound` result matches `data/*.csv` with zero missed duplicates or hidden keys. | Whether a flagged citation is a real statutory bug vs. a capture/extraction artifact (audited separately in [reviews/official_verifications.json](reviews/official_verifications.json)). |
 | **Level 2–3 (statutory arithmetic)** | Exact universal properties (`∀`) and counterexamples of the encoded statutory formulas (brackets, caps, cliffs, dead zones, transition convergence). | Whether a court or administrative rule (*RMF*, transitory decree, judicial interpretation) overrides or softens the literal formula in practice. |
 | **Level 3.5 (SCJN jurisprudence)** | Mathematical divergence between two explicit formal readings (e.g., literal text vs. binding SCJN *jurisprudencia*). | Constitutionality, proportionality, or *vigencia* determinations — these are institutional judicial acts (Level 4). |
 | **Full-statute audits & patches** | Exact counts, contradictions, disjoint windows, and before/after behavior of proposed statutory patches. | Policy choices between Option A and Option B (marked explicitly as multi-option legislative design decisions). |
@@ -96,7 +96,7 @@ lake build MxLaw.Basic MxLaw.Jornada2027 MxLaw.IsrTarifas MxLaw.ImssNomina2026 \
 # 2. Run the automated axiom & trust-minimization audit (#print axioms)
 bash tools/audit.sh
 
-# 3. Pre-publication legislative bill linter across all 758 laws (<3 s)
+# 3. Pre-publication legislative bill linter across all 824 laws (<3 s)
 python3 tools/lint_bill.py --self-test
 python3 tools/lint_bill.py examples/bills/iniciativa_aguinaldo_30_dias.json
 
@@ -106,7 +106,7 @@ python3 tools/export_site_data.py
 python3 tools/build_pages_redirect.py
 python3 tools/check_site_agreement.py
 
-# 5. Optional: RAM-safe tiered kernel rebuild of all 777 modules (16 GB RAM laptop)
+# 5. Optional: RAM-safe tiered kernel rebuild of all 843 modules (16 GB RAM laptop)
 ./tools/build_all.sh 1 2 3
 ```
 
@@ -114,14 +114,14 @@ python3 tools/check_site_agreement.py
 
 ## Repository Layout
 
-- `MxLaw/` — 19 hand-written Lean 4 modules + `MxLaw/Gen/` (758 generated per-law modules)
+- `MxLaw/` — 19 hand-written Lean 4 modules + `MxLaw/Gen/` (824 generated per-law modules)
 - `Audit.lean` & `tools/audit.sh` — automated `#print axioms` verification gate
 - `site/site-data.json` & `FINDINGS.md` — theorem-verified JSON contract and plain Markdown findings table
 - `data/` — pinned CSV exports (`laws.csv`, `units.csv`, `references.csv`, `definitions.csv`, `provenance.json`)
-- `faults/` — kernel-checked defect tables (`confirmed_defects.csv`, `unresolved.csv`, `repealed_targets.csv`, `repealed_fracciones.csv`, `missing_fracciones.csv`, `duplicate_keys.csv`)
+- `faults/` — kernel-checked defect tables (`confirmed_defects.csv`, `unresolved.csv`, `repealed_targets.csv`, `repealed_fracciones.csv`, `missing_fracciones.csv`, `duplicate_keys.csv`, `SCHEMA.md`)
 - `reviews/` — official-source verifications, duplicate-key audit, UMA scan, abolished-organs & abrogated-laws audits, full-statute JSON audits, and 25 legislative patches
-- `tools/` — `generate.py`, `lint_bill.py`, `export_site_data.py`, `build_pages_redirect.py`, `check_site_agreement.py`, `build_all.sh`, `audit.sh`
-- `docs/index.html` — zero-dependency static editorial showcase (hand-written inline SVG, no external scripts)
+- `tools/` — `generate.py`, `lint_bill.py`, `export_site_data.py`, `export_faults.py`, `check_freshness.py`, `build_pages_redirect.py`, `check_site_agreement.py`, `build_all.sh`, `audit.sh`
+- `docs/index.html` & `docs/404.html` — lightweight GitHub Pages redirector (preserves legacy `#hash` deep links to `radar-normativo.com.mx`)
 - [CONTRIBUTING.md](CONTRIBUTING.md) · [CORRECTIONS.md](CORRECTIONS.md) · [CITATION.cff](CITATION.cff)
 
 ## License

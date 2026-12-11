@@ -1,54 +1,59 @@
 {
- "base_commit": "94600072479d9f0d21af69424f789f601e0305a3",
+ "base_commit": "0740098c9684809fecf199f57acdddb00d219231",
  "base_repo": "../radar-normativo-mx",
  "counts": {
   "corrections": {
-   "extended_key": 896,
-   "retargeted_by_full_title": 258,
+   "extended_key": 937,
+   "retargeted_by_full_title": 263,
    "thousands_separator": 485
   },
-  "definitions": 6399,
-  "laws": 758,
-  "references": 64410,
-  "references_prepass": 59751,
-  "units": 284655,
-  "unresolved_prepass": 671
+  "definitions": 7042,
+  "laws": 824,
+  "references": 67591,
+  "references_prepass": 62904,
+  "units": 304129,
+  "unresolved_prepass": 652
  },
  "upstream_manifests": {
   "05_deterministic_enrichment": {
    "candidate_params_det": {
     "path": "build/tables/candidate_params_det.parquet",
-    "rows": 94433,
-    "sha256": "39033b64f596b441f4415bb9f06d987475b679624e4e1e780c21e342644fa3d1"
+    "rows": 103745,
+    "sha256": "4156e05b33b33fb2f085c1c3b32daf0f6131ff1d57f3469ba586d255e74eba56"
    },
    "edges_enriched": {
     "path": "build/tables/edges_enriched.parquet",
-    "rows": 134849,
-    "sha256": "7b581729df6161b230dddaecc6bb21ffcaf824fc97a47831e9c8718e60344363"
+    "rows": 152667,
+    "sha256": "ef08f8d6319fd8cbfecbc6208254343e8340a3436e6804daf36d8544047cf524"
    },
    "extractor_audit_tax": {
     "path": "reports/extractor_audit_tax.md",
-    "sha256": "d0fdb519f387fb7892042cdddf293689bd7af61fbd9aabb1923bb3483f364d76"
+    "sha256": "3be73f04d5ce6fdafdae5f92e4522e8728605bbd21f540933a16bc9f10027273"
    },
    "extractor_disagreements": {
     "path": "build/tables/extractor_disagreements.parquet",
-    "rows": 7240,
-    "sha256": "a79b5a89e4624ae14530788b6fdecc35a10000c6221a90f2fd4d685c8b33bd63"
+    "rows": 7507,
+    "sha256": "d3ce9f9e653cdad02cb1e0f1a3a9908a04e54763ee58bc8f46bb0191dfe963ee"
    },
    "friction_signals": {
     "path": "build/tables/friction_signals.parquet",
-    "rows": 7852,
-    "sha256": "de75092df066ee4097f3162a76aa03c9931f297efe7ce079099cada8ff1fb568"
+    "rows": 8386,
+    "sha256": "73111acbe73616bea3757bcc60dab5b38839a35975e01bec3c90815587b1c927"
+   },
+   "relative_and_range_audit": {
+    "path": "build/tables/relative_and_range_audit.parquet",
+    "rows": 30105,
+    "sha256": "fab66cf3da27b8904a2cfaa819c6119b30f00f8b014883ea3aba579be0d5c76f"
    },
    "symbol_table": {
     "path": "build/tables/symbol_table.parquet",
-    "rows": 6399,
-    "sha256": "48badf1cadfeaa65ced7c5b18186e7ed121e5637ac0f081864f2856fa48beb35"
+    "rows": 7042,
+    "sha256": "1446a6a172e02c17e984432f63378625e0f870bff9a09498077114ed6feb5ee7"
    },
    "unresolved_refs": {
     "path": "build/tables/unresolved_refs.parquet",
-    "rows": 1017,
-    "sha256": "22933f67d9dab41725175f9b5b89befb3e659a1f2dec22498876f0d7ae594214"
+    "rows": 1050,
+    "sha256": "e4f400e45b763e8207d4617bcbdc48d84c3f55b8c4262fd4d581cdf442112b8e"
    }
   }
  }
