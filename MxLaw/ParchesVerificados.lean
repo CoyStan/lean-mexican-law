@@ -1811,4 +1811,26 @@ theorem zlfn_phaseout_zero_losers_and_emtr_bound_2026 :
     dsimp only [MxLaw.IsrTarifas.Centavos] at *
     omega
 
+/-! ## 14. Additional Curve Definitions for Direct Lean Export -/
+
+/-- Symmetric revenue-neutral Subsidio taper (`$9,500.00 → $12,950.00`, `$3,450.00` ramp). -/
+def subsidySymmetricNeutralTaper (g : Nat) : Nat :=
+  if g ≤ 950000 then MxLaw.IsrTarifas.flatSubsidy2026
+  else if g < 950000 + 345000 then
+    (MxLaw.IsrTarifas.flatSubsidy2026 * (950000 + 345000 - g)) / 345000
+  else 0
+
+def netIsrRevNeutralSymmetricTaper (g : Nat) : Nat :=
+  (MxLaw.IsrTarifas.grossIsrCentavos g - subsidySymmetricNeutralTaper g) - art96ShieldRamp2k g
+
+/-- Revenue-neutral symmetric taper (`rev_neutral_symmetric_taper`): `$2,000` SMG ramp +
+    `$9,500 → $12,950` Subsidio taper. -/
+def realNetPayRevNeutralSymmetricTaper (g : Nat) : Nat :=
+  g - netIsrRevNeutralSymmetricTaper g - workerImssRamp2k g
+
+/-- Partial ZLFN patch: smooths LSS Art. 36 over `$8,000` while leaving LISR Art. 96 para. 1
+    unpatched at exact ZLFN SMG (`-$1,112.16` drop still fires at `$13,226.11`). -/
+def realNetPayPartialTwoCliffPatchZlfn (g : Nat) : Nat :=
+  g - MxLaw.ImssNomina2026.netIsrWithArt96ShieldZlfn g - workerImssZlfnRamp8k g
+
 end MxLaw.ParchesVerificados
