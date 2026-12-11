@@ -1,4 +1,5 @@
 import Iniciativas.LeyGeneralIA_2026_12_10
+import Iniciativas.LeyGeneralIA_2026_12_10_StressTest
 
 /-!
 # AuditIniciativas.lean
@@ -13,3 +14,14 @@ under `Iniciativas/`. Kept strictly separate from `Audit.lean` (enacted law).
 #print axioms Iniciativas.LeyGeneralIA_2026_12_10.restarted_fraction_articles_exact
 #print axioms Iniciativas.LeyGeneralIA_2026_12_10.art235_fine_bands_overlap_and_non_accumulation
 #print axioms Iniciativas.LeyGeneralIA_2026_12_10.transitorio_septimo_phase_in_ordered
+
+#print axioms Iniciativas.LeyGeneralIA_2026_12_10_StressTest.infinite_cure_loop_bypasses_reincidencia
+#print axioms Iniciativas.LeyGeneralIA_2026_12_10_StressTest.cure_cap_patch_bounds_loop
+#print axioms Iniciativas.LeyGeneralIA_2026_12_10_StressTest.art235_art236_sanction_unsat
+#print axioms Iniciativas.LeyGeneralIA_2026_12_10_StressTest.deploy_unclassified_dominates_ex_ante
+#print axioms Iniciativas.LeyGeneralIA_2026_12_10_StressTest.cohort_b_orphan_cliff_and_pocket_veto
+#print axioms Iniciativas.LeyGeneralIA_2026_12_10_StressTest.gpai_blackbox_accountability_vacuum
+#print axioms Iniciativas.LeyGeneralIA_2026_12_10_StressTest.financial_silent_veto_and_electoral_deadlock
+#print axioms Iniciativas.LeyGeneralIA_2026_12_10_StressTest.binary_vs_ternary_classification_contradiction
+#print axioms Iniciativas.LeyGeneralIA_2026_12_10_StressTest.constitutional_enablement_gap_at_day_one
+#print axioms Iniciativas.LeyGeneralIA_2026_12_10_StressTest.art161_carveout_non_contradiction

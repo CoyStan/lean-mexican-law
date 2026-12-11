@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "quarantine_policy": "Level-3 / Level-3.5 formal stress-test of an unapproved Senate initiative (NOT enacted law). Kept strictly separate from enacted law in MxLaw/ and summary.json. Verified only against the bill's internal logic and the pinned 824-law enacted corpus (cross_initiative_verified = false).",
+  "iniciativa_id": "ley_general_ia_2026_12_10",
+  "gaceta_id": "LXVI/3PPO-383/165643",
+  "introduced_date": "2026-12-10",
+  "snapshot_timestamp_utc": "2026-12-11T18:32:22Z",
+  "source_pdf_sha256": "3c1d8f48f56c9334fedb990afb5a20f42d89cb291faf9982501f2ea342abaabe",
+  "lean_module": "Iniciativas.LeyGeneralIA_2026_12_10_StressTest",
+  "audited_theorems_count": 10,
+  "findings": [
+    {
+      "id": "infinite_cure_loop",
+      "level": "Level 3.5 (Enforcement LTS)",
+      "severity": "high",
+      "kind": "genuine_bug",
+      "lean_theorems": [
+        "infinite_cure_loop_bypasses_reincidencia",
+        "cure_cap_patch_bounds_loop"
+      ],
+      "articles": ["Art. 226", "Art. 230", "Art. 231 ult. parr.", "Art. 239"],
+      "title_es": "Bucle infinito de subsanación sin sanción ni reincidencia",
+      "summary_es": "Subsanar a tiempo un incumplimiento no doloso cierra el procedimiento sin imponer sanción administrativa (arts. 226, 230 y 231 último párrafo), pero la reincidencia del art. 239 exige una resolución sancionadora anterior firme. Un particular puede incumplir y subsanar indefinidamente con multa cero sin activar jamás reincidencia.",
+      "constructive_patch_es": "Sustituir el candado de reincidencia en los arts. 226 y 231 por un tope de dos subsanaciones sin sanción respecto de la misma obligación en 12 meses (probado en cure_cap_patch_bounds_loop)."
+    },
+    {
+      "id": "deploy_unclassified_dominance",
+      "level": "Level 3.5 (Game Theory & Liveness)",
+      "severity": "high",
+      "kind": "genuine_bug",
+      "lean_theorems": ["deploy_unclassified_dominates_ex_ante"],
+      "articles": ["Art. 32 p.2", "Art. 144", "Art. 150 p.1", "Art. 164 p.4", "Art. 227 fr. III"],
+      "title_es": "Estrategia dominante de «desplegar sin clasificar» y bloqueo por certificación sin plazo",
+      "summary_es": "El art. 144 no obliga a los particulares a solicitar clasificación previa; mientras no exista resolución definitiva notificada, el sistema no es de alto riesgo (art. 144 últ. párr.), no está obligado a registrarse (art. 32) y la clasificación posterior no suspende el sistema (art. 150). Además, la certificación del art. 150 carece de plazo legal y de afirmativa/negativa ficta. Desplegar sin pedir clasificación domina estrictamente a solicitarla ex ante.",
+      "constructive_patch_es": "Establecer un deber de autoevaluación/aviso previo para sectores del art. 164 y fijar un plazo máximo legal de respuesta para la certificación del art. 150."
+    },
+    {
+      "id": "art235_art236_unsat",
+      "level": "Level 3 (Arithmetic & Deontic Contradiction)",
+      "severity": "high",
+      "kind": "genuine_bug",
+      "lean_theorems": ["art235_art236_sanction_unsat"],
+      "articles": ["Art. 235 frs. II, IV, VII", "Art. 236 p.4"],
+      "title_es": "Contradicción matemática entre pisos de multa/retiro (art. 235) y el techo de «no cierre» (art. 236)",
+      "summary_es": "El art. 236 párr. 4 prohíbe cualquier «sanción» que produzca o fomente el cierre de una micro, pequeña, mediana o gran empresa. Si el umbral de cierre de una empresa es menor o igual al mínimo de 100 o 200 UMA del art. 235, el intervalo factible es vacío; y si el único producto de una empresa es un sistema prohibido del art. 161, retirarlo del mercado (art. 235 fr. IV) y evitar el cierre son lógicamente incompatibles.",
+      "constructive_patch_es": "Aclarar en el art. 236 párr. 4 que el límite de proporcionalidad aplica únicamente a multas pecuniarias por infracciones subsanables y no impide el cese ni el retiro de aplicaciones prohibidas del art. 161."
+    },
+    {
+      "id": "gpai_blackbox_vacuum",
+      "level": "Level 3.5 (Supply-Chain Quantifier Alternation)",
+      "severity": "high",
+      "kind": "genuine_bug",
+      "lean_theorems": ["gpai_blackbox_accountability_vacuum"],
+      "articles": ["Arts. 5-6", "Arts. 150-151", "Art. 166", "Art. 172", "Art. 180 p.4", "Art. 182 p.3", "Art. 185", "Art. 188"],
+      "title_es": "Vacío de responsabilidad en cadena GPAI y bloqueo de certificación para PyMEs mexicanas",
+      "summary_es": "Los proveedores de modelos fundacionales o de propósito general quedan excluidos del régimen de alto riesgo (arts. 166 y 172), sin responsabilidad solidaria (art. 188) y con documentación meramente potestativa («podrán», art. 185), mientras los implementadores mexicanos no responden fuera de su control efectivo ni de su acceso razonable a la información (arts. 180 y 182), pero sí enfrentan certificación obligatoria (arts. 150-151). Un defecto en pesos o entrenamiento de un modelo extranjero produce simultáneamente un vacío de responsabilidad y una certificación incumplible.",
+      "constructive_patch_es": "Establecer en el art. 185 una obligación mínima vinculante de ficha técnica y evidencia de pruebas para proveedores de modelos que se integren en despliegues de alto riesgo en México (al estilo del art. 53(1)(b) del Reglamento Europeo de IA)."
+    },
+    {
+      "id": "emergency_deadlocks",
+      "level": "Level 3.5 (Multi-Authority Liveness)",
+      "severity": "high",
+      "kind": "genuine_bug",
+      "lean_theorems": ["financial_silent_veto_and_electoral_deadlock"],
+      "articles": ["Art. 157 p.4", "Art. 160 p.6", "Art. 161 fr. VII(d)", "Arts. 219, 224, 232"],
+      "title_es": "Dos bloqueos en emergencias: veto por silencio financiero (art. 157) y candado electoral (art. 161 VII-d)",
+      "summary_es": "En el sector financiero, el art. 157 párr. 4 dispone expresamente que el silencio de la autoridad financiera o Banxico tras 24/48 horas no habilita a la Autoridad Nacional para actuar ni siquiera ante riesgo grave e inminente. En materia electoral, el art. 161 fr. VII(d) condiciona la aplicabilidad misma del art. 161 a que la autoridad electoral ya haya determinado la ilicitud, bloqueando medidas cautelares urgentes antes de que concluya el procedimiento electoral.",
+      "constructive_patch_es": "Convertir el silencio tras 24/48 horas en el art. 157 en habilitación cautelar provisional revisable, y separar en el art. 161 fr. VII(d) las medidas cautelares de preservación respecto de la resolución definitiva electoral."
+    },
+    {
+      "id": "cohort_b_and_pocket_veto",
+      "level": "Level 3 (Multi-Clock Temporal Reachability)",
+      "severity": "high",
+      "kind": "genuine_bug",
+      "lean_theorems": ["cohort_b_orphan_cliff_and_pocket_veto"],
+      "articles": ["Transitorios 1, 2, 4, 7, 11", "Arts. 144, 150, 195"],
+      "title_es": "Salto de transición para sistemas lanzados entre el Día 1 y el Día 180, y veto administrativo por omisión",
+      "summary_es": "El Transitorio Séptimo protege solo a sistemas en operación antes de la entrada en vigor (540 o 730 días de gracia), dejando con cero días legales de gracia a sistemas lanzados entre el Día 1 y el inicio de funciones de la Autoridad Nacional (hasta el Día 180). Además, las reglas de clasificación (art. 144), lineamientos de certificación (art. 150) y plataforma registral (art. 195) carecen de plazo límite en los Transitorios. Positivo: el art. 195 párr. 2 sí suspende correctamente el plazo de 90 días mientras no existan plataforma y reglas.",
+      "constructive_patch_es": "Extender el Transitorio Séptimo a sistemas desplegados antes del inicio de funciones de la Autoridad Nacional y fijar plazos máximos de emisión para las reglas de los arts. 144, 150 y 195."
+    },
+    {
+      "id": "binary_vs_ternary_partition",
+      "level": "Level 3 (Deontic Partition Consistency)",
+      "severity": "medium",
+      "kind": "genuine_bug",
+      "lean_theorems": ["binary_vs_ternary_classification_contradiction"],
+      "articles": ["Art. 4 LIII", "Art. 8 p.2 y fr. II", "Art. 144", "Art. 161", "Art. 228 fr. I"],
+      "title_es": "Contradicción clasificatoria: el art. 8 declara solo 2 niveles (voluntario vs. alto riesgo) omitiendo los prohibidos",
+      "summary_es": "El art. 8 párr. 2 afirma que la clasificación distinguirá «exclusivamente» entre alto riesgo y no alto riesgo, asignando a estos últimos cumplimiento voluntario (fr. II). Un sistema prohibido del art. 161 no clasificado como alto riesgo cae formalmente en la categoría voluntaria, contradiciendo el régimen sancionador obligatorio del art. 228 fr. I.",
+      "constructive_patch_es": "Reformar el art. 8 párr. 2 para reconocer explícitamente el régimen previo de aplicaciones prohibidas (art. 161) antes de la distinción binaria entre alto riesgo y no alto riesgo."
+    },
+    {
+      "id": "constitutional_enablement_day1",
+      "level": "Level 3 (Constitutional Hierarchy)",
+      "severity": "high",
+      "kind": "genuine_bug",
+      "lean_theorems": ["constitutional_enablement_gap_at_day_one"],
+      "articles": ["Exposición de Motivos p. 14", "CPEUM Arts. 73 y 124", "Art. 1", "Transitorios 1 y 3"],
+      "title_es": "Vigencia al día siguiente sin condicionarla a la reforma al art. 73 constitucional que la propia Exposición de Motivos admite necesaria",
+      "summary_es": "En la página 14 de la Exposición de Motivos, los senadores admiten expresamente que expedir una Ley General vinculante para estados y municipios requiere una reforma previa al art. 73 constitucional. Sin embargo, el Transitorio Primero ordena la entrada en vigor al día siguiente de su publicación sin condicionarla a dicha reforma.",
+      "constructive_patch_es": "Condicionar el Transitorio Primero a la entrada en vigor del decreto de reforma al artículo 73 constitucional que faculte al Congreso de la Unión en materia de inteligencia artificial."
+    },
+    {
+      "id": "art161_carveout_consistent",
+      "level": "Level 3 (Positive Verification)",
+      "severity": "info",
+      "kind": "cleanly_handled",
+      "lean_theorems": ["art161_carveout_non_contradiction"],
+      "articles": ["Art. 161 ult. parr."],
+      "title_es": "Verificación positiva: las excepciones de investigación, sátira y periodismo del art. 161 no generan contradicción lógica",
+      "summary_es": "La cláusula final del art. 161 califica las actividades protegidas con «cuando no actualicen alguno de los supuestos previstos en este artículo», evitando una colisión lógica directa entre prohibición y excepción."
+    }
+  ]
+}
