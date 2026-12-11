@@ -14,7 +14,35 @@
     "source_pdf_pages": 257,
     "enacted_corpus_laws": 824,
     "cross_initiative_verified": false,
-    "lean_module": "Iniciativas.LeyGeneralIA_2026_12_10"
+    "lean_module": "Iniciativas.LeyGeneralIA_2026_12_10",
+    "source_url": "https://infosen.senado.gob.mx/sgsp/gaceta/66/3/2026-12-10-1/assets/documentos/Inic_GP_Conjuntas_Inteligencia_Artificial.pdf",
+    "commission": "Comisión de Análisis, Seguimiento y Evaluación sobre la Aplicación y Desarrollo de la Inteligencia Artificial en México",
+    "sponsors": [
+      {
+        "name": "Rolando Rodrigo Zapata Bello",
+        "party": "PRI"
+      },
+      {
+        "name": "Juanita Guerra Mena",
+        "party": "PVEM"
+      },
+      {
+        "name": "Miguel Pavel Jarero Velázquez",
+        "party": "MORENA"
+      },
+      {
+        "name": "Luis Donaldo Colosio Riojas",
+        "party": "MC"
+      },
+      {
+        "name": "Agustín Dorantes Lámbarri",
+        "party": "PAN"
+      },
+      {
+        "name": "Araceli Saucedo Reyes",
+        "party": "MORENA"
+      }
+    ]
   },
   "structure": {
     "titles_count": 14,
@@ -82,7 +110,7 @@
       {
         "id": 8,
         "label": "TÍTULO OCTAVO",
-        "name": "Fomento al Desarrollo, Innovación y Capacidades Nacionales en Inteligencia",
+        "name": "Fomento al Desarrollo, Innovación y Capacidades Nacionales en Inteligencia Artificial",
         "min_art": 111,
         "max_art": 137,
         "count": 27
@@ -90,7 +118,7 @@
       {
         "id": 9,
         "label": "TÍTULO NOVENO",
-        "name": "Evaluación, Clasificación y Gestión de Riesgos en Sistemas de Inteligencia",
+        "name": "Evaluación, Clasificación y Gestión de Riesgos en Sistemas de Inteligencia Artificial",
         "min_art": 138,
         "max_art": 157,
         "count": 20
@@ -2165,6 +2193,18 @@
           "II",
           "III",
           "IV"
+        ],
+        "lists_detail": [
+          {
+            "from": "I",
+            "to": "IV",
+            "lead_in_es": "Supuestos de uso, configuración o despliegue de un sistema de IA con el objeto de causar daño grave a mujeres o niñas"
+          },
+          {
+            "from": "I",
+            "to": "IV",
+            "lead_in_es": "La responsabilidad de un desarrollador o proveedor por estas prácticas requerirá acreditar que:"
+          }
         ]
       },
       {
@@ -2182,6 +2222,18 @@
           "IV",
           "V",
           "VI"
+        ],
+        "lists_detail": [
+          {
+            "from": "I",
+            "to": "V",
+            "lead_in_es": "El Fondo podrá integrarse con:"
+          },
+          {
+            "from": "I",
+            "to": "VI",
+            "lead_in_es": "Las aportaciones privadas deberán:"
+          }
         ]
       },
       {
@@ -2205,6 +2257,18 @@
           "VI",
           "VII",
           "VIII"
+        ],
+        "lists_detail": [
+          {
+            "from": "I",
+            "to": "IX",
+            "lead_in_es": "Obligaciones reforzadas aplicables a sistemas de IA de alto riesgo que incluirán, al menos:"
+          },
+          {
+            "from": "I",
+            "to": "VIII",
+            "lead_in_es": "La intensidad y alcance de las obligaciones reforzadas se determinarán considerando:"
+          }
         ]
       },
       {
@@ -2222,6 +2286,18 @@
           "IV",
           "V",
           "VI"
+        ],
+        "lists_detail": [
+          {
+            "from": "I",
+            "to": "V",
+            "lead_in_es": "Dichas explicaciones deberán incluir, al menos:"
+          },
+          {
+            "from": "I",
+            "to": "VI",
+            "lead_in_es": "Tratándose de servicios financieros, las obligaciones de explicación no implicarán revelar:"
+          }
         ]
       },
       {
@@ -2239,6 +2315,18 @@
           "VI",
           "VII",
           "VIII"
+        ],
+        "lists_detail": [
+          {
+            "from": "I",
+            "to": "III",
+            "lead_in_es": "El Informe Anual tendrá por objeto informar a la sociedad sobre:"
+          },
+          {
+            "from": "I",
+            "to": "VIII",
+            "lead_in_es": "El Informe deberá incluir, al menos:"
+          }
         ]
       },
       {
@@ -2260,6 +2348,23 @@
           "IV",
           "V",
           "VI"
+        ],
+        "lists_detail": [
+          {
+            "from": "I",
+            "to": "IV",
+            "lead_in_es": "Supuestos adicionales para imponer medidas cautelares o provisionales urgentes durante el procedimiento:"
+          },
+          {
+            "from": "I",
+            "to": "V",
+            "lead_in_es": "Tratándose de infraestructura o servicios de operación compartida, la Autoridad Nacional deberá valorar:"
+          },
+          {
+            "from": "I",
+            "to": "VI",
+            "lead_in_es": "Cuando la medida pueda incidir en circulación o acceso a información, opiniones o expresiones, la Autoridad Nacional deberá:"
+          }
         ]
       },
       {
@@ -2280,6 +2385,18 @@
           "IV",
           "V",
           "VI"
+        ],
+        "lists_detail": [
+          {
+            "from": "I",
+            "to": "VIII",
+            "lead_in_es": "La resolución definitiva del procedimiento podrá contener, según proceda:"
+          },
+          {
+            "from": "I",
+            "to": "VI",
+            "lead_in_es": "Las resoluciones que impongan suspensión, retiro, restricción o limitación operativa deberán precisar:"
+          }
         ]
       },
       {
@@ -2301,6 +2418,18 @@
           "VII",
           "VIII",
           "IX"
+        ],
+        "lists_detail": [
+          {
+            "from": "I",
+            "to": "VI",
+            "lead_in_es": "Las multas deberán individualizarse de manera fundada, motivada y proporcional, considerando:"
+          },
+          {
+            "from": "I",
+            "to": "IX",
+            "lead_in_es": "Para determinar el monto de la multa deberán considerarse también:"
+          }
         ]
       }
     ],
@@ -2344,6 +2473,47 @@
         "after_es": "Apartado A. Las multas deberán individualizarse de manera fundada, motivada y proporcional, considerando:\nI. La gravedad del daño o riesgo generado; [...] VI. El impacto social, ambiental o la afectación a la integridad cognitiva...\nApartado B. Para determinar el monto de la multa deberán considerarse también:\nI. La capacidad económica de la persona responsable; [...] IX. La ausencia de antecedentes.",
         "verification_effect_es": "Elimina las 8 colisiones internas de numeración de fracciones (0 citas fraccionarias ambiguas en toda la ley)."
       }
-    ]
+    ],
+    "organ_mentions": {
+      "active": [
+        {
+          "organ": "SECIHTI",
+          "articles": 18
+        },
+        {
+          "organ": "ATDT",
+          "articles": 16
+        },
+        {
+          "organ": "SHCP",
+          "articles": 6
+        },
+        {
+          "organ": "CNBV / Banxico / CNSF / CONSAR",
+          "articles": 3
+        },
+        {
+          "organ": "TFJA",
+          "articles": 2
+        },
+        {
+          "organ": "Secretaría de Economía",
+          "articles": 1
+        }
+      ],
+      "abolished_searched": [
+        "INAI",
+        "IFT",
+        "COFECE",
+        "CONEVAL",
+        "MEJOREDU",
+        "CJF",
+        "PGR",
+        "CONAHCYT / CONACYT",
+        "Distrito Federal"
+      ],
+      "abolished_found": 0,
+      "minimum_wage_mentions": 0
+    }
   }
 }
