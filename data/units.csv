@@ -2994,7 +2994,7 @@ aguascalientes-codigo-civil,transitory:4o,transitory,2991,4o,,false,,,,,,,,1
 aguascalientes-codigo-civil,transitory:5o,transitory,2992,5o,,false,,,,,,,,1
 aguascalientes-codigo-civil,transitory:6o,transitory,2993,6o,,false,,,,,,,,1
 aguascalientes-codigo-civil,transitory:7o,transitory,2994,7o,,false,,,,,,,,2
-aguascalientes-codigo-civil,transitory:8o,transitory,2995,8o,,true,,,,,,,,11
+aguascalientes-codigo-civil,transitory:8o,transitory,2995,8o,,false,,,,,,,,11
 aguascalientes-codigo-civil,transitory:unico,transitory,2996,UNICO,,false,,,,,,,,4
 aguascalientes-codigo-civil,transitory:primero,transitory,2997,PRIMERO,,false,,,,,,,,1
 aguascalientes-codigo-civil,transitory:segundo,transitory,2998,SEGUNDO,,false,,,,,,,,2
@@ -4124,7 +4124,7 @@ aguascalientes-codigo-de-procedimientos-civiles,transitory:quinto#3,transitory,9
 aguascalientes-codigo-de-procedimientos-civiles,transitory:sexto#2,transitory,963,SEXTO,,false,,,,,,,,2
 aguascalientes-codigo-de-procedimientos-civiles,transitory:unico#13,transitory,964,ÚNICO,,false,,,,,,,,2
 aguascalientes-codigo-de-procedimientos-civiles,transitory:primero#7,transitory,965,PRIMERO,,false,,,,,,,,1
-aguascalientes-codigo-de-procedimientos-civiles,transitory:segundo#7,transitory,966,SEGUNDO,,true,,,,,,,,1
+aguascalientes-codigo-de-procedimientos-civiles,transitory:segundo#7,transitory,966,SEGUNDO,,false,,,,,,,,1
 aguascalientes-codigo-de-procedimientos-civiles,transitory:tercero#6,transitory,967,TERCERO,,false,,,,,I|II|III|IV|V|VI|VII,,,2
 aguascalientes-codigo-de-procedimientos-civiles,transitory:cuarto#6,transitory,968,CUARTO,,false,,,,,,,,1
 aguascalientes-codigo-de-procedimientos-civiles,transitory:quinto#4,transitory,969,QUINTO,,false,,,,,,,,1
@@ -4480,7 +4480,7 @@ aguascalientes-codigo-fiscal,transitory:tercero#2,transitory,323,TERCERO,,false,
 aguascalientes-codigo-fiscal,transitory:cuarto#2,transitory,324,CUARTO,,false,,,,,,,,2
 aguascalientes-codigo-fiscal,transitory:unico#3,transitory,325,ÚNICO,,false,,,,,,,,2
 aguascalientes-codigo-fiscal,transitory:primero#5,transitory,326,PRIMERO,,false,,,,,,,,1
-aguascalientes-codigo-fiscal,transitory:segundo#5,transitory,327,SEGUNDO,,true,,,,,,,,1
+aguascalientes-codigo-fiscal,transitory:segundo#5,transitory,327,SEGUNDO,,false,,,,,,,,1
 aguascalientes-codigo-fiscal,transitory:tercero#3,transitory,328,TERCERO,,false,,,,,I|II|III|IV|V|VI|VII,,,2
 aguascalientes-codigo-fiscal,transitory:cuarto#3,transitory,329,CUARTO,,false,,,,,,,,1
 aguascalientes-codigo-fiscal,transitory:quinto#2,transitory,330,QUINTO,,false,,,,,,,,1
@@ -4751,7 +4751,7 @@ aguascalientes-codigo-penal,article:203,article,239,203,203,false,book:tercero,t
 aguascalientes-codigo-penal,article:204,article,240,204,204,false,book:tercero,title:unico,chapter:unico,,,,,1
 aguascalientes-codigo-penal,article:205,article,241,205,205,false,book:tercero,title:unico,chapter:unico,,I|II|III|IV|V,,,4
 aguascalientes-codigo-penal,transitory:primero,transitory,242,PRIMERO,,false,,,,,,,,1
-aguascalientes-codigo-penal,transitory:segundo,transitory,243,SEGUNDO,,true,,,,,,,,1
+aguascalientes-codigo-penal,transitory:segundo,transitory,243,SEGUNDO,,false,,,,,,,,1
 aguascalientes-codigo-penal,transitory:tercero,transitory,244,TERCERO,,false,,,,,I|II|III|IV|V|VI|VII,,,2
 aguascalientes-codigo-penal,transitory:cuarto,transitory,245,CUARTO,,false,,,,,,,,1
 aguascalientes-codigo-penal,transitory:quinto,transitory,246,QUINTO,,false,,,,,,,,1
@@ -12955,13 +12955,13 @@ baja-california-ley-de-hacienda,transitory:cuarto#4,transitory,376,CUARTO,,false
 baja-california-ley-de-hacienda,transitory:quinto#2,transitory,377,QUINTO,,false,,,,,,,,2
 baja-california-ley-de-hacienda,transitory:primero#13,transitory,378,PRIMERO,,false,,,,,,,,1
 baja-california-ley-de-hacienda,transitory:segundo#13,transitory,379,SEGUNDO,,true,,,,,,,,1
-baja-california-ley-de-hacienda,transitory:tercero#8,transitory,380,TERCERO,,true,,,,,,,,1
+baja-california-ley-de-hacienda,transitory:tercero#8,transitory,380,TERCERO,,false,,,,,,,,1
 baja-california-ley-de-hacienda,transitory:cuarto#5,transitory,381,CUARTO,,false,,,,,,,,2
 baja-california-ley-de-hacienda,transitory:quinto#3,transitory,382,QUINTO,,false,,,,,,,,2
 baja-california-ley-de-hacienda,transitory:primero#14,transitory,383,PRIMERO,,false,,,,,,,,1
 baja-california-ley-de-hacienda,transitory:segundo#14,transitory,384,SEGUNDO,,false,,,,,,,,1
 baja-california-ley-de-hacienda,transitory:tercero#9,transitory,385,TERCERO,,false,,,,,,,,1
-baja-california-ley-de-hacienda,transitory:cuarto#6,transitory,386,CUARTO,,true,,,,,,,,2
+baja-california-ley-de-hacienda,transitory:cuarto#6,transitory,386,CUARTO,,false,,,,,,,,2
 baja-california-ley-de-hacienda,transitory:unico#31,transitory,387,ÚNICO,,false,,,,,,,,2
 baja-california-ley-de-hacienda,transitory:unico#32,transitory,388,ÚNICO,,false,,,,,,,,2
 baja-california-ley-de-hacienda,transitory:primero#15,transitory,389,PRIMERO,,false,,,,,,,,1
@@ -19383,7 +19383,7 @@ baja-california-sur-constitucion,transitory:segundo#18,transitory,320,SEGUNDO,,f
 baja-california-sur-constitucion,transitory:tercero#6,transitory,321,TERCERO,,false,,,,,,,,1
 baja-california-sur-constitucion,transitory:cuarto#3,transitory,322,CUARTO,,false,,,,,,,,1
 baja-california-sur-constitucion,transitory:quinto#2,transitory,323,QUINTO,,false,,,,,,,,2
-baja-california-sur-constitucion,transitory:sexto#2,transitory,324,SEXTO,,true,,,,,,,,2
+baja-california-sur-constitucion,transitory:sexto#2,transitory,324,SEXTO,,false,,,,,,,,2
 baja-california-sur-constitucion,transitory:unico#71,transitory,325,UNICO,,false,,,,,,,,2
 baja-california-sur-constitucion,transitory:unico#72,transitory,326,UNICO,,false,,,,,,,,2
 baja-california-sur-constitucion,transitory:primero#20,transitory,327,PRIMERO,,false,,,,,,,,1
@@ -20523,7 +20523,7 @@ baja-california-sur-ley-organica-municipal,transitory:tercero#2,transitory,242,T
 baja-california-sur-ley-organica-municipal,transitory:primero#3,transitory,243,PRIMERO,,false,,,,,,,,1
 baja-california-sur-ley-organica-municipal,transitory:segundo#3,transitory,244,SEGUNDO,,false,,,,,,,,1
 baja-california-sur-ley-organica-municipal,transitory:tercero#3,transitory,245,TERCERO,,false,,,,,,,,1
-baja-california-sur-ley-organica-municipal,transitory:cuarto#2,transitory,246,CUARTO,,true,,,,,,,,3
+baja-california-sur-ley-organica-municipal,transitory:cuarto#2,transitory,246,CUARTO,,false,,,,,,,,3
 baja-california-sur-ley-organica-municipal,transitory:unico#4,transitory,247,ÚNICO,,false,,,,,,,,2
 baja-california-sur-ley-organica-municipal,transitory:primero#4,transitory,248,Primero,,false,,,,,,,,1
 baja-california-sur-ley-organica-municipal,transitory:segundo#4,transitory,249,Segundo,,false,,,,,,,,2
@@ -23655,7 +23655,7 @@ campeche-codigo-civil,transitory:segundo#36,transitory,3093,Segundo,,false,,,,,,
 campeche-codigo-civil,transitory:primero#37,transitory,3094,PRIMERO,,false,,,,,,,,1
 campeche-codigo-civil,transitory:segundo#37,transitory,3095,SEGUNDO,,false,,,,,,,,2
 campeche-codigo-civil,transitory:primero#38,transitory,3096,PRIMERO,,false,,,,,,,,1
-campeche-codigo-civil,transitory:segundo#38,transitory,3097,SEGUNDO,,true,,,,,,,,2
+campeche-codigo-civil,transitory:segundo#38,transitory,3097,SEGUNDO,,false,,,,,,,,2
 campeche-codigo-civil,transitory:primero#39,transitory,3098,PRIMERO,,false,,,,,,,,1
 campeche-codigo-civil,transitory:segundo#39,transitory,3099,SEGUNDO,,false,,,,,,,,2
 campeche-codigo-civil,transitory:primero#40,transitory,3100,Primero,,false,,,,,,,,1
@@ -26447,7 +26447,7 @@ campeche-constitucion,transitory:segundo#10,transitory,220,Segundo,,false,,,,,,,
 campeche-constitucion,transitory:tercero#5,transitory,221,Tercero,,false,,,,,,,,2
 campeche-constitucion,transitory:unico#26,transitory,222,UNICO,,false,,,,,,,,2
 campeche-constitucion,transitory:primero#9,transitory,223,Primero,,false,,,,,,,,2
-campeche-constitucion,transitory:segundo#11,transitory,224,Segundo,,true,,,,,,,,2
+campeche-constitucion,transitory:segundo#11,transitory,224,Segundo,,false,,,,,,,,2
 campeche-constitucion,transitory:primero#10,transitory,225,Primero,,false,,,,,,,,1
 campeche-constitucion,transitory:segundo#12,transitory,226,Segundo,,false,,,,,,,,1
 campeche-constitucion,transitory:tercero#6,transitory,227,Tercero,,false,,,,,,,,1
@@ -27232,7 +27232,7 @@ campeche-ley-de-hacienda-municipal,article:152,article,160,152,152,false,,title:
 campeche-ley-de-hacienda-municipal,article:153,article,161,153,153,false,,title:undecimo,,,,,,2
 campeche-ley-de-hacienda-municipal,article:154,article,162,154,154,false,,title:duodecimo,,,,,,1
 campeche-ley-de-hacienda-municipal,transitory:primero,transitory,163,PRIMERO,,false,,,,,,,,1
-campeche-ley-de-hacienda-municipal,transitory:segundo,transitory,164,SEGUNDO,,true,,,,,,,,1
+campeche-ley-de-hacienda-municipal,transitory:segundo,transitory,164,SEGUNDO,,false,,,,,,,,1
 campeche-ley-de-hacienda-municipal,transitory:tercero,transitory,165,TERCERO,,false,,,,,,,,5
 campeche-ley-de-hacienda-municipal,transitory:unico,transitory,166,UNICO,,false,,,,,,,,2
 campeche-ley-de-hacienda-municipal,transitory:primero#2,transitory,167,PRIMERO,,false,,,,,,,,1
@@ -27872,7 +27872,7 @@ campeche-ley-de-vialidad,transitory:segundo#9,transitory,171,SEGUNDO,,false,,,,,
 campeche-ley-de-vialidad,transitory:tercero#5,transitory,172,TERCERO,,false,,,,,,,,2
 campeche-ley-de-vialidad,transitory:primero#10,transitory,173,Primero,,false,,,,,,,,1
 campeche-ley-de-vialidad,transitory:segundo#10,transitory,174,Segundo,,false,,,,,,,,1
-campeche-ley-de-vialidad,transitory:tercero#6,transitory,175,Tercero,,true,,,,,,,,3
+campeche-ley-de-vialidad,transitory:tercero#6,transitory,175,Tercero,,false,,,,,,,,3
 campeche-ley-de-vialidad,transitory:primero#11,transitory,176,PRIMERO,,false,,,,,,,,1
 campeche-ley-de-vialidad,transitory:segundo#11,transitory,177,SEGUNDO,,false,,,,,,,,1
 campeche-ley-de-vialidad,transitory:tercero#7,transitory,178,TERCERO,,false,,,,,,,,2
@@ -34967,7 +34967,7 @@ cdmx-codigo-fiscal,transitory:segundo#15,transitory,723,SEGUNDO,,false,,,,,,,,1
 cdmx-codigo-fiscal,transitory:tercero#10,transitory,724,TERCERO,,false,,,,,,,,1
 cdmx-codigo-fiscal,transitory:cuarto#8,transitory,725,CUARTO,,false,,,,,,,,1
 cdmx-codigo-fiscal,transitory:quinto#6,transitory,726,QUINTO,,false,,,,,,,,1
-cdmx-codigo-fiscal,transitory:sexto#5,transitory,727,SEXTO,,true,,,,,,,,1
+cdmx-codigo-fiscal,transitory:sexto#5,transitory,727,SEXTO,,false,,,,,,,,1
 cdmx-codigo-fiscal,transitory:septimo#4,transitory,728,SÉPTIMO,,false,,,,,,,,1
 cdmx-codigo-fiscal,transitory:octavo#4,transitory,729,OCTAVO,,false,,,,,,,,2
 cdmx-codigo-fiscal,transitory:noveno#4,transitory,730,NOVENO,,false,,,,,,,,1
@@ -35531,8 +35531,8 @@ cdmx-codigo-penal,transitory:primero#17,transitory,526,PRIMERO,,false,,,,,,,,1
 cdmx-codigo-penal,transitory:segundo#17,transitory,527,SEGUNDO,,false,,,,,,,,1
 cdmx-codigo-penal,transitory:tercero#8,transitory,528,TERCERO,,false,,,,,,,,2
 cdmx-codigo-penal,transitory:primero#18,transitory,529,PRIMERO,,false,,,,,,,,1
-cdmx-codigo-penal,transitory:segundo#18,transitory,530,SEGUNDO,,true,,,,,,,,1
-cdmx-codigo-penal,transitory:tercero#9,transitory,531,TERCERO,,true,,,,,,,,1
+cdmx-codigo-penal,transitory:segundo#18,transitory,530,SEGUNDO,,false,,,,,,,,1
+cdmx-codigo-penal,transitory:tercero#9,transitory,531,TERCERO,,false,,,,,,,,1
 cdmx-codigo-penal,transitory:cuarto#3,transitory,532,CUARTO,,false,,,,,,,,1
 cdmx-codigo-penal,transitory:quinto#2,transitory,533,QUINTO,,false,,,,,,,,3
 cdmx-codigo-penal,transitory:primero#19,transitory,534,PRIMERO,,false,,,,,,,,1
@@ -37449,7 +37449,7 @@ cff,article:151,article,295,151,151,false,,title:v,chapter:iii,section:segunda,I
 cff,article:151-bis,article,296,151 Bis,151-bis,false,,title:v,chapter:iii,section:segunda,I|II|III|IV,,,3
 cff,article:152,article,297,152,152,false,,title:v,chapter:iii,section:segunda,,,,2
 cff,article:153,article,298,153,153,false,,title:v,chapter:iii,section:segunda,,,,6
-cff,article:154,article,299,154,154,true,,title:v,chapter:iii,section:segunda,,,,2
+cff,article:154,article,299,154,154,false,,title:v,chapter:iii,section:segunda,,,,2
 cff,article:155,article,300,155,155,false,,title:v,chapter:iii,section:segunda,I|II|III|IV,,,3
 cff,article:156,article,301,156,156,false,,title:v,chapter:iii,section:segunda,I|II,,a|b|c,3
 cff,article:156-bis,article,302,156-Bis,156-bis,false,,title:v,chapter:iii,section:segunda,I|II,,a|b|c|d,10
@@ -40683,7 +40683,7 @@ chiapas-codigo-civil,transitory:unico#2,transitory,3097,UNICO,,false,,,,,,,,2
 chiapas-codigo-civil,transitory:primero,transitory,3098,PRIMERO,,false,,,,,,,,1
 chiapas-codigo-civil,transitory:segundo,transitory,3099,SEGUNDO,,false,,,,,,,,1
 chiapas-codigo-civil,transitory:tercero,transitory,3100,TERCERO,,false,,,,,,,,2
-chiapas-codigo-civil,transitory:primero#2,transitory,3101,PRIMERO,,true,,,,,,,,1
+chiapas-codigo-civil,transitory:primero#2,transitory,3101,PRIMERO,,false,,,,,,,,1
 chiapas-codigo-civil,transitory:segundo#2,transitory,3102,SEGUNDO,,false,,,,,,,,2
 chiapas-codigo-civil,transitory:unico#3,transitory,3103,UNICO,,false,,,,,,,,2
 chiapas-codigo-civil,transitory:unico#4,transitory,3104,UNICO,,false,,,,,,,,2
@@ -41862,7 +41862,7 @@ chiapas-codigo-de-procedimientos-civiles,transitory:segundo#3,transitory,1047,SE
 chiapas-codigo-de-procedimientos-civiles,transitory:tercero,transitory,1048,TERCERO,,false,,,,,,,,1
 chiapas-codigo-de-procedimientos-civiles,transitory:cuarto,transitory,1049,CUARTO,,false,,,,,,,,2
 chiapas-codigo-de-procedimientos-civiles,transitory:primero#4,transitory,1050,PRIMERO,,false,,,,,,,,1
-chiapas-codigo-de-procedimientos-civiles,transitory:segundo#4,transitory,1051,SEGUNDO,,true,,,,,,,,2
+chiapas-codigo-de-procedimientos-civiles,transitory:segundo#4,transitory,1051,SEGUNDO,,false,,,,,,,,2
 chiapas-codigo-de-procedimientos-civiles,transitory:primero#5,transitory,1052,PRIMERO,,false,,,,,,,,1
 chiapas-codigo-de-procedimientos-civiles,transitory:segundo#5,transitory,1053,SEGUNDO,,false,,,,,,,,2
 chiapas-codigo-de-procedimientos-civiles,transitory:unico#2,transitory,1054,UNICO,,false,,,,,,,,2
@@ -47983,7 +47983,7 @@ chihuahua-codigo-civil,transitory:primero#6,transitory,3019,PRIMERO,,false,,,,,,
 chihuahua-codigo-civil,transitory:unico#4,transitory,3020,UNICO,,false,,,,,,,,2
 chihuahua-codigo-civil,transitory:unico#5,transitory,3021,ÚNICO,,false,,,,,,,,3
 chihuahua-codigo-civil,transitory:primero#7,transitory,3022,PRIMERO,,false,,,,,,,,1
-chihuahua-codigo-civil,transitory:segundo#5,transitory,3023,SEGUNDO,,true,,,,,,,,3
+chihuahua-codigo-civil,transitory:segundo#5,transitory,3023,SEGUNDO,,false,,,,,,,,3
 chihuahua-codigo-civil,transitory:unico#6,transitory,3024,ÚNICO,,false,,,,,,,,2
 chihuahua-codigo-civil,transitory:unico#7,transitory,3025,UNICO,,false,,,,,,,,2
 chihuahua-codigo-civil,transitory:unico#8,transitory,3026,UNICO,,false,,,,,,,,2
@@ -55785,7 +55785,7 @@ coahuila-codigo-civil,transitory:segundo#36,transitory,3849,SEGUNDO,,false,,,,,,
 coahuila-codigo-civil,transitory:tercero#11,transitory,3850,TERCERO,,false,,,,,,,,2
 coahuila-codigo-civil,transitory:primero#37,transitory,3851,PRIMERO,,false,,,,,,,,1
 coahuila-codigo-civil,transitory:segundo#37,transitory,3852,SEGUNDO,,false,,,,,,,,1
-coahuila-codigo-civil,transitory:tercero#12,transitory,3853,TERCERO,,true,,,,,,,,2
+coahuila-codigo-civil,transitory:tercero#12,transitory,3853,TERCERO,,false,,,,,,,,2
 coahuila-codigo-civil,transitory:primero#38,transitory,3854,PRIMERO,,false,,,,,,,,1
 coahuila-codigo-civil,transitory:segundo#38,transitory,3855,SEGUNDO,,false,,,,,,,,2
 coahuila-codigo-civil,transitory:primero#39,transitory,3856,PRIMERO,,false,,,,,,,,1
@@ -58987,7 +58987,7 @@ coahuila-constitucion,transitory:segundo#45,transitory,419,SEGUNDO,,false,,,,,,,
 coahuila-constitucion,transitory:primero#46,transitory,420,PRIMERO,,false,,,,,,,,1
 coahuila-constitucion,transitory:segundo#46,transitory,421,SEGUNDO,,false,,,,,,,,2
 coahuila-constitucion,transitory:primero#47,transitory,422,PRIMERO,,false,,,,,,,,1
-coahuila-constitucion,transitory:segundo#47,transitory,423,SEGUNDO,,true,,,,,,,,1
+coahuila-constitucion,transitory:segundo#47,transitory,423,SEGUNDO,,false,,,,,,,,1
 coahuila-constitucion,transitory:tercero#20,transitory,424,TERCERO,,false,,,,,,,,1
 coahuila-constitucion,transitory:cuarto#12,transitory,425,CUARTO,,false,,,,,,,,1
 coahuila-constitucion,transitory:quinto#9,transitory,426,QUINTO,,false,,,,,,,,2
@@ -59564,7 +59564,7 @@ coahuila-ley-de-hacienda,transitory:segundo#18,transitory,309,SEGUNDO,,false,,,,
 coahuila-ley-de-hacienda,transitory:primero#19,transitory,310,PRIMERO,,false,,,,,,,,1
 coahuila-ley-de-hacienda,transitory:segundo#19,transitory,311,SEGUNDO,,false,,,,,,,,2
 coahuila-ley-de-hacienda,transitory:primero#20,transitory,312,PRIMERO,,false,,,,,,,,1
-coahuila-ley-de-hacienda,transitory:segundo#20,transitory,313,SEGUNDO,,true,,,,,,,,1
+coahuila-ley-de-hacienda,transitory:segundo#20,transitory,313,SEGUNDO,,false,,,,,,,,1
 coahuila-ley-de-hacienda,transitory:tercero#14,transitory,314,TERCERO,,false,,,,,,,,1
 coahuila-ley-de-hacienda,transitory:cuarto#4,transitory,315,CUARTO,,false,,,,,,,,2
 coahuila-ley-de-hacienda,transitory:primero#21,transitory,316,PRIMERO,,false,,,,,,,,1
@@ -70938,7 +70938,7 @@ colima-codigo-civil,transitory:unico#30,transitory,3122,ÚNICO,,false,,,,,,,,2
 colima-codigo-civil,transitory:unico#31,transitory,3123,ÚNICO,,false,,,,,,,,2
 colima-codigo-civil,transitory:unico#32,transitory,3124,ÚNICO,,false,,,,,,,,2
 colima-codigo-civil,transitory:primero#9,transitory,3125,PRIMERO,,false,,,,,,,,1
-colima-codigo-civil,transitory:segundo#8,transitory,3126,SEGUNDO,,true,,,,,,,,1
+colima-codigo-civil,transitory:segundo#8,transitory,3126,SEGUNDO,,false,,,,,,,,1
 colima-codigo-civil,transitory:tercero#4,transitory,3127,TERCERO,,false,,,,,,,,1
 colima-codigo-civil,transitory:cuarto#2,transitory,3128,CUARTO,,false,,,,,,,,2
 colima-codigo-civil,transitory:quinto,transitory,3129,QUINTO,,false,,,,,,,,2
@@ -73385,7 +73385,7 @@ colima-ley-de-condominio,article:42,article,41,42,42,false,,,chapter:vii,,,,,3
 colima-ley-de-condominio,article:43,article,42,43,43,false,,,chapter:vii,,,,,1
 colima-ley-de-condominio,article:44,article,43,44,44,false,,,chapter:vii,,,,,1
 colima-ley-de-condominio,transitory:primero,transitory,44,PRIMERO,,false,,,,,,,,1
-colima-ley-de-condominio,transitory:segundo,transitory,45,SEGUNDO,,true,,,,,,,,1
+colima-ley-de-condominio,transitory:segundo,transitory,45,SEGUNDO,,false,,,,,,,,1
 colima-ley-de-condominio,transitory:tercero,transitory,46,TERCERO,,false,,,,,,,,6
 colima-ley-de-condominio,transitory:primero#2,transitory,47,PRIMERO,,false,,,,,,,,1
 colima-ley-de-condominio,transitory:segundo#2,transitory,48,Segundo,,false,,,,,,,,2
@@ -74609,7 +74609,7 @@ colima-ley-municipal,transitory:unico#18,transitory,221,ÚNICO,,false,,,,,,,,2
 colima-ley-municipal,transitory:unico#19,transitory,222,ÚNICO,,false,,,,,,,,2
 colima-ley-municipal,transitory:primero#21,transitory,223,PRIMERO,,false,,,,,,,,1
 colima-ley-municipal,transitory:segundo#21,transitory,224,SEGUNDO,,false,,,,,,,,1
-colima-ley-municipal,transitory:tercero#10,transitory,225,TERCERO,,true,,,,,,,,2
+colima-ley-municipal,transitory:tercero#10,transitory,225,TERCERO,,false,,,,,,,,2
 colima-ley-municipal,transitory:unico#20,transitory,226,ÚNICO,,false,,,,,,,,2
 colima-ley-municipal,transitory:primero#22,transitory,227,PRIMERO,,false,,,,,,,,1
 colima-ley-municipal,transitory:segundo#22,transitory,228,SEGUNDO,,false,,,,,,,,1
@@ -79893,7 +79893,7 @@ durango-codigo-penal,transitory:primero#34,transitory,585,PRIMERO,,false,,,,,,,,
 durango-codigo-penal,transitory:segundo#34,transitory,586,SEGUNDO,,false,,,,,,,,2
 durango-codigo-penal,transitory:primero#35,transitory,587,PRIMERO,,false,,,,,,,,1
 durango-codigo-penal,transitory:segundo#35,transitory,588,SEGUNDO,,false,,,,,,,,1
-durango-codigo-penal,transitory:tercero#15,transitory,589,TERCERO,,true,,,,,,,,2
+durango-codigo-penal,transitory:tercero#15,transitory,589,TERCERO,,false,,,,,,,,2
 durango-codigo-penal,transitory:primero#36,transitory,590,PRIMERO,,false,,,,,,,,1
 durango-codigo-penal,transitory:segundo#36,transitory,591,SEGUNDO,,false,,,,,,,,2
 durango-codigo-penal,transitory:primero#37,transitory,592,PRIMERO,,false,,,,,,,,1
@@ -80407,7 +80407,7 @@ durango-constitucion,transitory:decimo-cuarto,transitory,295,DÉCIMO CUARTO,,fal
 durango-constitucion,transitory:unico#26,transitory,296,ÚNICO,,false,,,,,,,,3
 durango-constitucion,transitory:primero#19,transitory,297,PRIMERO,,false,,,,,,,,1
 durango-constitucion,transitory:segundo#19,transitory,298,SEGUNDO,,false,,,,,,,,1
-durango-constitucion,transitory:tercero#8,transitory,299,TERCERO,,true,,,,,,,,1
+durango-constitucion,transitory:tercero#8,transitory,299,TERCERO,,false,,,,,,,,1
 durango-constitucion,transitory:cuarto#5,transitory,300,CUARTO,,false,,,,,,,,2
 durango-constitucion,transitory:primero#20,transitory,301,PRIMERO,,false,,,,,,,,1
 durango-constitucion,transitory:segundo#20,transitory,302,SEGUNDO,,false,,,,,,,,2
@@ -80423,7 +80423,7 @@ durango-constitucion,transitory:cuarto#6,transitory,311,CUARTO,,false,,,,,,,,1
 durango-constitucion,transitory:quinto#4,transitory,312,QUINTO,,false,,,,,,,,1
 durango-constitucion,transitory:sexto#2,transitory,313,SEXTO,,false,,,,,,,,2
 durango-constitucion,transitory:primero#24,transitory,314,PRIMERO,,false,,,,,,,,1
-durango-constitucion,transitory:segundo#24,transitory,315,SEGUNDO,,true,,,,,,,,2
+durango-constitucion,transitory:segundo#24,transitory,315,SEGUNDO,,false,,,,,,,,2
 durango-constitucion,transitory:primero#25,transitory,316,PRIMERO,,false,,,,,,,,1
 durango-constitucion,transitory:segundo#25,transitory,317,SEGUNDO,,false,,,,,,,,2
 durango-constitucion,transitory:primero#26,transitory,318,Primero,,false,,,,,,,,1
@@ -80544,7 +80544,7 @@ durango-constitucion,transitory:quinto#12,transitory,432,Quinto,,false,,,,,,,,4
 durango-constitucion,transitory:sexto#8,transitory,433,Sexto,,false,,,,,,,,2
 durango-constitucion,transitory:septimo#6,transitory,434,Séptimo,,false,,,,,,,,1
 durango-constitucion,transitory:octavo#6,transitory,435,Octavo,,true,,,,,,,,1
-durango-constitucion,transitory:noveno#4,transitory,436,Noveno,,true,,,,,,,,2
+durango-constitucion,transitory:noveno#4,transitory,436,Noveno,,false,,,,,,,,2
 durango-constitucion,transitory:primero#52,transitory,437,PRIMERO,,false,,,,,,,,1
 durango-constitucion,transitory:segundo#53,transitory,438,SEGUNDO,,false,,,,,,,,2
 durango-constitucion,transitory:primero#53,transitory,439,PRIMERO,,false,,,,,,,,1
@@ -80624,7 +80624,7 @@ durango-constitucion,transitory:segundo#78,transitory,512,SEGUNDO,,false,,,,,,,,
 durango-constitucion,transitory:tercero#44,transitory,513,TERCERO,,false,,,,,,,,1
 durango-constitucion,transitory:cuarto#25,transitory,514,CUARTO,,false,,,,,,,,2
 durango-constitucion,transitory:primero#78,transitory,515,PRIMERO,,false,,,,,,,,1
-durango-constitucion,transitory:segundo#79,transitory,516,SEGUNDO,,true,,,,,,,,2
+durango-constitucion,transitory:segundo#79,transitory,516,SEGUNDO,,false,,,,,,,,2
 durango-constitucion,transitory:primero#79,transitory,517,PRIMERO,,false,,,,,,,,1
 durango-constitucion,transitory:segundo#80,transitory,518,SEGUNDO,,false,,,,,,,,2
 durango-constitucion,transitory:primero#80,transitory,519,PRIMERO,,false,,,,,,,,1
@@ -81175,7 +81175,7 @@ durango-ley-de-hacienda-municipal,transitory:unico,transitory,207,ÚNICO,,false,
 durango-ley-de-hacienda-municipal,transitory:primero#3,transitory,208,PRIMERO,,false,,,,,,,,1
 durango-ley-de-hacienda-municipal,transitory:segundo#3,transitory,209,SEGUNDO,,false,,,,,,,,3
 durango-ley-de-hacienda-municipal,transitory:septimo#2,transitory,210,SEPTIMO,,false,,,,,,,,1
-durango-ley-de-hacienda-municipal,transitory:decimo-segundo,transitory,211,DÉCIMO SEGUNDO,,true,,,,,,,,3
+durango-ley-de-hacienda-municipal,transitory:decimo-segundo,transitory,211,DÉCIMO SEGUNDO,,false,,,,,,,,3
 durango-ley-de-hacienda-municipal,transitory:septimo#3,transitory,212,SÉPTIMO,,false,,,,,,,,1
 durango-ley-de-hacienda-municipal,transitory:decimo,transitory,213,DÉCIMO,,false,,,,,,,,2
 durango-ley-de-hacienda-municipal,transitory:primero#4,transitory,214,PRIMERO,,false,,,,,,,,1
@@ -81190,7 +81190,7 @@ durango-ley-de-hacienda-municipal,transitory:noveno,transitory,222,NOVENO,,false
 durango-ley-de-hacienda-municipal,transitory:decimo#2,transitory,223,DÉCIMO,,false,,,,,,,,2
 durango-ley-de-hacienda-municipal,transitory:decimo-primero,transitory,224,DÉCIMO PRIMERO,,false,,,,,,,,1
 durango-ley-de-hacienda-municipal,transitory:decimo-segundo#2,transitory,225,DÉCIMO SEGUNDO,,false,,,,,,,,1
-durango-ley-de-hacienda-municipal,transitory:decimo-tercero,transitory,226,DÉCIMO TERCERO,,true,,,,,,,,1
+durango-ley-de-hacienda-municipal,transitory:decimo-tercero,transitory,226,DÉCIMO TERCERO,,false,,,,,,,,1
 durango-ley-de-hacienda-municipal,transitory:decimo-cuarto,transitory,227,DÉCIMO CUARTO,,false,,,,,,,,2
 durango-ley-de-hacienda-municipal,transitory:primero#5,transitory,228,PRIMERO,,false,,,,,,,,1
 durango-ley-de-hacienda-municipal,transitory:segundo#5,transitory,229,SEGUNDO,,false,,,,,,,,2
@@ -81369,7 +81369,7 @@ durango-ley-de-transito,article:53,article,57,53,53,false,,,chapter:noveno,,,,,1
 durango-ley-de-transito,article:54,article,58,54,54,false,,,chapter:noveno,,,,,1
 durango-ley-de-transito,article:55,article,59,55,55,false,,,chapter:noveno,,,,,1
 durango-ley-de-transito,transitory:primero,transitory,60,PRIMERO,,false,,,,,,,,1
-durango-ley-de-transito,transitory:segundo,transitory,61,SEGUNDO,,true,,,,,,,,1
+durango-ley-de-transito,transitory:segundo,transitory,61,SEGUNDO,,false,,,,,,,,1
 durango-ley-de-transito,transitory:tercero,transitory,62,TERCERO,,false,,,,,,,,1
 durango-ley-de-transito,transitory:cuarto,transitory,63,CUARTO,,false,,,,,,,,1
 durango-ley-de-transito,transitory:quinto,transitory,64,QUINTO,,false,,,,,,,,1
@@ -81944,7 +81944,7 @@ durango-ley-organica-municipal,transitory:segundo#19,transitory,300,SEGUNDO,,fal
 durango-ley-organica-municipal,transitory:primero#20,transitory,301,PRIMERO,,false,,,,,,,,1
 durango-ley-organica-municipal,transitory:segundo#20,transitory,302,SEGUNDO,,false,,,,,,,,2
 durango-ley-organica-municipal,transitory:primero#21,transitory,303,PRIMERO,,false,,,,,,,,1
-durango-ley-organica-municipal,transitory:segundo#21,transitory,304,SEGUNDO,,true,,,,,,,,2
+durango-ley-organica-municipal,transitory:segundo#21,transitory,304,SEGUNDO,,false,,,,,,,,2
 durango-ley-organica-municipal,transitory:primero#22,transitory,305,PRIMERO,,false,,,,,,,,1
 durango-ley-organica-municipal,transitory:segundo#22,transitory,306,SEGUNDO,,false,,,,,,,,2
 durango-ley-organica-municipal,transitory:primero#23,transitory,307,PRIMERO,,false,,,,,,,,1
@@ -88065,7 +88065,7 @@ edomex-codigo-penal,transitory:segundo#154,transitory,998,SEGUNDO,,false,,,,,,,,
 edomex-codigo-penal,transitory:tercero#65,transitory,999,TERCERO,,false,,,,,,,,2
 edomex-codigo-penal,transitory:primero#156,transitory,1000,PRIMERO,,false,,,,,,,,1
 edomex-codigo-penal,transitory:segundo#155,transitory,1001,SEGUNDO,,false,,,,,,,,1
-edomex-codigo-penal,transitory:tercero#66,transitory,1002,TERCERO,,true,,,,,,,,2
+edomex-codigo-penal,transitory:tercero#66,transitory,1002,TERCERO,,false,,,,,,,,2
 edomex-codigo-penal,transitory:primero#157,transitory,1003,PRIMERO,,false,,,,,,,,1
 edomex-codigo-penal,transitory:segundo#156,transitory,1004,SEGUNDO,,false,,,,,,,,2
 edomex-codigo-penal,transitory:primero#158,transitory,1005,PRIMERO,,false,,,,,,,,1
@@ -90702,7 +90702,7 @@ guanajuato-codigo-civil,article:469,article,504,469,469,false,book:primero,title
 guanajuato-codigo-civil,article:470,article,505,470,470,false,book:primero,title:octavo,chapter:i,,,,,1
 guanajuato-codigo-civil,article:471,article,506,471,471,false,book:primero,title:octavo,chapter:i,,,,,1
 guanajuato-codigo-civil,article:472,article,507,472,472,false,book:primero,title:octavo,chapter:i,,,,,2
-guanajuato-codigo-civil,article:473,article,508,473,473,true,book:primero,title:octavo,chapter:i,,,,,3
+guanajuato-codigo-civil,article:473,article,508,473,473,false,book:primero,title:octavo,chapter:i,,,,,3
 guanajuato-codigo-civil,article:474,article,509,474,474,false,book:primero,title:octavo,chapter:i,,,,,1
 guanajuato-codigo-civil,article:474-a,article,510,474-A,474-a,false,book:primero,title:octavo,chapter:i,,,,,4
 guanajuato-codigo-civil,article:475,article,511,475,475,false,book:primero,title:octavo,chapter:i,,,,,1
@@ -93351,18 +93351,18 @@ guanajuato-codigo-civil,transitory:segundo#2,transitory,3153,Segundo,,false,,,,,
 guanajuato-codigo-civil,transitory:primero#3,transitory,3154,PRIMERO,,false,,,,,,,,1
 guanajuato-codigo-civil,transitory:segundo#3,transitory,3155,SEGUNDO,,false,,,,,,,,1
 guanajuato-codigo-civil,transitory:tercero#2,transitory,3156,TERCERO,,false,,,,,,,,1
-guanajuato-codigo-civil,transitory:cuarto#2,transitory,3157,CUARTO,,true,,,,,,,,1
-guanajuato-codigo-civil,transitory:quinto,transitory,3158,QUINTO,,true,,,,,,,,2
+guanajuato-codigo-civil,transitory:cuarto#2,transitory,3157,CUARTO,,false,,,,,,,,1
+guanajuato-codigo-civil,transitory:quinto,transitory,3158,QUINTO,,false,,,,,,,,2
 guanajuato-codigo-civil,transitory:primero#4,transitory,3159,Primero,,false,,,,,,,,1
 guanajuato-codigo-civil,transitory:segundo#4,transitory,3160,Segundo,,false,,,,,,,,2
 guanajuato-codigo-civil,transitory:primero#5,transitory,3161,Primero,,false,,,,,,,,1
-guanajuato-codigo-civil,transitory:segundo#5,transitory,3162,Segundo,,true,,,,,,,,3
+guanajuato-codigo-civil,transitory:segundo#5,transitory,3162,Segundo,,false,,,,,,,,3
 guanajuato-codigo-civil,transitory:unico#33,transitory,3163,Único,,false,,,,,,,,3
 guanajuato-codigo-civil,transitory:primero#6,transitory,3164,Primero,,false,,,,,,,,1
 guanajuato-codigo-civil,transitory:segundo#6,transitory,3165,Segundo,,false,,,,,,,,1
 guanajuato-codigo-civil,transitory:tercero#3,transitory,3166,Tercero,,false,,,,,,,,1
 guanajuato-codigo-civil,transitory:cuarto#3,transitory,3167,Cuarto,,false,,,,,,,,1
-guanajuato-codigo-civil,transitory:quinto#2,transitory,3168,Quinto,,true,,,,,,,,2
+guanajuato-codigo-civil,transitory:quinto#2,transitory,3168,Quinto,,false,,,,,,,,2
 guanajuato-codigo-civil,transitory:primero#7,transitory,3169,Primero,,false,,,,,,,,1
 guanajuato-codigo-civil,transitory:segundo#7,transitory,3170,Segundo,,false,,,,,,,,1
 guanajuato-codigo-civil,transitory:tercero#4,transitory,3171,Tercero,,false,,,,,,,,2
@@ -94407,7 +94407,7 @@ guanajuato-codigo-de-procedimientos-civiles,transitory:unico#2,transitory,953,UN
 guanajuato-codigo-de-procedimientos-civiles,transitory:primero#3,transitory,954,PRIMERO,,false,,,,,,,,1
 guanajuato-codigo-de-procedimientos-civiles,transitory:segundo#3,transitory,955,SEGUNDO,,false,,,,,,,,1
 guanajuato-codigo-de-procedimientos-civiles,transitory:tercero,transitory,956,TERCERO,,false,,,,,,,,2
-guanajuato-codigo-de-procedimientos-civiles,transitory:primero#4,transitory,957,PRIMERO,,true,,,,,,,,1
+guanajuato-codigo-de-procedimientos-civiles,transitory:primero#4,transitory,957,PRIMERO,,false,,,,,,,,1
 guanajuato-codigo-de-procedimientos-civiles,transitory:segundo#4,transitory,958,SEGUNDO,,false,,,,,,,,2
 guanajuato-codigo-de-procedimientos-civiles,transitory:unico#3,transitory,959,UNICO,,false,,,,,,,,3
 guanajuato-codigo-de-procedimientos-civiles,transitory:unico#4,transitory,960,UNICO,,false,,,,,,,,3
@@ -95177,9 +95177,9 @@ guanajuato-codigo-penal,article:299,article,405,299,299,false,book:segundo,title
 guanajuato-codigo-penal,article:300,article,406,300,300,false,book:segundo,title:septimo,chapter:iv,,,,,1
 guanajuato-codigo-penal,transitory:primero,transitory,407,Primero,,false,,,,,,,,1
 guanajuato-codigo-penal,transitory:segundo,transitory,408,Segundo,,false,,,,,,,,1
-guanajuato-codigo-penal,transitory:tercero,transitory,409,Tercero,,true,,,,,,,,1
-guanajuato-codigo-penal,transitory:cuarto,transitory,410,Cuarto,,true,,,,,,,,1
-guanajuato-codigo-penal,transitory:quinto,transitory,411,Quinto,,true,,,,,,,,1
+guanajuato-codigo-penal,transitory:tercero,transitory,409,Tercero,,false,,,,,,,,1
+guanajuato-codigo-penal,transitory:cuarto,transitory,410,Cuarto,,false,,,,,,,,1
+guanajuato-codigo-penal,transitory:quinto,transitory,411,Quinto,,false,,,,,,,,1
 guanajuato-codigo-penal,transitory:sexto,transitory,412,Sexto,,false,,,,,,,,1
 guanajuato-codigo-penal,transitory:septimo,transitory,413,Séptimo,,false,,,,,,,,8
 guanajuato-codigo-penal,transitory:unico,transitory,414,Único,,false,,,,,,,,2
@@ -95603,7 +95603,7 @@ guanajuato-constitucion,transitory:unico#33,transitory,311,Único,,false,,,,,,,,
 guanajuato-constitucion,transitory:unico#34,transitory,312,Único,,false,,,,,,,,3
 guanajuato-constitucion,transitory:primero#32,transitory,313,Primero,,false,,,,,,,,2
 guanajuato-constitucion,transitory:segundo#37,transitory,314,Segundo,,false,,,,,,,,2
-guanajuato-constitucion,transitory:tercero#22,transitory,315,Tercero,,true,,,,,,,,2
+guanajuato-constitucion,transitory:tercero#22,transitory,315,Tercero,,false,,,,,,,,2
 guanajuato-constitucion,transitory:unico#35,transitory,316,Único,,false,,,,,,,,2
 guanajuato-constitucion,transitory:primero#33,transitory,317,Primero,,false,,,,,,,,1
 guanajuato-constitucion,transitory:segundo#38,transitory,318,Segundo,,false,,,,,,,,1
@@ -99633,8 +99633,8 @@ guerrero-codigo-civil,transitory:unico#2,transitory,2980,ÚNICO,,false,,,,,,,,3
 guerrero-codigo-civil,transitory:unico#3,transitory,2981,ÚNICO,,false,,,,,,,,3
 guerrero-codigo-civil,transitory:primero#7,transitory,2982,PRIMERO,,false,,,,,,,,1
 guerrero-codigo-civil,transitory:segundo#7,transitory,2983,SEGUNDO,,false,,,,,,,,1
-guerrero-codigo-civil,transitory:tercero#3,transitory,2984,TERCERO,,true,,,,,,,,1
-guerrero-codigo-civil,transitory:cuarto#2,transitory,2985,CUARTO,,true,,,,,,,,1
+guerrero-codigo-civil,transitory:tercero#3,transitory,2984,TERCERO,,false,,,,,,,,1
+guerrero-codigo-civil,transitory:cuarto#2,transitory,2985,CUARTO,,false,,,,,,,,1
 guerrero-codigo-civil,transitory:quinto,transitory,2986,QUINTO,,false,,,,,,,,1
 guerrero-codigo-civil,transitory:sexto,transitory,2987,SEXTO,,false,,,,,,,,1
 guerrero-codigo-civil,transitory:septimo,transitory,2988,SÉPTIMO,,false,,,,,,,,2
@@ -99690,7 +99690,7 @@ guerrero-codigo-civil,transitory:primero#23,transitory,3037,PRIMERO,,false,,,,,,
 guerrero-codigo-civil,transitory:segundo#23,transitory,3038,SEGUNDO,,false,,,,,,,,1
 guerrero-codigo-civil,transitory:tercero#14,transitory,3039,TERCERO,,false,,,,,,,,2
 guerrero-codigo-civil,transitory:primero#24,transitory,3040,PRIMERO,,false,,,,,,,,1
-guerrero-codigo-civil,transitory:segundo#24,transitory,3041,SEGUNDO,,true,,,,,,,,1
+guerrero-codigo-civil,transitory:segundo#24,transitory,3041,SEGUNDO,,false,,,,,,,,1
 guerrero-codigo-civil,transitory:tercero#15,transitory,3042,TERCERO,,false,,,,,,,,1
 guerrero-codigo-civil,transitory:cuarto#9,transitory,3043,CUARTO,,false,,,,,,,,1
 guerrero-codigo-civil,transitory:quinto#3,transitory,3044,QUINTO,,false,,,,,,,,1
@@ -100537,8 +100537,8 @@ guerrero-codigo-de-procedimientos-civiles,transitory:segundo#5,transitory,814,SE
 guerrero-codigo-de-procedimientos-civiles,transitory:unico#2,transitory,815,ÚNICO,,false,,,,,,,,2
 guerrero-codigo-de-procedimientos-civiles,transitory:primero#6,transitory,816,PRIMERO,,false,,,,,,,,1
 guerrero-codigo-de-procedimientos-civiles,transitory:segundo#6,transitory,817,SEGUNDO,,false,,,,,,,,1
-guerrero-codigo-de-procedimientos-civiles,transitory:tercero,transitory,818,TERCERO,,true,,,,,,,,1
-guerrero-codigo-de-procedimientos-civiles,transitory:cuarto,transitory,819,CUARTO,,true,,,,,,,,1
+guerrero-codigo-de-procedimientos-civiles,transitory:tercero,transitory,818,TERCERO,,false,,,,,,,,1
+guerrero-codigo-de-procedimientos-civiles,transitory:cuarto,transitory,819,CUARTO,,false,,,,,,,,1
 guerrero-codigo-de-procedimientos-civiles,transitory:quinto,transitory,820,QUINTO,,false,,,,,,,,1
 guerrero-codigo-de-procedimientos-civiles,transitory:sexto,transitory,821,SEXTO,,false,,,,,,,,1
 guerrero-codigo-de-procedimientos-civiles,transitory:septimo,transitory,822,SÉPTIMO,,false,,,,,,,,2
@@ -101730,10 +101730,10 @@ guerrero-constitucion,transitory:segundo#18,transitory,322,SEGUNDO,,false,,,,,,,
 guerrero-constitucion,transitory:unico#35,transitory,323,UNICO,,false,,,,,,,,3
 guerrero-constitucion,transitory:primero#20,transitory,324,PRIMERO,,false,,,,,,,,1
 guerrero-constitucion,transitory:segundo#19,transitory,325,SEGUNDO,,false,,,,,,,,1
-guerrero-constitucion,transitory:tercero#6,transitory,326,TERCERO,,true,,,,,,,,3
+guerrero-constitucion,transitory:tercero#6,transitory,326,TERCERO,,false,,,,,,,,3
 guerrero-constitucion,transitory:unico#36,transitory,327,UNICO,,false,,,,,,,,2
 guerrero-constitucion,transitory:primero#21,transitory,328,PRIMERO,,false,,,,,,,,1
-guerrero-constitucion,transitory:segundo#20,transitory,329,SEGUNDO,,true,,,,,,,,2
+guerrero-constitucion,transitory:segundo#20,transitory,329,SEGUNDO,,false,,,,,,,,2
 guerrero-constitucion,transitory:unico#37,transitory,330,UNICO,,false,,,,,,,,2
 guerrero-constitucion,transitory:unico#38,transitory,331,UNICO,,false,,,,,,,,2
 guerrero-constitucion,transitory:unico#39,transitory,332,UNICO,,false,,,,,,,,2
@@ -103562,7 +103562,7 @@ guerrero-ley-organica-municipal,transitory:unico,transitory,341,UNICO,,false,,,,
 guerrero-ley-organica-municipal,transitory:primero#2,transitory,342,PRIMERO,,false,,,,,,,,1
 guerrero-ley-organica-municipal,transitory:segundo#2,transitory,343,SEGUNDO,,false,,,,,,,,3
 guerrero-ley-organica-municipal,transitory:primero#3,transitory,344,PRIMERO,,false,,,,,,,,1
-guerrero-ley-organica-municipal,transitory:segundo#3,transitory,345,SEGUNDO,,true,,,,,,,,1
+guerrero-ley-organica-municipal,transitory:segundo#3,transitory,345,SEGUNDO,,false,,,,,,,,1
 guerrero-ley-organica-municipal,transitory:tercero#2,transitory,346,TERCERO,,false,,,,,,,,2
 guerrero-ley-organica-municipal,transitory:unico#2,transitory,347,UNICO,,false,,,,,,,,2
 guerrero-ley-organica-municipal,transitory:primero#4,transitory,348,PRIMERO,,false,,,,,,,,1
@@ -106931,7 +106931,7 @@ hidalgo-codigo-civil,transitory:3,transitory,3174,3,,false,,,,,,,,2
 hidalgo-codigo-civil,transitory:primero#7,transitory,3175,PRIMERO,,false,,,,,,,,1
 hidalgo-codigo-civil,transitory:segundo#6,transitory,3176,SEGUNDO,,false,,,,,,,,2
 hidalgo-codigo-civil,transitory:primero#8,transitory,3177,PRIMERO,,false,,,,,,,,1
-hidalgo-codigo-civil,transitory:segundo#7,transitory,3178,SEGUNDO,,true,,,,,,,,2
+hidalgo-codigo-civil,transitory:segundo#7,transitory,3178,SEGUNDO,,false,,,,,,,,2
 hidalgo-codigo-civil,transitory:tercero#4,transitory,3179,TERCERO,,false,,,,,,,,2
 hidalgo-codigo-civil,transitory:cuarto#4,transitory,3180,CUARTO,,false,,,,,,,,1
 hidalgo-codigo-civil,transitory:quinto#2,transitory,3181,QUINTO,,false,,,,,,,,2
@@ -108572,7 +108572,7 @@ hidalgo-codigo-penal,article:243,article,277,243,243,true,book:segundo,title:oct
 hidalgo-codigo-penal,article:243-bis,article,278,243 BIS,243-bis,false,book:segundo,title:octavo,chapter:ix,,I|II|III|IV,,,4
 hidalgo-codigo-penal,article:243-ter,article,279,243 TER,243-ter,false,book:segundo,title:octavo,chapter:ix,,I|II|III|IV|V|VI,,,2
 hidalgo-codigo-penal,article:243-quater,article,280,243 QUÁTER,243-quater,false,book:segundo,title:octavo,chapter:ix,,I|II|III|IV|V|VI,,,2
-hidalgo-codigo-penal,article:243-quintus,article,281,243 QUINTUS,243-quintus,true,book:segundo,title:octavo,chapter:ix,,I|II|III|IV|V|VI|VII|VIII,I|II|III|IV|V|VI|VII|VIII,,2
+hidalgo-codigo-penal,article:243-quintus,article,281,243 QUINTUS,243-quintus,false,book:segundo,title:octavo,chapter:ix,,I|II|III|IV|V|VI|VII|VIII,I|II|III|IV|V|VI|VII|VIII,,2
 hidalgo-codigo-penal,article:243-sextus,article,282,243 SEXTUS,243-sextus,false,book:segundo,title:octavo,chapter:ix,,,,,1
 hidalgo-codigo-penal,article:244,article,283,244,244,false,book:segundo,title:noveno,chapter:unico,,I|II,,,1
 hidalgo-codigo-penal,article:245,article,284,245,245,false,book:segundo,title:noveno,chapter:unico,,,,,1
@@ -108940,7 +108940,7 @@ hidalgo-constitucion,article:93,article,108,93,93,false,,title:vi,chapter:iii,,I
 hidalgo-constitucion,article:94,article,109,94,94,false,,title:vi,chapter:iii,,I|II|III|IV|V,,a|b|c,13
 hidalgo-constitucion,article:95,article,110,95,95,false,,title:vi,chapter:iii,,I|II|III|IV|V|VI|VII|VIII|IX,II|IV|VII|VIII|IX,,1
 hidalgo-constitucion,article:95-bis,article,111,95 Bis,95-bis,true,,title:vi,chapter:iii,,,,,1
-hidalgo-constitucion,article:96,article,112,96,96,true,,title:vi,chapter:iii,,I|II|III|IV,I|II|III|IV,,2
+hidalgo-constitucion,article:96,article,112,96,96,false,,title:vi,chapter:iii,,I|II|III|IV,I|II|III|IV,,2
 hidalgo-constitucion,article:97,article,113,97,97,false,,title:vi,chapter:iii,,,,,4
 hidalgo-constitucion,article:98,article,114,98,98,false,,title:vi,chapter:iii,,,,,1
 hidalgo-constitucion,article:99,article,115,99,99,false,,title:vi,chapter:iii,,I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|XII Bis|XIII|I|II|III|IV,V|VI|VII|VIII|XI,,4
@@ -109156,12 +109156,12 @@ hidalgo-constitucion,transitory:segundo#24,transitory,324,SEGUNDO,,false,,,,,,,,
 hidalgo-constitucion,transitory:primero#26,transitory,325,PRIMERO,,false,,,,,,,,1
 hidalgo-constitucion,transitory:segundo#25,transitory,326,SEGUNDO,,false,,,,,,,,2
 hidalgo-constitucion,transitory:primero#27,transitory,327,PRIMERO,,false,,,,,,,,1
-hidalgo-constitucion,transitory:segundo#26,transitory,328,SEGUNDO,,true,,,,,,,,1
+hidalgo-constitucion,transitory:segundo#26,transitory,328,SEGUNDO,,false,,,,,,,,1
 hidalgo-constitucion,transitory:primero#28,transitory,329,PRIMERO,,false,,,,,,,,1
 hidalgo-constitucion,transitory:segundo#27,transitory,330,SEGUNDO,,false,,,,,,,,1
 hidalgo-constitucion,transitory:tercero#11,transitory,331,TERCERO,,false,,,,,,,,2
 hidalgo-constitucion,transitory:primero#29,transitory,332,PRIMERO,,false,,,,,,,,1
-hidalgo-constitucion,transitory:segundo#28,transitory,333,SEGUNDO,,true,,,,,,,,2
+hidalgo-constitucion,transitory:segundo#28,transitory,333,SEGUNDO,,false,,,,,,,,2
 hidalgo-constitucion,transitory:primero#30,transitory,334,PRIMERO,,false,,,,,,,,1
 hidalgo-constitucion,transitory:segundo#29,transitory,335,SEGUNDO,,false,,,,,,,,2
 hidalgo-constitucion,transitory:unico#59,transitory,336,ÚNICO,,false,,,,,,,,2
@@ -110837,7 +110837,7 @@ hidalgo-ley-organica-municipal,transitory:primero#7,transitory,293,PRIMERO,,fals
 hidalgo-ley-organica-municipal,transitory:segundo#6,transitory,294,SEGUNDO,,false,,,,,,,,2
 hidalgo-ley-organica-municipal,transitory:primero#8,transitory,295,PRIMERO,,false,,,,,,,,1
 hidalgo-ley-organica-municipal,transitory:segundo#7,transitory,296,SEGUNDO,,false,,,,,,,,1
-hidalgo-ley-organica-municipal,transitory:tercero#4,transitory,297,TERCERO,,true,,,,,,,,2
+hidalgo-ley-organica-municipal,transitory:tercero#4,transitory,297,TERCERO,,false,,,,,,,,2
 hidalgo-ley-organica-municipal,transitory:primero#9,transitory,298,PRIMERO,,false,,,,,,,,1
 hidalgo-ley-organica-municipal,transitory:segundo#8,transitory,299,SEGUNDO,,false,,,,,,,,1
 hidalgo-ley-organica-municipal,transitory:tercero#5,transitory,300,TERCERO,,false,,,,,,,,2
@@ -110864,7 +110864,7 @@ hidalgo-ley-organica-municipal,transitory:segundo#12,transitory,320,SEGUNDO,,fal
 hidalgo-ley-organica-municipal,transitory:tercero#9,transitory,321,TERCERO,,false,,,,,,,,1
 hidalgo-ley-organica-municipal,transitory:cuarto#3,transitory,322,CUARTO,,false,,,,,,,,2
 hidalgo-ley-organica-municipal,transitory:primero#15,transitory,323,PRIMERO,,false,,,,,,,,1
-hidalgo-ley-organica-municipal,transitory:segundo#13,transitory,324,SEGUNDO,,true,,,,,,,,1
+hidalgo-ley-organica-municipal,transitory:segundo#13,transitory,324,SEGUNDO,,false,,,,,,,,1
 hidalgo-ley-organica-municipal,transitory:tercero#10,transitory,325,TERCERO,,false,,,,,,,,1
 hidalgo-ley-organica-municipal,transitory:cuarto#4,transitory,326,CUARTO,,false,,,,,,,,2
 hidalgo-ley-organica-municipal,transitory:primero#16,transitory,327,PRIMERO,,false,,,,,,,,1
@@ -111374,7 +111374,7 @@ hidalgo-ley-para-la-familia,article:359,article,372,359,359,false,,title:decimo,
 hidalgo-ley-para-la-familia,article:360,article,373,360,360,false,,title:decimo,chapter:unico,,I|II|III|IV,,,1
 hidalgo-ley-para-la-familia,article:361,article,374,361,361,false,,title:decimo,chapter:unico,,I|II|III|IV|V|VI|VII|VIII,,,1
 hidalgo-ley-para-la-familia,article:362,article,375,362,362,false,,title:decimo,chapter:unico,,,,,1
-hidalgo-ley-para-la-familia,article:363,article,376,363,363,true,,title:decimo-primero,chapter:i,,,,,3
+hidalgo-ley-para-la-familia,article:363,article,376,363,363,false,,title:decimo-primero,chapter:i,,,,,3
 hidalgo-ley-para-la-familia,article:364,article,377,364,364,false,,title:decimo-primero,chapter:i,,,,,1
 hidalgo-ley-para-la-familia,article:365,article,378,365,365,false,,title:decimo-primero,chapter:ii,,,,,1
 hidalgo-ley-para-la-familia,article:366,article,379,366,366,false,,title:decimo-segundo,chapter:unico,,,,,1
@@ -114828,7 +114828,7 @@ jalisco-codigo-civil,transitory:unico#23,transitory,3276,ÚNICO,,false,,,,,,,,2
 jalisco-codigo-civil,transitory:unico#24,transitory,3277,ÚNICO,,false,,,,,,,,3
 jalisco-codigo-civil,transitory:unico#25,transitory,3278,UNICO,,false,,,,,,,,3
 jalisco-codigo-civil,transitory:primero#14,transitory,3279,PRIMERO,,false,,,,,,,,1
-jalisco-codigo-civil,transitory:segundo#14,transitory,3280,SEGUNDO,,true,,,,,,,,1
+jalisco-codigo-civil,transitory:segundo#14,transitory,3280,SEGUNDO,,false,,,,,,,,1
 jalisco-codigo-civil,transitory:tercero#5,transitory,3281,TERCERO,,false,,,,,,,,1
 jalisco-codigo-civil,transitory:cuarto#4,transitory,3282,CUARTO,,false,,,,,,,,1
 jalisco-codigo-civil,transitory:quinto#3,transitory,3283,QUINTO,,false,,,,,,,,1
@@ -116226,7 +116226,7 @@ jalisco-codigo-de-procedimientos-civiles,transitory:tercero#3,transitory,1227,TE
 jalisco-codigo-de-procedimientos-civiles,transitory:unico#22,transitory,1228,ÚNICO,,false,,,,,,,,3
 jalisco-codigo-de-procedimientos-civiles,transitory:unico#23,transitory,1229,UNICO,,false,,,,,,,,3
 jalisco-codigo-de-procedimientos-civiles,transitory:primero#14,transitory,1230,PRIMERO,,false,,,,,,,,1
-jalisco-codigo-de-procedimientos-civiles,transitory:segundo#13,transitory,1231,SEGUNDO,,true,,,,,,,,1
+jalisco-codigo-de-procedimientos-civiles,transitory:segundo#13,transitory,1231,SEGUNDO,,false,,,,,,,,1
 jalisco-codigo-de-procedimientos-civiles,transitory:tercero#4,transitory,1232,TERCERO,,false,,,,,,,,1
 jalisco-codigo-de-procedimientos-civiles,transitory:cuarto#2,transitory,1233,CUARTO,,false,,,,,,,,1
 jalisco-codigo-de-procedimientos-civiles,transitory:quinto,transitory,1234,QUINTO,,false,,,,,,,,1
@@ -117099,7 +117099,7 @@ jalisco-codigo-penal,transitory:unico#29,transitory,476,ÚNICO,,false,,,,,,,,3
 jalisco-codigo-penal,transitory:primero#15,transitory,477,PRIMERO,,false,,,,,,,,1
 jalisco-codigo-penal,transitory:segundo#15,transitory,478,SEGUNDO,,false,,,,,,,,2
 jalisco-codigo-penal,transitory:primero#16,transitory,479,PRIMERO,,false,,,,,,,,1
-jalisco-codigo-penal,transitory:segundo#16,transitory,480,SEGUNDO,,true,,,,,,,,1
+jalisco-codigo-penal,transitory:segundo#16,transitory,480,SEGUNDO,,false,,,,,,,,1
 jalisco-codigo-penal,transitory:tercero#5,transitory,481,TERCERO,,false,,,,,,,,1
 jalisco-codigo-penal,transitory:cuarto#4,transitory,482,CUARTO,,false,,,,,,,,1
 jalisco-codigo-penal,transitory:quinto#2,transitory,483,QUINTO,,false,,,,,,,,1
@@ -117722,7 +117722,7 @@ jalisco-constitucion,transitory:tercero#25,transitory,341,TERCERO,,false,,,,,,,,
 jalisco-constitucion,transitory:cuarto#15,transitory,342,CUARTO,,false,,,,,,,,2
 jalisco-constitucion,transitory:primero#54,transitory,343,PRIMERO,,false,,,,,,,,1
 jalisco-constitucion,transitory:segundo#53,transitory,344,SEGUNDO,,false,,,,,,,,1
-jalisco-constitucion,transitory:tercero#26,transitory,345,TERCERO,,true,,,,,,,,2
+jalisco-constitucion,transitory:tercero#26,transitory,345,TERCERO,,false,,,,,,,,2
 jalisco-constitucion,transitory:primero#55,transitory,346,PRIMERO,,false,,,,,,,,1
 jalisco-constitucion,transitory:segundo#54,transitory,347,SEGUNDO,,false,,,,,,,,3
 jalisco-constitucion,transitory:tercero#27,transitory,348,TERCERO,,false,,,,,,,,3
@@ -120483,7 +120483,7 @@ ley-agraria,transitory:segundo,transitory,202,SEGUNDO,,false,,,,,,,,2
 ley-agraria,transitory:tercero,transitory,203,TERCERO,,false,,,,,,,,4
 ley-agraria,transitory:cuarto,transitory,204,CUARTO,,false,,,,,,,,2
 ley-agraria,transitory:quinto,transitory,205,QUINTO,,false,,,,,,,,1
-ley-agraria,transitory:sexto,transitory,206,SEXTO,,true,,,,,,,,1
+ley-agraria,transitory:sexto,transitory,206,SEXTO,,false,,,,,,,,1
 ley-agraria,transitory:septimo,transitory,207,SEPTIMO,,false,,,,,,,,2
 ley-agraria,transitory:octavo,transitory,208,OCTAVO,,false,,,,,,,,3
 ley-de-aeropuertos,article:1,article,0,1,1,false,,,chapter:i,,,,,1
@@ -121476,7 +121476,7 @@ ley-de-asociaciones-publico-privadas,transitory:segundo,transitory,144,SEGUNDO,,
 ley-de-asociaciones-publico-privadas,transitory:tercero,transitory,145,TERCERO,,false,,,,,,,,1
 ley-de-asociaciones-publico-privadas,transitory:cuarto,transitory,146,CUARTO,,false,,,,,,,,1
 ley-de-asociaciones-publico-privadas,transitory:quinto,transitory,147,QUINTO,,false,,,,,,,,1
-ley-de-asociaciones-publico-privadas,transitory:sexto,transitory,148,SEXTO,,true,,,,,,,,1
+ley-de-asociaciones-publico-privadas,transitory:sexto,transitory,148,SEXTO,,false,,,,,,,,1
 ley-de-asociaciones-religiosas-y-culto-publico,article:1o,article,0,1o,1,false,,title:primero,,,,,,2
 ley-de-asociaciones-religiosas-y-culto-publico,article:2o,article,1,2o,2,false,,title:primero,,,,,a|b|c|d|e|f,2
 ley-de-asociaciones-religiosas-y-culto-publico,article:3o,article,2,3o,3,false,,title:primero,,,,,,3
@@ -122709,7 +122709,7 @@ ley-de-cooperacion-internacional-para-el-desarrollo,transitory:noveno,transitory
 ley-de-coordinacion-fiscal,article:1o,article,0,1o,1,false,,,chapter:i,,,,,4
 ley-de-coordinacion-fiscal,article:2o,article,1,2o,2,false,,,chapter:i,,I|II|III|IV|V|VI|VII|VIII|IX|X,,,9
 ley-de-coordinacion-fiscal,article:2o-a,article,2,2o.-A,2-a,false,,,chapter:i,,I|II|III,,a|b,20
-ley-de-coordinacion-fiscal,article:3o,article,3,3o,3,true,,,chapter:i,,,,,3
+ley-de-coordinacion-fiscal,article:3o,article,3,3o,3,false,,,chapter:i,,,,,3
 ley-de-coordinacion-fiscal,article:3o-a,article,4,3o.-A,3-a,false,,,chapter:i,,I|II,,,3
 ley-de-coordinacion-fiscal,article:3o-b,article,5,3o.-B,3-b,false,,,chapter:i,,,,,4
 ley-de-coordinacion-fiscal,article:4o,article,6,4o,4,false,,,chapter:i,,,,,10
@@ -123224,7 +123224,7 @@ ley-de-desarrollo-sustentable-de-la-cana-de-azucar,article:148,article,147,148,1
 ley-de-desarrollo-sustentable-de-la-cana-de-azucar,article:149,article,148,149,149,false,,title:sexto,chapter:vii,,,,,1
 ley-de-desarrollo-sustentable-de-la-cana-de-azucar,article:150,article,149,150,150,false,,title:sexto,chapter:vii,,,,,1
 ley-de-desarrollo-sustentable-de-la-cana-de-azucar,transitory:primero,transitory,150,PRIMERO,,false,,,,,,,,1
-ley-de-desarrollo-sustentable-de-la-cana-de-azucar,transitory:segundo,transitory,151,SEGUNDO,,true,,,,,,,,1
+ley-de-desarrollo-sustentable-de-la-cana-de-azucar,transitory:segundo,transitory,151,SEGUNDO,,false,,,,,,,,1
 ley-de-desarrollo-sustentable-de-la-cana-de-azucar,transitory:tercero,transitory,152,TERCERO,,false,,,,,,,,1
 ley-de-desarrollo-sustentable-de-la-cana-de-azucar,transitory:cuarto,transitory,153,CUARTO,,false,,,,,,,,2
 ley-de-desarrollo-sustentable-de-la-cana-de-azucar,transitory:quinto,transitory,154,QUINTO,,false,,,,,,,,1
@@ -126566,7 +126566,7 @@ ley-de-mineria,article:14,article,20,14,14,false,,,chapter:segundo,,I|II|III|IV|
 ley-de-mineria,article:14-bis,article,21,14 BIS,14-bis,false,,,chapter:segundo,,,,,1
 ley-de-mineria,article:15,article,22,15,15,false,,,chapter:segundo,,,,,5
 ley-de-mineria,article:15-bis,article,23,15 BIS,15-bis,false,,,chapter:segundo,,,,,3
-ley-de-mineria,article:16,article,24,16,16,true,,,chapter:segundo,,I|II|III,I|II|III,,2
+ley-de-mineria,article:16,article,24,16,16,false,,,chapter:segundo,,I|II|III,I|II|III,,2
 ley-de-mineria,article:17,article,25,17,17,false,,,chapter:segundo,,I|II,I|II,,1
 ley-de-mineria,article:18,article,26,18,18,false,,,chapter:segundo,,I|II|III,,,2
 ley-de-mineria,article:19,article,27,19,19,false,,,chapter:tercero,,I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|XIII|XIV,VI|XII|XIII,,4
@@ -127153,7 +127153,7 @@ ley-de-obras-publicas-y-servicios-relacionados-con-las-mismas,article:102,articl
 ley-de-obras-publicas-y-servicios-relacionados-con-las-mismas,article:103,article,131,103,103,false,,title:septimo,chapter:cuarto,,,,,1
 ley-de-obras-publicas-y-servicios-relacionados-con-las-mismas,article:104,article,132,104,104,false,,title:septimo,chapter:cuarto,,,,,1
 ley-de-obras-publicas-y-servicios-relacionados-con-las-mismas,transitory:primero,transitory,133,PRIMERO,,false,,,,,,,,1
-ley-de-obras-publicas-y-servicios-relacionados-con-las-mismas,transitory:segundo,transitory,134,SEGUNDO,,true,,,,,,,,1
+ley-de-obras-publicas-y-servicios-relacionados-con-las-mismas,transitory:segundo,transitory,134,SEGUNDO,,false,,,,,,,,1
 ley-de-obras-publicas-y-servicios-relacionados-con-las-mismas,transitory:tercero,transitory,135,TERCERO,,false,,,,,,,,1
 ley-de-obras-publicas-y-servicios-relacionados-con-las-mismas,transitory:cuarto,transitory,136,CUARTO,,false,,,,,,,,1
 ley-de-obras-publicas-y-servicios-relacionados-con-las-mismas,transitory:quinto,transitory,137,QUINTO,,false,,,,,,,,3
@@ -128342,7 +128342,7 @@ ley-de-transparencia-y-de-fomento-a-la-competencia-en-el-credito-garantizado,art
 ley-de-transparencia-y-de-fomento-a-la-competencia-en-el-credito-garantizado,article:13,article,14,13,13,false,,title:iii,chapter:i,,,,,1
 ley-de-transparencia-y-de-fomento-a-la-competencia-en-el-credito-garantizado,article:14,article,15,14,14,false,,title:iii,chapter:i,,,,,1
 ley-de-transparencia-y-de-fomento-a-la-competencia-en-el-credito-garantizado,article:15,article,16,15,15,false,,title:iii,chapter:ii,,I|II|III|IV,,,6
-ley-de-transparencia-y-de-fomento-a-la-competencia-en-el-credito-garantizado,article:16,article,17,16,16,true,,title:iv,,,,,,2
+ley-de-transparencia-y-de-fomento-a-la-competencia-en-el-credito-garantizado,article:16,article,17,16,16,false,,title:iv,,,,,,2
 ley-de-transparencia-y-de-fomento-a-la-competencia-en-el-credito-garantizado,article:17,article,18,17,17,false,,title:iv,,,,,,2
 ley-de-transparencia-y-de-fomento-a-la-competencia-en-el-credito-garantizado,article:18,article,19,18,18,false,,title:iv,,,,,,1
 ley-de-transparencia-y-de-fomento-a-la-competencia-en-el-credito-garantizado,article:19,article,20,19,19,false,,title:iv,,,,,,1
@@ -128502,7 +128502,7 @@ ley-de-uniones-de-credito,article:143,article,148,143,143,false,,title:sexto,cha
 ley-de-uniones-de-credito,article:144,article,149,144,144,false,,title:sexto,chapter:iv,,,,,3
 ley-de-uniones-de-credito,article:145,article,150,145,145,false,,title:sexto,chapter:iv,,I|II|III|IV,,,1
 ley-de-uniones-de-credito,transitory:primero,transitory,151,Primero,,false,,,,,,,,1
-ley-de-uniones-de-credito,transitory:segundo,transitory,152,Segundo,,true,,,,,,,,3
+ley-de-uniones-de-credito,transitory:segundo,transitory,152,Segundo,,false,,,,,,,,3
 ley-de-uniones-de-credito,transitory:tercero,transitory,153,Tercero,,false,,,,,,,,2
 ley-de-uniones-de-credito,transitory:cuarto,transitory,154,Cuarto,,false,,,,,,,,1
 ley-de-uniones-de-credito,transitory:quinto,transitory,155,Quinto,,false,,,,,,,,1
@@ -128510,7 +128510,7 @@ ley-de-uniones-de-credito,transitory:sexto,transitory,156,Sexto,,false,,,,,,,,2
 ley-de-uniones-de-credito,transitory:septimo,transitory,157,Séptimo,,false,,,,,,,,1
 ley-de-uniones-de-credito,transitory:octavo,transitory,158,Octavo,,false,,,,,,,,2
 ley-de-uniones-de-credito,transitory:noveno,transitory,159,Noveno,,false,,,,,I|II,,,5
-ley-de-uniones-de-credito,transitory:decimo,transitory,160,Décimo,,true,,,,,,,,1
+ley-de-uniones-de-credito,transitory:decimo,transitory,160,Décimo,,false,,,,,,,,1
 ley-de-vertimientos-en-las-zonas-marinas-mexicanas,article:1,article,0,1,1,false,,,chapter:i,,,,,2
 ley-de-vertimientos-en-las-zonas-marinas-mexicanas,article:2,article,1,2,2,false,,,chapter:i,,I|II|III|IV|V|VI|VII|VIII|IX|X|XI,,,1
 ley-de-vertimientos-en-las-zonas-marinas-mexicanas,article:3,article,2,3,3,false,,,chapter:i,,I|II|III|IV|V|VI|VII,V|VI|VII,,1
@@ -129443,7 +129443,7 @@ ley-del-impuesto-sobre-servicios-expresamente-declarados-de-interes-publico-por,
 ley-del-impuesto-sobre-servicios-expresamente-declarados-de-interes-publico-por,transitory:cuarto,transitory,10,CUARTO,,false,,,,,,,,1
 ley-del-impuesto-sobre-servicios-expresamente-declarados-de-interes-publico-por,transitory:quinto,transitory,11,QUINTO,,false,,,,,I|II,,,1
 ley-del-impuesto-sobre-servicios-expresamente-declarados-de-interes-publico-por,transitory:sexto,transitory,12,SEXTO,,false,,,,,,,,5
-ley-del-impuesto-sobre-servicios-expresamente-declarados-de-interes-publico-por,transitory:septimo,transitory,13,SEPTIMO,,true,,,,,,,,1
+ley-del-impuesto-sobre-servicios-expresamente-declarados-de-interes-publico-por,transitory:septimo,transitory,13,SEPTIMO,,false,,,,,,,,1
 ley-del-instituto-de-seguridad-social-para-las-fuerzas-armadas-mexicanas,article:1o,article,0,1o,1,false,,title:primero,chapter:unico,,,,,1
 ley-del-instituto-de-seguridad-social-para-las-fuerzas-armadas-mexicanas,article:2o,article,1,2o,2,false,,title:primero,chapter:unico,,I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII,,a|b|c,1
 ley-del-instituto-de-seguridad-social-para-las-fuerzas-armadas-mexicanas,article:3o,article,2,3o,3,false,,title:primero,chapter:unico,,I|II|III|IV|V|VI,,,1
@@ -132414,7 +132414,7 @@ ley-federal-de-deuda-publica,article:30,article,29,30,30,true,,,chapter:viii,,,,
 ley-federal-de-deuda-publica,article:31,article,30,31,31,true,,,chapter:viii,,,,,1
 ley-federal-de-deuda-publica,article:32,article,31,32,32,true,,,chapter:viii,,,,,1
 ley-federal-de-deuda-publica,transitory:primero,transitory,32,PRIMERO,,false,,,,,,,,1
-ley-federal-de-deuda-publica,transitory:segundo,transitory,33,SEGUNDO,,true,,,,,,,,1
+ley-federal-de-deuda-publica,transitory:segundo,transitory,33,SEGUNDO,,false,,,,,,,,1
 ley-federal-de-fomento-a-las-actividades-realizadas-por-organizaciones-de-la-soc,article:1,article,0,1,1,false,,,chapter:primero,,I|II|III|IV|V,,,1
 ley-federal-de-fomento-a-las-actividades-realizadas-por-organizaciones-de-la-soc,article:2,article,1,2,2,false,,,chapter:primero,,,,a|b|c|d|e|f|g|h|i,1
 ley-federal-de-fomento-a-las-actividades-realizadas-por-organizaciones-de-la-soc,article:3,article,2,3,3,false,,,chapter:primero,,,,,1
@@ -137017,7 +137017,7 @@ ley-general-de-organizaciones-y-actividades-auxiliares-del-credito,article:101-b
 ley-general-de-organizaciones-y-actividades-auxiliares-del-credito,article:102,article,262,102,102,true,,title:septimo,,,,,,1
 ley-general-de-organizaciones-y-actividades-auxiliares-del-credito,article:103,article,263,103,103,true,,title:septimo,,,,,,1
 ley-general-de-organizaciones-y-actividades-auxiliares-del-credito,transitory:primero,transitory,264,PRIMERO,,false,,,,,,,,1
-ley-general-de-organizaciones-y-actividades-auxiliares-del-credito,transitory:segundo,transitory,265,SEGUNDO,,true,,,,,,,,2
+ley-general-de-organizaciones-y-actividades-auxiliares-del-credito,transitory:segundo,transitory,265,SEGUNDO,,false,,,,,,,,2
 ley-general-de-organizaciones-y-actividades-auxiliares-del-credito,transitory:tercero,transitory,266,TERCERO,,false,,,,,,,,2
 ley-general-de-organizaciones-y-actividades-auxiliares-del-credito,transitory:cuarto,transitory,267,CUARTO,,false,,,,,,,,1
 ley-general-de-organizaciones-y-actividades-auxiliares-del-credito,transitory:quinto,transitory,268,QUINTO,,false,,,,,,,,1
@@ -140407,7 +140407,7 @@ ley-monetaria-de-los-estados-unidos-mexicanos,article:9,article,9,9°,9,false,,,
 ley-monetaria-de-los-estados-unidos-mexicanos,article:10,article,10,10,10,false,,,chapter:i,,,,,3
 ley-monetaria-de-los-estados-unidos-mexicanos,article:11,article,11,11,11,false,,,chapter:ii,,,,,1
 ley-monetaria-de-los-estados-unidos-mexicanos,article:12,article,12,12,12,false,,,chapter:ii,,,,,1
-ley-monetaria-de-los-estados-unidos-mexicanos,article:13,article,13,13,13,true,,,chapter:ii,,,,,2
+ley-monetaria-de-los-estados-unidos-mexicanos,article:13,article,13,13,13,false,,,chapter:ii,,,,,2
 ley-monetaria-de-los-estados-unidos-mexicanos,article:14,article,14,14,14,false,,,chapter:iii,,,,a|b|c|d|e|f,2
 ley-monetaria-de-los-estados-unidos-mexicanos,article:15,article,15,15,15,false,,,chapter:iii,,,,,1
 ley-monetaria-de-los-estados-unidos-mexicanos,article:16,article,16,16,16,false,,,chapter:iii,,,,,1
@@ -140431,7 +140431,7 @@ ley-monetaria-de-los-estados-unidos-mexicanos,transitory:10,transitory,33,10,,tr
 ley-monetaria-de-los-estados-unidos-mexicanos,transitory:11,transitory,34,11,,true,,,,,,,,1
 ley-monetaria-de-los-estados-unidos-mexicanos,transitory:12,transitory,35,12,,true,,,,,,,,1
 ley-monetaria-de-los-estados-unidos-mexicanos,transitory:13,transitory,36,13,,true,,,,,,,,2
-ley-monetaria-de-los-estados-unidos-mexicanos,transitory:14,transitory,37,14,,true,,,,,,,,1
+ley-monetaria-de-los-estados-unidos-mexicanos,transitory:14,transitory,37,14,,false,,,,,,,,1
 ley-monetaria-de-los-estados-unidos-mexicanos,transitory:15,transitory,38,15,,false,,,,,,,,6
 ley-nacional-de-ejecucion-penal,article:1,article,0,1,1,false,,title:primero,chapter:i,,I|II|III,,,2
 ley-nacional-de-ejecucion-penal,article:2,article,1,2,2,false,,title:primero,chapter:i,,,,,3
@@ -144227,7 +144227,7 @@ ley-reglamentaria-del-articulo-6-parrafo-primero-de-la-constitucion-politica-de,
 ley-reglamentaria-del-articulo-6-parrafo-primero-de-la-constitucion-politica-de,article:42,article,41,42,42,false,,,chapter:iv,,,,,1
 ley-reglamentaria-del-articulo-6-parrafo-primero-de-la-constitucion-politica-de,transitory:primero,transitory,42,Primero,,false,,,,,,,,1
 ley-reglamentaria-del-articulo-6-parrafo-primero-de-la-constitucion-politica-de,transitory:segundo,transitory,43,Segundo,,false,,,,,,,,1
-ley-reglamentaria-del-articulo-6-parrafo-primero-de-la-constitucion-politica-de,transitory:tercero,transitory,44,Tercero,,true,,,,,,,,1
+ley-reglamentaria-del-articulo-6-parrafo-primero-de-la-constitucion-politica-de,transitory:tercero,transitory,44,Tercero,,false,,,,,,,,1
 ley-reglamentaria-del-articulo-6-parrafo-primero-de-la-constitucion-politica-de,transitory:segundo#2,transitory,45,Segundo,,false,,,,,,,,1
 ley-reglamentaria-del-articulo-6-parrafo-primero-de-la-constitucion-politica-de,transitory:unico,transitory,46,Único,,false,,,,,,,,1
 ley-reglamentaria-del-servicio-ferroviario,article:1,article,0,1,1,false,,,chapter:i,,,,,2
@@ -144325,7 +144325,7 @@ ley-sobre-camaras-agricolas-que-en-lo-sucesivo-se-denominaran-asociaciones-agric
 ley-sobre-camaras-agricolas-que-en-lo-sucesivo-se-denominaran-asociaciones-agric,article:17,article,16,17,17,false,,,chapter:iv,,,,,1
 ley-sobre-camaras-agricolas-que-en-lo-sucesivo-se-denominaran-asociaciones-agric,article:18,article,17,18,18,false,,,chapter:iv,,,,,1
 ley-sobre-camaras-agricolas-que-en-lo-sucesivo-se-denominaran-asociaciones-agric,article:19,article,18,19,19,false,,,chapter:iv,,,,,1
-ley-sobre-camaras-agricolas-que-en-lo-sucesivo-se-denominaran-asociaciones-agric,transitory:1,transitory,19,1º,,true,,,,,,,,1
+ley-sobre-camaras-agricolas-que-en-lo-sucesivo-se-denominaran-asociaciones-agric,transitory:1,transitory,19,1º,,false,,,,,,,,1
 ley-sobre-camaras-agricolas-que-en-lo-sucesivo-se-denominaran-asociaciones-agric,transitory:2,transitory,20,2º,,false,,,,,,,,5
 ley-sobre-el-contrato-de-seguro,article:1,article,0,1°,1,false,,title:i,chapter:i,,,,,1
 ley-sobre-el-contrato-de-seguro,article:2,article,1,2°,2,false,,title:i,chapter:i,,,,,2
@@ -144536,7 +144536,7 @@ ley-sobre-el-contrato-de-seguro,article:203,article,205,203,203,false,,title:iii
 ley-sobre-el-contrato-de-seguro,article:204,article,206,204,204,false,,title:v,,,,,,1
 ley-sobre-el-contrato-de-seguro,article:205,article,207,205,205,false,,title:v,,,,,,1
 ley-sobre-el-contrato-de-seguro,article:206,article,208,206,206,false,,title:v,,,,,,1
-ley-sobre-el-contrato-de-seguro,article:207,article,209,207,207,true,,title:v,,,,,,9
+ley-sobre-el-contrato-de-seguro,article:207,article,209,207,207,false,,title:v,,,,,,9
 ley-sobre-el-escudo-la-bandera-y-el-himno-nacionales,article:1o,article,0,1o,1,false,,,chapter:primero,,,,,1
 ley-sobre-el-escudo-la-bandera-y-el-himno-nacionales,article:1o-bis,article,1,1o Bis,1-bis,false,,,chapter:primero,,I|II|III|IV|V,,,1
 ley-sobre-el-escudo-la-bandera-y-el-himno-nacionales,article:2o,article,2,2o,2,false,,,chapter:segundo,,,,,3
@@ -145232,7 +145232,7 @@ lfpa,article:68,article,71,68,68,false,,title:tercero,chapter:decimo-primero,,,,
 lfpa,article:69,article,72,69,69,false,,title:tercero,chapter:decimo-primero,,,,,1
 lfpa,article:69-a,article,73,69-A,69-a,true,,title:tercero,chapter:primero,,,,,1
 lfpa,article:69-b,article,74,69-B,69-b,false,,title:tercero,chapter:primero,,,,,2
-lfpa,article:69-c,article,75,69-C,69-c,true,,title:tercero,chapter:primero,,,,,6
+lfpa,article:69-c,article,75,69-C,69-c,false,,title:tercero,chapter:primero,,,,,6
 lfpa,article:69-c-bis,article,76,69-C Bis,69-c-bis,false,,title:tercero,chapter:primero,,,,,5
 lfpa,article:69-d,article,77,69-D,69-d,true,,title:tercero,chapter:primero,,,,,1
 lfpa,article:69-e,article,78,69-E,69-e,true,,title:tercero,chapter:segundo,,,,,1
@@ -148277,7 +148277,7 @@ lgs,article:480,article,730,480,480,false,,title:decimo-octavo,chapter:vii,,,,,2
 lgs,article:481,article,731,481,481,false,,title:decimo-octavo,chapter:vii,,,,,3
 lgs,article:482,article,732,482,482,false,,title:decimo-octavo,chapter:vii,,,,,2
 lgs,transitory:primero,transitory,733,PRIMERO,,false,,,,,,,,1
-lgs,transitory:segundo,transitory,734,SEGUNDO,,true,,,,,,,,1
+lgs,transitory:segundo,transitory,734,SEGUNDO,,false,,,,,,,,1
 lgs,transitory:tercero,transitory,735,TERCERO,,false,,,,,,,,1
 lgs,transitory:cuarto,transitory,736,CUARTO,,false,,,,,,,,1
 lgs,transitory:quinto,transitory,737,QUINTO,,false,,,,,,,,1
@@ -148400,7 +148400,7 @@ lgsm,article:113,article,113,113,113,false,,,chapter:v,section:segunda,,,,5
 lgsm,article:114,article,114,114,114,false,,,chapter:v,section:segunda,,,,1
 lgsm,article:115,article,115,115,115,false,,,chapter:v,section:segunda,,,,1
 lgsm,article:116,article,116,116,116,false,,,chapter:v,section:segunda,,,,2
-lgsm,article:117,article,117,117,117,true,,,chapter:v,section:segunda,,,,3
+lgsm,article:117,article,117,117,117,false,,,chapter:v,section:segunda,,,,3
 lgsm,article:118,article,118,118,118,false,,,chapter:v,section:segunda,,,,1
 lgsm,article:119,article,119,119,119,false,,,chapter:v,section:segunda,,,,1
 lgsm,article:120,article,120,120,120,false,,,chapter:v,section:segunda,,,,2
@@ -164218,9 +164218,9 @@ morelos-codigo-penal,transitory:cuarto#6,transitory,493,CUARTO,,false,,,,,,,,3
 morelos-codigo-penal,transitory:primero#26,transitory,494,Primero,,false,,,,,,,,1
 morelos-codigo-penal,transitory:segundo#26,transitory,495,Segundo,,false,,,,,,,,3
 morelos-codigo-penal,transitory:primero#27,transitory,496,Primero,,false,,,,,,,,1
-morelos-codigo-penal,transitory:segundo#27,transitory,497,Segundo,,true,,,,,,,,3
+morelos-codigo-penal,transitory:segundo#27,transitory,497,Segundo,,false,,,,,,,,3
 morelos-codigo-penal,transitory:primero#28,transitory,498,Primero,,false,,,,,,,,1
-morelos-codigo-penal,transitory:segundo#28,transitory,499,Segundo,,true,,,,,,,,2
+morelos-codigo-penal,transitory:segundo#28,transitory,499,Segundo,,false,,,,,,,,2
 morelos-codigo-penal,transitory:primero#29,transitory,500,Primero,,false,,,,,,,,1
 morelos-codigo-penal,transitory:segundo#29,transitory,501,Segundo,,false,,,,,,,,1
 morelos-codigo-penal,transitory:tercero#14,transitory,502,Tercero,,false,,,,,,,,2
@@ -164509,7 +164509,7 @@ morelos-constitucion,transitory:cuarto,transitory,187,Cuarto,,false,,,,,,,,1
 morelos-constitucion,transitory:quinto,transitory,188,Quinto,,false,,,,,,,,1
 morelos-constitucion,transitory:sexto,transitory,189,Sexto,,false,,,,,,,,1
 morelos-constitucion,transitory:septimo,transitory,190,Séptimo,,false,,,,,,,,1
-morelos-constitucion,transitory:octavo,transitory,191,Octavo,,true,,,,,,,,16
+morelos-constitucion,transitory:octavo,transitory,191,Octavo,,false,,,,,,,,16
 morelos-constitucion,transitory:primero#2,transitory,192,PRIMERO,,false,,,,,,,,1
 morelos-constitucion,transitory:segundo#2,transitory,193,SEGUNDO,,false,,,,,,,,9
 morelos-constitucion,transitory:2,transitory,194,2,,false,,,,,,,,3
@@ -164599,7 +164599,7 @@ morelos-constitucion,transitory:unico#8,transitory,277,UNICO,,false,,,,,,,,3
 morelos-constitucion,transitory:unico#9,transitory,278,UNICO,,false,,,,,,,,3
 morelos-constitucion,transitory:unico#10,transitory,279,UNICO,,false,,,,,,,,2
 morelos-constitucion,transitory:unico#11,transitory,280,UNICO,,false,,,,,,,,3
-morelos-constitucion,transitory:primero#30,transitory,281,PRIMERO,,true,,,,,,,,1
+morelos-constitucion,transitory:primero#30,transitory,281,PRIMERO,,false,,,,,,,,1
 morelos-constitucion,transitory:segundo#30,transitory,282,SEGUNDO,,false,,,,,,,,1
 morelos-constitucion,transitory:tercero#15,transitory,283,TERCERO,,false,,,,,,,,3
 morelos-constitucion,transitory:primero#31,transitory,284,PRIMERO,,false,,,,,,,,1
@@ -164978,7 +164978,7 @@ morelos-ley-de-condominio,article:54,article,55,54,54,false,,,chapter:xi,,,,,1
 morelos-ley-de-condominio,article:55,article,56,55,55,false,,,chapter:xi,,,,,1
 morelos-ley-de-condominio,article:56,article,57,56,56,false,,,chapter:xi,,,,,1
 morelos-ley-de-condominio,transitory:primero,transitory,58,PRIMERO,,false,,,,,,,,1
-morelos-ley-de-condominio,transitory:segundo,transitory,59,SEGUNDO,,true,,,,,,,,1
+morelos-ley-de-condominio,transitory:segundo,transitory,59,SEGUNDO,,false,,,,,,,,1
 morelos-ley-de-condominio,transitory:tercero,transitory,60,TERCERO,,false,,,,,,,,15
 morelos-ley-de-condominio,transitory:primero#2,transitory,61,PRIMERO,,false,,,,,,,,1
 morelos-ley-de-condominio,transitory:segundo#2,transitory,62,SEGUNDO,,false,,,,,,,,1
@@ -166068,7 +166068,7 @@ morelos-ley-de-transparencia,article:174,article,173,174,174,false,,title:decimo
 morelos-ley-de-transparencia,article:175,article,174,175,175,false,,title:decimo-tercero,chapter:unico,,,,,1
 morelos-ley-de-transparencia,transitory:primero,transitory,175,PRIMERO,,false,,,,,,,,1
 morelos-ley-de-transparencia,transitory:segundo,transitory,176,SEGUNDO,,false,,,,,,,,1
-morelos-ley-de-transparencia,transitory:tercero,transitory,177,TERCERO,,true,,,,,,,,1
+morelos-ley-de-transparencia,transitory:tercero,transitory,177,TERCERO,,false,,,,,,,,1
 morelos-ley-de-transparencia,transitory:cuarto,transitory,178,CUARTO,,false,,,,,,,,1
 morelos-ley-de-transparencia,transitory:quinto,transitory,179,QUINTO,,false,,,,,,,,17
 morelos-ley-organica-municipal,article:1,article,0,1,1,false,,title:primero,chapter:unico,,,,,2
@@ -171355,7 +171355,7 @@ nayarit-constitucion,transitory:tercero#15,transitory,302,Tercero,,false,,,,,,,,
 nayarit-constitucion,transitory:cuarto#8,transitory,303,Cuarto,,false,,,,,,,,1
 nayarit-constitucion,transitory:quinto#6,transitory,304,Quinto,,false,,,,,,,,1
 nayarit-constitucion,transitory:sexto#3,transitory,305,Sexto,,false,,,,,,,,4
-nayarit-constitucion,transitory:septimo,transitory,306,Séptimo,,true,,,,,,,,1
+nayarit-constitucion,transitory:septimo,transitory,306,Séptimo,,false,,,,,,,,1
 nayarit-constitucion,transitory:octavo,transitory,307,Octavo,,false,,,,,,,,4
 nayarit-constitucion,transitory:noveno,transitory,308,Noveno,,false,,,,,,,,1
 nayarit-constitucion,transitory:decimo,transitory,309,Décimo,,false,,,,,,,,1
@@ -176574,7 +176574,7 @@ nl-codigo-de-procedimientos-civiles,article:163,article,172,163,163,false,book:p
 nl-codigo-de-procedimientos-civiles,article:164,article,173,164,164,false,book:primero,title:cuarto,chapter:i,,,,,1
 nl-codigo-de-procedimientos-civiles,article:165,article,174,165,165,false,book:primero,title:cuarto,chapter:i,,,,,2
 nl-codigo-de-procedimientos-civiles,article:166,article,175,166,166,false,book:primero,title:cuarto,chapter:ii,,,,,1
-nl-codigo-de-procedimientos-civiles,article:167,article,176,167,167,true,book:primero,title:cuarto,chapter:ii,,,,,2
+nl-codigo-de-procedimientos-civiles,article:167,article,176,167,167,false,book:primero,title:cuarto,chapter:ii,,,,,2
 nl-codigo-de-procedimientos-civiles,article:168,article,177,168,168,false,book:primero,title:cuarto,chapter:ii,,,,,1
 nl-codigo-de-procedimientos-civiles,article:169,article,178,169,169,false,book:primero,title:cuarto,chapter:ii,,,,,1
 nl-codigo-de-procedimientos-civiles,article:170,article,179,170,170,false,book:primero,title:cuarto,chapter:ii,,,,,1
@@ -178783,7 +178783,7 @@ nl-codigo-penal,transitory:unico#9,transitory,624,ÚNICO,,false,,,,,,,,2
 nl-codigo-penal,transitory:primero#4,transitory,625,Primero,,false,,,,,,,,1
 nl-codigo-penal,transitory:segundo#4,transitory,626,Segundo,,false,,,,,,,,1
 nl-codigo-penal,transitory:tercero#4,transitory,627,Tercero,,false,,,,,,,,2
-nl-codigo-penal,transitory:primero#5,transitory,628,Primero,,true,,,,,,,,1
+nl-codigo-penal,transitory:primero#5,transitory,628,Primero,,false,,,,,,,,1
 nl-codigo-penal,transitory:segundo#5,transitory,629,Segundo,,false,,,,,,,,2
 nl-codigo-penal,transitory:unico#10,transitory,630,Único,,false,,,,,,,,2
 nl-codigo-penal,transitory:unico#11,transitory,631,Único,,false,,,,,,,,2
@@ -179004,7 +179004,7 @@ nl-codigo-penal,transitory:unico#106,transitory,845,Único,,false,,,,,,,,2
 nl-codigo-penal,transitory:unico#107,transitory,846,Único,,false,,,,,,,,2
 nl-codigo-penal,transitory:primero#35,transitory,847,Primero,,false,,,,,,,,1
 nl-codigo-penal,transitory:segundo#36,transitory,848,Segundo,,false,,,,,I|II|III,,,1
-nl-codigo-penal,transitory:tercero#17,transitory,849,Tercero,,true,,,,,,,,2
+nl-codigo-penal,transitory:tercero#17,transitory,849,Tercero,,false,,,,,,,,2
 nl-codigo-penal,transitory:unico#108,transitory,850,Único,,false,,,,,,,,2
 nl-codigo-penal,transitory:unico#109,transitory,851,Único,,false,,,,,,,,2
 nl-codigo-penal,transitory:unico#110,transitory,852,Único,,false,,,,,,,,2
@@ -179457,7 +179457,7 @@ nl-constitucion,transitory:unico#71,transitory,366,Único,,false,,,,,,,,2
 nl-constitucion,transitory:unico#72,transitory,367,Único,,false,,,,,,,,3
 nl-constitucion,transitory:unico#73,transitory,368,Único,,false,,,,,,,,3
 nl-constitucion,transitory:primero#22,transitory,369,Primero,,false,,,,,,,,1
-nl-constitucion,transitory:segundo#23,transitory,370,Segundo,,true,,,,,,,,2
+nl-constitucion,transitory:segundo#23,transitory,370,Segundo,,false,,,,,,,,2
 nl-constitucion,transitory:unico#74,transitory,371,Único,,false,,,,,,,,3
 nl-constitucion,transitory:unico#75,transitory,372,Único,,false,,,,,,,,3
 nl-constitucion,transitory:unico#76,transitory,373,Único,,false,,,,,,,,3
@@ -180369,7 +180369,7 @@ nl-ley-de-hacienda-municipal,transitory:segundo#9,transitory,207,SEGUNDO,,false,
 nl-ley-de-hacienda-municipal,transitory:primero#10,transitory,208,PRIMERO,,false,,,,,,,,1
 nl-ley-de-hacienda-municipal,transitory:segundo#10,transitory,209,SEGUNDO,,false,,,,,,,,2
 nl-ley-de-hacienda-municipal,transitory:primero#11,transitory,210,PRIMERO,,false,,,,,,,,1
-nl-ley-de-hacienda-municipal,transitory:segundo#11,transitory,211,SEGUNDO,,true,,,,,,,,2
+nl-ley-de-hacienda-municipal,transitory:segundo#11,transitory,211,SEGUNDO,,false,,,,,,,,2
 nl-ley-de-hacienda-municipal,transitory:primero#12,transitory,212,PRIMERO,,false,,,,,,,,1
 nl-ley-de-hacienda-municipal,transitory:segundo#12,transitory,213,SEGUNDO,,false,,,,,,,,2
 nl-ley-de-hacienda-municipal,transitory:unico,transitory,214,UNICO,,false,,,,,,,,2
@@ -181646,7 +181646,7 @@ oaxaca-codigo-civil,article:296,article,313,296,296,true,book:primero,title:quin
 oaxaca-codigo-civil,article:297,article,314,297,297,true,book:primero,title:quinto,chapter:x,,,,,1
 oaxaca-codigo-civil,article:298,article,315,298,298,true,book:primero,title:quinto,chapter:x,,,,,1
 oaxaca-codigo-civil,article:299,article,316,299,299,true,book:primero,title:quinto,chapter:x,,,,,1
-oaxaca-codigo-civil,article:300,article,317,300,300,true,book:primero,title:quinto,chapter:x,,,,,2
+oaxaca-codigo-civil,article:300,article,317,300,300,false,book:primero,title:quinto,chapter:x,,,,,2
 oaxaca-codigo-civil,article:301,article,318,301,301,true,book:primero,title:quinto,chapter:x,,,,,1
 oaxaca-codigo-civil,article:302,article,319,302,302,true,book:primero,title:quinto,chapter:x,,,,,1
 oaxaca-codigo-civil,article:303,article,320,303,303,true,book:primero,title:quinto,chapter:x,,,,,1
@@ -188315,7 +188315,7 @@ oaxaca-constitucion,transitory:primero#32,transitory,356,PRIMERO,,false,,,,,,,,1
 oaxaca-constitucion,transitory:segundo#32,transitory,357,SEGUNDO,,false,,,,,,,,2
 oaxaca-constitucion,transitory:unico#75,transitory,358,ÚNICO,,false,,,,,,,,2
 oaxaca-constitucion,transitory:primero#33,transitory,359,PRIMERO,,false,,,,,,,,1
-oaxaca-constitucion,transitory:segundo#33,transitory,360,SEGUNDO,,true,,,,,,,,2
+oaxaca-constitucion,transitory:segundo#33,transitory,360,SEGUNDO,,false,,,,,,,,2
 oaxaca-constitucion,transitory:unico#76,transitory,361,ÚNICO,,false,,,,,,,,2
 oaxaca-constitucion,transitory:primero#34,transitory,362,PRIMERO,,false,,,,,,,,1
 oaxaca-constitucion,transitory:segundo#34,transitory,363,SEGUNDO,,false,,,,,,,,1
@@ -188349,12 +188349,12 @@ oaxaca-constitucion,transitory:primero#35,transitory,390,PRIMERO,,false,,,,,,,,1
 oaxaca-constitucion,transitory:segundo#35,transitory,391,SEGUNDO,,false,,,,,,,,2
 oaxaca-constitucion,transitory:primero#36,transitory,392,PRIMERO,,false,,,,,,,,1
 oaxaca-constitucion,transitory:segundo#36,transitory,393,SEGUNDO,,false,,,,,,,,1
-oaxaca-constitucion,transitory:tercero#17,transitory,394,TERCERO,,true,,,,,,,,2
+oaxaca-constitucion,transitory:tercero#17,transitory,394,TERCERO,,false,,,,,,,,2
 oaxaca-constitucion,transitory:primero#37,transitory,395,Primero,,false,,,,,,,,1
 oaxaca-constitucion,transitory:segundo#37,transitory,396,Segundo,,false,,,,,,,,2
 oaxaca-constitucion,transitory:primero#38,transitory,397,PRIMERO,,false,,,,,,,,1
 oaxaca-constitucion,transitory:segundo#38,transitory,398,SEGUNDO,,false,,,,,,,,1
-oaxaca-constitucion,transitory:tercero#18,transitory,399,TERCERO,,true,,,,,,,,2
+oaxaca-constitucion,transitory:tercero#18,transitory,399,TERCERO,,false,,,,,,,,2
 oaxaca-constitucion,transitory:primero#39,transitory,400,PRIMERO,,false,,,,,,,,1
 oaxaca-constitucion,transitory:segundo#39,transitory,401,SEGUNDO,,false,,,,,,,,2
 oaxaca-constitucion,transitory:primero#40,transitory,402,PRIMERO,,false,,,,,,,,1
@@ -189204,7 +189204,7 @@ oaxaca-ley-de-hacienda-municipal,article:162,article,189,162,162,false,,title:qu
 oaxaca-ley-de-hacienda-municipal,article:163,article,190,163,163,false,,title:sexto,chapter:unico,,,,,1
 oaxaca-ley-de-hacienda-municipal,article:164,article,191,164,164,false,,title:sexto,chapter:unico,,,,,1
 oaxaca-ley-de-hacienda-municipal,article:165,article,192,165,165,false,,title:septimo,chapter:unico,,,,,1
-oaxaca-ley-de-hacienda-municipal,transitory:primero,transitory,193,PRIMERO,,true,,,,,,,,1
+oaxaca-ley-de-hacienda-municipal,transitory:primero,transitory,193,PRIMERO,,false,,,,,,,,1
 oaxaca-ley-de-hacienda-municipal,transitory:segundo,transitory,194,SEGUNDO,,false,,,,,,,,10
 oaxaca-ley-de-hacienda-municipal,transitory:primero#2,transitory,195,PRIMERO,,false,,,,,,,,1
 oaxaca-ley-de-hacienda-municipal,transitory:segundo#2,transitory,196,SEGUNDO,,false,,,,,,,,2
@@ -189753,7 +189753,7 @@ oaxaca-ley-de-transito,transitory:quinto,transitory,117,QUINTO,,false,,,,,,,,1
 oaxaca-ley-de-transito,transitory:sexto,transitory,118,SEXTO,,false,,,,,,,,1
 oaxaca-ley-de-transito,transitory:septimo,transitory,119,SÉPTIMO,,false,,,,,,,,2
 oaxaca-ley-de-transito,transitory:octavo,transitory,120,OCTAVO,,false,,,,,LIC,,,23
-oaxaca-ley-de-transito,transitory:primero#2,transitory,121,PRIMERO,,true,,,,,,,,1
+oaxaca-ley-de-transito,transitory:primero#2,transitory,121,PRIMERO,,false,,,,,,,,1
 oaxaca-ley-de-transito,transitory:segundo#2,transitory,122,SEGUNDO,,false,,,,,,,,2
 oaxaca-ley-de-transito,transitory:primero#3,transitory,123,PRIMERO,,false,,,,,,,,1
 oaxaca-ley-de-transito,transitory:segundo#3,transitory,124,SEGUNDO,,false,,,,,,,,1
@@ -203362,7 +203362,7 @@ queretaro-constitucion,transitory:unico#2,transitory,65,UNICO,,false,,,,,,,,2
 queretaro-constitucion,transitory:unico#3,transitory,66,UNICO,,false,,,,,,,,2
 queretaro-constitucion,transitory:unico#4,transitory,67,UNICO,,false,,,,,,,,2
 queretaro-constitucion,transitory:unico#5,transitory,68,UNICO,,false,,,,,,,,7
-queretaro-constitucion,transitory:unico#6,transitory,69,único,,true,,,,,,,,2
+queretaro-constitucion,transitory:unico#6,transitory,69,único,,false,,,,,,,,2
 queretaro-constitucion,transitory:1#5,transitory,70,1°,,false,,,,,,,,1
 queretaro-constitucion,transitory:2#5,transitory,71,2°,,false,,,,,,,,1
 queretaro-constitucion,transitory:3#2,transitory,72,3°,,false,,,,,,,,1
@@ -209032,7 +209032,7 @@ quintana-roo-codigo-de-procedimientos-civiles,article:886-ter,article,938,886-Te
 quintana-roo-codigo-de-procedimientos-civiles,article:887,article,939,887,887,false,,title:vigesimo,chapter:ii,,,,,1
 quintana-roo-codigo-de-procedimientos-civiles,article:888,article,940,888,888,false,,title:vigesimo,chapter:iii,,I|II|III|IV,I,,1
 quintana-roo-codigo-de-procedimientos-civiles,article:889,article,941,889,889,false,,title:vigesimo,chapter:iii,,,,,1
-quintana-roo-codigo-de-procedimientos-civiles,article:890,article,942,890,890,true,,title:vigesimo,chapter:iii,,,,,2
+quintana-roo-codigo-de-procedimientos-civiles,article:890,article,942,890,890,false,,title:vigesimo,chapter:iii,,,,,2
 quintana-roo-codigo-de-procedimientos-civiles,article:891,article,943,891,891,false,,title:vigesimo,chapter:iii,,,,,1
 quintana-roo-codigo-de-procedimientos-civiles,article:892,article,944,892,892,false,,title:vigesimo,chapter:i,,I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII,,,1
 quintana-roo-codigo-de-procedimientos-civiles,article:893,article,945,893,893,false,,title:vigesimo,chapter:i,,,,,1
@@ -209285,7 +209285,7 @@ quintana-roo-codigo-de-procedimientos-civiles,transitory:cuarto#2,transitory,119
 quintana-roo-codigo-de-procedimientos-civiles,transitory:quinto,transitory,1192,Quinto,,false,,,,,,,,2
 quintana-roo-codigo-de-procedimientos-civiles,transitory:unico#9,transitory,1193,ÚNICO,,false,,,,,,,,3
 quintana-roo-codigo-de-procedimientos-civiles,transitory:unico#10,transitory,1194,ÚNICO,,false,,,,,,,,1
-quintana-roo-codigo-de-procedimientos-civiles,transitory:segundo#10,transitory,1195,SEGUNDO,,true,,,,,,,,1
+quintana-roo-codigo-de-procedimientos-civiles,transitory:segundo#10,transitory,1195,SEGUNDO,,false,,,,,,,,1
 quintana-roo-codigo-de-procedimientos-civiles,transitory:unico#11,transitory,1196,ÚNICO,,false,,,,,,,,3
 quintana-roo-codigo-de-procedimientos-civiles,transitory:unico#12,transitory,1197,ÚNICO,,false,,,,,,,,2
 quintana-roo-codigo-de-procedimientos-civiles,transitory:unico#13,transitory,1198,ÚNICO,,false,,,,,,,,2
@@ -209341,7 +209341,7 @@ quintana-roo-codigo-fiscal,article:16-ter,article,25,16-TER,16-ter,false,,title:
 quintana-roo-codigo-fiscal,article:17,article,26,17,17,false,,title:segundo,chapter:unico,,,,,3
 quintana-roo-codigo-fiscal,article:18,article,27,18,18,false,,title:segundo,chapter:unico,,I|II|III|IV,,,7
 quintana-roo-codigo-fiscal,article:19,article,28,19,19,false,,title:segundo,chapter:unico,,,,,1
-quintana-roo-codigo-fiscal,article:20,article,29,20,20,true,,title:segundo,chapter:unico,,,,,9
+quintana-roo-codigo-fiscal,article:20,article,29,20,20,false,,title:segundo,chapter:unico,,,,,9
 quintana-roo-codigo-fiscal,article:21,article,30,21,21,false,,title:segundo,chapter:unico,,I|II,,,15
 quintana-roo-codigo-fiscal,article:21-bis,article,31,21 BIS,21-bis,false,,title:segundo,chapter:unico,,,,,2
 quintana-roo-codigo-fiscal,article:22,article,32,22,22,false,,title:segundo,chapter:unico,,,,,4
@@ -210264,7 +210264,7 @@ quintana-roo-codigo-penal,transitory:primero#58,transitory,562,PRIMERO,,false,,,
 quintana-roo-codigo-penal,transitory:segundo#57,transitory,563,SEGUNDO,,false,,,,,,,,2
 quintana-roo-codigo-penal,transitory:unico#41,transitory,564,ÚNICO,,false,,,,,,,,3
 quintana-roo-codigo-penal,transitory:primero#59,transitory,565,PRIMERO,,false,,,,,,,,1
-quintana-roo-codigo-penal,transitory:segundo#58,transitory,566,SEGUNDO,,true,,,,,,,,2
+quintana-roo-codigo-penal,transitory:segundo#58,transitory,566,SEGUNDO,,false,,,,,,,,2
 quintana-roo-codigo-penal,transitory:primero#60,transitory,567,PRIMERO,,false,,,,,,,,1
 quintana-roo-codigo-penal,transitory:segundo#59,transitory,568,SEGUNDO,,false,,,,,,,,2
 quintana-roo-codigo-penal,transitory:primero#61,transitory,569,PRIMERO,,false,,,,,,,,1
@@ -210749,7 +210749,7 @@ quintana-roo-constitucion,transitory:octavo#5,transitory,415,OCTAVO,,false,,,,,,
 quintana-roo-constitucion,transitory:primero#52,transitory,416,PRIMERO,,false,,,,,,,,1
 quintana-roo-constitucion,transitory:segundo#50,transitory,417,SEGUNDO,,false,,,,,,,,1
 quintana-roo-constitucion,transitory:tercero#28,transitory,418,TERCERO,,false,,,,,,,,1
-quintana-roo-constitucion,transitory:cuarto#20,transitory,419,CUARTO,,true,,,,,,,,1
+quintana-roo-constitucion,transitory:cuarto#20,transitory,419,CUARTO,,false,,,,,,,,1
 quintana-roo-constitucion,transitory:quinto#12,transitory,420,QUINTO,,false,,,,,,,,1
 quintana-roo-constitucion,transitory:sexto#8,transitory,421,SEXTO,,false,,,,,,,,2
 quintana-roo-constitucion,transitory:primero#53,transitory,422,PRIMERO,,false,,,,,,,,1
@@ -211462,7 +211462,7 @@ quintana-roo-ley-de-hacienda-municipal,transitory:decimo#3,transitory,275,DECIMO
 quintana-roo-ley-de-hacienda-municipal,transitory:decimo-primero,transitory,276,DÉCIMO PRIMERO,,false,,,,,,,,3
 quintana-roo-ley-de-hacienda-municipal,transitory:primero#18,transitory,277,PRIMERO,,false,,,,,,,,1
 quintana-roo-ley-de-hacienda-municipal,transitory:segundo#18,transitory,278,SEGUNDO,,false,,,,,,,,1
-quintana-roo-ley-de-hacienda-municipal,transitory:tercero#14,transitory,279,TERCERO,,true,,,,,,,,1
+quintana-roo-ley-de-hacienda-municipal,transitory:tercero#14,transitory,279,TERCERO,,false,,,,,,,,1
 quintana-roo-ley-de-hacienda-municipal,transitory:cuarto#10,transitory,280,CUARTO,,false,,,,,,,a|b|c|d,16
 quintana-roo-ley-de-hacienda-municipal,transitory:quinto#10,transitory,281,QUINTO,,false,,,,,,,,3
 quintana-roo-ley-de-hacienda-municipal,transitory:primero#19,transitory,282,PRIMERO,,false,,,,,,,,1
@@ -211470,34 +211470,34 @@ quintana-roo-ley-de-hacienda-municipal,transitory:segundo#19,transitory,283,SEGU
 quintana-roo-ley-de-hacienda-municipal,transitory:cuarto#11,transitory,284,CUARTO,,false,,,,,,,,20
 quintana-roo-ley-de-hacienda-municipal,transitory:quinto#11,transitory,285,QUINTO,,false,,,,,,,,2
 quintana-roo-ley-de-hacienda-municipal,transitory:primero#20,transitory,286,PRIMERO,,false,,,,,,,,1
-quintana-roo-ley-de-hacienda-municipal,transitory:segundo#20,transitory,287,SEGUNDO,,true,,,,,,,,1
+quintana-roo-ley-de-hacienda-municipal,transitory:segundo#20,transitory,287,SEGUNDO,,false,,,,,,,,1
 quintana-roo-ley-de-hacienda-municipal,transitory:tercero#15,transitory,288,TERCERO,,false,,,,,,,,1
-quintana-roo-ley-de-hacienda-municipal,transitory:cuarto#12,transitory,289,CUARTO,,true,,,,,,,,2
+quintana-roo-ley-de-hacienda-municipal,transitory:cuarto#12,transitory,289,CUARTO,,false,,,,,,,,2
 quintana-roo-ley-de-hacienda-municipal,transitory:unico#8,transitory,290,ÚNICO,,false,,,,,,,,2
 quintana-roo-ley-de-hacienda-municipal,transitory:primero#21,transitory,291,Primero,,false,,,,,,,,1
 quintana-roo-ley-de-hacienda-municipal,transitory:segundo#21,transitory,292,Segundo,,false,,,,,,,,2
 quintana-roo-ley-de-hacienda-municipal,transitory:primero#22,transitory,293,PRIMERO,,false,,,,,,,,1
 quintana-roo-ley-de-hacienda-municipal,transitory:segundo#22,transitory,294,SEGUNDO,,false,,,,,,,,1
-quintana-roo-ley-de-hacienda-municipal,transitory:tercero#16,transitory,295,TERCERO,,true,,,,,,,,1
-quintana-roo-ley-de-hacienda-municipal,transitory:cuarto#13,transitory,296,CUARTO,,true,,,,,,,,1
+quintana-roo-ley-de-hacienda-municipal,transitory:tercero#16,transitory,295,TERCERO,,false,,,,,,,,1
+quintana-roo-ley-de-hacienda-municipal,transitory:cuarto#13,transitory,296,CUARTO,,false,,,,,,,,1
 quintana-roo-ley-de-hacienda-municipal,transitory:quinto#12,transitory,297,QUINTO,,false,,,,,,,,1
 quintana-roo-ley-de-hacienda-municipal,transitory:sexto#9,transitory,298,SEXTO,,false,,,,,I|II|III|IV,,a|b|c|d|e|f|g|a|b,7
 quintana-roo-ley-de-hacienda-municipal,transitory:primero#23,transitory,299,PRIMERO,,false,,,,,,,,1
 quintana-roo-ley-de-hacienda-municipal,transitory:segundo#23,transitory,300,SEGUNDO,,false,,,,,,,,2
 quintana-roo-ley-de-hacienda-municipal,transitory:primero#24,transitory,301,PRIMERO,,false,,,,,,,,1
 quintana-roo-ley-de-hacienda-municipal,transitory:segundo#24,transitory,302,SEGUNDO,,false,,,,,,,,1
-quintana-roo-ley-de-hacienda-municipal,transitory:tercero#17,transitory,303,TERCERO,,true,,,,,,,,1
+quintana-roo-ley-de-hacienda-municipal,transitory:tercero#17,transitory,303,TERCERO,,false,,,,,,,,1
 quintana-roo-ley-de-hacienda-municipal,transitory:cuarto#14,transitory,304,CUARTO,,false,,,,,,,,20
 quintana-roo-ley-de-hacienda-municipal,transitory:quinto#13,transitory,305,QUINTO,,false,,,,,,,,2
 quintana-roo-ley-de-hacienda-municipal,transitory:primero#25,transitory,306,PRIMERO,,false,,,,,,,,1
 quintana-roo-ley-de-hacienda-municipal,transitory:segundo#25,transitory,307,SEGUNDO,,false,,,,,,,,1
 quintana-roo-ley-de-hacienda-municipal,transitory:tercero#18,transitory,308,TERCERO,,false,,,,,I|II|III|IV,,a|b|c|d|e|f|g|a|b,6
-quintana-roo-ley-de-hacienda-municipal,transitory:cuarto#15,transitory,309,CUARTO,,true,,,,,,,,1
+quintana-roo-ley-de-hacienda-municipal,transitory:cuarto#15,transitory,309,CUARTO,,false,,,,,,,,1
 quintana-roo-ley-de-hacienda-municipal,transitory:quinto#14,transitory,310,QUINTO,,false,,,,,,,,1
 quintana-roo-ley-de-hacienda-municipal,transitory:sexto#10,transitory,311,SEXTO,,false,,,,,,,,2
 quintana-roo-ley-de-hacienda-municipal,transitory:primero#26,transitory,312,PRIMERO,,false,,,,,,,,1
 quintana-roo-ley-de-hacienda-municipal,transitory:segundo#26,transitory,313,SEGUNDO,,false,,,,,,,,1
-quintana-roo-ley-de-hacienda-municipal,transitory:tercero#19,transitory,314,TERCERO,,true,,,,,,,,1
+quintana-roo-ley-de-hacienda-municipal,transitory:tercero#19,transitory,314,TERCERO,,false,,,,,,,,1
 quintana-roo-ley-de-hacienda-municipal,transitory:cuarto#16,transitory,315,CUARTO,,false,,,,,I|II|III|IV,,a|b|c|d|e|f|g|a|b,6
 quintana-roo-ley-de-hacienda-municipal,transitory:quinto#15,transitory,316,QUINTO,,false,,,,,,,,2
 quintana-roo-ley-de-hacienda-municipal,transitory:primero#27,transitory,317,PRIMERO,,false,,,,,,,,1
@@ -212447,7 +212447,7 @@ quintana-roo-ley-municipal,transitory:unico#6,transitory,289,ÚNICO,,false,,,,,,
 quintana-roo-ley-municipal,transitory:primero#9,transitory,290,PRIMERO,,false,,,,,,,,1
 quintana-roo-ley-municipal,transitory:segundo#9,transitory,291,SEGUNDO,,false,,,,,,,,1
 quintana-roo-ley-municipal,transitory:tercero#4,transitory,292,TERCERO,,false,,,,,,,,1
-quintana-roo-ley-municipal,transitory:cuarto#3,transitory,293,CUARTO,,true,,,,,,,,1
+quintana-roo-ley-municipal,transitory:cuarto#3,transitory,293,CUARTO,,false,,,,,,,,1
 quintana-roo-ley-municipal,transitory:quinto,transitory,294,QUINTO,,false,,,,,,,a|b|c|d,15
 quintana-roo-ley-municipal,transitory:sexto,transitory,295,SEXTO,,false,,,,,,,,2
 quintana-roo-ley-municipal,transitory:primero#10,transitory,296,PRIMERO,,false,,,,,,,,1
@@ -230232,7 +230232,7 @@ reglamento-ley-obras-publicas-servicios-relacionados-con-mismas,article:295,arti
 reglamento-ley-obras-publicas-servicios-relacionados-con-mismas,transitory:primero,transitory,298,PRIMERO,,false,,,,,,,,1
 reglamento-ley-obras-publicas-servicios-relacionados-con-mismas,transitory:segundo,transitory,299,SEGUNDO,,false,,,,,,,,1
 reglamento-ley-obras-publicas-servicios-relacionados-con-mismas,transitory:tercero,transitory,300,TERCERO,,false,,,,,I|II|III|IV,,,1
-reglamento-ley-obras-publicas-servicios-relacionados-con-mismas,transitory:cuarto,transitory,301,CUARTO,,true,,,,,,,,1
+reglamento-ley-obras-publicas-servicios-relacionados-con-mismas,transitory:cuarto,transitory,301,CUARTO,,false,,,,,,,,1
 reglamento-ley-obras-publicas-servicios-relacionados-con-mismas,transitory:quinto,transitory,302,QUINTO,,false,,,,,,,,1
 reglamento-ley-obras-publicas-servicios-relacionados-con-mismas,transitory:sexto,transitory,303,SEXTO,,false,,,,,,,,1
 reglamento-ley-obras-publicas-servicios-relacionados-con-mismas,transitory:septimo,transitory,304,SÉPTIMO,,false,,,,,,,,1
@@ -234006,7 +234006,7 @@ rlfpiorpi,article:13,article,15,13,13,false,,,chapter:tercero,,,,,1
 rlfpiorpi,article:14,article,16,14,14,false,,,chapter:tercero,,,,,1
 rlfpiorpi,article:15,article,17,15,15,false,,,chapter:tercero,,,,,3
 rlfpiorpi,article:16,article,18,16,16,false,,,chapter:tercero,,I|II|III,,,8
-rlfpiorpi,article:17,article,19,17,17,true,,,chapter:tercero,,,,,2
+rlfpiorpi,article:17,article,19,17,17,false,,,chapter:tercero,,,,,2
 rlfpiorpi,article:18,article,20,18,18,false,,,chapter:tercero,,,,,1
 rlfpiorpi,article:19,article,21,19,19,false,,,chapter:tercero,,,,,1
 rlfpiorpi,article:20,article,22,20,20,false,,,chapter:tercero,,,,,2
@@ -239558,7 +239558,7 @@ san-luis-potosi-codigo-familiar,transitory:primero#13,transitory,595,PRIMERO,,fa
 san-luis-potosi-codigo-familiar,transitory:segundo#13,transitory,596,SEGUNDO,,false,,,,,,,,3
 san-luis-potosi-codigo-familiar,transitory:primero#14,transitory,597,PRIMERO,,false,,,,,,,,1
 san-luis-potosi-codigo-familiar,transitory:segundo#14,transitory,598,SEGUNDO,,false,,,,,,,,1
-san-luis-potosi-codigo-familiar,transitory:tercero#3,transitory,599,TERCERO,,true,,,,,,,,3
+san-luis-potosi-codigo-familiar,transitory:tercero#3,transitory,599,TERCERO,,false,,,,,,,,3
 san-luis-potosi-codigo-familiar,transitory:primero#15,transitory,600,PRIMERO,,false,,,,,,,,1
 san-luis-potosi-codigo-familiar,transitory:segundo#15,transitory,601,SEGUNDO,,false,,,,,,,,2
 san-luis-potosi-codigo-familiar,transitory:primero#16,transitory,602,PRIMERO,,false,,,,,,,,1
@@ -240681,7 +240681,7 @@ san-luis-potosi-constitucion,article:124,article,129,124,124,false,,title:decimo
 san-luis-potosi-constitucion,article:124-bis,article,130,124 BIS,124-bis,false,,title:decimo-tercero,chapter:unico,,I|II,,,1
 san-luis-potosi-constitucion,article:125,article,131,125,125,false,,title:decimo-tercero,chapter:unico,,I|II|III|IV,,,6
 san-luis-potosi-constitucion,article:126,article,132,126,126,false,,title:decimo-tercero,chapter:unico,,,,,5
-san-luis-potosi-constitucion,article:127,article,133,127,127,true,,title:decimo-tercero,chapter:unico,,,,,3
+san-luis-potosi-constitucion,article:127,article,133,127,127,false,,title:decimo-tercero,chapter:unico,,,,,3
 san-luis-potosi-constitucion,article:128,article,134,128,128,false,,title:decimo-tercero,chapter:unico,,,,,1
 san-luis-potosi-constitucion,article:129,article,135,129,129,false,,title:decimo-tercero,chapter:unico,,,,,3
 san-luis-potosi-constitucion,article:130,article,136,130,130,false,,title:decimo-tercero,chapter:unico,,,,,2
@@ -240816,7 +240816,7 @@ san-luis-potosi-constitucion,transitory:segundo#26,transitory,264,Segundo,,false
 san-luis-potosi-constitucion,transitory:primero#27,transitory,265,PRIMERO,,false,,,,,,,,1
 san-luis-potosi-constitucion,transitory:segundo#27,transitory,266,SEGUNDO,,false,,,,,,,,2
 san-luis-potosi-constitucion,transitory:primero#28,transitory,267,PRIMERO,,false,,,,,,,,1
-san-luis-potosi-constitucion,transitory:segundo#28,transitory,268,SEGUNDO,,true,,,,,,,,2
+san-luis-potosi-constitucion,transitory:segundo#28,transitory,268,SEGUNDO,,false,,,,,,,,2
 san-luis-potosi-constitucion,transitory:primero#29,transitory,269,PRIMERO,,false,,,,,,,,1
 san-luis-potosi-constitucion,transitory:segundo#29,transitory,270,SEGUNDO,,false,,,,,,,,3
 san-luis-potosi-constitucion,transitory:unico#24,transitory,271,ÚNICO,,false,,,,,,,,3
@@ -241409,7 +241409,7 @@ san-luis-potosi-ley-de-hacienda,article:121-ter,article,165,121 TER,121-ter,fals
 san-luis-potosi-ley-de-hacienda,article:122,article,166,122,122,false,,title:sexto,chapter:unico,,I|II|III|IV|V|VI|VII|VIII,,,2
 san-luis-potosi-ley-de-hacienda,article:123,article,167,123,123,false,,title:sexto,chapter:unico,,,,,1
 san-luis-potosi-ley-de-hacienda,transitory:primero,transitory,168,PRIMERO,,false,,,,,,,,1
-san-luis-potosi-ley-de-hacienda,transitory:segundo,transitory,169,SEGUNDO,,true,,,,,,,,1
+san-luis-potosi-ley-de-hacienda,transitory:segundo,transitory,169,SEGUNDO,,false,,,,,,,,1
 san-luis-potosi-ley-de-hacienda,transitory:tercero,transitory,170,TERCERO,,false,,,,,,,,1
 san-luis-potosi-ley-de-hacienda,transitory:cuarto,transitory,171,CUARTO,,false,,,,,LIC|LIC,,,11
 san-luis-potosi-ley-de-hacienda,transitory:primero#2,transitory,172,PRIMERO,,false,,,,,,,,1
@@ -241652,7 +241652,7 @@ san-luis-potosi-ley-de-hacienda-municipal,transitory:segundo#3,transitory,113,SE
 san-luis-potosi-ley-de-hacienda-municipal,transitory:primero#4,transitory,114,PRIMERO,,false,,,,,,,,1
 san-luis-potosi-ley-de-hacienda-municipal,transitory:segundo#4,transitory,115,SEGUNDO,,false,,,,,,,,2
 san-luis-potosi-ley-de-hacienda-municipal,transitory:primero#5,transitory,116,PRIMERO,,false,,,,,,,,1
-san-luis-potosi-ley-de-hacienda-municipal,transitory:segundo#5,transitory,117,SEGUNDO,,true,,,,,,,,2
+san-luis-potosi-ley-de-hacienda-municipal,transitory:segundo#5,transitory,117,SEGUNDO,,false,,,,,,,,2
 san-luis-potosi-ley-de-hacienda-municipal,transitory:primero#6,transitory,118,PRIMERO,,false,,,,,,,,1
 san-luis-potosi-ley-de-hacienda-municipal,transitory:segundo#6,transitory,119,SEGUNDO,,false,,,,,,,,2
 san-luis-potosi-ley-de-hacienda-municipal,transitory:primero#7,transitory,120,PRIMERO,,false,,,,,,,,1
@@ -241776,7 +241776,7 @@ san-luis-potosi-ley-de-transito,article:87,article,95,87,87,false,,title:decimo,
 san-luis-potosi-ley-de-transito,article:88,article,96,88,88,false,,title:decimo,chapter:ii,,,,,2
 san-luis-potosi-ley-de-transito,article:89,article,97,89,89,false,,title:decimo-primero,chapter:unico,,,,,3
 san-luis-potosi-ley-de-transito,article:90,article,98,90,90,true,,title:decimo-primero,chapter:unico,,,,,1
-san-luis-potosi-ley-de-transito,article:91,article,99,91,91,true,,title:decimo-primero,chapter:unico,,I|II|III|IV|V|VI|VII|VIII|IX|X|XI,,,4
+san-luis-potosi-ley-de-transito,article:91,article,99,91,91,false,,title:decimo-primero,chapter:unico,,I|II|III|IV|V|VI|VII|VIII|IX|X|XI,,,4
 san-luis-potosi-ley-de-transito,article:92,article,100,92,92,false,,title:decimo-primero,chapter:unico,,,,,1
 san-luis-potosi-ley-de-transito,article:93,article,101,93,93,false,,title:decimo-primero,chapter:unico,,,,,1
 san-luis-potosi-ley-de-transito,article:94,article,102,94,94,false,,title:decimo-primero,chapter:unico,,,,,1
@@ -242147,23 +242147,23 @@ san-luis-potosi-ley-de-transparencia,transitory:decimo-cuarto,transitory,232,DÉ
 san-luis-potosi-ley-de-transparencia,transitory:primero#2,transitory,233,PRIMERO,,false,,,,,,,,1
 san-luis-potosi-ley-de-transparencia,transitory:segundo#2,transitory,234,SEGUNDO,,false,,,,,,,,2
 san-luis-potosi-ley-de-transparencia,transitory:primero#3,transitory,235,PRIMERO,,false,,,,,,,,1
-san-luis-potosi-ley-de-transparencia,transitory:segundo#3,transitory,236,SEGUNDO,,true,,,,,,,,2
+san-luis-potosi-ley-de-transparencia,transitory:segundo#3,transitory,236,SEGUNDO,,false,,,,,,,,2
 san-luis-potosi-ley-de-transparencia,transitory:primero#4,transitory,237,PRIMERO,,false,,,,,,,,1
-san-luis-potosi-ley-de-transparencia,transitory:segundo#4,transitory,238,SEGUNDO,,true,,,,,,,,2
+san-luis-potosi-ley-de-transparencia,transitory:segundo#4,transitory,238,SEGUNDO,,false,,,,,,,,2
 san-luis-potosi-ley-de-transparencia,transitory:primero#5,transitory,239,PRIMERO,,false,,,,,,,,1
-san-luis-potosi-ley-de-transparencia,transitory:segundo#5,transitory,240,SEGUNDO,,true,,,,,,,,2
+san-luis-potosi-ley-de-transparencia,transitory:segundo#5,transitory,240,SEGUNDO,,false,,,,,,,,2
 san-luis-potosi-ley-de-transparencia,transitory:primero#6,transitory,241,PRIMERO,,false,,,,,,,,1
-san-luis-potosi-ley-de-transparencia,transitory:segundo#6,transitory,242,SEGUNDO,,true,,,,,,,,2
+san-luis-potosi-ley-de-transparencia,transitory:segundo#6,transitory,242,SEGUNDO,,false,,,,,,,,2
 san-luis-potosi-ley-de-transparencia,transitory:primero#7,transitory,243,PRIMERO,,false,,,,,,,,1
-san-luis-potosi-ley-de-transparencia,transitory:segundo#7,transitory,244,SEGUNDO,,true,,,,,,,,2
+san-luis-potosi-ley-de-transparencia,transitory:segundo#7,transitory,244,SEGUNDO,,false,,,,,,,,2
 san-luis-potosi-ley-de-transparencia,transitory:primero#8,transitory,245,PRIMERO,,false,,,,,,,,1
-san-luis-potosi-ley-de-transparencia,transitory:segundo#8,transitory,246,SEGUNDO,,true,,,,,,,,2
+san-luis-potosi-ley-de-transparencia,transitory:segundo#8,transitory,246,SEGUNDO,,false,,,,,,,,2
 san-luis-potosi-ley-de-transparencia,transitory:primero#9,transitory,247,PRIMERO,,false,,,,,,,,1
-san-luis-potosi-ley-de-transparencia,transitory:segundo#9,transitory,248,SEGUNDO,,true,,,,,,,,2
+san-luis-potosi-ley-de-transparencia,transitory:segundo#9,transitory,248,SEGUNDO,,false,,,,,,,,2
 san-luis-potosi-ley-de-transparencia,transitory:primero#10,transitory,249,PRIMERO,,false,,,,,,,,1
-san-luis-potosi-ley-de-transparencia,transitory:segundo#10,transitory,250,SEGUNDO,,true,,,,,,,,2
+san-luis-potosi-ley-de-transparencia,transitory:segundo#10,transitory,250,SEGUNDO,,false,,,,,,,,2
 san-luis-potosi-ley-de-transparencia,transitory:primero#11,transitory,251,PRIMERO,,false,,,,,,,,1
-san-luis-potosi-ley-de-transparencia,transitory:segundo#11,transitory,252,SEGUNDO,,true,,,,,,,,2
+san-luis-potosi-ley-de-transparencia,transitory:segundo#11,transitory,252,SEGUNDO,,false,,,,,,,,2
 san-luis-potosi-ley-de-transparencia,transitory:primero#12,transitory,253,PRIMERO,,false,,,,,,,,1
 san-luis-potosi-ley-de-transparencia,transitory:segundo#12,transitory,254,SEGUNDO,,false,,,,,,,,2
 san-luis-potosi-ley-de-transparencia,transitory:primero#13,transitory,255,PRIMERO,,false,,,,,,,,1
@@ -242171,19 +242171,19 @@ san-luis-potosi-ley-de-transparencia,transitory:segundo#13,transitory,256,SEGUND
 san-luis-potosi-ley-de-transparencia,transitory:primero#14,transitory,257,PRIMERO,,false,,,,,,,,1
 san-luis-potosi-ley-de-transparencia,transitory:segundo#14,transitory,258,SEGUNDO,,false,,,,,,,,2
 san-luis-potosi-ley-de-transparencia,transitory:primero#15,transitory,259,PRIMERO,,false,,,,,,,,1
-san-luis-potosi-ley-de-transparencia,transitory:segundo#15,transitory,260,SEGUNDO,,true,,,,,,,,2
+san-luis-potosi-ley-de-transparencia,transitory:segundo#15,transitory,260,SEGUNDO,,false,,,,,,,,2
 san-luis-potosi-ley-de-transparencia,transitory:primero#16,transitory,261,PRIMERO,,false,,,,,,,,1
-san-luis-potosi-ley-de-transparencia,transitory:segundo#16,transitory,262,SEGUNDO,,true,,,,,,,,2
+san-luis-potosi-ley-de-transparencia,transitory:segundo#16,transitory,262,SEGUNDO,,false,,,,,,,,2
 san-luis-potosi-ley-de-transparencia,transitory:primero#17,transitory,263,PRIMERO,,false,,,,,,,,1
-san-luis-potosi-ley-de-transparencia,transitory:segundo#17,transitory,264,SEGUNDO,,true,,,,,,,,2
+san-luis-potosi-ley-de-transparencia,transitory:segundo#17,transitory,264,SEGUNDO,,false,,,,,,,,2
 san-luis-potosi-ley-de-transparencia,transitory:primero#18,transitory,265,PRIMERO,,false,,,,,,,,1
-san-luis-potosi-ley-de-transparencia,transitory:segundo#18,transitory,266,SEGUNDO,,true,,,,,,,,2
+san-luis-potosi-ley-de-transparencia,transitory:segundo#18,transitory,266,SEGUNDO,,false,,,,,,,,2
 san-luis-potosi-ley-de-transparencia,transitory:primero#19,transitory,267,PRIMERO,,false,,,,,,,,1
-san-luis-potosi-ley-de-transparencia,transitory:segundo#19,transitory,268,SEGUNDO,,true,,,,,,,,2
+san-luis-potosi-ley-de-transparencia,transitory:segundo#19,transitory,268,SEGUNDO,,false,,,,,,,,2
 san-luis-potosi-ley-de-transparencia,transitory:primero#20,transitory,269,PRIMERO,,false,,,,,,,,1
-san-luis-potosi-ley-de-transparencia,transitory:segundo#20,transitory,270,SEGUNDO,,true,,,,,,,,2
+san-luis-potosi-ley-de-transparencia,transitory:segundo#20,transitory,270,SEGUNDO,,false,,,,,,,,2
 san-luis-potosi-ley-de-transparencia,transitory:primero#21,transitory,271,PRIMERO,,false,,,,,,,,1
-san-luis-potosi-ley-de-transparencia,transitory:segundo#21,transitory,272,SEGUNDO,,true,,,,,,,,2
+san-luis-potosi-ley-de-transparencia,transitory:segundo#21,transitory,272,SEGUNDO,,false,,,,,,,,2
 san-luis-potosi-ley-de-transparencia,transitory:primero#22,transitory,273,PRIMERO,,false,,,,,,,,1
 san-luis-potosi-ley-de-transparencia,transitory:segundo#22,transitory,274,SEGUNDO,,false,,,,,,,,2
 san-luis-potosi-ley-de-transparencia,transitory:primero#23,transitory,275,PRIMERO,,false,,,,,,,,1
@@ -242521,7 +242521,7 @@ san-luis-potosi-ley-organica-municipal,transitory:noveno,transitory,297,NOVENO,,
 san-luis-potosi-ley-organica-municipal,transitory:primero#42,transitory,298,PRIMERO,,false,,,,,,,,1
 san-luis-potosi-ley-organica-municipal,transitory:segundo#42,transitory,299,SEGUNDO,,false,,,,,,,,2
 san-luis-potosi-ley-organica-municipal,transitory:primero#43,transitory,300,PRIMERO,,false,,,,,,,,1
-san-luis-potosi-ley-organica-municipal,transitory:segundo#43,transitory,301,SEGUNDO,,true,,,,,,,,2
+san-luis-potosi-ley-organica-municipal,transitory:segundo#43,transitory,301,SEGUNDO,,false,,,,,,,,2
 san-luis-potosi-ley-organica-municipal,transitory:primero#44,transitory,302,PRIMERO,,false,,,,,,,,1
 san-luis-potosi-ley-organica-municipal,transitory:segundo#44,transitory,303,SEGUNDO,,false,,,,,,,,1
 san-luis-potosi-ley-organica-municipal,transitory:tercero#10,transitory,304,TERCERO,,false,,,,,,,,1
@@ -248337,7 +248337,7 @@ sinaloa-codigo-fiscal,transitory:tercero#2,transitory,246,Tercero,,false,,,,,,,,
 sinaloa-codigo-fiscal,transitory:cuarto#2,transitory,247,Cuarto,,false,,,,,,,,3
 sinaloa-codigo-fiscal,transitory:primero#3,transitory,248,Primero,,false,,,,,,,,1
 sinaloa-codigo-fiscal,transitory:segundo#3,transitory,249,Segundo,,false,,,,,,,,1
-sinaloa-codigo-fiscal,transitory:tercero#3,transitory,250,Tercero,,true,,,,,,,,1
+sinaloa-codigo-fiscal,transitory:tercero#3,transitory,250,Tercero,,false,,,,,,,,1
 sinaloa-codigo-fiscal,transitory:cuarto#3,transitory,251,Cuarto,,false,,,,,,,,2
 sinaloa-codigo-fiscal,transitory:primero#4,transitory,252,Primero,,false,,,,,,,,1
 sinaloa-codigo-fiscal,transitory:segundo#4,transitory,253,Segundo,,false,,,,,,,,2
@@ -248890,7 +248890,7 @@ sinaloa-codigo-penal,transitory:primero#4,transitory,511,Primero,,false,,,,,,,,1
 sinaloa-codigo-penal,transitory:segundo#4,transitory,512,Segundo,,false,,,,,,,,1
 sinaloa-codigo-penal,transitory:tercero#3,transitory,513,Tercero,,false,,,,,,,,1
 sinaloa-codigo-penal,transitory:cuarto#3,transitory,514,Cuarto,,false,,,,,,,,1
-sinaloa-codigo-penal,transitory:quinto#3,transitory,515,Quinto,,true,,,,,,,,2
+sinaloa-codigo-penal,transitory:quinto#3,transitory,515,Quinto,,false,,,,,,,,2
 sinaloa-codigo-penal,transitory:primero#5,transitory,516,PRIMERO,,false,,,,,,,,1
 sinaloa-codigo-penal,transitory:segundo#5,transitory,517,SEGUNDO,,false,,,,,,,,1
 sinaloa-codigo-penal,transitory:tercero#4,transitory,518,TERCERO,,false,,,,,,,,2
@@ -248949,7 +248949,7 @@ sinaloa-codigo-penal,transitory:segundo#17,transitory,570,SEGUNDO,,false,,,,,,,,
 sinaloa-codigo-penal,transitory:tercero#9,transitory,571,TERCERO,,false,,,,,,,,1
 sinaloa-codigo-penal,transitory:cuarto#6,transitory,572,CUARTO,,false,,,,,,,,1
 sinaloa-codigo-penal,transitory:quinto#6,transitory,573,QUINTO,,false,,,,,,,,1
-sinaloa-codigo-penal,transitory:sexto#4,transitory,574,SEXTO,,true,,,,,,,,2
+sinaloa-codigo-penal,transitory:sexto#4,transitory,574,SEXTO,,false,,,,,,,,2
 sinaloa-codigo-penal,transitory:unico#44,transitory,575,ÚNICO,,false,,,,,,,,2
 sinaloa-codigo-penal,transitory:primero#18,transitory,576,PRIMERO,,false,,,,,,,,1
 sinaloa-codigo-penal,transitory:segundo#18,transitory,577,SEGUNDO,,false,,,,,,,,1
@@ -248958,7 +248958,7 @@ sinaloa-codigo-penal,transitory:cuarto#7,transitory,579,CUARTO,,false,,,,,,,,2
 sinaloa-codigo-penal,transitory:unico#45,transitory,580,ÚNICO,,false,,,,,,,,2
 sinaloa-codigo-penal,transitory:unico#46,transitory,581,Único,,false,,,,,,,,2
 sinaloa-codigo-penal,transitory:primero#19,transitory,582,PRIMERO,,false,,,,,,,,1
-sinaloa-codigo-penal,transitory:segundo#19,transitory,583,SEGUNDO,,true,,,,,,,,2
+sinaloa-codigo-penal,transitory:segundo#19,transitory,583,SEGUNDO,,false,,,,,,,,2
 sinaloa-codigo-penal,transitory:primero#20,transitory,584,PRIMERO,,false,,,,,,,,1
 sinaloa-codigo-penal,transitory:segundo#20,transitory,585,SEGUNDO,,false,,,,,,,,1
 sinaloa-codigo-penal,transitory:tercero#11,transitory,586,TERCERO,,false,,,,,,,,1
@@ -249533,7 +249533,7 @@ sinaloa-constitucion,transitory:segundo#57,transitory,505,SEGUNDO,,false,,,,,,,,
 sinaloa-constitucion,transitory:tercero#31,transitory,506,TERCERO,,false,,,,,,,,2
 sinaloa-constitucion,transitory:unico#111,transitory,507,ÚNICO,,false,,,,,,,,2
 sinaloa-constitucion,transitory:primero#58,transitory,508,PRIMERO,,false,,,,,,,,1
-sinaloa-constitucion,transitory:segundo#58,transitory,509,SEGUNDO,,true,,,,,,,,2
+sinaloa-constitucion,transitory:segundo#58,transitory,509,SEGUNDO,,false,,,,,,,,2
 sinaloa-constitucion,transitory:unico#112,transitory,510,ÚNICO,,false,,,,,,,,2
 sinaloa-constitucion,transitory:unico#113,transitory,511,ÚNICO,,false,,,,,,,,2
 sinaloa-constitucion,transitory:primero#59,transitory,512,PRIMERO,,false,,,,,,,,1
@@ -249830,7 +249830,7 @@ sinaloa-ley-de-hacienda,transitory:unico#12,transitory,196,UNICO,,false,,,,,,,,3
 sinaloa-ley-de-hacienda,transitory:unico#13,transitory,197,UNICO,,false,,,,,,,,3
 sinaloa-ley-de-hacienda,transitory:unico#14,transitory,198,ÚNICO,,false,,,,,,,,2
 sinaloa-ley-de-hacienda,transitory:unico#15,transitory,199,UNICO,,false,,,,,,,,2
-sinaloa-ley-de-hacienda,transitory:primero#3,transitory,200,PRIMERO,,true,,,,,,,,1
+sinaloa-ley-de-hacienda,transitory:primero#3,transitory,200,PRIMERO,,false,,,,,,,,1
 sinaloa-ley-de-hacienda,transitory:segundo#2,transitory,201,SEGUNDO,,false,,,,,,,,1
 sinaloa-ley-de-hacienda,transitory:tercero#2,transitory,202,TERCERO,,false,,,,,,,,2
 sinaloa-ley-de-hacienda,transitory:primero#4,transitory,203,PRIMERO,,false,,,,,,,,1
@@ -250223,7 +250223,7 @@ sinaloa-ley-de-hacienda-municipal,article:216,article,227,216,216,true,,title:no
 sinaloa-ley-de-hacienda-municipal,article:217,article,228,217,217,true,,title:noveno,chapter:viii,,,,,1
 sinaloa-ley-de-hacienda-municipal,article:218,article,229,218,218,true,,title:noveno,chapter:viii,,,,,1
 sinaloa-ley-de-hacienda-municipal,transitory:primero,transitory,230,PRIMERO,,false,,,,,,,,1
-sinaloa-ley-de-hacienda-municipal,transitory:segundo,transitory,231,SEGUNDO,,true,,,,,,,,1
+sinaloa-ley-de-hacienda-municipal,transitory:segundo,transitory,231,SEGUNDO,,false,,,,,,,,1
 sinaloa-ley-de-hacienda-municipal,transitory:tercero,transitory,232,TERCERO,,true,,,,,,,,1
 sinaloa-ley-de-hacienda-municipal,transitory:cuarto,transitory,233,CUARTO,,false,,,,,I|II|III,,a|b|c|d,21
 sinaloa-ley-de-hacienda-municipal,transitory:quinto,transitory,234,QUINTO,,false,,,,,,,,1
@@ -250245,7 +250245,7 @@ sinaloa-ley-de-hacienda-municipal,transitory:primero#3,transitory,249,PRIMERO,,f
 sinaloa-ley-de-hacienda-municipal,transitory:segundo#3,transitory,250,SEGUNDO,,false,,,,,I|II,,,2
 sinaloa-ley-de-hacienda-municipal,transitory:primero#4,transitory,251,PRIMERO,,false,,,,,,,,1
 sinaloa-ley-de-hacienda-municipal,transitory:segundo#4,transitory,252,SEGUNDO,,false,,,,,,,,1
-sinaloa-ley-de-hacienda-municipal,transitory:tercero#3,transitory,253,TERCERO,,true,,,,,,,,1
+sinaloa-ley-de-hacienda-municipal,transitory:tercero#3,transitory,253,TERCERO,,false,,,,,,,,1
 sinaloa-ley-de-hacienda-municipal,transitory:cuarto#3,transitory,254,CUARTO,,false,,,,,,,,1
 sinaloa-ley-de-hacienda-municipal,transitory:quinto#3,transitory,255,QUINTO,,false,,,,,,,,2
 sinaloa-ley-de-hacienda-municipal,transitory:unico#4,transitory,256,UNICO,,false,,,,,,,,2
@@ -251073,7 +251073,7 @@ sinaloa-ley-de-transparencia,transitory:segundo,transitory,218,SEGUNDO,,false,,,
 sinaloa-ley-de-transparencia,transitory:tercero,transitory,219,TERCERO,,false,,,,,,,,1
 sinaloa-ley-de-transparencia,transitory:cuarto,transitory,220,CUARTO,,false,,,,,,,,1
 sinaloa-ley-de-transparencia,transitory:quinto,transitory,221,QUINTO,,false,,,,,,,,1
-sinaloa-ley-de-transparencia,transitory:sexto,transitory,222,SEXTO,,true,,,,,,,,1
+sinaloa-ley-de-transparencia,transitory:sexto,transitory,222,SEXTO,,false,,,,,,,,1
 sinaloa-ley-de-transparencia,transitory:septimo,transitory,223,SÉPTIMO,,false,,,,,,,,1
 sinaloa-ley-de-transparencia,transitory:octavo,transitory,224,OCTAVO,,false,,,,,LIC,,,19
 sinaloa-ley-de-transparencia,transitory:primero#2,transitory,225,Primero,,false,,,,,,,,1
@@ -257707,7 +257707,7 @@ sonora-constitucion,transitory:primero#10,transitory,290,PRIMERO,,false,,,,,,,,1
 sonora-constitucion,transitory:segundo#10,transitory,291,SEGUNDO,,false,,,,,,,,2
 sonora-constitucion,transitory:unico#54,transitory,292,UNICO,,false,,,,,,,,2
 sonora-constitucion,transitory:primero#11,transitory,293,PRIMERO,,false,,,,,,,,1
-sonora-constitucion,transitory:segundo#11,transitory,294,SEGUNDO,,true,,,,,,,,2
+sonora-constitucion,transitory:segundo#11,transitory,294,SEGUNDO,,false,,,,,,,,2
 sonora-constitucion,transitory:unico#55,transitory,295,UNICO,,false,,,,,,,,2
 sonora-constitucion,transitory:unico#56,transitory,296,UNICO,,false,,,,,,,,2
 sonora-constitucion,transitory:unico#57,transitory,297,UNICO,,false,,,,,,,,2
@@ -258408,7 +258408,7 @@ sonora-ley-de-hacienda,article:327,article,412,327,327,false,,title:quinto,chapt
 sonora-ley-de-hacienda,article:328,article,413,328,328,false,,title:quinto,chapter:unico,,,,,1
 sonora-ley-de-hacienda,article:329,article,414,329,329,false,,title:quinto,chapter:unico,,,,,2
 sonora-ley-de-hacienda,transitory:primero,transitory,415,PRIMERO,,false,,,,,,,,1
-sonora-ley-de-hacienda,transitory:segundo,transitory,416,SEGUNDO,,true,,,,,,,,1
+sonora-ley-de-hacienda,transitory:segundo,transitory,416,SEGUNDO,,false,,,,,,,,1
 sonora-ley-de-hacienda,transitory:tercero,transitory,417,TERCERO,,false,,,,,,,,2
 sonora-ley-de-hacienda,transitory:cuarto,transitory,418,CUARTO,,false,,,,,,,,3
 sonora-ley-de-hacienda,transitory:quinto,transitory,419,QUINTO,,false,,,,,LIC,,,16
@@ -263071,7 +263071,7 @@ tabasco-codigo-civil,transitory:segundo#5,transitory,3309,SEGUNDO,,false,,,,,,,,
 tabasco-codigo-civil,transitory:primero#6,transitory,3310,PRIMERO,,false,,,,,,,,1
 tabasco-codigo-civil,transitory:segundo#6,transitory,3311,SEGUNDO,,false,,,,,,,,2
 tabasco-codigo-civil,transitory:primero#7,transitory,3312,PRIMERO,,false,,,,,,,,1
-tabasco-codigo-civil,transitory:segundo#7,transitory,3313,SEGUNDO,,true,,,,,,,,3
+tabasco-codigo-civil,transitory:segundo#7,transitory,3313,SEGUNDO,,false,,,,,,,,3
 tabasco-codigo-civil,transitory:primero#8,transitory,3314,PRIMERO,,false,,,,,,,,1
 tabasco-codigo-civil,transitory:segundo#8,transitory,3315,SEGUNDO,,false,,,,,,,,1
 tabasco-codigo-civil,transitory:tercero#3,transitory,3316,TERCERO,,false,,,,,,,,3
@@ -263921,7 +263921,7 @@ tabasco-codigo-de-procedimientos-civiles,transitory:tercero#2,transitory,775,TER
 tabasco-codigo-de-procedimientos-civiles,transitory:primero#3,transitory,776,PRIMERO,,false,,,,,,,,1
 tabasco-codigo-de-procedimientos-civiles,transitory:segundo#3,transitory,777,SEGUNDO,,false,,,,,,,,2
 tabasco-codigo-de-procedimientos-civiles,transitory:primero#4,transitory,778,PRIMERO,,false,,,,,,,,1
-tabasco-codigo-de-procedimientos-civiles,transitory:segundo#4,transitory,779,SEGUNDO,,true,,,,,,,,2
+tabasco-codigo-de-procedimientos-civiles,transitory:segundo#4,transitory,779,SEGUNDO,,false,,,,,,,,2
 tabasco-codigo-de-procedimientos-civiles,transitory:primero#5,transitory,780,PRIMERO,,false,,,,,,,,1
 tabasco-codigo-de-procedimientos-civiles,transitory:segundo#5,transitory,781,SEGUNDO,,false,,,,,,,,1
 tabasco-codigo-de-procedimientos-civiles,transitory:tercero#3,transitory,782,TERCERO,,false,,,,,,,,2
@@ -264942,7 +264942,7 @@ tabasco-codigo-penal,transitory:segundo#52,transitory,614,SEGUNDO,,false,,,,,,,,
 tabasco-codigo-penal,transitory:primero#53,transitory,615,PRIMERO,,false,,,,,,,,1
 tabasco-codigo-penal,transitory:segundo#53,transitory,616,SEGUNDO,,false,,,,,,,,2
 tabasco-codigo-penal,transitory:primero#54,transitory,617,PRIMERO,,false,,,,,,,,1
-tabasco-codigo-penal,transitory:segundo#54,transitory,618,SEGUNDO,,true,,,,,,,,1
+tabasco-codigo-penal,transitory:segundo#54,transitory,618,SEGUNDO,,false,,,,,,,,1
 tabasco-codigo-penal,transitory:tercero#18,transitory,619,TERCERO,,false,,,,,,,,2
 tabasco-codigo-penal,transitory:primero#55,transitory,620,PRIMERO,,false,,,,,,,,1
 tabasco-codigo-penal,transitory:segundo#55,transitory,621,SEGUNDO,,false,,,,,,,,2
@@ -265149,7 +265149,7 @@ tabasco-constitucion,transitory:primero#12,transitory,171,PRIMERO,,false,,,,,,,,
 tabasco-constitucion,transitory:segundo#12,transitory,172,SEGUNDO,,false,,,,,,,,1
 tabasco-constitucion,transitory:tercero#6,transitory,173,TERCERO,,false,,,,,,,,2
 tabasco-constitucion,transitory:primero#13,transitory,174,PRIMERO,,false,,,,,,,,1
-tabasco-constitucion,transitory:segundo#13,transitory,175,SEGUNDO,,true,,,,,,,,1
+tabasco-constitucion,transitory:segundo#13,transitory,175,SEGUNDO,,false,,,,,,,,1
 tabasco-constitucion,transitory:tercero#7,transitory,176,TERCERO,,false,,,,,,,,1
 tabasco-constitucion,transitory:cuarto#5,transitory,177,CUARTO,,false,,,,,,,,1
 tabasco-constitucion,transitory:quinto#2,transitory,178,QUINTO,,false,,,,,,,,2
@@ -265292,7 +265292,7 @@ tabasco-constitucion,transitory:quinto#14,transitory,314,QUINTO,,false,,,,,,,,1
 tabasco-constitucion,transitory:sexto#9,transitory,315,SEXTO,,false,,,,,,,,1
 tabasco-constitucion,transitory:septimo#5,transitory,316,SÉPTIMO,,false,,,,,,,,3
 tabasco-constitucion,transitory:primero#48,transitory,317,PRIMERO,,false,,,,,,,,1
-tabasco-constitucion,transitory:segundo#47,transitory,318,SEGUNDO,,true,,,,,,,,1
+tabasco-constitucion,transitory:segundo#47,transitory,318,SEGUNDO,,false,,,,,,,,1
 tabasco-constitucion,transitory:tercero#29,transitory,319,TERCERO,,false,,,,,,,,1
 tabasco-constitucion,transitory:cuarto#22,transitory,320,CUARTO,,false,,,,,,,,3
 tabasco-constitucion,transitory:primero#49,transitory,321,PRIMERO,,false,,,,,,,,1
@@ -270792,7 +270792,7 @@ tamaulipas-codigo-de-procedimientos-civiles,article:954,article,977,954,954,fals
 tamaulipas-codigo-de-procedimientos-civiles,article:955,article,978,955,955,false,,title:decimo,,,I|II|III,,,1
 tamaulipas-codigo-de-procedimientos-civiles,article:956,article,979,956,956,false,,title:decimo,,,,,,3
 tamaulipas-codigo-de-procedimientos-civiles,transitory:1,transitory,980,1º,,false,,,,,,,,1
-tamaulipas-codigo-de-procedimientos-civiles,transitory:2,transitory,981,2º,,true,,,,,,,,1
+tamaulipas-codigo-de-procedimientos-civiles,transitory:2,transitory,981,2º,,false,,,,,,,,1
 tamaulipas-codigo-de-procedimientos-civiles,transitory:3,transitory,982,3º,,false,,,,,,,,1
 tamaulipas-codigo-de-procedimientos-civiles,transitory:4,transitory,983,4º,,false,,,,,I|II|III|IV|V,,,4
 tamaulipas-codigo-de-procedimientos-civiles,transitory:unico,transitory,984,ÚNICO,,false,,,,,,,,2
@@ -272984,7 +272984,7 @@ tamaulipas-constitucion,transitory:primero#13,transitory,240,PRIMERO,,false,,,,,
 tamaulipas-constitucion,transitory:segundo#14,transitory,241,SEGUNDO,,false,,,,,,,,2
 tamaulipas-constitucion,transitory:primero#14,transitory,242,PRIMERO,,false,,,,,,,,1
 tamaulipas-constitucion,transitory:segundo#15,transitory,243,SEGUNDO,,false,,,,,,,,2
-tamaulipas-constitucion,transitory:primero#15,transitory,244,PRIMERO,,true,,,,,,,,1
+tamaulipas-constitucion,transitory:primero#15,transitory,244,PRIMERO,,false,,,,,,,,1
 tamaulipas-constitucion,transitory:segundo#16,transitory,245,SEGUNDO,,false,,,,,,,,2
 tamaulipas-constitucion,transitory:unico#27,transitory,246,UNICO,,false,,,,,,,,2
 tamaulipas-constitucion,transitory:unico#28,transitory,247,UNICO,,false,,,,,,,,2
@@ -273035,7 +273035,7 @@ tamaulipas-constitucion,transitory:tercero#7,transitory,291,TERCERO,,false,,,,,,
 tamaulipas-constitucion,transitory:cuarto#3,transitory,292,CUARTO,,false,,,,,,,,1
 tamaulipas-constitucion,transitory:quinto,transitory,293,QUINTO,,false,,,,,,,,1
 tamaulipas-constitucion,transitory:sexto,transitory,294,SEXTO,,false,,,,,,,,1
-tamaulipas-constitucion,transitory:septimo,transitory,295,SEPTIMO,,true,,,,,,,,2
+tamaulipas-constitucion,transitory:septimo,transitory,295,SEPTIMO,,false,,,,,,,,2
 tamaulipas-constitucion,transitory:unico#56,transitory,296,UNICO,,false,,,,,,,,2
 tamaulipas-constitucion,transitory:primero#22,transitory,297,PRIMERO,,false,,,,,,,,1
 tamaulipas-constitucion,transitory:segundo#23,transitory,298,SEGUNDO,,false,,,,,,,,2
@@ -273170,7 +273170,7 @@ tamaulipas-constitucion,transitory:unico#97,transitory,426,ÚNICO,,false,,,,,,,,
 tamaulipas-constitucion,transitory:primero#50,transitory,427,PRIMERO,,false,,,,,,,,1
 tamaulipas-constitucion,transitory:segundo#50,transitory,428,SEGUNDO,,false,,,,,,,,1
 tamaulipas-constitucion,transitory:tercero#22,transitory,429,TERCERO,,false,,,,,,,,1
-tamaulipas-constitucion,transitory:cuarto#11,transitory,430,CUARTO,,true,,,,,,,,2
+tamaulipas-constitucion,transitory:cuarto#11,transitory,430,CUARTO,,false,,,,,,,,2
 tamaulipas-constitucion,transitory:primero#51,transitory,431,PRIMERO,,false,,,,,,,,1
 tamaulipas-constitucion,transitory:segundo#51,transitory,432,SEGUNDO,,false,,,,,,,,2
 tamaulipas-constitucion,transitory:unico#98,transitory,433,ÚNICO,,false,,,,,,,,2
@@ -273946,7 +273946,7 @@ tamaulipas-ley-de-transito,transitory:cuarto,transitory,82,CUARTO,,false,,,,,,,,
 tamaulipas-ley-de-transito,transitory:unico,transitory,83,UNICO,,false,,,,,,,,2
 tamaulipas-ley-de-transito,transitory:primero#2,transitory,84,PRIMERO,,false,,,,,,,,1
 tamaulipas-ley-de-transito,transitory:segundo#2,transitory,85,SEGUNDO,,false,,,,,,,,1
-tamaulipas-ley-de-transito,transitory:tercero#2,transitory,86,TERCERO,,true,,,,,,,,1
+tamaulipas-ley-de-transito,transitory:tercero#2,transitory,86,TERCERO,,false,,,,,,,,1
 tamaulipas-ley-de-transito,transitory:cuarto#2,transitory,87,CUARTO,,false,,,,,I|II,,a|b|c,5
 tamaulipas-ley-de-transito,transitory:quinto,transitory,88,QUINTO,,false,,,,,,,,1
 tamaulipas-ley-de-transito,transitory:sexto,transitory,89,SEXTO,,false,,,,,,,,2
@@ -274282,7 +274282,7 @@ tlaxcala-codigo-civil,article:60,article,65,60,60,false,book:segundo,title:terce
 tlaxcala-codigo-civil,article:61,article,66,61,61,false,book:segundo,title:tercero,chapter:iv,section:primera,,,,1
 tlaxcala-codigo-civil,article:62,article,67,62,62,false,book:segundo,title:tercero,chapter:iv,section:primera,,,,2
 tlaxcala-codigo-civil,article:63,article,68,63,63,false,book:segundo,title:tercero,chapter:iv,section:primera,,,,2
-tlaxcala-codigo-civil,article:64,article,69,64,64,true,book:segundo,title:tercero,chapter:iv,section:primera,,,,3
+tlaxcala-codigo-civil,article:64,article,69,64,64,false,book:segundo,title:tercero,chapter:iv,section:primera,,,,3
 tlaxcala-codigo-civil,article:65,article,70,65,65,false,book:segundo,title:tercero,chapter:iv,section:primera,I|II,,,1
 tlaxcala-codigo-civil,article:66,article,71,66,66,false,book:segundo,title:tercero,chapter:iv,section:segunda,I|II|III|IV|V|VI,II,,1
 tlaxcala-codigo-civil,article:67,article,72,67,67,false,book:segundo,title:tercero,chapter:iv,section:tercera,,,,2
@@ -274352,7 +274352,7 @@ tlaxcala-codigo-civil,article:130,article,135,130,130,false,book:segundo,title:t
 tlaxcala-codigo-civil,article:131,article,136,131,131,false,book:segundo,title:tercero,chapter:vi,section:iii,,,,1
 tlaxcala-codigo-civil,article:132,article,137,132,132,false,book:segundo,title:tercero,chapter:vi,section:iii,,,,2
 tlaxcala-codigo-civil,article:132-bis,article,138,132 Bis,132-bis,false,book:segundo,title:tercero,chapter:vi,section:iii,I|II|III|IV|V|VI,,,3
-tlaxcala-codigo-civil,article:133,article,139,133,133,true,book:segundo,title:tercero,chapter:vi,section:iii,,,,3
+tlaxcala-codigo-civil,article:133,article,139,133,133,false,book:segundo,title:tercero,chapter:vi,section:iii,,,,3
 tlaxcala-codigo-civil,article:134,article,140,134,134,false,book:segundo,title:tercero,chapter:vi,section:iii,,,,3
 tlaxcala-codigo-civil,article:135,article,141,135,135,false,book:segundo,title:tercero,chapter:vi,section:iii,,,,1
 tlaxcala-codigo-civil,article:135-a,article,142,135 A,135-a,false,book:segundo,title:tercero,chapter:vi,section:iv,I|II|III|IV|V|VI|VII|VIII|IX,II,,2
@@ -279754,7 +279754,7 @@ tlaxcala-codigo-financiero,transitory:decimo-segundo,transitory,633,DÉCIMO SEGU
 tlaxcala-codigo-financiero,transitory:primero#2,transitory,634,PRIMERO,,false,,,,,,,,1
 tlaxcala-codigo-financiero,transitory:segundo#2,transitory,635,SEGUNDO,,false,,,,,,,,1
 tlaxcala-codigo-financiero,transitory:tercero#2,transitory,636,TERCERO,,false,,,,,,,,1
-tlaxcala-codigo-financiero,transitory:cuarto#2,transitory,637,CUARTO,,true,,,,,,,,2
+tlaxcala-codigo-financiero,transitory:cuarto#2,transitory,637,CUARTO,,false,,,,,,,,2
 tlaxcala-codigo-financiero,transitory:primero#3,transitory,638,PRIMERO,,false,,,,,,,,1
 tlaxcala-codigo-financiero,transitory:segundo#3,transitory,639,SEGUNDO,,false,,,,,,,,2
 tlaxcala-codigo-financiero,transitory:primero#4,transitory,640,PRIMERO,,false,,,,,,,,1
@@ -279845,7 +279845,7 @@ tlaxcala-codigo-financiero,transitory:cuarto#8,transitory,724,CUARTO,,false,,,,,
 tlaxcala-codigo-financiero,transitory:unico#11,transitory,725,ÚNICO,,false,,,,,,,,2
 tlaxcala-codigo-financiero,transitory:primero#20,transitory,726,PRIMERO,,false,,,,,,,,1
 tlaxcala-codigo-financiero,transitory:segundo#20,transitory,727,SEGUNDO,,false,,,,,,,,1
-tlaxcala-codigo-financiero,transitory:tercero#14,transitory,728,TERCERO,,true,,,,,,,,2
+tlaxcala-codigo-financiero,transitory:tercero#14,transitory,728,TERCERO,,false,,,,,,,,2
 tlaxcala-codigo-financiero,transitory:primero#21,transitory,729,PRIMERO,,false,,,,,,,,1
 tlaxcala-codigo-financiero,transitory:segundo#21,transitory,730,SEGUNDO,,false,,,,,,,,2
 tlaxcala-codigo-financiero,transitory:primero#22,transitory,731,PRIMERO,,false,,,,,,,,1
@@ -280683,7 +280683,7 @@ tlaxcala-constitucion,transitory:primero#12,transitory,214,PRIMERO,,false,,,,,,,
 tlaxcala-constitucion,transitory:segundo#12,transitory,215,SEGUNDO,,false,,,,,,,,2
 tlaxcala-constitucion,transitory:primero#13,transitory,216,PRIMERO,,false,,,,,,,,1
 tlaxcala-constitucion,transitory:segundo#13,transitory,217,SEGUNDO,,false,,,,,,,,1
-tlaxcala-constitucion,transitory:tercero#7,transitory,218,TERCERO,,true,,,,,,,,1
+tlaxcala-constitucion,transitory:tercero#7,transitory,218,TERCERO,,false,,,,,,,,1
 tlaxcala-constitucion,transitory:cuarto#5,transitory,219,CUARTO,,false,,,,,,,,1
 tlaxcala-constitucion,transitory:quinto#5,transitory,220,QUINTO,,false,,,,,,,,2
 tlaxcala-constitucion,transitory:primero#14,transitory,221,PRIMERO,,false,,,,,,,a|b|c,1
@@ -284650,7 +284650,7 @@ veracruz-codigo-civil,transitory:segundo#30,transitory,3170,Segundo,,false,,,,,,
 veracruz-codigo-civil,transitory:tercero#5,transitory,3171,Tercero,,false,,,,,,,,2
 veracruz-codigo-civil,transitory:primero#32,transitory,3172,Primero,,false,,,,,,,,1
 veracruz-codigo-civil,transitory:segundo#31,transitory,3173,Segundo,,false,,,,,,,,1
-veracruz-codigo-civil,transitory:tercero#6,transitory,3174,Tercero,,true,,,,,,,,2
+veracruz-codigo-civil,transitory:tercero#6,transitory,3174,Tercero,,false,,,,,,,,2
 veracruz-codigo-civil,transitory:primero#33,transitory,3175,PRIMERO,,false,,,,,,,,1
 veracruz-codigo-civil,transitory:segundo#32,transitory,3176,SEGUNDO,,false,,,,,,,,2
 veracruz-codigo-civil,transitory:primero#34,transitory,3177,PRIMERO,,false,,,,,,,,1
@@ -285561,7 +285561,7 @@ veracruz-codigo-de-procedimientos-civiles,transitory:segundo#2,transitory,854,SE
 veracruz-codigo-de-procedimientos-civiles,transitory:unico#4,transitory,855,UNICO,,false,,,,,,,,2
 veracruz-codigo-de-procedimientos-civiles,transitory:primero#3,transitory,856,PRIMERO,,false,,,,,,,,2
 veracruz-codigo-de-procedimientos-civiles,transitory:segundo#3,transitory,857,SEGUNDO,,false,,,,,,,,1
-veracruz-codigo-de-procedimientos-civiles,transitory:tercero,transitory,858,TERCERO,,true,,,,,,,,1
+veracruz-codigo-de-procedimientos-civiles,transitory:tercero,transitory,858,TERCERO,,false,,,,,,,,1
 veracruz-codigo-de-procedimientos-civiles,transitory:cuarto,transitory,859,CUARTO,,false,,,,,,,,2
 veracruz-codigo-de-procedimientos-civiles,transitory:primero#4,transitory,860,PRIMERO,,false,,,,,,,,1
 veracruz-codigo-de-procedimientos-civiles,transitory:segundo#4,transitory,861,SEGUNDO,,false,,,,,,,,1
@@ -286150,13 +286150,13 @@ veracruz-codigo-financiero,transitory:segundo#39,transitory,511,Segundo,,false,,
 veracruz-codigo-financiero,transitory:tercero#16,transitory,512,Tercero,,false,,,,,,,,3
 veracruz-codigo-financiero,transitory:primero#41,transitory,513,Primero,,false,,,,,,,,1
 veracruz-codigo-financiero,transitory:segundo#40,transitory,514,Segundo,,false,,,,,,,,1
-veracruz-codigo-financiero,transitory:tercero#17,transitory,515,Tercero,,true,,,,,,,,3
+veracruz-codigo-financiero,transitory:tercero#17,transitory,515,Tercero,,false,,,,,,,,3
 veracruz-codigo-financiero,transitory:primero#42,transitory,516,Primero,,false,,,,,,,,1
 veracruz-codigo-financiero,transitory:segundo#41,transitory,517,Segundo,,false,,,,,,,,1
 veracruz-codigo-financiero,transitory:tercero#18,transitory,518,Tercero,,false,,,,,,,,1
-veracruz-codigo-financiero,transitory:cuarto#9,transitory,519,Cuarto,,true,,,,,,,,2
+veracruz-codigo-financiero,transitory:cuarto#9,transitory,519,Cuarto,,false,,,,,,,,2
 veracruz-codigo-financiero,transitory:primero#43,transitory,520,Primero,,false,,,,,,,,1
-veracruz-codigo-financiero,transitory:segundo#42,transitory,521,Segundo,,true,,,,,,,,1
+veracruz-codigo-financiero,transitory:segundo#42,transitory,521,Segundo,,false,,,,,,,,1
 veracruz-codigo-financiero,transitory:tercero#19,transitory,522,Tercero,,false,,,,,,,,1
 veracruz-codigo-financiero,transitory:cuarto#10,transitory,523,Cuarto,,false,,,,,,,,2
 veracruz-codigo-financiero,transitory:quinto#6,transitory,524,Quinto,,false,,,,,,,,1
@@ -286168,7 +286168,7 @@ veracruz-codigo-financiero,transitory:decimo,transitory,529,Décimo,,false,,,,,,
 veracruz-codigo-financiero,transitory:primero#44,transitory,530,Primero,,false,,,,,,,,1
 veracruz-codigo-financiero,transitory:segundo#43,transitory,531,Segundo,,false,,,,,,,,2
 veracruz-codigo-financiero,transitory:primero#45,transitory,532,Primero,,false,,,,,,,,1
-veracruz-codigo-financiero,transitory:segundo#44,transitory,533,Segundo,,true,,,,,,,,1
+veracruz-codigo-financiero,transitory:segundo#44,transitory,533,Segundo,,false,,,,,,,,1
 veracruz-codigo-financiero,transitory:tercero#20,transitory,534,Tercero,,false,,,,,,,,1
 veracruz-codigo-financiero,transitory:cuarto#11,transitory,535,Cuarto,,false,,,,,,,,1
 veracruz-codigo-financiero,transitory:quinto#7,transitory,536,Quinto,,false,,,,,,,,3
@@ -286205,12 +286205,12 @@ veracruz-codigo-financiero,transitory:segundo#55,transitory,566,SEGUNDO,,false,,
 veracruz-codigo-financiero,transitory:tercero#26,transitory,567,TERCERO,,false,,,,,,,,1
 veracruz-codigo-financiero,transitory:cuarto#14,transitory,568,CUARTO,,false,,,,,,,,2
 veracruz-codigo-financiero,transitory:primero#57,transitory,569,PRIMERO,,false,,,,,,,,1
-veracruz-codigo-financiero,transitory:segundo#56,transitory,570,SEGUNDO,,true,,,,,,,,2
+veracruz-codigo-financiero,transitory:segundo#56,transitory,570,SEGUNDO,,false,,,,,,,,2
 veracruz-codigo-financiero,transitory:primero#58,transitory,571,Primero,,false,,,,,,,,1
 veracruz-codigo-financiero,transitory:segundo#57,transitory,572,Segundo,,false,,,,,,,,1
 veracruz-codigo-financiero,transitory:tercero#27,transitory,573,Tercero,,false,,,,,,,,2
 veracruz-codigo-financiero,transitory:primero#59,transitory,574,Primero,,false,,,,,,,,1
-veracruz-codigo-financiero,transitory:segundo#58,transitory,575,Segundo,,true,,,,,,,,1
+veracruz-codigo-financiero,transitory:segundo#58,transitory,575,Segundo,,false,,,,,,,,1
 veracruz-codigo-financiero,transitory:tercero#28,transitory,576,Tercero,,false,,,,,,,,2
 veracruz-codigo-financiero,transitory:primero#60,transitory,577,PRIMERO,,false,,,,,,,,1
 veracruz-codigo-financiero,transitory:segundo#59,transitory,578,SEGUNDO,,false,,,,,,,,1
@@ -287433,11 +287433,11 @@ veracruz-codigo-penal,transitory:segundo#56,transitory,591,Segundo,,false,,,,,,,
 veracruz-codigo-penal,transitory:primero#57,transitory,592,Primero,,false,,,,,,,,1
 veracruz-codigo-penal,transitory:segundo#57,transitory,593,Segundo,,false,,,,,,,,2
 veracruz-codigo-penal,transitory:primero#58,transitory,594,Primero,,false,,,,,,,,1
-veracruz-codigo-penal,transitory:segundo#58,transitory,595,Segundo,,true,,,,,,,,2
+veracruz-codigo-penal,transitory:segundo#58,transitory,595,Segundo,,false,,,,,,,,2
 veracruz-codigo-penal,transitory:unico#7,transitory,596,Único,,false,,,,,,,,2
 veracruz-codigo-penal,transitory:primero#59,transitory,597,Primero,,false,,,,,,,,1
 veracruz-codigo-penal,transitory:segundo#59,transitory,598,Segundo,,false,,,,,,,,1
-veracruz-codigo-penal,transitory:tercero#4,transitory,599,Tercero,,true,,,,,,,,3
+veracruz-codigo-penal,transitory:tercero#4,transitory,599,Tercero,,false,,,,,,,,3
 veracruz-codigo-penal,transitory:primero#60,transitory,600,PRIMERO,,false,,,,,,,,1
 veracruz-codigo-penal,transitory:segundo#60,transitory,601,SEGUNDO,,false,,,,,,,,1
 veracruz-codigo-penal,transitory:tercero#5,transitory,602,TERCERO,,false,,,,,,,,1
@@ -287455,7 +287455,7 @@ veracruz-codigo-penal,transitory:segundo#65,transitory,613,Segundo,,false,,,,,,,
 veracruz-codigo-penal,transitory:primero#66,transitory,614,Primero,,false,,,,,,,,1
 veracruz-codigo-penal,transitory:segundo#66,transitory,615,Segundo,,false,,,,,,,,2
 veracruz-codigo-penal,transitory:primero#67,transitory,616,PRIMERO,,false,,,,,,,,1
-veracruz-codigo-penal,transitory:segundo#67,transitory,617,SEGUNDO,,true,,,,,,,,2
+veracruz-codigo-penal,transitory:segundo#67,transitory,617,SEGUNDO,,false,,,,,,,,2
 veracruz-codigo-penal,transitory:primero#68,transitory,618,Primero,,false,,,,,,,,1
 veracruz-codigo-penal,transitory:segundo#68,transitory,619,Segundo,,false,,,,,,,,2
 veracruz-codigo-penal,transitory:primero#69,transitory,620,Primero,,false,,,,,,,,1
@@ -287463,13 +287463,13 @@ veracruz-codigo-penal,transitory:segundo#69,transitory,621,Segundo,,false,,,,,,,
 veracruz-codigo-penal,transitory:primero#70,transitory,622,Primero,,false,,,,,,,,1
 veracruz-codigo-penal,transitory:segundo#70,transitory,623,Segundo,,false,,,,,,,,2
 veracruz-codigo-penal,transitory:primero#71,transitory,624,Primero,,false,,,,,,,,1
-veracruz-codigo-penal,transitory:segundo#71,transitory,625,Segundo,,true,,,,,,,,2
+veracruz-codigo-penal,transitory:segundo#71,transitory,625,Segundo,,false,,,,,,,,2
 veracruz-codigo-penal,transitory:primero#72,transitory,626,Primero,,false,,,,,,,,1
 veracruz-codigo-penal,transitory:segundo#72,transitory,627,Segundo,,false,,,,,,,,2
 veracruz-codigo-penal,transitory:primero#73,transitory,628,Primero,,false,,,,,,,,1
 veracruz-codigo-penal,transitory:segundo#73,transitory,629,Segundo,,false,,,,,,,,2
 veracruz-codigo-penal,transitory:primero#74,transitory,630,Primero,,false,,,,,,,,1
-veracruz-codigo-penal,transitory:segundo#74,transitory,631,Segundo,,true,,,,,,,,2
+veracruz-codigo-penal,transitory:segundo#74,transitory,631,Segundo,,false,,,,,,,,2
 veracruz-codigo-penal,transitory:primero#75,transitory,632,Primero,,false,,,,,,,,1
 veracruz-codigo-penal,transitory:segundo#75,transitory,633,Segundo,,false,,,,,,,,2
 veracruz-codigo-penal,transitory:primero#76,transitory,634,Primero,,false,,,,,,,,1
@@ -287726,7 +287726,7 @@ veracruz-constitucion,transitory:segundo#8,transitory,126,SEGUNDO,,false,,,,,,,,
 veracruz-constitucion,transitory:tercero,transitory,127,TERCERO,,false,,,,,,,,1
 veracruz-constitucion,transitory:cuarto,transitory,128,CUARTO,,false,,,,,,,,2
 veracruz-constitucion,transitory:primero#9,transitory,129,PRIMERO,,false,,,,,,,,1
-veracruz-constitucion,transitory:segundo#9,transitory,130,SEGUNDO,,true,,,,,,,,2
+veracruz-constitucion,transitory:segundo#9,transitory,130,SEGUNDO,,false,,,,,,,,2
 veracruz-constitucion,transitory:primero#10,transitory,131,PRIMERO,,false,,,,,,,,1
 veracruz-constitucion,transitory:segundo#10,transitory,132,SEGUNDO,,false,,,,,,,,2
 veracruz-constitucion,transitory:primero#11,transitory,133,PRIMERO,,false,,,,,,,,1
@@ -287908,9 +287908,9 @@ veracruz-constitucion,transitory:sexto#7,transitory,308,SEXTO,,false,,,,,,,,1
 veracruz-constitucion,transitory:septimo#4,transitory,309,SÉPTIMO,,false,,,,,,,,1
 veracruz-constitucion,transitory:octavo#3,transitory,310,OCTAVO,,false,,,,,,,,2
 veracruz-constitucion,transitory:noveno#2,transitory,311,NOVENO,,false,,,,,,,,2
-veracruz-constitucion,transitory:decimo#2,transitory,312,DÉCIMO,,true,,,,,,,,2
+veracruz-constitucion,transitory:decimo#2,transitory,312,DÉCIMO,,false,,,,,,,,2
 veracruz-constitucion,transitory:primero#60,transitory,313,Primero,,false,,,,,,,,1
-veracruz-constitucion,transitory:segundo#59,transitory,314,Segundo,,true,,,,,,,,2
+veracruz-constitucion,transitory:segundo#59,transitory,314,Segundo,,false,,,,,,,,2
 veracruz-constitucion,transitory:primero#61,transitory,315,Primero,,false,,,,,,,,1
 veracruz-constitucion,transitory:segundo#60,transitory,316,Segundo,,false,,,,,,,,1
 veracruz-constitucion,transitory:tercero#21,transitory,317,Tercero,,false,,,,,,,,2
@@ -287944,7 +287944,7 @@ veracruz-constitucion,transitory:segundo#69,transitory,344,Segundo,,false,,,,,,,
 veracruz-constitucion,transitory:tercero#25,transitory,345,Tercero,,false,,,,,,,,1
 veracruz-constitucion,transitory:cuarto#16,transitory,346,Cuarto,,false,,,,,,,,3
 veracruz-constitucion,transitory:primero#71,transitory,347,Primero,,false,,,,,,,,1
-veracruz-constitucion,transitory:segundo#70,transitory,348,Segundo,,true,,,,,,,,2
+veracruz-constitucion,transitory:segundo#70,transitory,348,Segundo,,false,,,,,,,,2
 veracruz-constitucion,transitory:primero#72,transitory,349,Primero,,false,,,,,,,,1
 veracruz-constitucion,transitory:segundo#71,transitory,350,Segundo,,false,,,,,,,,2
 veracruz-constitucion,transitory:primero#73,transitory,351,Primero,,false,,,,,,,,1
@@ -287964,7 +287964,7 @@ veracruz-constitucion,transitory:primero#76,transitory,364,Primero,,false,,,,,,,
 veracruz-constitucion,transitory:segundo#75,transitory,365,Segundo,,false,,,,,,,,2
 veracruz-constitucion,transitory:primero#77,transitory,366,Primero,,false,,,,,,,,1
 veracruz-constitucion,transitory:segundo#76,transitory,367,Segundo,,false,,,,,,,,1
-veracruz-constitucion,transitory:tercero#27,transitory,368,Tercero,,true,,,,,,,,2
+veracruz-constitucion,transitory:tercero#27,transitory,368,Tercero,,false,,,,,,,,2
 veracruz-constitucion,transitory:primero#78,transitory,369,Primero,,false,,,,,,,,1
 veracruz-constitucion,transitory:segundo#77,transitory,370,Segundo,,false,,,,,,,,2
 veracruz-constitucion,transitory:primero#79,transitory,371,Primero,,false,,,,,,,,1
@@ -288107,7 +288107,7 @@ veracruz-constitucion,transitory:tercero#48,transitory,507,TERCERO,,false,,,,,,,
 veracruz-constitucion,transitory:primero#121,transitory,508,PRIMERO,,false,,,,,,,,1
 veracruz-constitucion,transitory:segundo#120,transitory,509,SEGUNDO,,false,,,,,,,,2
 veracruz-constitucion,transitory:primero#122,transitory,510,PRIMERO,,false,,,,,,,,1
-veracruz-constitucion,transitory:segundo#121,transitory,511,SEGUNDO,,true,,,,,,,,1
+veracruz-constitucion,transitory:segundo#121,transitory,511,SEGUNDO,,false,,,,,,,,1
 veracruz-constitucion,transitory:tercero#49,transitory,512,TERCERO,,false,,,,,,,,1
 veracruz-constitucion,transitory:cuarto#26,transitory,513,CUARTO,,false,,,,,,,,1
 veracruz-constitucion,transitory:quinto#19,transitory,514,QUINTO,,false,,,,,,,,1
@@ -288115,7 +288115,7 @@ veracruz-constitucion,transitory:sexto#16,transitory,515,SEXTO,,false,,,,,,,,4
 veracruz-constitucion,transitory:primero#123,transitory,516,PRIMERO,,false,,,,,,,,1
 veracruz-constitucion,transitory:segundo#122,transitory,517,SEGUNDO,,false,,,,,,,,1
 veracruz-constitucion,transitory:tercero#50,transitory,518,TERCERO,,false,,,,,,,,1
-veracruz-constitucion,transitory:cuarto#27,transitory,519,CUARTO,,true,,,,,,,,2
+veracruz-constitucion,transitory:cuarto#27,transitory,519,CUARTO,,false,,,,,,,,2
 veracruz-constitucion,transitory:primero#124,transitory,520,PRIMERO,,false,,,,,,,,1
 veracruz-constitucion,transitory:segundo#123,transitory,521,SEGUNDO,,false,,,,,,,,1
 veracruz-constitucion,transitory:tercero#51,transitory,522,TERCERO,,false,,,,,,,,2
@@ -288387,7 +288387,7 @@ veracruz-ley-de-transito,article:164,article,163,164,164,false,,title:septimo,ch
 veracruz-ley-de-transito,article:165,article,164,165,165,false,,title:septimo,chapter:ii,,I|II|III|IV|V|VI,,,4
 veracruz-ley-de-transito,article:166,article,165,166,166,false,,title:octavo,chapter:unico,,,,,1
 veracruz-ley-de-transito,transitory:primero,transitory,166,PRIMERO,,false,,,,,,,,1
-veracruz-ley-de-transito,transitory:segundo,transitory,167,SEGUNDO,,true,,,,,,,,1
+veracruz-ley-de-transito,transitory:segundo,transitory,167,SEGUNDO,,false,,,,,,,,1
 veracruz-ley-de-transito,transitory:tercero,transitory,168,TERCERO,,false,,,,,,,,1
 veracruz-ley-de-transito,transitory:cuarto,transitory,169,CUARTO,,false,,,,,,,,1
 veracruz-ley-de-transito,transitory:quinto,transitory,170,QUINTO,,false,,,,,,,,14
@@ -288414,12 +288414,12 @@ veracruz-ley-de-transito,transitory:tercero#6,transitory,190,Tercero,,false,,,,,
 veracruz-ley-de-transito,transitory:primero#9,transitory,191,Primero,,false,,,,,,,,1
 veracruz-ley-de-transito,transitory:segundo#9,transitory,192,Segundo,,false,,,,,,,,2
 veracruz-ley-de-transito,transitory:primero#10,transitory,193,Primero,,false,,,,,,,,1
-veracruz-ley-de-transito,transitory:segundo#10,transitory,194,Segundo,,true,,,,,,,,1
+veracruz-ley-de-transito,transitory:segundo#10,transitory,194,Segundo,,false,,,,,,,,1
 veracruz-ley-de-transito,transitory:tercero#7,transitory,195,Tercero,,false,,,,,,,,1
 veracruz-ley-de-transito,transitory:cuarto#3,transitory,196,Cuarto,,false,,,,,,,,2
 veracruz-ley-de-transito,transitory:primero#11,transitory,197,Primero,,false,,,,,,,,1
 veracruz-ley-de-transito,transitory:segundo#11,transitory,198,Segundo,,false,,,,,,,,1
-veracruz-ley-de-transito,transitory:tercero#8,transitory,199,Tercero,,true,,,,,,,,2
+veracruz-ley-de-transito,transitory:tercero#8,transitory,199,Tercero,,false,,,,,,,,2
 veracruz-ley-de-transito,transitory:primero#12,transitory,200,PRIMERO,,false,,,,,,,,1
 veracruz-ley-de-transito,transitory:segundo#12,transitory,201,SEGUNDO,,false,,,,,,,,1
 veracruz-ley-de-transito,transitory:tercero#9,transitory,202,TERCERO,,false,,,,,,,,2
@@ -288959,15 +288959,15 @@ veracruz-ley-organica-municipal,transitory:segundo#41,transitory,348,Segundo,,fa
 veracruz-ley-organica-municipal,transitory:primero#43,transitory,349,Primero,,false,,,,,,,,1
 veracruz-ley-organica-municipal,transitory:segundo#42,transitory,350,Segundo,,false,,,,,,,,2
 veracruz-ley-organica-municipal,transitory:primero#44,transitory,351,Primero,,false,,,,,,,,1
-veracruz-ley-organica-municipal,transitory:segundo#43,transitory,352,Segundo,,true,,,,,,,,3
+veracruz-ley-organica-municipal,transitory:segundo#43,transitory,352,Segundo,,false,,,,,,,,3
 veracruz-ley-organica-municipal,transitory:primero#45,transitory,353,Primero,,false,,,,,,,,1
-veracruz-ley-organica-municipal,transitory:segundo#44,transitory,354,Segundo,,true,,,,,,,,3
+veracruz-ley-organica-municipal,transitory:segundo#44,transitory,354,Segundo,,false,,,,,,,,3
 veracruz-ley-organica-municipal,transitory:primero#46,transitory,355,Primero,,false,,,,,,,,1
 veracruz-ley-organica-municipal,transitory:segundo#45,transitory,356,Segundo,,false,,,,,,,,1
-veracruz-ley-organica-municipal,transitory:tercero#4,transitory,357,Tercero,,true,,,,,,,,2
+veracruz-ley-organica-municipal,transitory:tercero#4,transitory,357,Tercero,,false,,,,,,,,2
 veracruz-ley-organica-municipal,transitory:primero#47,transitory,358,PRIMERO,,false,,,,,,,,1
 veracruz-ley-organica-municipal,transitory:segundo#46,transitory,359,SEGUNDO,,false,,,,,,,,1
-veracruz-ley-organica-municipal,transitory:tercero#5,transitory,360,TERCERO,,true,,,,,,,,2
+veracruz-ley-organica-municipal,transitory:tercero#5,transitory,360,TERCERO,,false,,,,,,,,2
 veracruz-ley-organica-municipal,transitory:primero#48,transitory,361,Primero,,false,,,,,,,,1
 veracruz-ley-organica-municipal,transitory:segundo#47,transitory,362,Segundo,,false,,,,,,,,2
 veracruz-ley-organica-municipal,transitory:primero#49,transitory,363,Primero,,false,,,,,,,,1
@@ -288997,11 +288997,11 @@ veracruz-ley-organica-municipal,transitory:segundo#57,transitory,386,Segundo,,fa
 veracruz-ley-organica-municipal,transitory:tercero#9,transitory,387,Tercero,,false,,,,,,,,1
 veracruz-ley-organica-municipal,transitory:cuarto#5,transitory,388,Cuarto,,false,,,,,,,,2
 veracruz-ley-organica-municipal,transitory:primero#59,transitory,389,Primero,,false,,,,,,,,1
-veracruz-ley-organica-municipal,transitory:segundo#58,transitory,390,Segundo,,true,,,,,,,,2
+veracruz-ley-organica-municipal,transitory:segundo#58,transitory,390,Segundo,,false,,,,,,,,2
 veracruz-ley-organica-municipal,transitory:primero#60,transitory,391,PRIMERO,,false,,,,,,,,1
-veracruz-ley-organica-municipal,transitory:segundo#59,transitory,392,SEGUNDO,,true,,,,,,,,2
+veracruz-ley-organica-municipal,transitory:segundo#59,transitory,392,SEGUNDO,,false,,,,,,,,2
 veracruz-ley-organica-municipal,transitory:primero#61,transitory,393,PRIMERO,,false,,,,,,,,1
-veracruz-ley-organica-municipal,transitory:segundo#60,transitory,394,SEGUNDO,,true,,,,,,,,2
+veracruz-ley-organica-municipal,transitory:segundo#60,transitory,394,SEGUNDO,,false,,,,,,,,2
 veracruz-ley-organica-municipal,transitory:primero#62,transitory,395,PRIMERO,,false,,,,,,,,1
 veracruz-ley-organica-municipal,transitory:segundo#61,transitory,396,SEGUNDO,,false,,,,,,,,1
 veracruz-ley-organica-municipal,transitory:tercero#10,transitory,397,TERCERO,,false,,,,,,,,1
@@ -289032,18 +289032,18 @@ veracruz-ley-organica-municipal,transitory:primero#72,transitory,421,Primero,,fa
 veracruz-ley-organica-municipal,transitory:segundo#71,transitory,422,Segundo,,false,,,,,,,,2
 veracruz-ley-organica-municipal,transitory:primero#73,transitory,423,Primero,,false,,,,,,,,1
 veracruz-ley-organica-municipal,transitory:segundo#72,transitory,424,Segundo,,false,,,,,,,,1
-veracruz-ley-organica-municipal,transitory:tercero#11,transitory,425,Tercero,,true,,,,,,,,2
+veracruz-ley-organica-municipal,transitory:tercero#11,transitory,425,Tercero,,false,,,,,,,,2
 veracruz-ley-organica-municipal,transitory:primero#74,transitory,426,Primero,,false,,,,,,,,1
 veracruz-ley-organica-municipal,transitory:segundo#73,transitory,427,Segundo,,false,,,,,,,,2
 veracruz-ley-organica-municipal,transitory:primero#75,transitory,428,Primero,,false,,,,,,,,1
-veracruz-ley-organica-municipal,transitory:segundo#74,transitory,429,Segundo,,true,,,,,,,,1
+veracruz-ley-organica-municipal,transitory:segundo#74,transitory,429,Segundo,,false,,,,,,,,1
 veracruz-ley-organica-municipal,transitory:tercero#12,transitory,430,Tercero,,false,,,,,,,,2
 veracruz-ley-organica-municipal,transitory:primero#76,transitory,431,Primero,,false,,,,,,,,1
-veracruz-ley-organica-municipal,transitory:segundo#75,transitory,432,Segundo,,true,,,,,,,,2
+veracruz-ley-organica-municipal,transitory:segundo#75,transitory,432,Segundo,,false,,,,,,,,2
 veracruz-ley-organica-municipal,transitory:primero#77,transitory,433,Primero,,false,,,,,,,,1
 veracruz-ley-organica-municipal,transitory:segundo#76,transitory,434,Segundo,,false,,,,,,,,2
 veracruz-ley-organica-municipal,transitory:primero#78,transitory,435,primero,,false,,,,,,,,1
-veracruz-ley-organica-municipal,transitory:segundo#77,transitory,436,segundo,,true,,,,,,,,2
+veracruz-ley-organica-municipal,transitory:segundo#77,transitory,436,segundo,,false,,,,,,,,2
 veracruz-ley-organica-municipal,transitory:primero#79,transitory,437,Primero,,false,,,,,,,,1
 veracruz-ley-organica-municipal,transitory:segundo#78,transitory,438,Segundo,,false,,,,,,,,2
 veracruz-ley-organica-municipal,transitory:primero#80,transitory,439,Primero,,false,,,,,,,,1
@@ -289060,7 +289060,7 @@ veracruz-ley-organica-municipal,transitory:primero#84,transitory,449,PRIMERO,,fa
 veracruz-ley-organica-municipal,transitory:segundo#83,transitory,450,SEGUNDO,,false,,,,,,,,1
 veracruz-ley-organica-municipal,transitory:tercero#15,transitory,451,TERCERO,,false,,,,,,,,2
 veracruz-ley-organica-municipal,transitory:primero#85,transitory,452,PRIMERO,,false,,,,,,,,1
-veracruz-ley-organica-municipal,transitory:segundo#84,transitory,453,SEGUNDO,,true,,,,,,,,2
+veracruz-ley-organica-municipal,transitory:segundo#84,transitory,453,SEGUNDO,,false,,,,,,,,2
 veracruz-ley-organica-municipal,transitory:primero#86,transitory,454,Primero,,false,,,,,,,,1
 veracruz-ley-organica-municipal,transitory:segundo#85,transitory,455,Segundo,,false,,,,,,,,2
 veracruz-ley-organica-municipal,transitory:primero#87,transitory,456,PRIMERO,,false,,,,,,,,1
@@ -289118,7 +289118,7 @@ veracruz-ley-organica-municipal,transitory:tercero#25,transitory,507,TERCERO,,fa
 veracruz-ley-organica-municipal,transitory:primero#106,transitory,508,PRIMERO,,false,,,,,,,,1
 veracruz-ley-organica-municipal,transitory:segundo#105,transitory,509,SEGUNDO,,false,,,,,,,,2
 veracruz-ley-organica-municipal,transitory:primero#107,transitory,510,Primero,,false,,,,,,,,1
-veracruz-ley-organica-municipal,transitory:segundo#106,transitory,511,Segundo,,true,,,,,,,,1
+veracruz-ley-organica-municipal,transitory:segundo#106,transitory,511,Segundo,,false,,,,,,,,1
 veracruz-ley-organica-municipal,transitory:tercero#26,transitory,512,Tercero,,false,,,,,,,,1
 veracruz-ley-organica-municipal,transitory:cuarto#10,transitory,513,Cuarto,,false,,,,,,,,1
 veracruz-ley-organica-municipal,transitory:quinto#5,transitory,514,Quinto,,false,,,,,,,,1
@@ -295364,7 +295364,7 @@ yucatan-constitucion,transitory:quinto#4,transitory,253,Quinto,,false,,,,,,,,1
 yucatan-constitucion,transitory:sexto#4,transitory,254,Sexto,,false,,,,,,,,1
 yucatan-constitucion,transitory:septimo#3,transitory,255,Séptimo,,false,,,,,,,,3
 yucatan-constitucion,transitory:decimo-tercero,transitory,256,DÉCIMO TERCERO,,false,,,,,,,,1
-yucatan-constitucion,transitory:decimo-cuarto,transitory,257,DÉCIMO CUARTO,,true,,,,,,,,2
+yucatan-constitucion,transitory:decimo-cuarto,transitory,257,DÉCIMO CUARTO,,false,,,,,,,,2
 yucatan-constitucion,transitory:decimo-quinto,transitory,258,DÉCIMO QUINTO,,false,,,,,,,,2
 yucatan-constitucion,transitory:unico#38,transitory,259,ÚNICO,,false,,,,,,,,2
 yucatan-constitucion,transitory:primero#17,transitory,260,Primero,,false,,,,,,,,1
@@ -300459,7 +300459,7 @@ zacatecas-codigo-de-procedimientos-civiles,article:574,article,574,574,574,false
 zacatecas-codigo-de-procedimientos-civiles,article:575,article,575,575,575,false,book:tercero,title:tercero,chapter:iv,,,,,1
 zacatecas-codigo-de-procedimientos-civiles,article:576,article,576,576,576,false,book:tercero,title:tercero,chapter:iv,,,,,1
 zacatecas-codigo-de-procedimientos-civiles,article:577,article,577,577,577,false,book:tercero,title:tercero,chapter:v,,,,,1
-zacatecas-codigo-de-procedimientos-civiles,article:578,article,578,578,578,true,book:tercero,title:tercero,chapter:v,,,,,2
+zacatecas-codigo-de-procedimientos-civiles,article:578,article,578,578,578,false,book:tercero,title:tercero,chapter:v,,,,,2
 zacatecas-codigo-de-procedimientos-civiles,article:579,article,579,579,579,false,book:tercero,title:tercero,chapter:v,,,,,1
 zacatecas-codigo-de-procedimientos-civiles,article:580,article,580,580,580,false,book:tercero,title:tercero,chapter:v,,,,,1
 zacatecas-codigo-de-procedimientos-civiles,article:581,article,581,581,581,false,book:tercero,title:tercero,chapter:v,,I|II|III|IV|V|VI|VII,,,1
@@ -301142,7 +301142,7 @@ zacatecas-codigo-familiar,article:286,article,308,286,286,false,book:segundo,tit
 zacatecas-codigo-familiar,article:287,article,309,287,287,false,book:segundo,title:tercero,chapter:segundo,,I|II,,,1
 zacatecas-codigo-familiar,article:288,article,310,288,288,false,book:segundo,title:tercero,chapter:segundo,,,,,1
 zacatecas-codigo-familiar,article:289,article,311,289,289,false,book:segundo,title:tercero,chapter:segundo,,,,,1
-zacatecas-codigo-familiar,article:290,article,312,290,290,true,book:segundo,title:tercero,chapter:segundo,,,,,2
+zacatecas-codigo-familiar,article:290,article,312,290,290,false,book:segundo,title:tercero,chapter:segundo,,,,,2
 zacatecas-codigo-familiar,article:291,article,313,291,291,false,book:segundo,title:tercero,chapter:segundo,,,,,1
 zacatecas-codigo-familiar,article:292,article,314,292,292,true,book:segundo,title:tercero,chapter:segundo,,,,,1
 zacatecas-codigo-familiar,article:293,article,315,293,293,false,book:segundo,title:tercero,chapter:segundo,,,,,1
@@ -302168,7 +302168,7 @@ zacatecas-codigo-penal,article:58-bis,article,61,58 Bis,58-bis,false,book:primer
 zacatecas-codigo-penal,article:58-ter,article,62,58 Ter,58-ter,false,book:primero,title:tercero,chapter:i,,,,,2
 zacatecas-codigo-penal,article:58-quater,article,63,58 Quáter,58-quater,false,book:primero,title:tercero,chapter:i,,,,,2
 zacatecas-codigo-penal,article:59,article,64,59,59,false,book:primero,title:tercero,chapter:ii,,,,,2
-zacatecas-codigo-penal,article:60,article,65,60,60,true,book:primero,title:tercero,chapter:ii,,,,,2
+zacatecas-codigo-penal,article:60,article,65,60,60,false,book:primero,title:tercero,chapter:ii,,,,,2
 zacatecas-codigo-penal,article:60-bis,article,66,60 Bis,60-bis,false,book:primero,title:tercero,chapter:ii,,I|II|III|IV|V|VI|VII|VIII|IX,III|IV,,2
 zacatecas-codigo-penal,article:61,article,67,61,61,true,book:primero,title:tercero,chapter:ii,,,,,1
 zacatecas-codigo-penal,article:62,article,68,62,62,false,book:primero,title:tercero,chapter:ii,,I|II|III|IV|V,,,1
@@ -302638,7 +302638,7 @@ zacatecas-codigo-penal,transitory:primero#18,transitory,531,Primero,,false,,,,,,
 zacatecas-codigo-penal,transitory:segundo#16,transitory,532,Segundo,,false,,,,,,,,1
 zacatecas-codigo-penal,transitory:tercero#5,transitory,533,Tercero,,false,,,,,,,,1
 zacatecas-codigo-penal,transitory:cuarto#2,transitory,534,Cuarto,,false,,,,,,,,1
-zacatecas-codigo-penal,transitory:quinto,transitory,535,Quinto,,true,,,,,,,,1
+zacatecas-codigo-penal,transitory:quinto,transitory,535,Quinto,,false,,,,,,,,1
 zacatecas-codigo-penal,transitory:sexto,transitory,536,Sexto,,false,,,,,,,,1
 zacatecas-codigo-penal,transitory:septimo,transitory,537,Séptimo,,false,,,,,,,,2
 zacatecas-codigo-penal,transitory:primero#19,transitory,538,Primero,,false,,,,,,,,1
@@ -303415,7 +303415,7 @@ zacatecas-ley-de-hacienda-municipal,article:76,article,75,76,76,false,,title:ter
 zacatecas-ley-de-hacienda-municipal,article:77,article,76,77,77,false,,title:cuarto,chapter:unico,,I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|XIII|XIV,,,1
 zacatecas-ley-de-hacienda-municipal,article:78,article,77,78,78,false,,title:quinto,chapter:unico,,,,,1
 zacatecas-ley-de-hacienda-municipal,transitory:1,transitory,78,1,,false,,,,,,,,1
-zacatecas-ley-de-hacienda-municipal,transitory:2,transitory,79,2,,true,,,,,LIC|LIC,,,8
+zacatecas-ley-de-hacienda-municipal,transitory:2,transitory,79,2,,false,,,,,LIC|LIC,,,8
 zacatecas-ley-de-hacienda-municipal,transitory:unico,transitory,80,UNICO,,false,,,,,,,,2
 zacatecas-ley-de-hacienda-municipal,transitory:unico#2,transitory,81,UNICO,,false,,,,,,,,2
 zacatecas-ley-de-hacienda-municipal,transitory:primero,transitory,82,PRIMERO,,false,,,,,,,,1

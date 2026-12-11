@@ -104,6 +104,16 @@ definitions_count = len(read("definitions")) if (data / "definitions.csv").exist
 units_by_law = defaultdict(lambda: {"article": [], "transitory": []})
 for row in read("units"):
     units_by_law[row["law_id"]][row["unit_kind"]].append(row)
+# Guard against Issue #4 regression: partial-paragraph repeal notes (e.g. CFF 154, LFPA 69-C, LGSM 117)
+# must never mark an active article as repealed in data/units.csv.
+_active_guards = {("cff", "article:154"), ("lfpa", "article:69-c"), ("lgsm", "article:117")}
+_seen_guards = {
+    (lid, u["unit_id"]): u["is_repealed"]
+    for lid, kinds in units_by_law.items()
+    for u in kinds.get("article", [])
+    if (lid, u["unit_id"]) in _active_guards
+}
+assert _seen_guards == {k: "false" for k in _active_guards}, f"partial-repeal regression: {_seen_guards}"
 for group in units_by_law.values():
     for kind in group:
         group[kind].sort(key=lambda r: int(r["ordinal"]))

@@ -1,5 +1,5 @@
 {
- "base_commit": "0740098c9684809fecf199f57acdddb00d219231",
+ "base_commit": "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8",
  "base_repo": "../radar-normativo-mx",
  "counts": {
   "corrections": {
@@ -19,12 +19,12 @@
    "candidate_params_det": {
     "path": "build/tables/candidate_params_det.parquet",
     "rows": 103745,
-    "sha256": "4156e05b33b33fb2f085c1c3b32daf0f6131ff1d57f3469ba586d255e74eba56"
+    "sha256": "b855ebfac85c39a71d5ba52aa93bd5125e246392b83dd078739e57ee2b124311"
    },
    "edges_enriched": {
     "path": "build/tables/edges_enriched.parquet",
     "rows": 152667,
-    "sha256": "ef08f8d6319fd8cbfecbc6208254343e8340a3436e6804daf36d8544047cf524"
+    "sha256": "dfe293b1c06c83da84679b988e91f1274b14ae902fa91936460963ebac2fd5e6"
    },
    "extractor_audit_tax": {
     "path": "reports/extractor_audit_tax.md",
@@ -38,12 +38,12 @@
    "friction_signals": {
     "path": "build/tables/friction_signals.parquet",
     "rows": 8386,
-    "sha256": "73111acbe73616bea3757bcc60dab5b38839a35975e01bec3c90815587b1c927"
+    "sha256": "5c0976c703e140071f3733547ee512c58630062af9f2caa56f8917ed42dfd891"
    },
    "relative_and_range_audit": {
     "path": "build/tables/relative_and_range_audit.parquet",
     "rows": 30105,
-    "sha256": "fab66cf3da27b8904a2cfaa819c6119b30f00f8b014883ea3aba579be0d5c76f"
+    "sha256": "d6f43e2b656b7331e3dbedd9449e3d244fe8b5ffb6b7c5af52bccf30625da58c"
    },
    "symbol_table": {
     "path": "build/tables/symbol_table.parquet",

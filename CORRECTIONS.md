@@ -2,6 +2,14 @@
 
 This file records every substantive correction, false positive caught during verification, and methodological refinement made to `lean-mexican-law`, so readers can audit how numbers changed over time.
 
+## 2026-12-11 — Partial-Paragraph Repeal Notes & Active Derogation Clauses (`is_repealed` Fix)
+- **Root cause (reported in Issue #4 by `@Ar0d3x`):** The upstream `is_repealed` regex in `mx-law-compiler/pipeline/01_load_snapshot.py` checked only whether the opening text started with `(DEROGADO...` or `Se deroga`, which falsely flagged articles whose first block is a **partial-paragraph repeal annotation** followed by active paragraphs (such as `cff article:154`, `lfpa article:69-c`, and `lgsm article:117`) as well as active statutory derogation clauses (`Se deroga el/la...`).
+- **Fix:** Tightened `is_unit_repealed()` upstream so only full-unit repeal tombstones set `is_repealed=true`, added regression assertions in `mx-law-compiler/verifiers/test_snapshot.py` and `tools/generate.py`, and rebuilt all `MxLaw/Gen/*.lean` modules.
+- **Audit impact:**
+  - `24` active articles (23 with leading `(DEROGADO PRIMER PÁRRAFO, ...)` / `(DEROGADO [N. DE E. ESTE PÁRRAFO], ...)` notes + `ley-sobre-el-contrato-de-seguro article:207`) and `187` active transitory derogation clauses flipped from `is_repealed=true` to `false` in `data/units.csv`.
+  - **`0` of the `255` confirmed defects changed** (all confirmed defects are individually verified against full statutory text).
+  - `faults/repealed_targets.csv` dropped from `930` to `908` (`-22` false positives cleared, including the 4 `LFPA 69-C` `corpus_gap` rows, 1 `Ley de Minería 16` `corpus_gap` row, and 1 `LCF 3o` `extractor_error` row; cross-law repealed targets dropped `163` → `157`).
+
 ## 2026-12-11 — Upstream SCJN Reform-Date Fix (15 Refreshed Laws), 824-Law Sync, and Tamaulipas CC Art. 230
 - **Root cause (reported in Issue #1 by `@alan-yahya`):** Upstream captures in `radar-normativo-mx` selected the highest SCJN `reformaId` as the newest edition, but SCJN occasionally backfills older historical errata with higher `reformaId` values (e.g., `ley-de-coordinacion-fiscal` `reformaId=41` was a 1982 erratum while `reformaId=40` was the 2024-01-03 decree).
 - **Upstream fix (`radar-normativo-mx` PR #337, `0740098c`):** Fixed reform selection to sort by publication date and refreshed 15 stale texts, including `ley-de-coordinacion-fiscal` (`1982-04-15` → `2024-01-03`, `26` → `67` articles), `sinaloa-codigo-civil` (`1975-08-15` → `2022-03-11`, `2,925` → `2,962` articles), `tlaxcala-codigo-de-procedimientos-civiles` (`2002-01-10` → `2018-09-04`), `tabasco-ley-de-hacienda-municipal` (`2000-09-27` → `2020-08-21`), and `ley-de-reclamaciones-por-danos-provenientes-de-la-revolucion` (`1927-03-26` → `1927-05-30`).
