@@ -22,7 +22,7 @@
         "article:127"
       ],
       "title_es": "Antinomia directa en extradición: suspensión de plano (art. 126) frente a incidente de suspensión (art. 127 fr. I)",
-      "summary_es": "El artículo 126 ordena conceder la suspensión de oficio y de plano en el auto de admisión tratándose de extradición; el artículo inmediato siguiente (127 fr. I) ordena abrir un incidente de suspensión bajo las reglas a instancia de parte para el mismo supuesto de extradición.",
+      "summary_es": "El artículo 126 ordena conceder la suspensión de oficio y de plano en el auto de admisión tratándose de extradición; el artículo inmediato siguiente (127 fr. I) ordena abrir un incidente de suspensión bajo las reglas a instancia de parte para el mismo supuesto de extradición. Estatus jurisprudencial: la Primera Sala de la SCJN reconoció esta tensión textual y la resolvió en jurisprudencia 1a./J. 165/2024 (11a.), registro digital 2029664 (Contradicción de criterios 44/2022), armonizando ambas vías: suspensión de oficio y de plano contra la entrega material al país requirente y apertura oficiosa del incidente para los restantes actos del procedimiento.",
       "quotes": [
         {
           "article_id": "article:126",
@@ -32,7 +32,9 @@
           "article_id": "article:127",
           "quote": "El incidente de suspensión se abrirá de oficio y se sujetará en lo conducente al trámite previsto para la suspensión a instancia de parte, en los siguientes casos:\nI. Extradición; y"
         }
-      ]
+      ],
+      "legal_status": "resolved_by_jurisprudence",
+      "jurisprudence_ref": "SCJN 1a./J. 165/2024 (11a.), reg. 2029664 (CC 44/2022)"
     },
     {
       "id": "lamp_art158_wrong_title",
@@ -41,14 +43,16 @@
       "articles": [
         "article:158"
       ],
-      "title_es": "Remisión al Título equivocado para cumplir la suspensión (art. 158 -> Título Quinto en lugar del Título Tercero)",
-      "summary_es": "El artículo 158 remite la ejecución y cumplimiento del auto de suspensión al Título Quinto (multas, responsabilidades y delitos, arts. 236–271) en lugar del Título Tercero (Cumplimiento y Ejecución, arts. 192–214, donde se regula el incidente de cumplimiento de la suspensión).",
+      "title_es": "Anomalía textual en la remisión para cumplir la suspensión (art. 158 -> Título Quinto frente a Título Tercero)",
+      "summary_es": "El artículo 158 remite la ejecución y cumplimiento del auto de suspensión al Título Quinto (medidas disciplinarias, responsabilidades, sanciones y delitos, arts. 236–271) en lugar del Título Tercero (Cumplimiento y Ejecución, arts. 192–214). Estatus interpretativo: la remisión al Título Quinto es textual, pero existen criterios judiciales que la interpretan como una remisión deliberada al régimen de medidas de apremio y sanciones y no necesariamente como un error de remisión.",
       "quotes": [
         {
           "article_id": "article:158",
           "quote": "Para la ejecución y cumplimiento del auto de suspensión se observarán las disposiciones relativas al Título Quinto de esta Ley."
         }
-      ]
+      ],
+      "legal_status": "contested_interpretation",
+      "jurisprudence_ref": "SCJN 2a./J. 121/2017 (10a.) y criterios judiciales sobre remisión al régimen sancionador del Título Quinto"
     },
     {
       "id": "lamp_art88_wrong_paragraph",

@@ -43,7 +43,7 @@
         "article:87"
       ],
       "title_es": "Choque en notificaciones electrónicas: «al día siguiente» (art. 82) frente a «el mismo día» (art. 87)",
-      "summary_es": "El artículo 82 incluye las notificaciones por medios tecnológicos en su fracción I (inciso b) y ordena que toda la fracción I surta efectos al día siguiente; cinco artículos después, el artículo 87 ordena que la notificación electrónica surta efectos el mismo día en que el sistema confirma la recepción, desplazando un día entero el cómputo de plazos de apelación.",
+      "summary_es": "El artículo 82 incluye las notificaciones por medios tecnológicos en su fracción I (inciso b) y ordena que toda la fracción I surta efectos al día siguiente; cinco artículos después, el artículo 87 ordena que la notificación electrónica surta efectos el mismo día en que el sistema confirma la recepción, desplazando un día entero el cómputo de plazos de apelación. Estatus jurisprudencial: resuelto por la Primera Sala de la SCJN en jurisprudencia 1a./J. 46/2023 (11a.), registro digital 2026152 (Queja 6/2022), que descartó la antinomia al distinguir el medio elegido por el interesado (art. 82, fr. I) del sistema electrónico propio de la autoridad (art. 87).",
       "quotes": [
         {
           "article_id": "article:82",
@@ -53,7 +53,9 @@
           "article_id": "article:87",
           "quote": "La notificación realizada por medios electrónicos surtirá efecto el mismo día a aquel en que por sistema se confirme que recibió el archivo electrónico correspondiente."
         }
-      ]
+      ],
+      "legal_status": "resolved_by_jurisprudence",
+      "jurisprudence_ref": "SCJN 1a./J. 46/2023 (11a.), reg. 2026152 (Queja 6/2022)"
     },
     {
       "id": "cnpp_art417_imputable_inversion",
