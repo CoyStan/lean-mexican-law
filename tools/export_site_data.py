@@ -93,6 +93,13 @@ def build_defect_cards_and_index(by_law_uid, by_law_key):
                     target_unit_id = matches[0]
             link_target = target_unit_id is not None
             verified_date = item.get("verified_date") or core.level0["audit_date"]
+            # Tamaulipas CC Art. 230 -> Art. 138 fr. X: Decreto 66-1543 (2026-12-04, SCJN text pending)
+            # refilled fr. X with coerced customary marriages without updating Art. 230 ("tutor del incapacitado").
+            if item["law_id"] == "tamaulipas-codigo-civil" and item["unit_id"] == "article:230" and cited_fraccion == "X":
+                effective_fault_kind = "misaimed_refill"
+            else:
+                effective_fault_kind = fault_kind
+            per_ref_quote = (item.get("citing_quote") or c["quote"]).strip()
             ref_obj = {
                 "law_id": item["law_id"],
                 "unit_id": item["unit_id"],
@@ -101,7 +108,8 @@ def build_defect_cards_and_index(by_law_uid, by_law_key):
                 "cited_key": cited_key,
                 "cited_fraccion": cited_fraccion,
                 "link_target": link_target,
-                "fault_kind": fault_kind,
+                "fault_kind": effective_fault_kind,
+                "citing_quote": per_ref_quote,
                 "verified_date": verified_date,
                 "source_family": item["family"],
             }
@@ -113,13 +121,13 @@ def build_defect_cards_and_index(by_law_uid, by_law_key):
                 "headline": c["headline"],
                 "tag": c["tag"],
                 "kind": c["kind"],
-                "quote": c["quote"],
+                "quote": per_ref_quote,
                 "verified_date": verified_date,
                 "target_law_id": item["target_law_id"],
                 "target_unit_id": target_unit_id,
                 "cited_key": cited_key,
                 "cited_fraccion": cited_fraccion,
-                "fault_kind": fault_kind,
+                "fault_kind": effective_fault_kind,
             })
 
         defect_cards.append({

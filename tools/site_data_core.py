@@ -241,11 +241,11 @@ EDITORIAL_COPY = {
         "reality": "Fracción VII del art. 284 derogada en el Periódico Oficial del 28 de febrero de 2020.",
     },
     "state_cc_marriage_nullity_repealed_fracs": {
-        "tag": "Fracciones derogadas",
-        "headline": "{states_word} códigos civiles estatales conservan acciones de nulidad matrimonial por impedimentos derogados",
-        "takeaway": "En {states}, {units} artículos regulan quién puede pedir la nulidad del matrimonio por un impedimento que el propio código ya derogó.",
+        "tag": "Fracciones derogadas y desalineadas",
+        "headline": "{states_word} códigos civiles estatales conservan acciones de nulidad matrimonial por impedimentos derogados o desalineados",
+        "takeaway": "En {states}, {units} artículos regulan quién puede pedir la nulidad del matrimonio por un impedimento derogado (en Tamaulipas, el Decreto 66-1543 del 4 de diciembre de 2026 reutilizó la fracción X del art. 138 para matrimonios forzados por usos y costumbres sin ajustar el art. 230, que sigue citando al «tutor del incapacitado»; la SCJN aún no publica ese texto consolidado).",
         "where": "Códigos civiles de {states_n} estados, {units} artículos",
-        "reality": "Fracciones derogadas en los periódicos oficiales de cada estado entre {y0} y {y1}.",
+        "reality": "Fracciones derogadas en los periódicos oficiales entre {y0} y {y1}; en Tamaulipas, el Decreto 66-1543 (P.O. 4 de diciembre de 2026) refunde la fr. X del art. 138 con otra materia sin corregir el art. 230.",
         "quote_law": "guerrero-codigo-civil",
     },
     "puebla_cc_missing_frac_off_by_one": {
