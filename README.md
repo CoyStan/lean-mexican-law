@@ -106,22 +106,30 @@ python3 tools/export_site_data.py
 python3 tools/build_pages_redirect.py
 python3 tools/check_site_agreement.py
 
-# 5. Optional: RAM-safe tiered kernel rebuild of all 843 modules (16 GB RAM laptop)
+# 5. Optional: RAM-safe tiered kernel rebuild of all 846 modules (16 GB RAM laptop)
 ./tools/build_all.sh 1 2 3
 ```
 
 ---
 
+## Open Canonical Registry, Reform CI Scorecard & MCP Server
+
+- **2024-2026 Federal Reform CI Scorecard:** [reviews/reform_ci_scorecard_2024_2026.json](reviews/reform_ci_scorecard_2024_2026.json) replays **92** consecutive DOF decrees across **15** flagship federal laws/codes (`CPEUM`, `CFF`, `LISR`, `LSS`, `LFT`, `LAMP`, `CNPP`, `CCF`, `CPF`, `LGE`, `LGIPE`, `LGSM`, `LFPA`, `Ley Aduanera`, `LCF`) against the 824-law citation graph, detecting **237** shifted paragraphs and **158** blast-radius findings (`110` high, `12` medium, `36` low) across **18** flagged decrees, each with a content-addressed `receipt_id`.
+- **Downloadable Open Registry & Fault Bundle:** [GitHub Releases](https://github.com/CoyStan/lean-mexican-law/releases) distributes the deterministic, indexed SQLite registry (`mx_law_registry.sqlite.zst`: `824` laws, `304,129` units, `835,709` sub-article canonical `node_urn`s with `raw_sha256` / `norm_sha256`, `152,667` citation edges, and `1,096` verified Nivel 0-3 faults) plus standalone `all_faults.{sqlite,csv,jsonl}` and `SHA256SUMS.txt`.
+- **Read-Only MCP Server (`mx-law-verifier`):** Connect any MCP-compatible AI client directly to the local SQLite registry via pure-stdlib [tools/mcp_server.py](tools/mcp_server.py) (`resolve_urn`, `list_subarticles`, `citations_to`, `search_faults`, `verify_text_hash`, `check_reform_impact`). Setup guide: [docs/MCP.md](docs/MCP.md).
+
+---
+
 ## Repository Layout
 
-- `MxLaw/` — 19 hand-written Lean 4 modules + `MxLaw/Gen/` (824 generated per-law modules)
-- `Audit.lean` & `tools/audit.sh` — automated `#print axioms` verification gate
-- `site/site-data.json` & `FINDINGS.md` — theorem-verified JSON contract and plain Markdown findings table
-- `data/` — pinned CSV exports (`laws.csv`, `units.csv`, `references.csv`, `definitions.csv`, `provenance.json`)
-- `faults/` — kernel-checked defect tables (`confirmed_defects.csv`, `unresolved.csv`, `repealed_targets.csv`, `repealed_fracciones.csv`, `missing_fracciones.csv`, `duplicate_keys.csv`, `SCHEMA.md`)
-- `reviews/` — official-source verifications, duplicate-key audit, UMA scan, abolished-organs & abrogated-laws audits, full-statute JSON audits, and 25 legislative patches
-- `tools/` — `generate.py`, `lint_bill.py`, `export_site_data.py`, `export_faults.py`, `check_freshness.py`, `build_pages_redirect.py`, `check_site_agreement.py`, `build_all.sh`, `audit.sh`
-- `docs/index.html` & `docs/404.html` — lightweight GitHub Pages redirector (preserves legacy `#hash` deep links to `radar-normativo.com.mx`)
+- `MxLaw/`: 22 hand-written Lean 4 modules (`Basic`, `Params`, 19 formal analyses, `Mutation`) + `MxLaw/Gen/` (824 generated per-law modules; `846` total)
+- `Audit.lean` & `tools/audit.sh`: automated `#print axioms` verification gate (`112` audited theorems)
+- `site/site-data.json` & `FINDINGS.md`: theorem-verified JSON contract and plain Markdown findings table
+- `data/`: pinned CSV exports (`laws.csv`, `units.csv`, `references.csv`, `definitions.csv`, `provenance.json`)
+- `faults/`: kernel-checked defect tables (`confirmed_defects.csv`, `unresolved.csv`, `repealed_targets.csv`, `repealed_fracciones.csv`, `missing_fracciones.csv`, `duplicate_keys.csv`, `relative_range_defects.csv`, `SCHEMA.md`)
+- `reviews/`: official-source verifications, duplicate-key audit, UMA scan, abolished-organs & abrogated-laws audits, SCJN invalidations, vacatio legis, relative/range verifications, full-statute JSON audits, 25 legislative patches, and the 2024-2026 Reform CI scorecard
+- `tools/`: `modules.json`, `generate.py`, `lint_bill.py`, `export_site_data.py`, `export_faults.py`, `check_freshness.py`, `mcp_server.py`, `build_pages_redirect.py`, `check_site_agreement.py`, `build_all.sh`, `audit.sh`
+- `docs/`: `MCP.md`, plus `index.html` & `404.html` lightweight GitHub Pages redirector (preserves legacy `#hash` deep links to `radar-normativo.com.mx`)
 - [CONTRIBUTING.md](CONTRIBUTING.md) · [CORRECTIONS.md](CORRECTIONS.md) · [CITATION.cff](CITATION.cff)
 
 ## License
