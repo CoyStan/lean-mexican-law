@@ -6,7 +6,7 @@
 >
 > **Work in progress:** Corrections, issues, and PRs are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) and our public [CORRECTIONS.md](CORRECTIONS.md) log.
 
-Machine-checked **structural compilation of 824 Mexican federal and state statutes** paired with **19 formal Lean 4 proof modules** (core Lean 4.36.0 only — no Mathlib, zero `sorry`, zero `native_decide`, standard axioms only, checked automatically via [Audit.lean](Audit.lean) and [tools/audit.sh](tools/audit.sh)).
+Machine-checked **structural compilation of 824 Mexican federal and state statutes** paired with **20 formal Lean 4 proof modules** (`130` audited theorems, core Lean 4.36.0 only, no Mathlib, zero `sorry`, zero `native_decide`, standard axioms only, checked automatically via [Audit.lean](Audit.lean) and [tools/audit.sh](tools/audit.sh)).
 
 ---
 
@@ -19,7 +19,7 @@ Machine-checked **structural compilation of 824 Mexican federal and state statut
 | **Kernel-verified citations** | **67,591** (**52,017** intra-law + **15,574** cross-law) + **12,721** fracción checks (`45` Apartado-qualified units) | [data/references.csv](data/references.csv) |
 | **Confirmed live citation defects** | **255** across **114 families** (`253` verified citations + `2` CFF Art. 82 orphan sanctions; **0 unverified new rows**) | [faults/confirmed_defects.csv](faults/confirmed_defects.csv) |
 | **Other structural audits** | **39** confirmed gazette duplicate article keys · **938** active *salario mínimo* articles classified across `260` laws (`108` genuinely moving with CONASAMI, `99` SMG/UMA tax & social caps, `475` obsolete fines) · **520** active articles citing `16` abrogated federal laws · **162** live abolished-organ refs (`79` laws) | [reviews/](reviews/) |
-| **Formal proof modules** | **19** modules (`MxLaw.Basic`, `17` statutory/jurisprudence/linter/audit/patch modules, `MxLaw.Mutation`) + **824** per-law modules (**843 total**) | [MxLaw/](MxLaw/) |
+| **Formal proof modules** | **23** hand-written modules (`MxLaw.Basic`, `MxLaw.Params`, `20` formal statutory/jurisprudence/linter/audit/patch modules, `MxLaw.Mutation`) + **824** per-law modules (**847 total**, **130** audited theorems) | [MxLaw/](MxLaw/) |
 
 ---
 
@@ -39,7 +39,7 @@ Machine-checked **structural compilation of 824 Mexican federal and state statut
 
 ---
 
-## Formal Lean 4 Modules (19)
+## Formal Lean 4 Modules (20 Formal + Core/Params/Mutation)
 
 | Module | Topic | Key Machine-Checked Result |
 | --- | --- | --- |
@@ -48,33 +48,37 @@ Machine-checked **structural compilation of 824 Mexican federal and state statut
 | [SalarioMinimoCascada.lean](MxLaw/SalarioMinimoCascada.lean) | Minimum-wage quadruple shock | Proves `SMG + $0.01` simultaneously triggers 4 shocks (LSS 36, LSS 168, LISR 93-I overtime, LFT 97/110 FONACOT/INFONAVIT) + LISR 93 anti-cliff guard & LFT 486/502 death indemnity gap (`$1.26M`). |
 | [Jornada2027.lean](MxLaw/Jornada2027.lean) | 2026–2030 LFT workweek | Hours conservation, 2027–2029 Art. 68 divergence witnesses, universal 2030 convergence. |
 | [IsrTarifas.lean](MxLaw/IsrTarifas.lean) | RMF 2026 ISR + Subsidio | Bracket partition, `-$535.64` cliff, `$601.03` dead zone, unique `-$0.01` rounding cliff at `$141,880.67`. |
-| [ImssNomina2026.lean](MxLaw/ImssNomina2026.lean) | Real net pay (ISR + IMSS) | Dual cliffs (`-$235.52` at SMG + `-$535.64` at Subsidio), `$621.34` combined dead zone, 25-UMA cap. |
+| [ImssNomina2026.lean](MxLaw/ImssNomina2026.lean) | Real net pay (ISR + IMSS) | Combined cliffs (`-$369.17` General / `-$1,455.04` ZLFN at SMG + `-$535.64` at Subsidio), `$426.16`/`$1,803.51`/`$621.34` dead zones, 25-UMA cap. |
 | [Resico.lean](MxLaw/Resico.lean) | RESICO & 2027 `$5M` cap | 4 monthly & 4 annual cliffs (`-$12,499.99`), `$12,820.50` dead zone, Art. 152 crossovers. |
 | [AguinaldoPtu2026.lean](MxLaw/AguinaldoPtu2026.lean) | Aguinaldo, Vacaciones, PTU | UMA drift leaves minimum-wage aguinaldo taxable above `$234.63/day`; `$25k` PTU tenure gap. |
 | [LiquidacionLft.lean](MxLaw/LiquidacionLft.lean) | Severance & ZLFN crossover | 15-year resignation cliff (`$0 → $113k/$158k`); ZLFN *prima de antigüedad* crosses `90 UMAs`. |
 | [Art54Pluris.lean](MxLaw/Art54Pluris.lean) | CPEUM Art. 54 seat caps | Neutral arithmetic of `300`, `+8%`, `334` supermajority, and party vs. coalition `24`-seat divergence. |
 | [CffArt81_82.lean](MxLaw/CffArt81_82.lean) | CFF Arts. 81–82 fines | `40/40` active coverage, exact `2` 2013 orphan sanctions, RMF updates cannot clear them (`∀ upd`). |
 | [PensionesLss2030.lean](MxLaw/PensionesLss2030.lean) | LSS Art. 168 & LISR Art. 151 | Inverted empty band, `3`/`5` dead bands, SMG & 4-UMA employer cliffs, `$213,973` deduction cap. |
+| [RetiroAfore2026.lean](MxLaw/RetiroAfore2026.lean) | LSS Art. 170 retirement matrix | Exact 330-cell closed form, 874 vs. 875 week cliff, January 1 trap, empty 2026 row & *cuota social* dead rows. |
+| [CondominioMexico.lean](MxLaw/CondominioMexico.lean) | 32-state condominium rules | 29 modeled states (+ 3 corpus gaps), 26/29 last-call single-vote collapse, quorum & delinquency deadlocks. |
 | [ErrorDeSaltoScjn.lean](MxLaw/ErrorDeSaltoScjn.lean) | SCJN `P./J. 90/99` doctrine | Universal theorems: marginal brackets prevent `error de salto`; whole-base jumps force it. |
 | [JurisprudenciaLaboral.lean](MxLaw/JurisprudenciaLaboral.lean) | SCJN labor & ISSSTE rulings | Art. 48 simple vs. compound crossover at month 118; ISSSTE 10-UMA vs. 10-SMG (`-$59,319/mo`). |
 | [BillLinter.lean](MxLaw/BillLinter.lean) | Pre-publication bill linter | Replays DOF 2024-09-15 & 2025-04-16 breakages; quantifies pending 30-day aguinaldo ripple (`4.92×`). |
 | [CpeumAuditoria.lean](MxLaw/CpeumAuditoria.lean) | 136-article CPEUM audit | 8 theorems covering Art. 94/97, Art. 100 TDJ pigeonhole, Art. 127 III, Art. 74 IV, quorums. |
 | [AmparoAuditoria.lean](MxLaw/AmparoAuditoria.lean) | 272-article Amparo audit | 5 zero-axiom theorems: Art. 126/127 extradition, Art. 158 wrong Title, Art. 88/129 shifts, Art. 254. |
 | [CnppAuditoria.lean](MxLaw/CnppAuditoria.lean) | 490-article CNPP audit | 7 theorems: Art. 476 disjoint windows, Art. 82/87 clash, Art. 417 & Art. 240 polarity flips. |
-| [ParchesVerificados.lean](MxLaw/ParchesVerificados.lean) | Verified Before/After patches | 11 theorems proving proposed phase-outs, marginal tables, and structural fixes eliminate each bug. |
+| [ParchesVerificados.lean](MxLaw/ParchesVerificados.lean) | Verified Before/After patches | 15 theorems proving proposed phase-outs, marginal tables, and universal self-indexing (`∀ S`) eliminate each cliff. |
+| [OptimoSalarial.lean](MxLaw/OptimoSalarial.lean) | Closed-form payroll optimality | 10 theorems proving pointwise optimality of `N*_τ(g)` for any wage distribution, the Payroll Reform Trilemma, 2-instrument zero-gap realizability, and exact closed-form bounds for the Eternal 2-Slope (`1.22 / 80.5% / 1.15 / 1.52 SMG`, Clause A & B) reform. |
 
 ---
 
-## What Lean Proves — and What It Does Not
+## Five Levels of Formalizing Law: What Lean Proves and What It Does Not
 
-Lean proves *exactly* what is written in each theorem, nothing more:
+To keep our claims strictly honest about what a proof assistant checks versus what belongs to courts and legislatures, this repository adopts the **five-level ladder (Levels 0–4)** articulated by **Michael Bommarito** in [*What It Would Mean to Compile the Law*](https://michaelbommarito.com/blog/what-it-would-mean-to-compile-the-law/) and [*What Compiling the Law Actually Looks Like*](https://michaelbommarito.com/blog/what-compiling-the-law-actually-looks-like/) (see also the companion *Formalizing Law* / *Verifiable Law* work with Damien Riehl, Daniel Martin Katz, and Dirk Hartung). As Bommarito emphasizes, **linking citations (Level 1) is not compiling executable rules (Level 3), and neither settles human judgment or legal authority (Level 4)**:
 
-| Layer | What the Lean 4 kernel certifies | What remains outside Lean (human / legal domain) |
+| Level (Bommarito, 2026) | What this layer covers in `lean-mexican-law` | What the machine certifies vs. what stays outside |
 | --- | --- | --- |
-| **Level 1 (824 generated modules)** | Every `scan_eq`, `dups_complete_eq`, `unresolved_absent`, and `duplicates_sound` result matches `data/*.csv` with zero missed duplicates or hidden keys. | Whether a flagged citation is a real statutory bug vs. a capture/extraction artifact (audited separately in [reviews/official_verifications.json](reviews/official_verifications.json)). |
-| **Level 2–3 (statutory arithmetic)** | Exact universal properties (`∀`) and counterexamples of the encoded statutory formulas (brackets, caps, cliffs, dead zones, transition convergence). | Whether a court or administrative rule (*RMF*, transitory decree, judicial interpretation) overrides or softens the literal formula in practice. |
-| **Level 3.5 (SCJN jurisprudence)** | Mathematical divergence between two explicit formal readings (e.g., literal text vs. binding SCJN *jurisprudencia*). | Constitutionality, proportionality, or *vigencia* determinations — these are institutional judicial acts (Level 4). |
-| **Full-statute audits & patches** | Exact counts, contradictions, disjoint windows, and before/after behavior of proposed statutory patches. | Policy choices between Option A and Option B (marked explicitly as multi-option legislative design decisions). |
+| **Level 0 · Official source text** | Pinned corpus of 824 federal and state statutes (`data/provenance.json`) plus official DOF / SCJN captures verified by SHA-256. | Establishes exact text provenance; cannot detect gazette print errors until checked against official PDFs ([reviews/official_verifications.json](reviews/official_verifications.json)). |
+| **Level 1 · Outline & cross-reference graph** | **824 generated modules** (`MxLaw/Gen/*.lean`) + [Basic.lean](MxLaw/Basic.lean) checking `261,217` articles and `67,591` citations. | Certifies structural keys, `scanRefs`, and `scanDups` with zero missed duplicates. Does **not** execute statutory prose or validate legal effect. |
+| **Level 2 · Typed quantities, dates & definitions** | [Params.lean](MxLaw/Params.lean) (exact centavo `SMG`, `UMA`, RMF 2026 brackets, integration factors) and typed definitions across the 20 formal modules. | Enforces exact integer sorts and explicit statutory parameters; cannot determine whether a future RMF or decree supersedes a parameter without updating the capture. |
+| **Level 3 · Executable rules, proofs & mechanism design** | **20 hand-written Lean 4 modules** (`130` audited theorems): payroll cliffs, RESICO, AFORE, 32-state condominiums, full-statute audits, verified patches, and closed-form optimality ([OptimoSalarial.lean](MxLaw/OptimoSalarial.lean)). | Certifies exact universal properties (`∀`), counterexamples, contradictions, and before/after behavior of the encoded statutory formulas. Does **not** resolve unmodeled facts or external decrees. |
+| **Level 4 · Disputed facts, judgment & legal authority** | Explicitly **outside** the Lean kernel. Where literal text clashes with binding SCJN *jurisprudencia* ([ErrorDeSaltoScjn.lean](MxLaw/ErrorDeSaltoScjn.lean), [JurisprudenciaLaboral.lean](MxLaw/JurisprudenciaLaboral.lean)) or two statutory readings diverge ([Jornada2027.lean](MxLaw/Jornada2027.lean)), both readings are modeled side by side rather than silently defaulted. | Constitutionality, *vigencia*, open-textured standards, fact-finding, and policy choices (e.g., Clause A vs. Clause B) belong strictly to courts, agencies, legislatures, and affected citizens. |
 
 > **Not legal advice:** Nothing in this repository or its web showcase constitutes legal, tax, labor, or compliance advice, nor an official determination of *vigencia*. Always consult the *Diario Oficial de la Federación*, state official gazettes, and qualified Mexican legal counsel.
 
@@ -122,8 +126,8 @@ python3 tools/check_site_agreement.py
 
 ## Repository Layout
 
-- `MxLaw/`: 22 hand-written Lean 4 modules (`Basic`, `Params`, 19 formal analyses, `Mutation`) + `MxLaw/Gen/` (824 generated per-law modules; `846` total)
-- `Audit.lean` & `tools/audit.sh`: automated `#print axioms` verification gate (`112` audited theorems)
+- `MxLaw/`: 23 hand-written Lean 4 modules (`Basic`, `Params`, 20 formal analyses, `Mutation`) + `MxLaw/Gen/` (824 generated per-law modules; `847` total)
+- `Audit.lean` & `tools/audit.sh`: automated `#print axioms` verification gate (`130` audited theorems)
 - `site/site-data.json` & `FINDINGS.md`: theorem-verified JSON contract and plain Markdown findings table
 - `data/`: pinned CSV exports (`laws.csv`, `units.csv`, `references.csv`, `definitions.csv`, `provenance.json`)
 - `faults/`: kernel-checked defect tables (`confirmed_defects.csv`, `unresolved.csv`, `repealed_targets.csv`, `repealed_fracciones.csv`, `missing_fracciones.csv`, `duplicate_keys.csv`, `relative_range_defects.csv`, `SCHEMA.md`)
