@@ -64,6 +64,10 @@ three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) appears.
 #print axioms MxLaw.ImssNomina2026.lss_art36_dead_zone_2026
 #print axioms MxLaw.ImssNomina2026.combined_subsidio_cliff_2026
 #print axioms MxLaw.ImssNomina2026.combined_subsidio_dead_zone_2026
+#print axioms MxLaw.ImssNomina2026.combined_smg_art36_art96_cliff_2026
+#print axioms MxLaw.ImssNomina2026.combined_smg_art36_art96_dead_zone_2026
+#print axioms MxLaw.ImssNomina2026.combined_zlfn_art36_art96_cliff_2026
+#print axioms MxLaw.ImssNomina2026.combined_zlfn_art36_art96_dead_zone_2026
 
 #print axioms MxLaw.Resico.resico_annual_four_cliffs
 #print axioms MxLaw.Resico.resico_annual_top_dead_zone
@@ -118,6 +122,8 @@ three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) appears.
 #print axioms MxLaw.ParchesVerificados.parches_inventory
 #print axioms MxLaw.ParchesVerificados.subsidio_phaseout_eliminates_cliff
 #print axioms MxLaw.ParchesVerificados.lss_art36_phaseout_eliminates_cliff
+#print axioms MxLaw.ParchesVerificados.partial_two_cliff_patch_still_fails_at_smg
+#print axioms MxLaw.ParchesVerificados.three_cliff_phaseout_zero_losers_and_emtr_bound_2026
 #print axioms MxLaw.ParchesVerificados.resico_marginal_eliminates_all_cliffs
 #print axioms MxLaw.ParchesVerificados.cpeum_art100_tdj_recusal_fix_iff
 

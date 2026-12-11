@@ -1,0 +1,912 @@
+{
+  "schema_version": 1,
+  "track": "track1_labor_tax_social_security",
+  "base_commit": "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8",
+  "disclaimer": "Structural and arithmetic verification against a dated official snapshot. Automated textual citations are not legal advice, compliance determinations, or statements of vigencia.",
+  "summary": {
+    "subjects_count": 19,
+    "corpus_statutes_scanned": 15,
+    "corpus_subject_edges": 935,
+    "curated_mechanism_edges": 53,
+    "delegation_hhi": 0.7878,
+    "sat_delegation_share": 0.8844,
+    "index_split_motifs": 1,
+    "binary_boundary_shock_edges": 13,
+    "orphan_sanction_edges": 2,
+    "dual_hat_collectors": 3,
+    "pareto_optimal_reforms": 11
+  },
+  "centrality": [
+    {
+      "subject_id": "sat",
+      "layer": "operating_agency",
+      "corpus_in_weight": 269,
+      "corpus_out_weight": 163,
+      "corpus_pagerank": 0.2039,
+      "corpus_betweenness": 0.056,
+      "mech_in_degree": 6,
+      "mech_out_degree": 9,
+      "mech_pagerank": 0.1898,
+      "mech_betweenness": 0.0839
+    },
+    {
+      "subject_id": "taxpayer",
+      "layer": "private_agent",
+      "corpus_in_weight": 215,
+      "corpus_out_weight": 117,
+      "corpus_pagerank": 0.2359,
+      "corpus_betweenness": 0.1131,
+      "mech_in_degree": 4,
+      "mech_out_degree": 1,
+      "mech_pagerank": 0.0813,
+      "mech_betweenness": 0.0
+    },
+    {
+      "subject_id": "worker",
+      "layer": "private_agent",
+      "corpus_in_weight": 200,
+      "corpus_out_weight": 69,
+      "corpus_pagerank": 0.1473,
+      "corpus_betweenness": 0.1661,
+      "mech_in_degree": 17,
+      "mech_out_degree": 2,
+      "mech_pagerank": 0.2244,
+      "mech_betweenness": 0.1029
+    },
+    {
+      "subject_id": "employer",
+      "layer": "private_agent",
+      "corpus_in_weight": 71,
+      "corpus_out_weight": 158,
+      "corpus_pagerank": 0.0968,
+      "corpus_betweenness": 0.0463,
+      "mech_in_degree": 7,
+      "mech_out_degree": 12,
+      "mech_pagerank": 0.1721,
+      "mech_betweenness": 0.1389
+    },
+    {
+      "subject_id": "congress",
+      "layer": "constitutional_judicial",
+      "corpus_in_weight": 11,
+      "corpus_out_weight": 166,
+      "corpus_pagerank": 0.0177,
+      "corpus_betweenness": 0.1547,
+      "mech_in_degree": 1,
+      "mech_out_degree": 8,
+      "mech_pagerank": 0.0196,
+      "mech_betweenness": 0.0392
+    },
+    {
+      "subject_id": "imss",
+      "layer": "operating_agency",
+      "corpus_in_weight": 86,
+      "corpus_out_weight": 29,
+      "corpus_pagerank": 0.0993,
+      "corpus_betweenness": 0.0206,
+      "mech_in_degree": 6,
+      "mech_out_degree": 3,
+      "mech_pagerank": 0.1388,
+      "mech_betweenness": 0.0719
+    },
+    {
+      "subject_id": "executive",
+      "layer": "constitutional_judicial",
+      "corpus_in_weight": 19,
+      "corpus_out_weight": 79,
+      "corpus_pagerank": 0.0344,
+      "corpus_betweenness": 0.0958,
+      "mech_in_degree": 1,
+      "mech_out_degree": 5,
+      "mech_pagerank": 0.0117,
+      "mech_betweenness": 0.0087
+    },
+    {
+      "subject_id": "afore_consar",
+      "layer": "operating_agency",
+      "corpus_in_weight": 14,
+      "corpus_out_weight": 54,
+      "corpus_pagerank": 0.014,
+      "corpus_betweenness": 0.0036,
+      "mech_in_degree": 1,
+      "mech_out_degree": 2,
+      "mech_pagerank": 0.0117,
+      "mech_betweenness": 0.0153
+    },
+    {
+      "subject_id": "stps",
+      "layer": "operating_agency",
+      "corpus_in_weight": 9,
+      "corpus_out_weight": 50,
+      "corpus_pagerank": 0.0204,
+      "corpus_betweenness": 0.0139,
+      "mech_in_degree": 0,
+      "mech_out_degree": 1,
+      "mech_pagerank": 0.0097,
+      "mech_betweenness": 0.0
+    },
+    {
+      "subject_id": "infonavit",
+      "layer": "operating_agency",
+      "corpus_in_weight": 31,
+      "corpus_out_weight": 21,
+      "corpus_pagerank": 0.044,
+      "corpus_betweenness": 0.0189,
+      "mech_in_degree": 3,
+      "mech_out_degree": 1,
+      "mech_pagerank": 0.0272,
+      "mech_betweenness": 0.0065
+    },
+    {
+      "subject_id": "fiscal_court",
+      "layer": "constitutional_judicial",
+      "corpus_in_weight": 0,
+      "corpus_out_weight": 11,
+      "corpus_pagerank": 0.0087,
+      "corpus_betweenness": 0.0,
+      "mech_in_degree": 1,
+      "mech_out_degree": 3,
+      "mech_pagerank": 0.0117,
+      "mech_betweenness": 0.0065
+    },
+    {
+      "subject_id": "union",
+      "layer": "private_agent",
+      "corpus_in_weight": 4,
+      "corpus_out_weight": 7,
+      "corpus_pagerank": 0.0144,
+      "corpus_betweenness": 0.0123,
+      "mech_in_degree": 0,
+      "mech_out_degree": 2,
+      "mech_pagerank": 0.0097,
+      "mech_betweenness": 0.0
+    },
+    {
+      "subject_id": "cfcrl",
+      "layer": "operating_agency",
+      "corpus_in_weight": 1,
+      "corpus_out_weight": 5,
+      "corpus_pagerank": 0.0105,
+      "corpus_betweenness": 0.0,
+      "mech_in_degree": 0,
+      "mech_out_degree": 0,
+      "mech_pagerank": 0.0097,
+      "mech_betweenness": 0.0
+    },
+    {
+      "subject_id": "scjn",
+      "layer": "constitutional_judicial",
+      "corpus_in_weight": 1,
+      "corpus_out_weight": 3,
+      "corpus_pagerank": 0.0088,
+      "corpus_betweenness": 0.0005,
+      "mech_in_degree": 1,
+      "mech_out_degree": 1,
+      "mech_pagerank": 0.0117,
+      "mech_betweenness": 0.0
+    },
+    {
+      "subject_id": "conasami",
+      "layer": "index_regulator",
+      "corpus_in_weight": 3,
+      "corpus_out_weight": 0,
+      "corpus_pagerank": 0.009,
+      "corpus_betweenness": 0.0,
+      "mech_in_degree": 3,
+      "mech_out_degree": 0,
+      "mech_pagerank": 0.0179,
+      "mech_betweenness": 0.0
+    },
+    {
+      "subject_id": "prodecon",
+      "layer": "operating_agency",
+      "corpus_in_weight": 1,
+      "corpus_out_weight": 1,
+      "corpus_pagerank": 0.0088,
+      "corpus_betweenness": 0.0005,
+      "mech_in_degree": 0,
+      "mech_out_degree": 1,
+      "mech_pagerank": 0.0097,
+      "mech_betweenness": 0.0
+    },
+    {
+      "subject_id": "fonacot",
+      "layer": "operating_agency",
+      "corpus_in_weight": 0,
+      "corpus_out_weight": 1,
+      "corpus_pagerank": 0.0087,
+      "corpus_betweenness": 0.0,
+      "mech_in_degree": 1,
+      "mech_out_degree": 1,
+      "mech_pagerank": 0.0218,
+      "mech_betweenness": 0.0
+    },
+    {
+      "subject_id": "inegi",
+      "layer": "index_regulator",
+      "corpus_in_weight": 0,
+      "corpus_out_weight": 1,
+      "corpus_pagerank": 0.0087,
+      "corpus_betweenness": 0.0,
+      "mech_in_degree": 1,
+      "mech_out_degree": 0,
+      "mech_pagerank": 0.0117,
+      "mech_betweenness": 0.0
+    },
+    {
+      "subject_id": "labor_court",
+      "layer": "constitutional_judicial",
+      "corpus_in_weight": 0,
+      "corpus_out_weight": 0,
+      "corpus_pagerank": 0.0087,
+      "corpus_betweenness": 0.0,
+      "mech_in_degree": 0,
+      "mech_out_degree": 1,
+      "mech_pagerank": 0.0097,
+      "mech_betweenness": 0.0
+    }
+  ],
+  "delegation_concentration": {
+    "total_delegations": 173,
+    "hhi": 0.7878,
+    "by_agency": {
+      "sat": 153,
+      "afore_consar": 12,
+      "imss": 4,
+      "conasami": 3,
+      "prodecon": 1
+    },
+    "shares": {
+      "sat": 0.8844,
+      "afore_consar": 0.0694,
+      "imss": 0.0231,
+      "conasami": 0.0173,
+      "prodecon": 0.0058
+    }
+  },
+  "index_contagion_reach": {
+    "smg": {
+      "parameter": "smg",
+      "mechanism_edges": 15,
+      "mechanism_statutes": [
+        "cpeum",
+        "lisr",
+        "lss",
+        "reforma-laboral"
+      ],
+      "mechanism_dyads": [
+        "congress->conasami",
+        "employer->fonacot",
+        "employer->imss",
+        "employer->worker",
+        "executive->worker",
+        "fonacot->worker",
+        "sat->worker",
+        "union->conasami"
+      ],
+      "corpus_edges": 20,
+      "corpus_statutes": [
+        "cff",
+        "ley-de-los-sistemas-de-ahorro-para-el-retiro",
+        "lisr",
+        "lss",
+        "reforma-laboral"
+      ]
+    },
+    "uma": {
+      "parameter": "uma",
+      "mechanism_edges": 16,
+      "mechanism_statutes": [
+        "cff",
+        "ley-de-los-sistemas-de-ahorro-para-el-retiro",
+        "ley-del-instituto-del-fondo-nacional-de-la-vivienda-para-los-trabajadores",
+        "ley-para-determinar-el-valor-de-la-unidad-de-medida-y-actualizacion",
+        "lisr",
+        "lss",
+        "reforma-laboral"
+      ],
+      "mechanism_dyads": [
+        "afore_consar->employer",
+        "congress->executive",
+        "congress->inegi",
+        "employer->imss",
+        "employer->infonavit",
+        "executive->worker",
+        "imss->employer",
+        "sat->taxpayer",
+        "sat->worker",
+        "stps->employer",
+        "worker->imss"
+      ],
+      "corpus_edges": 9,
+      "corpus_statutes": [
+        "ley-del-instituto-del-fondo-nacional-de-la-vivienda-para-los-trabajadores",
+        "ley-federal-de-procedimiento-contencioso-administrativo",
+        "lisr",
+        "lss",
+        "reforma-laboral"
+      ]
+    },
+    "sbc": {
+      "parameter": "sbc",
+      "mechanism_edges": 4,
+      "mechanism_statutes": [
+        "ley-del-instituto-del-fondo-nacional-de-la-vivienda-para-los-trabajadores",
+        "lss"
+      ],
+      "mechanism_dyads": [
+        "employer->imss",
+        "employer->infonavit",
+        "imss->employer",
+        "worker->imss"
+      ],
+      "corpus_edges": 5,
+      "corpus_statutes": [
+        "lss"
+      ]
+    },
+    "weeks_service": {
+      "parameter": "weeks_service",
+      "mechanism_edges": 3,
+      "mechanism_statutes": [
+        "ley-de-los-sistemas-de-ahorro-para-el-retiro",
+        "lss",
+        "reforma-laboral"
+      ],
+      "mechanism_dyads": [
+        "afore_consar->worker",
+        "employer->worker",
+        "executive->worker"
+      ],
+      "corpus_edges": 5,
+      "corpus_statutes": [
+        "ley-de-los-sistemas-de-ahorro-para-el-retiro",
+        "lisr",
+        "lss"
+      ]
+    },
+    "income_bracket": {
+      "parameter": "income_bracket",
+      "mechanism_edges": 4,
+      "mechanism_statutes": [
+        "cff",
+        "lisr"
+      ],
+      "mechanism_dyads": [
+        "congress->executive",
+        "sat->taxpayer",
+        "taxpayer->sat",
+        "worker->sat"
+      ],
+      "corpus_edges": 5,
+      "corpus_statutes": [
+        "cff",
+        "lisr"
+      ]
+    }
+  },
+  "motifs": {
+    "index_split_cliffs": [
+      {
+        "motif": "INDEX_SPLIT_CLIFF",
+        "affected_subject": "worker",
+        "smg_pay_edges": [
+          "pay.lft162_prima_antiguedad",
+          "pay.lft502_death_indemnity",
+          "pay.lft82_wage",
+          "pay.lft87_aguinaldo",
+          "pay.lss168_iv_cuota_social",
+          "pay.lss170_guaranteed_pension"
+        ],
+        "uma_cap_edges": [
+          "cap.lisr93_i_overtime_uma",
+          "cap.lisr93_viii_prevision_floor",
+          "cap.lisr93_xiii_severance_90uma",
+          "cap.lisr93_xiv_aguinaldo_30uma"
+        ],
+        "direct_dual_index_edges": [
+          "cap.lisr93_i_overtime_uma",
+          "pay.lss168_employer_ceav",
+          "pay.lss168_iv_cuota_social",
+          "pay.lss170_guaranteed_pension"
+        ],
+        "structural_diagnosis": "Subject 'worker' receives SMG-indexed obligations (CONASAMI) whose exemptions/ceilings are UMA-indexed (INEGI). Whenever SMG grows faster than INPC/UMA, exemptions erode and low bands empty."
+      }
+    ],
+    "binary_boundary_shocks": [
+      {
+        "edge_id": "cap.lft97_110_fonacot_10_vs_20",
+        "source_subject": "fonacot",
+        "target_subject": "worker",
+        "edge_type": "EXEMPTS_CAPS",
+        "boundary_class": "binary_threshold",
+        "parameter_indices": [
+          "smg"
+        ],
+        "compiler_urn": "urn:lex:mx:federal:ley:1970-04-01;ley.federal.trabajo!art97",
+        "node_urn": "urn:lex:mx:federal:ley:1970-04-01;ley.federal.trabajo!art97~fr-iv",
+        "lean_theorem": "fonacot_cap_doubles_above_smg",
+        "mechanism_label": "FONACOT/INFONAVIT payroll deduction cap doubles from 10% at exact SMG to 20% above SMG (LFT Arts. 97 & 110)"
+      },
+      {
+        "edge_id": "cap.lisr93_i_overtime_uma",
+        "source_subject": "sat",
+        "target_subject": "worker",
+        "edge_type": "EXEMPTS_CAPS",
+        "boundary_class": "binary_threshold",
+        "parameter_indices": [
+          "smg",
+          "uma"
+        ],
+        "compiler_urn": "urn:lex:mx:federal:ley:2013-12-11;ley.impuesto.renta!art93",
+        "node_urn": "urn:lex:mx:federal:ley:2013-12-11;ley.impuesto.renta!art93~fr-i",
+        "lean_theorem": "overtime_cliff_general_9h_and_12h",
+        "mechanism_label": "Overtime ISR exemption: 100% at exact SMG vs 50% capped at 5 UMA above SMG (LISR Art. 93 fr. I)"
+      },
+      {
+        "edge_id": "cap.lisr96_smg_withholding_shield",
+        "source_subject": "sat",
+        "target_subject": "worker",
+        "edge_type": "EXEMPTS_CAPS",
+        "boundary_class": "binary_threshold",
+        "parameter_indices": [
+          "smg"
+        ],
+        "compiler_urn": "urn:lex:mx:federal:ley:2013-12-11;ley.impuesto.renta!art96",
+        "node_urn": "urn:lex:mx:federal:ley:2013-12-11;ley.impuesto.renta!art96~p-1",
+        "lean_theorem": "aguinaldo_taxable_for_all_above_smg",
+        "mechanism_label": "Zero ISR withholding shield at exact 1.00 SMG (LISR Art. 96 ¶1)"
+      },
+      {
+        "edge_id": "cap.lss36_smg_employer_takeover",
+        "source_subject": "employer",
+        "target_subject": "worker",
+        "edge_type": "EXEMPTS_CAPS",
+        "boundary_class": "binary_threshold",
+        "parameter_indices": [
+          "smg"
+        ],
+        "compiler_urn": "urn:lex:mx:federal:ley:1995-12-21;ley.seguro.social!art36",
+        "node_urn": null,
+        "lean_theorem": "lss_art36_dead_zone_2026",
+        "mechanism_label": "Employer absorbs full worker IMSS quota ONLY at exact 1.00 SMG (LSS Art. 36)"
+      },
+      {
+        "edge_id": "del.lisr_subsidio_exec",
+        "source_subject": "congress",
+        "target_subject": "executive",
+        "edge_type": "DELEGATES_TO",
+        "boundary_class": "binary_threshold",
+        "parameter_indices": [
+          "uma",
+          "income_bracket"
+        ],
+        "compiler_urn": "urn:lex:mx:federal:codigo:1981-12-31;codigo.fiscal.federacion!art39",
+        "node_urn": "urn:lex:mx:federal:codigo:1981-12-31;codigo.fiscal.federacion!art39~fr-iii",
+        "lean_theorem": "subsidio_empleo_cliff_2026",
+        "mechanism_label": "Federal Subsidio al Empleo threshold & flat-credit decree authority (CFF Art. 39)"
+      },
+      {
+        "edge_id": "enf.cff82_xiii_orphan_sanction",
+        "source_subject": "sat",
+        "target_subject": "taxpayer",
+        "edge_type": "SUPERVISES_SANCTIONS",
+        "boundary_class": "disjoint_or_empty",
+        "parameter_indices": [
+          "inpc"
+        ],
+        "compiler_urn": "urn:lex:mx:federal:codigo:1981-12-31;codigo.fiscal.federacion!art82",
+        "node_urn": "urn:lex:mx:federal:codigo:1981-12-31;codigo.fiscal.federacion!art82~fr-xiii",
+        "lean_theorem": "exact_orphan_sanctions",
+        "mechanism_label": "CFF Art. 82 fr. XIII fine pointing to repealed Art. 81 fr. XIII (2013 orphan sanction)"
+      },
+      {
+        "edge_id": "enf.cff82_xv_orphan_sanction",
+        "source_subject": "sat",
+        "target_subject": "taxpayer",
+        "edge_type": "SUPERVISES_SANCTIONS",
+        "boundary_class": "disjoint_or_empty",
+        "parameter_indices": [
+          "inpc"
+        ],
+        "compiler_urn": "urn:lex:mx:federal:codigo:1981-12-31;codigo.fiscal.federacion!art82",
+        "node_urn": "urn:lex:mx:federal:codigo:1981-12-31;codigo.fiscal.federacion!art82~fr-xv",
+        "lean_theorem": "exact_orphan_sanctions",
+        "mechanism_label": "CFF Art. 82 fr. XV fine pointing to repealed Art. 81 fr. XV (2013 orphan sanction)"
+      },
+      {
+        "edge_id": "pay.lft162_prima_antiguedad",
+        "source_subject": "employer",
+        "target_subject": "worker",
+        "edge_type": "OWES_PAYS",
+        "boundary_class": "binary_threshold",
+        "parameter_indices": [
+          "smg",
+          "weeks_service"
+        ],
+        "compiler_urn": "urn:lex:mx:federal:ley:1970-04-01;ley.federal.trabajo!art162",
+        "node_urn": "urn:lex:mx:federal:ley:1970-04-01;ley.federal.trabajo!art162~fr-iii",
+        "lean_theorem": "voluntary_resignation_15yr_cliff_general",
+        "mechanism_label": "Seniority premium 12 days/yr capped at 2x SMG (LFT Art. 162 & Art. 486)"
+      },
+      {
+        "edge_id": "pay.lisr113e_resico",
+        "source_subject": "taxpayer",
+        "target_subject": "sat",
+        "edge_type": "OWES_PAYS",
+        "boundary_class": "whole_base_cliff",
+        "parameter_indices": [
+          "income_bracket"
+        ],
+        "compiler_urn": "urn:lex:mx:federal:ley:2013-12-11;ley.impuesto.renta!art113-e",
+        "node_urn": null,
+        "lean_theorem": "resico_annual_top_dead_zone",
+        "mechanism_label": "RESICO simplified whole-base income tax (LISR Art. 113-E)"
+      },
+      {
+        "edge_id": "pay.lsar_afore_disbursement",
+        "source_subject": "afore_consar",
+        "target_subject": "worker",
+        "edge_type": "OWES_PAYS",
+        "boundary_class": "binary_threshold",
+        "parameter_indices": [
+          "weeks_service"
+        ],
+        "compiler_urn": "urn:lex:mx:federal:ley:1996-05-23;ley.sistemas.ahorro.retiro!art74",
+        "node_urn": null,
+        "lean_theorem": "cliff_2026_874_vs_875",
+        "mechanism_label": "Individual AFORE balance withdrawal or annuity funding (LSS Arts. 154, 162, LSAR Art. 74)"
+      },
+      {
+        "edge_id": "pay.lss168_employer_ceav",
+        "source_subject": "employer",
+        "target_subject": "imss",
+        "edge_type": "OWES_PAYS",
+        "boundary_class": "disjoint_or_empty",
+        "parameter_indices": [
+          "smg",
+          "uma",
+          "sbc"
+        ],
+        "compiler_urn": "urn:lex:mx:federal:ley:1995-12-21;ley.seguro.social!art168",
+        "node_urn": "urn:lex:mx:federal:ley:1995-12-21;ley.seguro.social!art168~fr-ii~inc-a",
+        "lean_theorem": "lss168_dead_bands_general_2026",
+        "mechanism_label": "Employer CEAV pension contribution 2023-2030 stepped ramp (LSS Art. 168 fr. II inc. a)"
+      },
+      {
+        "edge_id": "pay.lss168_iv_cuota_social",
+        "source_subject": "executive",
+        "target_subject": "worker",
+        "edge_type": "OWES_PAYS",
+        "boundary_class": "disjoint_or_empty",
+        "parameter_indices": [
+          "smg",
+          "uma"
+        ],
+        "compiler_urn": "urn:lex:mx:federal:ley:1995-12-21;ley.seguro.social!art168",
+        "node_urn": "urn:lex:mx:federal:ley:1995-12-21;ley.seguro.social!art168~fr-iv",
+        "lean_theorem": "cuota_social_dead_rows_2026",
+        "mechanism_label": "Federal Cuota Social daily deposit to AFORE account (LSS Art. 168 fr. IV)"
+      },
+      {
+        "edge_id": "pay.lss170_guaranteed_pension",
+        "source_subject": "executive",
+        "target_subject": "worker",
+        "edge_type": "OWES_PAYS",
+        "boundary_class": "binary_threshold",
+        "parameter_indices": [
+          "smg",
+          "uma",
+          "weeks_service"
+        ],
+        "compiler_urn": "urn:lex:mx:federal:ley:1995-12-21;ley.seguro.social!art170",
+        "node_urn": null,
+        "lean_theorem": "art170_first_row_empty_2026",
+        "mechanism_label": "Guaranteed pension matrix by age, weeks, and SBC (LSS Art. 170 + Transitorio Cuarto)"
+      }
+    ],
+    "orphan_sanctions": [
+      {
+        "edge_id": "enf.cff82_xiii_orphan_sanction",
+        "source_subject": "sat",
+        "target_subject": "taxpayer",
+        "sanction_node_urn": "urn:lex:mx:federal:codigo:1981-12-31;codigo.fiscal.federacion!art82~fr-xiii",
+        "linked_duty_node_urn": "urn:lex:mx:federal:codigo:1981-12-31;codigo.fiscal.federacion!art81~fr-xiii",
+        "linked_duty_lifecycle": "repealed_tombstone",
+        "lean_theorem": "exact_orphan_sanctions"
+      },
+      {
+        "edge_id": "enf.cff82_xv_orphan_sanction",
+        "source_subject": "sat",
+        "target_subject": "taxpayer",
+        "sanction_node_urn": "urn:lex:mx:federal:codigo:1981-12-31;codigo.fiscal.federacion!art82~fr-xv",
+        "linked_duty_node_urn": "urn:lex:mx:federal:codigo:1981-12-31;codigo.fiscal.federacion!art81~fr-xv",
+        "linked_duty_lifecycle": "repealed_tombstone",
+        "lean_theorem": "exact_orphan_sanctions"
+      }
+    ],
+    "dual_hat_autonomous_collectors": [
+      {
+        "agency": "imss",
+        "shared_counterparties": [
+          "employer"
+        ],
+        "review_checks": [
+          "fiscal_court"
+        ],
+        "has_dedicated_ombudsman": false,
+        "asymmetry_note": "Autonomous fiscal collector + enforcer with TFJA judicial review only (no dedicated taxpayer ombudsman equivalent to PRODECON)."
+      },
+      {
+        "agency": "infonavit",
+        "shared_counterparties": [
+          "employer"
+        ],
+        "review_checks": [
+          "fiscal_court"
+        ],
+        "has_dedicated_ombudsman": false,
+        "asymmetry_note": "Autonomous fiscal collector + enforcer with TFJA judicial review only (no dedicated taxpayer ombudsman equivalent to PRODECON)."
+      },
+      {
+        "agency": "sat",
+        "shared_counterparties": [
+          "taxpayer"
+        ],
+        "review_checks": [
+          "fiscal_court",
+          "prodecon"
+        ],
+        "has_dedicated_ombudsman": true,
+        "asymmetry_note": "Autonomous fiscal collector + enforcer with both TFJA and PRODECON oversight."
+      }
+    ]
+  },
+  "pareto_dominated_zones_2026": [
+    {
+      "zone_name": "LSS Art. 36 Cliff (isolated, excl. Art. 96 shield)",
+      "edge_id": "cap.lss36_smg_employer_takeover",
+      "threshold_mxn": 9451.2,
+      "worker_net_at_threshold_mxn": 9317.55,
+      "worker_net_plus_1cent_mxn": 9082.03,
+      "worker_net_drop_mxn": -235.52,
+      "employer_cost_at_threshold_mxn": 11665.18,
+      "employer_cost_plus_1cent_mxn": 11579.71,
+      "employer_cost_delta_at_1cent_mxn": -85.47,
+      "break_even_gross_mxn": 9723.08,
+      "dead_zone_width_mxn": 271.87,
+      "strictly_pareto_dominated_vs_threshold": false
+    },
+    {
+      "zone_name": "Combined LSS Art. 36 + LISR Art. 96 ¶1 SMG Cliff (Zona General)",
+      "edge_id": "cap.lisr96_smg_withholding_shield",
+      "threshold_mxn": 9451.2,
+      "worker_net_at_threshold_mxn": 9451.2,
+      "worker_net_plus_1cent_mxn": 9082.03,
+      "worker_net_drop_mxn": -369.17,
+      "employer_cost_at_threshold_mxn": 11665.18,
+      "employer_cost_plus_1cent_mxn": 11579.71,
+      "employer_cost_delta_at_1cent_mxn": -85.47,
+      "break_even_gross_mxn": 9877.37,
+      "dead_zone_width_mxn": 426.16,
+      "strictly_pareto_dominated_vs_threshold": false
+    },
+    {
+      "zone_name": "Combined LSS Art. 36 + LISR Art. 96 ¶1 SMG Cliff (ZLFN Border)",
+      "edge_id": "cap.lisr96_smg_withholding_shield",
+      "threshold_mxn": 13226.1,
+      "worker_net_at_threshold_mxn": 13226.1,
+      "worker_net_plus_1cent_mxn": 11771.06,
+      "worker_net_drop_mxn": -1455.04,
+      "employer_cost_at_threshold_mxn": 16337.66,
+      "employer_cost_plus_1cent_mxn": 16600.29,
+      "employer_cost_delta_at_1cent_mxn": 262.63,
+      "break_even_gross_mxn": 15029.62,
+      "dead_zone_width_mxn": 1803.51,
+      "strictly_pareto_dominated_vs_threshold": true
+    },
+    {
+      "zone_name": "Subsidio al Empleo Cliff",
+      "edge_id": "del.lisr_subsidio_exec",
+      "threshold_mxn": 11492.66,
+      "worker_net_at_threshold_mxn": 10844.5,
+      "worker_net_plus_1cent_mxn": 10308.86,
+      "worker_net_drop_mxn": -535.64,
+      "employer_cost_at_threshold_mxn": 14126.15,
+      "employer_cost_plus_1cent_mxn": 14126.16,
+      "employer_cost_delta_at_1cent_mxn": 0.01,
+      "break_even_gross_mxn": 12114.01,
+      "dead_zone_width_mxn": 621.34,
+      "strictly_pareto_dominated_vs_threshold": true
+    }
+  ],
+  "pareto_frontier_reforms": [
+    {
+      "reform_id": "baseline_2026",
+      "label": "Current 2026 Law (3 cliffs: Art 36 + Art 96 ¶1 + Subsidio)",
+      "lss36_phaseout_mxn": 0,
+      "lisr96_phaseout_mxn": 0,
+      "subsidio_phaseout_mxn": 0,
+      "smooth_ceav": false,
+      "subsidio_at_smg": false,
+      "zero_cliffs": false,
+      "max_net_drop_mxn": 535.64,
+      "peak_emtr_pct": 53579.0,
+      "worker_avg_gain_mxn": 0.0,
+      "employer_avg_cost_delta_mxn": 0.0,
+      "fiscal_revenue_delta_pct": 0.0,
+      "is_pareto_optimal": true,
+      "dominated_by": []
+    },
+    {
+      "reform_id": "partial_no_art96_fix",
+      "label": "Partial Patch: LSS 36 ($1k) + Subsidio ($1.5k) ONLY (leaves Art 96 ¶1 cliff!)",
+      "lss36_phaseout_mxn": 1000,
+      "lisr96_phaseout_mxn": 0,
+      "subsidio_phaseout_mxn": 1500,
+      "smooth_ceav": false,
+      "subsidio_at_smg": false,
+      "zero_cliffs": false,
+      "max_net_drop_mxn": 133.64,
+      "peak_emtr_pct": 13399.0,
+      "worker_avg_gain_mxn": 81.13,
+      "employer_avg_cost_delta_mxn": 27.06,
+      "fiscal_revenue_delta_pct": -0.706,
+      "is_pareto_optimal": true,
+      "dominated_by": []
+    },
+    {
+      "reform_id": "rev_neutral_symmetric_taper",
+      "label": "Revenue-Neutral Symmetric Taper: LSS 36/Art 96 ($2k) + Sub [$9,500-$12,950]",
+      "lss36_phaseout_mxn": 2000,
+      "lisr96_phaseout_mxn": 2000,
+      "subsidio_phaseout_mxn": 3450,
+      "smooth_ceav": false,
+      "subsidio_at_smg": false,
+      "zero_cliffs": true,
+      "max_net_drop_mxn": 0.0,
+      "peak_emtr_pct": 53.0,
+      "worker_avg_gain_mxn": 37.59,
+      "employer_avg_cost_delta_mxn": 37.99,
+      "fiscal_revenue_delta_pct": 0.005,
+      "is_pareto_optimal": true,
+      "dominated_by": []
+    },
+    {
+      "reform_id": "smooth3_w500_w1000",
+      "label": "3-Cliff Smooth Phase-out: LSS 36/Art 96 ($500) + Subsidio ($1,000)",
+      "lss36_phaseout_mxn": 500,
+      "lisr96_phaseout_mxn": 500,
+      "subsidio_phaseout_mxn": 1000,
+      "smooth_ceav": false,
+      "subsidio_at_smg": false,
+      "zero_cliffs": true,
+      "max_net_drop_mxn": 0.0,
+      "peak_emtr_pct": 91.0,
+      "worker_avg_gain_mxn": 62.35,
+      "employer_avg_cost_delta_mxn": 15.23,
+      "fiscal_revenue_delta_pct": -0.615,
+      "is_pareto_optimal": true,
+      "dominated_by": []
+    },
+    {
+      "reform_id": "smooth3_w1000_w1500",
+      "label": "3-Cliff Smooth Phase-out: LSS 36/Art 96 ($1,000) + Subsidio ($1,500)",
+      "lss36_phaseout_mxn": 1000,
+      "lisr96_phaseout_mxn": 1000,
+      "subsidio_phaseout_mxn": 1500,
+      "smooth_ceav": false,
+      "subsidio_at_smg": false,
+      "zero_cliffs": true,
+      "max_net_drop_mxn": 0.0,
+      "peak_emtr_pct": 56.0,
+      "worker_avg_gain_mxn": 96.09,
+      "employer_avg_cost_delta_mxn": 27.06,
+      "fiscal_revenue_delta_pct": -0.901,
+      "is_pareto_optimal": true,
+      "dominated_by": []
+    },
+    {
+      "reform_id": "smooth3_w1500_w2000",
+      "label": "3-Cliff Smooth Phase-out: LSS 36/Art 96 ($1,500) + Subsidio ($2,000)",
+      "lss36_phaseout_mxn": 1500,
+      "lisr96_phaseout_mxn": 1500,
+      "subsidio_phaseout_mxn": 2000,
+      "smooth_ceav": false,
+      "subsidio_at_smg": false,
+      "zero_cliffs": true,
+      "max_net_drop_mxn": 0.0,
+      "peak_emtr_pct": 47.0,
+      "worker_avg_gain_mxn": 110.08,
+      "employer_avg_cost_delta_mxn": 31.0,
+      "fiscal_revenue_delta_pct": -1.032,
+      "is_pareto_optimal": true,
+      "dominated_by": []
+    },
+    {
+      "reform_id": "smooth3_w2000_w3000",
+      "label": "3-Cliff Smooth Phase-out (No-Loser): LSS 36/Art 96 ($2,000) + Subsidio ($3,000)",
+      "lss36_phaseout_mxn": 2000,
+      "lisr96_phaseout_mxn": 2000,
+      "subsidio_phaseout_mxn": 3000,
+      "smooth_ceav": false,
+      "subsidio_at_smg": false,
+      "zero_cliffs": true,
+      "max_net_drop_mxn": 0.0,
+      "peak_emtr_pct": 38.0,
+      "worker_avg_gain_mxn": 128.46,
+      "employer_avg_cost_delta_mxn": 37.99,
+      "fiscal_revenue_delta_pct": -1.181,
+      "is_pareto_optimal": true,
+      "dominated_by": []
+    },
+    {
+      "reform_id": "full_ceav_w1000_w1500",
+      "label": "Full Smooth (3 cliffs + Smooth CEAV): $1,000 / $1,500",
+      "lss36_phaseout_mxn": 1000,
+      "lisr96_phaseout_mxn": 1000,
+      "subsidio_phaseout_mxn": 1500,
+      "smooth_ceav": true,
+      "subsidio_at_smg": false,
+      "zero_cliffs": true,
+      "max_net_drop_mxn": 0.0,
+      "peak_emtr_pct": 56.0,
+      "worker_avg_gain_mxn": 96.09,
+      "employer_avg_cost_delta_mxn": 24.64,
+      "fiscal_revenue_delta_pct": -0.933,
+      "is_pareto_optimal": true,
+      "dominated_by": []
+    },
+    {
+      "reform_id": "full_ceav_w1500_w2000",
+      "label": "Full Smooth (3 cliffs + Smooth CEAV): $1,500 / $2,000",
+      "lss36_phaseout_mxn": 1500,
+      "lisr96_phaseout_mxn": 1500,
+      "subsidio_phaseout_mxn": 2000,
+      "smooth_ceav": true,
+      "subsidio_at_smg": false,
+      "zero_cliffs": true,
+      "max_net_drop_mxn": 0.0,
+      "peak_emtr_pct": 47.0,
+      "worker_avg_gain_mxn": 110.08,
+      "employer_avg_cost_delta_mxn": 28.58,
+      "fiscal_revenue_delta_pct": -1.064,
+      "is_pareto_optimal": true,
+      "dominated_by": []
+    },
+    {
+      "reform_id": "full_sub_smg_w1000_w2000",
+      "label": "Subsidio = ISR(SMG) ($669.30) + LSS 36 ($1k) + Sub ($2k) + Smooth CEAV",
+      "lss36_phaseout_mxn": 1000,
+      "lisr96_phaseout_mxn": 0,
+      "subsidio_phaseout_mxn": 2000,
+      "smooth_ceav": true,
+      "subsidio_at_smg": true,
+      "zero_cliffs": true,
+      "max_net_drop_mxn": 0.0,
+      "peak_emtr_pct": 54.0,
+      "worker_avg_gain_mxn": 144.59,
+      "employer_avg_cost_delta_mxn": 24.64,
+      "fiscal_revenue_delta_pct": -1.566,
+      "is_pareto_optimal": true,
+      "dominated_by": []
+    },
+    {
+      "reform_id": "full_sub_smg_w2000_w3000",
+      "label": "Subsidio = ISR(SMG) ($669.30) + LSS 36 ($2k) + Sub ($3k) + Smooth CEAV",
+      "lss36_phaseout_mxn": 2000,
+      "lisr96_phaseout_mxn": 0,
+      "subsidio_phaseout_mxn": 3000,
+      "smooth_ceav": true,
+      "subsidio_at_smg": true,
+      "zero_cliffs": true,
+      "max_net_drop_mxn": 0.0,
+      "peak_emtr_pct": 43.0,
+      "worker_avg_gain_mxn": 165.41,
+      "employer_avg_cost_delta_mxn": 35.57,
+      "fiscal_revenue_delta_pct": -1.695,
+      "is_pareto_optimal": true,
+      "dominated_by": []
+    }
+  ]
+}

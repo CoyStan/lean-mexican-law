@@ -418,4 +418,170 @@ theorem combined_smg_art36_art96_dead_zone_2026 :
       (div_mul_bounds (10000 * 42095 + (g - 716852) * 1088) 10000 (by decide)).2
       (div_mul_bounds ((g * 10493 / 10000) * 2375) 100000 (by decide)).2
 
+/-! ## Zona Libre de la Frontera Norte (ZLFN) Combined SMG Double Cliff
+
+In ZLFN, 2026 daily SMG is `$440.87` (`$13,226.10` for 30 days), which already exceeds the
+`$11,492.66` Subsidio al Empleo ceiling. Consequently, crossing `1 SMG + $0.01` (`$13,226.11`)
+exposes the worker to full Bracket-4 ISR (`$1,112.17`, zero Subsidio) plus worker IMSS (`$342.88`),
+dropping monthly pocket pay by `-$1,455.04` (`-11.0%`) with a `$1,803.51` dead zone. -/
+
+def smgZlfnDaily2026 : Centavos := MxLaw.Params.smgZlfn2026
+def smgZlfnMonthly30 : Centavos := monthDays * smgZlfnDaily2026
+
+def workerImssZlfnMonthlyFromGross (g : Centavos) : Centavos :=
+  if g ≤ smgZlfnMonthly30 then 0 else
+    (sbcMonthly g * baseWorkerRate) / 100000 +
+    ((sbcMonthly g - threeUmaMonthly30) * excess3UmaWorkerRate) / 100000
+
+def netIsrWithArt96ShieldZlfn (g : Centavos) : Centavos :=
+  if g ≤ smgZlfnMonthly30 then 0 else netIsrWithSubsidy g
+
+def realNetPayWithArt96ShieldZlfn (g : Centavos) : Centavos :=
+  g - netIsrWithArt96ShieldZlfn g - workerImssZlfnMonthlyFromGross g
+
+private theorem grossIsr_b3 {g : Nat} (hlo : 1259803 ≤ g) (hhi : g ≤ 1464464) :
+    grossIsrCentavos g = (10000 * 101168 + (g - 1259803) * 1600) / 10000 := by
+  unfold grossIsrCentavos grossIsrScaled
+  have hb : findBracket g = some (bracketAt 3) := by
+    have hlist : brackets2026 =
+        bracketAt 0 :: bracketAt 1 :: bracketAt 2 :: bracketAt 3 ::
+        ((List.finRange 11).drop 4).map bracketAt := by decide
+    unfold findBracket
+    rw [hlist]
+    have h0 : decide (inBracket g (bracketAt 0)) = false := by
+      rw [decide_eq_false_iff_not]; change ¬ (1 ≤ g ∧ g ≤ 84459); omega
+    have h1 : decide (inBracket g (bracketAt 1)) = false := by
+      rw [decide_eq_false_iff_not]; change ¬ (84460 ≤ g ∧ g ≤ 716851); omega
+    have h2 : decide (inBracket g (bracketAt 2)) = false := by
+      rw [decide_eq_false_iff_not]; change ¬ (716852 ≤ g ∧ g ≤ 1259802); omega
+    have h3 : decide (inBracket g (bracketAt 3)) = true := by
+      rw [decide_eq_true_iff]; change 1259803 ≤ g ∧ g ≤ 1464464; exact ⟨hlo, hhi⟩
+    simp [h0, h1, h2, h3]
+  rw [hb]; rfl
+
+private theorem grossIsr_b4 {g : Nat} (hlo : 1464465 ≤ g) (hhi : g ≤ 1753364) :
+    grossIsrCentavos g = (10000 * 133914 + (g - 1464465) * 1792) / 10000 := by
+  unfold grossIsrCentavos grossIsrScaled
+  have hb : findBracket g = some (bracketAt 4) := by
+    have hlist : brackets2026 =
+        bracketAt 0 :: bracketAt 1 :: bracketAt 2 :: bracketAt 3 :: bracketAt 4 ::
+        ((List.finRange 11).drop 5).map bracketAt := by decide
+    unfold findBracket
+    rw [hlist]
+    have h0 : decide (inBracket g (bracketAt 0)) = false := by
+      rw [decide_eq_false_iff_not]; change ¬ (1 ≤ g ∧ g ≤ 84459); omega
+    have h1 : decide (inBracket g (bracketAt 1)) = false := by
+      rw [decide_eq_false_iff_not]; change ¬ (84460 ≤ g ∧ g ≤ 716851); omega
+    have h2 : decide (inBracket g (bracketAt 2)) = false := by
+      rw [decide_eq_false_iff_not]; change ¬ (716852 ≤ g ∧ g ≤ 1259802); omega
+    have h3 : decide (inBracket g (bracketAt 3)) = false := by
+      rw [decide_eq_false_iff_not]; change ¬ (1259803 ≤ g ∧ g ≤ 1464464); omega
+    have h4 : decide (inBracket g (bracketAt 4)) = true := by
+      rw [decide_eq_true_iff]; change 1464465 ≤ g ∧ g ≤ 1753364; exact ⟨hlo, hhi⟩
+    simp [h0, h1, h2, h3, h4]
+  rw [hb]; rfl
+
+private theorem workerImssZlfn_mid {g : Nat} (hlo : 1322611 ≤ g) (hhi : g ≤ 1753364) :
+    workerImssZlfnMonthlyFromGross g =
+      ((g * 10493 / 10000) * 2375) / 100000 +
+      (((g * 10493 / 10000) - 1055790) * 400) / 100000 := by
+  have hnot : ¬ g ≤ smgZlfnMonthly30 := by
+    unfold smgZlfnMonthly30 monthDays smgZlfnDaily2026 MxLaw.Params.smgZlfn2026
+    omega
+  have hmin : sbcMonthly g = g * 10493 / 10000 := by
+    unfold sbcMonthly minIntegrationFactorBps monthDays cap25UmaDaily2026 umaDaily2026 MxLaw.Params.umaDaily2026
+    have hle : g * 10493 / 10000 ≤ 8798250 := by omega
+    exact Nat.min_eq_left hle
+  unfold workerImssZlfnMonthlyFromGross
+  simp only [hnot, ↓reduceIte, hmin]
+  rfl
+
+private theorem zlfn_imss_bounds (g s imssBase imssExc : Nat)
+    (hlo : 1322611 ≤ g)
+    (hs2 : g * 10493 < 10000 * s + 10000)
+    (hb2 : s * 2375 < 100000 * imssBase + 100000)
+    (he2 : (s - 1055790) * 400 < 100000 * imssExc + 100000) :
+    2492 * g < 100000 * imssBase + 337500 ∧
+    419 * g < 100000 * imssExc + 422417000 := by
+  have h2 : 10493 * g < 10000 * s + 10000 := by omega
+  have hs_ge : 1055790 ≤ s := by omega
+  have h_imss1 : 2492 * g < 100000 * imssBase + 337500 := by
+    have ha : 19 * (10493 * g) < 19 * (10000 * s + 10000) := Nat.mul_lt_mul_of_pos_left h2 (by decide)
+    have hb : 19 * s < 800 * imssBase + 800 := by omega
+    have hc : 10000 * (19 * s) < 10000 * (800 * imssBase + 800) := Nat.mul_lt_mul_of_pos_left hb (by decide)
+    have hd : 199367 * g < 8000000 * imssBase + 8190000 := by
+      have : 19 * (10493 * g) = 199367 * g := by omega
+      have : 19 * (10000 * s + 10000) = 10000 * (19 * s) + 190000 := by omega
+      omega
+    omega
+  have h_imss2 : 419 * g < 100000 * imssExc + 422417000 := by
+    have he : s < 250 * imssExc + 1056040 := by omega
+    have hf : 10000 * s + 10000 < 2500000 * imssExc + 10560410000 := by omega
+    have hg : 10493 * g < 2500000 * imssExc + 10560410000 := Nat.lt_trans h2 hf
+    have hmul : 25 * (419 * g) < 25 * (100000 * imssExc + 422417000) := by omega
+    exact Nat.lt_of_mul_lt_mul_left hmul
+  exact ⟨h_imss1, h_imss2⟩
+
+/-- Combined ZLFN SMG Cliff (LSS Art. 36 + LISR Art. 96 para. 1, zero Subsidio):
+    earning `$0.01` above the 2026 Northern Border minimum wage (`$13,226.10 → $13,226.11`)
+    turns on `$1,112.17` ISR (no Subsidio since `1322611 > 1149266`) and `$342.88` worker IMSS,
+    dropping real monthly pocket pay by `-$1,455.04` (`$13,226.10 → $11,771.06`). -/
+theorem combined_zlfn_art36_art96_cliff_2026 :
+    netIsrWithArt96ShieldZlfn 1322610 = 0 ∧
+    workerImssZlfnMonthlyFromGross 1322610 = 0 ∧
+    realNetPayWithArt96ShieldZlfn 1322610 = 1322610 ∧
+    netIsrWithArt96ShieldZlfn 1322611 = 111217 ∧
+    workerImssZlfnMonthlyFromGross 1322611 = 34288 ∧
+    realNetPayWithArt96ShieldZlfn 1322611 = 1177106 ∧
+    realNetPayWithArt96ShieldZlfn 1322610 - realNetPayWithArt96ShieldZlfn 1322611 = 145504 := by decide
+
+/-- Universal Combined ZLFN SMG Dead Zone (LSS Art. 36 + LISR Art. 96 para. 1):
+    every monthly gross salary in `$13,226.11–$15,029.61` (a `$1,803.51` dead zone, requiring
+    a `+13.64%` raise just to break even) leaves strictly less real net pay than 1 ZLFN SMG
+    (`$13,226.10`), breaking even at `$15,029.62` (`1502962`). -/
+theorem combined_zlfn_art36_art96_dead_zone_2026 :
+    (∀ g : Nat, 1322611 ≤ g → g ≤ 1502961 →
+      realNetPayWithArt96ShieldZlfn g < realNetPayWithArt96ShieldZlfn 1322610) ∧
+    realNetPayWithArt96ShieldZlfn 1502962 = 1322610 ∧
+    realNetPayWithArt96ShieldZlfn 1502962 ≥ realNetPayWithArt96ShieldZlfn 1322610 ∧
+    1502961 - 1322610 = 180351 := by
+  refine ⟨?_, by decide, by decide, by decide⟩
+  intro g hlo hhi
+  have htarget : realNetPayWithArt96ShieldZlfn 1322610 = 1322610 := by decide
+  rw [htarget]
+  by_cases hlast : g ≥ 1502955
+  · have hcases : g = 1502955 ∨ g = 1502956 ∨ g = 1502957 ∨ g = 1502958 ∨
+        g = 1502959 ∨ g = 1502960 ∨ g = 1502961 := by omega
+    rcases hcases with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+  · unfold realNetPayWithArt96ShieldZlfn netIsrWithArt96ShieldZlfn
+    have hnot : ¬ g ≤ smgZlfnMonthly30 := by
+      unfold smgZlfnMonthly30 monthDays smgZlfnDaily2026 MxLaw.Params.smgZlfn2026
+      omega
+    have hnosub : netIsrWithSubsidy g = grossIsrCentavos g := by
+      unfold netIsrWithSubsidy subsidy2026 subsidyLimit2026 flatSubsidy2026
+      have hcond : ¬ (1 ≤ g ∧ g ≤ 1149266) := by omega
+      simp [hcond]
+    simp only [hnot, ↓reduceIte, hnosub]
+    rw [workerImssZlfn_mid hlo (by omega)]
+    have ⟨h_imss1, h_imss2⟩ := zlfn_imss_bounds g (g * 10493 / 10000)
+      ((g * 10493 / 10000) * 2375 / 100000)
+      (((g * 10493 / 10000) - 1055790) * 400 / 100000)
+      hlo
+      (div_mul_bounds (g * 10493) 10000 (by decide)).2
+      (div_mul_bounds ((g * 10493 / 10000) * 2375) 100000 (by decide)).2
+      (div_mul_bounds (((g * 10493 / 10000) - 1055790) * 400) 100000 (by decide)).2
+    by_cases hb3 : g ≤ 1464464
+    · rw [grossIsr_b3 (by omega) hb3]
+      have ht := (div_mul_bounds (10000 * 101168 + (g - 1259803) * 1600) 10000 (by decide)).2
+      have hsum : g < 1322610 + (10000 * 101168 + (g - 1259803) * 1600) / 10000 +
+          ((g * 10493 / 10000) * 2375) / 100000 +
+          (((g * 10493 / 10000) - 1055790) * 400) / 100000 := by omega
+      exact (fun {a b c d : Nat} (h : a < 1322610 + b + c + d) => (by omega : a - b - (c + d) < 1322610)) hsum
+    · rw [grossIsr_b4 (by omega) (by omega)]
+      have ht := (div_mul_bounds (10000 * 133914 + (g - 1464465) * 1792) 10000 (by decide)).2
+      have hsum : g < 1322610 + (10000 * 133914 + (g - 1464465) * 1792) / 10000 +
+          ((g * 10493 / 10000) * 2375) / 100000 +
+          (((g * 10493 / 10000) - 1055790) * 400) / 100000 := by omega
+      exact (fun {a b c d : Nat} (h : a < 1322610 + b + c + d) => (by omega : a - b - (c + d) < 1322610)) hsum
+
 end MxLaw.ImssNomina2026

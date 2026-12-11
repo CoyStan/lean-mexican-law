@@ -1229,4 +1229,331 @@ theorem lisr151_and_issste_cap_restoration_verified :
      issstePatched25UmaCap * 100 > isssteLiteral10SmgCap * 93) := by
   decide
 
+/-! ## 12. 3-Cliff Payroll Patch: Why 2-Cliff Patches Fail & Universal Zero-Loser / EMTR ≤ 40% Proof -/
+
+/-- Partial 2-cliff patch (smooths LSS Art. 36 + Subsidio while leaving LISR Art. 96 para. 1
+    unpatched at exact SMG). -/
+def realNetPayPartialTwoCliffPatch (g : Nat) : Nat :=
+  g - MxLaw.ImssNomina2026.netIsrWithArt96Shield g - workerImssWithLss36Phaseout g
+
+/-- **Theorem 12 (`partial_two_cliff_patch_still_fails_at_smg`)**:
+    Smoothing LSS Art. 36 and Subsidio al Empleo WITHOUT also smoothing LISR Art. 96 para. 1
+    still leaves a `-$133.64` net-pay cliff at `$9,451.20 → $9,451.21` in Zona General
+    (and a `-$1,112.16` cliff at `$13,226.10 → $13,226.11` in ZLFN). -/
+theorem partial_two_cliff_patch_still_fails_at_smg :
+    (realNetPayPartialTwoCliffPatch 945120 = 945120 ∧
+     realNetPayPartialTwoCliffPatch 945121 = 931756 ∧
+     realNetPayPartialTwoCliffPatch 945120 - realNetPayPartialTwoCliffPatch 945121 = 13364) ∧
+    (1322610 - (1322611 - MxLaw.ImssNomina2026.netIsrWithArt96ShieldZlfn 1322611) = 111216) := by
+  decide
+
+def ramp2k : Nat := 200000
+def ramp3k : Nat := 300000
+def smgRamp2kEnd : Nat := MxLaw.ImssNomina2026.smgMonthly30 + ramp2k
+def subsidyRamp3kEnd : Nat := MxLaw.IsrTarifas.subsidyLimit2026 + ramp3k
+
+def subsidyRamp3k (g : Nat) : Nat :=
+  if g ≤ MxLaw.IsrTarifas.subsidyLimit2026 then MxLaw.IsrTarifas.flatSubsidy2026
+  else if g < subsidyRamp3kEnd then
+    (MxLaw.IsrTarifas.flatSubsidy2026 * (subsidyRamp3kEnd - g)) / ramp3k
+  else 0
+
+def art96ShieldRamp2k (g : Nat) : Nat :=
+  if g ≤ MxLaw.ImssNomina2026.smgMonthly30 then 13365
+  else if g < smgRamp2kEnd then
+    (13365 * (smgRamp2kEnd - g)) / ramp2k
+  else 0
+
+def workerImssRamp2k (g : Nat) : Nat :=
+  if g ≤ MxLaw.ImssNomina2026.smgMonthly30 then 0
+  else if g < smgRamp2kEnd then
+    (MxLaw.ImssNomina2026.workerImssMonthlyFromGross g * (g - MxLaw.ImssNomina2026.smgMonthly30)) / ramp2k
+  else MxLaw.ImssNomina2026.workerImssMonthlyFromGross g
+
+def netIsrThreeCliffPatch (g : Nat) : Nat :=
+  (MxLaw.IsrTarifas.grossIsrCentavos g - subsidyRamp3k g) - art96ShieldRamp2k g
+
+def realNetPayThreeCliffPatch (g : Nat) : Nat :=
+  g - netIsrThreeCliffPatch g - workerImssRamp2k g
+
+private theorem grossIsr_corridor {g : Nat} (hlo : 945120 ≤ g) (hhi : g ≤ 1450000) :
+    MxLaw.IsrTarifas.grossIsrCentavos g =
+      if g ≤ 1259802 then (10000 * 42095 + (g - 716852) * 1088) / 10000
+      else (10000 * 101168 + (g - 1259803) * 1600) / 10000 := by
+  by_cases hb : g ≤ 1259802
+  · simp only [hb, ↓reduceIte]
+    unfold MxLaw.IsrTarifas.grossIsrCentavos MxLaw.IsrTarifas.grossIsrScaled
+    rw [findBracket_b2 (by omega) hb]; rfl
+  · simp only [hb, ↓reduceIte]
+    unfold MxLaw.IsrTarifas.grossIsrCentavos MxLaw.IsrTarifas.grossIsrScaled
+    rw [findBracket_b3 (by omega) (by omega)]; rfl
+
+private theorem grossIsr_step100_corridor {g : Nat} (hlo : 945120 ≤ g) (hhi : g + 100 ≤ 1450000) :
+    (g + 100 ≤ 1149266 → MxLaw.IsrTarifas.grossIsrCentavos (g + 100) ≤ MxLaw.IsrTarifas.grossIsrCentavos g + 12) ∧
+    MxLaw.IsrTarifas.grossIsrCentavos (g + 100) ≤ MxLaw.IsrTarifas.grossIsrCentavos g + 17 ∧
+    66930 ≤ MxLaw.IsrTarifas.grossIsrCentavos g ∧
+    MxLaw.IsrTarifas.grossIsrCentavos g ≤ 140000 := by
+  have hg := grossIsr_corridor hlo (by omega)
+  have hg1 := grossIsr_corridor (by omega) hhi
+  dsimp only [MxLaw.IsrTarifas.Centavos] at *
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro hsub
+    have hb1 : g ≤ 1259802 := by omega
+    have hb2 : g + 100 ≤ 1259802 := by omega
+    simp only [hb1, hb2, ↓reduceIte] at hg hg1
+    rw [hg, hg1]; omega
+  · by_cases hb1 : g ≤ 1259802 <;> by_cases hb2 : g + 100 ≤ 1259802
+    · simp only [hb1, hb2, ↓reduceIte] at hg hg1
+      rw [hg, hg1]; omega
+    · simp only [hb1, hb2, ↓reduceIte] at hg hg1
+      rw [hg, hg1]; omega
+    · omega
+    · simp only [hb1, hb2, ↓reduceIte] at hg hg1
+      rw [hg, hg1]; omega
+  · by_cases hb1 : g ≤ 1259802
+    · simp only [hb1, ↓reduceIte] at hg; rw [hg]; omega
+    · simp only [hb1, ↓reduceIte] at hg; rw [hg]; omega
+  · by_cases hb1 : g ≤ 1259802
+    · simp only [hb1, ↓reduceIte] at hg; rw [hg]; omega
+    · simp only [hb1, ↓reduceIte] at hg; rw [hg]; omega
+
+private theorem subsidyRamp3k_bounds {g : Nat} :
+    subsidyRamp3k g ≤ 53565 ∧
+    (g + 100 ≤ 1149266 → subsidyRamp3k g = 53565 ∧ subsidyRamp3k (g + 100) = 53565) ∧
+    subsidyRamp3k g ≤ subsidyRamp3k (g + 100) + 19 := by
+  unfold subsidyRamp3k
+  dsimp only [MxLaw.IsrTarifas.subsidyLimit2026, MxLaw.IsrTarifas.flatSubsidy2026,
+    subsidyRamp3kEnd, ramp3k]
+  refine ⟨?_, ?_, ?_⟩
+  · by_cases h1 : g ≤ 1149266
+    · simp only [h1, ↓reduceIte]; omega
+    · by_cases h2 : g < 1149266 + 300000
+      · simp only [h1, h2, ↓reduceIte]; omega
+      · simp only [h1, h2, ↓reduceIte]; omega
+  · intro hsub
+    have h1 : g ≤ 1149266 := by omega
+    simp [h1, hsub]
+  · by_cases h1 : g ≤ 1149266 <;> by_cases h2 : g < 1149266 + 300000 <;>
+      by_cases h3 : g + 100 ≤ 1149266 <;> by_cases h4 : g + 100 < 1149266 + 300000 <;>
+      simp only [h1, h2, h3, h4, ↓reduceIte] <;> omega
+
+private theorem art96ShieldRamp2k_bounds {g : Nat} :
+    art96ShieldRamp2k g ≤ 13365 ∧
+    (1145120 ≤ g → art96ShieldRamp2k g = 0 ∧ art96ShieldRamp2k (g + 100) = 0) ∧
+    art96ShieldRamp2k g ≤ art96ShieldRamp2k (g + 100) + 8 := by
+  unfold art96ShieldRamp2k
+  dsimp only [MxLaw.ImssNomina2026.smgMonthly30, MxLaw.ImssNomina2026.monthDays,
+    MxLaw.ImssNomina2026.smgDaily2026, MxLaw.Params.smgGeneral2026, smgRamp2kEnd, ramp2k]
+  refine ⟨?_, ?_, ?_⟩
+  · by_cases h1 : g ≤ 945120
+    · simp only [h1, ↓reduceIte]; omega
+    · by_cases h2 : g < 945120 + 200000
+      · simp only [h1, h2, ↓reduceIte]; omega
+      · simp only [h1, h2, ↓reduceIte]; omega
+  · intro hge
+    have hn1 : ¬ g ≤ 945120 := by omega
+    have hn2 : ¬ g < 945120 + 200000 := by omega
+    have hn3 : ¬ g + 100 ≤ 945120 := by omega
+    have hn4 : ¬ g + 100 < 945120 + 200000 := by omega
+    simp [hn1, hn2, hn3, hn4]
+  · by_cases h1 : g ≤ 945120 <;> by_cases h2 : g < 945120 + 200000 <;>
+      by_cases h3 : g + 100 ≤ 945120 <;> by_cases h4 : g + 100 < 945120 + 200000 <;>
+      simp only [h1, h2, h3, h4, ↓reduceIte] <;> omega
+
+private theorem workerImss_corridor_eq {x : Nat} (hx1 : 945121 ≤ x) (hx2 : x ≤ 1450000) :
+    MxLaw.ImssNomina2026.workerImssMonthlyFromGross x =
+      (x * 10493 / 10000) * 2375 / 100000 +
+      ((x * 10493 / 10000) - 1055790) * 400 / 100000 := by
+  unfold MxLaw.ImssNomina2026.workerImssMonthlyFromGross MxLaw.ImssNomina2026.sbcMonthly
+  dsimp only [MxLaw.ImssNomina2026.smgMonthly30, MxLaw.ImssNomina2026.monthDays,
+    MxLaw.ImssNomina2026.smgDaily2026, MxLaw.Params.smgGeneral2026,
+    MxLaw.ImssNomina2026.minIntegrationFactorBps, MxLaw.ImssNomina2026.cap25UmaDaily2026,
+    MxLaw.ImssNomina2026.umaDaily2026, MxLaw.Params.umaDaily2026,
+    MxLaw.ImssNomina2026.baseWorkerRate, MxLaw.ImssNomina2026.emWorkerRate,
+    MxLaw.ImssNomina2026.gmPensionWorkerRate, MxLaw.ImssNomina2026.ivWorkerRate,
+    MxLaw.ImssNomina2026.cesantiaVejezWorkerRate, MxLaw.ImssNomina2026.threeUmaMonthly30,
+    MxLaw.ImssNomina2026.threeUmaDaily2026, MxLaw.ImssNomina2026.excess3UmaWorkerRate]
+  have hnot : ¬ x ≤ 30 * 31504 := by omega
+  have hmin : min (x * 10493 / 10000) (30 * (25 * 11731)) = x * 10493 / 10000 :=
+    Nat.min_eq_left (by omega)
+  simp only [hnot, ↓reduceIte, hmin]
+
+private theorem workerImss_corridor_step100 {g : Nat} (hlo : 945121 ≤ g) (hhi : g + 100 ≤ 1450000) :
+    MxLaw.ImssNomina2026.workerImssMonthlyFromGross (g + 100) ≤
+      MxLaw.ImssNomina2026.workerImssMonthlyFromGross g + 4 ∧
+    MxLaw.ImssNomina2026.workerImssMonthlyFromGross g ≤ 40000 ∧
+    (g ≤ 1145120 → MxLaw.ImssNomina2026.workerImssMonthlyFromGross g ≤ 30000) := by
+  dsimp only [MxLaw.ImssNomina2026.Centavos, MxLaw.IsrTarifas.Centavos]
+  rw [workerImss_corridor_eq hlo (by omega), workerImss_corridor_eq (by omega) hhi]
+  refine ⟨by omega, by omega, fun hle => by omega⟩
+
+private theorem ramp2k_mul_step_arith {w w' x : Nat}
+    (hw_step : w' ≤ w + 4) (hw_cap : w ≤ 30000) (hx : x ≤ 200000) :
+    (w' * (x + 100)) / 200000 ≤ (w * x) / 200000 + 20 := by
+  have h1 : w' * (x + 100) ≤ (w + 4) * (x + 100) := Nat.mul_le_mul_right _ hw_step
+  have h2 : (w + 4) * (x + 100) = w * x + 100 * w + 4 * x + 400 := by
+    rw [Nat.add_mul, Nat.mul_add, Nat.mul_add]
+    omega
+  have h3 : 100 * w + 4 * x + 400 ≤ 100 * 30000 + 4 * 200000 + 400 := by omega
+  have h4 : w' * (x + 100) ≤ w * x + 3800400 := by omega
+  omega
+
+private theorem ramp2k_cross_arith {w w' x : Nat}
+    (hw_step : w' ≤ w + 4) (hw_cap : w ≤ 30000) (hx_lo : 199900 ≤ x) (hx_hi : x < 200000) :
+    w' ≤ (w * x) / 200000 + 20 := by
+  have h200k : 200000 * w = w * x + w * (200000 - x) := by
+    rw [Nat.mul_comm 200000 w, ← Nat.mul_add]
+    have : x + (200000 - x) = 200000 := by omega
+    rw [this]
+  have hrem : w * (200000 - x) ≤ 30000 * 100 := Nat.mul_le_mul hw_cap (by omega)
+  omega
+
+private theorem workerImssRamp2k_step100 {g : Nat} (hlo : 945120 ≤ g) (hhi : g + 100 ≤ 1450000) :
+    (g + 100 ≤ 1149266 → workerImssRamp2k (g + 100) ≤ workerImssRamp2k g + 20) ∧
+    (1145120 ≤ g → workerImssRamp2k (g + 100) ≤ workerImssRamp2k g + 4) ∧
+    workerImssRamp2k g ≤ 40000 := by
+  have hle_raw (x : Nat) (hx : x ≤ 1450000) : workerImssRamp2k x ≤ 40000 := by
+    unfold workerImssRamp2k
+    dsimp only [MxLaw.ImssNomina2026.smgMonthly30, MxLaw.ImssNomina2026.monthDays,
+      MxLaw.ImssNomina2026.smgDaily2026, MxLaw.Params.smgGeneral2026, smgRamp2kEnd, ramp2k]
+    by_cases h1 : x ≤ 945120
+    · simp only [h1, ↓reduceIte]; omega
+    · have hraw_le : MxLaw.ImssNomina2026.workerImssMonthlyFromGross x ≤ 40000 := by
+        dsimp only [MxLaw.ImssNomina2026.Centavos, MxLaw.IsrTarifas.Centavos]
+        rw [workerImss_corridor_eq (by omega) hx]
+        omega
+      by_cases h2 : x < 945120 + 200000
+      · simp only [h1, h2, ↓reduceIte]
+        have hmul : MxLaw.ImssNomina2026.workerImssMonthlyFromGross x * (x - 945120) ≤ 200000 * 40000 := by
+          have := Nat.mul_le_mul hraw_le (by omega : x - 945120 ≤ 200000)
+          omega
+        exact Nat.div_le_of_le_mul hmul
+      · simp only [h1, h2, ↓reduceIte]; exact hraw_le
+  refine ⟨?_, ?_, hle_raw g (by omega)⟩
+  · intro _
+    by_cases hg0 : g = 945120
+    · subst hg0; decide
+    · have hg1 : 945121 ≤ g := by omega
+      obtain ⟨hw_step, _, hw_30k⟩ := workerImss_corridor_step100 hg1 hhi
+      unfold workerImssRamp2k
+      dsimp only [MxLaw.ImssNomina2026.smgMonthly30, MxLaw.ImssNomina2026.monthDays,
+        MxLaw.ImssNomina2026.smgDaily2026, MxLaw.Params.smgGeneral2026, smgRamp2kEnd, ramp2k,
+        MxLaw.ImssNomina2026.Centavos, MxLaw.IsrTarifas.Centavos] at *
+      have hn1 : ¬ g ≤ 945120 := by omega
+      have hn2 : ¬ g + 100 ≤ 945120 := by omega
+      by_cases ha : g < 945120 + 200000
+      · have h30 : MxLaw.ImssNomina2026.workerImssMonthlyFromGross g ≤ 30000 := hw_30k (by omega)
+        by_cases hb : g + 100 < 945120 + 200000
+        · simp only [hn1, ha, hn2, hb, ↓reduceIte]
+          have hx_eq : g + 100 - 945120 = (g - 945120) + 100 := by omega
+          rw [hx_eq]
+          exact ramp2k_mul_step_arith hw_step h30 (by omega)
+        · simp only [hn1, ha, hn2, hb, ↓reduceIte]
+          exact ramp2k_cross_arith hw_step h30 (by omega) (by omega)
+      · have hnb : ¬ g + 100 < 945120 + 200000 := by omega
+        simp only [hn1, ha, hn2, hnb, ↓reduceIte]
+        exact Nat.le_trans hw_step (by omega)
+  · intro hge
+    obtain ⟨hw_step, _, _⟩ := workerImss_corridor_step100 (by omega) hhi
+    unfold workerImssRamp2k
+    dsimp only [MxLaw.ImssNomina2026.smgMonthly30, MxLaw.ImssNomina2026.monthDays,
+      MxLaw.ImssNomina2026.smgDaily2026, MxLaw.Params.smgGeneral2026, smgRamp2kEnd, ramp2k]
+    have hn1 : ¬ g ≤ 945120 := by omega
+    have hn2 : ¬ g < 945120 + 200000 := by omega
+    have hn3 : ¬ g + 100 ≤ 945120 := by omega
+    have hn4 : ¬ g + 100 < 945120 + 200000 := by omega
+    simp only [hn1, hn2, hn3, hn4, ↓reduceIte]
+    exact hw_step
+
+/-- **Theorem 13 (`three_cliff_phaseout_zero_losers_and_emtr_bound_2026`)**:
+    Phasing out all three colliding statutory edges simultaneously (`LSS Art. 36` over `$2,000`,
+    `LISR Art. 96 para. 1` shield over `$2,000`, and `Subsidio` over `$3,000`):
+    1. **Zero notch at SMG (`$9,451.20 → $9,451.21`)** and **Zero notch at Subsidio (`$11,492.66 → $11,492.67`)**.
+    2. **Universal Zero-Loser Guarantee (`∀ g ∈ [945120, 1450000]`):** every worker receives at least
+       as much net take-home pay as under current 2026 law (`realNetPayWithArt96Shield g ≤ realNetPayThreeCliffPatch g`).
+    3. **Universal EMTR ≤ 40.0% (`∀ g ∈ [945120, 1449900]`):** every `$1.00` gross raise increases
+       pocket take-home pay by at least `+$0.60` (`realNetPayThreeCliffPatch g + 60 ≤ realNetPayThreeCliffPatch (g + 100)`),
+       collapsing peak EMTR from `53,579%` to `≤ 40.0%` universally (distribution-free). -/
+theorem three_cliff_phaseout_zero_losers_and_emtr_bound_2026 :
+    (realNetPayThreeCliffPatch 945120 = 945120 ∧
+     realNetPayThreeCliffPatch 945121 = 945120 ∧
+     realNetPayThreeCliffPatch 1149266 = 1084450 ∧
+     realNetPayThreeCliffPatch 1149267 = 1084450) ∧
+    (∀ g : Nat, 945120 ≤ g → g ≤ 1450000 →
+      MxLaw.ImssNomina2026.realNetPayWithArt96Shield g ≤ realNetPayThreeCliffPatch g) ∧
+    (∀ g : Nat, 945120 ≤ g → g + 100 ≤ 1450000 →
+      realNetPayThreeCliffPatch g + 60 ≤ realNetPayThreeCliffPatch (g + 100)) := by
+  refine ⟨by decide, ?_, ?_⟩
+  · intro g hlo hhi
+    by_cases hg0 : g = 945120
+    · subst hg0; decide
+    · have h_sub_ge : MxLaw.IsrTarifas.subsidy2026 g ≤ subsidyRamp3k g := by
+        unfold MxLaw.IsrTarifas.subsidy2026 subsidyRamp3k
+        dsimp only [MxLaw.IsrTarifas.subsidyLimit2026, MxLaw.IsrTarifas.flatSubsidy2026,
+          subsidyRamp3kEnd, ramp3k]
+        by_cases h1 : g ≤ 1149266
+        · have hc : 1 ≤ g ∧ g ≤ 1149266 := ⟨by omega, h1⟩
+          simp only [hc, ↓reduceIte]; exact Nat.le_refl _
+        · have hc : ¬ (1 ≤ g ∧ g ≤ 1149266) := by omega
+          simp only [hc, ↓reduceIte]; exact Nat.zero_le _
+      have h_isr_le : netIsrThreeCliffPatch g ≤ MxLaw.ImssNomina2026.netIsrWithArt96Shield g := by
+        unfold netIsrThreeCliffPatch MxLaw.ImssNomina2026.netIsrWithArt96Shield
+          MxLaw.IsrTarifas.netIsrWithSubsidy
+        have hnot : ¬ g ≤ MxLaw.ImssNomina2026.smgMonthly30 := by
+          unfold MxLaw.ImssNomina2026.smgMonthly30 MxLaw.ImssNomina2026.monthDays
+            MxLaw.ImssNomina2026.smgDaily2026 MxLaw.Params.smgGeneral2026
+          omega
+        simp only [hnot, ↓reduceIte]
+        dsimp only [MxLaw.ImssNomina2026.Centavos, MxLaw.IsrTarifas.Centavos] at *
+        omega
+      have h_imss_le : workerImssRamp2k g ≤ MxLaw.ImssNomina2026.workerImssMonthlyFromGross g := by
+        unfold workerImssRamp2k
+        dsimp only [MxLaw.ImssNomina2026.smgMonthly30, MxLaw.ImssNomina2026.monthDays,
+          MxLaw.ImssNomina2026.smgDaily2026, MxLaw.Params.smgGeneral2026, smgRamp2kEnd, ramp2k,
+          MxLaw.ImssNomina2026.Centavos, MxLaw.IsrTarifas.Centavos] at *
+        have hn1 : ¬ g ≤ 945120 := by omega
+        by_cases h2 : g < 945120 + 200000
+        · simp only [hn1, h2, ↓reduceIte]
+          have hmul : MxLaw.ImssNomina2026.workerImssMonthlyFromGross g * (g - 945120) ≤
+              200000 * MxLaw.ImssNomina2026.workerImssMonthlyFromGross g := by
+            rw [Nat.mul_comm 200000]
+            exact Nat.mul_le_mul_left _ (by omega)
+          exact Nat.div_le_of_le_mul hmul
+        · simp only [hn1, h2, ↓reduceIte]; exact Nat.le_refl _
+      unfold MxLaw.ImssNomina2026.realNetPayWithArt96Shield realNetPayThreeCliffPatch
+      exact (fun {a b c d e : Nat} (h1 : c ≤ b) (h2 : e ≤ d) => (by omega : a - b - d ≤ a - c - e))
+        h_isr_le h_imss_le
+  · intro g hlo hhi
+    obtain ⟨hisr_sub, hisr_all, hisr_lo, hisr_hi⟩ := grossIsr_step100_corridor hlo hhi
+    have hisr1_lo : 66930 ≤ MxLaw.IsrTarifas.grossIsrCentavos (g + 100) := by
+      dsimp only [MxLaw.IsrTarifas.Centavos]
+      have hg1 := grossIsr_corridor (g := g + 100) (by omega) hhi
+      by_cases hb : g + 100 ≤ 1259802
+      · simp only [hb, ↓reduceIte] at hg1; rw [hg1]; omega
+      · simp only [hb, ↓reduceIte] at hg1; rw [hg1]; omega
+    have hisr1_hi : MxLaw.IsrTarifas.grossIsrCentavos (g + 100) ≤ 140000 := by
+      dsimp only [MxLaw.IsrTarifas.Centavos]
+      have hg1 := grossIsr_corridor (g := g + 100) (by omega) hhi
+      by_cases hb : g + 100 ≤ 1259802
+      · simp only [hb, ↓reduceIte] at hg1; rw [hg1]; omega
+      · simp only [hb, ↓reduceIte] at hg1; rw [hg1]; omega
+    obtain ⟨hsub_le, hsub_eq, hsub_step⟩ := subsidyRamp3k_bounds (g := g)
+    obtain ⟨hsub1_le, _, _⟩ := subsidyRamp3k_bounds (g := g + 100)
+    obtain ⟨hsh_le, hsh_zero, hsh_step⟩ := art96ShieldRamp2k_bounds (g := g)
+    obtain ⟨hsh1_le, _, _⟩ := art96ShieldRamp2k_bounds (g := g + 100)
+    obtain ⟨himss_lo, himss_hi, himss_cap⟩ := workerImssRamp2k_step100 hlo hhi
+    unfold realNetPayThreeCliffPatch netIsrThreeCliffPatch
+    dsimp only [MxLaw.IsrTarifas.Centavos] at *
+    by_cases hlow : g + 100 ≤ 1149266
+    · have h1 := hisr_sub hlow
+      obtain ⟨hs0, hs1⟩ := hsub_eq hlow
+      have h2 := himss_lo hlow
+      rw [hs0, hs1]
+      omega
+    · have hge : 1145120 ≤ g := by omega
+      obtain ⟨hsh0, hsh1⟩ := hsh_zero hge
+      have h2 := himss_hi hge
+      rw [hsh0, hsh1]
+      omega
+
 end MxLaw.ParchesVerificados
