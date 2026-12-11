@@ -17,12 +17,19 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 COLUMNS = [
-    "fault_id", "family", "kind", "basis", "law_id", "unit_id", "target_law_id",
-    "cited_key", "cited_fraccion", "title", "summary", "quote", "official_dates",
+    "fault_id", "family", "kind", "basis", "legal_status", "effective_date",
+    "jurisprudence_ref", "law_id", "unit_id", "target_law_id", "cited_key",
+    "cited_fraccion", "title", "summary", "quote", "official_dates",
     "verified_date", "source_file", "lean_theorem",
 ]
 FAMILIES = {"reference", "numbering", "logic", "outdated", "wording"}
 BASES = {"proved", "mechanical", "reading"}
+LEGAL_STATUSES = {
+    "open_defect",
+    "resolved_by_jurisprudence",
+    "contested_interpretation",
+    "pending_vacatio_legis",
+}
 OUTPUTS = ["all_faults.csv", "all_faults.jsonl", "all_faults.sqlite", "summary.json"]
 
 # audit finding group -> family (finding ids in AUDIT_FAMILY_OVERRIDE take precedence)
@@ -76,8 +83,11 @@ def row(**kw):
     assert not unknown, unknown
     r = {c: "" for c in COLUMNS}
     r.update({k: ("" if v is None else str(v)) for k, v in kw.items()})
+    if not r["legal_status"]:
+        r["legal_status"] = "open_defect"
     assert r["family"] in FAMILIES, r["family"]
     assert r["basis"] in BASES, r["basis"]
+    assert r["legal_status"] in LEGAL_STATUSES, r["legal_status"]
     assert r["fault_id"] and r["law_id"] and r["source_file"], r
     return r
 
@@ -96,7 +106,8 @@ def rows_confirmed_defects():
         for d in csv.DictReader(fh):
             out.append(row(
                 fault_id="reference:" + d["ref_key"] + ("#" + d["cited_fraccion"] if d["cited_fraccion"] else ""), family="reference", kind=d["fault_kind"],
-                basis="proved", law_id=d["law_id"], unit_id=d["unit_id"],
+                basis="proved", legal_status=d.get("legal_status") or "open_defect",
+                effective_date=d.get("effective_date") or "", law_id=d["law_id"], unit_id=d["unit_id"],
                 target_law_id=d["target_law_id"], cited_key=d["cited_key"],
                 cited_fraccion=d["cited_fraccion"], title=d["title"], summary=d["summary"],
                 quote=d["citing_quote"], official_dates=d["official_dates"],
@@ -223,7 +234,11 @@ def rows_audit(src, theorems):
         extra = f" [units: {'; '.join(units)}]" if len(units) > 1 else ""
         out.append(row(
             fault_id=f"{fam}:{law_id}:{f['id']}", family=fam, kind=f["group"],
-            basis="proved" if thm else "reading", law_id=law_id, unit_id=units[0],
+            basis="proved" if thm else "reading",
+            legal_status=f.get("legal_status") or "open_defect",
+            effective_date=f.get("effective_date") or "",
+            jurisprudence_ref=f.get("jurisprudence_ref") or "",
+            law_id=law_id, unit_id=units[0],
             title=f["title_es"], summary=f["summary_es"] + extra,
             quote=" | ".join(q["quote"] for q in f["quotes"]), verified_date=d["audit_date"],
             source_file=src, lean_theorem=thm))
@@ -294,6 +309,8 @@ def rows_vacatio_legis():
         out.append(row(
             fault_id=f"outdated:vacatio_legis:{e['law_id']}:{e['unit_id']}",
             family="outdated", kind=status, basis="reading",
+            legal_status="pending_vacatio_legis",
+            effective_date=e.get("effective_date") or "",
             law_id=e["law_id"], unit_id=e["unit_id"],
             title=title, summary=e["summary_es"], quote=e["quote"],
             official_dates=dates, verified_date=vdate, source_file=src))
@@ -331,6 +348,7 @@ def build_summary(rows):
         "total_rows": len(rows),
         "by_family": cnt(lambda r: r["family"]),
         "by_basis": cnt(lambda r: r["basis"]),
+        "by_legal_status": cnt(lambda r: r["legal_status"]),
         "by_kind": cnt(lambda r: r["kind"]),
         "by_family_basis": cnt(lambda r: r["family"] + "|" + r["basis"]),
     }
@@ -344,7 +362,7 @@ def write_sqlite(path, rows):
     con.execute("PRAGMA journal_mode=DELETE")
     cols = ", ".join(f"{c} TEXT NOT NULL" for c in COLUMNS)
     con.execute(f"CREATE TABLE faults ({cols}, PRIMARY KEY (fault_id)) WITHOUT ROWID")
-    for c in ("family", "basis", "law_id"):
+    for c in ("family", "basis", "legal_status", "law_id"):
         con.execute(f"CREATE INDEX idx_faults_{c} ON faults ({c})")
     con.execute("CREATE VIEW summary_by_family_basis AS SELECT family, basis, COUNT(*) AS n "
                 "FROM faults GROUP BY family, basis ORDER BY family, basis")
@@ -411,6 +429,15 @@ def self_test():
         vac_exp = vac["active_vacatio_legis_count"] + vac["conditional_or_phased_count"]
         vac_got = sum(1 for r in rows1 if r["source_file"] == "reviews/vacatio_legis_audit.json")
         assert vac_got == vac_exp, (vac_got, vac_exp)
+        ls = summary["by_legal_status"]
+        assert set(ls) == LEGAL_STATUSES, ls
+        assert sum(ls.values()) == summary["total_rows"], ls
+        resolved_ids = {r["fault_id"] for r in rows1 if r["legal_status"] == "resolved_by_jurisprudence"}
+        assert {"logic:cnpp:cnpp_art82_vs_87_notif_electronica", "logic:lamp:lamp_art126_vs_127_extradicion"} <= resolved_ids, resolved_ids
+        assert all(r["jurisprudence_ref"] for r in rows1 if r["legal_status"] == "resolved_by_jurisprudence")
+        assert any(r["fault_id"] == "numbering:lamp:lamp_art158_wrong_title" and r["legal_status"] == "contested_interpretation" for r in rows1)
+        conf_vac = [r for r in rows1 if r["source_file"] == "faults/confirmed_defects.csv" and r["legal_status"] == "pending_vacatio_legis"]
+        assert len(conf_vac) == 13 and all(r["effective_date"] == "2027-01-01" for r in conf_vac), len(conf_vac)
         banned = [
             "/ho" + "me/", "100" + "vh", "cla" + "ude", "gem" + "ini",
             "g" + "pt", "son" + "net", "op" + "us", "co" + "dex",

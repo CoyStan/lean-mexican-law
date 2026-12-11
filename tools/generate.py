@@ -333,7 +333,7 @@ for kind, rows in fault_rows.items():
 
 confirmed = [e for e in verified_entries if e["status"] == "confirmed_defect"]
 confirmed_path = root / "faults" / "confirmed_defects.csv"
-conf_cols = ["ref_key", "fault_kind", "family", "law_id", "unit_id", "target_law_id", "cited_key", "cited_fraccion", "title", "summary", "citing_quote", "target_finding", "official_dates", "verified_date", "verified_by"]
+conf_cols = ["ref_key", "fault_kind", "family", "law_id", "unit_id", "target_law_id", "cited_key", "cited_fraccion", "title", "summary", "citing_quote", "target_finding", "official_dates", "verified_date", "verified_by", "legal_status", "effective_date"]
 with confirmed_path.open("w", encoding="utf8", newline="") as handle:
     writer = csv.writer(handle, lineterminator="\n")
     writer.writerow(conf_cols)
@@ -341,7 +341,7 @@ with confirmed_path.open("w", encoding="utf8", newline="") as handle:
         writer.writerow([
             e["ref_key"], e["fault_kind"], e["family"], e["law_id"], e["unit_id"], e["target_law_id"], e["cited_key"],
             e.get("cited_fraccion", ""), e["title"], e["summary"], e["citing_quote"], e["target_finding"], " | ".join(e["official_dates"]),
-            e["verified_date"], e["verified_by"],
+            e["verified_date"], e["verified_by"], e.get("legal_status", "open_defect"), e.get("effective_date", ""),
         ])
 
 totals["references_prepass"] = sum(len([r for r in v if r["source"] == "prepass"]) for v in refs_by_target.values())

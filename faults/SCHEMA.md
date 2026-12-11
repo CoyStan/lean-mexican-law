@@ -12,8 +12,8 @@ and zero banned tokens.
 | --- | --- |
 | `all_faults.csv` | one row per fault, columns below, UTF-8, `\n` line endings |
 | `all_faults.jsonl` | same rows, one JSON object per line, key order = column order |
-| `all_faults.sqlite` | table `faults` (PK `fault_id`, indexes on `family`, `basis`, `law_id`), view `summary_by_family_basis`; byte-identical across runs |
-| `summary.json` | `total_rows`, `by_family`, `by_basis`, `by_kind`, `by_family_basis` (`"family|basis"` keys) |
+| `all_faults.sqlite` | table `faults` (PK `fault_id`, indexes on `family`, `basis`, `legal_status`, `law_id`), view `summary_by_family_basis`; byte-identical across runs |
+| `summary.json` | `total_rows`, `by_family`, `by_basis`, `by_legal_status`, `by_kind`, `by_family_basis` (`"family|basis"` keys) |
 
 Rows are sorted by `(family, basis, law_id, unit_id, fault_id)`. No timestamps are written.
 Every row comes from a real file in this repo; a missing/malformed input aborts the run.
@@ -26,6 +26,9 @@ Every row comes from a real file in this repo; a missing/malformed input aborts 
 | `family` | `reference` · `numbering` · `logic` · `outdated` · `wording` |
 | `kind` | source-specific subtype (e.g. `repealed_targets`, `duplicate_article_number`, `abolished_organ_reference`) |
 | `basis` | epistemic status: `proved` · `mechanical` · `reading` |
+| `legal_status` | operative legal status: `open_defect` · `resolved_by_jurisprudence` · `contested_interpretation` · `pending_vacatio_legis` |
+| `effective_date` | ISO date (`YYYY-MM-DD`) when a future repeal or reform enters into force (`vacatio legis`); empty if already in force |
+| `jurisprudence_ref` | binding SCJN thesis and digital registry number when jurisprudence resolves or construes a textual clash |
 | `law_id` | law containing the fault (citing law for references) |
 | `unit_id` | unit (`article:N`) inside `law_id`; empty for law-level rows. Multi-article audit findings use the first article; the rest are listed in `summary` as `[units: …]` |
 | `target_law_id` | cited law (reference faults) |
