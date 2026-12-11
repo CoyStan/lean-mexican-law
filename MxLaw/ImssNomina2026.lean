@@ -336,4 +336,86 @@ theorem two_cliffs_in_2026_payroll :
   have h := (cap_25_uma_marginal_zero g g hg hg).1
   simpa [maxWorkerImss30_eq] using h
 
+/-! ## LISR Art. 96 para. 1 Minimum-Wage Withholding Shield (Combined SMG Double Cliff)
+
+LISR Art. 96, párrafo primero prohibits ISR withholding for workers who receive solely one
+general minimum wage in the month (`g ≤ smgMonthly30`). Because 2026 30-day SMG (`$9,451.20`)
+exceeds the zero-tax ceiling of the flat Subsidio (`$8,222.83`), `netIsrWithSubsidy 945120 =
+$133.65` is zeroed out at exact SMG and turns on abruptly at `$9,451.21` simultaneously with
+LSS Art. 36 (`$235.53`). -/
+
+/-- Monthly ISR withheld incorporating LISR Art. 96, párrafo primero (`0` at or below 1 SMG). -/
+def netIsrWithArt96Shield (g : Centavos) : Centavos :=
+  if g ≤ smgMonthly30 then 0 else netIsrWithSubsidy g
+
+/-- Real monthly net pay incorporating both LSS Art. 36 and LISR Art. 96, párrafo primero. -/
+def realNetPayWithArt96Shield (g : Centavos) : Centavos :=
+  g - netIsrWithArt96Shield g - workerImssMonthlyFromGross g
+
+private theorem dead_zone_1_combined_arith (g s tax imssBase : Nat)
+    (hlo : 945121 ≤ g) (hhi : g < 987732)
+    (hs2 : g * 10493 < 10000 * s + 10000)
+    (ht2 : 10000 * 42095 + (g - 716852) * 1088 < 10000 * tax + 10000)
+    (hb2 : s * 2375 < 100000 * imssBase + 100000) :
+    g - (tax - 53565) - (imssBase + (s - 1055790) * 400 / 100000) < 945120 := by
+  have htax_ge : 53565 ≤ tax := by
+    have : 716852 ≤ g := by omega
+    omega
+  have h1 : 1088 * g ≤ 10000 * tax + 358994976 := by omega
+  have h2 : 10493 * g < 10000 * s + 10000 := by omega
+  have h3 : 2375 * s < 100000 * imssBase + 100000 := by omega
+  have h_imss : 2492 * g < 100000 * imssBase + 100000 + 237500 := by
+    have ha : 19 * (10493 * g) < 19 * (10000 * s + 10000) := Nat.mul_lt_mul_of_pos_left h2 (by decide)
+    have hb : 19 * s < 800 * imssBase + 800 := by omega
+    have hc : 10000 * (19 * s) < 10000 * (800 * imssBase + 800) := Nat.mul_lt_mul_of_pos_left hb (by decide)
+    have hd : 199367 * g < 8000000 * imssBase + 8190000 := by
+      have : 19 * (10493 * g) = 199367 * g := by omega
+      have : 19 * (10000 * s + 10000) = 10000 * (19 * s) + 190000 := by omega
+      omega
+    omega
+  have hsum : g + 53565 < 945120 + tax + imssBase := by omega
+  omega
+
+/-- Combined SMG Cliff (LSS Art. 36 + LISR Art. 96 para. 1): earning `$0.01` above 2026 SMG
+    (`$9,451.20 → $9,451.21`) turns on both `$235.53` worker IMSS and `$133.65` net ISR,
+    dropping real net pay by `-$369.17` (`$9,451.20 → $9,082.03`). -/
+theorem combined_smg_art36_art96_cliff_2026 :
+    netIsrWithArt96Shield 945120 = 0 ∧
+    workerImssMonthlyFromGross 945120 = 0 ∧
+    realNetPayWithArt96Shield 945120 = 945120 ∧
+    netIsrWithArt96Shield 945121 = 13365 ∧
+    workerImssMonthlyFromGross 945121 = 23553 ∧
+    realNetPayWithArt96Shield 945121 = 908203 ∧
+    realNetPayWithArt96Shield 945120 - realNetPayWithArt96Shield 945121 = 36917 := by decide
+
+/-- Universal Combined SMG Dead Zone (LSS Art. 36 + LISR Art. 96 para. 1): every monthly gross
+    salary in `$9,451.21–$9,877.36` (a `$426.16` dead zone, 56.7% wider than LSS Art. 36 alone)
+    leaves strictly less real net pay than minimum wage `$9,451.20`, breaking even at `$9,877.37`. -/
+theorem combined_smg_art36_art96_dead_zone_2026 :
+    (∀ g : Nat, 945121 ≤ g → g ≤ 987736 →
+      realNetPayWithArt96Shield g < realNetPayWithArt96Shield 945120) ∧
+    realNetPayWithArt96Shield 987737 = 945120 ∧
+    realNetPayWithArt96Shield 987737 ≥ realNetPayWithArt96Shield 945120 ∧
+    987736 - 945120 = 42616 := by
+  refine ⟨?_, by decide, by decide, by decide⟩
+  intro g hlo hhi
+  have htarget : realNetPayWithArt96Shield 945120 = 945120 := by decide
+  rw [htarget]
+  by_cases hlast : g ≥ 987732
+  · have hcases : g = 987732 ∨ g = 987733 ∨ g = 987734 ∨ g = 987735 ∨ g = 987736 := by omega
+    rcases hcases with rfl | rfl | rfl | rfl | rfl <;> decide
+  · unfold realNetPayWithArt96Shield netIsrWithArt96Shield
+    have hnot : ¬ g ≤ smgMonthly30 := by
+      unfold smgMonthly30 monthDays smgDaily2026 MxLaw.Params.smgGeneral2026
+      omega
+    simp only [hnot, ↓reduceIte]
+    rw [netIsr_b2_sub (by omega) (by omega), workerImss_mid hlo (by omega)]
+    exact dead_zone_1_combined_arith g (g * 10493 / 10000)
+      ((10000 * 42095 + (g - 716852) * 1088) / 10000)
+      ((g * 10493 / 10000) * 2375 / 100000)
+      hlo (by omega)
+      (div_mul_bounds (g * 10493) 10000 (by decide)).2
+      (div_mul_bounds (10000 * 42095 + (g - 716852) * 1088) 10000 (by decide)).2
+      (div_mul_bounds ((g * 10493 / 10000) * 2375) 100000 (by decide)).2
+
 end MxLaw.ImssNomina2026
