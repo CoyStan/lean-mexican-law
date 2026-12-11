@@ -35,11 +35,11 @@
     "defect_cards_repealed": 68,
     "defect_cards_missing": 33,
     "instruments_with_defects": 101,
-    "lean_modules_total": 845,
-    "hand_modules": 21,
+    "lean_modules_total": 846,
+    "hand_modules": 22,
     "formal_modules": 19,
     "mutation_tests": 8,
-    "audited_theorems": 111,
+    "audited_theorems": 112,
     "proposals_total": 25,
     "proposals_hygiene": 15,
     "proposals_alternatives": 10,
@@ -14591,6 +14591,13 @@
       "line": 391
     },
     {
+      "full_name": "MxLaw.Params.params_2026_ordering",
+      "module": "Params",
+      "theorem": "params_2026_ordering",
+      "file": "MxLaw/Params.lean",
+      "line": 36
+    },
+    {
       "full_name": "MxLaw.Mutation.baseline_is_clean",
       "module": "Mutation",
       "theorem": "baseline_is_clean",
@@ -14714,28 +14721,28 @@
       "module": "ImssNomina2026",
       "theorem": "lss_art36_smg_cliff_2026",
       "file": "MxLaw/ImssNomina2026.lean",
-      "line": 133
+      "line": 134
     },
     {
       "full_name": "MxLaw.ImssNomina2026.lss_art36_dead_zone_2026",
       "module": "ImssNomina2026",
       "theorem": "lss_art36_dead_zone_2026",
       "file": "MxLaw/ImssNomina2026.lean",
-      "line": 237
+      "line": 238
     },
     {
       "full_name": "MxLaw.ImssNomina2026.combined_subsidio_cliff_2026",
       "module": "ImssNomina2026",
       "theorem": "combined_subsidio_cliff_2026",
       "file": "MxLaw/ImssNomina2026.lean",
-      "line": 261
+      "line": 262
     },
     {
       "full_name": "MxLaw.ImssNomina2026.combined_subsidio_dead_zone_2026",
       "module": "ImssNomina2026",
       "theorem": "combined_subsidio_dead_zone_2026",
       "file": "MxLaw/ImssNomina2026.lean",
-      "line": 302
+      "line": 303
     },
     {
       "full_name": "MxLaw.Resico.resico_annual_four_cliffs",
@@ -14763,42 +14770,42 @@
       "module": "AguinaldoPtu2026",
       "theorem": "uma_drift_aguinaldo_2026",
       "file": "MxLaw/AguinaldoPtu2026.lean",
-      "line": 105
+      "line": 107
     },
     {
       "full_name": "MxLaw.AguinaldoPtu2026.aguinaldo_taxable_for_all_above_smg",
       "module": "AguinaldoPtu2026",
       "theorem": "aguinaldo_taxable_for_all_above_smg",
       "file": "MxLaw/AguinaldoPtu2026.lean",
-      "line": 126
+      "line": 128
     },
     {
       "full_name": "MxLaw.AguinaldoPtu2026.ptu_new_hire_vs_senior_divergence",
       "module": "AguinaldoPtu2026",
       "theorem": "ptu_new_hire_vs_senior_divergence",
       "file": "MxLaw/AguinaldoPtu2026.lean",
-      "line": 244
+      "line": 246
     },
     {
       "full_name": "MxLaw.LiquidacionLft.voluntary_resignation_15yr_cliff_general",
       "module": "LiquidacionLft",
       "theorem": "voluntary_resignation_15yr_cliff_general",
       "file": "MxLaw/LiquidacionLft.lean",
-      "line": 103
+      "line": 105
     },
     {
       "full_name": "MxLaw.LiquidacionLft.prima_antiguedad_general_exempt_vs_zlfn_taxable",
       "module": "LiquidacionLft",
       "theorem": "prima_antiguedad_general_exempt_vs_zlfn_taxable",
       "file": "MxLaw/LiquidacionLft.lean",
-      "line": 158
+      "line": 160
     },
     {
       "full_name": "MxLaw.LiquidacionLft.art48_backpay_cap_vs_uncapped",
       "module": "LiquidacionLft",
       "theorem": "art48_backpay_cap_vs_uncapped",
       "file": "MxLaw/LiquidacionLft.lean",
-      "line": 190
+      "line": 192
     },
     {
       "full_name": "MxLaw.Art54Pluris.supermajority_exact_threshold",
@@ -14840,28 +14847,28 @@
       "module": "PensionesLss2030",
       "theorem": "lss168_dead_bands_general_2026",
       "file": "MxLaw/PensionesLss2030.lean",
-      "line": 89
+      "line": 91
     },
     {
       "full_name": "MxLaw.PensionesLss2030.lss168_dead_bands_zlfn_2026",
       "module": "PensionesLss2030",
       "theorem": "lss168_dead_bands_zlfn_2026",
       "file": "MxLaw/PensionesLss2030.lean",
-      "line": 115
+      "line": 117
     },
     {
       "full_name": "MxLaw.PensionesLss2030.lss168_smg_employer_cliff_2026_and_2030",
       "module": "PensionesLss2030",
       "theorem": "lss168_smg_employer_cliff_2026_and_2030",
       "file": "MxLaw/PensionesLss2030.lean",
-      "line": 135
+      "line": 137
     },
     {
       "full_name": "MxLaw.PensionesLss2030.lisr151_deduction_cap_crossover_and_erosion",
       "module": "PensionesLss2030",
       "theorem": "lisr151_deduction_cap_crossover_and_erosion",
       "file": "MxLaw/PensionesLss2030.lean",
-      "line": 182
+      "line": 184
     },
     {
       "full_name": "MxLaw.ErrorDeSaltoScjn.no_jump_error_iff_not_has_jump",
@@ -14889,14 +14896,14 @@
       "module": "JurisprudenciaLaboral",
       "theorem": "art48_compound_overtakes_uncapped_at_month_118",
       "file": "MxLaw/JurisprudenciaLaboral.lean",
-      "line": 168
+      "line": 170
     },
     {
       "full_name": "MxLaw.JurisprudenciaLaboral.issste_2026_cap_divergence",
       "module": "JurisprudenciaLaboral",
       "theorem": "issste_2026_cap_divergence",
       "file": "MxLaw/JurisprudenciaLaboral.lean",
-      "line": 204
+      "line": 206
     },
     {
       "full_name": "MxLaw.BillLinter.lintBill_empty_is_clean",
@@ -15001,189 +15008,189 @@
       "module": "ParchesVerificados",
       "theorem": "parches_inventory",
       "file": "MxLaw/ParchesVerificados.lean",
-      "line": 81
+      "line": 82
     },
     {
       "full_name": "MxLaw.ParchesVerificados.subsidio_phaseout_eliminates_cliff",
       "module": "ParchesVerificados",
       "theorem": "subsidio_phaseout_eliminates_cliff",
       "file": "MxLaw/ParchesVerificados.lean",
-      "line": 416
+      "line": 417
     },
     {
       "full_name": "MxLaw.ParchesVerificados.lss_art36_phaseout_eliminates_cliff",
       "module": "ParchesVerificados",
       "theorem": "lss_art36_phaseout_eliminates_cliff",
       "file": "MxLaw/ParchesVerificados.lean",
-      "line": 1112
+      "line": 1113
     },
     {
       "full_name": "MxLaw.ParchesVerificados.resico_marginal_eliminates_all_cliffs",
       "module": "ParchesVerificados",
       "theorem": "resico_marginal_eliminates_all_cliffs",
       "file": "MxLaw/ParchesVerificados.lean",
-      "line": 559
+      "line": 560
     },
     {
       "full_name": "MxLaw.ParchesVerificados.cpeum_art100_tdj_recusal_fix_iff",
       "module": "ParchesVerificados",
       "theorem": "cpeum_art100_tdj_recusal_fix_iff",
       "file": "MxLaw/ParchesVerificados.lean",
-      "line": 716
+      "line": 717
     },
     {
       "full_name": "MxLaw.SalarioMinimoCascada.overtime_above_smg_always_taxable",
       "module": "SalarioMinimoCascada",
       "theorem": "overtime_above_smg_always_taxable",
       "file": "MxLaw/SalarioMinimoCascada.lean",
-      "line": 109
+      "line": 111
     },
     {
       "full_name": "MxLaw.SalarioMinimoCascada.overtime_cliff_general_9h_and_12h",
       "module": "SalarioMinimoCascada",
       "theorem": "overtime_cliff_general_9h_and_12h",
       "file": "MxLaw/SalarioMinimoCascada.lean",
-      "line": 121
+      "line": 123
     },
     {
       "full_name": "MxLaw.SalarioMinimoCascada.overtime_cliff_zlfn_hits_5uma_cap_in_2030",
       "module": "SalarioMinimoCascada",
       "theorem": "overtime_cliff_zlfn_hits_5uma_cap_in_2030",
       "file": "MxLaw/SalarioMinimoCascada.lean",
-      "line": 139
+      "line": 141
     },
     {
       "full_name": "MxLaw.SalarioMinimoCascada.fonacot_cap_doubles_above_smg",
       "module": "SalarioMinimoCascada",
       "theorem": "fonacot_cap_doubles_above_smg",
       "file": "MxLaw/SalarioMinimoCascada.lean",
-      "line": 174
+      "line": 176
     },
     {
       "full_name": "MxLaw.SalarioMinimoCascada.prevision_social_floor_prevents_cliff",
       "module": "SalarioMinimoCascada",
       "theorem": "prevision_social_floor_prevents_cliff",
       "file": "MxLaw/SalarioMinimoCascada.lean",
-      "line": 224
+      "line": 226
     },
     {
       "full_name": "MxLaw.SalarioMinimoCascada.prevision_social_uma_erosion_2026",
       "module": "SalarioMinimoCascada",
       "theorem": "prevision_social_uma_erosion_2026",
       "file": "MxLaw/SalarioMinimoCascada.lean",
-      "line": 237
+      "line": 239
     },
     {
       "full_name": "MxLaw.SalarioMinimoCascada.workplace_death_indemnity_2026_general_vs_zlfn",
       "module": "SalarioMinimoCascada",
       "theorem": "workplace_death_indemnity_2026_general_vs_zlfn",
       "file": "MxLaw/SalarioMinimoCascada.lean",
-      "line": 267
+      "line": 269
     },
     {
       "full_name": "MxLaw.SalarioMinimoCascada.smg_plus_one_cent_quadruple_shock_2026",
       "module": "SalarioMinimoCascada",
       "theorem": "smg_plus_one_cent_quadruple_shock_2026",
       "file": "MxLaw/SalarioMinimoCascada.lean",
-      "line": 346
+      "line": 348
     },
     {
       "full_name": "MxLaw.RetiroAfore2026.transitorio_cuarto_ramp_2021_2031",
       "module": "RetiroAfore2026",
       "theorem": "transitorio_cuarto_ramp_2021_2031",
       "file": "MxLaw/RetiroAfore2026.lean",
-      "line": 104
+      "line": 106
     },
     {
       "full_name": "MxLaw.RetiroAfore2026.one_week_cliff",
       "module": "RetiroAfore2026",
       "theorem": "one_week_cliff",
       "file": "MxLaw/RetiroAfore2026.lean",
-      "line": 122
+      "line": 124
     },
     {
       "full_name": "MxLaw.RetiroAfore2026.january_first_trap",
       "module": "RetiroAfore2026",
       "theorem": "january_first_trap",
       "file": "MxLaw/RetiroAfore2026.lean",
-      "line": 140
+      "line": 142
     },
     {
       "full_name": "MxLaw.RetiroAfore2026.art170_matrix_closed_form",
       "module": "RetiroAfore2026",
       "theorem": "art170_matrix_closed_form",
       "file": "MxLaw/RetiroAfore2026.lean",
-      "line": 248
+      "line": 250
     },
     {
       "full_name": "MxLaw.RetiroAfore2026.cliff_2026_874_vs_875",
       "module": "RetiroAfore2026",
       "theorem": "cliff_2026_874_vs_875",
       "file": "MxLaw/RetiroAfore2026.lean",
-      "line": 266
+      "line": 268
     },
     {
       "full_name": "MxLaw.RetiroAfore2026.waiting_penalty_during_ramp",
       "module": "RetiroAfore2026",
       "theorem": "waiting_penalty_during_ramp",
       "file": "MxLaw/RetiroAfore2026.lean",
-      "line": 330
+      "line": 332
     },
     {
       "full_name": "MxLaw.RetiroAfore2026.five_year_wait_2026_vs_2031",
       "module": "RetiroAfore2026",
       "theorem": "five_year_wait_2026_vs_2031",
       "file": "MxLaw/RetiroAfore2026.lean",
-      "line": 364
+      "line": 366
     },
     {
       "full_name": "MxLaw.RetiroAfore2026.wage_row_cliffs",
       "module": "RetiroAfore2026",
       "theorem": "wage_row_cliffs",
       "file": "MxLaw/RetiroAfore2026.lean",
-      "line": 408
+      "line": 410
     },
     {
       "full_name": "MxLaw.RetiroAfore2026.art170_first_row_empty_2026",
       "module": "RetiroAfore2026",
       "theorem": "art170_first_row_empty_2026",
       "file": "MxLaw/RetiroAfore2026.lean",
-      "line": 424
+      "line": 426
     },
     {
       "full_name": "MxLaw.RetiroAfore2026.art170_uncovered_band_2026",
       "module": "RetiroAfore2026",
       "theorem": "art170_uncovered_band_2026",
       "file": "MxLaw/RetiroAfore2026.lean",
-      "line": 446
+      "line": 448
     },
     {
       "full_name": "MxLaw.RetiroAfore2026.art158_early_retirement_band",
       "module": "RetiroAfore2026",
       "theorem": "art158_early_retirement_band",
       "file": "MxLaw/RetiroAfore2026.lean",
-      "line": 502
+      "line": 504
     },
     {
       "full_name": "MxLaw.RetiroAfore2026.ley73_ley97_week_gap_at_65",
       "module": "RetiroAfore2026",
       "theorem": "ley73_ley97_week_gap_at_65",
       "file": "MxLaw/RetiroAfore2026.lean",
-      "line": 558
+      "line": 560
     },
     {
       "full_name": "MxLaw.RetiroAfore2026.bienestar_complement_flattens_matrix",
       "module": "RetiroAfore2026",
       "theorem": "bienestar_complement_flattens_matrix",
       "file": "MxLaw/RetiroAfore2026.lean",
-      "line": 591
+      "line": 593
     },
     {
       "full_name": "MxLaw.RetiroAfore2026.cuota_social_dead_rows_2026",
       "module": "RetiroAfore2026",
       "theorem": "cuota_social_dead_rows_2026",
       "file": "MxLaw/RetiroAfore2026.lean",
-      "line": 662
+      "line": 664
     },
     {
       "full_name": "MxLaw.CondominioMexico.coverage_complete",

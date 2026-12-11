@@ -1,4 +1,5 @@
 import MxLaw.Basic
+import MxLaw.Params
 import MxLaw.Jornada2027
 import MxLaw.IsrTarifas
 import MxLaw.ImssNomina2026

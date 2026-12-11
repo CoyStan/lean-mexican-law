@@ -1,4 +1,5 @@
 import MxLaw.Basic
+import MxLaw.Params
 import MxLaw.Jornada2027
 import MxLaw.IsrTarifas
 import MxLaw.ImssNomina2026
@@ -35,6 +36,7 @@ three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) appears.
 #print axioms MxLaw.duplicates_complete
 #print axioms MxLaw.keys_unique_of_scanDups_nil
 #print axioms MxLaw.isDuplicate_sound
+#print axioms MxLaw.Params.params_2026_ordering
 
 -- 2. Negative / mutation test suite
 #print axioms MxLaw.Mutation.baseline_is_clean

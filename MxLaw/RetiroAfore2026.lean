@@ -1,3 +1,5 @@
+import MxLaw.Params
+
 /-!
 # MxLaw.RetiroAfore2026
 
@@ -59,7 +61,7 @@ namespace MxLaw.RetiroAfore2026
 the monthly pesos printed in the 2020 tables. -/
 
 /-- 2026 daily UMA, in centavos: $117.31. -/
-def umaDaily2026 : Nat := 11731
+def umaDaily2026 : Nat := MxLaw.Params.umaDaily2026
 
 inductive Zone where
   | general
@@ -68,8 +70,8 @@ inductive Zone where
 
 /-- 2026 daily minimum wage, in centavos: $315.04 General, $440.87 ZLFN. -/
 def smg : Zone → Nat
-  | .general => 31504
-  | .zlfn => 44087
+  | .general => MxLaw.Params.smgGeneral2026
+  | .zlfn => MxLaw.Params.smgZlfn2026
 
 /-! ## 1. Transitorio Cuarto (DOF 2020-12-16): minimum-weeks ramp 2021–2031 -/
 

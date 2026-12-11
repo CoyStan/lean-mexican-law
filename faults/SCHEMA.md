@@ -43,7 +43,7 @@ Every row comes from a real file in this repo; a missing/malformed input aborts 
 - `reference` — a citation points at a repealed, missing or nonexistent unit.
 - `numbering` — duplicated, misnumbered or shifted article/paragraph/fracción labels.
 - `logic` — contradictions, disjoint windows, inverted polarity, vacuous clauses.
-- `outdated` — text still refers to abrogated laws or abolished organs, or consolidation timing issues.
+- `outdated` — text still refers to abrogated laws or abolished organs, unrepealed SCJN-invalidated provisions, active/phased vacatio legis notices, or consolidation timing issues.
 - `wording` — formatting / typographic defects.
 
 ## Basis
@@ -56,8 +56,12 @@ Every row comes from a real file in this repo; a missing/malformed input aborts 
 - `mechanical` — deterministic corpus-wide scans: `reviews/zombie_laws_audit.json` (one row per
   abrogated law + one per orphan reglamento), `reviews/zombie_organs_audit.json` (`live_zombie_reference`
   rows only).
-- `reading` — audited by double reading without an individual Lean theorem: remaining CPEUM/LAMP/CNPP
-  findings and the documented level-0 divergences of `reviews/level0_dof_audit.json`.
+- `reading` — audited by structured reading without an individual Lean theorem: net-new confirmed
+  defects of `reviews/relative_range_verifications.json`, confirmed unrepealed SCJN-invalidated articles
+  of `reviews/scjn_invalidations_audit.json` (`scjn_invalidated_actively_cited` and
+  `scjn_invalidated_unrepealed_federal`), active/phased entries of `reviews/vacatio_legis_audit.json`
+  (`active_vacatio_legis` and `conditional_or_phased`), remaining CPEUM/LAMP/CNPP findings, and the
+  documented level-0 divergences of `reviews/level0_dof_audit.json`.
 
 ## Mapping rules and exclusions
 

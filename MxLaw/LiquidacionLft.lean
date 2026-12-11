@@ -1,3 +1,5 @@
+import MxLaw.Params
+
 /-!
 # MxLaw.LiquidacionLft: Formal Analysis of Mexican Employment Termination Rules (LFT & LISR)
 
@@ -34,13 +36,13 @@ namespace MxLaw.LiquidacionLft
 abbrev Centavos := Nat
 
 /-- 2026 daily UMA (`$117.31 MXN`, eff. 2026-02-01). -/
-def uma2026 : Centavos := 11731
+def uma2026 : Centavos := MxLaw.Params.umaDaily2026
 
 /-- 2026 daily General Minimum Wage (`$315.04 MXN`, eff. 2026-01-01). -/
-def smgGeneral2026 : Centavos := 31504
+def smgGeneral2026 : Centavos := MxLaw.Params.smgGeneral2026
 
 /-- 2026 daily Border Zone Minimum Wage (`$440.87 MXN`, eff. 2026-01-01). -/
-def smgZlfn2026 : Centavos := 44087
+def smgZlfn2026 : Centavos := MxLaw.Params.smgZlfn2026
 
 /-- Minimum wage geographic zone. -/
 inductive WageZone where

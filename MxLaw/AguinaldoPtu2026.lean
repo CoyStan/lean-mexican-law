@@ -1,3 +1,5 @@
+import MxLaw.Params
+
 /-!
 # MxLaw.AguinaldoPtu2026
 
@@ -41,13 +43,13 @@ namespace MxLaw.AguinaldoPtu2026
 abbrev Centavos := Nat
 
 /-- INEGI 2026 daily UMA (`$117.31`). -/
-def uma2026 : Centavos := 11731
+def uma2026 : Centavos := MxLaw.Params.umaDaily2026
 
 /-- CONASAMI 2026 daily General Minimum Wage (`$315.04`). -/
-def smgGeneral2026 : Centavos := 31504
+def smgGeneral2026 : Centavos := MxLaw.Params.smgGeneral2026
 
 /-- CONASAMI 2026 daily ZLFN Minimum Wage (`$440.87`). -/
-def smgZlfn2026 : Centavos := 44087
+def smgZlfn2026 : Centavos := MxLaw.Params.smgZlfn2026
 
 /-- LISR Art. 93 fr. XIV aguinaldo exemption under UMA substitution (`30 × $117.31 = $3,519.30`). -/
 def aguinaldoExemptUma : Centavos := 30 * uma2026
@@ -129,11 +131,11 @@ theorem aguinaldo_taxable_for_all_above_smg :
   constructor
   · intro w hw
     dsimp [Centavos] at *
-    unfold taxablePart minAguinaldo aguinaldoExemptUma uma2026
+    unfold taxablePart minAguinaldo aguinaldoExemptUma uma2026 MxLaw.Params.umaDaily2026
     omega
   · intro w hw
     dsimp [Centavos] at *
-    unfold taxablePart minAguinaldo aguinaldoExemptUma uma2026 smgGeneral2026 at *
+    unfold taxablePart minAguinaldo aguinaldoExemptUma uma2026 smgGeneral2026 MxLaw.Params.umaDaily2026 MxLaw.Params.smgGeneral2026 at *
     omega
 
 /--
@@ -206,13 +208,13 @@ theorem prima_vacacional_uma_threshold :
   refine ⟨by decide, ?_, ?_⟩
   · intro w hw
     dsimp [Centavos] at *
-    unfold taxablePart minPrimaVacacional ptuPrimaExemptUma uma2026
+    unfold taxablePart minPrimaVacacional ptuPrimaExemptUma uma2026 MxLaw.Params.umaDaily2026
     have hv : vacationDays 1 = 12 := by decide
     rw [hv]
     omega
   · intro w hw
     dsimp [Centavos] at *
-    unfold taxablePart minPrimaVacacional ptuPrimaExemptUma uma2026
+    unfold taxablePart minPrimaVacacional ptuPrimaExemptUma uma2026 MxLaw.Params.umaDaily2026
     have hv : vacationDays 5 = 20 := by decide
     rw [hv]
     omega

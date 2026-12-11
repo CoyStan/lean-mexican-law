@@ -292,7 +292,8 @@ for law, name in zip(laws, names):
     totals["missing_fracciones"] += len(missing_fracs)
     totals["duplicate_keys"] += len(duplicates)
 
-handwritten_modules = ["MxLaw.Basic", "MxLaw.Jornada2027", "MxLaw.IsrTarifas", "MxLaw.ImssNomina2026", "MxLaw.Resico", "MxLaw.AguinaldoPtu2026", "MxLaw.LiquidacionLft", "MxLaw.Art54Pluris", "MxLaw.CffArt81_82", "MxLaw.ErrorDeSaltoScjn", "MxLaw.JurisprudenciaLaboral", "MxLaw.BillLinter", "MxLaw.CpeumAuditoria", "MxLaw.PensionesLss2030", "MxLaw.AmparoAuditoria", "MxLaw.CnppAuditoria", "MxLaw.ParchesVerificados", "MxLaw.Mutation", "MxLaw.SalarioMinimoCascada", "MxLaw.RetiroAfore2026", "MxLaw.CondominioMexico"]
+modules_registry = json.loads((root / "tools" / "modules.json").read_text("utf8"))
+handwritten_modules = [m["lean_module"] for m in modules_registry["modules"]]
 root_imports = [f"import {m}" for m in handwritten_modules] + [f"import MxLaw.Gen.{n}" for n in names]
 (root / "MxLaw.lean").write_text("\n".join(root_imports) + "\n", "utf8")
 

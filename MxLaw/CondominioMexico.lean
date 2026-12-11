@@ -861,7 +861,7 @@ theorem late_fee_fine_extremes :
 /-- Fines stated in minimum wages are literally more than 2.68 times the same number of UMAs. -/
 theorem smg_fine_exceeds_uma (n : Nat) (hn : 0 < n) :
     268 * multaCentavos .uma n < 100 * multaCentavos .salarioMinimo n := by
-  simp only [multaCentavos, Unidad.centavos, uma2026, smgGeneral2026]
+  simp only [multaCentavos, Unidad.centavos, uma2026, smgGeneral2026, MxLaw.Params.umaDaily2026, MxLaw.Params.smgGeneral2026]
   omega
 
 /-- San Luis Potosí art. 137 sets fines in UMA while art. 139 says fines "se calcularán tomando como

@@ -251,6 +251,57 @@ def rows_relative_range():
     return out
 
 
+def rows_scjn_invalidations():
+    src = "reviews/scjn_invalidations_audit.json"
+    d = load_json(src)
+    vdate = d["verified_date"]
+    out = []
+    specs = (
+        ("actively_cited_entries", "scjn_invalidated_actively_cited", "actively_cited_confirmed_invalidated_unrepealed"),
+        ("other_federal_entries", "scjn_invalidated_unrepealed_federal", "other_federal_confirmed_invalidated_unrepealed"),
+    )
+    for field, kind, total_key in specs:
+        n = 0
+        for e in d[field]:
+            if not e.get("still_unrepealed_in_text") or e.get("invalidation_scope") == "not_invalidation":
+                continue
+            cases = ", ".join(e.get("case_numbers") or [])
+            scope = e["invalidation_scope"]
+            hit = e.get("citation_hits_invalidated")
+            suffix = f", {hit}" if hit else ""
+            title = f"{e['law_id']} {e['unit_id']}: {cases} ({scope}{suffix})" if cases else f"{e['law_id']} {e['unit_id']} ({scope}{suffix})"
+            out.append(row(
+                fault_id=f"outdated:scjn_invalidation:{e['law_id']}:{e['unit_id']}",
+                family="outdated", kind=kind, basis="reading",
+                law_id=e["law_id"], unit_id=e["unit_id"],
+                title=title, summary=e["ruling_summary_es"], quote=e["quote"],
+                official_dates=e.get("ruling_date") or "", verified_date=vdate, source_file=src))
+            n += 1
+        assert n == d["verified_audit_totals"][total_key], (field, n, d["verified_audit_totals"][total_key])
+    return out
+
+
+def rows_vacatio_legis():
+    src = "reviews/vacatio_legis_audit.json"
+    d = load_json(src)
+    vdate = d["verified_date"]
+    out = []
+    for e in d["active_and_phased_entries"]:
+        status = e["vacatio_status"]
+        eff = e.get("effective_date") or "conditional"
+        dates = " | ".join(x for x in (e.get("decree_date"), e.get("effective_date")) if x)
+        title = f"{e['law_id']} {e['unit_id']} ({status}, eff. {eff})"
+        out.append(row(
+            fault_id=f"outdated:vacatio_legis:{e['law_id']}:{e['unit_id']}",
+            family="outdated", kind=status, basis="reading",
+            law_id=e["law_id"], unit_id=e["unit_id"],
+            title=title, summary=e["summary_es"], quote=e["quote"],
+            official_dates=dates, verified_date=vdate, source_file=src))
+    expected = d["active_vacatio_legis_count"] + d["conditional_or_phased_count"]
+    assert len(out) == expected, (len(out), expected)
+    return out
+
+
 def collect():
     theorems = lean_theorems()
     rows = []
@@ -260,6 +311,8 @@ def collect():
     rows += rows_duplicates()
     rows += rows_zombie_laws()
     rows += rows_zombie_organs()
+    rows += rows_scjn_invalidations()
+    rows += rows_vacatio_legis()
     rows += rows_level0()
     for a in ("cpeum", "amparo", "cnpp"):
         rows += rows_audit(f"reviews/{a}_audit.json", theorems)
@@ -350,6 +403,14 @@ def self_test():
             n = load_json(f"reviews/{a}_audit.json")["verified_findings_total"]
             got = sum(1 for r in collect() if r["source_file"] == f"reviews/{a}_audit.json")
             assert got == n, (a, got, n)
+        scjn = load_json("reviews/scjn_invalidations_audit.json")["verified_audit_totals"]
+        scjn_exp = scjn["actively_cited_confirmed_invalidated_unrepealed"] + scjn["other_federal_confirmed_invalidated_unrepealed"]
+        scjn_got = sum(1 for r in rows1 if r["source_file"] == "reviews/scjn_invalidations_audit.json")
+        assert scjn_got == scjn_exp, (scjn_got, scjn_exp)
+        vac = load_json("reviews/vacatio_legis_audit.json")
+        vac_exp = vac["active_vacatio_legis_count"] + vac["conditional_or_phased_count"]
+        vac_got = sum(1 for r in rows1 if r["source_file"] == "reviews/vacatio_legis_audit.json")
+        assert vac_got == vac_exp, (vac_got, vac_exp)
         banned = [
             "/ho" + "me/", "100" + "vh", "cla" + "ude", "gem" + "ini",
             "g" + "pt", "son" + "net", "op" + "us", "co" + "dex",

@@ -1,3 +1,5 @@
+import MxLaw.Params
+
 /-!
 # MxLaw.PensionesLss2030
 
@@ -25,10 +27,10 @@ namespace MxLaw.PensionesLss2030
 
 abbrev Centavos := Nat
 
-def umaDaily2026 : Centavos := 11731
-def umaAnnual2026 : Centavos := 4279464   -- $42,794.64 (INEGI 2026 official annual UMA)
-def smgGeneral2026 : Centavos := 31504    -- $315.04
-def smgZlfn2026 : Centavos := 44087       -- $440.87
+def umaDaily2026 : Centavos := MxLaw.Params.umaDaily2026
+def umaAnnual2026 : Centavos := MxLaw.Params.umaAnnual2026
+def smgGeneral2026 : Centavos := MxLaw.Params.smgGeneral2026
+def smgZlfn2026 : Centavos := MxLaw.Params.smgZlfn2026
 def factorYr1 : Nat := 10493              -- 1.0493 (Year-1 LFT SBC integration factor)
 
 def umaMultiple (multPct : Nat) : Centavos := (umaDaily2026 * multPct) / 100
@@ -95,7 +97,7 @@ theorem lss168_dead_bands_general_2026 :
     have hlt : umaMultiple 150 < (smgGeneral2026 * 101) / 100 := by decide
     exact Nat.not_le_of_gt hlt (Nat.le_trans hlo hhi)
   · intro sbc hsbc
-    unfold ceavBand umaMultiple umaDaily2026 smgGeneral2026 at *
+    unfold ceavBand umaMultiple umaDaily2026 smgGeneral2026 MxLaw.Params.umaDaily2026 MxLaw.Params.smgGeneral2026 at *
     dsimp only [Centavos] at *
     simp only [Bool.false_eq_true, ↓reduceIte]
     split
@@ -115,7 +117,7 @@ theorem lss168_dead_bands_general_2026 :
 theorem lss168_dead_bands_zlfn_2026 :
     ∀ sbc : Nat, smgZlfn2026 ≤ sbc → 6 ≤ ceavBand false sbc := by
   intro sbc hsbc
-  unfold ceavBand umaMultiple umaDaily2026 smgZlfn2026 at *
+  unfold ceavBand umaMultiple umaDaily2026 smgZlfn2026 MxLaw.Params.umaDaily2026 MxLaw.Params.smgZlfn2026 at *
   dsimp only [Centavos] at *
   simp only [Bool.false_eq_true, ↓reduceIte]
   split

@@ -1,3 +1,5 @@
+import MxLaw.Params
+
 /-!
 # MxLaw.SalarioMinimoCascada
 
@@ -71,16 +73,16 @@ abbrev Centavos := Nat
 /-! ## Pinned 2026 Constants (in centavos `Nat`) -/
 
 /-- INEGI 2026 daily UMA: `$117.31/day`. -/
-def uma2026 : Centavos := 11731
+def uma2026 : Centavos := MxLaw.Params.umaDaily2026
 
 /-- INEGI 2026 annual UMA: `$42,794.64/yr` (matching `MxLaw.PensionesLss2030`). -/
-def umaAnnual2026 : Centavos := 4279464
+def umaAnnual2026 : Centavos := MxLaw.Params.umaAnnual2026
 
 /-- CONASAMI 2026 Zona General SMG: `$315.04/day` (`945120` centavos per 30 days). -/
-def smgGeneral2026 : Centavos := 31504
+def smgGeneral2026 : Centavos := MxLaw.Params.smgGeneral2026
 
 /-- CONASAMI 2026 Zona Libre de la Frontera Norte (ZLFN) SMG: `$440.87/day` (`1322610` / 30 days). -/
-def smgZlfn2026 : Centavos := 44087
+def smgZlfn2026 : Centavos := MxLaw.Params.smgZlfn2026
 
 /-! ## Part 1 — LISR Art. 93 fr. I: Overtime Tax-Exemption Cliff & 2027–2030 Jornada Interaction -/
 

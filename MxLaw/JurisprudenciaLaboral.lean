@@ -1,3 +1,5 @@
+import MxLaw.Params
+
 /-!
 # MxLaw.JurisprudenciaLaboral: Formal Analysis of Binding Mexican Labor & Social Security Jurisprudence
 
@@ -179,13 +181,13 @@ theorem art48_compound_overtakes_uncapped_at_month_118 :
 /-! ## Part 2: ISSSTE Pension Cap — SCJN 2a./J. 30/2021 (10 UMAs) vs. Literal 10 × SMG -/
 
 /-- 2026 daily UMA (`$117.31 MXN`, INEGI, eff. `2026-02-01`). -/
-def uma2026 : Centavos := 11731
+def uma2026 : Centavos := MxLaw.Params.umaDaily2026
 
 /-- 2026 daily General Minimum Wage (`$315.04 MXN`, CONASAMI, eff. `2026-01-01`). -/
-def smgGeneral2026 : Centavos := 31504
+def smgGeneral2026 : Centavos := MxLaw.Params.smgGeneral2026
 
 /-- 2026 daily Border Zone (ZLFN) Minimum Wage (`$440.87 MXN`, CONASAMI, eff. `2026-01-01`). -/
-def smgZlfn2026 : Centavos := 44087
+def smgZlfn2026 : Centavos := MxLaw.Params.smgZlfn2026
 
 /-- Binding SCJN 2a./J. 30/2021 daily ISSSTE pension cap: `10 × UMA` (`$1,173.10/day`). -/
 def isssteCapDailyUma : Centavos := 10 * uma2026

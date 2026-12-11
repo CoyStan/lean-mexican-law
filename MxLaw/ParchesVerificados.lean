@@ -1,3 +1,4 @@
+import MxLaw.Params
 import MxLaw.IsrTarifas
 import MxLaw.Resico
 import MxLaw.CffArt81_82
@@ -1155,7 +1156,7 @@ theorem lss_art36_phaseout_eliminates_cliff :
 
 /-! ## 10. Aguinaldo & ZLFN Prima de Antigüedad UMA Patches -/
 
-def smgZlfn2026 : Nat := 44087
+def smgZlfn2026 : Nat := MxLaw.Params.smgZlfn2026
 def aguinaldoExempt30Uma : Nat := 30 * MxLaw.ImssNomina2026.umaDaily2026
 def aguinaldoExempt30Smg : Nat := 30 * MxLaw.ImssNomina2026.smgDaily2026
 def aguinaldoExempt80Uma : Nat := 80 * MxLaw.ImssNomina2026.umaDaily2026
@@ -1195,7 +1196,7 @@ theorem aguinaldo_and_zlfn_uma_patches_verified :
 
 /-! ## 11. LISR Art. 151 & ISSSTE Cap Alignment -/
 
-def umaAnnual2026 : Nat := 4279464
+def umaAnnual2026 : Nat := MxLaw.Params.umaAnnual2026
 def lisr151CurrentCap : Nat := 5 * umaAnnual2026
 def lisr151Literal5SmgCap : Nat := 5 * 365 * MxLaw.ImssNomina2026.smgDaily2026
 def lisr151Patched13UmaCap : Nat := 13 * umaAnnual2026

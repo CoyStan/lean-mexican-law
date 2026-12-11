@@ -1,4 +1,5 @@
 import MxLaw.IsrTarifas
+import MxLaw.Params
 
 /-!
 # MxLaw.ImssNomina2026
@@ -20,10 +21,10 @@ open MxLaw.IsrTarifas
 abbrev Centavos := MxLaw.IsrTarifas.Centavos
 abbrev Ppm10 := Nat
 
-def umaDaily2026 : Centavos := 11731
+def umaDaily2026 : Centavos := MxLaw.Params.umaDaily2026
 def threeUmaDaily2026 : Centavos := 3 * umaDaily2026
 def cap25UmaDaily2026 : Centavos := 25 * umaDaily2026
-def smgDaily2026 : Centavos := 31504
+def smgDaily2026 : Centavos := MxLaw.Params.smgGeneral2026
 def monthDays : Nat := 30
 def smgMonthly30 : Centavos := monthDays * smgDaily2026
 def minIntegrationFactorBps : Nat := 10493
@@ -105,7 +106,7 @@ theorem worker_imss_le_gross (g : Nat) :
         (monthDays * cap25UmaDaily2026 - threeUmaMonthly30) * excess3UmaWorkerRate / 100000 = 239927 := by
       decide
     have hgt : 945120 < g := by
-      unfold smgMonthly30 monthDays smgDaily2026 at hsmg
+      unfold smgMonthly30 monthDays smgDaily2026 MxLaw.Params.smgGeneral2026 at hsmg
       omega
     have hle_g : monthDays * cap25UmaDaily2026 * baseWorkerRate / 100000 +
         (monthDays * cap25UmaDaily2026 - threeUmaMonthly30) * excess3UmaWorkerRate / 100000 ≤ g := by
@@ -120,11 +121,11 @@ theorem cap_25_uma_marginal_zero (g₁ g₂ : Nat) (h₁ : 8384876 ≤ g₁) (h�
     workerImssMonthlyFromGross g₁ = workerImssMonthlyFromGross g₂ := by
   have hcap1 : workerImssMonthlyFromGross g₁ = maxWorkerImss30 := by
     unfold workerImssMonthlyFromGross maxWorkerImss30
-    have hnot : ¬ g₁ ≤ smgMonthly30 := by unfold smgMonthly30 monthDays smgDaily2026; omega
+    have hnot : ¬ g₁ ≤ smgMonthly30 := by unfold smgMonthly30 monthDays smgDaily2026 MxLaw.Params.smgGeneral2026; omega
     simp only [hnot, ↓reduceIte, sbcMonthly_at_cap h₁]
   have hcap2 : workerImssMonthlyFromGross g₂ = maxWorkerImss30 := by
     unfold workerImssMonthlyFromGross maxWorkerImss30
-    have hnot : ¬ g₂ ≤ smgMonthly30 := by unfold smgMonthly30 monthDays smgDaily2026; omega
+    have hnot : ¬ g₂ ≤ smgMonthly30 := by unfold smgMonthly30 monthDays smgDaily2026 MxLaw.Params.smgGeneral2026; omega
     simp only [hnot, ↓reduceIte, sbcMonthly_at_cap h₂]
   exact ⟨hcap1, hcap2, by rw [hcap1, hcap2]⟩
 

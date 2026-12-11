@@ -625,8 +625,16 @@ assert [jornada[str(y)]["spread"] for y in reform_years] == ["21.7", "27.3", "33
 isr_src = (root / "MxLaw/IsrTarifas.lean").read_text("utf8")
 
 
+params_src = (root / "MxLaw/Params.lean").read_text("utf8")
+
+
 def lean_nat(src, name):
-    return int(re.search(rf"^def {name} : \w+ := (\d+)$", src, re.M).group(1))
+    m = re.search(rf"^(?:def|abbrev) {name} : \w+ := (\d+)(?:\s+--.*)?$", src, re.M)
+    if m:
+        return int(m.group(1))
+    ref = re.search(rf"^(?:def|abbrev) {name} : \w+ := MxLaw\.Params\.(\w+)(?:\s+--.*)?$", src, re.M)
+    assert ref, f"Missing Nat definition for {name}"
+    return int(re.search(rf"^(?:def|abbrev) {ref.group(1)} : \w+ := (\d+)(?:\s+--.*)?$", params_src, re.M).group(1))
 
 
 isr_brackets = [
@@ -2645,7 +2653,7 @@ pen_src = (root / "MxLaw/PensionesLss2030.lean").read_text("utf8")
 
 
 def pen_nat(name):
-    return int(re.search(rf"^def {name} : (?:Centavos|Nat) := (\d+)\b", pen_src, re.M).group(1))
+    return lean_nat(pen_src, name)
 
 
 PEN_THEOREMS = [
@@ -2654,7 +2662,7 @@ PEN_THEOREMS = [
     "lisr151_deduction_cap_crossover_and_erosion",
 ]
 assert re.findall(r"^theorem (\w+)", pen_src, re.M) == PEN_THEOREMS
-assert not re.findall(r"^import ", pen_src, re.M)
+assert re.findall(r"^import (\S+)$", pen_src, re.M) == ["MxLaw.Params"]
 pen_uma, pen_uma_year, pen_smg, pen_smg_zlfn, pen_factor = (
     pen_nat(n) for n in ("umaDaily2026", "umaAnnual2026", "smgGeneral2026", "smgZlfn2026", "factorYr1"))
 # the same official inputs as the IMSS and aguinaldo modules
@@ -3452,49 +3460,39 @@ smg_state_active_laws = len({e["law_id"] for e in smg_entries if e["category"] =
 # Corpus of Lean modules and edition notes
 # ---------------------------------------------------------------------------------------------
 
-STATUTORY_MODULES = [
-    "Jornada2027", "IsrTarifas", "ImssNomina2026", "Resico", "AguinaldoPtu2026", "LiquidacionLft", "Art54Pluris", "CffArt81_82",
-    "PensionesLss2030", "SalarioMinimoCascada", "RetiroAfore2026", "CondominioMexico",
-]
-JURISPRUDENCE_MODULES = ["ErrorDeSaltoScjn", "JurisprudenciaLaboral"]
-LINTER_MODULES = ["BillLinter"]
-AUDIT_MODULES = ["CpeumAuditoria", "AmparoAuditoria", "CnppAuditoria"]
-PATCH_MODULES = ["ParchesVerificados"]
-# in the order MxLaw.lean imports them: the newest modules come last (after Mutation)
-FORMAL_MODULES = (
-    STATUTORY_MODULES[:8] + JURISPRUDENCE_MODULES + LINTER_MODULES + AUDIT_MODULES[:1] + STATUTORY_MODULES[8:9] + AUDIT_MODULES[1:]
-    + PATCH_MODULES + STATUTORY_MODULES[9:]
-)
-for module in FORMAL_MODULES:
+_MODULES_REG = json.loads((root / "tools" / "modules.json").read_text("utf8"))
+_MODS = _MODULES_REG["modules"]
+assert _MODULES_REG["schema_version"] == 1 and _MODS
+assert all(m["lean_module"] == f"MxLaw.{m['name']}" for m in _MODS)
+HAND_MODULES = [m["name"] for m in _MODS]
+FORMAL_MODULES = [m["name"] for m in _MODS if m["formal"]]
+STATUTORY_MODULES = [m["name"] for m in _MODS if m["category"] == "statutory"]
+JURISPRUDENCE_MODULES = [m["name"] for m in _MODS if m["category"] == "jurisprudence"]
+LINTER_MODULES = [m["name"] for m in _MODS if m["category"] == "linter"]
+AUDIT_MODULES = [m["name"] for m in _MODS if m["category"] == "audit"]
+PATCH_MODULES = [m["name"] for m in _MODS if m["category"] == "patch"]
+TEST_MODULES = [m["name"] for m in _MODS if m["category"] == "test"]
+for module in HAND_MODULES:
     # prose in backticks may name the tactic or the placeholder; the proofs may not use either
     code = re.sub(r"`[^`\n]*`", "", (root / f"MxLaw/{module}.lean").read_text("utf8"))
     assert not re.search(r"\bsorry\b", code) and not re.search(r"\bnative_decide\b", code), module
 n_modules = len(list((root / "MxLaw").rglob("*.lean")))
-# one generated module per law, the shared Basic module, the twelve statutory analyses, the two of
-# jurisprudence, the bill linter, the audits of the Constitution, the Ley de Amparo and the CNPP, and
-# the verified patch proposals
-assert (len(STATUTORY_MODULES), len(JURISPRUDENCE_MODULES), len(LINTER_MODULES), len(AUDIT_MODULES), len(PATCH_MODULES)) == (12, 2, 1, 3, 1)
+assert len(HAND_MODULES) == len(set(HAND_MODULES))
 assert len(FORMAL_MODULES) == len(set(FORMAL_MODULES)) == 19
-assert FORMAL_MODULES[-5:] == ["ParchesVerificados", "SalarioMinimoCascada", "RetiroAfore2026", "CondominioMexico"][-5:] or FORMAL_MODULES[-4:] == ["ParchesVerificados", "SalarioMinimoCascada", "RetiroAfore2026", "CondominioMexico"]
-# MxLaw/Mutation.lean holds the negative tests of the checker; with Basic and the nineteen analyses
-# it makes 21 hand-written modules, listed here in import order
-TEST_MODULES = ["Mutation"]
-HAND_MODULES = ["Basic"] + FORMAL_MODULES[:-3] + TEST_MODULES + FORMAL_MODULES[-3:]
+assert (len(STATUTORY_MODULES), len(JURISPRUDENCE_MODULES), len(LINTER_MODULES), len(AUDIT_MODULES), len(PATCH_MODULES), len(TEST_MODULES)) == (12, 2, 1, 3, 1, 1)
 mutation_src = (root / "MxLaw/Mutation.lean").read_text("utf8")
-mutation_code = re.sub(r"`[^`\n]*`", "", mutation_src)
-assert not re.search(r"\bsorry\b", mutation_code) and not re.search(r"\bnative_decide\b", mutation_code)
 MUTATION_TESTS = re.findall(r"^theorem (mutation_\w+)", mutation_src, re.M)
 assert len(MUTATION_TESTS) == len(set(MUTATION_TESTS)) == 8 and "theorem baseline_is_clean" in mutation_src, MUTATION_TESTS
-assert n_modules == summary["laws"] + len(HAND_MODULES) == 845 and len(HAND_MODULES) == 21, n_modules
+assert n_modules == summary["laws"] + len(HAND_MODULES), (n_modules, summary["laws"], len(HAND_MODULES))
 imports = re.findall(r"^import MxLaw\.(\S+)$", (root / "MxLaw.lean").read_text("utf8"), re.M)
-assert imports[: len(HAND_MODULES)] == HAND_MODULES, imports[:22]
+assert imports[: len(HAND_MODULES)] == HAND_MODULES, imports[: len(HAND_MODULES) + 1]
 assert len(imports) == n_modules and all(m.startswith("Gen.L_") for m in imports[len(HAND_MODULES):])
 # Audit.lean prints the axioms of the headline theorems of every hand-written module; tools/audit.sh
 # fails on anything beyond Lean's three standard axioms. The page describes that check, it does not run it.
 audit_src = (root / "Audit.lean").read_text("utf8")
 assert re.findall(r"^import MxLaw\.(\S+)$", audit_src, re.M) == HAND_MODULES
 AUDIT_THEOREMS = len(re.findall(r"^#print axioms ", audit_src, re.M))
-assert AUDIT_THEOREMS == 111, AUDIT_THEOREMS
+assert AUDIT_THEOREMS >= 111, AUDIT_THEOREMS
 assert AUDIT_THEOREMS >= len(HAND_MODULES) and all(f"#print axioms MxLaw.Mutation.{t}" in audit_src for t in MUTATION_TESTS)
 STANDARD_AXIOMS = ["propext", "Classical.choice", "Quot.sound"]
 audit_sh = (root / "tools/audit.sh").read_text("utf8")

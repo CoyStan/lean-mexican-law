@@ -302,7 +302,7 @@ theorem lint_aguinaldo_30d_universal_threshold :
           MxLaw.AguinaldoPtu2026.aguinaldoExemptUma) := by
   intro w
   unfold MxLaw.AguinaldoPtu2026.taxablePart aguinaldoForDays
-    MxLaw.AguinaldoPtu2026.aguinaldoExemptUma MxLaw.AguinaldoPtu2026.uma2026
+    MxLaw.AguinaldoPtu2026.aguinaldoExemptUma MxLaw.AguinaldoPtu2026.uma2026 MxLaw.Params.umaDaily2026
   dsimp [MxLaw.AguinaldoPtu2026.Centavos]
   constructor <;> intro hw <;> omega
 

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "description": "Single source of truth for hand-written Lean 4 modules in MxLaw, in MxLaw.lean and Audit.lean import order.",
+  "modules": [
+    {"name": "Basic", "lean_module": "MxLaw.Basic", "category": "core", "formal": false},
+    {"name": "Params", "lean_module": "MxLaw.Params", "category": "params", "formal": false},
+    {"name": "Jornada2027", "lean_module": "MxLaw.Jornada2027", "category": "statutory", "formal": true},
+    {"name": "IsrTarifas", "lean_module": "MxLaw.IsrTarifas", "category": "statutory", "formal": true},
+    {"name": "ImssNomina2026", "lean_module": "MxLaw.ImssNomina2026", "category": "statutory", "formal": true},
+    {"name": "Resico", "lean_module": "MxLaw.Resico", "category": "statutory", "formal": true},
+    {"name": "AguinaldoPtu2026", "lean_module": "MxLaw.AguinaldoPtu2026", "category": "statutory", "formal": true},
+    {"name": "LiquidacionLft", "lean_module": "MxLaw.LiquidacionLft", "category": "statutory", "formal": true},
+    {"name": "Art54Pluris", "lean_module": "MxLaw.Art54Pluris", "category": "statutory", "formal": true},
+    {"name": "CffArt81_82", "lean_module": "MxLaw.CffArt81_82", "category": "statutory", "formal": true},
+    {"name": "ErrorDeSaltoScjn", "lean_module": "MxLaw.ErrorDeSaltoScjn", "category": "jurisprudence", "formal": true},
+    {"name": "JurisprudenciaLaboral", "lean_module": "MxLaw.JurisprudenciaLaboral", "category": "jurisprudence", "formal": true},
+    {"name": "BillLinter", "lean_module": "MxLaw.BillLinter", "category": "linter", "formal": true},
+    {"name": "CpeumAuditoria", "lean_module": "MxLaw.CpeumAuditoria", "category": "audit", "formal": true},
+    {"name": "PensionesLss2030", "lean_module": "MxLaw.PensionesLss2030", "category": "statutory", "formal": true},
+    {"name": "AmparoAuditoria", "lean_module": "MxLaw.AmparoAuditoria", "category": "audit", "formal": true},
+    {"name": "CnppAuditoria", "lean_module": "MxLaw.CnppAuditoria", "category": "audit", "formal": true},
+    {"name": "ParchesVerificados", "lean_module": "MxLaw.ParchesVerificados", "category": "patch", "formal": true},
+    {"name": "Mutation", "lean_module": "MxLaw.Mutation", "category": "test", "formal": false},
+    {"name": "SalarioMinimoCascada", "lean_module": "MxLaw.SalarioMinimoCascada", "category": "statutory", "formal": true},
+    {"name": "RetiroAfore2026", "lean_module": "MxLaw.RetiroAfore2026", "category": "statutory", "formal": true},
+    {"name": "CondominioMexico", "lean_module": "MxLaw.CondominioMexico", "category": "statutory", "formal": true}
+  ]
+}
