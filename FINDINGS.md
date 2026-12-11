@@ -19,8 +19,8 @@ Generated deterministically from [site/site-data.json](site/site-data.json) by `
 | Confirmed gazette duplicate article keys | **39** across **20** state laws |
 | Active *salario mínimo* articles classified | **938** across **260** laws |
 | Verified legislative proposals (`hygiene` + `alternatives`) | **25** (15 + 10) |
-| Total Lean modules (`hand-written` + `per-law`) | **846** (22 + 824) |
-| Axiom-audited theorems (`Audit.lean`) | **112** (standard axioms only) |
+| Total Lean modules (`hand-written` + `per-law`) | **847** (23 + 824) |
+| Axiom-audited theorems (`Audit.lean`) | **130** (standard axioms only) |
 
 ## Key Machine-Checked Monetary & Structural Figures
 
@@ -33,7 +33,7 @@ Generated deterministically from [site/site-data.json](site/site-data.json) by `
 | CPEUM art. 54 coalition vs. party seats | [/#art54](https://radar-normativo.com.mx/#art54) | `334` seats vs. `310` cap (`+24`) |
 | CFF art. 82 orphan sanctions (repealed `2013`) | [/#cff](https://radar-normativo.com.mx/#cff) | `2` fines still updated in RMF `2026` |
 
-## Audited Lean 4 Theorems (112)
+## Audited Lean 4 Theorems (130)
 
 | # | Module | Theorem | Source |
 | ---: | --- | --- | --- |
@@ -65,89 +65,107 @@ Generated deterministically from [site/site-data.json](site/site-data.json) by `
 | 26 | `MxLaw.ImssNomina2026` | `lss_art36_dead_zone_2026` | [MxLaw/ImssNomina2026.lean#L238](MxLaw/ImssNomina2026.lean#L238) |
 | 27 | `MxLaw.ImssNomina2026` | `combined_subsidio_cliff_2026` | [MxLaw/ImssNomina2026.lean#L262](MxLaw/ImssNomina2026.lean#L262) |
 | 28 | `MxLaw.ImssNomina2026` | `combined_subsidio_dead_zone_2026` | [MxLaw/ImssNomina2026.lean#L303](MxLaw/ImssNomina2026.lean#L303) |
-| 29 | `MxLaw.Resico` | `resico_annual_four_cliffs` | [MxLaw/Resico.lean#L413](MxLaw/Resico.lean#L413) |
-| 30 | `MxLaw.Resico` | `resico_annual_top_dead_zone` | [MxLaw/Resico.lean#L507](MxLaw/Resico.lean#L507) |
-| 31 | `MxLaw.Resico` | `resico_2027_cap_expansion_savings` | [MxLaw/Resico.lean#L621](MxLaw/Resico.lean#L621) |
-| 32 | `MxLaw.AguinaldoPtu2026` | `uma_drift_aguinaldo_2026` | [MxLaw/AguinaldoPtu2026.lean#L107](MxLaw/AguinaldoPtu2026.lean#L107) |
-| 33 | `MxLaw.AguinaldoPtu2026` | `aguinaldo_taxable_for_all_above_smg` | [MxLaw/AguinaldoPtu2026.lean#L128](MxLaw/AguinaldoPtu2026.lean#L128) |
-| 34 | `MxLaw.AguinaldoPtu2026` | `ptu_new_hire_vs_senior_divergence` | [MxLaw/AguinaldoPtu2026.lean#L246](MxLaw/AguinaldoPtu2026.lean#L246) |
-| 35 | `MxLaw.LiquidacionLft` | `voluntary_resignation_15yr_cliff_general` | [MxLaw/LiquidacionLft.lean#L105](MxLaw/LiquidacionLft.lean#L105) |
-| 36 | `MxLaw.LiquidacionLft` | `prima_antiguedad_general_exempt_vs_zlfn_taxable` | [MxLaw/LiquidacionLft.lean#L160](MxLaw/LiquidacionLft.lean#L160) |
-| 37 | `MxLaw.LiquidacionLft` | `art48_backpay_cap_vs_uncapped` | [MxLaw/LiquidacionLft.lean#L192](MxLaw/LiquidacionLft.lean#L192) |
-| 38 | `MxLaw.Art54Pluris` | `supermajority_exact_threshold` | [MxLaw/Art54Pluris.lean#L40](MxLaw/Art54Pluris.lean#L40) |
-| 39 | `MxLaw.Art54Pluris` | `coalition_vs_party_supermajority_divergence` | [MxLaw/Art54Pluris.lean#L159](MxLaw/Art54Pluris.lean#L159) |
-| 40 | `MxLaw.CffArt81_82` | `every_active_infraction_covered` | [MxLaw/CffArt81_82.lean#L204](MxLaw/CffArt81_82.lean#L204) |
-| 41 | `MxLaw.CffArt81_82` | `exact_orphan_sanctions` | [MxLaw/CffArt81_82.lean#L215](MxLaw/CffArt81_82.lean#L215) |
-| 42 | `MxLaw.CffArt81_82` | `rmf_cannot_fix_cff_orphans` | [MxLaw/CffArt81_82.lean#L252](MxLaw/CffArt81_82.lean#L252) |
-| 43 | `MxLaw.PensionesLss2030` | `lss168_dead_bands_general_2026` | [MxLaw/PensionesLss2030.lean#L91](MxLaw/PensionesLss2030.lean#L91) |
-| 44 | `MxLaw.PensionesLss2030` | `lss168_dead_bands_zlfn_2026` | [MxLaw/PensionesLss2030.lean#L117](MxLaw/PensionesLss2030.lean#L117) |
-| 45 | `MxLaw.PensionesLss2030` | `lss168_smg_employer_cliff_2026_and_2030` | [MxLaw/PensionesLss2030.lean#L137](MxLaw/PensionesLss2030.lean#L137) |
-| 46 | `MxLaw.PensionesLss2030` | `lisr151_deduction_cap_crossover_and_erosion` | [MxLaw/PensionesLss2030.lean#L184](MxLaw/PensionesLss2030.lean#L184) |
-| 47 | `MxLaw.ErrorDeSaltoScjn` | `no_jump_error_iff_not_has_jump` | [MxLaw/ErrorDeSaltoScjn.lean#L80](MxLaw/ErrorDeSaltoScjn.lean#L80) |
-| 48 | `MxLaw.ErrorDeSaltoScjn` | `subsidio_empleo_2026_has_jump_error` | [MxLaw/ErrorDeSaltoScjn.lean#L140](MxLaw/ErrorDeSaltoScjn.lean#L140) |
-| 49 | `MxLaw.ErrorDeSaltoScjn` | `marginal_bracket_structure_prevents_jump_error` | [MxLaw/ErrorDeSaltoScjn.lean#L278](MxLaw/ErrorDeSaltoScjn.lean#L278) |
-| 50 | `MxLaw.JurisprudenciaLaboral` | `art48_compound_overtakes_uncapped_at_month_118` | [MxLaw/JurisprudenciaLaboral.lean#L170](MxLaw/JurisprudenciaLaboral.lean#L170) |
-| 51 | `MxLaw.JurisprudenciaLaboral` | `issste_2026_cap_divergence` | [MxLaw/JurisprudenciaLaboral.lean#L206](MxLaw/JurisprudenciaLaboral.lean#L206) |
-| 52 | `MxLaw.BillLinter` | `lintBill_empty_is_clean` | [MxLaw/BillLinter.lean#L171](MxLaw/BillLinter.lean#L171) |
-| 53 | `MxLaw.BillLinter` | `replay_dof_2024_09_15_cpeum_art95_caught` | [MxLaw/BillLinter.lean#L207](MxLaw/BillLinter.lean#L207) |
-| 54 | `MxLaw.BillLinter` | `lint_aguinaldo_30d_tax_explosion` | [MxLaw/BillLinter.lean#L276](MxLaw/BillLinter.lean#L276) |
-| 55 | `MxLaw.CpeumAuditoria` | `cpeum_complete_coverage_136` | [MxLaw/CpeumAuditoria.lean#L68](MxLaw/CpeumAuditoria.lean#L68) |
-| 56 | `MxLaw.CpeumAuditoria` | `scjn_presidency_art94_vs_art97_contradiction` | [MxLaw/CpeumAuditoria.lean#L95](MxLaw/CpeumAuditoria.lean#L95) |
-| 57 | `MxLaw.CpeumAuditoria` | `tdj_art100_pigeonhole_recusal_impossible` | [MxLaw/CpeumAuditoria.lean#L111](MxLaw/CpeumAuditoria.lean#L111) |
-| 58 | `MxLaw.CpeumAuditoria` | `art74_iv_transition_budget_zero_days` | [MxLaw/CpeumAuditoria.lean#L149](MxLaw/CpeumAuditoria.lean#L149) |
-| 59 | `MxLaw.AmparoAuditoria` | `amparo_audit_counts` | [MxLaw/AmparoAuditoria.lean#L44](MxLaw/AmparoAuditoria.lean#L44) |
-| 60 | `MxLaw.AmparoAuditoria` | `extradition_art126_vs_art127_antinomy` | [MxLaw/AmparoAuditoria.lean#L63](MxLaw/AmparoAuditoria.lean#L63) |
-| 61 | `MxLaw.AmparoAuditoria` | `art158_wrong_title_reference` | [MxLaw/AmparoAuditoria.lean#L85](MxLaw/AmparoAuditoria.lean#L85) |
-| 62 | `MxLaw.CnppAuditoria` | `cnpp_audit_counts` | [MxLaw/CnppAuditoria.lean#L30](MxLaw/CnppAuditoria.lean#L30) |
-| 63 | `MxLaw.CnppAuditoria` | `art476_hearing_windows_disjoint` | [MxLaw/CnppAuditoria.lean#L54](MxLaw/CnppAuditoria.lean#L54) |
-| 64 | `MxLaw.CnppAuditoria` | `electronic_notification_art82_vs_art87_clash` | [MxLaw/CnppAuditoria.lean#L78](MxLaw/CnppAuditoria.lean#L78) |
-| 65 | `MxLaw.CnppAuditoria` | `art239_art240_seizure_polarity_inversion` | [MxLaw/CnppAuditoria.lean#L127](MxLaw/CnppAuditoria.lean#L127) |
-| 66 | `MxLaw.ParchesVerificados` | `parches_inventory` | [MxLaw/ParchesVerificados.lean#L82](MxLaw/ParchesVerificados.lean#L82) |
-| 67 | `MxLaw.ParchesVerificados` | `subsidio_phaseout_eliminates_cliff` | [MxLaw/ParchesVerificados.lean#L417](MxLaw/ParchesVerificados.lean#L417) |
-| 68 | `MxLaw.ParchesVerificados` | `lss_art36_phaseout_eliminates_cliff` | [MxLaw/ParchesVerificados.lean#L1113](MxLaw/ParchesVerificados.lean#L1113) |
-| 69 | `MxLaw.ParchesVerificados` | `resico_marginal_eliminates_all_cliffs` | [MxLaw/ParchesVerificados.lean#L560](MxLaw/ParchesVerificados.lean#L560) |
-| 70 | `MxLaw.ParchesVerificados` | `cpeum_art100_tdj_recusal_fix_iff` | [MxLaw/ParchesVerificados.lean#L717](MxLaw/ParchesVerificados.lean#L717) |
-| 71 | `MxLaw.SalarioMinimoCascada` | `overtime_above_smg_always_taxable` | [MxLaw/SalarioMinimoCascada.lean#L111](MxLaw/SalarioMinimoCascada.lean#L111) |
-| 72 | `MxLaw.SalarioMinimoCascada` | `overtime_cliff_general_9h_and_12h` | [MxLaw/SalarioMinimoCascada.lean#L123](MxLaw/SalarioMinimoCascada.lean#L123) |
-| 73 | `MxLaw.SalarioMinimoCascada` | `overtime_cliff_zlfn_hits_5uma_cap_in_2030` | [MxLaw/SalarioMinimoCascada.lean#L141](MxLaw/SalarioMinimoCascada.lean#L141) |
-| 74 | `MxLaw.SalarioMinimoCascada` | `fonacot_cap_doubles_above_smg` | [MxLaw/SalarioMinimoCascada.lean#L176](MxLaw/SalarioMinimoCascada.lean#L176) |
-| 75 | `MxLaw.SalarioMinimoCascada` | `prevision_social_floor_prevents_cliff` | [MxLaw/SalarioMinimoCascada.lean#L226](MxLaw/SalarioMinimoCascada.lean#L226) |
-| 76 | `MxLaw.SalarioMinimoCascada` | `prevision_social_uma_erosion_2026` | [MxLaw/SalarioMinimoCascada.lean#L239](MxLaw/SalarioMinimoCascada.lean#L239) |
-| 77 | `MxLaw.SalarioMinimoCascada` | `workplace_death_indemnity_2026_general_vs_zlfn` | [MxLaw/SalarioMinimoCascada.lean#L269](MxLaw/SalarioMinimoCascada.lean#L269) |
-| 78 | `MxLaw.SalarioMinimoCascada` | `smg_plus_one_cent_quadruple_shock_2026` | [MxLaw/SalarioMinimoCascada.lean#L348](MxLaw/SalarioMinimoCascada.lean#L348) |
-| 79 | `MxLaw.RetiroAfore2026` | `transitorio_cuarto_ramp_2021_2031` | [MxLaw/RetiroAfore2026.lean#L106](MxLaw/RetiroAfore2026.lean#L106) |
-| 80 | `MxLaw.RetiroAfore2026` | `one_week_cliff` | [MxLaw/RetiroAfore2026.lean#L124](MxLaw/RetiroAfore2026.lean#L124) |
-| 81 | `MxLaw.RetiroAfore2026` | `january_first_trap` | [MxLaw/RetiroAfore2026.lean#L142](MxLaw/RetiroAfore2026.lean#L142) |
-| 82 | `MxLaw.RetiroAfore2026` | `art170_matrix_closed_form` | [MxLaw/RetiroAfore2026.lean#L250](MxLaw/RetiroAfore2026.lean#L250) |
-| 83 | `MxLaw.RetiroAfore2026` | `cliff_2026_874_vs_875` | [MxLaw/RetiroAfore2026.lean#L268](MxLaw/RetiroAfore2026.lean#L268) |
-| 84 | `MxLaw.RetiroAfore2026` | `waiting_penalty_during_ramp` | [MxLaw/RetiroAfore2026.lean#L332](MxLaw/RetiroAfore2026.lean#L332) |
-| 85 | `MxLaw.RetiroAfore2026` | `five_year_wait_2026_vs_2031` | [MxLaw/RetiroAfore2026.lean#L366](MxLaw/RetiroAfore2026.lean#L366) |
-| 86 | `MxLaw.RetiroAfore2026` | `wage_row_cliffs` | [MxLaw/RetiroAfore2026.lean#L410](MxLaw/RetiroAfore2026.lean#L410) |
-| 87 | `MxLaw.RetiroAfore2026` | `art170_first_row_empty_2026` | [MxLaw/RetiroAfore2026.lean#L426](MxLaw/RetiroAfore2026.lean#L426) |
-| 88 | `MxLaw.RetiroAfore2026` | `art170_uncovered_band_2026` | [MxLaw/RetiroAfore2026.lean#L448](MxLaw/RetiroAfore2026.lean#L448) |
-| 89 | `MxLaw.RetiroAfore2026` | `art158_early_retirement_band` | [MxLaw/RetiroAfore2026.lean#L504](MxLaw/RetiroAfore2026.lean#L504) |
-| 90 | `MxLaw.RetiroAfore2026` | `ley73_ley97_week_gap_at_65` | [MxLaw/RetiroAfore2026.lean#L560](MxLaw/RetiroAfore2026.lean#L560) |
-| 91 | `MxLaw.RetiroAfore2026` | `bienestar_complement_flattens_matrix` | [MxLaw/RetiroAfore2026.lean#L593](MxLaw/RetiroAfore2026.lean#L593) |
-| 92 | `MxLaw.RetiroAfore2026` | `cuota_social_dead_rows_2026` | [MxLaw/RetiroAfore2026.lean#L664](MxLaw/RetiroAfore2026.lean#L664) |
-| 93 | `MxLaw.CondominioMexico` | `coverage_complete` | [MxLaw/CondominioMexico.lean#L175](MxLaw/CondominioMexico.lean#L175) |
-| 94 | `MxLaw.CondominioMexico` | `last_call_single_vote_binds` | [MxLaw/CondominioMexico.lean#L192](MxLaw/CondominioMexico.lean#L192) |
-| 95 | `MxLaw.CondominioMexico` | `last_call_collapse_26_of_29` | [MxLaw/CondominioMexico.lean#L200](MxLaw/CondominioMexico.lean#L200) |
-| 96 | `MxLaw.CondominioMexico` | `edomex_puebla_valid_but_powerless` | [MxLaw/CondominioMexico.lean#L213](MxLaw/CondominioMexico.lean#L213) |
-| 97 | `MxLaw.CondominioMexico` | `slp_only_floor_on_last_call` | [MxLaw/CondominioMexico.lean#L223](MxLaw/CondominioMexico.lean#L223) |
-| 98 | `MxLaw.CondominioMexico` | `quorum_ladder_never_rises` | [MxLaw/CondominioMexico.lean#L231](MxLaw/CondominioMexico.lean#L231) |
-| 99 | `MxLaw.CondominioMexico` | `veracruz_second_call_17_percent_binds` | [MxLaw/CondominioMexico.lean#L250](MxLaw/CondominioMexico.lean#L250) |
-| 100 | `MxLaw.CondominioMexico` | `first_call_boycott_map` | [MxLaw/CondominioMexico.lean#L269](MxLaw/CondominioMexico.lean#L269) |
-| 101 | `MxLaw.CondominioMexico` | `extraordinary_permanent_deadlock` | [MxLaw/CondominioMexico.lean#L291](MxLaw/CondominioMexico.lean#L291) |
-| 102 | `MxLaw.CondominioMexico` | `delinquency_lock_by_state` | [MxLaw/CondominioMexico.lean#L434](MxLaw/CondominioMexico.lean#L434) |
-| 103 | `MxLaw.CondominioMexico` | `forced_sale_enforcement_paradox` | [MxLaw/CondominioMexico.lean#L454](MxLaw/CondominioMexico.lean#L454) |
-| 104 | `MxLaw.CondominioMexico` | `rescaled_base_never_locks` | [MxLaw/CondominioMexico.lean#L463](MxLaw/CondominioMexico.lean#L463) |
-| 105 | `MxLaw.CondominioMexico` | `chiapas_rescaled_concentration` | [MxLaw/CondominioMexico.lean#L470](MxLaw/CondominioMexico.lean#L470) |
-| 106 | `MxLaw.CondominioMexico` | `nl_vote_without_quorum_paradox` | [MxLaw/CondominioMexico.lean#L484](MxLaw/CondominioMexico.lean#L484) |
-| 107 | `MxLaw.CondominioMexico` | `nl_delinquents_hold_deed_veto` | [MxLaw/CondominioMexico.lean#L493](MxLaw/CondominioMexico.lean#L493) |
-| 108 | `MxLaw.CondominioMexico` | `attendance_cliff_not_monotone` | [MxLaw/CondominioMexico.lean#L600](MxLaw/CondominioMexico.lean#L600) |
-| 109 | `MxLaw.CondominioMexico` | `bcs_art32_vs_32bis_conflict` | [MxLaw/CondominioMexico.lean#L607](MxLaw/CondominioMexico.lean#L607) |
-| 110 | `MxLaw.CondominioMexico` | `same_building_different_outcomes` | [MxLaw/CondominioMexico.lean#L624](MxLaw/CondominioMexico.lean#L624) |
-| 111 | `MxLaw.CondominioMexico` | `same_law_threshold_conflict` | [MxLaw/CondominioMexico.lean#L688](MxLaw/CondominioMexico.lean#L688) |
-| 112 | `MxLaw.CondominioMexico` | `slp_fine_unit_conflict` | [MxLaw/CondominioMexico.lean#L869](MxLaw/CondominioMexico.lean#L869) |
+| 29 | `MxLaw.ImssNomina2026` | `combined_smg_art36_art96_cliff_2026` | [MxLaw/ImssNomina2026.lean#L382](MxLaw/ImssNomina2026.lean#L382) |
+| 30 | `MxLaw.ImssNomina2026` | `combined_smg_art36_art96_dead_zone_2026` | [MxLaw/ImssNomina2026.lean#L394](MxLaw/ImssNomina2026.lean#L394) |
+| 31 | `MxLaw.ImssNomina2026` | `combined_zlfn_art36_art96_cliff_2026` | [MxLaw/ImssNomina2026.lean#L529](MxLaw/ImssNomina2026.lean#L529) |
+| 32 | `MxLaw.ImssNomina2026` | `combined_zlfn_art36_art96_dead_zone_2026` | [MxLaw/ImssNomina2026.lean#L542](MxLaw/ImssNomina2026.lean#L542) |
+| 33 | `MxLaw.Resico` | `resico_annual_four_cliffs` | [MxLaw/Resico.lean#L413](MxLaw/Resico.lean#L413) |
+| 34 | `MxLaw.Resico` | `resico_annual_top_dead_zone` | [MxLaw/Resico.lean#L507](MxLaw/Resico.lean#L507) |
+| 35 | `MxLaw.Resico` | `resico_2027_cap_expansion_savings` | [MxLaw/Resico.lean#L621](MxLaw/Resico.lean#L621) |
+| 36 | `MxLaw.AguinaldoPtu2026` | `uma_drift_aguinaldo_2026` | [MxLaw/AguinaldoPtu2026.lean#L107](MxLaw/AguinaldoPtu2026.lean#L107) |
+| 37 | `MxLaw.AguinaldoPtu2026` | `aguinaldo_taxable_for_all_above_smg` | [MxLaw/AguinaldoPtu2026.lean#L128](MxLaw/AguinaldoPtu2026.lean#L128) |
+| 38 | `MxLaw.AguinaldoPtu2026` | `ptu_new_hire_vs_senior_divergence` | [MxLaw/AguinaldoPtu2026.lean#L246](MxLaw/AguinaldoPtu2026.lean#L246) |
+| 39 | `MxLaw.LiquidacionLft` | `voluntary_resignation_15yr_cliff_general` | [MxLaw/LiquidacionLft.lean#L105](MxLaw/LiquidacionLft.lean#L105) |
+| 40 | `MxLaw.LiquidacionLft` | `prima_antiguedad_general_exempt_vs_zlfn_taxable` | [MxLaw/LiquidacionLft.lean#L160](MxLaw/LiquidacionLft.lean#L160) |
+| 41 | `MxLaw.LiquidacionLft` | `art48_backpay_cap_vs_uncapped` | [MxLaw/LiquidacionLft.lean#L192](MxLaw/LiquidacionLft.lean#L192) |
+| 42 | `MxLaw.Art54Pluris` | `supermajority_exact_threshold` | [MxLaw/Art54Pluris.lean#L40](MxLaw/Art54Pluris.lean#L40) |
+| 43 | `MxLaw.Art54Pluris` | `coalition_vs_party_supermajority_divergence` | [MxLaw/Art54Pluris.lean#L159](MxLaw/Art54Pluris.lean#L159) |
+| 44 | `MxLaw.CffArt81_82` | `every_active_infraction_covered` | [MxLaw/CffArt81_82.lean#L204](MxLaw/CffArt81_82.lean#L204) |
+| 45 | `MxLaw.CffArt81_82` | `exact_orphan_sanctions` | [MxLaw/CffArt81_82.lean#L215](MxLaw/CffArt81_82.lean#L215) |
+| 46 | `MxLaw.CffArt81_82` | `rmf_cannot_fix_cff_orphans` | [MxLaw/CffArt81_82.lean#L252](MxLaw/CffArt81_82.lean#L252) |
+| 47 | `MxLaw.PensionesLss2030` | `lss168_dead_bands_general_2026` | [MxLaw/PensionesLss2030.lean#L91](MxLaw/PensionesLss2030.lean#L91) |
+| 48 | `MxLaw.PensionesLss2030` | `lss168_dead_bands_zlfn_2026` | [MxLaw/PensionesLss2030.lean#L117](MxLaw/PensionesLss2030.lean#L117) |
+| 49 | `MxLaw.PensionesLss2030` | `lss168_smg_employer_cliff_2026_and_2030` | [MxLaw/PensionesLss2030.lean#L137](MxLaw/PensionesLss2030.lean#L137) |
+| 50 | `MxLaw.PensionesLss2030` | `lisr151_deduction_cap_crossover_and_erosion` | [MxLaw/PensionesLss2030.lean#L184](MxLaw/PensionesLss2030.lean#L184) |
+| 51 | `MxLaw.ErrorDeSaltoScjn` | `no_jump_error_iff_not_has_jump` | [MxLaw/ErrorDeSaltoScjn.lean#L80](MxLaw/ErrorDeSaltoScjn.lean#L80) |
+| 52 | `MxLaw.ErrorDeSaltoScjn` | `subsidio_empleo_2026_has_jump_error` | [MxLaw/ErrorDeSaltoScjn.lean#L140](MxLaw/ErrorDeSaltoScjn.lean#L140) |
+| 53 | `MxLaw.ErrorDeSaltoScjn` | `marginal_bracket_structure_prevents_jump_error` | [MxLaw/ErrorDeSaltoScjn.lean#L278](MxLaw/ErrorDeSaltoScjn.lean#L278) |
+| 54 | `MxLaw.JurisprudenciaLaboral` | `art48_compound_overtakes_uncapped_at_month_118` | [MxLaw/JurisprudenciaLaboral.lean#L170](MxLaw/JurisprudenciaLaboral.lean#L170) |
+| 55 | `MxLaw.JurisprudenciaLaboral` | `issste_2026_cap_divergence` | [MxLaw/JurisprudenciaLaboral.lean#L206](MxLaw/JurisprudenciaLaboral.lean#L206) |
+| 56 | `MxLaw.BillLinter` | `lintBill_empty_is_clean` | [MxLaw/BillLinter.lean#L171](MxLaw/BillLinter.lean#L171) |
+| 57 | `MxLaw.BillLinter` | `replay_dof_2024_09_15_cpeum_art95_caught` | [MxLaw/BillLinter.lean#L207](MxLaw/BillLinter.lean#L207) |
+| 58 | `MxLaw.BillLinter` | `lint_aguinaldo_30d_tax_explosion` | [MxLaw/BillLinter.lean#L276](MxLaw/BillLinter.lean#L276) |
+| 59 | `MxLaw.CpeumAuditoria` | `cpeum_complete_coverage_136` | [MxLaw/CpeumAuditoria.lean#L68](MxLaw/CpeumAuditoria.lean#L68) |
+| 60 | `MxLaw.CpeumAuditoria` | `scjn_presidency_art94_vs_art97_contradiction` | [MxLaw/CpeumAuditoria.lean#L95](MxLaw/CpeumAuditoria.lean#L95) |
+| 61 | `MxLaw.CpeumAuditoria` | `tdj_art100_pigeonhole_recusal_impossible` | [MxLaw/CpeumAuditoria.lean#L111](MxLaw/CpeumAuditoria.lean#L111) |
+| 62 | `MxLaw.CpeumAuditoria` | `art74_iv_transition_budget_zero_days` | [MxLaw/CpeumAuditoria.lean#L149](MxLaw/CpeumAuditoria.lean#L149) |
+| 63 | `MxLaw.AmparoAuditoria` | `amparo_audit_counts` | [MxLaw/AmparoAuditoria.lean#L44](MxLaw/AmparoAuditoria.lean#L44) |
+| 64 | `MxLaw.AmparoAuditoria` | `extradition_art126_vs_art127_antinomy` | [MxLaw/AmparoAuditoria.lean#L63](MxLaw/AmparoAuditoria.lean#L63) |
+| 65 | `MxLaw.AmparoAuditoria` | `art158_wrong_title_reference` | [MxLaw/AmparoAuditoria.lean#L85](MxLaw/AmparoAuditoria.lean#L85) |
+| 66 | `MxLaw.CnppAuditoria` | `cnpp_audit_counts` | [MxLaw/CnppAuditoria.lean#L30](MxLaw/CnppAuditoria.lean#L30) |
+| 67 | `MxLaw.CnppAuditoria` | `art476_hearing_windows_disjoint` | [MxLaw/CnppAuditoria.lean#L54](MxLaw/CnppAuditoria.lean#L54) |
+| 68 | `MxLaw.CnppAuditoria` | `electronic_notification_art82_vs_art87_clash` | [MxLaw/CnppAuditoria.lean#L78](MxLaw/CnppAuditoria.lean#L78) |
+| 69 | `MxLaw.CnppAuditoria` | `art239_art240_seizure_polarity_inversion` | [MxLaw/CnppAuditoria.lean#L127](MxLaw/CnppAuditoria.lean#L127) |
+| 70 | `MxLaw.ParchesVerificados` | `parches_inventory` | [MxLaw/ParchesVerificados.lean#L82](MxLaw/ParchesVerificados.lean#L82) |
+| 71 | `MxLaw.ParchesVerificados` | `subsidio_phaseout_eliminates_cliff` | [MxLaw/ParchesVerificados.lean#L417](MxLaw/ParchesVerificados.lean#L417) |
+| 72 | `MxLaw.ParchesVerificados` | `lss_art36_phaseout_eliminates_cliff` | [MxLaw/ParchesVerificados.lean#L1113](MxLaw/ParchesVerificados.lean#L1113) |
+| 73 | `MxLaw.ParchesVerificados` | `partial_two_cliff_patch_still_fails_at_smg` | [MxLaw/ParchesVerificados.lean#L1243](MxLaw/ParchesVerificados.lean#L1243) |
+| 74 | `MxLaw.ParchesVerificados` | `three_cliff_phaseout_zero_losers_and_emtr_bound_2026` | [MxLaw/ParchesVerificados.lean#L1477](MxLaw/ParchesVerificados.lean#L1477) |
+| 75 | `MxLaw.ParchesVerificados` | `zlfn_phaseout_zero_losers_and_emtr_bound_2026` | [MxLaw/ParchesVerificados.lean#L1765](MxLaw/ParchesVerificados.lean#L1765) |
+| 76 | `MxLaw.ParchesVerificados` | `self_indexing_decree_and_art36_for_any_smg` | [MxLaw/ParchesVerificados.lean#L1874](MxLaw/ParchesVerificados.lean#L1874) |
+| 77 | `MxLaw.ParchesVerificados` | `resico_marginal_eliminates_all_cliffs` | [MxLaw/ParchesVerificados.lean#L560](MxLaw/ParchesVerificados.lean#L560) |
+| 78 | `MxLaw.ParchesVerificados` | `cpeum_art100_tdj_recusal_fix_iff` | [MxLaw/ParchesVerificados.lean#L717](MxLaw/ParchesVerificados.lean#L717) |
+| 79 | `MxLaw.SalarioMinimoCascada` | `overtime_above_smg_always_taxable` | [MxLaw/SalarioMinimoCascada.lean#L111](MxLaw/SalarioMinimoCascada.lean#L111) |
+| 80 | `MxLaw.SalarioMinimoCascada` | `overtime_cliff_general_9h_and_12h` | [MxLaw/SalarioMinimoCascada.lean#L123](MxLaw/SalarioMinimoCascada.lean#L123) |
+| 81 | `MxLaw.SalarioMinimoCascada` | `overtime_cliff_zlfn_hits_5uma_cap_in_2030` | [MxLaw/SalarioMinimoCascada.lean#L141](MxLaw/SalarioMinimoCascada.lean#L141) |
+| 82 | `MxLaw.SalarioMinimoCascada` | `fonacot_cap_doubles_above_smg` | [MxLaw/SalarioMinimoCascada.lean#L176](MxLaw/SalarioMinimoCascada.lean#L176) |
+| 83 | `MxLaw.SalarioMinimoCascada` | `prevision_social_floor_prevents_cliff` | [MxLaw/SalarioMinimoCascada.lean#L226](MxLaw/SalarioMinimoCascada.lean#L226) |
+| 84 | `MxLaw.SalarioMinimoCascada` | `prevision_social_uma_erosion_2026` | [MxLaw/SalarioMinimoCascada.lean#L239](MxLaw/SalarioMinimoCascada.lean#L239) |
+| 85 | `MxLaw.SalarioMinimoCascada` | `workplace_death_indemnity_2026_general_vs_zlfn` | [MxLaw/SalarioMinimoCascada.lean#L269](MxLaw/SalarioMinimoCascada.lean#L269) |
+| 86 | `MxLaw.SalarioMinimoCascada` | `smg_plus_one_cent_quadruple_shock_2026` | [MxLaw/SalarioMinimoCascada.lean#L348](MxLaw/SalarioMinimoCascada.lean#L348) |
+| 87 | `MxLaw.RetiroAfore2026` | `transitorio_cuarto_ramp_2021_2031` | [MxLaw/RetiroAfore2026.lean#L106](MxLaw/RetiroAfore2026.lean#L106) |
+| 88 | `MxLaw.RetiroAfore2026` | `one_week_cliff` | [MxLaw/RetiroAfore2026.lean#L124](MxLaw/RetiroAfore2026.lean#L124) |
+| 89 | `MxLaw.RetiroAfore2026` | `january_first_trap` | [MxLaw/RetiroAfore2026.lean#L142](MxLaw/RetiroAfore2026.lean#L142) |
+| 90 | `MxLaw.RetiroAfore2026` | `art170_matrix_closed_form` | [MxLaw/RetiroAfore2026.lean#L250](MxLaw/RetiroAfore2026.lean#L250) |
+| 91 | `MxLaw.RetiroAfore2026` | `cliff_2026_874_vs_875` | [MxLaw/RetiroAfore2026.lean#L268](MxLaw/RetiroAfore2026.lean#L268) |
+| 92 | `MxLaw.RetiroAfore2026` | `waiting_penalty_during_ramp` | [MxLaw/RetiroAfore2026.lean#L332](MxLaw/RetiroAfore2026.lean#L332) |
+| 93 | `MxLaw.RetiroAfore2026` | `five_year_wait_2026_vs_2031` | [MxLaw/RetiroAfore2026.lean#L366](MxLaw/RetiroAfore2026.lean#L366) |
+| 94 | `MxLaw.RetiroAfore2026` | `wage_row_cliffs` | [MxLaw/RetiroAfore2026.lean#L410](MxLaw/RetiroAfore2026.lean#L410) |
+| 95 | `MxLaw.RetiroAfore2026` | `art170_first_row_empty_2026` | [MxLaw/RetiroAfore2026.lean#L426](MxLaw/RetiroAfore2026.lean#L426) |
+| 96 | `MxLaw.RetiroAfore2026` | `art170_uncovered_band_2026` | [MxLaw/RetiroAfore2026.lean#L448](MxLaw/RetiroAfore2026.lean#L448) |
+| 97 | `MxLaw.RetiroAfore2026` | `art158_early_retirement_band` | [MxLaw/RetiroAfore2026.lean#L504](MxLaw/RetiroAfore2026.lean#L504) |
+| 98 | `MxLaw.RetiroAfore2026` | `ley73_ley97_week_gap_at_65` | [MxLaw/RetiroAfore2026.lean#L560](MxLaw/RetiroAfore2026.lean#L560) |
+| 99 | `MxLaw.RetiroAfore2026` | `bienestar_complement_flattens_matrix` | [MxLaw/RetiroAfore2026.lean#L593](MxLaw/RetiroAfore2026.lean#L593) |
+| 100 | `MxLaw.RetiroAfore2026` | `cuota_social_dead_rows_2026` | [MxLaw/RetiroAfore2026.lean#L664](MxLaw/RetiroAfore2026.lean#L664) |
+| 101 | `MxLaw.CondominioMexico` | `coverage_complete` | [MxLaw/CondominioMexico.lean#L175](MxLaw/CondominioMexico.lean#L175) |
+| 102 | `MxLaw.CondominioMexico` | `last_call_single_vote_binds` | [MxLaw/CondominioMexico.lean#L192](MxLaw/CondominioMexico.lean#L192) |
+| 103 | `MxLaw.CondominioMexico` | `last_call_collapse_26_of_29` | [MxLaw/CondominioMexico.lean#L200](MxLaw/CondominioMexico.lean#L200) |
+| 104 | `MxLaw.CondominioMexico` | `edomex_puebla_valid_but_powerless` | [MxLaw/CondominioMexico.lean#L213](MxLaw/CondominioMexico.lean#L213) |
+| 105 | `MxLaw.CondominioMexico` | `slp_only_floor_on_last_call` | [MxLaw/CondominioMexico.lean#L223](MxLaw/CondominioMexico.lean#L223) |
+| 106 | `MxLaw.CondominioMexico` | `quorum_ladder_never_rises` | [MxLaw/CondominioMexico.lean#L231](MxLaw/CondominioMexico.lean#L231) |
+| 107 | `MxLaw.CondominioMexico` | `veracruz_second_call_17_percent_binds` | [MxLaw/CondominioMexico.lean#L250](MxLaw/CondominioMexico.lean#L250) |
+| 108 | `MxLaw.CondominioMexico` | `first_call_boycott_map` | [MxLaw/CondominioMexico.lean#L269](MxLaw/CondominioMexico.lean#L269) |
+| 109 | `MxLaw.CondominioMexico` | `extraordinary_permanent_deadlock` | [MxLaw/CondominioMexico.lean#L291](MxLaw/CondominioMexico.lean#L291) |
+| 110 | `MxLaw.CondominioMexico` | `delinquency_lock_by_state` | [MxLaw/CondominioMexico.lean#L434](MxLaw/CondominioMexico.lean#L434) |
+| 111 | `MxLaw.CondominioMexico` | `forced_sale_enforcement_paradox` | [MxLaw/CondominioMexico.lean#L454](MxLaw/CondominioMexico.lean#L454) |
+| 112 | `MxLaw.CondominioMexico` | `rescaled_base_never_locks` | [MxLaw/CondominioMexico.lean#L463](MxLaw/CondominioMexico.lean#L463) |
+| 113 | `MxLaw.CondominioMexico` | `chiapas_rescaled_concentration` | [MxLaw/CondominioMexico.lean#L470](MxLaw/CondominioMexico.lean#L470) |
+| 114 | `MxLaw.CondominioMexico` | `nl_vote_without_quorum_paradox` | [MxLaw/CondominioMexico.lean#L484](MxLaw/CondominioMexico.lean#L484) |
+| 115 | `MxLaw.CondominioMexico` | `nl_delinquents_hold_deed_veto` | [MxLaw/CondominioMexico.lean#L493](MxLaw/CondominioMexico.lean#L493) |
+| 116 | `MxLaw.CondominioMexico` | `attendance_cliff_not_monotone` | [MxLaw/CondominioMexico.lean#L600](MxLaw/CondominioMexico.lean#L600) |
+| 117 | `MxLaw.CondominioMexico` | `bcs_art32_vs_32bis_conflict` | [MxLaw/CondominioMexico.lean#L607](MxLaw/CondominioMexico.lean#L607) |
+| 118 | `MxLaw.CondominioMexico` | `same_building_different_outcomes` | [MxLaw/CondominioMexico.lean#L624](MxLaw/CondominioMexico.lean#L624) |
+| 119 | `MxLaw.CondominioMexico` | `same_law_threshold_conflict` | [MxLaw/CondominioMexico.lean#L688](MxLaw/CondominioMexico.lean#L688) |
+| 120 | `MxLaw.CondominioMexico` | `slp_fine_unit_conflict` | [MxLaw/CondominioMexico.lean#L869](MxLaw/CondominioMexico.lean#L869) |
+| 121 | `MxLaw.OptimoSalarial` | `envelope_feasible` | [MxLaw/OptimoSalarial.lean#L82](MxLaw/OptimoSalarial.lean#L82) |
+| 122 | `MxLaw.OptimoSalarial` | `envelope_pointwise_optimal` | [MxLaw/OptimoSalarial.lean#L176](MxLaw/OptimoSalarial.lean#L176) |
+| 123 | `MxLaw.OptimoSalarial` | `envelope_minimizes_total_cost_for_any_distribution` | [MxLaw/OptimoSalarial.lean#L207](MxLaw/OptimoSalarial.lean#L207) |
+| 124 | `MxLaw.OptimoSalarial` | `payroll_reform_trilemma` | [MxLaw/OptimoSalarial.lean#L250](MxLaw/OptimoSalarial.lean#L250) |
+| 125 | `MxLaw.OptimoSalarial` | `four_account_accounting_identity` | [MxLaw/OptimoSalarial.lean#L292](MxLaw/OptimoSalarial.lean#L292) |
+| 126 | `MxLaw.OptimoSalarial` | `two_instrument_exact_realization` | [MxLaw/OptimoSalarial.lean#L305](MxLaw/OptimoSalarial.lean#L305) |
+| 127 | `MxLaw.OptimoSalarial` | `mexico_2026_general_optimal_for_any_emtr_ge_38` | [MxLaw/OptimoSalarial.lean#L474](MxLaw/OptimoSalarial.lean#L474) |
+| 128 | `MxLaw.OptimoSalarial` | `mexico_2026_zlfn_optimal_for_any_emtr_ge_38` | [MxLaw/OptimoSalarial.lean#L513](MxLaw/OptimoSalarial.lean#L513) |
+| 129 | `MxLaw.OptimoSalarial` | `mexico_2026_optimal_catchup_brackets` | [MxLaw/OptimoSalarial.lean#L544](MxLaw/OptimoSalarial.lean#L544) |
+| 130 | `MxLaw.OptimoSalarial` | `eternal_two_slope_closed_form_optimality` | [MxLaw/OptimoSalarial.lean#L576](MxLaw/OptimoSalarial.lean#L576) |
 
 > **Not legal advice:** Nothing in this repository constitutes legal, tax, labor, or compliance advice, nor an official determination of *vigencia*.

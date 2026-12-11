@@ -20,6 +20,7 @@ import MxLaw.Mutation
 import MxLaw.SalarioMinimoCascada
 import MxLaw.RetiroAfore2026
 import MxLaw.CondominioMexico
+import MxLaw.OptimoSalarial
 
 /-!
 # Audit.lean — Automated Axiom Audit for All Formal Lean 4 Proof Modules
@@ -176,3 +177,15 @@ three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) appears.
 #print axioms MxLaw.CondominioMexico.same_building_different_outcomes
 #print axioms MxLaw.CondominioMexico.same_law_threshold_conflict
 #print axioms MxLaw.CondominioMexico.slp_fine_unit_conflict
+
+-- 8. Closed-form mechanism-design optimality & Eternal 2-Slope (Clause A & B)
+#print axioms MxLaw.OptimoSalarial.envelope_feasible
+#print axioms MxLaw.OptimoSalarial.envelope_pointwise_optimal
+#print axioms MxLaw.OptimoSalarial.envelope_minimizes_total_cost_for_any_distribution
+#print axioms MxLaw.OptimoSalarial.payroll_reform_trilemma
+#print axioms MxLaw.OptimoSalarial.four_account_accounting_identity
+#print axioms MxLaw.OptimoSalarial.two_instrument_exact_realization
+#print axioms MxLaw.OptimoSalarial.mexico_2026_general_optimal_for_any_emtr_ge_38
+#print axioms MxLaw.OptimoSalarial.mexico_2026_zlfn_optimal_for_any_emtr_ge_38
+#print axioms MxLaw.OptimoSalarial.mexico_2026_optimal_catchup_brackets
+#print axioms MxLaw.OptimoSalarial.eternal_two_slope_closed_form_optimality

@@ -23,6 +23,7 @@
     {"name": "Mutation", "lean_module": "MxLaw.Mutation", "category": "test", "formal": false},
     {"name": "SalarioMinimoCascada", "lean_module": "MxLaw.SalarioMinimoCascada", "category": "statutory", "formal": true},
     {"name": "RetiroAfore2026", "lean_module": "MxLaw.RetiroAfore2026", "category": "statutory", "formal": true},
-    {"name": "CondominioMexico", "lean_module": "MxLaw.CondominioMexico", "category": "statutory", "formal": true}
+    {"name": "CondominioMexico", "lean_module": "MxLaw.CondominioMexico", "category": "statutory", "formal": true},
+    {"name": "OptimoSalarial", "lean_module": "MxLaw.OptimoSalarial", "category": "patch", "formal": true}
   ]
 }

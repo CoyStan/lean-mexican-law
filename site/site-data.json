@@ -35,11 +35,11 @@
     "defect_cards_repealed": 68,
     "defect_cards_missing": 33,
     "instruments_with_defects": 101,
-    "lean_modules_total": 846,
-    "hand_modules": 22,
-    "formal_modules": 19,
+    "lean_modules_total": 847,
+    "hand_modules": 23,
+    "formal_modules": 20,
     "mutation_tests": 8,
-    "audited_theorems": 120,
+    "audited_theorems": 130,
     "proposals_total": 25,
     "proposals_hygiene": 15,
     "proposals_alternatives": 10,
@@ -15387,6 +15387,76 @@
       "theorem": "slp_fine_unit_conflict",
       "file": "MxLaw/CondominioMexico.lean",
       "line": 869
+    },
+    {
+      "full_name": "MxLaw.OptimoSalarial.envelope_feasible",
+      "module": "OptimoSalarial",
+      "theorem": "envelope_feasible",
+      "file": "MxLaw/OptimoSalarial.lean",
+      "line": 82
+    },
+    {
+      "full_name": "MxLaw.OptimoSalarial.envelope_pointwise_optimal",
+      "module": "OptimoSalarial",
+      "theorem": "envelope_pointwise_optimal",
+      "file": "MxLaw/OptimoSalarial.lean",
+      "line": 176
+    },
+    {
+      "full_name": "MxLaw.OptimoSalarial.envelope_minimizes_total_cost_for_any_distribution",
+      "module": "OptimoSalarial",
+      "theorem": "envelope_minimizes_total_cost_for_any_distribution",
+      "file": "MxLaw/OptimoSalarial.lean",
+      "line": 207
+    },
+    {
+      "full_name": "MxLaw.OptimoSalarial.payroll_reform_trilemma",
+      "module": "OptimoSalarial",
+      "theorem": "payroll_reform_trilemma",
+      "file": "MxLaw/OptimoSalarial.lean",
+      "line": 250
+    },
+    {
+      "full_name": "MxLaw.OptimoSalarial.four_account_accounting_identity",
+      "module": "OptimoSalarial",
+      "theorem": "four_account_accounting_identity",
+      "file": "MxLaw/OptimoSalarial.lean",
+      "line": 292
+    },
+    {
+      "full_name": "MxLaw.OptimoSalarial.two_instrument_exact_realization",
+      "module": "OptimoSalarial",
+      "theorem": "two_instrument_exact_realization",
+      "file": "MxLaw/OptimoSalarial.lean",
+      "line": 305
+    },
+    {
+      "full_name": "MxLaw.OptimoSalarial.mexico_2026_general_optimal_for_any_emtr_ge_38",
+      "module": "OptimoSalarial",
+      "theorem": "mexico_2026_general_optimal_for_any_emtr_ge_38",
+      "file": "MxLaw/OptimoSalarial.lean",
+      "line": 474
+    },
+    {
+      "full_name": "MxLaw.OptimoSalarial.mexico_2026_zlfn_optimal_for_any_emtr_ge_38",
+      "module": "OptimoSalarial",
+      "theorem": "mexico_2026_zlfn_optimal_for_any_emtr_ge_38",
+      "file": "MxLaw/OptimoSalarial.lean",
+      "line": 513
+    },
+    {
+      "full_name": "MxLaw.OptimoSalarial.mexico_2026_optimal_catchup_brackets",
+      "module": "OptimoSalarial",
+      "theorem": "mexico_2026_optimal_catchup_brackets",
+      "file": "MxLaw/OptimoSalarial.lean",
+      "line": 544
+    },
+    {
+      "full_name": "MxLaw.OptimoSalarial.eternal_two_slope_closed_form_optimality",
+      "module": "OptimoSalarial",
+      "theorem": "eternal_two_slope_closed_form_optimality",
+      "file": "MxLaw/OptimoSalarial.lean",
+      "line": 576
     }
   ],
   "editorial_scalars": {
