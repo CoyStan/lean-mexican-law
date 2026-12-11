@@ -3639,8 +3639,9 @@ PARCHES_THEOREMS = [
     "cnpp_art476_single_window_nonempty", "cpeum_art100_tdj_recusal_fix_iff", "lss_art36_phaseout_eliminates_cliff",
     "aguinaldo_and_zlfn_uma_patches_verified", "lisr151_and_issste_cap_restoration_verified",
     "partial_two_cliff_patch_still_fails_at_smg", "three_cliff_phaseout_zero_losers_and_emtr_bound_2026",
+    "zlfn_phaseout_zero_losers_and_emtr_bound_2026",
 ]
-assert len(PARCHES_THEOREMS) == 13
+assert len(PARCHES_THEOREMS) == 14
 assert re.findall(r"^theorem (\w+) :", parches_src, re.M) == PARCHES_THEOREMS
 parches_code = re.sub(r"`[^`\n]*`", "", parches_src)
 assert not re.search(r"\bsorry\b", parches_code) and not re.search(r"\bnative_decide\b", parches_code)

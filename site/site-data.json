@@ -39,7 +39,7 @@
     "hand_modules": 22,
     "formal_modules": 19,
     "mutation_tests": 8,
-    "audited_theorems": 118,
+    "audited_theorems": 119,
     "proposals_total": 25,
     "proposals_hygiene": 15,
     "proposals_alternatives": 10,
@@ -15065,6 +15065,13 @@
       "theorem": "three_cliff_phaseout_zero_losers_and_emtr_bound_2026",
       "file": "MxLaw/ParchesVerificados.lean",
       "line": 1477
+    },
+    {
+      "full_name": "MxLaw.ParchesVerificados.zlfn_phaseout_zero_losers_and_emtr_bound_2026",
+      "module": "ParchesVerificados",
+      "theorem": "zlfn_phaseout_zero_losers_and_emtr_bound_2026",
+      "file": "MxLaw/ParchesVerificados.lean",
+      "line": 1765
     },
     {
       "full_name": "MxLaw.ParchesVerificados.resico_marginal_eliminates_all_cliffs",
