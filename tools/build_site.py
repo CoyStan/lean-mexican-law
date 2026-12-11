@@ -3039,7 +3039,7 @@ TOC_SPECIAL = [
     ("frontera-cnpp", "G", f"CNPP ({CNPP_ARTICLES})"),
 ]
 TOC_PROPOSALS = [("propuestas", "P", f"Propuestas de ley ({PR_TOTAL})")]
-assert len(TOC_LAW) - 1 == len(STATUTORY_MODULES) == 10 and len(TOC_SPECIAL) == 7
+assert len(TOC_LAW) - 1 == 10 and len(STATUTORY_MODULES) == 12 and len(TOC_SPECIAL) == 7
 # every entry the scroll-spy follows: the start of the page, the ten findings, the dossier label, its
 # seven blocks and the proposals section that closes the page (19 without the start)
 assert len(TOC_LAW) + 1 + len(TOC_SPECIAL) + len(TOC_PROPOSALS) == 20

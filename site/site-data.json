@@ -35,11 +35,11 @@
     "defect_cards_repealed": 68,
     "defect_cards_missing": 33,
     "instruments_with_defects": 101,
-    "lean_modules_total": 843,
-    "hand_modules": 19,
-    "formal_modules": 17,
+    "lean_modules_total": 845,
+    "hand_modules": 21,
+    "formal_modules": 19,
     "mutation_tests": 8,
-    "audited_theorems": 77,
+    "audited_theorems": 111,
     "proposals_total": 25,
     "proposals_hygiene": 15,
     "proposals_alternatives": 10,
@@ -15086,6 +15086,244 @@
       "theorem": "smg_plus_one_cent_quadruple_shock_2026",
       "file": "MxLaw/SalarioMinimoCascada.lean",
       "line": 346
+    },
+    {
+      "full_name": "MxLaw.RetiroAfore2026.transitorio_cuarto_ramp_2021_2031",
+      "module": "RetiroAfore2026",
+      "theorem": "transitorio_cuarto_ramp_2021_2031",
+      "file": "MxLaw/RetiroAfore2026.lean",
+      "line": 104
+    },
+    {
+      "full_name": "MxLaw.RetiroAfore2026.one_week_cliff",
+      "module": "RetiroAfore2026",
+      "theorem": "one_week_cliff",
+      "file": "MxLaw/RetiroAfore2026.lean",
+      "line": 122
+    },
+    {
+      "full_name": "MxLaw.RetiroAfore2026.january_first_trap",
+      "module": "RetiroAfore2026",
+      "theorem": "january_first_trap",
+      "file": "MxLaw/RetiroAfore2026.lean",
+      "line": 140
+    },
+    {
+      "full_name": "MxLaw.RetiroAfore2026.art170_matrix_closed_form",
+      "module": "RetiroAfore2026",
+      "theorem": "art170_matrix_closed_form",
+      "file": "MxLaw/RetiroAfore2026.lean",
+      "line": 248
+    },
+    {
+      "full_name": "MxLaw.RetiroAfore2026.cliff_2026_874_vs_875",
+      "module": "RetiroAfore2026",
+      "theorem": "cliff_2026_874_vs_875",
+      "file": "MxLaw/RetiroAfore2026.lean",
+      "line": 266
+    },
+    {
+      "full_name": "MxLaw.RetiroAfore2026.waiting_penalty_during_ramp",
+      "module": "RetiroAfore2026",
+      "theorem": "waiting_penalty_during_ramp",
+      "file": "MxLaw/RetiroAfore2026.lean",
+      "line": 330
+    },
+    {
+      "full_name": "MxLaw.RetiroAfore2026.five_year_wait_2026_vs_2031",
+      "module": "RetiroAfore2026",
+      "theorem": "five_year_wait_2026_vs_2031",
+      "file": "MxLaw/RetiroAfore2026.lean",
+      "line": 364
+    },
+    {
+      "full_name": "MxLaw.RetiroAfore2026.wage_row_cliffs",
+      "module": "RetiroAfore2026",
+      "theorem": "wage_row_cliffs",
+      "file": "MxLaw/RetiroAfore2026.lean",
+      "line": 408
+    },
+    {
+      "full_name": "MxLaw.RetiroAfore2026.art170_first_row_empty_2026",
+      "module": "RetiroAfore2026",
+      "theorem": "art170_first_row_empty_2026",
+      "file": "MxLaw/RetiroAfore2026.lean",
+      "line": 424
+    },
+    {
+      "full_name": "MxLaw.RetiroAfore2026.art170_uncovered_band_2026",
+      "module": "RetiroAfore2026",
+      "theorem": "art170_uncovered_band_2026",
+      "file": "MxLaw/RetiroAfore2026.lean",
+      "line": 446
+    },
+    {
+      "full_name": "MxLaw.RetiroAfore2026.art158_early_retirement_band",
+      "module": "RetiroAfore2026",
+      "theorem": "art158_early_retirement_band",
+      "file": "MxLaw/RetiroAfore2026.lean",
+      "line": 502
+    },
+    {
+      "full_name": "MxLaw.RetiroAfore2026.ley73_ley97_week_gap_at_65",
+      "module": "RetiroAfore2026",
+      "theorem": "ley73_ley97_week_gap_at_65",
+      "file": "MxLaw/RetiroAfore2026.lean",
+      "line": 558
+    },
+    {
+      "full_name": "MxLaw.RetiroAfore2026.bienestar_complement_flattens_matrix",
+      "module": "RetiroAfore2026",
+      "theorem": "bienestar_complement_flattens_matrix",
+      "file": "MxLaw/RetiroAfore2026.lean",
+      "line": 591
+    },
+    {
+      "full_name": "MxLaw.RetiroAfore2026.cuota_social_dead_rows_2026",
+      "module": "RetiroAfore2026",
+      "theorem": "cuota_social_dead_rows_2026",
+      "file": "MxLaw/RetiroAfore2026.lean",
+      "line": 662
+    },
+    {
+      "full_name": "MxLaw.CondominioMexico.coverage_complete",
+      "module": "CondominioMexico",
+      "theorem": "coverage_complete",
+      "file": "MxLaw/CondominioMexico.lean",
+      "line": 175
+    },
+    {
+      "full_name": "MxLaw.CondominioMexico.last_call_single_vote_binds",
+      "module": "CondominioMexico",
+      "theorem": "last_call_single_vote_binds",
+      "file": "MxLaw/CondominioMexico.lean",
+      "line": 192
+    },
+    {
+      "full_name": "MxLaw.CondominioMexico.last_call_collapse_26_of_29",
+      "module": "CondominioMexico",
+      "theorem": "last_call_collapse_26_of_29",
+      "file": "MxLaw/CondominioMexico.lean",
+      "line": 200
+    },
+    {
+      "full_name": "MxLaw.CondominioMexico.edomex_puebla_valid_but_powerless",
+      "module": "CondominioMexico",
+      "theorem": "edomex_puebla_valid_but_powerless",
+      "file": "MxLaw/CondominioMexico.lean",
+      "line": 213
+    },
+    {
+      "full_name": "MxLaw.CondominioMexico.slp_only_floor_on_last_call",
+      "module": "CondominioMexico",
+      "theorem": "slp_only_floor_on_last_call",
+      "file": "MxLaw/CondominioMexico.lean",
+      "line": 223
+    },
+    {
+      "full_name": "MxLaw.CondominioMexico.quorum_ladder_never_rises",
+      "module": "CondominioMexico",
+      "theorem": "quorum_ladder_never_rises",
+      "file": "MxLaw/CondominioMexico.lean",
+      "line": 231
+    },
+    {
+      "full_name": "MxLaw.CondominioMexico.veracruz_second_call_17_percent_binds",
+      "module": "CondominioMexico",
+      "theorem": "veracruz_second_call_17_percent_binds",
+      "file": "MxLaw/CondominioMexico.lean",
+      "line": 250
+    },
+    {
+      "full_name": "MxLaw.CondominioMexico.first_call_boycott_map",
+      "module": "CondominioMexico",
+      "theorem": "first_call_boycott_map",
+      "file": "MxLaw/CondominioMexico.lean",
+      "line": 269
+    },
+    {
+      "full_name": "MxLaw.CondominioMexico.extraordinary_permanent_deadlock",
+      "module": "CondominioMexico",
+      "theorem": "extraordinary_permanent_deadlock",
+      "file": "MxLaw/CondominioMexico.lean",
+      "line": 291
+    },
+    {
+      "full_name": "MxLaw.CondominioMexico.delinquency_lock_by_state",
+      "module": "CondominioMexico",
+      "theorem": "delinquency_lock_by_state",
+      "file": "MxLaw/CondominioMexico.lean",
+      "line": 434
+    },
+    {
+      "full_name": "MxLaw.CondominioMexico.forced_sale_enforcement_paradox",
+      "module": "CondominioMexico",
+      "theorem": "forced_sale_enforcement_paradox",
+      "file": "MxLaw/CondominioMexico.lean",
+      "line": 454
+    },
+    {
+      "full_name": "MxLaw.CondominioMexico.rescaled_base_never_locks",
+      "module": "CondominioMexico",
+      "theorem": "rescaled_base_never_locks",
+      "file": "MxLaw/CondominioMexico.lean",
+      "line": 463
+    },
+    {
+      "full_name": "MxLaw.CondominioMexico.chiapas_rescaled_concentration",
+      "module": "CondominioMexico",
+      "theorem": "chiapas_rescaled_concentration",
+      "file": "MxLaw/CondominioMexico.lean",
+      "line": 470
+    },
+    {
+      "full_name": "MxLaw.CondominioMexico.nl_vote_without_quorum_paradox",
+      "module": "CondominioMexico",
+      "theorem": "nl_vote_without_quorum_paradox",
+      "file": "MxLaw/CondominioMexico.lean",
+      "line": 484
+    },
+    {
+      "full_name": "MxLaw.CondominioMexico.nl_delinquents_hold_deed_veto",
+      "module": "CondominioMexico",
+      "theorem": "nl_delinquents_hold_deed_veto",
+      "file": "MxLaw/CondominioMexico.lean",
+      "line": 493
+    },
+    {
+      "full_name": "MxLaw.CondominioMexico.attendance_cliff_not_monotone",
+      "module": "CondominioMexico",
+      "theorem": "attendance_cliff_not_monotone",
+      "file": "MxLaw/CondominioMexico.lean",
+      "line": 600
+    },
+    {
+      "full_name": "MxLaw.CondominioMexico.bcs_art32_vs_32bis_conflict",
+      "module": "CondominioMexico",
+      "theorem": "bcs_art32_vs_32bis_conflict",
+      "file": "MxLaw/CondominioMexico.lean",
+      "line": 607
+    },
+    {
+      "full_name": "MxLaw.CondominioMexico.same_building_different_outcomes",
+      "module": "CondominioMexico",
+      "theorem": "same_building_different_outcomes",
+      "file": "MxLaw/CondominioMexico.lean",
+      "line": 624
+    },
+    {
+      "full_name": "MxLaw.CondominioMexico.same_law_threshold_conflict",
+      "module": "CondominioMexico",
+      "theorem": "same_law_threshold_conflict",
+      "file": "MxLaw/CondominioMexico.lean",
+      "line": 688
+    },
+    {
+      "full_name": "MxLaw.CondominioMexico.slp_fine_unit_conflict",
+      "module": "CondominioMexico",
+      "theorem": "slp_fine_unit_conflict",
+      "file": "MxLaw/CondominioMexico.lean",
+      "line": 869
     }
   ],
   "editorial_scalars": {

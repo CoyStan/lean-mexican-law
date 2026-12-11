@@ -17,11 +17,13 @@ import MxLaw.CnppAuditoria
 import MxLaw.ParchesVerificados
 import MxLaw.Mutation
 import MxLaw.SalarioMinimoCascada
+import MxLaw.RetiroAfore2026
+import MxLaw.CondominioMexico
 
 /-!
 # Audit.lean — Automated Axiom Audit for All Formal Lean 4 Proof Modules
 
-Prints the exact axioms underlying headline theorems across all 18 formal modules.
+Prints the exact axioms underlying headline theorems across all 21 formal modules.
 `tools/audit.sh` runs `lake env lean Audit.lean` and fails if any axiom outside Lean's
 three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) appears.
 -/
@@ -126,3 +128,41 @@ three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) appears.
 #print axioms MxLaw.SalarioMinimoCascada.prevision_social_uma_erosion_2026
 #print axioms MxLaw.SalarioMinimoCascada.workplace_death_indemnity_2026_general_vs_zlfn
 #print axioms MxLaw.SalarioMinimoCascada.smg_plus_one_cent_quadruple_shock_2026
+
+-- 6. AFORE / LSS Art. 170 retirement guarantee matrix & dead bands
+#print axioms MxLaw.RetiroAfore2026.transitorio_cuarto_ramp_2021_2031
+#print axioms MxLaw.RetiroAfore2026.one_week_cliff
+#print axioms MxLaw.RetiroAfore2026.january_first_trap
+#print axioms MxLaw.RetiroAfore2026.art170_matrix_closed_form
+#print axioms MxLaw.RetiroAfore2026.cliff_2026_874_vs_875
+#print axioms MxLaw.RetiroAfore2026.waiting_penalty_during_ramp
+#print axioms MxLaw.RetiroAfore2026.five_year_wait_2026_vs_2031
+#print axioms MxLaw.RetiroAfore2026.wage_row_cliffs
+#print axioms MxLaw.RetiroAfore2026.art170_first_row_empty_2026
+#print axioms MxLaw.RetiroAfore2026.art170_uncovered_band_2026
+#print axioms MxLaw.RetiroAfore2026.art158_early_retirement_band
+#print axioms MxLaw.RetiroAfore2026.ley73_ley97_week_gap_at_65
+#print axioms MxLaw.RetiroAfore2026.bienestar_complement_flattens_matrix
+#print axioms MxLaw.RetiroAfore2026.cuota_social_dead_rows_2026
+
+-- 7. Cross-state condominium governance across 29 modeled states (+ 3 corpus gaps)
+#print axioms MxLaw.CondominioMexico.coverage_complete
+#print axioms MxLaw.CondominioMexico.last_call_single_vote_binds
+#print axioms MxLaw.CondominioMexico.last_call_collapse_26_of_29
+#print axioms MxLaw.CondominioMexico.edomex_puebla_valid_but_powerless
+#print axioms MxLaw.CondominioMexico.slp_only_floor_on_last_call
+#print axioms MxLaw.CondominioMexico.quorum_ladder_never_rises
+#print axioms MxLaw.CondominioMexico.veracruz_second_call_17_percent_binds
+#print axioms MxLaw.CondominioMexico.first_call_boycott_map
+#print axioms MxLaw.CondominioMexico.extraordinary_permanent_deadlock
+#print axioms MxLaw.CondominioMexico.delinquency_lock_by_state
+#print axioms MxLaw.CondominioMexico.forced_sale_enforcement_paradox
+#print axioms MxLaw.CondominioMexico.rescaled_base_never_locks
+#print axioms MxLaw.CondominioMexico.chiapas_rescaled_concentration
+#print axioms MxLaw.CondominioMexico.nl_vote_without_quorum_paradox
+#print axioms MxLaw.CondominioMexico.nl_delinquents_hold_deed_veto
+#print axioms MxLaw.CondominioMexico.attendance_cliff_not_monotone
+#print axioms MxLaw.CondominioMexico.bcs_art32_vs_32bis_conflict
+#print axioms MxLaw.CondominioMexico.same_building_different_outcomes
+#print axioms MxLaw.CondominioMexico.same_law_threshold_conflict
+#print axioms MxLaw.CondominioMexico.slp_fine_unit_conflict

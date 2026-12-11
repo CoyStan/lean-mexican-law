@@ -231,11 +231,32 @@ def rows_audit(src, theorems):
     return out
 
 
+def rows_relative_range():
+    src = "reviews/relative_range_verifications.json"
+    d = load_json(src)
+    out = []
+    for e in d["entries"]:
+        if e["verdict"] != "confirmed_defect" or e.get("already_in_confirmed_defects"):
+            continue
+        tkey = (e.get("target_unit_id") or "").removeprefix("article:")
+        fid = f"reference:relrange:{e['law_id']}:{e['unit_id']}:{e['span_start']}:{e['category']}:{tkey}"
+        title = f"{e['law_id']} {e['unit_id']} ({e['category']}): «{e['span_text']}» -> {e['target_status']}"
+        out.append(row(
+            fault_id=fid, family="reference", kind="relative_range_" + e["category"],
+            basis="reading", law_id=e["law_id"], unit_id=e["unit_id"],
+            target_law_id=e["target_law_id"], cited_key=tkey,
+            title=title, summary=e["target_finding"], quote=e["citing_quote"],
+            verified_date=e["verified_date"], source_file=src))
+    assert len(out) == d["net_new_confirmed_defects"], (len(out), d["net_new_confirmed_defects"])
+    return out
+
+
 def collect():
     theorems = lean_theorems()
     rows = []
     rows += rows_confirmed_defects()
     rows += rows_cff_orphans()
+    rows += rows_relative_range()
     rows += rows_duplicates()
     rows += rows_zombie_laws()
     rows += rows_zombie_organs()
