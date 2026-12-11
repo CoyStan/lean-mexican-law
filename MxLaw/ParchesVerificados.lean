@@ -1833,4 +1833,109 @@ def realNetPayRevNeutralSymmetricTaper (g : Nat) : Nat :=
 def realNetPayPartialTwoCliffPatchZlfn (g : Nat) : Nat :=
   g - MxLaw.ImssNomina2026.netIsrWithArt96ShieldZlfn g - workerImssZlfnRamp8k g
 
+/-! ## 15. Self-Indexing 2-Step Reform (Executive Decree + 1-Sentence LSS Art. 36, Any Future SMG) -/
+
+/-- Self-indexing Executive Decree Subsidio: anchors base credit to `ISR(S)` for any geographic
+    minimum wage `S` and tapers linearly to `0` across width `ramp`. -/
+def selfIndexingSubsidy (S ramp g : Nat) : Nat :=
+  if g ≤ S then MxLaw.IsrTarifas.grossIsrCentavos S
+  else if g < S + ramp then
+    (MxLaw.IsrTarifas.grossIsrCentavos S * (S + ramp - g)) / ramp
+  else 0
+
+/-- Net monthly ISR under the self-indexing Executive Decree (`CFF Art. 39 fr. III`). -/
+def selfIndexingNetIsr (S ramp g : Nat) : Nat :=
+  MxLaw.IsrTarifas.grossIsrCentavos g - selfIndexingSubsidy S ramp g
+
+/-- Self-indexing 1-sentence `LSS Art. 36` worker IMSS ramp: `0%` at `1.00 * S`, scaling
+    linearly to `100%` at `1.20 * S` (`width = S / 5`). -/
+def selfIndexingWorkerImss (S : Nat) (imssFull : Nat → Nat) (g : Nat) : Nat :=
+  if g ≤ S then 0
+  else if g < S + S / 5 then
+    (imssFull g * (g - S)) / (S / 5)
+  else imssFull g
+
+/-- **Theorem 15 (`self_indexing_decree_and_art36_for_any_smg`)**:
+    Universal future-proof verification of the 2-step self-indexing reform for **any** future
+    minimum wage `S` (2026, 2027, 2030+, Zona General or ZLFN):
+    1. **Executive Decree neutralizes `LISR Art. 96 para. 1` for every `S`:** setting
+       `Subsidio_base(S) = ISR(S)` makes `selfIndexingNetIsr S ramp S = 0` universally,
+       eliminating the `Art. 96` withholding cliff and the December `Art. 97` gap without
+       amending `LISR`.
+    2. **Executive Decree zero-cliff step at `S → S + 1`:** for any `ramp ≥ ISR(S) > 0`,
+       stepping `$0.01` above `S` reduces the subsidy by at most `$0.01`, so net ISR rises by at
+       most normal marginal ISR plus `$0.01`.
+    3. **1-sentence `LSS Art. 36` ramp (`1.00 S → 1.20 S`) zero-cliff step for every `S`:**
+       `1.00 S` stays `100%` exempt (`= 0`) and for any `imssFull (S + 1) ≤ S / 5`, worker IMSS
+       at `S + $0.01` is at most `$0.01`.
+    4. **Concrete 2026 verification (Zona General & ZLFN):** exact `$0` ISR and `$0` IMSS at
+       `1.00 SMG`, and zero net-pay drop at `1.00 SMG + $0.01` in both zones (`$669.30` and
+       `$1,112.17` base Subsidio). -/
+theorem self_indexing_decree_and_art36_for_any_smg :
+    (∀ S ramp : Nat, selfIndexingNetIsr S ramp S = 0) ∧
+    (∀ S ramp : Nat, 1 ≤ ramp → MxLaw.IsrTarifas.grossIsrCentavos S ≤ ramp →
+      selfIndexingSubsidy S ramp S ≤ selfIndexingSubsidy S ramp (S + 1) + 1) ∧
+    (∀ (S : Nat) (imssFull : Nat → Nat), 10 ≤ S → imssFull (S + 1) ≤ S / 5 →
+      selfIndexingWorkerImss S imssFull S = 0 ∧
+      selfIndexingWorkerImss S imssFull (S + 1) ≤ 1) ∧
+    (MxLaw.IsrTarifas.grossIsrCentavos 945120 = 66930 ∧
+     MxLaw.IsrTarifas.grossIsrCentavos 1322610 = 111217 ∧
+     selfIndexingNetIsr 945120 300000 945120 = 0 ∧
+     selfIndexingNetIsr 945120 300000 945121 ≤ 1 ∧
+     selfIndexingWorkerImss 945120 MxLaw.ImssNomina2026.workerImssMonthlyFromGross 945120 = 0 ∧
+     selfIndexingWorkerImss 945120 MxLaw.ImssNomina2026.workerImssMonthlyFromGross 945121 = 0 ∧
+     selfIndexingNetIsr 1322610 800000 1322610 = 0 ∧
+     selfIndexingNetIsr 1322610 800000 1322611 ≤ 1 ∧
+     selfIndexingWorkerImss 1322610 MxLaw.ImssNomina2026.workerImssZlfnMonthlyFromGross 1322610 = 0 ∧
+     selfIndexingWorkerImss 1322610 MxLaw.ImssNomina2026.workerImssZlfnMonthlyFromGross 1322611 = 0) := by
+  refine ⟨?_, ?_, ?_, by decide⟩
+  · intro S ramp
+    unfold selfIndexingNetIsr selfIndexingSubsidy
+    simp
+  · intro S ramp hramp hle
+    unfold selfIndexingSubsidy
+    have h1 : S ≤ S := Nat.le_refl S
+    have hn : ¬ S + 1 ≤ S := by omega
+    by_cases hlt : S + 1 < S + ramp
+    · simp only [h1, hn, hlt, ↓reduceIte]
+      have hsub : S + ramp - (S + 1) = ramp - 1 := by omega
+      rw [hsub]
+      dsimp only [MxLaw.IsrTarifas.Centavos] at *
+      have hcore : ∀ t r : Nat, 1 ≤ r → t ≤ r → t ≤ t * (r - 1) / r + 1 := by
+        intro t r hr htr
+        by_cases ht0 : t = 0
+        · subst ht0; simp
+        · have hmul : t * (r - 1) + t = t * r := by
+            have : (r - 1) + 1 = r := by omega
+            calc t * (r - 1) + t = t * (r - 1) + t * 1 := by rw [Nat.mul_one]
+              _ = t * ((r - 1) + 1) := by rw [← Nat.mul_add]
+              _ = t * r := by rw [this]
+          have h1' : r * (t - 1) + r = t * r := by
+            have : (t - 1) + 1 = t := by omega
+            calc r * (t - 1) + r = r * (t - 1) + r * 1 := by rw [Nat.mul_one]
+              _ = r * ((t - 1) + 1) := by rw [← Nat.mul_add]
+              _ = r * t := by rw [this]
+              _ = t * r := Nat.mul_comm r t
+          have hge : r * (t - 1) ≤ t * (r - 1) := by omega
+          have hdiv : t - 1 ≤ t * (r - 1) / r :=
+            (Nat.le_div_iff_mul_le (by omega)).mpr (by rw [Nat.mul_comm]; exact hge)
+          omega
+      exact hcore (MxLaw.IsrTarifas.grossIsrCentavos S) ramp hramp hle
+    · have hreq : ramp = 1 := by omega
+      subst hreq
+      simp only [h1, hn, hlt, ↓reduceIte]
+      dsimp only [MxLaw.IsrTarifas.Centavos] at *
+      omega
+  · intro S imssFull hS himss
+    constructor
+    · unfold selfIndexingWorkerImss
+      simp
+    · unfold selfIndexingWorkerImss
+      have hn : ¬ S + 1 ≤ S := by omega
+      have hlt : S + 1 < S + S / 5 := by omega
+      simp only [hn, hlt, ↓reduceIte]
+      have hsub : S + 1 - S = 1 := by omega
+      rw [hsub, Nat.mul_one]
+      exact Nat.div_le_of_le_mul (by omega)
+
 end MxLaw.ParchesVerificados

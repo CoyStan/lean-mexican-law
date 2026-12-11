@@ -125,6 +125,7 @@ three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) appears.
 #print axioms MxLaw.ParchesVerificados.partial_two_cliff_patch_still_fails_at_smg
 #print axioms MxLaw.ParchesVerificados.three_cliff_phaseout_zero_losers_and_emtr_bound_2026
 #print axioms MxLaw.ParchesVerificados.zlfn_phaseout_zero_losers_and_emtr_bound_2026
+#print axioms MxLaw.ParchesVerificados.self_indexing_decree_and_art36_for_any_smg
 #print axioms MxLaw.ParchesVerificados.resico_marginal_eliminates_all_cliffs
 #print axioms MxLaw.ParchesVerificados.cpeum_art100_tdj_recusal_fix_iff
 
