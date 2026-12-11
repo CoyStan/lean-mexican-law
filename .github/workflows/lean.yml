@@ -49,7 +49,9 @@ jobs:
             MxLaw.CnppAuditoria \
             MxLaw.ParchesVerificados \
             MxLaw.Mutation \
-            MxLaw.SalarioMinimoCascada
+            MxLaw.SalarioMinimoCascada \
+            MxLaw.RetiroAfore2026 \
+            MxLaw.CondominioMexico
 
       - name: Run axiom and trust-minimization audit (Audit.lean)
         run: bash tools/audit.sh
