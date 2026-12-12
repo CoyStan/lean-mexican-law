@@ -1,0 +1,22 @@
+import EuMxAiCompare.StartupScenarios
+
+/-!
+# AuditCompare.lean
+
+Axiom audit for all 12 quantified structural invariants and witness-separation proofs
+in `comparative/eu_mx_ai_act/`.
+-/
+
+#print axioms EuMxAiCompare.MxAiBill2026.mx_duties_always_include_art98
+#print axioms EuMxAiCompare.MxAiBill2026.mx_unnotified_never_high_risk_notified
+#print axioms EuMxAiCompare.MxAiBill2026.mx_art150_cert_requires_lineamientos
+#print axioms EuMxAiCompare.MxAiBill2026.mx_pure_gpai_without_art164_purpose_not_high_risk
+
+#print axioms EuMxAiCompare.StartupBridge.eu_omnibus_defers_and_grandfathers_dec2026_annexIII_startups
+#print axioms EuMxAiCompare.StartupBridge.steady_state_2029_eu_ex_ante_vs_mx_art144_notice_gate
+#print axioms EuMxAiCompare.StartupBridge.mx_horizontal_duties_hold_for_every_startup
+#print axioms EuMxAiCompare.StartupBridge.eu_annexVI_excludes_biometrics_and_annexI
+#print axioms EuMxAiCompare.StartupBridge.gpai_eu_mandatory_copyright_summary_vs_mx_diligence_tier
+#print axioms EuMxAiCompare.StartupBridge.eu_prohibits_workplace_emotion_where_mx_conditional_prong_fails
+#print axioms EuMxAiCompare.StartupBridge.eu_prohibits_foreseeable_intimate_deepfake_where_mx_requires_intent
+#print axioms EuMxAiCompare.StartupBridge.inverted_seed_startup_fine_cap_asymmetry

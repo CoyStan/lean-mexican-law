@@ -1,0 +1,15 @@
+name = "eu_mx_ai_act"
+version = "0.2.0"
+defaultTargets = ["EuMxAiCompare"]
+
+[[require]]
+name = "eu-law-lean"
+git = "https://github.com/ValentinStrach/eu-law-lean"
+rev = "b46e33036cfb4e1ee5efa02e436f24cacf38f0ca"
+
+[[require]]
+name = "MxLaw"
+path = "../.."
+
+[[lean_lib]]
+name = "EuMxAiCompare"
