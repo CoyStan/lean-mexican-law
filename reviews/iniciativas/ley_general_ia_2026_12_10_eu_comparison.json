@@ -282,7 +282,7 @@
       ],
       "evidence_es": [
         {
-          "location": "Art. 150, párrs. 4 y 5 (p. 159)",
+          "location": "Art. 150, párrs. 4 y 5 (pp. 159-160)",
           "quote_es": "La evaluación interna y la declaración de conformidad formarán parte del procedimiento, pero no sustituirán la certificación obligatoria de los sistemas de alto riesgo. La certificación podrá obtenerse mediante: a) La evaluación realizada por un organismo de evaluación de la conformidad acreditado o reconocido; b) El reconocimiento de una certificación, evaluación o control equivalente conforme al artículo 152; c) El reconocimiento de mecanismos sectoriales equivalentes, cuando ofrezcan un nivel de protección sustancialmente análogo; o d) Las demás modalidades técnicas previstas en esta Ley y desarrolladas en los lineamientos técnicos aplicables..."
         },
         {
@@ -329,11 +329,11 @@
       "eu_evidence": [
         {
           "location": "Reglamento (UE) 2024/1689, Art. 5, apdo. 1, letra f)",
-          "quote_es": "f) el uso de sistemas de IA para inferir las emociones de una persona física en los lugares de trabajo y en los centros educativos, excepto cuando el sistema de IA esté destinado a ser instalado o introducido en el mercado por motivos médicos o de seguridad;",
+          "quote_es": "f) la introducción en el mercado, la puesta en servicio para este fin específico o el uso de sistemas de IA para inferir las emociones de una persona física en los lugares de trabajo y en los centros educativos, excepto cuando el sistema de IA esté destinado a ser instalado o introducido en el mercado por motivos médicos o de seguridad;",
           "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32024R1689"
         },
         {
-          "location": "Reglamento (UE) 2026/1744, Art. 1(2) (inserta Art. 5, apdo. 1, letra b bis y apdo. 1 bis, letra a, inc. ii)",
+          "location": "Reglamento (UE) 2026/1744, Art. 1(7) (inserta Art. 5, apdo. 1, letra b bis y apdo. 1 bis, letra a, inc. ii)",
           "quote_es": "b bis) la introducción en el mercado, la puesta en servicio o la utilización de un sistema de IA que genere o manipule imágenes, vídeos o audios realistas o material similar de las partes íntimas de una persona física identificable [...] sin el consentimiento libre, específico, informado e inequívoco y explícito de dicha persona [...] ii) el diseño, el entrenamiento, la arquitectura, las capacidades o las funcionalidades orientadas al usuario del sistema hagan que esa generación o manipulación sea un resultado razonablemente previsible y reproducible, sin requerir modificaciones técnicas sustanciales, y el sistema no disponga de medidas técnicas de seguridad razonables y adecuadas y de otras salvaguardias para evitar de forma fiable dicha generación o manipulación...",
           "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32026R1744"
         }
