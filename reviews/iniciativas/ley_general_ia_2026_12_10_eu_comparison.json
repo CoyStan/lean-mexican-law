@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "iniciativa_id": "ley_general_ia_2026_12_10",
+  "gaceta_id": "LXVI/3PPO-383/165643",
+  "introduced_date": "2026-12-10",
+  "snapshot_timestamp_utc": "2026-12-11T18:32:22Z",
+  "source_pdf_sha256": "3c1d8f48f56c9334fedb990afb5a20f42d89cb291faf9982501f2ea342abaabe",
+  "comparison_date": "2026-12-12",
+  "steady_state_reference_date": "2029-01-01",
+  "eu_upstream": {
+    "repo": "ValentinStrach/eu-law-lean",
+    "url": "https://github.com/ValentinStrach/eu-law-lean",
+    "license": "Apache-2.0",
+    "commit": "b46e33036cfb4e1ee5efa02e436f24cacf38f0ca",
+    "celex": "32024R1689",
+    "amended_by_celex": "32026R1744",
+    "amended_label_es": "Reglamento (UE) 2024/1689 (RIA), reformado por el Reglamento (UE) 2026/1744 (Ómnibus Digital de IA, en vigor desde el 27 de julio de 2026)",
+    "modules_imported": [
+      "EuLawLean.AIAct.Classification",
+      "EuLawLean.AIAct.Timeline",
+      "EuLawLean.AIAct.GPAI.Obligations"
+    ],
+    "upstream_human_reviewed": false,
+    "bridge_local_eu_rules": [
+      "Art. 43(1)-(2) evaluación de conformidad (Anexo VI vs. organismo notificado)",
+      "Art. 99(3)/(4)/(6) topes de multa para PyMEs (el menor entre porcentaje y monto fijo)"
+    ]
+  },
+  "comparative_lean_verification": {
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "quantified_theorems_count": 12,
+    "guard_checks_count": 24,
+    "worked_scenarios_count": 11,
+    "axioms_ceiling": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "file_sha256": {
+      "lakefile.toml": "785441f377c317cf8b18c0ccd8e75a544bfdfde2c42db85b5614eb218f289ce9",
+      "EuMxAiCompare/MxAiBill2026.lean": "1556ba882b039ff4dbe3fa8fab37e4c95b151889318334308d4c69f11f443da1",
+      "EuMxAiCompare/StartupBridge.lean": "a15ac51e89dea05c30bd9e06f40ceada5383a52937335b2bfcedebf73f8f916f",
+      "EuMxAiCompare/StartupScenarios.lean": "656e589afa56b3c315f895a7ccc08dad69b0234a08b8133d2da6b3f3cbdf1544",
+      "AuditCompare.lean": "37aaa344892b847390d74192f4917ed169a6b184d307a3afe0f33d35db1ec9a8"
+    },
+    "theorems": [
+      "EuMxAiCompare.MxAiBill2026.mx_duties_always_include_art98",
+      "EuMxAiCompare.MxAiBill2026.mx_unnotified_never_high_risk_notified",
+      "EuMxAiCompare.MxAiBill2026.mx_art150_cert_requires_lineamientos",
+      "EuMxAiCompare.MxAiBill2026.mx_pure_gpai_without_art164_purpose_not_high_risk",
+      "EuMxAiCompare.StartupBridge.eu_omnibus_defers_and_grandfathers_dec2026_annexIII_startups",
+      "EuMxAiCompare.StartupBridge.steady_state_2029_eu_ex_ante_vs_mx_art144_notice_gate",
+      "EuMxAiCompare.StartupBridge.mx_horizontal_duties_hold_for_every_startup",
+      "EuMxAiCompare.StartupBridge.biometrics_excluded_from_eu_annexVI_and_mx_bars_self_declaration_only",
+      "EuMxAiCompare.StartupBridge.gpai_eu_mandatory_copyright_summary_vs_mx_diligence_tier",
+      "EuMxAiCompare.StartupBridge.eu_prohibits_workplace_emotion_where_mx_conditional_prong_fails",
+      "EuMxAiCompare.StartupBridge.eu_prohibits_foreseeable_intimate_deepfake_where_mx_requires_intent",
+      "EuMxAiCompare.StartupBridge.inverted_seed_startup_fine_cap_asymmetry"
+    ]
+  },
+  "limitations_es": [
+    "Compara un reglamento europeo vigente (RIA 2024/1689 con Ómnibus Digital 2026/1744) contra una iniciativa mexicana aún no aprobada ni vigente (Senado, 10 de diciembre de 2026).",
+    "No sustituye asesoría legal ni modela leyes sectoriales mexicanas que la iniciativa deja intactas (COFEPRIS, CNBV/Banxico, LFPDPPP, PROFECO).",
+    "Las reglas europeas de clasificación, plazos y modelos de propósito general se importan directamente de ValentinStrach/eu-law-lean (commit b46e33036cfb, sin revisión humana registrada en su reviews.json); los arts. 43 y 99(6) del RIA se modelan en nuestro puente comparativo.",
+    "Nota de texto sobre código abierto: en las 257 páginas del PDF no aparecen «código abierto», «software libre» ni «open source» (0 menciones); los arts. 143 y 185 atienden indirectamente a la accesibilidad y condiciones de puesta a disposición."
+  ],
+  "findings": [
+    {
+      "id": "inverted_seed_startup_fine_caps",
+      "order": 1,
+      "title_es": "Asimetría invertida en los topes de multa para startups semilla",
+      "headline_es": "Para una startup vertical de EUR 500,000 de ingresos, el tope legal de la UE es hasta 60 veces menor que el techo mexicano en UMA; para un laboratorio de modelos base (GPAI), la UE es 1,000 veces más severa.",
+      "summary_es": "Evaluando ambas normas sobre los mismos ingresos anuales (EUR 500,000, aprox. MXN 10.5 millones a tipo de cambio ilustrativo de 21 MXN/EUR), el resultado se invierte según el tipo de startup. En la UE, el art. 99(6) aplica a las PyMEs el monto menor entre el porcentaje y la cifra fija: EUR 15,000 (3%) para alto riesgo y EUR 35,000 (7%) para prácticas prohibidas. La iniciativa mexicana no fija un tope porcentual para startups: su intervalo legal en el art. 235 llega a 160,000 UMA (MXN 18,769,600, aprox. EUR 893,790) y 320,000 UMA (MXN 37,539,200, aprox. EUR 1,787,580), moderado solo de forma discrecional por la cláusula de no cierre del art. 236. En cambio, para proveedores de modelos de propósito general (GPAI), el art. 101(1) del RIA no incluye el tope PyME y aplica el monto mayor: EUR 15,000,000 (30 veces los ingresos de la startup).",
+      "lean_theorems": [
+        "EuMxAiCompare.StartupBridge.inverted_seed_startup_fine_cap_asymmetry"
+      ],
+      "metrics": {
+        "seed_turnover_eur": 500000,
+        "illustrative_fx_mxn_per_eur": 21,
+        "uma_2026_mxn": 117.31,
+        "eu_art99_6_high_risk_cap_eur": 15000,
+        "eu_art99_6_prohibited_cap_eur": 35000,
+        "eu_art101_gpai_cap_eur": 15000000,
+        "mx_art235_regular_max_uma": 160000,
+        "mx_art235_regular_max_mxn": 18769600,
+        "mx_art235_grave_max_uma": 320000,
+        "mx_art235_grave_max_mxn": 37539200
+      },
+      "evidence_es": [
+        {
+          "jurisdiction": "MX",
+          "location": "Art. 236, párr. 4 (p. 243)",
+          "quote_es": "La sanción no podrá ser de tal magnitud que resulte manifiestamente desproporcionada respecto de la conducta acreditada, o que produzca o fomente el cierre de una micro, pequeña, mediana o gran empresa."
+        },
+        {
+          "jurisdiction": "EU",
+          "location": "RIA Art. 99(6) y Art. 101(1)",
+          "quote_es": "Art. 99(6): para PyMEs y startups aplica el límite inferior entre el porcentaje y el monto fijo; Art. 101(1) para proveedores de modelos GPAI aplica el límite superior (EUR 15 millones o 3% del volumen mundial) sin excepción PyME."
+        }
+      ]
+    },
+    {
+      "id": "startup_matrix_eu_omnibus_vs_mx",
+      "order": 2,
+      "title_es": "No es «la Ley de IA europea en esteroides»: quién lleva más carga depende del tipo de startup",
+      "headline_es": "Al correr el mismo perfil de startup en ambos modelos, la UE es más estricta en modelos base (GPAI) y en la activación automática de alto riesgo a partir de 2027-2028; México exige una resolución individual (art. 144), pero mantiene deberes horizontales y una tensión interna sobre la evaluación previa (art. 138).",
+      "summary_es": "Con las fechas vigentes del Ómnibus Digital europeo (Reglamento 2026/1744), las obligaciones europeas de alto riesgo del Capítulo III no aplican hasta el 2 de diciembre de 2027 (Anexo III) y el 2 de agosto de 2028 (Anexo I), y los sistemas lanzados antes quedan exentos salvo cambio sustancial (art. 111(2)). En régimen estacionario (2029), la UE clasifica por categoría desde el lanzamiento, mientras la iniciativa mexicana rechaza la clasificación automática por sector (art. 164) y exige resolución definitiva notificada (art. 144), aunque el art. 138 y el art. 19 piden elaborar una evaluación interna previa cuando el posible alto riesgo sea identificable antes de operar. Ninguna startup queda en cero obligaciones: el art. 98 y los deberes horizontales de transparencia (arts. 174-176, 183 y 184) aplican sin necesidad de clasificación.",
+      "lean_theorems": [
+        "EuMxAiCompare.StartupBridge.eu_omnibus_defers_and_grandfathers_dec2026_annexIII_startups",
+        "EuMxAiCompare.StartupBridge.steady_state_2029_eu_ex_ante_vs_mx_art144_notice_gate",
+        "EuMxAiCompare.StartupBridge.mx_horizontal_duties_hold_for_every_startup",
+        "EuMxAiCompare.StartupBridge.gpai_eu_mandatory_copyright_summary_vs_mx_diligence_tier"
+      ],
+      "scenarios": [
+        {
+          "id": "s1_generative_chatbot",
+          "startup_es": "Chatbot generativo de soporte B2B",
+          "eu_class": "transparency (Art. 50)",
+          "eu_dec2026": "Aplica hoy (desde 2 ago 2026): avisar interacción y marcar salida sintética.",
+          "eu_2029": "Igual (transparencia Art. 50).",
+          "mx_launch": "No alto riesgo. Aplican deberes horizontales: art. 98 y aviso de agente conversacional (art. 183).",
+          "mx_post_144": "Sigue fuera de alto riesgo."
+        },
+        {
+          "id": "s2_fintech_antifraud_aux",
+          "startup_es": "Fintech antifraude / PLD (monitoreo auxiliar)",
+          "eu_class": "minimal (excepción Anexo III 5(b))",
+          "eu_dec2026": "No alto riesgo (exclusión expresa de fraude financiero).",
+          "eu_2029": "No alto riesgo.",
+          "mx_launch": "Fuera de alto riesgo por exclusión del art. 165 fr. I-IV (aplica art. 98).",
+          "mx_post_144": "Se mantiene excluido mientras sea auxiliar."
+        },
+        {
+          "id": "s3_fintech_antifraud_autoblock",
+          "startup_es": "Fintech antifraude que bloquea cuentas automáticamente",
+          "eu_class": "minimal (Anexo III 5(b))",
+          "eu_dec2026": "Excluido del Anexo III 5(b) como detección de fraude.",
+          "eu_2029": "Excluido del Anexo III 5(b) como detección de fraude.",
+          "mx_launch": "Pierde la exclusión del art. 165 párr. 2 al adoptar decisión adversa autónoma; aplican arts. 174-176 y (en lectura estricta) EIA interna art. 138.",
+          "mx_post_144": "Elegible para alto riesgo completo (arts. 145, 150, 195)."
+        },
+        {
+          "id": "s4_fintech_credit_scoring",
+          "startup_es": "Fintech de evaluación crediticia / RR. HH. (selección automatizada)",
+          "eu_class": "highRisk (Anexo III)",
+          "eu_dec2026": "Diferido por Ómnibus hasta 2 dic 2027; sistemas previos exentos salvo cambio sustancial (art. 111(2)).",
+          "eu_2029": "Alto riesgo automático al lanzamiento (autoevaluación interna Anexo VI).",
+          "mx_launch": "Sin clasificación automática ni aprobación previa (arts. 140, 144, 164). Tensión: arts. 19 y 138 piden EIA interna previa si es identificable antes.",
+          "mx_post_144": "Régimen reforzado (art. 145) y certificación por 4 vías (art. 150; vía sectorial financiera para fintech regulada)."
+        },
+        {
+          "id": "s5_healthtech_triage",
+          "startup_es": "Healthtech de triaje clínico de urgencias (dispositivo médico clase IIa+)",
+          "eu_class": "highRisk (Anexo I + Anexo III 5(d))",
+          "eu_dec2026": "Diferido hasta 2 dic 2027 (por cruce con Anexo III 5(d); solo Anexo I sería 2 ago 2028).",
+          "eu_2029": "Alto riesgo automático con organismo notificado.",
+          "mx_launch": "Sin autorización previa bajo esta ley (subsiste regulación COFEPRIS); aplica tensión de EIA previa (arts. 19 y 138).",
+          "mx_post_144": "Régimen reforzado (art. 145) y certificación (art. 150), más normativa sanitaria sectorial."
+        },
+        {
+          "id": "s7_gpai_lab",
+          "startup_es": "Laboratorio de modelos base / GPAI (< 10^25 FLOPs)",
+          "eu_class": "Capítulo V GPAI (Arts. 53-54)",
+          "eu_dec2026": "Aplica hoy (desde 2 ago 2025): 4 deberes prescriptivos (5 con representante en la UE si exporta desde México; 2 incluso si es open source no monetizado).",
+          "eu_2029": "Igual, con tope de multa de EUR 15 millones (art. 101).",
+          "mx_launch": "Excluido de alto riesgo por su sola capacidad general (art. 166); deber de diligencia de medios (art. 185) y sin obligación de representante local (art. 194).",
+          "mx_post_144": "Se mantiene en diligencia de medios salvo comercialización específica para fin de alto riesgo (art. 166 fr. I)."
+        }
+      ],
+      "evidence_es": [
+        {
+          "jurisdiction": "MX",
+          "location": "Art. 164, penúltimo párr. (p. 176)",
+          "quote_es": "La utilización de un sistema de IA en alguno de los contextos previstos en este artículo no implicará, por sí misma, su clasificación automática como de alto riesgo. En todos los casos deberán cumplirse los criterios materiales previstos en el artículo 143 y observarse el procedimiento técnico-jurídico previsto en el artículo 144."
+        },
+        {
+          "jurisdiction": "MX",
+          "location": "Art. 138, párr. 1 (p. 150)",
+          "quote_es": "Cuando el posible carácter de alto riesgo sea identificable antes de su implementación, la Evaluación deberá elaborarse y documentarse previamente."
+        },
+        {
+          "jurisdiction": "MX",
+          "location": "Art. 165, párr. 2 (p. 177)",
+          "quote_es": "Lo previsto en este artículo dejará de ser aplicable cuando el sistema adopte por sí mismo una decisión final adversa, determine o influya de manera sustancial en dicha decisión..."
+        },
+        {
+          "jurisdiction": "MX",
+          "location": "Art. 183, párr. 1 (p. 192)",
+          "quote_es": "Las personas responsables deberán informar de manera clara, visible, inmediata y comprensible cuando una persona interactúe directamente con un sistema de IA, sistema automatizado o agente conversacional automatizado, siempre que exista una posibilidad razonable de que pueda confundirlo con una persona."
+        },
+        {
+          "jurisdiction": "MX",
+          "location": "Art. 194, último párr. (p. 203)",
+          "quote_es": "...no implicará la obligación de nombrar representante legal, constituir una sociedad, abrir oficina, contar con establecimiento permanente ni instalar infraestructura en México."
+        }
+      ]
+    },
+    {
+      "id": "certification_self_assessment_vs_four_pathways",
+      "order": 3,
+      "title_es": "Certificación tras la clasificación: autoevaluación en la UE vs. cuatro vías sin autodeclaración sola en México",
+      "headline_es": "En los sectores del Anexo III (salvo biometría sin normas armonizadas), la UE permite autoevaluación interna; en México, una vez clasificado el sistema, la autodeclaración sola no basta (art. 150 párr. 4), aunque existen cuatro vías incluida la equivalencia financiera.",
+      "summary_es": "El art. 150 de la iniciativa mexicana aclara dos límites clave: primero, la evaluación interna y la declaración de conformidad no sustituyen por sí solas la certificación obligatoria; segundo, la certificación puede obtenerse por cuatro vías: (a) organismo acreditado, (b) equivalencia de certificación extranjera (art. 152), (c) mecanismos sectoriales equivalentes (clave para fintechs reguladas por CNBV/Banxico) o (d) lineamientos técnicos. Además, solo es exigible tras la clasificación definitiva y cuando ya existan esos lineamientos técnicos (p. 160), pero el artículo no fija un plazo máximo de resolución. Para startups no reguladas sectorialmente (como RR. HH. o educación), el paso de certificación resulta más pesado que la autoevaluación europea del Anexo VI.",
+      "lean_theorems": [
+        "EuMxAiCompare.MxAiBill2026.mx_art150_cert_requires_lineamientos",
+        "EuMxAiCompare.StartupBridge.biometrics_excluded_from_eu_annexVI_and_mx_bars_self_declaration_only"
+      ],
+      "evidence_es": [
+        {
+          "jurisdiction": "MX",
+          "location": "Art. 150, párrs. 4 y 5 (p. 159)",
+          "quote_es": "La evaluación interna y la declaración de conformidad formarán parte del procedimiento, pero no sustituirán la certificación obligatoria de los sistemas de alto riesgo. La certificación podrá obtenerse mediante: a) La evaluación realizada por un organismo de evaluación de la conformidad acreditado o reconocido; b) El reconocimiento de una certificación, evaluación o control equivalente conforme al artículo 152; c) El reconocimiento de mecanismos sectoriales equivalentes, cuando ofrezcan un nivel de protección sustancialmente análogo; o d) Las demás modalidades técnicas previstas en esta Ley y desarrolladas en los lineamientos técnicos aplicables..."
+        },
+        {
+          "jurisdiction": "MX",
+          "location": "Art. 150, penúltimo párr. (p. 160)",
+          "quote_es": "...será exigible una vez que el sistema haya sido clasificado definitivamente como de alto riesgo y existan los lineamientos técnicos aplicables al procedimiento de certificación..."
+        }
+      ]
+    },
+    {
+      "id": "prohibition_gaps_emotion_and_deepfakes",
+      "order": 4,
+      "title_es": "Dos brechas concretas donde las prohibiciones mexicanas son más estrechas que las europeas",
+      "headline_es": "Las pruebas por testigo en Lean construyen dos diseños exactos que el RIA europeo prohíbe de plano pero que el texto mexicano del art. 161 deja fuera.",
+      "summary_es": "Primero, en reconocimiento de emociones en el trabajo, el art. 5(1)(f) europeo lo prohíbe de forma directa (salvo fines médicos o de seguridad); en cambio, el art. 161 fr. V mexicano exige además acreditar que genere discriminación, afecte la autonomía individual o carezca de base científica verificable (y resolución fundada conforme a los arts. 158 y 162). Segundo, en deepfakes íntimos no consentidos, el Reglamento europeo 2026/1744 (art. 5(1)(ba) y (1a)) prohíbe comercializar un generador incluso si ese resultado es solo previsible y reproducible sin salvaguardas adecuadas; el art. 161 fr. VII mexicano exige que se realice «deliberadamente».",
+      "lean_theorems": [
+        "EuMxAiCompare.StartupBridge.eu_prohibits_workplace_emotion_where_mx_conditional_prong_fails",
+        "EuMxAiCompare.StartupBridge.eu_prohibits_foreseeable_intimate_deepfake_where_mx_requires_intent"
+      ],
+      "evidence_es": [
+        {
+          "jurisdiction": "MX",
+          "location": "Art. 161, fr. V (pp. 171-172)",
+          "quote_es": "V. Sistemas de IA destinados al reconocimiento de emociones o estados mentales utilizados con fines laborales, educativos, migratorios, policiales o de selección de personal, cuando generen discriminación, afecten la autonomía individual o carezcan de base científica verificable;"
+        },
+        {
+          "jurisdiction": "MX",
+          "location": "Art. 161, fr. VII, inc. b) (p. 172)",
+          "quote_es": "VII. La utilización, configuración o despliegue de sistemas de IA para generar o difundir contenidos sintéticos que suplanten de manera engañosa a una persona identificable o alteren material auténtico, cuando se realice deliberadamente para: [...] b) Generar, distribuir o facilitar contenido íntimo no consentido;"
+        }
+      ]
+    }
+  ]
+}
