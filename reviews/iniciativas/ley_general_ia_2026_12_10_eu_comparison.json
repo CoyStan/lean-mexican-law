@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "iniciativa_id": "ley_general_ia_2026_12_10",
   "gaceta_id": "LXVI/3PPO-383/165643",
   "introduced_date": "2026-12-10",
@@ -100,6 +100,7 @@
       "id": "inverted_seed_startup_fine_caps",
       "order": 1,
       "title_es": "Topes de multa para startups semilla: tope porcentual PyME en la UE (salvo GPAI) frente a rangos en UMA con individualización obligatoria en México",
+      "short_title_es": "La multa máxima depende de qué construyes",
       "headline_es": "Para una startup semilla con EUR 500,000 de ingresos, el techo europeo del art. 101(1) para modelos de uso general (EUR 15,000,000) es 1,000 veces mayor que el propio techo PyME europeo del art. 99(6) (EUR 15,000). En México no hay tope porcentual fijo para startups: los techos legales son MXN 18,769,600 y MXN 37,539,200, individualizados por criterios obligatorios y límite de no cierre (art. 236).",
       "summary_es": "En la UE, el art. 99(6) protege a las pymes y startups aplicando el monto menor entre el porcentaje y la cifra fija: con EUR 500,000 de volumen anual, el tope legal es EUR 15,000 (3%) para obligaciones de alto riesgo y EUR 35,000 (7%) para prácticas prohibidas. Sin embargo, para proveedores de modelos de IA de uso general (GPAI), el art. 101(1) no contiene la regla PyME y aplica el monto mayor: EUR 15,000,000 (1,000 veces el propio techo PyME europeo de alto riesgo y 30 veces los ingresos de esa startup). La iniciativa mexicana no fija un tope porcentual para startups: el art. 235 establece intervalos en UMA de hasta 160,000 UMA (MXN 18,769,600 a UMA 2026 de MXN 117.31) y 320,000 UMA (MXN 37,539,200), pero el art. 236 obliga a individualizar el monto con criterios expresos (capacidad económica, tamaño, grado de madurez y condición de micro, pequeña o mediana empresa o startup) y prohíbe imponer una sanción que produzca o fomente el cierre de la empresa.",
       "lean_theorems": [
@@ -143,6 +144,7 @@
       "id": "startup_matrix_eu_omnibus_vs_mx",
       "order": 2,
       "title_es": "Quién lleva más carga depende del tipo de startup",
+      "short_title_es": "Quién lleva más carga depende del tipo de startup",
       "headline_es": "Evaluando el mismo perfil de startup en ambos modelos, la UE impone obligaciones prescriptivas hoy a modelos de uso general (GPAI) y activa el alto riesgo por categoría en 2027-2028; México exige resolución individual (art. 144), pero mantiene deberes horizontales y una tensión interna sobre la evaluación previa (art. 138).",
       "summary_es": "Con las fechas vigentes del Ómnibus Digital europeo (Reglamento 2026/1744), las obligaciones del Capítulo III para alto riesgo aplican a partir del 2 de diciembre de 2027 (Anexo III) y del 2 de agosto de 2028 (Anexo I); los sistemas privados introducidos antes quedan sujetos solo si sufren un cambio sustancial en su diseño, mientras que los destinados a autoridades públicas tienen plazo hasta el 2 de agosto de 2030 (art. 111(2)). En régimen estacionario (2029), la UE clasifica por categoría desde la puesta en el mercado, mientras la iniciativa mexicana rechaza la clasificación automática por sector (art. 164) y exige resolución definitiva notificada (art. 144), aunque los arts. 19 y 138 piden elaborar una evaluación interna previa cuando el posible alto riesgo sea identificable antes de operar. Ninguna startup queda sin obligaciones: el art. 98 y los deberes horizontales de transparencia (arts. 174-176, 183 y 184) aplican sin necesidad de clasificación.",
       "lean_theorems": [
@@ -155,7 +157,9 @@
         {
           "id": "s1_generative_chatbot",
           "startup_es": "Chatbot generativo de soporte B2B",
+          "startup_short_es": "Chatbot de soporte",
           "eu_tier": "transparency",
+          "eu_applies_from": "2026-08-02",
           "mx_tier_launch": "general",
           "mx_tier_post_144": "general",
           "eu_class": "transparency (Art. 50)",
@@ -167,7 +171,9 @@
         {
           "id": "s2_fintech_antifraud_aux",
           "startup_es": "Fintech antifraude / PLD (monitoreo auxiliar)",
+          "startup_short_es": "Antifraude auxiliar",
           "eu_tier": "minimal",
+          "eu_applies_from": null,
           "mx_tier_launch": "general",
           "mx_tier_post_144": "general",
           "eu_class": "minimal (excepción Anexo III 5(b))",
@@ -179,7 +185,9 @@
         {
           "id": "s3_fintech_antifraud_autoblock",
           "startup_es": "Fintech antifraude que bloquea cuentas automáticamente",
+          "startup_short_es": "Antifraude que bloquea cuentas",
           "eu_tier": "minimal",
+          "eu_applies_from": null,
           "mx_tier_launch": "general",
           "mx_tier_post_144": "high_risk_notified",
           "eu_class": "minimal (Anexo III 5(b))",
@@ -191,7 +199,9 @@
         {
           "id": "s4_fintech_credit_scoring",
           "startup_es": "Fintech de evaluación crediticia / RR. HH. (selección automatizada)",
+          "startup_short_es": "Crédito o selección de personal",
           "eu_tier": "high_risk",
+          "eu_applies_from": "2027-12-02",
           "mx_tier_launch": "general",
           "mx_tier_post_144": "high_risk_notified",
           "eu_class": "highRisk (Anexo III)",
@@ -203,7 +213,9 @@
         {
           "id": "s5_healthtech_triage",
           "startup_es": "Healthtech de triaje clínico de urgencias (dispositivo médico clase IIa+)",
+          "startup_short_es": "Triaje clínico de urgencias",
           "eu_tier": "high_risk",
+          "eu_applies_from": "2027-12-02",
           "mx_tier_launch": "general",
           "mx_tier_post_144": "high_risk_notified",
           "eu_class": "highRisk (Anexo I + Anexo III 5(d))",
@@ -215,7 +227,9 @@
         {
           "id": "s7_gpai_lab",
           "startup_es": "Laboratorio de modelos de uso general / GPAI (< 10^25 FLOPs)",
+          "startup_short_es": "Laboratorio de modelos de IA",
           "eu_tier": "gpai",
+          "eu_applies_from": "2025-08-02",
           "mx_tier_launch": "gpai_diligence",
           "mx_tier_post_144": "gpai_diligence",
           "eu_class": "Capítulo V GPAI (Arts. 53-54)",
@@ -254,6 +268,16 @@
           "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32026R1744"
         },
         {
+          "location": "Reglamento (UE) 2024/1689, Art. 113, letra b)",
+          "quote_es": "b) el capítulo III, sección 4, el capítulo V, el capítulo VII y el capítulo XII y el artículo 78 serán aplicables a partir del 2 de agosto de 2025, a excepción del artículo 101;",
+          "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32024R1689"
+        },
+        {
+          "location": "Reglamento (UE) 2024/1689, Art. 113, párr. 2",
+          "quote_es": "Será aplicable a partir del 2 de agosto de 2026.",
+          "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32024R1689"
+        },
+        {
           "location": "Reglamento (UE) 2026/1744, Art. 1(39)(b) (nuevo Art. 111, apdo. 4)",
           "quote_es": "4. Los proveedores de sistemas de IA, incluidos los sistemas de IA de uso general, que generen contenido sintético de audio, imagen, vídeo o texto y se hayan introducido en el mercado antes del 2 de agosto de 2026 adoptarán las medidas necesarias para cumplir lo dispuesto en el artículo 50, apartado 2, a más tardar el 2 de diciembre de 2026.",
           "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32026R1744"
@@ -274,12 +298,34 @@
       "id": "certification_self_assessment_vs_four_pathways",
       "order": 3,
       "title_es": "Certificación tras la clasificación: control interno en la UE vs. cuatro vías sin autodeclaración sola en México",
+      "short_title_es": "En la UE suele bastar control interno; en México, no",
       "headline_es": "En los sectores del Anexo III, puntos 2 a 8, la UE prevé control interno sin organismo notificado (art. 43(2)); en México, la evaluación interna y la declaración de conformidad no sustituyen por sí solas la certificación obligatoria (art. 150 párr. 4), que prevé cuatro vías incluida la equivalencia sectorial.",
       "summary_es": "En el RIA europeo, para los sistemas de alto riesgo del Anexo III puntos 2 a 8 (no biometría y no Anexo I), el art. 43(2) establece el procedimiento de control interno del Anexo VI sin participación de un organismo notificado. En la iniciativa mexicana, el art. 150 párr. 4 señala expresamente que la evaluación interna y la declaración de conformidad no sustituyen por sí solas la certificación obligatoria; a cambio, el párr. 5 abre cuatro vías: (a) organismo acreditado o reconocido, (b) equivalencia de certificación extranjera (art. 152), (c) mecanismos sectoriales equivalentes (como controles financieros regulados) o (d) modalidades técnicas que definan los lineamientos aún por emitir. Además, la certificación solo es exigible una vez notificada la clasificación definitiva y cuando existan dichos lineamientos técnicos (p. 160), sin que el artículo fije un plazo máximo de resolución.",
       "lean_theorems": [
         "EuMxAiCompare.MxAiBill2026.mx_art150_cert_requires_lineamientos",
         "EuMxAiCompare.StartupBridge.eu_annexVI_excludes_biometrics_and_annexI"
       ],
+      "certification": {
+        "eu_route_es": "Control interno de la propia empresa, sin organismo notificado",
+        "mx_pathways": [
+          {
+            "id": "a",
+            "label_es": "Organismo acreditado o reconocido"
+          },
+          {
+            "id": "b",
+            "label_es": "Certificación o control extranjero equivalente"
+          },
+          {
+            "id": "c",
+            "label_es": "Mecanismo sectorial equivalente"
+          },
+          {
+            "id": "d",
+            "label_es": "Otras modalidades que definan los lineamientos"
+          }
+        ]
+      },
       "evidence_es": [
         {
           "location": "Art. 150, párrs. 4 y 5 (pp. 159-160)",
@@ -302,11 +348,26 @@
       "id": "prohibition_gaps_emotion_and_deepfakes",
       "order": 4,
       "title_es": "Dos diferencias exactas en prohibiciones: reconocimiento de emociones y deepfakes íntimos",
+      "short_title_es": "Dos prohibiciones que no coinciden",
       "headline_es": "En reconocimiento de emociones, México abarca más contextos pero exige acreditar una condición adicional; en deepfakes íntimos, la UE prohíbe introducir sistemas con riesgo previsible sin salvaguardas y México responde ex post tras dolo, conocimiento efectivo o un patrón documentado de abuso.",
       "summary_es": "Primero, en reconocimiento de emociones: el art. 161 fr. V mexicano es más amplio en contextos que el art. 5(1)(f) europeo (incluye ámbitos migratorios, policiales y de selección de personal, mientras la UE cubre lugares de trabajo y centros educativos), pero es más estrecho en su condición: exige además que generen discriminación, afecten la autonomía individual o carezcan de base científica verificable (con resolución fundada conforme a los arts. 158 y 162). Segundo, en deepfakes íntimos no consentidos: el Reglamento europeo 2026/1744 (art. 5(1)(b bis) y art. 5(1 bis)(a)(ii)) prohíbe introducir en el mercado un sistema cuando esa generación sea un resultado razonablemente previsible y reproducible sin salvaguardas adecuadas. En México, el art. 161 fr. VII exige que se realice «deliberadamente», sin prohibición previa de comercialización; fuera del art. 161, los arts. 98 y 99 sí cubren el problema ex post: el art. 98 impone medidas razonables ante conocimiento efectivo de riesgo grave y el art. 99 sanciona la violencia digital dolosa o con conocimiento de sus efectos, y atribuye responsabilidad al proveedor si omitió medidas razonables frente a un patrón grave, reiterado y documentado de abuso dentro de su control.",
       "lean_theorems": [
         "EuMxAiCompare.StartupBridge.eu_prohibits_workplace_emotion_where_mx_conditional_prong_fails",
         "EuMxAiCompare.StartupBridge.eu_prohibits_foreseeable_intimate_deepfake_where_mx_requires_intent"
+      ],
+      "contrasts": [
+        {
+          "id": "emotions",
+          "topic_es": "Reconocimiento de emociones",
+          "eu_es": "Prohibido inferir emociones en el trabajo y en la escuela, salvo por motivos médicos o de seguridad.",
+          "mx_es": "Cubre más ámbitos (migración, policía y contratación), pero solo prohíbe si discrimina, afecta la autonomía o carece de base científica."
+        },
+        {
+          "id": "intimate_deepfakes",
+          "topic_es": "Deepfakes íntimos no consentidos",
+          "eu_es": "Prohibido vender un sistema si ese resultado es razonablemente previsible y no tiene salvaguardas adecuadas.",
+          "mx_es": "Prohibido si se hace deliberadamente. El proveedor responde después ante conocimiento efectivo o un patrón documentado de abuso."
+        }
       ],
       "evidence_es": [
         {
