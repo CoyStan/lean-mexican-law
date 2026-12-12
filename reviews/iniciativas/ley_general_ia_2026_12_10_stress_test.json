@@ -1,126 +1,41 @@
 {
   "schema_version": 2,
-  "quarantine_policy": "Level-3 / Level-3.5 formal stress-test of an unapproved Senate initiative (NOT enacted law). Kept strictly separate from enacted law in MxLaw/ and summary.json. Verified only against the bill's internal logic and the pinned 824-law enacted corpus (cross_initiative_verified = false).",
+  "quarantine_policy": "Level-3 formal checks of an unapproved Senate initiative (NOT enacted law). Kept strictly separate from enacted law in MxLaw/ and summary.json. Verified only against the bill's own text and the pinned 824-law enacted corpus (cross_initiative_verified = false).",
   "iniciativa_id": "ley_general_ia_2026_12_10",
   "gaceta_id": "LXVI/3PPO-383/165643",
   "introduced_date": "2026-12-10",
   "snapshot_timestamp_utc": "2026-12-11T18:32:22Z",
   "source_pdf_sha256": "3c1d8f48f56c9334fedb990afb5a20f42d89cb291faf9982501f2ea342abaabe",
   "lean_module": "Iniciativas.LeyGeneralIA_2026_12_10_StressTest",
-  "audited_theorems_count": 10,
+  "audited_theorems_count": 2,
   "counts_by_category": {
-    "technical_bug": 3,
-    "policy_choice": 5,
+    "technical_bug": 0,
+    "policy_choice": 1,
     "cleanly_handled": 1
   },
   "findings": [
     {
-      "id": "infinite_cure_loop",
-      "category": "technical_bug",
-      "level": "Level 3.5 (Enforcement LTS)",
-      "severity": "high",
-      "lean_theorems": [
-        "infinite_cure_loop_bypasses_reincidencia",
-        "cure_cap_patch_bounds_loop"
-      ],
-      "articles": [
-        "Art. 226",
-        "Art. 230",
-        "Art. 231 ult. parr.",
-        "Art. 239"
-      ],
-      "title_es": "Bucle infinito de subsanación sin sanción ni reincidencia",
-      "summary_es": "Subsanar a tiempo un incumplimiento no doloso cierra el procedimiento sin imponer sanción administrativa (arts. 226, 230 y 231 último párrafo), pero la reincidencia del art. 239 exige una resolución sancionadora anterior firme. Un particular puede incumplir y subsanar indefinidamente con multa cero sin activar jamás reincidencia.",
-      "patch_location": "Artículo 231, último párrafo",
-      "original_es": "...deberá concluir el procedimiento sin imponer sanción administrativa, sin perjuicio del seguimiento necesario para verificar el cumplimiento de las medidas adoptadas.",
-      "after_es": "...deberá concluir el procedimiento sin imponer sanción administrativa, siempre que la persona responsable no haya sido objeto de dos cierres previos por subsanación respecto de la misma obligación dentro de los doce meses anteriores; a partir del tercer requerimiento procederá la imposición de la sanción correspondiente.",
-      "verification_effect_es": "Acota el número máximo de cierres sin sanción a dos por obligación en 12 meses (probado en cure_cap_patch_bounds_loop).",
-      "evidence_es": [
-        {
-          "location": "Artículo 239, párrafo primero",
-          "quote_es": "Existirá reincidencia cuando una persona vuelva a incumplir la misma obligación expresa prevista en esta Ley, siempre que exista una resolución sancionadora anterior firme y que el nuevo incumplimiento ocurra dentro de los dos años siguientes a la fecha en que dicha resolución haya quedado firme."
-        }
-      ]
-    },
-    {
-      "id": "cohort_b_and_pocket_veto",
-      "category": "technical_bug",
-      "level": "Level 3 (Multi-Clock Temporal Reachability)",
-      "severity": "high",
-      "lean_theorems": [
-        "cohort_b_orphan_cliff_and_pocket_veto"
-      ],
-      "articles": [
-        "Transitorios 1, 2, 4, 7, 11",
-        "Arts. 144, 150, 195"
-      ],
-      "title_es": "Salto del Día 0 al Día 1 para sistemas lanzados antes de que exista la Autoridad, y reglas sin plazo",
-      "summary_es": "El Transitorio Séptimo protege solo a sistemas en operación «antes de la entrada en vigor» (540 o 730 días de gracia), dejando con cero días legales de gracia a sistemas lanzados entre el Día 1 y el inicio de funciones de la Autoridad Nacional (hasta el Día 180). Además, las reglas de clasificación (art. 144), lineamientos de certificación (art. 150) y plataforma registral (art. 195) carecen de plazo límite en los Transitorios. Positivo: el art. 195 párr. 2 sí suspende correctamente el plazo de 90 días mientras no existan plataforma y reglas.",
-      "patch_location": "Transitorio Séptimo, párrafo primero (y Transitorio Segundo)",
-      "original_es": "Los sistemas de IA en operación antes de la entrada en vigor de esta Ley deberán incorporarse progresivamente al régimen aplicable conforme a la clasificación que les corresponda.",
-      "after_es": "Los sistemas de IA en operación antes del inicio de funciones de la Autoridad Nacional y de la entrada en vigor de las disposiciones de clasificación del artículo 144 deberán incorporarse progresivamente al régimen aplicable conforme a la clasificación que les corresponda. [Y fijar plazo máximo de 180 días en el Transitorio Segundo para emitir las reglas de los arts. 144, 150 y 195.]",
-      "verification_effect_es": "Elimina el salto de 540/730 días a 0 días para sistemas desplegados durante la ventana de arranque [Día 1, Día 180) y cierra el veto administrativo por omisión.",
-      "evidence_es": [
-        {
-          "location": "Transitorio Cuarto, penúltimo párrafo",
-          "quote_es": "La Autoridad Nacional iniciará funciones a más tardar dentro de los ciento ochenta días naturales siguientes a la entrada en vigor de esta Ley."
-        },
-        {
-          "location": "Transitorio Décimo Primero, último párrafo",
-          "quote_es": "Hasta que la Autoridad Nacional inicie funciones, no podrán ejercerse las nuevas facultades sancionadoras que esta Ley le atribuya directamente, sin perjuicio de las facultades de investigación, supervisión, imposición de medidas o sanción que correspondan a otras autoridades conforme a la legislación aplicable."
-        }
-      ]
-    },
-    {
-      "id": "binary_vs_ternary_partition",
-      "category": "technical_bug",
-      "level": "Level 3 (Deontic Partition Consistency)",
-      "severity": "medium",
-      "lean_theorems": [
-        "binary_vs_ternary_classification_contradiction"
-      ],
-      "articles": [
-        "Art. 4 LIII",
-        "Art. 8 p.2 y fr. II",
-        "Art. 144",
-        "Art. 161",
-        "Art. 228 fr. I"
-      ],
-      "title_es": "Contradicción clasificatoria: el art. 8 declara solo 2 niveles (voluntario vs. alto riesgo) omitiendo los prohibidos",
-      "summary_es": "El art. 8 párr. 2 afirma que la clasificación distinguirá «exclusivamente» entre alto riesgo y no alto riesgo, asignando a estos últimos cumplimiento voluntario (fr. II). Un sistema prohibido del art. 161 no clasificado como alto riesgo cae formalmente en la categoría voluntaria, contradiciendo el régimen sancionador obligatorio del art. 228 fr. I.",
-      "patch_location": "Artículo 8, párrafo segundo",
-      "original_es": "Para efectos de esta Ley, la clasificación distinguirá exclusivamente entre sistemas de alto riesgo y sistemas no clasificados como de alto riesgo.",
-      "after_es": "Sin perjuicio de las aplicaciones prohibidas previstas en el artículo 161 de esta Ley, la clasificación de los sistemas lícitos distinguirá exclusivamente entre sistemas de alto riesgo y sistemas no clasificados como de alto riesgo.",
-      "verification_effect_es": "Elimina la contradicción lógica entre el régimen voluntario del art. 8 fr. II y las prohibiciones obligatorias de los arts. 161 y 228 fr. I.",
-      "evidence_es": [
-        {
-          "location": "Artículo 228, fracción I",
-          "quote_es": "No serán susceptibles de cierre por subsanación simple y podrán dar lugar a medidas cautelares, correctivas o al inicio del procedimiento sancionador previsto en esta Ley, los hechos que involucren: I. La configuración, despliegue, puesta en operación o utilización directa de una aplicación expresamente prohibida conforme al artículo 161 de esta Ley;"
-        }
-      ]
-    },
-    {
       "id": "constitutional_enablement_day1",
       "category": "policy_choice",
-      "level": "Level 3 (Constitutional Hierarchy)",
-      "severity": "high",
+      "level": "Level 3 (Sequencing & Constitutional Enablement)",
+      "severity": "medium",
       "lean_theorems": [
         "constitutional_enablement_gap_at_day_one"
       ],
       "articles": [
-        "Exposición de Motivos p. 14",
+        "Exposición de Motivos p. 15",
         "CPEUM Arts. 73 y 124",
         "Art. 1",
         "Transitorios 1 y 3"
       ],
-      "title_es": "Vigencia al día siguiente sin condicionarla a la reforma al art. 73 constitucional que la propia iniciativa admite necesaria",
-      "summary_es": "En la página 14 de la Exposición de Motivos, los senadores admiten expresamente que expedir una Ley General vinculante para estados y municipios requiere una reforma previa al art. 73 constitucional. Sin embargo, el Transitorio Primero ordena la entrada en vigor al día siguiente de su publicación sin condicionarla a dicha reforma.",
+      "title_es": "Brecha de secuencia entre la reforma al art. 73 constitucional y la vigencia al día siguiente",
+      "summary_es": "En la página 15 de la Exposición de Motivos, la propia iniciativa señala que su carácter general y la distribución de competencias entre la Federación, las entidades federativas y los municipios requieren una habilitación constitucional expresa mediante reforma al artículo 73. Sin embargo, el Transitorio Primero ordena su entrada en vigor al día siguiente de su publicación en el DOF sin condicionarla a dicha reforma. Si la reforma al artículo 73 se aprueba y entra en vigor antes que esta Ley, la brecha desaparece; si no, el Transitorio Primero activaría la ley sin la secuencia prevista en la propia Exposición de Motivos.",
       "patch_location": "Transitorio Primero y Artículo 1",
       "original_es": "PRIMERO. La presente Ley entrará en vigor al día siguiente de su publicación en el Diario Oficial de la Federación.",
       "evidence_es": [
         {
-          "location": "Exposición de Motivos, p. 14",
-          "quote_es": "El carácter general del presente ordenamiento y la distribución de competencias que establece entre la Federación, las entidades federativas y los municipios requieren una habilitación constitucional expresa. En consecuencia, la expedición de la presente Ley deberá guardar congruencia con la reforma al artículo 73 de la Constitución Política de los Estados Unidos Mexicanos, mediante la cual se otorgue al Congreso de la Unión la facultad para expedir una Ley General en materia de IA."
+          "location": "Exposición de Motivos, p. 15",
+          "quote_es": "El carácter general del presente ordenamiento y la distribución de competencias que establece entre la Federación, las entidades federativas y los municipios requieren una habilitación constitucional expresa. En consecuencia, la expedición de la presente Ley deberá guardar congruencia con la reforma al artículo 73 de la Constitución Política de los Estados Unidos Mexicanos, mediante la cual se otorgue al Congreso de la Unión la facultad para expedir una Ley General en materia de IA, así como para establecer las bases de concurrencia y distribución de competencias entre la Federación, las entidades federativas y los municipios."
         }
       ],
       "options": [
@@ -128,174 +43,13 @@
           "id": "A",
           "label_es": "Opción A: Condicionar la entrada en vigor a la reforma al artículo 73 constitucional",
           "after_es": "PRIMERO. La presente Ley entrará en vigor al día siguiente de la entrada en vigor del Decreto por el que se reforma el artículo 73 de la Constitución Política de los Estados Unidos Mexicanos para facultar al Congreso de la Unión a expedir la Ley General en materia de Inteligencia Artificial.",
-          "trade_off_es": "Conserva el alcance nacional vinculante sobre Federación, estados y municipios sin riesgo de invalidez constitucional al día siguiente, a cambio de posponer su vigencia hasta aprobarse la reforma constitucional."
+          "trade_off_es": "Alinea el Transitorio Primero con la secuencia descrita en la página 15 de la Exposición de Motivos y conserva el alcance nacional sobre Federación, estados y municipios, a cambio de supeditar su inicio de vigencia a la reforma constitucional."
         },
         {
           "id": "B",
-          "label_es": "Opción B: Mantener entrada en vigor inmediata pero acotarla al ámbito federal (Ley Federal)",
+          "label_es": "Opción B: Mantener entrada en vigor inmediata acotada al ámbito federal",
           "after_es": "Art. 1 y Transitorio Tercero: Mantener la vigencia al día siguiente exclusivamente para la Administración Pública Federal y materias de competencia federal expresa, dejando la adhesión de entidades federativas y municipios como convenios voluntarios de coordinación en tanto no se reforme el artículo 73 constitucional.",
-          "trade_off_es": "Permite que las reglas federales entren en vigor de inmediato sin esperar una reforma constitucional, a cambio de renunciar a la obligatoriedad directa sobre estados y municipios."
-        }
-      ]
-    },
-    {
-      "id": "deploy_unclassified_dominance",
-      "category": "policy_choice",
-      "level": "Level 3.5 (Game Theory & Liveness)",
-      "severity": "high",
-      "lean_theorems": [
-        "deploy_unclassified_dominates_ex_ante"
-      ],
-      "articles": [
-        "Art. 32 p.2",
-        "Art. 144",
-        "Art. 150 p.1",
-        "Art. 164 p.4",
-        "Art. 227 fr. III"
-      ],
-      "title_es": "Incentivo a «desplegar sin avisar» y certificación sin plazo máximo",
-      "summary_es": "El art. 144 vuelve voluntario pedir clasificación previa; mientras no exista resolución definitiva, no aplican las obligaciones de alto riesgo ni el registro (arts. 32 y 144), y la clasificación posterior no suspende el sistema (art. 150). Además, la certificación del art. 150 carece de plazo legal de respuesta. Desplegar sin pedir clasificación domina estrictamente a solicitarla antes de lanzar.",
-      "patch_location": "Artículos 144, párrafo segundo, y 150, párrafo primero",
-      "original_es": "Art. 144: El procedimiento de clasificación podrá iniciarse de oficio por la Autoridad Nacional, a solicitud de la persona responsable del sistema o a petición fundada y motivada de una autoridad sectorial competente. [...] Mientras no exista una determinación definitiva de clasificación debidamente notificada, el sistema no se considerará de alto riesgo...",
-      "options": [
-        {
-          "id": "A",
-          "label_es": "Opción A: Aviso obligatorio previo al despliegue + plazo cierto de certificación",
-          "after_es": "Art. 144: Quien pretenda desplegar un sistema en alguno de los sectores del artículo 164 deberá presentar un aviso técnico previo de autoevaluación ante la Autoridad Nacional. Art. 150: La Autoridad y los organismos acreditados resolverán la solicitud de certificación en un plazo máximo de sesenta días hábiles; vencido sin respuesta, podrá operar bajo plan de mitigación supervisado hasta resolución definitiva.",
-          "trade_off_es": "Cierra el incentivo de lanzar en silencio y elimina el bloqueo indefinido de certificación, a cambio de añadir un trámite de aviso previo para sectores sensibles."
-        },
-        {
-          "id": "B",
-          "label_es": "Opción B: Mantener entrada libre al mercado (control ex post explícito)",
-          "after_es": "Art. 144: El despliegue inicial no requerirá clasificación previa, pero la Autoridad Nacional contará con facultades de inspección aleatoria y la obligación de fijar un plazo máximo de sesenta días hábiles para la certificación del artículo 150 una vez clasificado el sistema.",
-          "trade_off_es": "Preserva cero fricción de lanzamiento para startups y empresas, aceptando explícitamente un modelo de supervisión reactiva ex post."
-        }
-      ],
-      "evidence_es": [
-        {
-          "location": "Artículo 150, párrafo primero",
-          "quote_es": "Todo sistema de IA clasificado como de alto riesgo deberá obtener la certificación correspondiente dentro del Sistema Nacional de Certificación, con independencia de la naturaleza pública o privada de la persona responsable. Cuando la clasificación definitiva sea anterior a su puesta en operación o despliegue, la certificación deberá obtenerse previamente."
-        }
-      ]
-    },
-    {
-      "id": "art235_art236_unsat",
-      "category": "policy_choice",
-      "level": "Level 3 (Arithmetic & Deontic Contradiction)",
-      "severity": "high",
-      "lean_theorems": [
-        "art235_art236_sanction_unsat"
-      ],
-      "articles": [
-        "Art. 235 frs. II, IV, VII",
-        "Art. 236 p.4"
-      ],
-      "title_es": "Choque entre pisos de multa/retiro (art. 235) y el techo de «no cierre» (art. 236)",
-      "summary_es": "El art. 236 párr. 4 prohíbe cualquier «sanción» que produzca o fomente el cierre de una micro, pequeña, mediana o gran empresa. Si el umbral de cierre de una microempresa es menor o igual al piso de 100 o 200 UMA, no existe multa válida; y si el único producto de una empresa es una aplicación prohibida del art. 161, retirarla del mercado y evitar el cierre son lógicamente incompatibles.",
-      "patch_location": "Artículo 236, párrafo cuarto",
-      "original_es": "La sanción no podrá ser de tal magnitud que resulte manifiestamente desproporcionada respecto de la conducta acreditada, o que produzca o fomente el cierre de una micro, pequeña, mediana o gran empresa.",
-      "options": [
-        {
-          "id": "A",
-          "label_es": "Opción A: Acotar el techo solo a multas pecuniarias por faltas subsanables",
-          "after_es": "La multa pecuniaria por infracciones subsanables no podrá ser manifiestamente desproporcionada ni producir el cierre de una micro, pequeña o mediana empresa. Lo anterior no impedirá la suspensión definitiva o retiro del mercado de aplicaciones prohibidas previstas en el artículo 161.",
-          "trade_off_es": "Garantiza que las prohibiciones del art. 161 siempre puedan detenerse y limita el escudo de «no cierre» a MiPyMEs, eliminando el argumento de defensa para grandes empresas."
-        },
-        {
-          "id": "B",
-          "label_es": "Opción B: Permitir bajar la multa por debajo del piso de 100/200 UMA con resolución fundada",
-          "after_es": "Cuando se acredite objetivamente que la multa mínima prevista en el artículo 235 produciría el cierre de una micro o pequeña empresa en infracciones no dolosas, la Autoridad podrá reducirla por debajo del límite inferior mediante resolución fundada, sin perjuicio del cese obligatorio de aplicaciones prohibidas del artículo 161.",
-          "trade_off_es": "Mantiene la protección financiera contra cierres incluso en microempresas, flexibilizando los mínimos del art. 235 pero blindando el cese de usos prohibidos."
-        }
-      ],
-      "evidence_es": [
-        {
-          "location": "Artículo 235, fracción II, incisos a) y b)",
-          "quote_es": "II. Multa proporcional, conforme a los siguientes intervalos: a) De cien a ciento sesenta mil veces el valor diario de la Unidad de Medida y Actualización, por las infracciones previstas en el artículo 227 de esta Ley; b) De doscientas a trescientas veinte mil veces el valor diario de la Unidad de Medida y Actualización, por las infracciones de especial gravedad previstas en el artículo 228 de esta Ley."
-        }
-      ]
-    },
-    {
-      "id": "gpai_blackbox_vacuum",
-      "category": "policy_choice",
-      "level": "Level 3.5 (Supply-Chain Quantifier Alternation)",
-      "severity": "high",
-      "lean_theorems": [
-        "gpai_blackbox_accountability_vacuum"
-      ],
-      "articles": [
-        "Arts. 5-6",
-        "Arts. 150-151",
-        "Art. 166",
-        "Art. 172",
-        "Art. 180 p.4",
-        "Art. 182 p.3",
-        "Art. 185",
-        "Art. 188"
-      ],
-      "title_es": "Vacío de responsabilidad en modelos GPAI extranjeros y bloqueo de certificación para PyMEs",
-      "summary_es": "Los proveedores de modelos fundacionales o de propósito general quedan fuera del régimen de alto riesgo (arts. 166 y 172), sin responsabilidad solidaria (art. 188) y con documentación potestativa («podrán», art. 185). Los implementadores mexicanos no responden por fallas fuera de su control efectivo (arts. 180 y 182), pero sí enfrentan certificación obligatoria (arts. 150-151). Ante un sesgo en un modelo extranjero, nadie responde y la PyME no puede certificar.",
-      "patch_location": "Artículo 185, fracción II (o Artículo 150)",
-      "original_es": "Art. 185: Para efectos de este artículo, las medidas de diligencia podrán comprender, según corresponda: [...] II. Información general suficiente sobre sus capacidades, limitaciones, condiciones de uso, restricciones relevantes y medidas de seguridad disponibles;",
-      "options": [
-        {
-          "id": "A",
-          "label_es": "Opción A: Deber vinculante de ficha técnica al proveedor GPAI (modelo RIA europeo)",
-          "after_es": "Art. 185: Cuando un modelo de propósito general o fundacional se comercialice o ponga a disposición para integrarse en despliegues de alto riesgo en territorio nacional, su proveedor deberá poner a disposición del implementador una ficha técnica actualizada de capacidades, limitaciones, pruebas de sesgo y salvaguardas, sin obligación de revelar código fuente ni pesos.",
-          "trade_off_es": "Permite a clínicas, bancos y PyMEs mexicanas certificar legalmente sin abrir secretos industriales, pero exige cumplimiento extraterritorial a laboratorios extranjeros."
-        },
-        {
-          "id": "B",
-          "label_es": "Opción B: Certificación acotada al despliegue propio para PyMEs que consumen APIs",
-          "after_es": "Art. 150: Cuando una micro, pequeña o mediana empresa integre un modelo de propósito general de un tercero mediante interfaz técnica sin acceso a sus pesos ni entrenamiento, su certificación obligatoria se limitará a los controles de despliegue, supervisión humana y datos propios dentro de su control efectivo.",
-          "trade_off_es": "Evita bloquear a startups mexicanas que usan APIs extranjeras, a cambio de dejar sin auditoría certificada las capas internas del modelo base."
-        }
-      ],
-      "evidence_es": [
-        {
-          "location": "Artículo 166, párrafo primero",
-          "quote_es": "Los modelos de propósito general, los modelos fundacionales, los servicios de infraestructura tecnológica, los servicios en la nube, las interfaces técnicas y las herramientas de desarrollo no serán clasificados como sistemas de alto riesgo por su sola capacidad general, escala, disponibilidad comercial, funcionalidades potenciales o por el hecho de que puedan ser incorporados posteriormente a un sistema, aplicación o despliegue de alto riesgo."
-        },
-        {
-          "location": "Artículo 180, párrafo cuarto",
-          "quote_es": "Ninguna persona será responsable de fases, componentes, decisiones, usos, contenidos, resultados o despliegues respecto de los cuales no tenga control efectivo, capacidad material de prevención, mitigación o corrección, u obligación específica conforme a esta Ley."
-        },
-        {
-          "location": "Artículo 188, párrafo primero",
-          "quote_es": "Esta Ley no crea un régimen autónomo de responsabilidad solidaria por daños o afectaciones relacionados con sistemas de IA."
-        }
-      ]
-    },
-    {
-      "id": "emergency_deadlocks",
-      "category": "policy_choice",
-      "level": "Level 3.5 (Multi-Authority Liveness)",
-      "severity": "high",
-      "lean_theorems": [
-        "financial_silent_veto_and_electoral_deadlock"
-      ],
-      "articles": [
-        "Art. 157 p.4",
-        "Art. 160 p.6",
-        "Art. 161 fr. VII(d)",
-        "Arts. 219, 224, 232"
-      ],
-      "title_es": "Frenos de emergencia desconectados en banca (art. 157) y deepfakes electorales (art. 161 VII-d)",
-      "summary_es": "En banca, el art. 157 párr. 4 dispone que el silencio de la autoridad financiera o Banxico tras 24/48 horas no habilita a la Autoridad Nacional a actuar ni siquiera ante riesgo grave e inminente. En materia electoral, el art. 161 fr. VII(d) condiciona la aplicabilidad misma del artículo a que la autoridad electoral ya haya determinado la ilicitud, impidiendo contención cautelar urgente durante una campaña.",
-      "patch_location": "Artículo 157, párrafo cuarto, y Artículo 161, fracción VII, inciso d)",
-      "original_es": "Art. 157: El transcurso de dichos plazos sin que se emita la opinión técnica favorable no habilitará a la Autoridad Nacional para adoptar unilateralmente las medidas sujetas a este requisito... | Art. 161 VII(d): En materia electoral, únicamente será aplicable este artículo cuando [...] su ilicitud haya sido determinada por la autoridad electoral competente...",
-      "options": [
-        {
-          "id": "A",
-          "label_es": "Opción A: Priorizar contención en emergencias (habilitación cautelar provisional)",
-          "after_es": "Art. 157: Vencido el plazo de 24/48 horas sin respuesta en riesgo grave e inminente, la Autoridad Nacional podrá dictar medidas técnicas provisionales de contención que no interrumpan sistemas de pagos, sujetas a confirmación o revocación inmediata por la autoridad financiera o Banxico. Art. 161 VII(d): Sin perjuicio de medidas técnicas de preservación de evidencia, la sanción definitiva requerirá resolución previa de la autoridad electoral competente.",
-          "trade_off_es": "Restaura capacidad de reacción en tiempo real ante crisis financieras o electorales, aumentando la superficie de intervención de la Autoridad Nacional."
-        },
-        {
-          "id": "B",
-          "label_es": "Opción B: Priorizar autonomía financiera y blindaje anticensura (competencia exclusiva explícita)",
-          "after_es": "Art. 157 y Art. 161 VII(d): Reconocer expresamente que la suspensión de sistemas bancarios corresponde exclusivamente a la autoridad financiera y a Banxico, y que toda medida sobre contenidos o deepfakes electorales corresponde exclusivamente al INE y al TEPJF, eliminando la atribución duplicada de la Autoridad Nacional en el artículo 161.",
-          "trade_off_es": "Elimina todo riesgo de intervención indebida en banca o campañas electorales y suprime la contradicción normativa, dejando la respuesta de emergencia 100% en manos de Banxico/CNBV y de INE/TEPJF."
+          "trade_off_es": "Permite que las reglas federales entren en vigor de inmediato sin esperar la secuencia constitucional descrita en la Exposición de Motivos, a cambio de renunciar a la obligatoriedad directa sobre estados y municipios."
         }
       ]
     },
