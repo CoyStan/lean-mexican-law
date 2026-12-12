@@ -66,7 +66,7 @@
   "comparative_lean_verification": {
     "toolchain": "leanprover/lean4:v4.36.0",
     "quantified_theorems_count": 12,
-    "guard_checks_count": 27,
+    "guard_checks_count": 34,
     "worked_scenarios_count": 11,
     "axioms_ceiling": [
       "propext",
