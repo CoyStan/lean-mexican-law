@@ -23,6 +23,7 @@ targets = (
     + sorted(Path("Cases").glob("*.lean"))
     + sorted(Path("comparative/eu_mx_ai_act").glob("*.lean"))
     + sorted(Path("comparative/eu_mx_ai_act/EuMxAiCompare").glob("*.lean"))
+    + sorted(Path("tools").glob("*.lean"))
     + [Path("Audit.lean"), Path("AuditIniciativas.lean"), Path("AuditCases.lean")]
 )
 

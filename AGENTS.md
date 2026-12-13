@@ -10,6 +10,6 @@ See [SKILL.md](SKILL.md) for the complete agent workflow, repository map, and MC
   - `Iniciativas/` contains pre-vote legislative bills only (never imported by `MxLaw.lean` or counted in `summary.json`).
   - `Cases/` contains topical / reader-requested cross-instrument studies only (never imported by `MxLaw.lean` or counted in `summary.json`).
   - `comparative/` contains standalone cross-jurisdiction Lake packages.
-- **Deterministic outputs:** `python3 tools/generate.py`, `python3 tools/export_site_data.py`, `python3 tools/build_pages_redirect.py`, and `python3 tools/check_site_agreement.py` must be 100% reproducible byte-for-byte with zero external Python dependencies (Python 3.11+ stdlib only).
+- **Deterministic outputs:** `python3 tools/generate.py`, `python3 tools/export_site_data.py`, `python3 tools/build_pages_redirect.py`, `python3 tools/check_site_agreement.py`, and `python3 tools/check_evidence_parity.py` must be 100% reproducible byte-for-byte with zero external Python dependencies (Python 3.11+ stdlib only).
 - **Zero mock data:** Every statutory claim, quote, and date must trace to `data/*.csv`, `MxLaw/Gen/L_*.lean`, or pinned official DOF / SCJN captures documented in `reviews/`.
 - **Legal boundary:** Never present machine-checked structural or arithmetic outputs as legal advice, compliance determinations, or statements of official *vigencia*.

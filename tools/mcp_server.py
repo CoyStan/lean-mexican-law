@@ -405,6 +405,10 @@ class RegistryServer:
         limit = max(1, min(int(args.get("limit", 50)), 200))
         fault_cols = {r[1] for r in self.con.execute("PRAGMA table_info(faults)").fetchall()}
         has_status = {"legal_status", "effective_date", "jurisprudence_ref"} <= fault_cols
+        if args.get("legal_status") and not has_status:
+            return self._envelope({
+                "error": "legal_status filter requires registry schema v2 (database lacks faults.legal_status column)",
+            })
         clauses = []
         params = []
         filter_cols = ("law_id", "family", "basis", "legal_status") if has_status else ("law_id", "family", "basis")

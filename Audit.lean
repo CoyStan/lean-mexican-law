@@ -202,7 +202,7 @@ three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) appears.
 
 -- 10. Orphaned & mandated federal reglamentos audit (161 reglamentos, 15 orphaned, 4 mandated absent)
 #print axioms MxLaw.ReglamentosBrechas.chained_downstream_clock_shifts_by_delay
-#print axioms MxLaw.ReglamentosBrechas.expired_ultraactividad_is_zombie
+#print axioms MxLaw.ReglamentosBrechas.expired_continuation_calendar_mandate_leaves_transition
 #print axioms MxLaw.ReglamentosBrechas.reglamentos_corpus_partition_exact
 #print axioms MxLaw.ReglamentosBrechas.corpus_certified_orphans_exact_counts
 #print axioms MxLaw.ReglamentosBrechas.mandated_reglamentos_deadlines_and_chains

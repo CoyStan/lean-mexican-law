@@ -8,18 +8,23 @@ import MxLaw.Gen.L_ley_de_la_fiscalia_general_de_la_republica
 Formalizes the constitutional-review overlay (CPEUM Art. 105 & Art. 107) on top of the
 824-law Mexican statutory corpus:
 
-- **Mechanical scan (`824` laws):** `868` articles carrying SCJN invalidation notes across
-  `143` laws (`28` federal + `115` estatal), of which `851` remain unrepealed in printed text
-  (`17` were later repealed legislatively) and `163` have `284` incoming active citations.
-- **Verified audit (`496` entries across `153` distinct SCJN rulings: `121` AI, `27` CC, `5` DGI):**
-  - `163` actively cited articles audited (`158` confirmed invalidated and still unrepealed):
-    `60` direct active citations hitting invalidated text (`59` high severity + `1` already
-    marked repealed in text), `60` partial/ambiguous, `43` hitting a still-live portion.
-  - `333` additional federal articles audited (`325` confirmed invalidated and still unrepealed).
-- **Direct corpus anchoring:** Imports compiled `MxLaw.Gen.L_cnpp` and
-  `MxLaw.Gen.L_ley_de_la_fiscalia_general_de_la_republica` to prove directly in the Lean kernel
-  that landmark SCJN-invalidated articles (`CNPP Art. 167` under `AI 130/2019`; `LFGR Arts. 72,
-  73, 74, 77` under `AI 98/2021`) remain marked `repealed = false` in printed official text.
+- **Mechanical candidate scan (`824` laws):** `868` mechanically detected articles carrying
+  candidate SCJN invalidation notes across `143` laws (`28` federal + `115` estatal), of which
+  `851` remain unrepealed in printed text (`17` were later repealed legislatively) and `163`
+  have `284` incoming active citations.
+- **Reviewed audit (`496` candidate articles across `153` distinct SCJN rulings: `121` AI, `27` CC, `5` DGI):**
+  - `163` actively cited candidate articles audited: `158` confirmed invalidated and still
+    unrepealed in text, `4` non-invalidations, and `1` already-repealed fraction. By citation
+    impact: `60` direct active citations hitting invalidated text (`59` high severity + `1`
+    already-repealed fraction), `60` partial/ambiguous, `43` hitting a still-live portion.
+  - `333` additional federal candidate articles audited: `325` confirmed invalidated and still
+    unrepealed in text, `8` non-invalidations (`483` confirmed unrepealed total, `12`
+    non-invalidations across both reviewed sets).
+- **Embedded records vs. direct corpus anchoring:** Embeds all `59` high-severity actively
+  cited records (parity-checked against `reviews/scjn_invalidations_audit.json` by
+  `tools/check_evidence_parity.py`) and directly checks `5` article `repealed = false` flags
+  in compiled `MxLaw.Gen.L_cnpp` (`Art. 167`, `AI 130/2019`) and
+  `MxLaw.Gen.L_ley_de_la_fiscalia_general_de_la_republica` (`Arts. 72, 73, 74, 77`, `AI 98/2021`).
 
 Epistemic boundary: models the structural clash between printed statutory text and verified
 SCJN invalidation rulings recorded in `reviews/scjn_invalidations_audit.json`. Not legal advice
@@ -101,10 +106,12 @@ def textoDivergeDeScjn (r : RegistroInvalidez) : Bool :=
 def todaCitaEntranteAfectada (r : RegistroInvalidez) : Bool :=
   r.stillUnrepealedInText && (r.scope == .articuloCompleto)
 
-/-- Corpus-wide verified totals from `reviews/scjn_invalidations_audit.json` (824 laws scanned). -/
+/-- Corpus-wide mechanical-candidate and reviewed-audit totals from
+    `reviews/scjn_invalidations_audit.json` (824 laws scanned; parity-checked by
+    `tools/check_evidence_parity.py`). -/
 structure TotalesAuditoriaScjn where
   lawsScanned : Nat := 824
-  totalInvalidatedArticles : Nat := 868
+  mechanicalCandidateArticles : Nat := 868
   liveStillUnrepealedArticles : Nat := 851
   laterRepealedArticles : Nat := 17
   lawsAffectedTotal : Nat := 143
@@ -112,7 +119,8 @@ structure TotalesAuditoriaScjn where
   lawsAffectedEstatal : Nat := 115
   activelyCitedAudited : Nat := 163
   activelyCitedConfirmedUnrepealed : Nat := 158
-  activelyCitedAlreadyRepealed : Nat := 5
+  activelyCitedNotInvalidation : Nat := 4
+  activelyCitedAlreadyRepealedFraction : Nat := 1
   citedScopeFracOrPara : Nat := 110
   citedScopeFullArticle : Nat := 27
   citedScopePartialPortion : Nat := 22
@@ -126,6 +134,7 @@ structure TotalesAuditoriaScjn where
   citedSevFalsePositive : Nat := 9
   otherFederalAudited : Nat := 333
   otherFederalConfirmedUnrepealed : Nat := 325
+  otherFederalNotInvalidation : Nat := 8
   distinctRulingsAudited : Nat := 153
   distinctAI : Nat := 121
   distinctCC : Nat := 27
@@ -228,8 +237,9 @@ theorem scjn_invalidation_overrides_printed_text (r : RegistroInvalidez)
   unfold estatusEfectivo
   cases hu : r.stillUnrepealedInText <;> cases hs : r.scope <;> simp_all
 
-/-- Theorem 2 (Universal): Every unrepealed full-article SCJN invalidation renders the entire
-    article constitutionally invalid (`invalidoTotalmente`) and flags every incoming citation. -/
+/-- Theorem 2 (Universal model implication): Whenever `todaCitaEntranteAfectada r` holds
+    (unrepealed printed text + full-article invalidation scope), the model classifies the
+    record as both `estatusEfectivo r = .invalidoTotalmente` and `textoDivergeDeScjn r = true`. -/
 theorem full_article_invalidation_taints_all_citations (r : RegistroInvalidez)
     (h : todaCitaEntranteAfectada r = true) :
     estatusEfectivo r = .invalidoTotalmente ∧ textoDivergeDeScjn r = true := by
@@ -237,8 +247,10 @@ theorem full_article_invalidation_taints_all_citations (r : RegistroInvalidez)
   unfold estatusEfectivo textoDivergeDeScjn
   cases hu : r.stillUnrepealedInText <;> cases hs : r.scope <;> simp_all
 
-/-- Theorem 3: Partial SCJN invalidations admit both direct-hit and still-live citation outcomes,
-    formally proving why sub-article scope disambiguation is necessary for partial holdings. -/
+/-- Theorem 3 (Two-witness separation): Two concrete partial-invalidation records both map to
+    `estatusEfectivo = .parcialmenteInvalido` at the article level yet carry distinct
+    `citationHit` outcomes (`directaSobreTextoInvalidado` vs. `porcionVigente`), illustrating
+    that article-level scope alone does not determine citation impact. -/
 theorem partial_invalidation_needs_subarticle_disambiguation :
     estatusEfectivo testigoParcialDirecto = .parcialmenteInvalido ∧
     estatusEfectivo testigoParcialVigente = .parcialmenteInvalido ∧
@@ -247,12 +259,15 @@ theorem partial_invalidation_needs_subarticle_disambiguation :
     testigoParcialDirecto.citationHit ≠ testigoParcialVigente.citationHit := by
   decide
 
-/-- Theorem 4: Corpus-wide partition invariants over all 868 mechanically detected articles,
-    143 affected laws, 163 actively cited audited entries, and 153 distinct SCJN rulings. -/
+/-- Theorem 4 (Audit partition arithmetic): Verifies internal sum invariants over the recorded
+    mechanical-candidate (`868`) and reviewed (`163` cited + `333` other federal, including `12`
+    non-invalidations and `1` already-repealed fraction) totals. Exact agreement with
+    `reviews/scjn_invalidations_audit.json` is enforced by `tools/check_evidence_parity.py`. -/
 theorem scjn_audit_partition_consistent :
-    totales.liveStillUnrepealedArticles + totales.laterRepealedArticles = totales.totalInvalidatedArticles ∧
+    totales.liveStillUnrepealedArticles + totales.laterRepealedArticles = totales.mechanicalCandidateArticles ∧
     totales.lawsAffectedFederal + totales.lawsAffectedEstatal = totales.lawsAffectedTotal ∧
-    totales.activelyCitedConfirmedUnrepealed + totales.activelyCitedAlreadyRepealed = totales.activelyCitedAudited ∧
+    totales.activelyCitedConfirmedUnrepealed + totales.activelyCitedNotInvalidation + totales.activelyCitedAlreadyRepealedFraction = totales.activelyCitedAudited ∧
+    totales.otherFederalConfirmedUnrepealed + totales.otherFederalNotInvalidation = totales.otherFederalAudited ∧
     totales.citedScopeFracOrPara + totales.citedScopeFullArticle + totales.citedScopePartialPortion + totales.citedScopeNotInvalidation = totales.activelyCitedAudited ∧
     totales.citedHitDirect + totales.citedHitPartial + totales.citedHitStillLive = totales.activelyCitedAudited ∧
     totales.citedSevHigh + totales.citedSevMedium + totales.citedSevLow + totales.citedSevFalsePositive = totales.activelyCitedAudited ∧

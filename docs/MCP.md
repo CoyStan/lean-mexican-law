@@ -2,7 +2,7 @@
 
 Connect any MCP-compatible AI client to a deterministic, read-only local registry of **824 Mexican laws**, **304,129 units**, **835,709 canonical sub-article nodes** (`apartado`, `fracción`, `inciso`, `párrafo`) with exact SHA-256 hashes, **152,651 resolved citation edges**, and **1,096 verified Nivel 0-3 faults** with `legal_status` triage.
 
-Zero external Python dependencies: `tools/mcp_server.py` uses only the Python 3.11+ standard library and opens the SQLite database strictly in read-only mode (`mode=ro`). Compatible with both schema v1 and schema v2 registry databases.
+Zero external Python dependencies: `tools/mcp_server.py` uses only the Python 3.11+ standard library and opens the SQLite database strictly in read-only mode (`mode=ro`). Compatible with schema v1 and schema v2 registry databases (requesting the `legal_status` filter on a schema v1 database returns an explicit unsupported-filter error instead of silently ignoring it).
 
 ## Quick start (30 seconds)
 

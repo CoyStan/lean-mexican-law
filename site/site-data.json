@@ -15503,84 +15503,84 @@
       "module": "ScjnInvalidaciones",
       "theorem": "scjn_invalidation_overrides_printed_text",
       "file": "MxLaw/ScjnInvalidaciones.lean",
-      "line": 224
+      "line": 233
     },
     {
       "full_name": "MxLaw.ScjnInvalidaciones.full_article_invalidation_taints_all_citations",
       "module": "ScjnInvalidaciones",
       "theorem": "full_article_invalidation_taints_all_citations",
       "file": "MxLaw/ScjnInvalidaciones.lean",
-      "line": 233
+      "line": 243
     },
     {
       "full_name": "MxLaw.ScjnInvalidaciones.partial_invalidation_needs_subarticle_disambiguation",
       "module": "ScjnInvalidaciones",
       "theorem": "partial_invalidation_needs_subarticle_disambiguation",
       "file": "MxLaw/ScjnInvalidaciones.lean",
-      "line": 242
+      "line": 254
     },
     {
       "full_name": "MxLaw.ScjnInvalidaciones.scjn_audit_partition_consistent",
       "module": "ScjnInvalidaciones",
       "theorem": "scjn_audit_partition_consistent",
       "file": "MxLaw/ScjnInvalidaciones.lean",
-      "line": 252
+      "line": 266
     },
     {
       "full_name": "MxLaw.ScjnInvalidaciones.high_severity_registry_exact_counts",
       "module": "ScjnInvalidaciones",
       "theorem": "high_severity_registry_exact_counts",
       "file": "MxLaw/ScjnInvalidaciones.lean",
-      "line": 264
+      "line": 279
     },
     {
       "full_name": "MxLaw.ScjnInvalidaciones.federal_landmarks_still_active_in_generated_corpus",
       "module": "ScjnInvalidaciones",
       "theorem": "federal_landmarks_still_active_in_generated_corpus",
       "file": "MxLaw/ScjnInvalidaciones.lean",
-      "line": 281
+      "line": 296
     },
     {
       "full_name": "MxLaw.ReglamentosBrechas.chained_downstream_clock_shifts_by_delay",
       "module": "ReglamentosBrechas",
       "theorem": "chained_downstream_clock_shifts_by_delay",
       "file": "MxLaw/ReglamentosBrechas.lean",
-      "line": 139
+      "line": 281
     },
     {
-      "full_name": "MxLaw.ReglamentosBrechas.expired_ultraactividad_is_zombie",
+      "full_name": "MxLaw.ReglamentosBrechas.expired_continuation_calendar_mandate_leaves_transition",
       "module": "ReglamentosBrechas",
-      "theorem": "expired_ultraactividad_is_zombie",
+      "theorem": "expired_continuation_calendar_mandate_leaves_transition",
       "file": "MxLaw/ReglamentosBrechas.lean",
-      "line": 153
+      "line": 292
     },
     {
       "full_name": "MxLaw.ReglamentosBrechas.reglamentos_corpus_partition_exact",
       "module": "ReglamentosBrechas",
       "theorem": "reglamentos_corpus_partition_exact",
       "file": "MxLaw/ReglamentosBrechas.lean",
-      "line": 163
+      "line": 312
     },
     {
       "full_name": "MxLaw.ReglamentosBrechas.corpus_certified_orphans_exact_counts",
       "module": "ReglamentosBrechas",
       "theorem": "corpus_certified_orphans_exact_counts",
       "file": "MxLaw/ReglamentosBrechas.lean",
-      "line": 175
+      "line": 331
     },
     {
       "full_name": "MxLaw.ReglamentosBrechas.mandated_reglamentos_deadlines_and_chains",
       "module": "ReglamentosBrechas",
       "theorem": "mandated_reglamentos_deadlines_and_chains",
       "file": "MxLaw/ReglamentosBrechas.lean",
-      "line": 188
+      "line": 357
     },
     {
       "full_name": "MxLaw.ReglamentosBrechas.orphaned_reglamentos_anchored_in_generated_corpus",
       "module": "ReglamentosBrechas",
       "theorem": "orphaned_reglamentos_anchored_in_generated_corpus",
       "file": "MxLaw/ReglamentosBrechas.lean",
-      "line": 199
+      "line": 372
     }
   ],
   "editorial_scalars": {

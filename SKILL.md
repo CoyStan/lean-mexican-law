@@ -19,7 +19,7 @@ Never mix quarantined tracks into enacted-law counts (`MxLaw/`, `summary.json`, 
 | `comparative/eu_mx_ai_act/` | **Comparative Bridge** | Standalone Lean package importing `ValentinStrach/eu-law-lean` alongside Mexico's AI Bill (`12` theorems, `34` `#guard` startup checks). | `AuditCompare.lean` |
 | `data/` | **Pinned Structural CSVs** | `laws.csv` (824), `units.csv` (304,129), `references.csv` (67,591), `definitions.csv` (7,042), `provenance.json`. | `tools/generate.py` |
 | `faults/` | **Kernel-Checked Faults** | `confirmed_defects.csv` (253 across 113 families), `unresolved.csv`, `repealed_targets.csv`, `repealed_fracciones.csv`, `missing_fracciones.csv`, `duplicate_keys.csv`, `relative_range_defects.csv`, `SCHEMA.md`. | `tools/export_faults.py` |
-| `reviews/` | **Audited Evidence JSONs** | `official_verifications.json`, `scjn_invalidations_audit.json`, `reglamentos_brechas_audit.json`, `vacatio_legis_audit.json`, `zombie_laws_audit.json`, `zombie_organs_audit.json`, `reform_ci_scorecard_2024_2026.json`, `iniciativas/`, `cases/`. | `tools/check_site_agreement.py` |
+| `reviews/` | **Audited Evidence JSONs** | `official_verifications.json`, `scjn_invalidations_audit.json`, `reglamentos_brechas_audit.json`, `vacatio_legis_audit.json`, `zombie_laws_audit.json`, `zombie_organs_audit.json`, `reform_ci_scorecard_2024_2026.json`, `iniciativas/`, `cases/`. | `tools/check_site_agreement.py` & `tools/check_evidence_parity.py` |
 
 ## 2. Fast Agent Workflows (Zero External Python Dependencies)
 
@@ -34,16 +34,18 @@ bash tools/audit.sh
 
 ### Query faults, citations, or statutory metadata locally
 ```bash
-# Build unified 1,096-row fault SQLite / CSV / JSONL bundle (with legal_status triage)
+# Export unified 1,096-row fault SQLite / CSV / JSONL bundle (with legal_status triage)
+python3 tools/export_faults.py --out-dir build/faults_bundle
 python3 tools/export_faults.py --self-test
 
 # Lint a proposed legislative bill against all 824 enacted laws (< 3 s)
 python3 tools/lint_bill.py --self-test
 python3 tools/lint_bill.py examples/bills/iniciativa_aguinaldo_30_dias.json
 
-# Check SCJN freshness & verify site-to-Lean parity
+# Check SCJN freshness, site-to-Lean parity, and evidence-to-Lean parity
 python3 tools/check_freshness.py --self-test
 python3 tools/check_site_agreement.py
+python3 tools/check_evidence_parity.py
 ```
 
 ### Connect an MCP agent to the full 824-law SQLite registry (835,709 sub-article URNs)
@@ -62,7 +64,7 @@ lake env lean AuditCompare.lean
 
 ## 3. Non-Negotiable Verification Rules
 
-1. **Zero trust escapes:** Never introduce `sorry`, `admit`, `native_decide`, custom `axiom`, `@[extern ...]`, or `implemented_by` anywhere in `MxLaw/`, `Iniciativas/`, `Cases/`, or `comparative/`. `tools/audit.sh` lexes every Lean file and verifies `#print axioms` depends only on `propext`, `Classical.choice`, and `Quot.sound`.
+1. **Zero trust escapes:** Never introduce `sorry`, `admit`, `native_decide`, custom `axiom`, `@[extern ...]`, or `implemented_by` anywhere in `MxLaw/`, `Iniciativas/`, `Cases/`, `tools/`, or `comparative/`. `tools/audit.sh` lexes all 862 tracked Lean files and checks `#print axioms` on `Audit.lean`, `AuditIniciativas.lean`, and `AuditCases.lean` (`comparative/eu_mx_ai_act/AuditCompare.lean` runs in its own CI job).
 2. **Anchor claims to pinned data:** Whenever writing a new formal proof about a Mexican statute, anchor to compiled `MxLaw.Gen.L_*` declarations (`id`, `edition`, `articles.length`, `refs`) and record exact official-source citations in `reviews/`.
 3. **Respect `legal_status` triage:** Never present `pending_vacatio_legis`, `resolved_by_jurisprudence`, or `contested_interpretation` entries as unambiguous open defects. Model competing statutory readings explicitly when text is ambiguous.
 4. **Epistemic boundary:** Structural and formal proofs certify properties of the pinned statutory texts and encoded models. Never present outputs as legal advice, compliance determinations, or official statements of *vigencia*.

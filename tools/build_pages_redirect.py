@@ -35,7 +35,7 @@ HALLAZGOS_NAV = [
 esc = html.escape
 aliases_js = json.dumps(ALIASES, ensure_ascii=False, separators=(",", ":"))
 desc = (
-    f"{COUNTS['laws']} leyes, constituciones y códigos mexicanos verificados en Lean 4 "
+    f"{COUNTS['laws']} leyes, constituciones y códigos mexicanos verificados en Lean "
     f"({COUNTS['references']:,} remisiones comprobadas, {COUNTS['confirmed_defects_total']} "
     f"errores confirmados, {COUNTS['formal_modules']} análisis formales y "
     f"{COUNTS['proposals_total']} propuestas de corrección). "
@@ -97,7 +97,7 @@ REDIRECT_HTML = f"""<!DOCTYPE html>
 <body>
   <main>
     <h1>El sitio de Derecho mexicano en Lean se mudó a Radar Normativo MX</h1>
-    <p>Todos los hallazgos, pruebas formales en Lean 4, gráficas interactivas y propuestas de ley ahora viven junto con la biblioteca completa de leyes en <a href="{SITE_ORIGIN}/">radar-normativo.com.mx</a>.</p>
+    <p>Todos los hallazgos, pruebas formales en Lean, gráficas interactivas y propuestas de ley ahora viven junto con la biblioteca completa de leyes en <a href="{SITE_ORIGIN}/">radar-normativo.com.mx</a>.</p>
     <p><a class="cta" href="{SITE_ORIGIN}/">Ir a radar-normativo.com.mx &rarr;</a></p>
     <ul>
 {links_html}
@@ -138,7 +138,7 @@ lines = [
     "",
     "| Metric | Count |",
     "| --- | ---: |",
-    f"| Statutes compiled in Lean 4 (`federal` + `estatal`) | **{COUNTS['laws']:,}** ({COUNTS['federal_laws']:,} + {COUNTS['state_laws']:,}) |",
+    f"| Statutes compiled in Lean (`federal` + `estatal`) | **{COUNTS['laws']:,}** ({COUNTS['federal_laws']:,} + {COUNTS['state_laws']:,}) |",
     f"| Articles (`units_with_hierarchy`) | **{COUNTS['articles']:,}** ({COUNTS['units_with_hierarchy']:,}) |",
     f"| Transitorios | **{COUNTS['transitorios']:,}** |",
     f"| Kernel-verified citations (`intra` + `cross`) | **{COUNTS['references']:,}** ({COUNTS['references_intra_law']:,} + {COUNTS['references_cross_law']:,}) |",
@@ -162,7 +162,7 @@ lines = [
     f"| CPEUM art. 54 coalition vs. party seats | [/#art54]({SITE_ORIGIN}/#art54) | `{scalars['art54_coalition_seats']}` seats vs. `{scalars['art54_coalition_cap']}` cap (`+{scalars['art54_gap']}`) |",
     f"| CFF art. 82 orphan sanctions (repealed `{scalars['cff_repeal_year']}`) | [/#cff]({SITE_ORIGIN}/#cff) | `2` fines still updated in RMF `{scalars['cff_rmf_year']}` |",
     "",
-    f"## Audited Lean 4 Theorems ({len(theorems)})",
+    f"## Audited Lean Theorems ({len(theorems)})",
     "",
     "| # | Module | Theorem | Source |",
     "| ---: | --- | --- | --- |",

@@ -95,8 +95,10 @@ jobs:
           echo "Redirector and FINDINGS.md determinism verified: $H1"
           git diff --exit-code docs/index.html docs/404.html FINDINGS.md
 
-      - name: Verify site-to-Lean numerical parity
-        run: python3 tools/check_site_agreement.py
+      - name: Verify site-to-Lean numerical parity and evidence-to-Lean parity
+        run: |
+          python3 tools/check_site_agreement.py
+          python3 tools/check_evidence_parity.py
 
   verify-comparative-eu-mx:
     runs-on: ubuntu-latest

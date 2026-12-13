@@ -1,0 +1,263 @@
+#!/usr/bin/env python3
+"""Read-only evidence-to-Lean parity validator for lean-mexican-law.
+
+Fails closed if:
+  1. `MxLaw/ScjnInvalidaciones.lean` drifts from `reviews/scjn_invalidations_audit.json`
+     (totals + all 59 high-severity actively cited records).
+  2. `MxLaw/ReglamentosBrechas.lean` drifts from `reviews/reglamentos_brechas_audit.json`
+     (161-reglamento partition + all 10 corpus-certified orphans + all 4 overdue mandates).
+  3. `reviews/reform_ci_scorecard_2024_2026.json` fails internal aggregate invariants.
+
+Zero external Python dependencies (stdlib only).
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def _extract_struct_nats(src: str, struct_name: str) -> dict[str, int]:
+    m = re.search(rf"structure {struct_name} where\n(.*?)\n  deriving", src, re.S)
+    assert m, f"Missing structure {struct_name}"
+    out: dict[str, int] = {}
+    for line in m.group(1).splitlines():
+        fm = re.match(r"\s+(\w+)\s*:\s*Nat\s*:=\s*(\d+)", line)
+        if fm:
+            out[fm.group(1)] = int(fm.group(2))
+    return out
+
+
+def check_scjn_parity() -> None:
+    audit = json.loads((ROOT / "reviews/scjn_invalidations_audit.json").read_text("utf8"))
+    src = (ROOT / "MxLaw/ScjnInvalidaciones.lean").read_text("utf8")
+    t = _extract_struct_nats(src, "TotalesAuditoriaScjn")
+
+    mech = audit["mechanical_scan_totals"]
+    ver = audit["verified_audit_totals"]
+    ac = audit["actively_cited_entries"]
+    of = audit["other_federal_entries"]
+
+    distinct_cases: set[str] = set()
+    for row in ac + of:
+        for c in row.get("case_numbers", []):
+            distinct_cases.add(c)
+    n_ai = sum(1 for c in distinct_cases if c.startswith("AI "))
+    n_cc = sum(1 for c in distinct_cases if c.startswith("CC "))
+    n_dgi = sum(1 for c in distinct_cases if c.startswith("DGI "))
+
+    ac_not_inv = sum(1 for r in ac if r["invalidation_scope"] == "not_invalidation")
+    ac_rep_frac = sum(
+        1 for r in ac
+        if r["invalidation_scope"] != "not_invalidation" and not r["still_unrepealed_in_text"]
+    )
+    of_not_inv = sum(1 for r in of if r["invalidation_scope"] == "not_invalidation")
+
+    expected = {
+        "lawsScanned": audit["laws_scanned"],
+        "mechanicalCandidateArticles": mech["total_invalidated_articles"],
+        "liveStillUnrepealedArticles": mech["live_still_unrepealed_articles"],
+        "laterRepealedArticles": mech["later_repealed_articles"],
+        "lawsAffectedTotal": mech["distinct_laws_affected"]["total"],
+        "lawsAffectedFederal": mech["distinct_laws_affected"]["federal"],
+        "lawsAffectedEstatal": mech["distinct_laws_affected"]["estatal"],
+        "activelyCitedAudited": ver["actively_cited_articles_audited"],
+        "activelyCitedConfirmedUnrepealed": ver["actively_cited_confirmed_invalidated_unrepealed"],
+        "activelyCitedNotInvalidation": ac_not_inv,
+        "activelyCitedAlreadyRepealedFraction": ac_rep_frac,
+        "citedScopeFracOrPara": ver["cited_by_scope"]["fraction_or_paragraph"],
+        "citedScopeFullArticle": ver["cited_by_scope"]["full_article"],
+        "citedScopePartialPortion": ver["cited_by_scope"]["partial_portion"],
+        "citedScopeNotInvalidation": ver["cited_by_scope"]["not_invalidation"],
+        "citedHitDirect": ver["cited_by_hit"]["yes_direct"],
+        "citedHitPartial": ver["cited_by_hit"]["partial_or_ambiguous"],
+        "citedHitStillLive": ver["cited_by_hit"]["no_still_live"],
+        "citedSevHigh": ver["cited_by_severity"]["high"],
+        "citedSevMedium": ver["cited_by_severity"]["medium"],
+        "citedSevLow": ver["cited_by_severity"]["low"],
+        "citedSevFalsePositive": ver["cited_by_severity"]["false_positive"],
+        "otherFederalAudited": ver["other_federal_articles_audited"],
+        "otherFederalConfirmedUnrepealed": ver["other_federal_confirmed_invalidated_unrepealed"],
+        "otherFederalNotInvalidation": of_not_inv,
+        "distinctRulingsAudited": len(distinct_cases),
+        "distinctAI": n_ai,
+        "distinctCC": n_cc,
+        "distinctDGI": n_dgi,
+    }
+    for k, v in expected.items():
+        assert t.get(k) == v, f"SCJN scalar mismatch on {k}: Lean={t.get(k)} JSON={v}"
+
+    # Verify all 59 high-severity embedded records
+    m_list = re.search(
+        r"def highSeverityActivelyCited : List RegistroInvalidez := \[(.*?)\n\]",
+        src,
+        re.S,
+    )
+    assert m_list, "Missing highSeverityActivelyCited list"
+    rec_pat = re.compile(
+        r'\{ lawId := "([^"]+)", unitId := "([^"]+)", level := \.(\w+), '
+        r'primaryCase := "([^"]+)", instrument := \.(\w+), rulingDate := "([^"]+)", '
+        r'scope := \.(\w+), stillUnrepealedInText := (true|false), citationHit := \.(\w+) \}'
+    )
+    lean_recs = rec_pat.findall(m_list.group(1))
+
+    scope_map = {
+        "full_article": "articuloCompleto",
+        "fraction_or_paragraph": "fraccionOParrafo",
+        "partial_portion": "porcionParcial",
+        "not_invalidation": "sinInvalidez",
+    }
+    hit_map = {
+        "yes_direct": "directaSobreTextoInvalidado",
+        "partial_or_ambiguous": "parcialOAmbigua",
+        "no_still_live": "porcionVigente",
+    }
+    inst_map = {
+        "AI ": "accionInconstitucionalidad",
+        "CC ": "controversiaConstitucional",
+        "DGI ": "declaratoriaGeneral",
+    }
+
+    json_high = []
+    for r in ac:
+        if r["severity"] == "high":
+            pcase = r["case_numbers"][0]
+            inst = next(v for pref, v in inst_map.items() if pcase.startswith(pref))
+            json_high.append((
+                r["law_id"],
+                r["unit_id"],
+                r["level"],
+                pcase,
+                inst,
+                r["ruling_date"],
+                scope_map[r["invalidation_scope"]],
+                "true" if r["still_unrepealed_in_text"] else "false",
+                hit_map[r["citation_hits_invalidated"]],
+            ))
+    json_high.sort(key=lambda x: (x[0], x[1]))
+    lean_sorted = sorted(lean_recs, key=lambda x: (x[0], x[1]))
+    assert len(lean_recs) == 59 and lean_sorted == json_high, (
+        f"SCJN high-severity mismatch: len(lean)={len(lean_recs)} len(json)={len(json_high)}"
+    )
+    print(f"[evidence parity] SCJN: 29 totals + {len(lean_recs)} high-severity records match verbatim.")
+
+
+def check_reglamentos_parity() -> None:
+    audit = json.loads((ROOT / "reviews/reglamentos_brechas_audit.json").read_text("utf8"))
+    src = (ROOT / "MxLaw/ReglamentosBrechas.lean").read_text("utf8")
+
+    # 1. Snapshot ordinal
+    m_snap = re.search(r"def snapshotDay : Nat := (\d+)", src)
+    assert m_snap and int(m_snap.group(1)) == audit["snapshot_ordinal"] == date.fromisoformat(audit["verified_date"]).toordinal()
+
+    # 2. Partition struct
+    p = _extract_struct_nats(src, "ParticionReglamentosCorpus")
+    part = audit["corpus_reglamentos_partition"]
+    totals = audit["totals"]
+    expected_p = {
+        "totalReglamentos": part["total_reglamentos"],
+        "linkedToParentId": part["linked_to_parent_id"],
+        "reglamentosInteriores": part["reglamentos_interiores_no_single_parent"],
+        "orphanedAbrogationInCorpus": part["orphaned_abrogation_in_corpus"],
+        "orphanedExternalOrDoubleAbrogation": part["orphaned_double_or_external_abrogation"],
+        "unresolvedParentLink": part["unresolved_parent_link"],
+        "corpusCertifiedOrphanArticles": totals["corpus_certified_orphaned_articles"],
+        "externalOrDoubleOrphanArticles": totals["total_orphaned_articles"] - totals["corpus_certified_orphaned_articles"],
+    }
+    for k, v in expected_p.items():
+        assert p.get(k) == v, f"Reglamentos partition mismatch on {k}: Lean={p.get(k)} JSON={v}"
+
+    # 3. All 10 corpus-certified orphans
+    m_orph = re.search(r"def huerfanosCertificados : List ReglamentoHuerfano := \[(.*?)\n\]", src, re.S)
+    assert m_orph, "Missing huerfanosCertificados"
+    blocks = re.findall(r"\{[^{}]+\}", m_orph.group(1))
+    assert len(blocks) == len(audit["corpus_certified_orphans"]) == 10
+    for blk, row in zip(blocks, audit["corpus_certified_orphans"]):
+        rid = re.search(r'reglamentoId := "([^"]+)"', blk).group(1)
+        arts = int(re.search(r"reglamentoArticles := (\d+)", blk).group(1))
+        suc = re.search(r'successorLawId := "([^"]+)"', blk).group(1)
+        pub_ord = int(re.search(r"successorPublishedDay := (\d+)", blk).group(1))
+        assert rid == row["reglamento_id"], (rid, row["reglamento_id"])
+        assert arts == row["reglamento_articles"], (rid, arts, row["reglamento_articles"])
+        assert suc == row["successor_law_id"], (rid, suc, row["successor_law_id"])
+        assert pub_ord == date.fromisoformat(row["successor_published_at"]).toordinal(), (rid, pub_ord)
+
+        if row["abrogation_effective_date"] is None:
+            assert "abrogationTrigger := .condicionalPleno" in blk, rid
+        else:
+            eff_ord = date.fromisoformat(row["abrogation_effective_date"]).toordinal()
+            assert eff_ord == row["abrogation_effective_ordinal"], rid
+            assert f"abrogationTrigger := .fechaDeterminada {eff_ord}" in blk, (rid, eff_ord)
+
+        if row["has_continuation_clause"]:
+            uid = row["continuation_unit_id"]
+            assert f'continuation := .expresaSujetaCompatibilidad "{uid}"' in blk, (rid, uid)
+        else:
+            assert "continuation := .ninguna" in blk, rid
+
+        if row["replacement_deadline_date"] is None:
+            assert "replacementDeadlineDay := none" in blk, rid
+        else:
+            dl_ord = date.fromisoformat(row["replacement_deadline_date"]).toordinal()
+            assert f"replacementDeadlineDay := some {dl_ord}" in blk, (rid, dl_ord)
+
+    # 4. All 4 overdue secondary-norm mandates
+    m_mand = re.search(r"def mandatosAusentes : List MandatoSecundario := \[(.*?)\n\]", src, re.S)
+    assert m_mand, "Missing mandatosAusentes"
+    mblocks = re.findall(r"\{[^{}]+\}", m_mand.group(1))
+    assert len(mblocks) == len(audit["mandated_reglamentos_absent_from_corpus"]) == 4
+    mtype_map = {
+        "express_reglamento": "reglamentoExpreso",
+        "regulatory_and_administrative_provisions": "disposicionesReglamentariasAdministrativas",
+    }
+    trig_map = {
+        "reglamento_entry_into_force": "some .entradaEnVigorReglamento",
+        "reglamento_publication": "some .publicacionReglamento",
+        None: "none",
+    }
+    for blk, row in zip(mblocks, audit["mandated_reglamentos_absent_from_corpus"]):
+        lid = re.search(r'lawId := "([^"]+)"', blk).group(1)
+        pub_ord = int(re.search(r"publishedDay := (\d+)", blk).group(1))
+        eff_ord = int(re.search(r"effectiveDay := (\d+)", blk).group(1))
+        dl_ord = int(re.search(r"nominalDeadlineDay := (\d+)", blk).group(1))
+        assert lid == row["law_id"]
+        assert pub_ord == date.fromisoformat(row["published_at"]).toordinal()
+        assert eff_ord == date.fromisoformat(row["effective_at"]).toordinal() == row["effective_ordinal"]
+        assert dl_ord == date.fromisoformat(row["nominal_deadline_date"]).toordinal() == row["nominal_deadline_ordinal"]
+        assert audit["snapshot_ordinal"] - dl_ord == row["days_overdue_at_snapshot"]
+        assert f"mandateType := .{mtype_map[row['mandate_type']]}" in blk, lid
+        assert f"downstreamTrigger := {trig_map[row['downstream_trigger_event']]}" in blk, lid
+        if row["downstream_period_value"] is None:
+            assert "downstreamDays := none" in blk, lid
+        else:
+            assert f"downstreamDays := some {row['downstream_period_value']}" in blk, lid
+
+    print("[evidence parity] Reglamentos: 161-item partition + 10 orphans + 4 mandates match verbatim.")
+
+
+def check_scorecard_invariants() -> None:
+    sc = json.loads((ROOT / "reviews/reform_ci_scorecard_2024_2026.json").read_text("utf8"))
+    assert sc["schema_version"] == 2
+    assert sc["analysis_mode"] == "historical", sc["analysis_mode"]
+    assert sc["flagship_laws_count"] == len(sc["by_law"]) == 15
+    t = sc["totals"]
+    ik = sc["instrument_kinds"]
+    assert ik["dof_decree"] == 86 and ik["dof_anexo"] == 4 and ik["dof_acuerdo"] == 2
+    assert sum(ik.values()) == t["reforms_audited"] == 92
+    assert t["reforms_with_findings"] + t["reforms_clean"] == t["reforms_audited"]
+    assert t["reforms_with_findings"] == 17 and t["reforms_clean"] == 75
+    assert t["findings_high"] == 92 and t["findings_medium"] == 12 and t["findings_low"] == 23
+    assert t["findings_high"] + t["findings_medium"] + t["findings_low"] == t["findings_total"] == 127
+    assert sum(sc["findings_by_kind"].values()) == t["findings_total"]
+    assert t["shifted_paragraphs"] == 237
+    print("[evidence parity] Reform CI scorecard: 92 instruments, 17 flagged, 237 shifts, 127 findings verified.")
+
+
+check_scjn_parity()
+check_reglamentos_parity()
+check_scorecard_invariants()
+print("Evidence-to-Lean parity passed cleanly.")
