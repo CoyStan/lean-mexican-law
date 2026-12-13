@@ -16,7 +16,8 @@ bad = []
 for p in (
     sorted(Path("MxLaw").glob("*.lean"))
     + sorted(Path("Iniciativas").glob("*.lean"))
-    + [Path("Audit.lean"), Path("AuditIniciativas.lean")]
+    + sorted(Path("Cases").glob("*.lean"))
+    + [Path("Audit.lean"), Path("AuditIniciativas.lean"), Path("AuditCases.lean")]
 ):
     if not p.exists():
         continue
@@ -44,6 +45,15 @@ if [ -f AuditIniciativas.lean ]; then
   extra_inic=$(echo "$out_inic" | tr '\n' ' ' | grep -oE '\[[^]]*\]' | tr -d '[] ' | tr ',' '\n' | sort -u | grep -vE '^(propext|Classical\.choice|Quot\.sound|)$' || true)
   if [ -n "$extra_inic" ]; then
     echo "Unexpected axioms detected in AuditIniciativas.lean: $extra_inic" >&2
+    exit 1
+  fi
+fi
+if [ -f AuditCases.lean ]; then
+  out_cases=$("$LAKE" env lean AuditCases.lean)
+  echo "$out_cases"
+  extra_cases=$(echo "$out_cases" | tr '\n' ' ' | grep -oE '\[[^]]*\]' | tr -d '[] ' | tr ',' '\n' | sort -u | grep -vE '^(propext|Classical\.choice|Quot\.sound|)$' || true)
+  if [ -n "$extra_cases" ]; then
+    echo "Unexpected axioms detected in AuditCases.lean: $extra_cases" >&2
     exit 1
   fi
 fi

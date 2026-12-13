@@ -29,6 +29,7 @@ Machine-checked compilation of **824 enacted Mexican federal and state statutes*
 | **Other structural audits** | **39** confirmed gazette duplicate article keys · **938** active *salario mínimo* articles classified across `260` laws · **520** active articles citing `16` abrogated federal laws (`186` distinct laws) · **162** live abolished-organ refs (`79` laws) | [reviews/](reviews/) |
 | **Enacted Lean 4 modules** | **23** hand-written modules (`Basic`, `Params`, `20` formal analyses, `Mutation`) + **824** per-law modules (**847 total**, **130** audited theorems) | [MxLaw/](MxLaw/) |
 | **Quarantined pre-vote bills** | **2** modules (`LeyGeneralIA_2026_12_10`, `LeyGeneralIA_2026_12_10_StressTest`, **8** audited theorems; never mixed into `MxLaw/` or `summary.json`) | [Iniciativas/](Iniciativas/) |
+| **Quarantined topical case studies** | **1** module (`LeyAgraria_PueblosAfromexicanos`, **6** audited theorems; never mixed into `MxLaw/` or `summary.json`) | [Cases/](Cases/) |
 
 ---
 
@@ -86,6 +87,12 @@ Machine-checked compilation of **824 enacted Mexican federal and state statutes*
 | [LeyGeneralIA_2026_12_10.lean](Iniciativas/LeyGeneralIA_2026_12_10.lean) | Senate AI Bill (`LXVI/3PPO-383/165643`, Dec 10, 2026) | 6 zero-axiom theorems: `240` articles in range, `144/144` internal refs valid, `48/49` named federal laws live + `1` abrogated (`Art. 9 #18`, LGMR), `8` restarted-fraction articles, Art. 235 fine-band overlap, Transitorio Séptimo phase-in ordering. |
 | [LeyGeneralIA_2026_12_10_StressTest.lean](Iniciativas/LeyGeneralIA_2026_12_10_StressTest.lean) | Same snapshot (focused Level-3 checks) | 2 theorems (`[propext]`): sequencing gap between Exposición de Motivos p. 15 (`CPEUM Art. 73`) and `Transitorio Primero`, plus positive non-contradiction proof on `Art. 161` last-paragraph carve-out. |
 
+### Quarantined Topical Case Studies (`Cases/`: Separate from Core Metrics)
+
+| Module | Topic | Key Machine-Checked Result |
+| --- | --- | --- |
+| [LeyAgraria_PueblosAfromexicanos.lean](Cases/LeyAgraria_PueblosAfromexicanos.lean) | Ley Agraria (`2025-11-14`), CPEUM Art. 2o (`2024-09-30`), and 4 agrarian *Reglamentos* | 6 theorems (standard axioms only): anchors directly to pinned `MxLaw.Gen.L_*` declarations; verifies internal `Art. 164` vs. `Art. 106` scope asymmetry for Afro-Mexican communities, downward regulatory drop in `RITA` (`2026-09-14`, `Arts. 81, 121, 190`), stale 1992 `Art. 4o` constitutional pointer in `Art. 106`, `Transitorio Tercero` 180-day deadline arithmetic, and `0` coverage plus 12 active SRA citations across the 3 pre-2013 *Reglamentos* in the corpus. |
+
 ---
 
 ## Five Levels of Formalizing Law: What Lean Proves and What It Does Not
@@ -117,7 +124,7 @@ lake build MxLaw.Basic MxLaw.Params MxLaw.Mutation \
   MxLaw.BillLinter MxLaw.CpeumAuditoria MxLaw.PensionesLss2030 \
   MxLaw.RetiroAfore2026 MxLaw.CondominioMexico MxLaw.AmparoAuditoria \
   MxLaw.CnppAuditoria MxLaw.ParchesVerificados MxLaw.SalarioMinimoCascada \
-  MxLaw.OptimoSalarial Iniciativas
+  MxLaw.OptimoSalarial Iniciativas Cases
 
 # 2. Run the automated axiom & trust-minimization audit (#print axioms)
 bash tools/audit.sh
@@ -150,7 +157,8 @@ python3 tools/check_site_agreement.py
 
 - `MxLaw/`: 23 hand-written Lean 4 modules (`Basic`, `Params`, 20 formal analyses, `Mutation`) + `MxLaw/Gen/` (824 generated per-law modules; `847` total)
 - `Iniciativas/`: quarantined pre-vote legislative bill modules (separate `[[lean_lib]]`, never imported by `MxLaw.lean`)
-- `Audit.lean`, `AuditIniciativas.lean` & `tools/audit.sh`: automated `#print axioms` verification gates (`130` enacted + `8` quarantined theorems)
+- `Cases/`: quarantined topical and reader-requested cross-instrument case studies (separate `[[lean_lib]]`, never imported by `MxLaw.lean` or counted in `summary.json`)
+- `Audit.lean`, `AuditIniciativas.lean`, `AuditCases.lean` & `tools/audit.sh`: automated `#print axioms` verification gates (`130` enacted + `8` quarantined bill + `6` quarantined case theorems)
 - `site/site-data.json` & `FINDINGS.md`: theorem-verified JSON contract and plain Markdown findings table
 - `data/`: pinned CSV exports (`laws.csv`, `units.csv`, `references.csv`, `definitions.csv`, `provenance.json`)
 - `faults/`: kernel-checked defect tables with `legal_status` triage (`confirmed_defects.csv`, `unresolved.csv`, `repealed_targets.csv`, `repealed_fracciones.csv`, `missing_fracciones.csv`, `duplicate_keys.csv`, `relative_range_defects.csv`, `SCHEMA.md`)
@@ -161,5 +169,5 @@ python3 tools/check_site_agreement.py
 
 ## License
 
-- **Code** (`MxLaw/`, `Iniciativas/`, `Audit.lean`, `AuditIniciativas.lean`, `tools/`): [MIT License](LICENSE)
+- **Code** (`MxLaw/`, `Iniciativas/`, `Cases/`, `Audit.lean`, `AuditIniciativas.lean`, `AuditCases.lean`, `tools/`): [MIT License](LICENSE)
 - **Compiled datasets & audits** (`data/`, `faults/`, `reviews/`, `site/site-data.json`): [CC0 1.0 Universal](DATA-LICENSE.md) (Mexican statutes and judicial texts are also outside copyright under LFDA Art. 14 fr. VIII)

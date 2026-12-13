@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "case_id": "ley_agraria_pueblos_afromexicanos",
+  "case_date": "2026-12-13",
+  "status": "quarantined_case_study",
+  "quarantine_note": "Strictly separate from core MxLaw/ enacted-corpus metrics (824 laws, 130 theorems) and Iniciativas/ (unapproved bills).",
+  "corpus_snapshot": {
+    "repo": "CoyStan/radar-normativo-mx",
+    "base_commit": "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8"
+  },
+  "lean_verification": {
+    "module": "Cases.LeyAgraria_PueblosAfromexicanos",
+    "audit_file": "AuditCases.lean",
+    "theorems_count": 6,
+    "axioms_ceiling": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "theorems": [
+      "Cases.LeyAgraria_PueblosAfromexicanos.corpus_editions_and_key_articles_verified",
+      "Cases.LeyAgraria_PueblosAfromexicanos.ley_agraria_internal_scope_asymmetry_and_patch",
+      "Cases.LeyAgraria_PueblosAfromexicanos.downward_regulatory_drop_rita_2026",
+      "Cases.LeyAgraria_PueblosAfromexicanos.art106_stale_constitutional_pointer_and_patch",
+      "Cases.LeyAgraria_PueblosAfromexicanos.cpeum_art2_transitorio_tercero_180_day_deadline_exceeded",
+      "Cases.LeyAgraria_PueblosAfromexicanos.three_ley_agraria_reglamentos_zero_coverage_and_sra_drift"
+    ]
+  },
+  "question_es": "Qué asimetrías verificables en el texto vigente existen entre la reforma constitucional al art. 2o. (DOF 30 sep 2024), la Ley Agraria (edición 14 nov 2025) y los 4 reglamentos federales en materia agraria presentes en el corpus en relación con pueblos y comunidades indígenas y afromexicanas.",
+  "limitations_es": [
+    "Verifica únicamente propiedades textuales, estructurales, cronológicas y de alcance verificables en los textos oficiales del corpus fijado; no emite juicios políticos sobre la intención legislativa ni califica si una reforma es simbólica o sustantiva.",
+    "No constituye asesoría legal. Bajo supremacía constitucional y control difuso / interpretación conforme, los tribunales agrarios siguen obligados directamente por el art. 2o. constitucional aunque la ley secundaria o sus reglamentos no se hayan armonizado.",
+    "El inventario reglamentario cubre estrictamente los 4 reglamentos federales agrarios presentes en el corpus fijado de 824 textos; reglamentos interiores de dependencias fuera de ese corte (como SEDATU, Registro Agrario Nacional o Procuraduría Agraria) quedan fuera de alcance."
+  ],
+  "instruments_examined": [
+    {
+      "law_id": "cpeum",
+      "title": "Constitución Política de los Estados Unidos Mexicanos",
+      "edition_published_at": "2026-10-07",
+      "units_total": 155,
+      "mentions": { "indigena": 6, "afromexican": 2, "originari": 5 }
+    },
+    {
+      "law_id": "ley-agraria",
+      "title": "Ley Agraria",
+      "edition_published_at": "2025-11-14",
+      "units_total": 209,
+      "mentions": { "indigena": 2, "afromexican": 1, "originari": 0, "sra_non_transitory": 8, "sedatu": 0 }
+    },
+    {
+      "law_id": "reglamento-interior-tribunales-agrarios",
+      "title": "Reglamento Interior de los Tribunales Agrarios",
+      "edition_published_at": "2026-09-14",
+      "units_total": 201,
+      "mentions": { "indigena": 3, "afromexican": 0, "originari": 0 }
+    },
+    {
+      "law_id": "reglamento-ley-agraria-materia-certificacion-derechos-ejidales-titulacion-solare",
+      "title": "Reglamento de la Ley Agraria en Materia de Certificación de Derechos Ejidales y Titulación de Solares",
+      "edition_published_at": "1993-01-06",
+      "units_total": 70,
+      "mentions": { "indigena": 0, "afromexican": 0, "originari": 0, "sra_non_transitory": 1, "sedatu": 0 }
+    },
+    {
+      "law_id": "reglamento-ley-agraria-fomentar-organizacion-desarrollo-mujer-campesina",
+      "title": "Reglamento de la Ley Agraria para Fomentar la Organización y Desarrollo de la Mujer Campesina",
+      "edition_published_at": "1998-05-08",
+      "units_total": 17,
+      "mentions": { "indigena": 0, "afromexican": 0, "originari": 0, "sra_non_transitory": 0, "sedatu": 0 }
+    },
+    {
+      "law_id": "reglamento-ley-agraria-materia-ordenamiento-propiedad-rural",
+      "title": "Reglamento de la Ley Agraria en Materia de Ordenamiento de la Propiedad Rural.",
+      "edition_published_at": "2012-11-28",
+      "units_total": 169,
+      "mentions": { "indigena": 0, "afromexican": 0, "originari": 0, "sra_non_transitory": 3, "sedatu": 0 }
+    }
+  ],
+  "findings": [
+    {
+      "id": "ley_agraria_internal_scope_asymmetry",
+      "title_es": "Asimetría interna en la Ley Agraria: protección procesal (art. 164) sí incluye comunidades afromexicanas; protección sustantiva de tierras (art. 106), no",
+      "summary_es": "En la Ley Agraria vigente (edición 14 nov 2025, 209 unidades), solo el art. 164 (reformado el 1 abr 2024) menciona a pueblos y comunidades afromexicanas para garantías procesales en juicio. El único artículo sustantivo de protección de tierras del capítulo De las Comunidades (art. 106, texto original de 1992) menciona solo a «grupos indígenas» y omite a los pueblos y comunidades afromexicanas, replicando la omisión textual que también persiste en el art. 27, fr. VII, párr. 2 constitucional.",
+      "lean_theorem": "Cases.LeyAgraria_PueblosAfromexicanos.ley_agraria_internal_scope_asymmetry_and_patch",
+      "evidence": [
+        {
+          "compiler_urn": "urn:lex:mx:federal:ley:1992-02-26;ley.agraria!art106",
+          "body_sha256": "79494534f962e9fb1a14c0ce7186c53ea645a5c9461065e67a3faca8897f8bea",
+          "quote_es": "Las tierras que corresponden a los grupos indígenas deberán ser protegidas por las autoridades, en los términos de la ley que reglamente el artículo 4o. y el segundo párrafo de la fracción VII del artículo 27 constitucional."
+        },
+        {
+          "compiler_urn": "urn:lex:mx:federal:ley:1992-02-26;ley.agraria!art164",
+          "body_sha256": "068c7537e731c8b3ec3cf48f8f69deb9fd52e72ae61dc89835c75b83e8757121",
+          "quote_es": "Los juicios en los que una o ambas partes sean personas pertenecientes a pueblos o comunidades indígenas o afromexicanas se considerarán los usos y costumbres de los pueblos y comunidades indígenas y afromexicanas a los que pertenezcan mientras no contravengan lo dispuesto por la Constitución Política de los Estados Unidos Mexicanos y esta ley;"
+        },
+        {
+          "compiler_urn": "urn:lex:mx:federal:constitucion:1917-02-05;constitucion.politica.estados.unidos.mexicanos!art2",
+          "body_sha256": "40febfaf99163f450066a7450a52e2ca12c008f9b6133c7613c1bbb90cc5fddf",
+          "quote_es": "Los pueblos y comunidades afromexicanas tienen el carácter de sujetos de derecho público, con personalidad jurídica y patrimonio propio."
+        },
+        {
+          "compiler_urn": "urn:lex:mx:federal:constitucion:1917-02-05;constitucion.politica.estados.unidos.mexicanos!art27",
+          "body_sha256": "8a3cd0c0b7ee7553b6570f8c0c06943f97e4e2cb0340c0d1f34c970ac8052076",
+          "quote_es": "La ley protegerá la integridad de las tierras de los grupos indígenas."
+        }
+      ]
+    },
+    {
+      "id": "downward_regulatory_drop_rita_2026",
+      "title_es": "Omisión reglamentaria descendente: el Reglamento Interior de los Tribunales Agrarios (2024, reformado sep 2026) sigue omitiendo a comunidades afromexicanas",
+      "summary_es": "Aunque el Reglamento Interior de los Tribunales Agrarios se expidió el 28 jun 2024 (casi tres meses después de la reforma al art. 164 de la Ley Agraria del 1 abr 2024) y volvió a reformarse el 14 sep 2026 (casi dos años después de la reforma constitucional al art. 2o. del 30 sep 2024), sus tres artículos interculturales (arts. 81, 121 y 190) mencionan solo población o comunidades indígenas y registran 0 menciones a comunidades afromexicanas en sus 201 unidades.",
+      "lean_theorem": "Cases.LeyAgraria_PueblosAfromexicanos.downward_regulatory_drop_rita_2026",
+      "evidence": [
+        {
+          "compiler_urn": "urn:lex:mx:federal:reglamento:2024-06-28;reglamento.interior.tribunales.agrarios!art190",
+          "body_sha256": "ea4de37c278ecf14ab764a9d4c044ce82df384f1a87c1d3cf3a9596fccb3b99e",
+          "quote_es": "Perspectiva intercultural. Los tribunales agrarios, en los juicios agrarios o asuntos de su competencia en que estén involucradas personas, ejidos, pueblos y/o comunidades con población indígena, tienen el deber de tomar en consideración sus costumbres y especificidades culturales a fin de garantizar el acceso efectivo a la jurisdicción agraria."
+        },
+        {
+          "compiler_urn": "urn:lex:mx:federal:reglamento:2024-06-28;reglamento.interior.tribunales.agrarios!art81",
+          "body_sha256": "ed1d5a0f925ba05bbac20bb0471f9a51b7a6364793c52e0b0d02912cc3ded369",
+          "quote_es": "Revisar con especial cuidado que quienes integran ejidos y comunidades indígenas tengan un efectivo acceso a la jurisdicción del estado y que en los juicios y procedimientos agrarios en que sean parte, se tomen en cuenta sistemas normativos internos y cuenten siempre con un intérprete y se hayan realizado los ajustes al procedimiento necesarios."
+        },
+        {
+          "compiler_urn": "urn:lex:mx:federal:reglamento:2024-06-28;reglamento.interior.tribunales.agrarios!art121",
+          "body_sha256": "79d64214886215f6e0c4abdc58049d49e772c94597f1aeb32b5c709b52ba8ffc",
+          "quote_es": "B. Precisar si en los lugares que abarcara la jornada habita población indígena y, de ser el caso, si intervendrá traductor."
+        }
+      ]
+    },
+    {
+      "id": "art106_stale_constitutional_pointer",
+      "title_es": "Remisión constitucional desactualizada de 1992 en el art. 106 de la Ley Agraria",
+      "summary_es": "El art. 106 de la Ley Agraria remite a «la ley que reglamente el artículo 4o.» constitucional porque en febrero de 1992 la cláusula pluricultural indígena se ubicaba en el párr. 1 del art. 4o. (reforma DOF 28 ene 1992). Desde el 14 ago 2001 esa materia se trasladó al art. 2o. constitucional (reformado de nuevo el 30 sep 2024), pero el art. 106 nunca se actualizó.",
+      "lean_theorem": "Cases.LeyAgraria_PueblosAfromexicanos.art106_stale_constitutional_pointer_and_patch",
+      "evidence": [
+        {
+          "compiler_urn": "urn:lex:mx:federal:ley:1992-02-26;ley.agraria!art106",
+          "body_sha256": "79494534f962e9fb1a14c0ce7186c53ea645a5c9461065e67a3faca8897f8bea",
+          "quote_es": "Las tierras que corresponden a los grupos indígenas deberán ser protegidas por las autoridades, en los términos de la ley que reglamente el artículo 4o. y el segundo párrafo de la fracción VII del artículo 27 constitucional."
+        }
+      ]
+    },
+    {
+      "id": "transitorio_tercero_180_day_deadline_exceeded",
+      "title_es": "Plazo constitucional de 180 días vencido sin armonización sustantiva de la Ley Agraria",
+      "summary_es": "El Transitorio Tercero del decreto constitucional del 30 sep 2024 (en vigor el 1 oct 2024) fijó 180 días naturales (hasta el 30 mar 2025) para expedir la ley general y armonizar las leyes correspondientes. La reforma posterior a la Ley Agraria del 14 nov 2025 (229 días después del vencimiento) solo reformó el art. 167 para homologar el CNPCF y dejó intacto el art. 106; la reforma al Reglamento Interior de los Tribunales Agrarios del 14 sep 2026 ocurrió 533 días después del plazo sin añadir comunidades afromexicanas.",
+      "lean_theorem": "Cases.LeyAgraria_PueblosAfromexicanos.cpeum_art2_transitorio_tercero_180_day_deadline_exceeded",
+      "evidence": [
+        {
+          "location": "DOF 30 sep 2024, Decreto de reforma al Art. 2o. CPEUM, Transitorio Tercero",
+          "quote_es": "Tercero.- El Congreso de la Unión, en un plazo de ciento ochenta días, contados a partir de la entrada en vigor de este Decreto, debe expedir la ley general de la materia y armonizar el marco jurídico de las leyes que correspondan, para adecuarlo al contenido del presente Decreto."
+        },
+        {
+          "compiler_urn": "urn:lex:mx:federal:ley:1992-02-26;ley.agraria!art167",
+          "body_sha256": "ed6b00fe1c32c7d2b91acce019ab9c7fa74f647123cfa8aa040a64ba1a126094",
+          "quote_es": "El Código Nacional de Procedimientos Civiles y Familiares es de aplicación supletoria, cuando no exista disposición expresa en esta ley, en lo que fuere indispensable para completar las disposiciones de este Título y que no se opongan directa o indirectamente."
+        }
+      ]
+    },
+    {
+      "id": "three_reglamentos_zero_coverage_and_sra_drift",
+      "title_es": "Cero cobertura en los 3 reglamentos de la Ley Agraria del corpus y 12 artículos vigentes que aún citan a la extinta Secretaría de la Reforma Agraria",
+      "summary_es": "Los tres reglamentos ejecutivos de la Ley Agraria en el corpus (Certificación de Derechos Ejidales 1993, Mujer Campesina 1998 y Ordenamiento de la Propiedad Rural 2012; 256 unidades combinadas) suman 0 menciones a indígenas, pueblos originarios o afromexicanos y son todos anteriores a la reforma LOAPF del 2 ene 2013 que transformó la Secretaría de la Reforma Agraria en SEDATU. En el corte vigente, 8 artículos no transitorios de la Ley Agraria y 4 de esos reglamentos (12 en total) aún nombran a la Secretaría o al Secretario de la Reforma Agraria (0 menciones a SEDATU).",
+      "lean_theorem": "Cases.LeyAgraria_PueblosAfromexicanos.three_ley_agraria_reglamentos_zero_coverage_and_sra_drift"
+    }
+  ]
+}

@@ -24,14 +24,14 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .lake/build
-          key: lake-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'tools/modules.json', 'MxLaw/*.lean', 'Iniciativas/*.lean') }}
+          key: lake-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'tools/modules.json', 'MxLaw/*.lean', 'Iniciativas/*.lean', 'Cases/*.lean') }}
           restore-keys: |
             lake-
 
-      - name: Build MxLaw.Basic, all formal Lean 4 proof modules, and quarantined Iniciativas
+      - name: Build MxLaw.Basic, all formal Lean 4 proof modules, quarantined Iniciativas, and Cases
         run: |
           mapfile -t MODS < <(python3 -c 'import json; print("\n".join(m["lean_module"] for m in json.load(open("tools/modules.json"))["modules"]))')
-          lake build "${MODS[@]}" Iniciativas
+          lake build "${MODS[@]}" Iniciativas Cases
 
       - name: Run axiom and trust-minimization audit (Audit.lean)
         run: bash tools/audit.sh
