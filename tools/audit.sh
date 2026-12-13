@@ -26,23 +26,77 @@ targets = (
     + [Path("Audit.lean"), Path("AuditIniciativas.lean"), Path("AuditCases.lean")]
 )
 
+def strip_lean_comments_and_strings(src: str) -> str:
+    """Single-pass Lean lexer stripping nested `/- ... -/` comments, `--` line comments, and string literals."""
+    out = []
+    i, n = 0, len(src)
+    block_depth = 0
+    in_str = False
+    in_line = False
+    while i < n:
+        ch = src[i]
+        nxt = src[i + 1] if i + 1 < n else ""
+        if in_line:
+            if ch == "\n":
+                in_line = False
+                out.append("\n")
+            i += 1
+        elif block_depth > 0:
+            if ch == "/" and nxt == "-":
+                block_depth += 1
+                i += 2
+            elif ch == "-" and nxt == "/":
+                block_depth -= 1
+                i += 2
+            else:
+                if ch == "\n":
+                    out.append("\n")
+                i += 1
+        elif in_str:
+            if ch == "\\" and i + 1 < n:
+                i += 2
+            elif ch == '"':
+                in_str = False
+                out.append('""')
+                i += 1
+            else:
+                if ch == "\n":
+                    out.append("\n")
+                i += 1
+        else:
+            if ch == "/" and nxt == "-":
+                block_depth = 1
+                i += 2
+            elif ch == "-" and nxt == "-":
+                in_line = True
+                i += 2
+            elif ch == '"':
+                in_str = True
+                i += 1
+            else:
+                out.append(ch)
+                i += 1
+    return "".join(out)
+
+FORBIDDEN_RE = re.compile(
+    r"\bsorry\b|\badmit\b|\bnative_decide\b|"
+    r"^\s*(?:(?:private|protected|local|scoped|noncomputable|unsafe)\s+)*axiom\b|"
+    r"@\[\s*extern\b|\bimplemented_by\b",
+    re.M,
+)
+
 bad = []
 scanned = 0
 for p in targets:
     if not p.exists():
         continue
     scanned += 1
-    # Strip backtick-quoted inline doc identifiers and comments before scanning.
-    code = re.sub(r"`[^`\n]*`", "", p.read_text("utf8"))
-    code = re.sub(r"/-.*?-/", "", code, flags=re.S)
-    code = re.sub(r"--[^\n]*", "", code)
-    # Strip string literals so statutory text inside generated modules cannot false-trigger.
-    code = re.sub(r'"(?:\\.|[^"\\])*"', '""', code)
-    if re.search(r"\bsorry\b|\bnative_decide\b|^\s*axiom\s|@\[extern|\bimplemented_by\b", code, re.M):
+    code = strip_lean_comments_and_strings(p.read_text("utf8"))
+    if FORBIDDEN_RE.search(code):
         bad.append(str(p))
 if bad:
     raise SystemExit(f"Forbidden construct found in: {bad}")
-print(f"[1/3] Static scan clean across {scanned} Lean files: zero sorry, native_decide, custom axiom, @[extern, implemented_by.")
+print(f"[1/3] Static scan clean across {scanned} Lean files: zero sorry, admit, native_decide, custom axiom, @[extern, implemented_by.")
 
 # Fail-closed 1:1 parity check between data/laws.csv, MxLaw/Gen/*.lean, and MxLaw.lean imports.
 with (Path("data") / "laws.csv").open(encoding="utf8", newline="") as fh:

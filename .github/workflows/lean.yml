@@ -48,8 +48,10 @@ jobs:
             BASE_REF="${{ github.event.before }}"
           fi
           if [ -n "$BASE_REF" ]; then
-            mapfile -t CHANGED_GEN < <(git diff --name-only "$BASE_REF"...HEAD -- 'MxLaw/Gen/L_*.lean' | sed 's|\.lean$||; s|/|.|g')
-            if [ "${#CHANGED_GEN[@]}" -gt 0 ]; then
+            git rev-parse --verify "${BASE_REF}^{commit}" >/dev/null
+            CHANGED_RAW=$(git diff --name-only --diff-filter=ACMR "$BASE_REF"...HEAD -- 'MxLaw/Gen/L_*.lean')
+            if [ -n "$CHANGED_RAW" ]; then
+              mapfile -t CHANGED_GEN <<< "$(printf '%s\n' "$CHANGED_RAW" | sed 's|\.lean$||; s|/|.|g')"
               echo "Building ${#CHANGED_GEN[@]} changed generated modules..."
               lake build "${CHANGED_GEN[@]}"
             else
@@ -112,7 +114,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: comparative/eu_mx_ai_act/.lake
-          key: lake-compare-${{ hashFiles('comparative/eu_mx_ai_act/lean-toolchain', 'comparative/eu_mx_ai_act/lakefile.toml', 'comparative/eu_mx_ai_act/lake-manifest.json', 'comparative/eu_mx_ai_act/**/*.lean') }}
+          key: lake-compare-${{ hashFiles('comparative/eu_mx_ai_act/lean-toolchain', 'comparative/eu_mx_ai_act/lakefile.toml', 'comparative/eu_mx_ai_act/lake-manifest.json', 'comparative/eu_mx_ai_act/**/*.lean', 'Iniciativas/*.lean') }}
           restore-keys: |
             lake-compare-
 
