@@ -27,7 +27,8 @@ targets = (
 )
 
 def strip_lean_comments_and_strings(src: str) -> str:
-    """Single-pass Lean lexer stripping nested `/- ... -/` comments, `--` line comments, and string literals."""
+    """Single-pass Lean lexer stripping nested `/- ... -/` comments, `--` line comments,
+    char literals (`'a'`, `'\"'`, `'\\''`), and string literals while preserving token boundaries."""
     out = []
     i, n = 0, len(src)
     block_depth = 0
@@ -47,6 +48,8 @@ def strip_lean_comments_and_strings(src: str) -> str:
                 i += 2
             elif ch == "-" and nxt == "/":
                 block_depth -= 1
+                if block_depth == 0:
+                    out.append(" ")
                 i += 2
             else:
                 if ch == "\n":
@@ -70,6 +73,18 @@ def strip_lean_comments_and_strings(src: str) -> str:
             elif ch == "-" and nxt == "-":
                 in_line = True
                 i += 2
+            elif ch == "'":
+                # Lean char literal: `'x'` or `'\x'` (including `'"'` or `'\''`);
+                # do not consume identifier prime suffixes like `x'`.
+                if i + 2 < n and src[i + 1] != "\\" and src[i + 1] != "\n" and src[i + 2] == "'":
+                    out.append("''")
+                    i += 3
+                elif i + 3 < n and src[i + 1] == "\\" and src[i + 3] == "'":
+                    out.append("''")
+                    i += 4
+                else:
+                    out.append(ch)
+                    i += 1
             elif ch == '"':
                 in_str = True
                 i += 1
@@ -79,10 +94,7 @@ def strip_lean_comments_and_strings(src: str) -> str:
     return "".join(out)
 
 FORBIDDEN_RE = re.compile(
-    r"\bsorry\b|\badmit\b|\bnative_decide\b|"
-    r"^\s*(?:(?:private|protected|local|scoped|noncomputable|unsafe)\s+)*axiom\b|"
-    r"@\[\s*extern\b|\bimplemented_by\b",
-    re.M,
+    r"\bsorry\b|\badmit\b|\bnative_decide\b|\baxiom\b|@\[\s*extern\b|\bimplemented_by\b"
 )
 
 bad = []
