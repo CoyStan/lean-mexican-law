@@ -91,7 +91,7 @@ Machine-checked compilation of **824 enacted Mexican federal and state statutes*
 
 | Module | Topic | Key Machine-Checked Result |
 | --- | --- | --- |
-| [LeyAgraria_PueblosAfromexicanos.lean](Cases/LeyAgraria_PueblosAfromexicanos.lean) | Ley Agraria (`2025-11-14`), CPEUM Art. 2o (`2024-09-30`), and 4 agrarian *Reglamentos* | 6 theorems (standard axioms only): anchors directly to pinned `MxLaw.Gen.L_*` declarations; verifies internal `Art. 164` vs. `Art. 106` scope asymmetry for Afro-Mexican communities, downward regulatory drop in `RITA` (`2026-09-14`, `Arts. 81, 121, 190`), stale 1992 `Art. 4o` constitutional pointer in `Art. 106`, `Transitorio Tercero` 180-day deadline arithmetic, and `0` coverage plus 12 active SRA citations across the 3 pre-2013 *Reglamentos* in the corpus. |
+| [LeyAgraria_PueblosAfromexicanos.lean](Cases/LeyAgraria_PueblosAfromexicanos.lean) | Ley Agraria (`2025-11-14`), CPEUM Art. 2o (`2024-09-30`), LOTA (`1998-01-23`), and 4 agrarian *Reglamentos* | 6 theorems (standard axioms only): anchors directly to 7 pinned `MxLaw.Gen.L_*` declarations (`id`, `edition`, exact unit counts, `L_cpeum.refs`, `Nodup`); checks internal `Art. 164` vs. `Art. 106` explicit-naming asymmetry for Afro-Mexican communities, `RITA` (`2026-09-14`, `Arts. 81, 121, 190`) explicit-naming asymmetry vs. `Art. 164`, stale 1992 `Art. 4o` pointer in `Art. 106` (effective `2001-08-15` transition), `Transitorio Tercero` calendar-day offsets, and `0` explicit naming in the 3 pre-2013 *Reglamentos* plus `8` statutory + `4` regulatory active legacy SRA articles (`12` total). |
 
 ---
 

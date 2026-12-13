@@ -20,67 +20,91 @@
     "theorems": [
       "Cases.LeyAgraria_PueblosAfromexicanos.corpus_editions_and_key_articles_verified",
       "Cases.LeyAgraria_PueblosAfromexicanos.ley_agraria_internal_scope_asymmetry_and_patch",
-      "Cases.LeyAgraria_PueblosAfromexicanos.downward_regulatory_drop_rita_2026",
+      "Cases.LeyAgraria_PueblosAfromexicanos.rita_explicit_naming_asymmetry_vs_art164",
       "Cases.LeyAgraria_PueblosAfromexicanos.art106_stale_constitutional_pointer_and_patch",
-      "Cases.LeyAgraria_PueblosAfromexicanos.cpeum_art2_transitorio_tercero_180_day_deadline_exceeded",
+      "Cases.LeyAgraria_PueblosAfromexicanos.transitorio_tercero_calendar_day_offsets",
       "Cases.LeyAgraria_PueblosAfromexicanos.three_ley_agraria_reglamentos_zero_coverage_and_sra_drift"
     ]
   },
-  "question_es": "Qué asimetrías verificables en el texto vigente existen entre la reforma constitucional al art. 2o. (DOF 30 sep 2024), la Ley Agraria (edición 14 nov 2025) y los 4 reglamentos federales en materia agraria presentes en el corpus en relación con pueblos y comunidades indígenas y afromexicanas.",
+  "question_es": "Qué asimetrías verificables de mención expresa, remisión y cronología existen entre la reforma constitucional al art. 2o. (DOF 30 sep 2024, en vigor 1 oct 2024), la Ley Agraria (edición 14 nov 2025), la Ley Orgánica de los Tribunales Agrarios (edición 23 ene 1998) y los 4 reglamentos federales en materia agraria presentes en el corpus respecto de pueblos y comunidades indígenas y afromexicanas.",
   "limitations_es": [
-    "Verifica únicamente propiedades textuales, estructurales, cronológicas y de alcance verificables en los textos oficiales del corpus fijado; no emite juicios políticos sobre la intención legislativa ni califica si una reforma es simbólica o sustantiva.",
-    "No constituye asesoría legal. Bajo supremacía constitucional y control difuso / interpretación conforme, los tribunales agrarios siguen obligados directamente por el art. 2o. constitucional aunque la ley secundaria o sus reglamentos no se hayan armonizado.",
-    "El inventario reglamentario cubre estrictamente los 4 reglamentos federales agrarios presentes en el corpus fijado de 824 textos; reglamentos interiores de dependencias fuera de ese corte (como SEDATU, Registro Agrario Nacional o Procuraduría Agraria) quedan fuera de alcance."
+    "Distingue entre premisas textuales revisadas contra mx_law_registry.sqlite (ancladas por compiler_urn y body_sha256) y consecuencias verificadas por el núcleo de Lean (identificadores, fechas de edición, conteos exactos de artículos/transitorios, Nodup, cita en L_cpeum.refs, aritmética de calendario y paridad lógica de los parches).",
+    "No emite juicios políticos sobre la intención legislativa ni califica si una reforma es simbólica o sustantiva.",
+    "No constituye asesoría legal. Bajo supremacía constitucional y control difuso / interpretación conforme, los tribunales agrarios siguen obligados directamente por el art. 2o. constitucional aunque la ley secundaria o sus reglamentos no mencionen expresamente a comunidades afromexicanas.",
+    "El inventario reglamentario cubre estrictamente los 4 reglamentos federales agrarios presentes en el corpus fijado de 824 textos; reglamentos interiores de dependencias fuera de ese corte (como SEDATU, Registro Agrario Nacional o Procuraduría Agraria) quedan fuera de alcance.",
+    "Sobre el extractor automático de referencias (data/references.csv): el extractor resolvió la cita «artículo 27, fracción VII» del art. 106 hacia la CPEUM (anclada en L_cpeum.refs), pero resolvió «artículo 4o.» internamente hacia la propia Ley Agraria; esa discrepancia del extractor se documenta aquí junto con el texto literal del art. 106.",
+    "Sobre las 12 referencias vigentes a la Secretaría o al Secretario de la Reforma Agraria: el Transitorio Quinto de la reforma a la LOAPF (DOF 2 ene 2013) redirige jurídicamente esas menciones a la SEDATU; el hallazgo documenta terminología heredada en el texto vigente, no ineficacia de la autoridad."
   ],
   "instruments_examined": [
     {
       "law_id": "cpeum",
       "title": "Constitución Política de los Estados Unidos Mexicanos",
       "edition_published_at": "2026-10-07",
+      "articles_count": 136,
+      "transitorios_count": 19,
       "units_total": 155,
-      "mentions": { "indigena": 6, "afromexican": 2, "originari": 5 }
+      "units_with_mentions": { "indigena": 6, "afromexican": 2, "originari": 5 }
     },
     {
       "law_id": "ley-agraria",
       "title": "Ley Agraria",
       "edition_published_at": "2025-11-14",
+      "articles_count": 201,
+      "transitorios_count": 8,
       "units_total": 209,
-      "mentions": { "indigena": 2, "afromexican": 1, "originari": 0, "sra_non_transitory": 8, "sedatu": 0 }
+      "units_with_mentions": { "indigena": 2, "afromexican": 1, "originari": 0, "sra_non_transitory": 8, "sedatu": 0 }
+    },
+    {
+      "law_id": "ley-organica-de-los-tribunales-agrarios",
+      "title": "Ley Orgánica de los Tribunales Agrarios",
+      "edition_published_at": "1998-01-23",
+      "articles_count": 30,
+      "transitorios_count": 5,
+      "units_total": 35,
+      "units_with_mentions": { "indigena": 0, "afromexican": 0, "originari": 0, "sra_non_transitory": 0, "sedatu": 0 }
     },
     {
       "law_id": "reglamento-interior-tribunales-agrarios",
       "title": "Reglamento Interior de los Tribunales Agrarios",
       "edition_published_at": "2026-09-14",
+      "articles_count": 198,
+      "transitorios_count": 3,
       "units_total": 201,
-      "mentions": { "indigena": 3, "afromexican": 0, "originari": 0 }
+      "units_with_mentions": { "indigena": 3, "afromexican": 0, "originari": 0 }
     },
     {
       "law_id": "reglamento-ley-agraria-materia-certificacion-derechos-ejidales-titulacion-solare",
       "title": "Reglamento de la Ley Agraria en Materia de Certificación de Derechos Ejidales y Titulación de Solares",
       "edition_published_at": "1993-01-06",
+      "articles_count": 68,
+      "transitorios_count": 2,
       "units_total": 70,
-      "mentions": { "indigena": 0, "afromexican": 0, "originari": 0, "sra_non_transitory": 1, "sedatu": 0 }
+      "units_with_mentions": { "indigena": 0, "afromexican": 0, "originari": 0, "sra_non_transitory": 1, "sedatu": 0 }
     },
     {
       "law_id": "reglamento-ley-agraria-fomentar-organizacion-desarrollo-mujer-campesina",
       "title": "Reglamento de la Ley Agraria para Fomentar la Organización y Desarrollo de la Mujer Campesina",
       "edition_published_at": "1998-05-08",
+      "articles_count": 15,
+      "transitorios_count": 2,
       "units_total": 17,
-      "mentions": { "indigena": 0, "afromexican": 0, "originari": 0, "sra_non_transitory": 0, "sedatu": 0 }
+      "units_with_mentions": { "indigena": 0, "afromexican": 0, "originari": 0, "sra_non_transitory": 0, "sedatu": 0 }
     },
     {
       "law_id": "reglamento-ley-agraria-materia-ordenamiento-propiedad-rural",
       "title": "Reglamento de la Ley Agraria en Materia de Ordenamiento de la Propiedad Rural.",
       "edition_published_at": "2012-11-28",
+      "articles_count": 164,
+      "transitorios_count": 5,
       "units_total": 169,
-      "mentions": { "indigena": 0, "afromexican": 0, "originari": 0, "sra_non_transitory": 3, "sedatu": 0 }
+      "units_with_mentions": { "indigena": 0, "afromexican": 0, "originari": 0, "sra_non_transitory": 3, "sedatu": 0 }
     }
   ],
   "findings": [
     {
       "id": "ley_agraria_internal_scope_asymmetry",
-      "title_es": "Asimetría interna en la Ley Agraria: protección procesal (art. 164) sí incluye comunidades afromexicanas; protección sustantiva de tierras (art. 106), no",
-      "summary_es": "En la Ley Agraria vigente (edición 14 nov 2025, 209 unidades), solo el art. 164 (reformado el 1 abr 2024) menciona a pueblos y comunidades afromexicanas para garantías procesales en juicio. El único artículo sustantivo de protección de tierras del capítulo De las Comunidades (art. 106, texto original de 1992) menciona solo a «grupos indígenas» y omite a los pueblos y comunidades afromexicanas, replicando la omisión textual que también persiste en el art. 27, fr. VII, párr. 2 constitucional.",
+      "title_es": "Asimetría interna en la Ley Agraria: el art. 164 sí nombra comunidades afromexicanas; el art. 106, no",
+      "summary_es": "En la Ley Agraria vigente (edición 14 nov 2025, 209 unidades), solo el art. 164 (reformado el 1 abr 2024) nombra expresamente a pueblos y comunidades afromexicanas para garantías procesales en juicio. En el Título Tercero, Capítulo V (De las Comunidades), mientras el art. 99 fr. III protege de forma general las tierras comunales, el art. 106 (texto original de 1992) es el único artículo del capítulo que menciona expresamente a «grupos indígenas» y omite a los pueblos y comunidades afromexicanas, replicando la omisión textual que también persiste en el art. 27, fr. VII, párr. 2 constitucional (frente al art. 2o. constitucional, cuyo párr. 6, Apartado A fr. VIII, Apartado C «en lo conducente» y Apartado D reconocen expresamente a ambos).",
       "lean_theorem": "Cases.LeyAgraria_PueblosAfromexicanos.ley_agraria_internal_scope_asymmetry_and_patch",
       "evidence": [
         {
@@ -106,10 +130,10 @@
       ]
     },
     {
-      "id": "downward_regulatory_drop_rita_2026",
-      "title_es": "Omisión reglamentaria descendente: el Reglamento Interior de los Tribunales Agrarios (2024, reformado sep 2026) sigue omitiendo a comunidades afromexicanas",
-      "summary_es": "Aunque el Reglamento Interior de los Tribunales Agrarios se expidió el 28 jun 2024 (casi tres meses después de la reforma al art. 164 de la Ley Agraria del 1 abr 2024) y volvió a reformarse el 14 sep 2026 (casi dos años después de la reforma constitucional al art. 2o. del 30 sep 2024), sus tres artículos interculturales (arts. 81, 121 y 190) mencionan solo población o comunidades indígenas y registran 0 menciones a comunidades afromexicanas en sus 201 unidades.",
-      "lean_theorem": "Cases.LeyAgraria_PueblosAfromexicanos.downward_regulatory_drop_rita_2026",
+      "id": "rita_explicit_naming_asymmetry",
+      "title_es": "Asimetría de mención expresa en el Reglamento Interior de los Tribunales Agrarios (2024, reformado sep 2026)",
+      "summary_es": "El Reglamento Interior de los Tribunales Agrarios (RITA) reglamenta la Ley Orgánica de los Tribunales Agrarios (art. 1 RITA y art. 8 fr. X LOTA), incorpora la observancia de la Ley Agraria (arts. 2 y 188) y contempla protecciones generales a grupos en situación de vulnerabilidad (arts. 191 y 192). Sin embargo, aunque se expidió el 28 jun 2024 (después de que el art. 164 de la Ley Agraria añadiera comunidades afromexicanas el 1 abr 2024) y se reformó el 14 sep 2026 en sus arts. 2, 10, 157 bis y 197 (después de la entrada en vigor del art. 2o. constitucional el 1 oct 2024), sus tres artículos interculturales (arts. 81, 121 y 190) nombran expresamente solo a población o comunidades indígenas y registran 0 menciones a comunidades afromexicanas en sus 201 unidades.",
+      "lean_theorem": "Cases.LeyAgraria_PueblosAfromexicanos.rita_explicit_naming_asymmetry_vs_art164",
       "evidence": [
         {
           "compiler_urn": "urn:lex:mx:federal:reglamento:2024-06-28;reglamento.interior.tribunales.agrarios!art190",
@@ -131,7 +155,7 @@
     {
       "id": "art106_stale_constitutional_pointer",
       "title_es": "Remisión constitucional desactualizada de 1992 en el art. 106 de la Ley Agraria",
-      "summary_es": "El art. 106 de la Ley Agraria remite a «la ley que reglamente el artículo 4o.» constitucional porque en febrero de 1992 la cláusula pluricultural indígena se ubicaba en el párr. 1 del art. 4o. (reforma DOF 28 ene 1992). Desde el 14 ago 2001 esa materia se trasladó al art. 2o. constitucional (reformado de nuevo el 30 sep 2024), pero el art. 106 nunca se actualizó.",
+      "summary_es": "El art. 106 de la Ley Agraria (publicada 26 feb 1992, en vigor 27 feb 1992) remite a «la ley que reglamente el artículo 4o.» constitucional porque la cláusula pluricultural indígena se ubicaba en el párr. 1 del art. 4o. (reforma DOF 28 ene 1992, en vigor 29 ene 1992). Con la reforma publicada el 14 ago 2001 (en vigor el 15 ago 2001), esa materia se trasladó al art. 2o. constitucional (reformado nuevamente el 30 sep 2024). Aunque el art. 4o. vigente menciona hoy a pueblos indígenas y afromexicanos en su párrafo sobre maíz nativo, no aloja ya la cláusula pluricultural de protección territorial a la que remitía el art. 106 en 1992.",
       "lean_theorem": "Cases.LeyAgraria_PueblosAfromexicanos.art106_stale_constitutional_pointer_and_patch",
       "evidence": [
         {
@@ -142,10 +166,10 @@
       ]
     },
     {
-      "id": "transitorio_tercero_180_day_deadline_exceeded",
-      "title_es": "Plazo constitucional de 180 días vencido sin armonización sustantiva de la Ley Agraria",
-      "summary_es": "El Transitorio Tercero del decreto constitucional del 30 sep 2024 (en vigor el 1 oct 2024) fijó 180 días naturales (hasta el 30 mar 2025) para expedir la ley general y armonizar las leyes correspondientes. La reforma posterior a la Ley Agraria del 14 nov 2025 (229 días después del vencimiento) solo reformó el art. 167 para homologar el CNPCF y dejó intacto el art. 106; la reforma al Reglamento Interior de los Tribunales Agrarios del 14 sep 2026 ocurrió 533 días después del plazo sin añadir comunidades afromexicanas.",
-      "lean_theorem": "Cases.LeyAgraria_PueblosAfromexicanos.cpeum_art2_transitorio_tercero_180_day_deadline_exceeded",
+      "id": "transitorio_tercero_calendar_day_offsets",
+      "title_es": "Cronología en días calendario respecto al Transitorio Tercero del decreto constitucional de 2024",
+      "summary_es": "El decreto constitucional del 30 sep 2024 entró en vigor el 1 oct 2024 (Transitorio Primero). Su Transitorio Tercero fijó al Congreso de la Unión un plazo de «ciento ochenta días» (mientras el Transitorio Quinto especifica «días naturales» y el Transitorio Cuarto otorga al Ejecutivo un plazo separado a partir de la ley general), sin nombrar individualmente al art. 106 de la Ley Agraria ni al RITA. Bajo convención explícita de días calendario transcurridos, 1 oct 2024 más 180 días da el 30 mar 2025; la reforma posterior del 14 nov 2025 a la Ley Agraria (art. 167, sujeta a transitorios de aplicación gradual del CNPCF) ocurrió 229 días después de esa fecha (409 días desde la entrada en vigor) y la reforma al RITA del 14 sep 2026 ocurrió 533 días después (713 días desde la entrada en vigor). El teorema certifica únicamente esa cronología.",
+      "lean_theorem": "Cases.LeyAgraria_PueblosAfromexicanos.transitorio_tercero_calendar_day_offsets",
       "evidence": [
         {
           "location": "DOF 30 sep 2024, Decreto de reforma al Art. 2o. CPEUM, Transitorio Tercero",
@@ -160,8 +184,8 @@
     },
     {
       "id": "three_reglamentos_zero_coverage_and_sra_drift",
-      "title_es": "Cero cobertura en los 3 reglamentos de la Ley Agraria del corpus y 12 artículos vigentes que aún citan a la extinta Secretaría de la Reforma Agraria",
-      "summary_es": "Los tres reglamentos ejecutivos de la Ley Agraria en el corpus (Certificación de Derechos Ejidales 1993, Mujer Campesina 1998 y Ordenamiento de la Propiedad Rural 2012; 256 unidades combinadas) suman 0 menciones a indígenas, pueblos originarios o afromexicanos y son todos anteriores a la reforma LOAPF del 2 ene 2013 que transformó la Secretaría de la Reforma Agraria en SEDATU. En el corte vigente, 8 artículos no transitorios de la Ley Agraria y 4 de esos reglamentos (12 en total) aún nombran a la Secretaría o al Secretario de la Reforma Agraria (0 menciones a SEDATU).",
+      "title_es": "Cero menciones expresas en los 3 reglamentos de la Ley Agraria del corpus y 12 artículos vigentes (8 legales + 4 reglamentarios) con terminología heredada de la SRA",
+      "summary_es": "Los tres reglamentos ejecutivos de la Ley Agraria en el corpus (Certificación de Derechos Ejidales 1993, Mujer Campesina 1998 y Ordenamiento de la Propiedad Rural 2012; 256 unidades combinadas) suman 0 unidades con mención a indígenas, pueblos originarios o afromexicanos y son anteriores a la reforma LOAPF del 2 ene 2013 y a la reforma constitucional del 30 sep 2024. Asimismo, 8 artículos activos no transitorios de la Ley Agraria y 4 de esos reglamentos (12 en total, todos sin duplicados) conservan el nombre heredado de la Secretaría o el Secretario de la Reforma Agraria (0 menciones a SEDATU), referencias redirigidas jurídicamente a la SEDATU conforme al Transitorio Quinto del decreto LOAPF del 2 ene 2013.",
       "lean_theorem": "Cases.LeyAgraria_PueblosAfromexicanos.three_ley_agraria_reglamentos_zero_coverage_and_sra_drift"
     }
   ]
