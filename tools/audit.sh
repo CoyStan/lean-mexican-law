@@ -1,35 +1,63 @@
 #!/usr/bin/env bash
 # Trust-minimization audit for lean-mexican-law:
-#   1. Rejects sorry, native_decide, custom axioms, @[extern, or implemented_by in MxLaw/*.lean.
-#   2. Runs `lake env lean Audit.lean` and fails if any theorem rests on anything beyond
-#      Lean's three standard axioms (propext, Classical.choice, Quot.sound).
+#   1. Rejects sorry, native_decide, custom axioms, @[extern, or implemented_by across MxLaw/,
+#      MxLaw/Gen/, MxLaw.lean, Iniciativas/, Cases/, and comparative/eu_mx_ai_act/.
+#   2. Verifies 1:1 parity between data/laws.csv, MxLaw/Gen/L_*.lean, and MxLaw.lean imports.
+#   3. Runs `lake env lean Audit.lean` (plus AuditIniciativas.lean and AuditCases.lean) and fails
+#      if any theorem rests on anything beyond Lean's three standard axioms
+#      (propext, Classical.choice, Quot.sound).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 LAKE="${LAKE:-lake}"
 
 python3 - <<'PY'
-import re
+import csv, re
 from pathlib import Path
 
-bad = []
-for p in (
+targets = (
     sorted(Path("MxLaw").glob("*.lean"))
+    + sorted(Path("MxLaw/Gen").glob("*.lean"))
+    + [Path("MxLaw.lean")]
     + sorted(Path("Iniciativas").glob("*.lean"))
     + sorted(Path("Cases").glob("*.lean"))
+    + sorted(Path("comparative/eu_mx_ai_act").glob("*.lean"))
+    + sorted(Path("comparative/eu_mx_ai_act/EuMxAiCompare").glob("*.lean"))
     + [Path("Audit.lean"), Path("AuditIniciativas.lean"), Path("AuditCases.lean")]
-):
+)
+
+bad = []
+scanned = 0
+for p in targets:
     if not p.exists():
         continue
-    # Strip backtick-quoted inline doc identifiers so prose mentions like `native_decide` don't false-trigger.
+    scanned += 1
+    # Strip backtick-quoted inline doc identifiers and comments before scanning.
     code = re.sub(r"`[^`\n]*`", "", p.read_text("utf8"))
     code = re.sub(r"/-.*?-/", "", code, flags=re.S)
     code = re.sub(r"--[^\n]*", "", code)
+    # Strip string literals so statutory text inside generated modules cannot false-trigger.
+    code = re.sub(r'"(?:\\.|[^"\\])*"', '""', code)
     if re.search(r"\bsorry\b|\bnative_decide\b|^\s*axiom\s|@\[extern|\bimplemented_by\b", code, re.M):
         bad.append(str(p))
 if bad:
     raise SystemExit(f"Forbidden construct found in: {bad}")
-print("[1/2] Static scan clean: zero sorry, native_decide, custom axiom, @[extern, implemented_by.")
+print(f"[1/3] Static scan clean across {scanned} Lean files: zero sorry, native_decide, custom axiom, @[extern, implemented_by.")
+
+# Fail-closed 1:1 parity check between data/laws.csv, MxLaw/Gen/*.lean, and MxLaw.lean imports.
+with (Path("data") / "laws.csv").open(encoding="utf8", newline="") as fh:
+    expected_mods = {"L_" + re.sub(r"[^A-Za-z0-9]", "_", row["law_id"]) for row in csv.DictReader(fh)}
+actual_gen = {p.stem for p in Path("MxLaw/Gen").glob("*.lean")}
+if actual_gen != expected_mods:
+    missing = sorted(expected_mods - actual_gen)[:5]
+    extra = sorted(actual_gen - expected_mods)[:5]
+    raise SystemExit(f"MxLaw/Gen mismatch vs data/laws.csv: missing={missing} extra={extra}")
+root_imports = set(re.findall(r"^\s*import\s+MxLaw\.Gen\.(L_[A-Za-z0-9_]+)\s*$", Path("MxLaw.lean").read_text("utf8"), re.M))
+if root_imports != expected_mods:
+    missing = sorted(expected_mods - root_imports)[:5]
+    extra = sorted(root_imports - expected_mods)[:5]
+    raise SystemExit(f"MxLaw.lean import mismatch vs data/laws.csv: missing={missing} extra={extra}")
+print(f"[2/3] Generated module parity verified: {len(expected_mods)} laws match MxLaw/Gen/*.lean and MxLaw.lean.")
 PY
 
 out=$("$LAKE" env lean Audit.lean)
@@ -83,4 +111,4 @@ if declared != manifest_theorems:
     raise SystemExit(f"Cases/manifest theorem mismatch: declared={sorted(declared)} manifest={sorted(manifest_theorems)}")
 print(f"[cases parity] {len(declared)} declared Cases theorems match AuditCases.lean and reviews/cases/*.json.")
 PY
-echo "[2/2] Axiom audit passed: all audited theorems depend only on Lean's standard axioms."
+echo "[3/3] Axiom audit passed: all audited theorems depend only on Lean's standard axioms."

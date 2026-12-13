@@ -1,10 +1,14 @@
-name: Lean 4 Formal Modules & Site CI
+name: Lean Formal Modules & Site CI
 
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   pull_request:
     branches: [main]
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
 
 jobs:
   verify-formal-and-site:
@@ -13,8 +17,10 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Install elan & pinned Lean 4 toolchain
+      - name: Install elan & pinned Lean toolchain
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
@@ -28,10 +34,28 @@ jobs:
           restore-keys: |
             lake-
 
-      - name: Build MxLaw.Basic, all formal Lean 4 proof modules, quarantined Iniciativas, and Cases
+      - name: Build MxLaw.Basic, all formal Lean proof modules, quarantined Iniciativas, and Cases
         run: |
           mapfile -t MODS < <(python3 -c 'import json; print("\n".join(m["lean_module"] for m in json.load(open("tools/modules.json"))["modules"]))')
           lake build "${MODS[@]}" Iniciativas Cases
+
+      - name: Build any changed generated law modules (MxLaw/Gen/L_*.lean)
+        run: |
+          BASE_REF=""
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE_REF="origin/${{ github.base_ref }}"
+          elif [ -n "${{ github.event.before }}" ] && [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then
+            BASE_REF="${{ github.event.before }}"
+          fi
+          if [ -n "$BASE_REF" ]; then
+            mapfile -t CHANGED_GEN < <(git diff --name-only "$BASE_REF"...HEAD -- 'MxLaw/Gen/L_*.lean' | sed 's|\.lean$||; s|/|.|g')
+            if [ "${#CHANGED_GEN[@]}" -gt 0 ]; then
+              echo "Building ${#CHANGED_GEN[@]} changed generated modules..."
+              lake build "${CHANGED_GEN[@]}"
+            else
+              echo "No generated law modules changed in diff."
+            fi
+          fi
 
       - name: Run axiom and trust-minimization audit (Audit.lean)
         run: bash tools/audit.sh
@@ -71,3 +95,64 @@ jobs:
 
       - name: Verify site-to-Lean numerical parity
         run: python3 tools/check_site_agreement.py
+
+  verify-comparative-eu-mx:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan & pinned Lean toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Cache comparative Lake packages and build artifacts
+        uses: actions/cache@v4
+        with:
+          path: comparative/eu_mx_ai_act/.lake
+          key: lake-compare-${{ hashFiles('comparative/eu_mx_ai_act/lean-toolchain', 'comparative/eu_mx_ai_act/lakefile.toml', 'comparative/eu_mx_ai_act/lake-manifest.json', 'comparative/eu_mx_ai_act/**/*.lean') }}
+          restore-keys: |
+            lake-compare-
+
+      - name: Build EuMxAiCompare and run AuditCompare.lean
+        working-directory: comparative/eu_mx_ai_act
+        run: |
+          lake build EuMxAiCompare
+          out=$(lake env lean AuditCompare.lean)
+          echo "$out"
+          extra=$(echo "$out" | tr '\n' ' ' | grep -oE '\[[^]]*\]' | tr -d '[] ' | tr ',' '\n' | sort -u | grep -vE '^(propext|Classical\.choice|Quot\.sound|)$' || true)
+          if [ -n "$extra" ]; then
+            echo "Unexpected axioms in AuditCompare.lean: $extra" >&2
+            exit 1
+          fi
+
+  verify-all-generated-laws:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan & pinned Lean toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build shard ${{ matrix.shard }} of 4 across all MxLaw.Gen.* modules
+        run: |
+          lake build MxLaw.Basic
+          mapfile -t SHARD_MODS < <(python3 -c '
+          import pathlib
+          mods = sorted("MxLaw.Gen." + p.stem for p in pathlib.Path("MxLaw/Gen").glob("L_*.lean"))
+          shard = ${{ matrix.shard }}
+          print("\n".join(m for i, m in enumerate(mods) if i % 4 == shard))
+          ')
+          echo "Building ${#SHARD_MODS[@]} generated modules in shard ${{ matrix.shard }}..."
+          lake build "${SHARD_MODS[@]}"

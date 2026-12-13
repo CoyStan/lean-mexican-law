@@ -5,6 +5,7 @@
 # duplicate completeness, key absence, per-fracción repeal status, and fracción-level existence.
 # Usage: python3 tools/generate.py   (standard library only; deterministic output)
 import csv
+import hashlib
 import json
 import re
 from collections import defaultdict
@@ -16,7 +17,38 @@ gen = root / "MxLaw" / "Gen"
 verifications_path = root / "reviews" / "official_verifications.json"
 dup_audit_path = root / "reviews" / "duplicate_keys_audit.json"
 zombie_laws_path = root / "reviews" / "zombie_laws_audit.json"
+provenance_path = data / "provenance.json"
 chunk = 400
+
+
+def verify_data_provenance():
+    """Fail closed if data/provenance.json binds CSV SHA-256 digests and any CSV drifted."""
+    if not provenance_path.exists():
+        return
+    prov = json.loads(provenance_path.read_text("utf8"))
+    csv_hashes = prov.get("csv_sha256")
+    if not csv_hashes:
+        return
+    computed = {}
+    for fname, expected in sorted(csv_hashes.items()):
+        fpath = data / fname
+        if not fpath.exists():
+            raise SystemExit(f"provenance mismatch: missing {fpath}")
+        with fpath.open("rb") as fh:
+            actual = hashlib.file_digest(fh, "sha256").hexdigest()
+        if actual != expected:
+            raise SystemExit(f"provenance mismatch on {fname}: {actual} != {expected}")
+        computed[fname] = actual
+    expected_bundle = prov.get("bundle_sha256")
+    if expected_bundle:
+        actual_bundle = hashlib.sha256(
+            "\n".join(f"{k}:{v}" for k, v in sorted(computed.items())).encode("utf8")
+        ).hexdigest()
+        if actual_bundle != expected_bundle:
+            raise SystemExit(f"provenance bundle_sha256 mismatch: {actual_bundle} != {expected_bundle}")
+
+
+verify_data_provenance()
 
 
 def read(name):
