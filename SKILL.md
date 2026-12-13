@@ -1,0 +1,68 @@
+---
+name: mexican-law-lean-verifier
+description: Inspect, query, and formally verify Mexican federal and state legislation (824 laws, 142+ audited Lean theorems, SCJN invalidations, orphaned/mandated reglamentos, quarantined pre-vote bills, and comparative EU-vs-MX proofs) using CoyStan/lean-mexican-law.
+---
+
+# Mexican Law in Lean: Agent Skill
+
+Use this skill when working with Mexican statutory structure, cross-references, fiscal/labor/constitutional formal proofs, SCJN constitutional invalidations, orphaned/mandated reglamentos, or pre-vote legislative bills in `CoyStan/lean-mexican-law`.
+
+## 1. Repository Map (Strict Track Separation)
+
+Never mix quarantined tracks into enacted-law counts (`MxLaw/`, `summary.json`, `site/site-data.json`):
+
+| Path | Track | Contents | Audit Gate |
+| --- | --- | --- | --- |
+| `MxLaw/*.lean` + `MxLaw/Gen/L_*.lean` | **Enacted Law** | 25 hand-written modules (22 formal analyses + `Basic`, `Params`, `Mutation`) + 824 generated per-law modules (475 federal + 349 state) | `Audit.lean` (`142` theorems) |
+| `Iniciativas/*.lean` | **Quarantined Bills** | Pre-vote legislative proposals (e.g., Senate AI Bill `LXVI/3PPO-383/165643`). Never imported by `MxLaw.lean`. | `AuditIniciativas.lean` (`8` theorems) |
+| `Cases/*.lean` | **Quarantined Case Studies** | Reader-requested or topical multi-instrument analyses (e.g., `LeyAgraria_PueblosAfromexicanos`). Never imported by `MxLaw.lean`. | `AuditCases.lean` (`6` theorems) |
+| `comparative/eu_mx_ai_act/` | **Comparative Bridge** | Standalone Lean package importing `ValentinStrach/eu-law-lean` alongside Mexico's AI Bill (`12` theorems, `34` `#guard` startup checks). | `AuditCompare.lean` |
+| `data/` | **Pinned Structural CSVs** | `laws.csv` (824), `units.csv` (304,129), `references.csv` (67,591), `definitions.csv` (7,042), `provenance.json`. | `tools/generate.py` |
+| `faults/` | **Kernel-Checked Faults** | `confirmed_defects.csv` (253 across 113 families), `unresolved.csv`, `repealed_targets.csv`, `repealed_fracciones.csv`, `missing_fracciones.csv`, `duplicate_keys.csv`, `relative_range_defects.csv`, `SCHEMA.md`. | `tools/export_faults.py` |
+| `reviews/` | **Audited Evidence JSONs** | `official_verifications.json`, `scjn_invalidations_audit.json`, `reglamentos_brechas_audit.json`, `vacatio_legis_audit.json`, `zombie_laws_audit.json`, `zombie_organs_audit.json`, `reform_ci_scorecard_2024_2026.json`, `iniciativas/`, `cases/`. | `tools/check_site_agreement.py` |
+
+## 2. Fast Agent Workflows (Zero External Python Dependencies)
+
+Requires `elan` (pinned `leanprover/lean4:v4.36.0`) and Python 3.11+ stdlib only (no Mathlib, no pip packages).
+
+### Verify all formal modules and axioms (~15 s)
+```bash
+mapfile -t MODS < <(python3 -c 'import json; print("\n".join(m["lean_module"] for m in json.load(open("tools/modules.json"))["modules"]))')
+lake build "${MODS[@]}" Iniciativas Cases
+bash tools/audit.sh
+```
+
+### Query faults, citations, or statutory metadata locally
+```bash
+# Build unified 1,096-row fault SQLite / CSV / JSONL bundle (with legal_status triage)
+python3 tools/export_faults.py --self-test
+
+# Lint a proposed legislative bill against all 824 enacted laws (< 3 s)
+python3 tools/lint_bill.py --self-test
+python3 tools/lint_bill.py examples/bills/iniciativa_aguinaldo_30_dias.json
+
+# Check SCJN freshness & verify site-to-Lean parity
+python3 tools/check_freshness.py --self-test
+python3 tools/check_site_agreement.py
+```
+
+### Connect an MCP agent to the full 824-law SQLite registry (835,709 sub-article URNs)
+Download `mx_law_registry.sqlite.zst` from [GitHub Releases](https://github.com/CoyStan/lean-mexican-law/releases) and launch the read-only stdio MCP server (see [docs/MCP.md](docs/MCP.md)):
+```bash
+python3 tools/mcp_server.py --db /path/to/mx_law_registry.sqlite
+```
+Tools exposed: `resolve_urn`, `list_subarticles`, `citations_to`, `search_faults` (supports `legal_status` filter), `verify_text_hash`, `check_reform_impact`, and `find_relocated_nodes`.
+
+### Verify the EU vs. Mexico comparative AI package
+```bash
+cd comparative/eu_mx_ai_act
+lake build EuMxAiCompare
+lake env lean AuditCompare.lean
+```
+
+## 3. Non-Negotiable Verification Rules
+
+1. **Zero trust escapes:** Never introduce `sorry`, `admit`, `native_decide`, custom `axiom`, `@[extern ...]`, or `implemented_by` anywhere in `MxLaw/`, `Iniciativas/`, `Cases/`, or `comparative/`. `tools/audit.sh` lexes every Lean file and verifies `#print axioms` depends only on `propext`, `Classical.choice`, and `Quot.sound`.
+2. **Anchor claims to pinned data:** Whenever writing a new formal proof about a Mexican statute, anchor to compiled `MxLaw.Gen.L_*` declarations (`id`, `edition`, `articles.length`, `refs`) and record exact official-source citations in `reviews/`.
+3. **Respect `legal_status` triage:** Never present `pending_vacatio_legis`, `resolved_by_jurisprudence`, or `contested_interpretation` entries as unambiguous open defects. Model competing statutory readings explicitly when text is ambiguous.
+4. **Epistemic boundary:** Structural and formal proofs certify properties of the pinned statutory texts and encoded models. Never present outputs as legal advice, compliance determinations, or official statements of *vigencia*.

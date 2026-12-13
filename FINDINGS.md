@@ -19,8 +19,8 @@ Generated deterministically from [site/site-data.json](site/site-data.json) by `
 | Confirmed gazette duplicate article keys | **39** across **20** state laws |
 | Active *salario mínimo* articles classified | **938** across **260** laws |
 | Verified legislative proposals (`hygiene` + `alternatives`) | **25** (15 + 10) |
-| Total Lean modules (`hand-written` + `per-law`) | **847** (23 + 824) |
-| Axiom-audited theorems (`Audit.lean`) | **130** (standard axioms only) |
+| Total Lean modules (`hand-written` + `per-law`) | **849** (25 + 824) |
+| Axiom-audited theorems (`Audit.lean`) | **142** (standard axioms only) |
 
 ## Key Machine-Checked Monetary & Structural Figures
 
@@ -33,7 +33,7 @@ Generated deterministically from [site/site-data.json](site/site-data.json) by `
 | CPEUM art. 54 coalition vs. party seats | [/#art54](https://radar-normativo.com.mx/#art54) | `334` seats vs. `310` cap (`+24`) |
 | CFF art. 82 orphan sanctions (repealed `2013`) | [/#cff](https://radar-normativo.com.mx/#cff) | `2` fines still updated in RMF `2026` |
 
-## Audited Lean 4 Theorems (130)
+## Audited Lean 4 Theorems (142)
 
 | # | Module | Theorem | Source |
 | ---: | --- | --- | --- |
@@ -167,5 +167,17 @@ Generated deterministically from [site/site-data.json](site/site-data.json) by `
 | 128 | `MxLaw.OptimoSalarial` | `mexico_2026_zlfn_optimal_for_any_emtr_ge_38` | [MxLaw/OptimoSalarial.lean#L513](MxLaw/OptimoSalarial.lean#L513) |
 | 129 | `MxLaw.OptimoSalarial` | `mexico_2026_optimal_catchup_brackets` | [MxLaw/OptimoSalarial.lean#L544](MxLaw/OptimoSalarial.lean#L544) |
 | 130 | `MxLaw.OptimoSalarial` | `eternal_two_slope_closed_form_optimality` | [MxLaw/OptimoSalarial.lean#L576](MxLaw/OptimoSalarial.lean#L576) |
+| 131 | `MxLaw.ScjnInvalidaciones` | `scjn_invalidation_overrides_printed_text` | [MxLaw/ScjnInvalidaciones.lean#L224](MxLaw/ScjnInvalidaciones.lean#L224) |
+| 132 | `MxLaw.ScjnInvalidaciones` | `full_article_invalidation_taints_all_citations` | [MxLaw/ScjnInvalidaciones.lean#L233](MxLaw/ScjnInvalidaciones.lean#L233) |
+| 133 | `MxLaw.ScjnInvalidaciones` | `partial_invalidation_needs_subarticle_disambiguation` | [MxLaw/ScjnInvalidaciones.lean#L242](MxLaw/ScjnInvalidaciones.lean#L242) |
+| 134 | `MxLaw.ScjnInvalidaciones` | `scjn_audit_partition_consistent` | [MxLaw/ScjnInvalidaciones.lean#L252](MxLaw/ScjnInvalidaciones.lean#L252) |
+| 135 | `MxLaw.ScjnInvalidaciones` | `high_severity_registry_exact_counts` | [MxLaw/ScjnInvalidaciones.lean#L264](MxLaw/ScjnInvalidaciones.lean#L264) |
+| 136 | `MxLaw.ScjnInvalidaciones` | `federal_landmarks_still_active_in_generated_corpus` | [MxLaw/ScjnInvalidaciones.lean#L281](MxLaw/ScjnInvalidaciones.lean#L281) |
+| 137 | `MxLaw.ReglamentosBrechas` | `chained_downstream_clock_shifts_by_delay` | [MxLaw/ReglamentosBrechas.lean#L139](MxLaw/ReglamentosBrechas.lean#L139) |
+| 138 | `MxLaw.ReglamentosBrechas` | `expired_ultraactividad_is_zombie` | [MxLaw/ReglamentosBrechas.lean#L153](MxLaw/ReglamentosBrechas.lean#L153) |
+| 139 | `MxLaw.ReglamentosBrechas` | `reglamentos_corpus_partition_exact` | [MxLaw/ReglamentosBrechas.lean#L163](MxLaw/ReglamentosBrechas.lean#L163) |
+| 140 | `MxLaw.ReglamentosBrechas` | `corpus_certified_orphans_exact_counts` | [MxLaw/ReglamentosBrechas.lean#L175](MxLaw/ReglamentosBrechas.lean#L175) |
+| 141 | `MxLaw.ReglamentosBrechas` | `mandated_reglamentos_deadlines_and_chains` | [MxLaw/ReglamentosBrechas.lean#L188](MxLaw/ReglamentosBrechas.lean#L188) |
+| 142 | `MxLaw.ReglamentosBrechas` | `orphaned_reglamentos_anchored_in_generated_corpus` | [MxLaw/ReglamentosBrechas.lean#L199](MxLaw/ReglamentosBrechas.lean#L199) |
 
 > **Not legal advice:** Nothing in this repository constitutes legal, tax, labor, or compliance advice, nor an official determination of *vigencia*.

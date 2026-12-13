@@ -1,25 +1,24 @@
 #!/usr/bin/env python3
 """Read-only Model Context Protocol (MCP) JSON-RPC 2.0 server over stdio for Mexican law verification.
 
-Pure Python 3.11+ stdlib (zero external dependencies). Reads the released canonical SQLite registry
-(`mx_law_registry.sqlite`, downloadable from GitHub Releases) in strict read-only mode (`mode=ro`).
+Pure Python 3.11+ stdlib (zero external dependencies beyond the exported SQLite registry).
+Backed strictly by build/export/mx_law_registry.sqlite opened in read-only mode.
 
 Usage:
-  python3 tools/mcp_server.py --db /path/to/mx_law_registry.sqlite
-  MX_LAW_REGISTRY_DB=/path/to/mx_law_registry.sqlite python3 tools/mcp_server.py
+  .venv/bin/python tools/mcp_server.py [--db build/export/mx_law_registry.sqlite]
 """
 import argparse
 import hashlib
 import json
-import os
 import re
 import sqlite3
 import sys
 import unicodedata
+from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_DB = Path(os.environ.get("MX_LAW_REGISTRY_DB") or (ROOT / "mx_law_registry.sqlite"))
+DEFAULT_DB = ROOT / "build" / "export" / "mx_law_registry.sqlite"
 PROTOCOL_VERSION = "2024-11-05"
 SERVER_INFO = {"name": "mx-law-verifier", "version": "0.1.0"}
 
@@ -67,7 +66,17 @@ _FRAC_CITE = re.compile(
 )
 _FRAC_RANGE = re.compile(r"\b([ivxlcdm]+)\s+(?:a|al)\s+([ivxlcdm]+)\b")
 _ROMAN = re.compile(r"\b([ivxlcdm]+(?:\s+(?:bis|ter|quater|quinquies|sexies|septies|octies|nonies)(?:\s+\d+)?)?)\b")
+_APARTADO_CITE = re.compile(r"\bapartados?\s+([a-d])(?:\s*(?:,|y|e)\s*([a-d]))*\b")
 _RVAL = {"i": 1, "v": 5, "x": 10, "l": 50, "c": 100, "d": 500, "m": 1000}
+
+
+def _extract_apartados(text):
+    f = _fold(text)
+    out = set()
+    for m in _APARTADO_CITE.finditer(f):
+        for ap in re.findall(r"\b([a-d])\b", m.group(0)):
+            out.add(ap.upper())
+    return out
 
 
 def _roman_to_int(s):
@@ -164,6 +173,10 @@ TOOLS = [
                 "law_id": {"type": "string"},
                 "family": {"type": "string", "enum": ["reference", "numbering", "logic", "outdated", "wording"]},
                 "basis": {"type": "string", "enum": ["proved", "mechanical", "reading"]},
+                "legal_status": {
+                    "type": "string",
+                    "enum": ["open_defect", "resolved_by_jurisprudence", "contested_interpretation", "pending_vacatio_legis"],
+                },
                 "query": {"type": "string"},
                 "limit": {"type": "integer", "minimum": 1, "maximum": 200, "default": 50},
             },
@@ -200,10 +213,26 @@ TOOLS = [
                             "law_id": {"type": "string"},
                             "unit_id": {"type": "string"},
                             "fraction": {"type": "string"},
+                            "apartado": {"type": "string", "description": "Optional apartado letter (A, B, C, D) for apartado-qualified articles"},
                             "at_ordinal": {"type": "integer", "minimum": 1},
+                            "text": {"type": "string", "description": "Optional replacement or inserted text (bound into receipt input_digest)"},
                         },
                     },
                 },
+            },
+        },
+    },
+    {
+        "name": "find_relocated_nodes",
+        "description": "Search across all 835,709 canonical sub-article nodes (824 Mexican laws) by exact norm_sha256 to trace where a provision or text excerpt appears in other articles or other laws.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "urn": {"type": "string", "description": "Optional sub-article node_urn whose norm_sha256 will be searched across the corpus"},
+                "norm_sha256": {"type": "string", "description": "Optional 64-hex normalized SHA-256 digest"},
+                "text": {"type": "string", "description": "Optional provision text to hash and match across all 824 laws"},
+                "exclude_same_urn": {"type": "boolean", "default": True},
+                "limit": {"type": "integer", "minimum": 1, "maximum": 100, "default": 25},
             },
         },
     },
@@ -213,10 +242,7 @@ TOOLS = [
 class RegistryServer:
     def __init__(self, db_path: Path):
         if not db_path.exists():
-            raise FileNotFoundError(
-                f"Canonical registry SQLite not found: {db_path}. "
-                "Download mx_law_registry.sqlite.zst from GitHub Releases and decompress with `zstd -d`."
-            )
+            raise FileNotFoundError(f"Canonical registry SQLite not found: {db_path}")
         self.con = sqlite3.connect(f"file:{db_path.resolve()}?mode=ro", uri=True)
         self.con.row_factory = sqlite3.Row
         self.meta = dict(self.con.execute("SELECT key, value FROM meta").fetchall())
@@ -230,8 +256,15 @@ class RegistryServer:
         }
 
     def _lookup_compiler_urn(self, args):
-        if args.get("compiler_urn"):
-            return args["compiler_urn"]
+        raw_urn = args.get("compiler_urn")
+        if raw_urn is not None:
+            if not isinstance(raw_urn, str) or not raw_urn.strip():
+                return None
+            row = self.con.execute(
+                "SELECT compiler_urn FROM units WHERE compiler_urn = ?",
+                (raw_urn,),
+            ).fetchone()
+            return row["compiler_urn"] if row else None
         if args.get("law_id") and args.get("unit_id"):
             row = self.con.execute(
                 "SELECT compiler_urn FROM units WHERE law_id = ? AND unit_id = ?",
@@ -248,6 +281,7 @@ class RegistryServer:
         if not urn:
             return self._envelope({"found": False, "error": "Provide urn or (law_id, unit_id)"})
 
+        # 1. Sub-article node_urn
         if "~" in urn:
             row = self.con.execute(
                 "SELECT n.*, u.body_text FROM subarticle_nodes n JOIN units u ON u.compiler_urn = n.compiler_urn WHERE n.node_urn = ?",
@@ -277,6 +311,7 @@ class RegistryServer:
                 "text": text,
             })
 
+        # 2. Unit compiler_urn or radar_urn
         if "!" in urn:
             row = self.con.execute(
                 "SELECT * FROM units WHERE compiler_urn = ? OR radar_urn = ? LIMIT 1",
@@ -299,6 +334,7 @@ class RegistryServer:
                 "body_text": row["body_text"],
             })
 
+        # 3. Law URN or law_id
         row = self.con.execute("SELECT * FROM laws WHERE urn = ? OR law_id = ? LIMIT 1", (urn, urn)).fetchone()
         if not row:
             return self._envelope({"found": False, "urn": urn})
@@ -348,8 +384,10 @@ class RegistryServer:
             "WHERE e.target_compiler_urn = ? AND u.is_repealed = 0",
             (comp_urn,),
         ).fetchone()[0]
+        edge_cols = {r[1] for r in self.con.execute("PRAGMA table_info(edges)").fetchall()}
+        corr_sel = ", e.correction" if "correction" in edge_cols else ""
         rows = self.con.execute(
-            "SELECT e.source_compiler_urn, e.source_law_id, e.source_unit_id, u.unit_kind, e.relation, e.confidence_tier, e.span_text "
+            f"SELECT e.source_compiler_urn, e.source_law_id, e.source_unit_id, u.unit_kind, e.relation, e.confidence_tier, e.span_text{corr_sel} "
             "FROM edges e JOIN units u ON u.compiler_urn = e.source_compiler_urn "
             "WHERE e.target_compiler_urn = ? AND u.is_repealed = 0 "
             "ORDER BY e.source_law_id, e.source_unit_id, e.edge_id LIMIT ?",
@@ -365,9 +403,12 @@ class RegistryServer:
 
     def tool_search_faults(self, args):
         limit = max(1, min(int(args.get("limit", 50)), 200))
+        fault_cols = {r[1] for r in self.con.execute("PRAGMA table_info(faults)").fetchall()}
+        has_status = {"legal_status", "effective_date", "jurisprudence_ref"} <= fault_cols
         clauses = []
         params = []
-        for col in ("law_id", "family", "basis"):
+        filter_cols = ("law_id", "family", "basis", "legal_status") if has_status else ("law_id", "family", "basis")
+        for col in filter_cols:
             if args.get(col):
                 clauses.append(f"{col} = ?")
                 params.append(args[col])
@@ -377,8 +418,9 @@ class RegistryServer:
             params.extend([q, q, q, q])
         where = ("WHERE " + " AND ".join(clauses)) if clauses else ""
         total = self.con.execute(f"SELECT COUNT(*) FROM faults {where}", params).fetchone()[0]
+        status_sel = "legal_status, effective_date, jurisprudence_ref, " if has_status else ""
         rows = self.con.execute(
-            f"SELECT fault_id, family, kind, basis, law_id, unit_id, target_law_id, cited_key, cited_fraccion, "
+            f"SELECT fault_id, family, kind, basis, {status_sel}law_id, unit_id, target_law_id, cited_key, cited_fraccion, "
             f"title, summary, quote, official_dates, verified_date, source_file, lean_theorem "
             f"FROM faults {where} ORDER BY family, basis, law_id, unit_id, fault_id LIMIT ?",
             [*params, limit],
@@ -413,16 +455,47 @@ class RegistryServer:
         })
 
     def tool_check_reform_impact(self, args):
-        ops = args["operations"]
+        ops = args.get("operations")
+        if not isinstance(ops, list) or not ops:
+            return self._envelope({"error": "check_reform_impact requires a non-empty 'operations' list"})
         findings = []
         seen = set()
         affected_urns = []
+        repealed_article_urns = set()
+
+        # Track composed paragraph ordinal positions per (compiler_urn, apartado) so multiple
+        # insert_paragraph operations on the same provision compose sequentially.
+        para_positions = {}
+
+        # Pre-validate all operations up front so invalid ops never emit partial or misleading receipts.
+        supported_ops = {"repeal_article", "repeal_fraction", "insert_paragraph"}
+        for idx, op in enumerate(ops):
+            if not isinstance(op, dict):
+                return self._envelope({"error": f"operation[{idx}] must be an object"})
+            kind = op.get("op")
+            if not isinstance(kind, str) or kind not in supported_ops:
+                return self._envelope({"error": f"unsupported operation[{idx}]: {kind!r} (expected one of {sorted(supported_ops)})"})
+            if not op.get("compiler_urn") and not (op.get("law_id") and op.get("unit_id")):
+                return self._envelope({"error": f"operation[{idx}] requires (law_id, unit_id) or compiler_urn"})
+            if kind == "repeal_fraction":
+                frac = op.get("fraction")
+                if not isinstance(frac, str) or not frac.strip():
+                    return self._envelope({"error": f"operation[{idx}] repeal_fraction requires non-empty 'fraction'"})
+            elif kind == "insert_paragraph":
+                raw_ord = op.get("at_ordinal")
+                if isinstance(raw_ord, bool) or not isinstance(raw_ord, int) or raw_ord < 1:
+                    return self._envelope({"error": f"operation[{idx}] insert_paragraph requires integer 'at_ordinal' >= 1"})
 
         for op in ops:
             kind = op["op"]
             comp_urn = self._lookup_compiler_urn(op)
             if not comp_urn:
-                return self._envelope({"error": f"target not found: {op['law_id']} {op['unit_id']}"})
+                target_desc = op.get("compiler_urn") or f"{op.get('law_id')} {op.get('unit_id')}"
+                return self._envelope({"error": f"target not found: {target_desc}"})
+            u_info = self.con.execute(
+                "SELECT law_id, unit_id FROM units WHERE compiler_urn = ?", (comp_urn,)
+            ).fetchone()
+            op_law_id, op_unit_id = u_info["law_id"], u_info["unit_id"]
             affected_urns.append(comp_urn)
             edges = self.con.execute(
                 "SELECT e.source_compiler_urn, e.source_law_id, e.source_unit_id, e.span_start, e.span_end, e.span_text, "
@@ -432,6 +505,7 @@ class RegistryServer:
             ).fetchall()
 
             if kind == "repeal_article":
+                repealed_article_urns.add(comp_urn)
                 for e in edges:
                     if e["source_compiler_urn"] == comp_urn:
                         continue
@@ -445,63 +519,225 @@ class RegistryServer:
                         "source_compiler_urn": e["source_compiler_urn"],
                         "target_compiler_urn": comp_urn,
                         "target_node_urn": None,
-                        "summary": f"{e['source_law_id']} {e['source_unit_id']} cites {op['law_id']} {op['unit_id']}, which would be repealed.",
+                        "summary": f"{e['source_law_id']} {e['source_unit_id']} cites {op_law_id} {op_unit_id}, which would be repealed.",
                     })
             elif kind == "repeal_fraction":
                 slug = _slugify_frac(op["fraction"])
-                target_node = f"{comp_urn}~fr-{slug}"
+                ap = op.get("apartado")
+                ap_norm = ap.strip().upper() if isinstance(ap, str) and ap.strip() else None
+                if ap_norm:
+                    target_sub = f"ap-{ap_norm.lower()}~fr-{slug}"
+                    matches = self.con.execute(
+                        "SELECT node_urn, apartado FROM subarticle_nodes WHERE compiler_urn = ? AND sub_path = ?",
+                        (comp_urn, target_sub),
+                    ).fetchall()
+                else:
+                    target_sub = f"fr-{slug}"
+                    matches = self.con.execute(
+                        "SELECT node_urn, apartado FROM subarticle_nodes WHERE compiler_urn = ? AND sub_path = ?",
+                        (comp_urn, target_sub),
+                    ).fetchall()
+                    if not matches:
+                        matches = self.con.execute(
+                            "SELECT node_urn, apartado FROM subarticle_nodes WHERE compiler_urn = ? AND block_type = 'fraction' AND sub_path LIKE ?",
+                            (comp_urn, f"%~fr-{slug}"),
+                        ).fetchall()
+                if not matches:
+                    return self._envelope({"error": f"fraction target not found: {op_law_id} {op_unit_id} {target_sub}"})
+                if len(matches) > 1:
+                    return self._envelope({
+                        "error": f"ambiguous apartado-qualified fraction target: specify 'apartado' for {op_law_id} {op_unit_id} fr-{slug}",
+                        "candidates": [m[0] for m in matches],
+                    })
+                target_node = matches[0][0]
+                resolved_ap = ap_norm or (matches[0][1].upper() if matches[0][1] else None)
                 for e in edges:
                     s0, s1 = e["span_start"], e["span_end"]
                     ctx = e["body_text"][max(0, s0 - 85):min(len(e["body_text"]), s1 + 95)] if (s0 is not None and s1 is not None) else (e["span_text"] or "")
-                    if slug in _extract_fracs(ctx):
-                        key = ("broken_fraction_citation", e["source_compiler_urn"], target_node)
-                        if key in seen:
-                            continue
-                        seen.add(key)
-                        findings.append({
-                            "kind": "broken_fraction_citation",
-                            "severity": "low" if e["unit_kind"] == "transitory" else "high",
-                            "source_compiler_urn": e["source_compiler_urn"],
-                            "target_compiler_urn": comp_urn,
-                            "target_node_urn": target_node,
-                            "summary": f"{e['source_law_id']} {e['source_unit_id']} cites fraction {slug.upper()} of {op['law_id']} {op['unit_id']}, which would be repealed.",
-                        })
+                    if slug not in _extract_fracs(ctx):
+                        continue
+                    cited_aps = _extract_apartados(ctx)
+                    if resolved_ap and cited_aps and resolved_ap not in cited_aps:
+                        continue
+                    key = ("broken_fraction_citation", e["source_compiler_urn"], target_node)
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    ap_label = f" Apartado {resolved_ap}" if resolved_ap else ""
+                    findings.append({
+                        "kind": "broken_fraction_citation",
+                        "severity": "low" if e["unit_kind"] == "transitory" else "high",
+                        "source_compiler_urn": e["source_compiler_urn"],
+                        "target_compiler_urn": comp_urn,
+                        "target_node_urn": target_node,
+                        "summary": f"{e['source_law_id']} {e['source_unit_id']} cites fraction {slug.upper()}{ap_label} of {op_law_id} {op_unit_id}, which would be repealed.",
+                    })
             elif kind == "insert_paragraph":
                 at_ord = int(op["at_ordinal"])
-                max_p = self.con.execute(
-                    "SELECT COALESCE(MAX(para_ordinal), 0) FROM subarticle_nodes "
-                    "WHERE compiler_urn = ? AND block_type = 'paragraph' AND apartado IS NULL AND parent_fraction_marker IS NULL",
-                    (comp_urn,),
-                ).fetchone()[0]
-                shifted = set(range(at_ord, max_p + 1))
-                for e in edges:
-                    s0, s1 = e["span_start"], e["span_end"]
-                    ctx = e["body_text"][max(0, s0 - 85):min(len(e["body_text"]), s1 + 95)] if (s0 is not None and s1 is not None) else (e["span_text"] or "")
-                    for p_ord in sorted(_extract_paras(ctx) & shifted):
-                        key = ("paragraph_shift_collision", e["source_compiler_urn"], f"{comp_urn}~p-{p_ord}")
-                        if key in seen:
-                            continue
-                        seen.add(key)
-                        findings.append({
-                            "kind": "paragraph_shift_collision",
-                            "severity": "low" if e["unit_kind"] == "transitory" else "high",
-                            "source_compiler_urn": e["source_compiler_urn"],
-                            "target_compiler_urn": comp_urn,
-                            "target_node_urn": f"{comp_urn}~p-{p_ord + 1}",
-                            "summary": f"{e['source_law_id']} {e['source_unit_id']} cites paragraph {p_ord} of {op['law_id']} {op['unit_id']}, which shifts to p-{p_ord + 1}.",
-                        })
+                ap = op.get("apartado")
+                ap_norm = ap.strip().upper() if isinstance(ap, str) and ap.strip() else None
+                scope_key = (comp_urn, ap_norm)
+                if scope_key not in para_positions:
+                    if ap_norm:
+                        max_p = self.con.execute(
+                            "SELECT COALESCE(MAX(para_ordinal), 0) FROM subarticle_nodes "
+                            "WHERE compiler_urn = ? AND block_type = 'paragraph' AND apartado = ? AND parent_fraction_marker IS NULL",
+                            (comp_urn, ap_norm),
+                        ).fetchone()[0]
+                    else:
+                        max_p = self.con.execute(
+                            "SELECT COALESCE(MAX(para_ordinal), 0) FROM subarticle_nodes "
+                            "WHERE compiler_urn = ? AND block_type = 'paragraph' AND apartado IS NULL AND parent_fraction_marker IS NULL",
+                            (comp_urn,),
+                        ).fetchone()[0]
+                    # Track mapping: original_ordinal -> current_ordinal (composed across ops)
+                    para_positions[scope_key] = {p: p for p in range(1, max_p + 1)}
+                pos_map = para_positions[scope_key]
+                for orig_p, cur_p in list(pos_map.items()):
+                    if cur_p >= at_ord:
+                        pos_map[orig_p] = cur_p + 1
+
+        # Emit composed paragraph-shift findings after all operations have composed;
+        # whole-article repeal supersedes paragraph shifts on the same article.
+        shifted_paragraphs = []
+        for (comp_urn, ap_norm), pos_map in sorted(para_positions.items(), key=lambda item: (item[0][0], item[0][1] or "")):
+            if comp_urn in repealed_article_urns:
+                continue
+            shifted_map = {orig_p: new_p for orig_p, new_p in pos_map.items() if new_p != orig_p}
+            if not shifted_map:
+                continue
+            prefix = f"ap-{ap_norm.lower()}~" if ap_norm else ""
+            for orig_p, new_p in sorted(shifted_map.items()):
+                shifted_paragraphs.append({
+                    "compiler_urn": comp_urn,
+                    "apartado": ap_norm,
+                    "old_node_urn": f"{comp_urn}~{prefix}p-{orig_p}",
+                    "new_node_urn": f"{comp_urn}~{prefix}p-{new_p}",
+                    "delta": new_p - orig_p,
+                })
+            u_meta = self.con.execute(
+                "SELECT law_id, unit_id FROM units WHERE compiler_urn = ?", (comp_urn,)
+            ).fetchone()
+            edges = self.con.execute(
+                "SELECT e.source_compiler_urn, e.source_law_id, e.source_unit_id, e.span_start, e.span_end, e.span_text, "
+                "u.unit_kind, u.body_text FROM edges e JOIN units u ON u.compiler_urn = e.source_compiler_urn "
+                "WHERE e.target_compiler_urn = ? AND u.is_repealed = 0 ORDER BY e.source_law_id, e.source_unit_id, e.edge_id",
+                (comp_urn,),
+            ).fetchall()
+            for e in edges:
+                s0, s1 = e["span_start"], e["span_end"]
+                ctx = e["body_text"][max(0, s0 - 85):min(len(e["body_text"]), s1 + 95)] if (s0 is not None and s1 is not None) else (e["span_text"] or "")
+                cited_aps = _extract_apartados(ctx)
+                if ap_norm and cited_aps and ap_norm not in cited_aps:
+                    continue
+                for orig_p in sorted(_extract_paras(ctx) & set(shifted_map)):
+                    new_p = shifted_map[orig_p]
+                    key = ("paragraph_shift_collision", e["source_compiler_urn"], f"{comp_urn}~{prefix}p-{orig_p}")
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    findings.append({
+                        "kind": "paragraph_shift_collision",
+                        "severity": "low" if e["unit_kind"] == "transitory" else "high",
+                        "source_compiler_urn": e["source_compiler_urn"],
+                        "target_compiler_urn": comp_urn,
+                        "target_node_urn": f"{comp_urn}~{prefix}p-{new_p}",
+                        "summary": f"{e['source_law_id']} {e['source_unit_id']} cites paragraph {orig_p} of {u_meta['law_id']} {u_meta['unit_id']}, which shifts to {prefix}p-{new_p}.",
+                    })
 
         findings.sort(key=lambda f: (f["severity"], f["kind"], f["source_compiler_urn"], f["target_node_urn"] or ""))
+        title = args.get("title") or "Proposed reform impact check"
+        canonical_input = {
+            "engine": "mcp_server:v2",
+            "base_commit": self.meta["base_commit"],
+            "snapshot_sha256": self.meta.get("snapshot_sha256"),
+            "title": title,
+            "operations": ops,
+        }
+        input_digest = _sha256_str(json.dumps(canonical_input, sort_keys=True, ensure_ascii=False, separators=(",", ":")))
         payload = {
             "base_commit": self.meta["base_commit"],
-            "title": args.get("title") or "Proposed reform impact check",
+            "title": title,
+            "analysis_mode": "prospective",
+            "input_digest": input_digest,
             "affected_compiler_urns": sorted(set(affected_urns)),
+            "shifted_paragraphs": shifted_paragraphs,
             "verdict": "findings_detected" if any(f["severity"] == "high" for f in findings) else "clean",
             "findings_count": len(findings),
             "findings": findings,
         }
-        rcpt_hash = _sha256_str(json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":")))[:16]
-        return self._envelope({"receipt_id": f"rcpt:{rcpt_hash}", **payload})
+        impact_summary_id = "imp:" + _sha256_str(
+            json.dumps(
+                {k: payload[k] for k in ("base_commit", "affected_compiler_urns", "shifted_paragraphs", "verdict", "findings")},
+                sort_keys=True,
+                ensure_ascii=False,
+                separators=(",", ":"),
+            )
+        )[:16]
+        rcpt_hash = _sha256_str(
+            json.dumps({"input_digest": input_digest, "impact_summary_id": impact_summary_id}, sort_keys=True, separators=(",", ":"))
+        )[:16]
+        return self._envelope({"receipt_id": f"rcpt:{rcpt_hash}", "impact_summary_id": impact_summary_id, **payload})
+
+    def tool_find_relocated_nodes(self, args):
+        limit = max(1, min(int(args.get("limit", 25)), 100))
+        exclude_same = bool(args.get("exclude_same_urn", True))
+        source_urn = args.get("urn")
+        source_law = None
+        target_hash = args.get("norm_sha256")
+
+        if source_urn and not target_hash:
+            row = self.con.execute(
+                "SELECT norm_sha256, law_id FROM subarticle_nodes WHERE node_urn = ?",
+                (source_urn,),
+            ).fetchone()
+            if not row:
+                return self._envelope({"found": False, "urn": source_urn, "matches": []})
+            target_hash = row["norm_sha256"]
+            source_law = row["law_id"]
+        elif args.get("text") and not target_hash:
+            target_hash = _sha256_str(_fold(args["text"].strip()))
+
+        if not target_hash:
+            return self._envelope({"found": False, "error": "Provide urn, norm_sha256, or text", "matches": []})
+
+        rows = self.con.execute(
+            "SELECT n.node_urn, n.compiler_urn, n.law_id, n.unit_id, n.block_type, n.sub_path, "
+            "n.lifecycle_status, n.is_repealed, n.start_offset, n.end_offset, u.body_text "
+            "FROM subarticle_nodes n JOIN units u ON u.compiler_urn = n.compiler_urn "
+            "WHERE n.norm_sha256 = ? ORDER BY n.law_id, n.unit_id, n.block_index LIMIT ?",
+            (target_hash, limit + (1 if exclude_same else 0)),
+        ).fetchall()
+
+        matches = []
+        for r in rows:
+            if exclude_same and source_urn and r["node_urn"] == source_urn:
+                continue
+            s0, s1 = r["start_offset"], r["end_offset"]
+            preview = r["body_text"][s0:s1].strip()[:160] if (s0 is not None and s1 is not None) else ""
+            scope = "cross_law" if (source_law and r["law_id"] != source_law) else ("same_law" if source_law else "corpus_match")
+            matches.append({
+                "scope": scope,
+                "node_urn": r["node_urn"],
+                "compiler_urn": r["compiler_urn"],
+                "law_id": r["law_id"],
+                "unit_id": r["unit_id"],
+                "block_type": r["block_type"],
+                "sub_path": r["sub_path"],
+                "lifecycle_status": r["lifecycle_status"],
+                "is_repealed": bool(r["is_repealed"]),
+                "preview": preview,
+            })
+            if len(matches) >= limit:
+                break
+
+        return self._envelope({
+            "found": True,
+            "norm_sha256": target_hash,
+            "source_urn": source_urn,
+            "match_count": len(matches),
+            "matches": matches,
+        })
 
     def handle_request(self, req):
         method = req.get("method")
@@ -534,9 +770,12 @@ class RegistryServer:
                 "search_faults": self.tool_search_faults,
                 "verify_text_hash": self.tool_verify_text_hash,
                 "check_reform_impact": self.tool_check_reform_impact,
+                "find_relocated_nodes": self.tool_find_relocated_nodes,
             }
             if name not in dispatch:
                 return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32601, "message": f"Unknown tool: {name}"}}
+            if not isinstance(arguments, dict):
+                return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32602, "message": "Tool arguments must be an object"}}
             result = dispatch[name](arguments)
             return {
                 "jsonrpc": "2.0",

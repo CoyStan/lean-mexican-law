@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Single source of truth for hand-written Lean 4 modules in MxLaw, in MxLaw.lean and Audit.lean import order.",
+  "description": "Single source of truth for hand-written Lean modules in MxLaw, in MxLaw.lean and Audit.lean import order.",
   "modules": [
     {"name": "Basic", "lean_module": "MxLaw.Basic", "category": "core", "formal": false},
     {"name": "Params", "lean_module": "MxLaw.Params", "category": "params", "formal": false},
@@ -24,6 +24,8 @@
     {"name": "SalarioMinimoCascada", "lean_module": "MxLaw.SalarioMinimoCascada", "category": "statutory", "formal": true},
     {"name": "RetiroAfore2026", "lean_module": "MxLaw.RetiroAfore2026", "category": "statutory", "formal": true},
     {"name": "CondominioMexico", "lean_module": "MxLaw.CondominioMexico", "category": "statutory", "formal": true},
-    {"name": "OptimoSalarial", "lean_module": "MxLaw.OptimoSalarial", "category": "patch", "formal": true}
+    {"name": "OptimoSalarial", "lean_module": "MxLaw.OptimoSalarial", "category": "patch", "formal": true},
+    {"name": "ScjnInvalidaciones", "lean_module": "MxLaw.ScjnInvalidaciones", "category": "jurisprudence", "formal": true},
+    {"name": "ReglamentosBrechas", "lean_module": "MxLaw.ReglamentosBrechas", "category": "audit", "formal": true}
   ]
 }

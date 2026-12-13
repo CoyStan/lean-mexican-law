@@ -21,11 +21,13 @@ import MxLaw.SalarioMinimoCascada
 import MxLaw.RetiroAfore2026
 import MxLaw.CondominioMexico
 import MxLaw.OptimoSalarial
+import MxLaw.ScjnInvalidaciones
+import MxLaw.ReglamentosBrechas
 
 /-!
-# Audit.lean — Automated Axiom Audit for All Formal Lean 4 Proof Modules
+# Audit.lean: Automated Axiom Audit for All Formal Lean Proof Modules
 
-Prints the exact axioms underlying headline theorems across all 21 formal modules.
+Prints the exact axioms underlying headline theorems across all formal modules.
 `tools/audit.sh` runs `lake env lean Audit.lean` and fails if any axiom outside Lean's
 three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) appears.
 -/
@@ -189,3 +191,19 @@ three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) appears.
 #print axioms MxLaw.OptimoSalarial.mexico_2026_zlfn_optimal_for_any_emtr_ge_38
 #print axioms MxLaw.OptimoSalarial.mexico_2026_optimal_catchup_brackets
 #print axioms MxLaw.OptimoSalarial.eternal_two_slope_closed_form_optimality
+
+-- 9. SCJN constitutional invalidations layer (868 invalidated articles across 143 laws)
+#print axioms MxLaw.ScjnInvalidaciones.scjn_invalidation_overrides_printed_text
+#print axioms MxLaw.ScjnInvalidaciones.full_article_invalidation_taints_all_citations
+#print axioms MxLaw.ScjnInvalidaciones.partial_invalidation_needs_subarticle_disambiguation
+#print axioms MxLaw.ScjnInvalidaciones.scjn_audit_partition_consistent
+#print axioms MxLaw.ScjnInvalidaciones.high_severity_registry_exact_counts
+#print axioms MxLaw.ScjnInvalidaciones.federal_landmarks_still_active_in_generated_corpus
+
+-- 10. Orphaned & mandated federal reglamentos audit (161 reglamentos, 15 orphaned, 4 mandated absent)
+#print axioms MxLaw.ReglamentosBrechas.chained_downstream_clock_shifts_by_delay
+#print axioms MxLaw.ReglamentosBrechas.expired_ultraactividad_is_zombie
+#print axioms MxLaw.ReglamentosBrechas.reglamentos_corpus_partition_exact
+#print axioms MxLaw.ReglamentosBrechas.corpus_certified_orphans_exact_counts
+#print axioms MxLaw.ReglamentosBrechas.mandated_reglamentos_deadlines_and_chains
+#print axioms MxLaw.ReglamentosBrechas.orphaned_reglamentos_anchored_in_generated_corpus
