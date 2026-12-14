@@ -35,11 +35,11 @@
     "defect_cards_repealed": 68,
     "defect_cards_missing": 33,
     "instruments_with_defects": 101,
-    "lean_modules_total": 850,
-    "hand_modules": 26,
-    "formal_modules": 23,
+    "lean_modules_total": 851,
+    "hand_modules": 27,
+    "formal_modules": 24,
     "mutation_tests": 8,
-    "audited_theorems": 148,
+    "audited_theorems": 154,
     "proposals_total": 25,
     "proposals_hygiene": 15,
     "proposals_alternatives": 10,
@@ -15623,6 +15623,48 @@
       "theorem": "carbon_tax_statutes_anchored_in_generated_corpus",
       "file": "MxLaw/ImpuestosCarbono.lean",
       "line": 366
+    },
+    {
+      "full_name": "MxLaw.OptimizacionCarbono.yucatan_exclusividad_desplaza_energia_limpia",
+      "module": "OptimizacionCarbono",
+      "theorem": "yucatan_exclusividad_desplaza_energia_limpia",
+      "file": "MxLaw/OptimizacionCarbono.lean",
+      "line": 190
+    },
+    {
+      "full_name": "MxLaw.OptimizacionCarbono.estimulo_interanual_premia_contaminar_mas",
+      "module": "OptimizacionCarbono",
+      "theorem": "estimulo_interanual_premia_contaminar_mas",
+      "file": "MxLaw/OptimizacionCarbono.lean",
+      "line": 230
+    },
+    {
+      "full_name": "MxLaw.OptimizacionCarbono.subsidio_cruzado_lisr_y_dispersion_efectiva_46x",
+      "module": "OptimizacionCarbono",
+      "theorem": "subsidio_cruzado_lisr_y_dispersion_efectiva_46x",
+      "file": "MxLaw/OptimizacionCarbono.lean",
+      "line": 370
+    },
+    {
+      "full_name": "MxLaw.OptimizacionCarbono.tamaulipas_acantilado_2041_y_fraccionamiento",
+      "module": "OptimizacionCarbono",
+      "theorem": "tamaulipas_acantilado_2041_y_fraccionamiento",
+      "file": "MxLaw/OptimizacionCarbono.lean",
+      "line": 393
+    },
+    {
+      "full_name": "MxLaw.OptimizacionCarbono.trilema_diseno_impuesto_carbono",
+      "module": "OptimizacionCarbono",
+      "theorem": "trilema_diseno_impuesto_carbono",
+      "file": "MxLaw/OptimizacionCarbono.lean",
+      "line": 455
+    },
+    {
+      "full_name": "MxLaw.OptimizacionCarbono.normas_multiley_ancladas_en_corpus",
+      "module": "OptimizacionCarbono",
+      "theorem": "normas_multiley_ancladas_en_corpus",
+      "file": "MxLaw/OptimizacionCarbono.lean",
+      "line": 495
     }
   ],
   "editorial_scalars": {

@@ -386,8 +386,44 @@ def check_carbon_tax_parity() -> None:
     print("[evidence parity] Carbon taxes v3: 32-state/79-law ledger + 4 Spanish findings + all notes_es/scope_es + quote digests match JSON<->Lean.")
 
 
+def check_carbon_optimization_parity() -> None:
+    import hashlib
+
+    audit = json.loads((ROOT / "reviews/optimizacion_carbono_multiley.json").read_text("utf8"))
+    src = (ROOT / "MxLaw/OptimizacionCarbono.lean").read_text("utf8")
+    assert audit["schema_version"] == 1
+    assert audit["coupled_laws_count"] == 8 and audit["anchored_articles_count"] == 24
+    assert audit.get("epistemic_note_es")
+    assert isinstance(audit.get("limitations_es"), list) and len(audit["limitations_es"]) >= 5
+
+    quotes = audit["quotes"]
+    assert len(quotes) == 14
+    for qk, qv in quotes.items():
+        assert qv.get("law_id") and qv.get("unit_id") and qv.get("quote"), f"Incomplete quote {qk}"
+        digest = hashlib.sha256(qv["quote"].encode("utf8")).hexdigest()
+        assert qv["sha256"] == digest, f"SHA-256 mismatch on {qk}"
+
+    findings = audit["findings"]
+    assert len(findings) == 4 and [f["order"] for f in findings] == [1, 2, 3, 4]
+    seen_theorems: set[str] = set()
+    for f in findings:
+        st = f["short_title_es"]
+        assert 0 < len(st) <= 60, f"short_title_es too long ({len(st)}): {st}"
+        for text_field in (st, f["headline_es"], f["summary_es"]):
+            assert "Lean 4" not in text_field, f"Disallowed 'Lean 4' in {f['id']}"
+        for full_thm in f["lean_theorems"]:
+            short_thm = full_thm.split(".")[-1]
+            assert f"theorem {short_thm}" in src, f"Missing theorem {full_thm} in OptimizacionCarbono.lean"
+            seen_theorems.add(short_thm)
+        for ev in f["evidence"]:
+            assert ev in quotes, f"Unknown quote key {ev} in {f['id']}"
+    assert len(seen_theorems) == 6, f"Expected all 6 OptimizacionCarbono theorems covered, got {seen_theorems}"
+    print("[evidence parity] Multi-law carbon optimization: 14 SHA-256 quotes + 4 Spanish findings + 6 Lean theorems verified.")
+
+
 check_scjn_parity()
 check_reglamentos_parity()
 check_scorecard_invariants()
 check_carbon_tax_parity()
+check_carbon_optimization_parity()
 print("Evidence-to-Lean parity passed cleanly.")

@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "verified_date": "2026-12-14",
+  "base_commit": "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8",
+  "uma_2026_daily_centavos": 11731,
+  "uma_2026_effective_from": "2026-02-01",
+  "coupled_laws_count": 8,
+  "anchored_articles_count": 24,
+  "epistemic_note_es": "Estudio multiley sobre la interacción simultánea de la LISR federal, la LIEPS federal, la LGCC federal y las leyes de hacienda de Yucatán, Tamaulipas, Guanajuato, Colima y Zacatecas en la captura fija de 824 textos de la SCJN. Los teoremas en Lean certifican propiedades matemáticas exactas de los modelos explícitos (incluyendo empresa con utilidad fiscal suficiente y cumplimiento de requisitos de deducción del art. 27 LISR para el efecto cruzado de 30%). No constituye asesoría fiscal ni legal.",
+  "limitations_es": [
+    "El cruce de 30% con el ISR federal supone una persona moral con utilidad fiscal suficiente para absorber la deducción y cumplimiento de los requisitos del artículo 27 de la LISR (estricta indispensabilidad y comprobación fiscal).",
+    "Los modelos dinámicos de Colima, Zacatecas, Yucatán y Tamaulipas representan la redacción literal del estímulo de 20% interanual con tasa constante; reglas administrativas locales pueden exigir acreditación adicional de reducciones efectivas.",
+    "El cálculo de Yucatán compara los artículos 47-AQ-Bis y 47-AQ-Ter bajo su cláusula literal de exclusividad anual; no incluye el costo privado de inversión en energía renovable o captura forestal.",
+    "El modelo de fraccionamiento mide el incentivo aritmético puro de los umbrales por persona moral sin modelar costos societarios ni facultades de recaracterización fiscal (artículo 5o.-A del CFF).",
+    "Todos los textos provienen de la captura fija de 824 leyes de la SCJN (base_commit 46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8); no certifica vigencia ni sustituye asesoría profesional."
+  ],
+  "findings": [
+    {
+      "id": "yucatan_desplazamiento_limpias",
+      "order": 1,
+      "short_title_es": "En Yucatán, el estímulo al gas anula incentivos solares",
+      "headline_es": "Al prohibir combinar la reducción de 93% al gas natural (art. 47-AQ-Ter) con renovables o captura forestal (art. 47-AQ-Bis), una planta de gas obtiene $0 de ahorro fiscal por invertir en energía limpia hasta el 93% de sus emisiones.",
+      "summary_es": "El artículo 47-AQ-Ter de la Ley de Hacienda de Yucatán otorga hasta 93% de reducción de base al gas natural, pero prohíbe expresamente acumularlo con el artículo 47-AQ-Bis (renovables, biogás, eficiencia energética, captura forestal hasta 20%, calcinación y 500 t) durante todo el ejercicio fiscal. Lean demuestra de forma universal que conviene quedarse en 47-AQ-Ter siempre que 100 veces la deducción limpia sea menor o igual a 93 veces las emisiones de gas natural: en todo ese rango el incentivo fiscal marginal por invertir en solar o reforestación es exactamente $0. Por ejemplo, una planta de 10,000 t de gas natural sigue pagando $221,715.90 invierta 0 t o 5,000 t en proyectos limpios, mientras un diseño aditivo llevaría su base a cero.",
+      "lean_theorems": [
+        "MxLaw.OptimizacionCarbono.yucatan_exclusividad_desplaza_energia_limpia"
+      ],
+      "evidence": [
+        "yucatan_47aq_ter_93pct",
+        "yucatan_47aq_ter_exclusividad"
+      ]
+    },
+    {
+      "id": "premio_interanual_contamina_mas",
+      "order": 2,
+      "short_title_es": "En cuatro estados, contaminar más puede bajar el impuesto",
+      "headline_es": "Los descuentos por bajar emisiones 20% de un año a otro en Colima, Zacatecas, Yucatán y Tamaulipas permiten pagar menos impuesto total en dos o tres años emitiendo exactamente lo mismo o incluso más CO₂.",
+      "summary_es": "Cuatro leyes estatales otorgan una rebaja porcentual sin tope cuando las emisiones caen 20% o más respecto al año previo: 15% sobre el mismo ejercicio en Colima (art. 41-z-bis-28) y 20% (Zacatecas, art. 35) o 15% (Yucatán, art. 47-AQ; Tamaulipas, art. 52-duotricies) sobre el ejercicio inmediato siguiente. Lean demuestra para cualquier tasa positiva r > 0 que en Colima subir el año 1 de 95 a 100 toneladas (+5 t más de contaminación) reduce el impuesto de dos años de 175r a 168r; y en Zacatecas, Yucatán y Tamaulipas desplazar emisiones al año 3 en diente de sierra ((5,4,6) frente a (5,5,5)) o incluso contaminar 6.7% más en total ((5,4,7) = 16 frente a 15) produce un impuesto acumulado estrictamente menor. También se demuestra que una regla basada en emisiones acumuladas cierra ambas brechas para toda trayectoria posible.",
+      "lean_theorems": [
+        "MxLaw.OptimizacionCarbono.estimulo_interanual_premia_contaminar_mas"
+      ],
+      "evidence": [
+        "colima_41zbis28_yoy",
+        "zacatecas_art35_yoy",
+        "yucatan_47aq_yoy",
+        "tamaulipas_52_duotricies_yoy"
+      ]
+    },
+    {
+      "id": "subsidio_lisr_y_dispersion_46x",
+      "order": 3,
+      "short_title_es": "Al cruzar ISR federal y estados, la tasa neta varía 46 veces",
+      "headline_es": "Con el ISR corporativo de 30% (LISR art. 9 y deducciones del art. 25), la Federación absorbe 30% de cada peso cobrado por un estado y el costo neto por tonelada va de $10.50 a $484.49.",
+      "summary_es": "Cuando se apilan sobre una misma empresa rentable la Ley del ISR federal (tasa de 30%, gastos estrictamente indispensables deducibles en el art. 25 sin exclusión de impuestos estatales propios en el art. 28 fr. I), la exención federal del IEPS al gas natural (art. 8o.) y los estímulos estatales acumulados en Guanajuato (80% de reducción al gas natural en el transitorio cuarto más 25% por participar en el mercado federal de emisiones en el art. 78-Y fr. III), el costo neto después de ISR cae a $10.50 por tonelada en Guanajuato frente a $484.49 en Querétaro (más de 46 veces de diferencia sobre la misma tonelada de CO₂), mientras 30% de cada peso estatal reduce la recaudación federal de ISR.",
+      "lean_theorems": [
+        "MxLaw.OptimizacionCarbono.subsidio_cruzado_lisr_y_dispersion_efectiva_46x"
+      ],
+      "evidence": [
+        "lisr_art9_rate",
+        "lisr_art25_deducciones",
+        "lisr_art28_no_deducibles",
+        "lieps_art8_gas_natural",
+        "guanajuato_trans4_gas_mas_sce"
+      ]
+    },
+    {
+      "id": "acantilado_2041_y_trilema",
+      "order": 4,
+      "short_title_es": "Salto al doble en 2041 y trilema de diseño fiscal",
+      "headline_es": "Tamaulipas duplica de golpe su cobro al gas natural en 2041 (de 50% a 0% de reducción) y ningún umbral por empresa puede exentar pequeños emisores sin abrir arbitraje de fraccionamiento.",
+      "summary_es": "En Tamaulipas, la tabla del artículo 52-tertricies reduce el estímulo al gas natural en pasos máximos de 5 puntos entre 2024 y 2040 (de 90% a 50%), pero cae 50 puntos en un solo día el 1 de enero de 2041 (de 50% a 0%), duplicando el impuesto efectivo de la noche a la mañana. Además, Lean demuestra de forma universal que cualquier umbral positivo por entidad (T > 0) permite reducir a $0 el impuesto dividiendo k·T toneladas entre k personas morales (por ejemplo, $17,596,500 a $0 al dividir 50,000 t en dos empresas de 25,000 t en Tamaulipas), y formaliza el trilema de diseño que obliga a elegir qué objetivo priorizar entre exención administrativa, ausencia de fraccionamiento, monotonía intertemporal, incentivos aditivos a energías limpias y neutralidad con el ISR federal.",
+      "lean_theorems": [
+        "MxLaw.OptimizacionCarbono.tamaulipas_acantilado_2041_y_fraccionamiento",
+        "MxLaw.OptimizacionCarbono.trilema_diseno_impuesto_carbono",
+        "MxLaw.OptimizacionCarbono.normas_multiley_ancladas_en_corpus"
+      ],
+      "evidence": [
+        "tamaulipas_52_tertricies_tabla",
+        "tamaulipas_52_quatertricies_umbral",
+        "lgcc_art94_sce"
+      ]
+    }
+  ],
+  "quotes": {
+    "lisr_art9_rate": {
+      "law_id": "lisr",
+      "unit_id": "article:9",
+      "quote": "Las personas morales deberán calcular el impuesto sobre la renta, aplicando al resultado fiscal obtenido en el ejercicio la tasa del 30%.",
+      "sha256": "9f50b7eb252da2e6119b80e9d656b248f358f3333368d03fbe387b89c80310a6"
+    },
+    "lisr_art25_deducciones": {
+      "law_id": "lisr",
+      "unit_id": "article:25",
+      "quote": "Los contribuyentes podrán efectuar las deducciones siguientes:\nLas devoluciones que se reciban o los descuentos o bonificaciones que se hagan en el ejercicio.\nEl costo de lo vendido.\nLos gastos netos de descuentos, bonificaciones o devoluciones.",
+      "sha256": "b2010b48f2275d61d54250b095c2735291c81deb7ac34fcffbb2171a3cca1da4"
+    },
+    "lisr_art28_no_deducibles": {
+      "law_id": "lisr",
+      "unit_id": "article:28",
+      "quote": "Para los efectos de este Título, no serán deducibles:\nLos pagos por impuesto sobre la renta a cargo del propio contribuyente o de terceros ni los de contribuciones en la parte subsidiada o que originalmente correspondan a terceros, conforme a las disposiciones relativas, excepto tratándose de aportaciones pagadas al Instituto Mexicano del Seguro Social a cargo de los patrones, incluidas las previstas en la Ley del Seguro de Desempleo.",
+      "sha256": "127e411313adf45f7b5b7f1d08654773be212059564e88cd961f4a79762df60a"
+    },
+    "lgcc_art94_sce": {
+      "law_id": "ley-general-de-cambio-climatico",
+      "unit_id": "article:94",
+      "quote": "La Secretaría, con la participación y consenso de la Comisión, el Consejo y la representación de los sectores participantes, establecerá de forma progresiva y gradual un sistema de comercio de emisiones con el objetivo de promover reducciones de emisiones que puedan llevarse a cabo con el menor costo posible, de forma medible, reportable y verificable, sin vulnerar la competitividad de los sectores participantes frente a los mercados internacionales.",
+      "sha256": "01be4a8e5042aa01158f75716986310f6edd6970e2ad82fea5384f2c03e5ffaf"
+    },
+    "lieps_art8_gas_natural": {
+      "law_id": "ley-del-impuesto-especial-sobre-produccion-y-servicios",
+      "unit_id": "article:8o",
+      "quote": "Petróleo crudo y gas natural.",
+      "sha256": "1e558ad1e2cb9e63952efd84b49d62d09c2732c168f1fac9a99fb14bf3d30acc"
+    },
+    "yucatan_47aq_yoy": {
+      "law_id": "yucatan-ley-de-hacienda",
+      "unit_id": "article:47-aq",
+      "quote": "Para efectos de lo establecido en este capítulo, cuando exista una disminución de los contaminantes objeto de este impuesto y esta sea equivalente a un 20% o más entre un ejercicio fiscal y otro, se otorgará un estímulo fiscal a los contribuyentes que consistirá en una reducción en un 15% del impuesto que le corresponda pagar en el ejercicio inmediato siguiente en el que se observe la disminución.",
+      "sha256": "2757a3e374de005653838fce838fd61ac9685a2a44c3b2d1b414b3929502d4ed"
+    },
+    "yucatan_47aq_ter_exclusividad": {
+      "law_id": "yucatan-ley-de-hacienda",
+      "unit_id": "article:47-aq-ter",
+      "quote": "Los contribuyentes que opten por realizar la aplicación del estímulo fiscal señalado en este artículo no podrán aplicar adicionalmente, los estímulos fiscales señalados en el artículo 47-AQ-Bis. Una vez que el contribuyente elija la opción de aplicación del estímulo fiscal establecido en este artículo no podrá cambiar la opción elegida durante el ejercicio fiscal que corresponda.",
+      "sha256": "a4f97cadbaa801040953bb1ee61d777787d0fb6dee791b998ad86cc3421e221c"
+    },
+    "yucatan_47aq_ter_93pct": {
+      "law_id": "yucatan-ley-de-hacienda",
+      "unit_id": "article:47-aq-ter",
+      "quote": "Hasta el 93% de la cantidad de toneladas de dióxido de carbono equivalente generadas por la utilización de gas natural en los procesos productivos que se desarrollen en sus instalaciones o fuentes fijas que se encuentren establecidas en el territorio del estado de Yucatán. Para acreditarlo, la persona física, la persona moral o unidad económica deberá informar en su Libro de Registro de Emisiones Contaminantes la cantidad de toneladas de dióxido de carbono equivalente generadas por el uso de gas natural, así como la metodología utilizada para su cuantificación. De igual manera, deberá conservar la documentación que ampare la metodología empleada para el cálculo de las emisiones.",
+      "sha256": "105516ef4fb8b557797e5f3c7d3e1e84b75347729634d4d34c6dc450ffd08bae"
+    },
+    "tamaulipas_52_duotricies_yoy": {
+      "law_id": "tamaulipas-ley-de-hacienda",
+      "unit_id": "article:52-duotricies",
+      "quote": "Cuando exista una disminución de los compuestos y gases de efecto invernadero objeto de este impuesto y esta sea equivalente a un 20% o más entre un ejercicio fiscal y otro, se otorgará un estímulo fiscal a los contribuyentes que consistirá en una reducción en un 15% del impuesto que le corresponda pagar en el ejercicio inmediato siguiente en el que se observe la disminución.",
+      "sha256": "4e2f649afa039c3d7ecc0cb7a406e882bcdc15b29f7d6d647c1448e820acc4b7"
+    },
+    "tamaulipas_52_tertricies_tabla": {
+      "law_id": "tamaulipas-ley-de-hacienda",
+      "unit_id": "article:52-tertricies",
+      "quote": "Ejercicio fiscal Porcentaje de reducción sobre el pago por las emisiones generadas con gas natural\n2024 90\n2025 90\n2026 85\n2027 85\n2028 80\n2029 80\n2030 75\n2031 75\n2032 70\n2033 70\n2034 65\n2035 65\n2036 60\n2037 60\n2038 55\n2039 55\n2040 50\n2041 0",
+      "sha256": "08c0a477fbe18b9a98c25707b896e331a5e6f13836c48e4c2a558d051d7ad797"
+    },
+    "tamaulipas_52_quatertricies_umbral": {
+      "law_id": "tamaulipas-ley-de-hacienda",
+      "unit_id": "article:52-quatertricies",
+      "quote": "Para efectos de lo establecido en la Sección I de este Capítulo, los contribuyentes estarán exentos del pago del impuesto, mientras sus emisiones no excedan las 25,000 toneladas anuales de bióxido de carbono equivalente (tCO2e) que incluye los compuestos y gases establecidos en el artículo 52 Quinvicies.",
+      "sha256": "d7b59fe559d1afa0a9b498c741d4ff5af110cca4ca5b286dfad0765a806bd1dd"
+    },
+    "guanajuato_trans4_gas_mas_sce": {
+      "law_id": "guanajuato-ley-de-hacienda",
+      "unit_id": "transitory:cuarto#5",
+      "quote": "Al resultado que se obtenga de dicha reducción se adicionará a las emisiones generadas de bióxido de carbono equivalente por combustibles distintos al gas natural para conformar la base del impuesto, a las cuales se aplicará la cuota establecida en el artículo 78-F de esta Ley. Para el caso de los contribuyentes participantes del Sistema de Comercio de Emisiones se aplicará la cuota que resulte de la reducción establecida en la fracción III del artículo 78-Y de esta Ley.",
+      "sha256": "c29143f86921adec4e516b19d66f8a23689b9bfd01bb5e96dbfa9eaca34b1295"
+    },
+    "colima_41zbis28_yoy": {
+      "law_id": "colima-ley-de-hacienda",
+      "unit_id": "article:41-z-bis-28",
+      "quote": "Cuando exista una disminución de las emisiones objeto de este impuesto, y ésta sea equivalente a un 20% o más, de las emisiones generadas en el ejercicio fiscal inmediato anterior al que se declara, se otorgará un estímulo fiscal a los sujetos que consistirá en una reducción equivalente al 15% del total del impuesto que le corresponda pagar.",
+      "sha256": "b2bc1c478250d92492001366ac9b06ef2b0099d86909116e2c8fa44a5cb50e19"
+    },
+    "zacatecas_art35_yoy": {
+      "law_id": "zacatecas-ley-de-hacienda",
+      "unit_id": "article:35",
+      "quote": "Para efectos de lo establecido en las Secciones III, IV y V de este Capítulo, cuando exista una disminución de los contaminantes objeto de los impuestos y esta sea equivalente a un 20 por ciento o más entre un año fiscal y otro, se efectuará una reducción en un 20 por ciento del impuesto que le corresponda pagar en el ejercicio inmediato siguiente en el que se observe la disminución.",
+      "sha256": "17ab463e1da2276416151c47e16eb2eb69d3ae2d88154035d103a3d4d69bf75b"
+    }
+  }
+}

@@ -24,6 +24,7 @@ import MxLaw.OptimoSalarial
 import MxLaw.ScjnInvalidaciones
 import MxLaw.ReglamentosBrechas
 import MxLaw.ImpuestosCarbono
+import MxLaw.OptimizacionCarbono
 import MxLaw.Gen.L_aguascalientes_codigo_civil
 import MxLaw.Gen.L_aguascalientes_codigo_de_procedimientos_civiles
 import MxLaw.Gen.L_aguascalientes_codigo_fiscal
