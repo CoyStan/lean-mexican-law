@@ -1,31 +1,401 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "verified_date": "2026-12-14",
   "base_commit": "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8",
   "uma_2026_daily_centavos": 11731,
-  "state_fiscal_laws_scanned": 79,
-  "states_scanned": 32,
-  "epistemic_note": "Structural and arithmetic audit of all 79 state fiscal/hacienda laws across all 32 Mexican states plus Federal LIEPS Art. 2o fr. I inc. H in the pinned 824-law SCJN snapshot (base_commit 46852ba75a7f). All statutory quotes are exact verbatim substrings of unit_texts.parquet. Six state laws reference GWP conversion tables omitted in SCJN's plain-text capture (flagged via gwp_table_status='omitted_in_scjn_text'); Baja California uses a fuel emission-factor table ('fuel_factor_table_not_gwp'). Effective state collection may also be affected by annual state Leyes de Ingresos, administrative rules, or judicial amparo injunctions; this audit certifies properties of the pinned statutory texts, not tax or legal advice.",
+  "uma_2026_effective_from": "2026-02-01",
+  "rounding_policy": "Display rates for UMA-indexed states use nearest-centavo rounding ((uma_hundredths * 11731 + 50) // 100); liability calculations in Lean specify exact integer floor or exact rational scaling explicitly per state.",
+  "epistemic_note": "Exhaustive 32-state audit across all 79 state fiscal/hacienda laws plus Federal LIEPS in the pinned 824-law SCJN snapshot (base_commit 46852ba75a7f), verified against both unit_texts.parquet AND raw pinned article bodyLines for SCJN invalidation notices. 12 states carry GHG carbon-tax texts: 11 without SCJN invalidation notices on their carbon articles and 1 explicitly invalidated by SCJN (Baja California, CC 119/2020, effective 2024-03-15). This does not establish that all 11 uninvalidated regimes are actively collected without annual Ley de Ingresos modifications, administrative rules, or individual amparo injunctions. Not tax or legal advice.",
   "partition": {
     "total_states": 32,
-    "ghg_carbon_tax_states": 12,
-    "non_ghg_environmental_tax_states": 2,
-    "no_ghg_tax_in_pinned_fiscal_laws": 18,
-    "state_fiscal_laws_scanned": 79
+    "state_fiscal_laws_scanned": 79,
+    "ghg_enacted_uninvalidated_states": 11,
+    "ghg_scjn_invalidated_states": 1,
+    "other_environmental_or_extraction_tax_states": 9,
+    "no_environmental_or_ghg_tax_in_pinned_fiscal_laws": 11
   },
-  "summary_metrics_2026": {
+  "summary_metrics_2026_uninvalidated": {
     "min_state_rate_centavos": 5800,
     "max_state_rate_centavos": 69213,
     "uma_indexed_states": 6,
-    "fixed_mxn_states": 6,
+    "fixed_mxn_states": 5,
     "states_with_whole_base_cliff": 3,
     "states_with_offset_mechanism": 4,
     "states_with_natural_gas_reduction": 3,
-    "states_with_gwp_table_in_text": 5,
-    "states_with_gwp_table_omitted_in_scjn_text": 6,
-    "states_with_fuel_factor_table": 1
+    "gwp_present_in_text": 5,
+    "gwp_externally_incorporated": 1,
+    "gwp_omitted_in_scjn_text": 5
   },
-  "ghg_carbon_tax_states": [
+  "jurisdiction_ledger_32": [
+    {
+      "state": "Aguascalientes",
+      "fiscal_laws_in_corpus": [
+        "aguascalientes-codigo-fiscal",
+        "aguascalientes-ley-de-hacienda"
+      ],
+      "fiscal_law_count": 2,
+      "classification": "none_in_pinned_fiscal_laws",
+      "has_other_environmental_or_extraction_tax": false,
+      "primary_law_id": "aguascalientes-codigo-fiscal"
+    },
+    {
+      "state": "Baja California",
+      "fiscal_laws_in_corpus": [
+        "baja-california-codigo-fiscal",
+        "baja-california-ley-de-hacienda",
+        "baja-california-ley-de-hacienda-municipal"
+      ],
+      "fiscal_law_count": 3,
+      "classification": "ghg_scjn_invalidated_in_text",
+      "has_other_environmental_or_extraction_tax": false,
+      "primary_law_id": "baja-california-ley-de-hacienda"
+    },
+    {
+      "state": "Baja California Sur",
+      "fiscal_laws_in_corpus": [
+        "baja-california-sur-codigo-fiscal",
+        "baja-california-sur-ley-de-hacienda"
+      ],
+      "fiscal_law_count": 2,
+      "classification": "none_in_pinned_fiscal_laws",
+      "has_other_environmental_or_extraction_tax": false,
+      "primary_law_id": "baja-california-sur-codigo-fiscal"
+    },
+    {
+      "state": "Campeche",
+      "fiscal_laws_in_corpus": [
+        "campeche-codigo-fiscal",
+        "campeche-ley-de-hacienda",
+        "campeche-ley-de-hacienda-municipal"
+      ],
+      "fiscal_law_count": 3,
+      "classification": "other_environmental_or_extraction_tax",
+      "has_other_environmental_or_extraction_tax": true,
+      "primary_law_id": "campeche-ley-de-hacienda"
+    },
+    {
+      "state": "Chiapas",
+      "fiscal_laws_in_corpus": [
+        "chiapas-codigo-fiscal",
+        "chiapas-ley-de-hacienda-municipal"
+      ],
+      "fiscal_law_count": 2,
+      "classification": "other_environmental_or_extraction_tax",
+      "has_other_environmental_or_extraction_tax": true,
+      "primary_law_id": "chiapas-codigo-fiscal"
+    },
+    {
+      "state": "Chihuahua",
+      "fiscal_laws_in_corpus": [
+        "chihuahua-codigo-fiscal"
+      ],
+      "fiscal_law_count": 1,
+      "classification": "none_in_pinned_fiscal_laws",
+      "has_other_environmental_or_extraction_tax": false,
+      "primary_law_id": "chihuahua-codigo-fiscal"
+    },
+    {
+      "state": "Ciudad de México",
+      "fiscal_laws_in_corpus": [
+        "cdmx-codigo-fiscal"
+      ],
+      "fiscal_law_count": 1,
+      "classification": "ghg_enacted_uninvalidated",
+      "has_other_environmental_or_extraction_tax": false,
+      "primary_law_id": "cdmx-codigo-fiscal"
+    },
+    {
+      "state": "Coahuila",
+      "fiscal_laws_in_corpus": [
+        "coahuila-codigo-fiscal",
+        "coahuila-ley-de-hacienda"
+      ],
+      "fiscal_law_count": 2,
+      "classification": "other_environmental_or_extraction_tax",
+      "has_other_environmental_or_extraction_tax": true,
+      "primary_law_id": "coahuila-ley-de-hacienda"
+    },
+    {
+      "state": "Colima",
+      "fiscal_laws_in_corpus": [
+        "colima-codigo-fiscal",
+        "colima-ley-de-hacienda"
+      ],
+      "fiscal_law_count": 2,
+      "classification": "ghg_enacted_uninvalidated",
+      "has_other_environmental_or_extraction_tax": false,
+      "primary_law_id": "colima-ley-de-hacienda"
+    },
+    {
+      "state": "Durango",
+      "fiscal_laws_in_corpus": [
+        "durango-codigo-fiscal",
+        "durango-ley-de-hacienda",
+        "durango-ley-de-hacienda-municipal"
+      ],
+      "fiscal_law_count": 3,
+      "classification": "ghg_enacted_uninvalidated",
+      "has_other_environmental_or_extraction_tax": false,
+      "primary_law_id": "durango-ley-de-hacienda"
+    },
+    {
+      "state": "Estado de México",
+      "fiscal_laws_in_corpus": [
+        "edomex-codigo-financiero"
+      ],
+      "fiscal_law_count": 1,
+      "classification": "ghg_enacted_uninvalidated",
+      "has_other_environmental_or_extraction_tax": false,
+      "primary_law_id": "edomex-codigo-financiero"
+    },
+    {
+      "state": "Guanajuato",
+      "fiscal_laws_in_corpus": [
+        "guanajuato-codigo-fiscal",
+        "guanajuato-ley-de-hacienda"
+      ],
+      "fiscal_law_count": 2,
+      "classification": "ghg_enacted_uninvalidated",
+      "has_other_environmental_or_extraction_tax": false,
+      "primary_law_id": "guanajuato-ley-de-hacienda"
+    },
+    {
+      "state": "Guerrero",
+      "fiscal_laws_in_corpus": [
+        "guerrero-codigo-fiscal",
+        "guerrero-ley-de-hacienda",
+        "guerrero-ley-de-hacienda-municipal"
+      ],
+      "fiscal_law_count": 3,
+      "classification": "other_environmental_or_extraction_tax",
+      "has_other_environmental_or_extraction_tax": true,
+      "primary_law_id": "guerrero-ley-de-hacienda"
+    },
+    {
+      "state": "Hidalgo",
+      "fiscal_laws_in_corpus": [
+        "hidalgo-codigo-fiscal",
+        "hidalgo-ley-de-hacienda",
+        "hidalgo-ley-de-hacienda-municipal"
+      ],
+      "fiscal_law_count": 3,
+      "classification": "none_in_pinned_fiscal_laws",
+      "has_other_environmental_or_extraction_tax": false,
+      "primary_law_id": "hidalgo-codigo-fiscal"
+    },
+    {
+      "state": "Jalisco",
+      "fiscal_laws_in_corpus": [
+        "jalisco-codigo-fiscal",
+        "jalisco-ley-de-hacienda",
+        "jalisco-ley-de-hacienda-municipal"
+      ],
+      "fiscal_law_count": 3,
+      "classification": "none_in_pinned_fiscal_laws",
+      "has_other_environmental_or_extraction_tax": false,
+      "primary_law_id": "jalisco-codigo-fiscal"
+    },
+    {
+      "state": "Michoacán",
+      "fiscal_laws_in_corpus": [
+        "michoacan-codigo-fiscal",
+        "michoacan-ley-de-hacienda",
+        "michoacan-ley-de-hacienda-municipal"
+      ],
+      "fiscal_law_count": 3,
+      "classification": "none_in_pinned_fiscal_laws",
+      "has_other_environmental_or_extraction_tax": false,
+      "primary_law_id": "michoacan-codigo-fiscal"
+    },
+    {
+      "state": "Morelos",
+      "fiscal_laws_in_corpus": [
+        "morelos-codigo-fiscal",
+        "morelos-ley-de-hacienda",
+        "morelos-ley-de-hacienda-municipal"
+      ],
+      "fiscal_law_count": 3,
+      "classification": "ghg_enacted_uninvalidated",
+      "has_other_environmental_or_extraction_tax": false,
+      "primary_law_id": "morelos-ley-de-hacienda"
+    },
+    {
+      "state": "Nayarit",
+      "fiscal_laws_in_corpus": [
+        "nayarit-codigo-fiscal",
+        "nayarit-ley-de-hacienda",
+        "nayarit-ley-de-hacienda-municipal"
+      ],
+      "fiscal_law_count": 3,
+      "classification": "other_environmental_or_extraction_tax",
+      "has_other_environmental_or_extraction_tax": true,
+      "primary_law_id": "nayarit-ley-de-hacienda"
+    },
+    {
+      "state": "Nuevo León",
+      "fiscal_laws_in_corpus": [
+        "nl-codigo-fiscal",
+        "nl-ley-de-hacienda",
+        "nl-ley-de-hacienda-municipal"
+      ],
+      "fiscal_law_count": 3,
+      "classification": "other_environmental_or_extraction_tax",
+      "has_other_environmental_or_extraction_tax": true,
+      "primary_law_id": "nl-ley-de-hacienda"
+    },
+    {
+      "state": "Oaxaca",
+      "fiscal_laws_in_corpus": [
+        "oaxaca-codigo-fiscal",
+        "oaxaca-ley-de-hacienda",
+        "oaxaca-ley-de-hacienda-municipal"
+      ],
+      "fiscal_law_count": 3,
+      "classification": "other_environmental_or_extraction_tax",
+      "has_other_environmental_or_extraction_tax": true,
+      "primary_law_id": "oaxaca-ley-de-hacienda"
+    },
+    {
+      "state": "Puebla",
+      "fiscal_laws_in_corpus": [
+        "puebla-codigo-fiscal",
+        "puebla-ley-de-hacienda",
+        "puebla-ley-de-hacienda-municipal"
+      ],
+      "fiscal_law_count": 3,
+      "classification": "none_in_pinned_fiscal_laws",
+      "has_other_environmental_or_extraction_tax": false,
+      "primary_law_id": "puebla-codigo-fiscal"
+    },
+    {
+      "state": "Querétaro",
+      "fiscal_laws_in_corpus": [
+        "queretaro-codigo-fiscal",
+        "queretaro-ley-de-hacienda",
+        "queretaro-ley-de-hacienda-municipal"
+      ],
+      "fiscal_law_count": 3,
+      "classification": "ghg_enacted_uninvalidated",
+      "has_other_environmental_or_extraction_tax": false,
+      "primary_law_id": "queretaro-ley-de-hacienda"
+    },
+    {
+      "state": "Quintana Roo",
+      "fiscal_laws_in_corpus": [
+        "quintana-roo-codigo-fiscal",
+        "quintana-roo-ley-de-hacienda",
+        "quintana-roo-ley-de-hacienda-municipal"
+      ],
+      "fiscal_law_count": 3,
+      "classification": "other_environmental_or_extraction_tax",
+      "has_other_environmental_or_extraction_tax": true,
+      "primary_law_id": "quintana-roo-ley-de-hacienda"
+    },
+    {
+      "state": "San Luis Potosí",
+      "fiscal_laws_in_corpus": [
+        "san-luis-potosi-codigo-fiscal",
+        "san-luis-potosi-ley-de-hacienda",
+        "san-luis-potosi-ley-de-hacienda-municipal"
+      ],
+      "fiscal_law_count": 3,
+      "classification": "ghg_enacted_uninvalidated",
+      "has_other_environmental_or_extraction_tax": false,
+      "primary_law_id": "san-luis-potosi-ley-de-hacienda"
+    },
+    {
+      "state": "Sinaloa",
+      "fiscal_laws_in_corpus": [
+        "sinaloa-codigo-fiscal",
+        "sinaloa-ley-de-hacienda",
+        "sinaloa-ley-de-hacienda-municipal"
+      ],
+      "fiscal_law_count": 3,
+      "classification": "none_in_pinned_fiscal_laws",
+      "has_other_environmental_or_extraction_tax": false,
+      "primary_law_id": "sinaloa-codigo-fiscal"
+    },
+    {
+      "state": "Sonora",
+      "fiscal_laws_in_corpus": [
+        "sonora-codigo-fiscal",
+        "sonora-ley-de-hacienda",
+        "sonora-ley-de-hacienda-municipal"
+      ],
+      "fiscal_law_count": 3,
+      "classification": "none_in_pinned_fiscal_laws",
+      "has_other_environmental_or_extraction_tax": false,
+      "primary_law_id": "sonora-codigo-fiscal"
+    },
+    {
+      "state": "Tabasco",
+      "fiscal_laws_in_corpus": [
+        "tabasco-codigo-fiscal",
+        "tabasco-ley-de-hacienda",
+        "tabasco-ley-de-hacienda-municipal"
+      ],
+      "fiscal_law_count": 3,
+      "classification": "other_environmental_or_extraction_tax",
+      "has_other_environmental_or_extraction_tax": true,
+      "primary_law_id": "tabasco-ley-de-hacienda"
+    },
+    {
+      "state": "Tamaulipas",
+      "fiscal_laws_in_corpus": [
+        "tamaulipas-codigo-fiscal",
+        "tamaulipas-ley-de-hacienda"
+      ],
+      "fiscal_law_count": 2,
+      "classification": "ghg_enacted_uninvalidated",
+      "has_other_environmental_or_extraction_tax": false,
+      "primary_law_id": "tamaulipas-ley-de-hacienda"
+    },
+    {
+      "state": "Tlaxcala",
+      "fiscal_laws_in_corpus": [
+        "tlaxcala-codigo-financiero"
+      ],
+      "fiscal_law_count": 1,
+      "classification": "none_in_pinned_fiscal_laws",
+      "has_other_environmental_or_extraction_tax": false,
+      "primary_law_id": "tlaxcala-codigo-financiero"
+    },
+    {
+      "state": "Veracruz",
+      "fiscal_laws_in_corpus": [
+        "veracruz-codigo-financiero"
+      ],
+      "fiscal_law_count": 1,
+      "classification": "none_in_pinned_fiscal_laws",
+      "has_other_environmental_or_extraction_tax": false,
+      "primary_law_id": "veracruz-codigo-financiero"
+    },
+    {
+      "state": "Yucatán",
+      "fiscal_laws_in_corpus": [
+        "yucatan-codigo-fiscal",
+        "yucatan-ley-de-hacienda",
+        "yucatan-ley-de-hacienda-municipal"
+      ],
+      "fiscal_law_count": 3,
+      "classification": "ghg_enacted_uninvalidated",
+      "has_other_environmental_or_extraction_tax": false,
+      "primary_law_id": "yucatan-ley-de-hacienda"
+    },
+    {
+      "state": "Zacatecas",
+      "fiscal_laws_in_corpus": [
+        "zacatecas-codigo-fiscal",
+        "zacatecas-ley-de-hacienda",
+        "zacatecas-ley-de-hacienda-municipal"
+      ],
+      "fiscal_law_count": 3,
+      "classification": "ghg_enacted_uninvalidated",
+      "has_other_environmental_or_extraction_tax": false,
+      "primary_law_id": "zacatecas-ley-de-hacienda"
+    }
+  ],
+  "enacted_uninvalidated_ghg_states": [
     {
       "state": "Estado de México",
       "law_id": "edomex-codigo-financiero",
@@ -37,6 +407,7 @@
       "threshold_kind": "whole_base_monthly_cliff",
       "threshold_tons": 1,
       "threshold_period": "monthly",
+      "payment_period": "monthly",
       "gases_count_listed": 3,
       "gwp_table_status": "present_in_text",
       "gwp_ch4": 28,
@@ -46,7 +417,15 @@
       "has_sce_special_rule": false,
       "offset_cap_pct": null,
       "natural_gas_reduction_2026_pct": null,
-      "rate_quote": "Este impuesto se causará en el momento que se realicen las descargas de los gases contaminantes a la atmósfera y se determinará aplicando una cuota de 58 pesos por tonelada y la parte proporcional de la cuota, a la fracción de tonelada de dióxido de carbono equivalente, de acuerdo con lo establecido en el artículo anterior.\nEl impuesto se causará en los casos en que las emisiones mensuales de gases contaminantes a la atmósfera, sean iguales o superiores a una tonelada.",
+      "raw_scjn_invalidation_on_carbon_articles": false,
+      "quotes": {
+        "rate": {
+          "law_id": "edomex-codigo-financiero",
+          "unit_id": "article:69-s-ter",
+          "quote": "Este impuesto se causará en el momento que se realicen las descargas de los gases contaminantes a la atmósfera y se determinará aplicando una cuota de 58 pesos por tonelada y la parte proporcional de la cuota, a la fracción de tonelada de dióxido de carbono equivalente, de acuerdo con lo establecido en el artículo anterior.\nEl impuesto se causará en los casos en que las emisiones mensuales de gases contaminantes a la atmósfera, sean iguales o superiores a una tonelada.",
+          "sha256": "13d309afb9a46de1142da471b9198ec83551e5dadaf6082cfd9060bb21250201"
+        }
+      },
       "law_title": "Código Financiero del Estado de México y Municipios",
       "edition_published_at": "2026-10-01",
       "article_count": 654
@@ -62,6 +441,7 @@
       "threshold_kind": "whole_base_monthly_cliff",
       "threshold_tons": 1,
       "threshold_period": "monthly",
+      "payment_period": "monthly_provisional_plus_annual_july",
       "gases_count_listed": 3,
       "gwp_table_status": "present_in_text",
       "gwp_ch4": 28,
@@ -71,7 +451,15 @@
       "has_sce_special_rule": false,
       "offset_cap_pct": null,
       "natural_gas_reduction_2026_pct": null,
-      "rate_quote": "Este impuesto se causará en el momento que se realicen las descargas de los gases contaminantes a la atmósfera y se determinará aplicando una cuota de $60.00 pesos por tonelada y la parte proporcional de la cuota, a la fracción de tonelada de dióxido de carbono equivalente, de acuerdo con lo establecido en el artículo anterior.\nEl impuesto se causará en los casos en que las emisiones mensuales de gases contaminantes a la atmósfera, sean iguales o superiores a una tonelada.",
+      "raw_scjn_invalidation_on_carbon_articles": false,
+      "quotes": {
+        "rate": {
+          "law_id": "cdmx-codigo-fiscal",
+          "unit_id": "article:164-ter-3",
+          "quote": "Este impuesto se causará en el momento que se realicen las descargas de los gases contaminantes a la atmósfera y se determinará aplicando una cuota de $60.00 pesos por tonelada y la parte proporcional de la cuota, a la fracción de tonelada de dióxido de carbono equivalente, de acuerdo con lo establecido en el artículo anterior.\nEl impuesto se causará en los casos en que las emisiones mensuales de gases contaminantes a la atmósfera, sean iguales o superiores a una tonelada.",
+          "sha256": "825ddd1c5a6e72cabdb62ceef8ea59f6a14520fcfef601d63a5dc538f577a398"
+        }
+      },
       "law_title": "Código Fiscal de la Ciudad de México",
       "edition_published_at": "2026-10-08",
       "article_count": 624
@@ -87,16 +475,26 @@
       "threshold_kind": "none",
       "threshold_tons": 0,
       "threshold_period": "annual",
+      "payment_period": "monthly_provisional_plus_annual_march",
       "gases_count_listed": 6,
       "gwp_table_status": "present_in_text",
       "gwp_ch4": 28,
       "gwp_n2o": 265,
       "gwp_black_carbon": 900,
       "gwp_sf6": 23500,
+      "statutory_discrepancy_note": "Art. 85 object list names 6 gas families omitting SF6, while Art. 87 GWP conversion table includes SF6 = 23,500.",
       "has_sce_special_rule": false,
       "offset_cap_pct": null,
       "natural_gas_reduction_2026_pct": null,
-      "rate_quote": "El impuesto se causará en el momento que los contribuyentes realicen emisiones a la atmósfera, gravadas por este impuesto que afecten el territorio del Estado, aplicando una cuota impositiva por el equivalente a 100 pesos por tonelada emitida de bióxido de carbono o la conversión del mismo, establecida en el artículo anterior.",
+      "raw_scjn_invalidation_on_carbon_articles": false,
+      "quotes": {
+        "rate": {
+          "law_id": "durango-ley-de-hacienda",
+          "unit_id": "article:88",
+          "quote": "El impuesto se causará en el momento que los contribuyentes realicen emisiones a la atmósfera, gravadas por este impuesto que afecten el territorio del Estado, aplicando una cuota impositiva por el equivalente a 100 pesos por tonelada emitida de bióxido de carbono o la conversión del mismo, establecida en el artículo anterior.",
+          "sha256": "d2cc8a3190628cb0158716cc706fbe62596f7f470332da693f421d58e9afa38a"
+        }
+      },
       "law_title": "Ley de Hacienda del Estado de Durango",
       "edition_published_at": "2025-12-26",
       "article_count": 151
@@ -112,18 +510,33 @@
       "threshold_kind": "marginal_annual_exemption",
       "threshold_tons": 35,
       "threshold_period": "annual",
+      "payment_period": "monthly_provisional_plus_annual",
       "gases_count_listed": 6,
       "gwp_table_status": "present_in_text",
       "gwp_ch4": 28,
       "gwp_n2o": 265,
       "gwp_black_carbon": 900,
       "gwp_sf6": 23500,
+      "statutory_discrepancy_note": "Art. 78-C object list names 6 gas families omitting SF6, while Art. 78-E GWP conversion table includes SF6 = 23,500.",
       "has_sce_special_rule": true,
       "sce_note": "Art. 78-Y fr. III: 25% rate reduction ($75/t) for SCE participants; Transitorio Cuarto#5 grants 80% base reduction for natural gas in 2024-2027 (75% in 2028-2030).",
       "offset_cap_pct": null,
       "natural_gas_reduction_2026_pct": 80,
-      "rate_quote": "El impuesto se causará al momento de que los sujetos obligados emitan a la atmósfera los gases de efecto invernadero referidos en la tabla del artículo 78-E de esta Ley y se pagará una cuota de 100 pesos por cada tonelada emitida de bióxido de carbono equivalente, una vez aplicado el mecanismo de conversión previsto en el artículo aludido.",
-      "threshold_quote": "Los sujetos obligados del impuesto contenido en la Sección II del presente Capítulo, no pagarán el impuesto por las primeras 35 toneladas de emisiones de bióxido de carbono equivalente generadas en un ejercicio.\nCuando se superen las 35 toneladas previamente aludidas, el impuesto se pagará por cada tonelada excedente.",
+      "raw_scjn_invalidation_on_carbon_articles": false,
+      "quotes": {
+        "rate": {
+          "law_id": "guanajuato-ley-de-hacienda",
+          "unit_id": "article:78-f",
+          "quote": "El impuesto se causará al momento de que los sujetos obligados emitan a la atmósfera los gases de efecto invernadero referidos en la tabla del artículo 78-E de esta Ley y se pagará una cuota de 100 pesos por cada tonelada emitida de bióxido de carbono equivalente, una vez aplicado el mecanismo de conversión previsto en el artículo aludido.",
+          "sha256": "ca6fb5fe82e77f44a964da4dadb24726a0a8c7ee17115587f9ce63c5a20dc8d6"
+        },
+        "threshold": {
+          "law_id": "guanajuato-ley-de-hacienda",
+          "unit_id": "article:78-y",
+          "quote": "Los sujetos obligados del impuesto contenido en la Sección II del presente Capítulo, no pagarán el impuesto por las primeras 35 toneladas de emisiones de bióxido de carbono equivalente generadas en un ejercicio.\nCuando se superen las 35 toneladas previamente aludidas, el impuesto se pagará por cada tonelada excedente.",
+          "sha256": "cf99d033563de52ccfd6b7be53b690258a1875700bc23d96176d6b86e543415c"
+        }
+      },
       "law_title": "Ley de Hacienda para el Estado de Guanajuato",
       "edition_published_at": "2025-12-31",
       "article_count": 165
@@ -139,6 +552,7 @@
       "threshold_kind": "none_general_sce_flat_step_table",
       "threshold_tons": 0,
       "threshold_period": "annual",
+      "payment_period": "definitive_quarterly_art_58_quinquies_5",
       "gases_count_listed": 6,
       "gwp_table_status": "present_in_text",
       "gwp_ch4": 23,
@@ -146,39 +560,27 @@
       "gwp_black_carbon": null,
       "gwp_sf6": 22200,
       "has_sce_special_rule": true,
-      "sce_note": "Art. 58-quinquies-4: SCE participants pay flat annual fee ($1,000,000 for 100,000-1,000,000 t; $1,500,000 for 1,000,001-2,000,000 t; $2,000,000 for >=2,000,001 t), creating both a regressive inversion vs. 99,999 t non-SCE ($10.32M) and +$500,000 single-ton step cliffs.",
+      "sce_note": "Art. 58-quinquies-4 sets a flat annual fee ($1,000,000 for 100,000-1,000,000 t; $1,500,000 for 1,000,001-2,000,000 t; $2,000,000 for >=2,000,001 t) for federal SCE participants, WHILE Transitorio Tercero of the Dec 31, 2024 decree (embedded in transitory:tercero#13) excludes those exact SCE companies from payment once the federal SCE operational phase enters into force.",
       "offset_cap_pct": null,
       "natural_gas_reduction_2026_pct": null,
-      "rate_quote": "El impuesto a que se refiere esta Sección, se causará en el momento que los contribuyentes realicen emisiones a la atmósfera, gravadas por este impuesto que afecten el territorio del Estado, aplicando una cuota impositiva por el equivalente a 0.88 UMA por tonelada emitida de bióxido de carbono o la conversión del mismo, establecida en el artículo anterior.",
+      "raw_scjn_invalidation_on_carbon_articles": false,
+      "quotes": {
+        "rate": {
+          "law_id": "morelos-ley-de-hacienda",
+          "unit_id": "article:58-quinquies-4",
+          "quote": "El impuesto a que se refiere esta Sección, se causará en el momento que los contribuyentes realicen emisiones a la atmósfera, gravadas por este impuesto que afecten el territorio del Estado, aplicando una cuota impositiva por el equivalente a 0.88 UMA por tonelada emitida de bióxido de carbono o la conversión del mismo, establecida en el artículo anterior.",
+          "sha256": "ddcc32c668723124c990ba11cc11fa6ffce00481d9226b7c4131556fcfc525b0"
+        },
+        "sce_operational_exemption": {
+          "law_id": "morelos-ley-de-hacienda",
+          "unit_id": "transitory:tercero#13",
+          "quote": "TERCERA. Una vez que entre en vigor la Fase Operativa del Sistema de Comercio de Emisiones, las empresas referidas en el segundo párrafo del artículo 58 Quinquies-4 de la presente Ley y sin mayor formalidad, quedarán excluidas del pago del impuesto.",
+          "sha256": "614f08534fee9385f9ada359273365ce0ec144124100a94bc8ebec5ea7877b39"
+        }
+      },
       "law_title": "Ley General de Hacienda del Estado de Morelos",
       "edition_published_at": "2026-03-02",
       "article_count": 246
-    },
-    {
-      "state": "Baja California",
-      "law_id": "baja-california-ley-de-hacienda",
-      "rate_unit_id": "article:136",
-      "base_unit_id": "article:135",
-      "rate_kind": "fuel_pos_mxn_per_kg_co2",
-      "rate_mxn_centavos_2026": 17000,
-      "rate_uma_hundredths": null,
-      "threshold_kind": "none_fuel_point_of_sale",
-      "threshold_tons": 0,
-      "threshold_period": "monthly",
-      "gases_count_listed": 6,
-      "gwp_table_status": "fuel_factor_table_not_gwp",
-      "gwp_ch4": null,
-      "gwp_n2o": null,
-      "gwp_black_carbon": null,
-      "gwp_sf6": null,
-      "has_sce_special_rule": false,
-      "offset_cap_pct": null,
-      "natural_gas_reduction_2026_pct": 0,
-      "rate_quote": "El impuesto a pagar se determina aplicando la cuota de $0.17 pesos por cada litro o kilogramo de CO2, según corresponda conforme al factor de emisión previsto en la tabla del presente artículo.",
-      "note": "Point-of-sale fuel tax ($0.17 MXN/kg CO2 = $170 MXN/tCO2 on Gasoline 2.196 kg/L, Diesel 2.471 kg/L, Natural Gas 2.690 kg/kg, LP Gas 3.000 kg/kg); Art. 136-1 prohibits pass-through to buyers and Art. 136-2 prohibits crediting.",
-      "law_title": "Ley de Hacienda del Estado de Baja California",
-      "edition_published_at": "2026-06-18",
-      "article_count": 310
     },
     {
       "state": "Zacatecas",
@@ -191,6 +593,7 @@
       "threshold_kind": "none",
       "threshold_tons": 0,
       "threshold_period": "annual",
+      "payment_period": "monthly_provisional_plus_annual_march",
       "gases_count_listed": 6,
       "gwp_table_status": "omitted_in_scjn_text",
       "gwp_ch4": null,
@@ -200,7 +603,15 @@
       "has_sce_special_rule": false,
       "offset_cap_pct": null,
       "natural_gas_reduction_2026_pct": null,
-      "rate_quote": "El impuesto se causará en el momento que los contribuyentes realicen emisiones a la atmósfera, gravadas por este impuesto que afecten el territorio del Estado, aplicando una cuota impositiva por el equivalente a 250 pesos por tonelada emitida de bióxido de carbono o la conversión del mismo, establecida en el artículo anterior.",
+      "raw_scjn_invalidation_on_carbon_articles": false,
+      "quotes": {
+        "rate": {
+          "law_id": "zacatecas-ley-de-hacienda",
+          "unit_id": "article:17",
+          "quote": "El impuesto se causará en el momento que los contribuyentes realicen emisiones a la atmósfera, gravadas por este impuesto que afecten el territorio del Estado, aplicando una cuota impositiva por el equivalente a 250 pesos por tonelada emitida de bióxido de carbono o la conversión del mismo, establecida en el artículo anterior.",
+          "sha256": "85a31e49985e78df1ba1937e2fb36caeb9e7b22bb5a882f3404100028813497d"
+        }
+      },
       "note": "Art. 16 references a GWP table omitted in SCJN plain-text capture; Art. 35 grants a 20% next-year tax reduction for >=20% YoY emission reduction.",
       "law_title": "Ley de Hacienda del Estado de Zacatecas",
       "edition_published_at": "2026-08-22",
@@ -217,6 +628,7 @@
       "threshold_kind": "optional_stimulus_500t_or_93pct_ng",
       "threshold_tons": 0,
       "threshold_period": "annual",
+      "payment_period": "monthly_provisional_plus_annual_may",
       "gases_count_listed": 6,
       "gwp_table_status": "omitted_in_scjn_text",
       "gwp_ch4": null,
@@ -226,8 +638,22 @@
       "has_sce_special_rule": false,
       "offset_cap_pct": 20,
       "natural_gas_reduction_2026_pct": 93,
-      "rate_quote": "El impuesto se causará en el momento que los contribuyentes realicen emisiones a la atmosfera gravadas por este impuesto que afecten el territorio del Estado, aplicando una cuota impositiva por el equivalente a 2.70 UMA, por tonelada emitida de bióxido de carbono o su conversión, de acuerdo con lo establecido en el artículo anterior.",
-      "note": "Art. 47-AJ GWP table omitted in SCJN plain-text capture. Art. 47-AQ-Bis allows up to 20% forestry carbon offset (6.68 tCO2e/ha humid, 2.26 tCO2e/ha dry), 100% renewables/efficiency/calcination, and 500 t deduction; mutually exclusive with Art. 47-AQ-Ter 93% natural gas base reduction.",
+      "raw_scjn_invalidation_on_carbon_articles": false,
+      "quotes": {
+        "rate": {
+          "law_id": "yucatan-ley-de-hacienda",
+          "unit_id": "article:47-ak",
+          "quote": "El impuesto se causará en el momento que los contribuyentes realicen emisiones a la atmosfera gravadas por este impuesto que afecten el territorio del Estado, aplicando una cuota impositiva por el equivalente a 2.70 UMA, por tonelada emitida de bióxido de carbono o su conversión, de acuerdo con lo establecido en el artículo anterior.",
+          "sha256": "45a09013216760ac545e48cab5f118f05ad9f4d61a418d7015bf29314e7430d1"
+        },
+        "yoy_reduction": {
+          "law_id": "yucatan-ley-de-hacienda",
+          "unit_id": "article:47-aq",
+          "quote": "cuando exista una disminución de los contaminantes objeto de este impuesto y esta sea equivalente a un 20% o más entre un ejercicio fiscal y otro, se otorgará un estímulo fiscal a los contribuyentes que consistirá en una reducción en un 15% del impuesto que le corresponda pagar en el ejercicio inmediato siguiente en el que se observe la disminución.",
+          "sha256": "a8f4d2f1315e5f1f54d9331f04ba9cc842378ac30fff3c0be28be720ca1ffd88"
+        }
+      },
+      "note": "Art. 47-AJ GWP table omitted in SCJN plain-text capture. Art. 47-AQ grants 15% next-year tax reduction for >=20% YoY reduction. Art. 47-AQ-Bis allows up to 20% of captured forestry tons (6.68 tCO2e/ha humid, 2.26 tCO2e/ha dry), up to 100% renewables/efficiency/calcination, and up to 500 t deduction; mutually exclusive with Art. 47-AQ-Ter up to 93% natural gas base reduction.",
       "law_title": "Ley General de Hacienda del Estado de Yucatán",
       "edition_published_at": "2025-12-31",
       "article_count": 243
@@ -243,6 +669,7 @@
       "threshold_kind": "none",
       "threshold_tons": 0,
       "threshold_period": "annual",
+      "payment_period": "monthly_provisional_plus_annual_august",
       "gases_count_listed": 8,
       "gwp_table_status": "omitted_in_scjn_text",
       "gwp_ch4": null,
@@ -252,8 +679,16 @@
       "has_sce_special_rule": false,
       "offset_cap_pct": null,
       "natural_gas_reduction_2026_pct": null,
-      "rate_quote": "El impuesto a que se refiere esta sección se causará en el momento que los contribuyentes realicen emisiones a la atmósfera, gravadas por este impuesto que afecten en el Estado y en su demarcación territorial, aplicando una cuota impositiva por el equivalente (sic) 3 UMA por tonelada emitida de bióxido de carbono o la conversión del mismo, establecida en el artículo anterior.",
-      "note": "Art. 36-quater lists 8 gas families (adds black carbon, CFCs, HCFCs, omits SF6); Art. 36-sexies GWP table omitted in SCJN plain-text capture.",
+      "raw_scjn_invalidation_on_carbon_articles": false,
+      "quotes": {
+        "rate": {
+          "law_id": "san-luis-potosi-ley-de-hacienda",
+          "unit_id": "article:36-septies",
+          "quote": "El impuesto a que se refiere esta sección se causará en el momento que los contribuyentes realicen emisiones a la atmósfera, gravadas por este impuesto que afecten en el Estado y en su demarcación territorial, aplicando una cuota impositiva por el equivalente (sic) 3 UMA por tonelada emitida de bióxido de carbono o la conversión del mismo, establecida en el artículo anterior.",
+          "sha256": "3c1e4546e95080b6adcfa2c6a578bac8a1fea60368aec0378bc316eb1622ae6b"
+        }
+      },
+      "note": "Art. 36-quater lists 8 gas families (adds black carbon, CFCs, HCFCs, omits SF6); Art. 36-sexies GWP table omitted in SCJN plain-text capture; Art. 36-septies expressly authorizes general sector-wide fiscal incentives by the state Executive.",
       "law_title": "Ley de Hacienda para el Estado de San Luis Potosí",
       "edition_published_at": "2026-11-20",
       "article_count": 168
@@ -262,6 +697,7 @@
       "state": "Tamaulipas",
       "law_id": "tamaulipas-ley-de-hacienda",
       "rate_unit_id": "article:52-octovicies",
+      "effective_rate_unit_id": "article:52-quintricies",
       "base_unit_id": "article:52-septenvicies",
       "rate_kind": "uma_indexed_with_statutory_exemption",
       "headline_uma_hundredths": 850,
@@ -271,6 +707,7 @@
       "threshold_kind": "whole_base_annual_cliff",
       "threshold_tons": 25000,
       "threshold_period": "annual",
+      "payment_period": "monthly_art_52_novovicies",
       "gases_count_listed": 6,
       "gwp_table_status": "omitted_in_scjn_text",
       "gwp_ch4": null,
@@ -280,9 +717,34 @@
       "has_sce_special_rule": false,
       "offset_cap_pct": 25,
       "natural_gas_reduction_2026_pct": 85,
-      "rate_quote": "Para efectos de lo establecido en la Sección I de este Capítulo, la tarifa impositiva tendrá una exención equivalente a 5.5 veces el valor diario de la Unidad de Medida y Actualización (UMA) vigente por tonelada emitida de bióxido de carbono equivalente (tCO2e), que incluye los compuestos y gases establecidos en el artículo 52 Quinvicies, quedando el cobro en 3 UMA por (tCO2e).",
-      "threshold_quote": "Para efectos de lo establecido en la Sección I de este Capítulo, los contribuyentes estarán exentos del pago del impuesto, mientras sus emisiones no excedan las 25,000 toneladas anuales de bióxido de carbono equivalente (tCO2e) que incluye los compuestos y gases establecidos en el artículo 52 Quinvicies.",
-      "note": "Literal Art. 52-quatertricies contains no marginal 'excedente' language: 25,000 t = $0 vs. 25,001 t = 25,001 * 3 UMA = $8,798,601.93 MXN (2026). Art. 52-duotricies allows up to 25% certified-offset base reduction (100% if carbon neutral); Art. 52-tertricies reduces natural-gas tax by 85% in 2026-2027, stepping down to 50% in 2040 and 0% in 2041.",
+      "raw_scjn_invalidation_on_carbon_articles": false,
+      "quotes": {
+        "headline_rate": {
+          "law_id": "tamaulipas-ley-de-hacienda",
+          "unit_id": "article:52-octovicies",
+          "quote": "El impuesto se causará en el momento que los contribuyentes realicen emisiones de compuestos y gases de efecto invernadero a la atmósfera gravadas por este impuesto, aplicando una tarifa impositiva de 8.5 veces el valor diario de la Unidad de Medida y Actualización vigente por tonelada emitida de bióxido de carbono equivalente.",
+          "sha256": "07cf4142f2940425e1048edb503e79aaac4ddc3aef598f1a1e805a9e7bf885e6"
+        },
+        "effective_rate": {
+          "law_id": "tamaulipas-ley-de-hacienda",
+          "unit_id": "article:52-quintricies",
+          "quote": "Para efectos de lo establecido en la Sección I de este Capítulo, la tarifa impositiva tendrá una exención equivalente a 5.5 veces el valor diario de la Unidad de Medida y Actualización (UMA) vigente por tonelada emitida de bióxido de carbono equivalente (tCO2e), que incluye los compuestos y gases establecidos en el artículo 52 Quinvicies, quedando el cobro en 3 UMA por (tCO2e).",
+          "sha256": "56b7b288de807a0555fa69a0473ffad0ef869fb232740c1a926eccdc1e7b4f73"
+        },
+        "threshold": {
+          "law_id": "tamaulipas-ley-de-hacienda",
+          "unit_id": "article:52-quatertricies",
+          "quote": "Para efectos de lo establecido en la Sección I de este Capítulo, los contribuyentes estarán exentos del pago del impuesto, mientras sus emisiones no excedan las 25,000 toneladas anuales de bióxido de carbono equivalente (tCO2e) que incluye los compuestos y gases establecidos en el artículo 52 Quinvicies.",
+          "sha256": "d7b59fe559d1afa0a9b498c741d4ff5af110cca4ca5b286dfad0765a806bd1dd"
+        },
+        "incentives": {
+          "law_id": "tamaulipas-ley-de-hacienda",
+          "unit_id": "article:52-duotricies",
+          "quote": "Cuando exista una disminución de los compuestos y gases de efecto invernadero objeto de este impuesto y esta sea equivalente a un 20% o más entre un ejercicio fiscal y otro, se otorgará un estímulo fiscal a los contribuyentes que consistirá en una reducción en un 15% del impuesto que le corresponda pagar en el ejercicio inmediato siguiente en el que se observe la disminución.",
+          "sha256": "4e2f649afa039c3d7ecc0cb7a406e882bcdc15b29f7d6d647c1448e820acc4b7"
+        }
+      },
+      "note": "Literal Art. 52-quatertricies contains no marginal 'excedente' wording: under an annual constant-UMA no-incentives model, 25,000 t = $0 vs. 25,001 t = 25,001 * 3 UMA = $8,798,601.93 MXN (monthly payment/reconciliation governed by Art. 52-novovicies). Art. 52-duotricies also grants a 15% next-year reduction for >=20% YoY decrease, up to 25% certified-offset base reduction, and 100% exemption for carbon neutrality; Art. 52-tertricies reduces natural-gas tax by 85% in 2026-2027, stepping down to 50% in 2040 and 0% in 2041.",
       "law_title": "Ley de Hacienda para el Estado de Tamaulipas",
       "edition_published_at": "2026-08-18",
       "article_count": 185
@@ -298,6 +760,7 @@
       "threshold_kind": "none",
       "threshold_tons": 0,
       "threshold_period": "annual",
+      "payment_period": "annual_with_provisional",
       "gases_count_listed": 0,
       "gwp_table_status": "omitted_in_scjn_text",
       "gwp_ch4": null,
@@ -308,7 +771,15 @@
       "sce_note": "Art. 41-z-bis-27 exempts federal SCE participants ONLY when SCE enters its operational phase; also exempts carbon-neutral taxpayers.",
       "offset_cap_pct": 50,
       "natural_gas_reduction_2026_pct": null,
-      "rate_quote": "1. El impuesto se causará en el momento que los sujetos realicen las emisiones a la atmósfera de Gases y Compuestos de Efecto Invernadero, aplicando una tasa impositiva equivalente a cinco veces el valor diario de la Unidad de Medida y Actualización vigente, por tonelada emitida de CO2e.",
+      "raw_scjn_invalidation_on_carbon_articles": false,
+      "quotes": {
+        "rate": {
+          "law_id": "colima-ley-de-hacienda",
+          "unit_id": "article:41-z-bis-23",
+          "quote": "1. El impuesto se causará en el momento que los sujetos realicen las emisiones a la atmósfera de Gases y Compuestos de Efecto Invernadero, aplicando una tasa impositiva equivalente a cinco veces el valor diario de la Unidad de Medida y Actualización vigente, por tonelada emitida de CO2e.",
+          "sha256": "baf84c3b23bd5566dc3821fc30d57dc99bbfc6054bb8524de2feca7f87158f68"
+        }
+      },
       "note": "Art. 41-z-bis-22 references Table 1 (omitted in SCJN plain-text capture) and IPCC AR6 supplementary factors; Art. 41-z-bis-28 allows up to 50% base reduction via IMADES 'sellos de bajo carbono' and 15% tax reduction for >=20% YoY emission drop.",
       "law_title": "Ley de Hacienda del Estado de Colima",
       "edition_published_at": "2026-06-30",
@@ -325,8 +796,9 @@
       "threshold_kind": "none",
       "threshold_tons": 0,
       "threshold_period": "annual",
+      "payment_period": "annual_july_22",
       "gases_count_listed": 6,
-      "gwp_table_status": "omitted_in_scjn_text",
+      "gwp_table_status": "externally_incorporated_2015_dof_acuerdo",
       "gwp_ch4": null,
       "gwp_n2o": null,
       "gwp_black_carbon": null,
@@ -335,41 +807,226 @@
       "offset_cap_pct": null,
       "offset_delegated_to_lineamientos": true,
       "natural_gas_reduction_2026_pct": null,
-      "rate_quote": "El impuesto se causará en el momento que los sujetos de este impuesto realicen emisiones a la atmósfera, gravadas por este impuesto que afecten el territorio del Estado, aplicando una cuota impositiva por el equivalente a 5.9 UMA por tonelada emitida de Bióxido de Carbono Equivalente (CO2e) o la conversión del mismo, establecida en el artículo 83 BIS-10 de esta Ley.",
-      "offset_quote": "Los contribuyentes de los impuestos establecidos en las Secciones II, III y IV del Capítulo Noveno del Título Tercero de la Ley de Hacienda del Estado de Querétaro, podrán reducir de la base gravable, las toneladas o su correspondiente conversión, que se certifiquen mediante los sellos de bajas de emisiones otorgados y transferidos a través del mecanismo establecido por la Secretaría de Desarrollo Sustentable del Poder Ejecutivo del Estado de Querétaro",
-      "note": "Highest statutory rate in Mexico (5.9 UMA = $692.13/tCO2e in 2026, 11.93x Estado de México). Art. 83-bis-10 references 2015 DOF GWP Acuerdo (table omitted in SCJN plain-text capture); 2026 annual transitory allows base reduction via SEDESU 'sellos de bajas de emisiones' with cap delegated to lineamientos.",
+      "raw_scjn_invalidation_on_carbon_articles": false,
+      "quotes": {
+        "rate": {
+          "law_id": "queretaro-ley-de-hacienda",
+          "unit_id": "article:83-bis-11",
+          "quote": "El impuesto se causará en el momento que los sujetos de este impuesto realicen emisiones a la atmósfera, gravadas por este impuesto que afecten el territorio del Estado, aplicando una cuota impositiva por el equivalente a 5.9 UMA por tonelada emitida de Bióxido de Carbono Equivalente (CO2e) o la conversión del mismo, establecida en el artículo 83 BIS-10 de esta Ley.",
+          "sha256": "ebd6db82ed24af65ab940deb433748b7ef1773619e15c2801d68296f41316ce4"
+        },
+        "offset_2026_transitory": {
+          "law_id": "queretaro-ley-de-hacienda",
+          "unit_id": "transitory:quinto#12",
+          "quote": "Los contribuyentes de los impuestos establecidos en las Secciones II, III y IV del Capítulo Noveno del Título Tercero de la Ley de Hacienda del Estado de Querétaro, podrán reducir de la base gravable, las toneladas o su correspondiente conversión, que se certifiquen mediante los sellos de bajas de emisiones otorgados y transferidos a través del mecanismo establecido por la Secretaría de Desarrollo Sustentable del Poder Ejecutivo del Estado de Querétaro",
+          "sha256": "b2186031a22dee80d22b7fbc08e542957cfb35e78314f6eee3b4e6bf9ef7d9a6"
+        }
+      },
+      "note": "Highest statutory rate among uninvalidated states (5.9 UMA = $692.13/tCO2e from 2026-02-01, 11.93x Estado de México). Art. 83-bis-10 incorporates the August 14, 2015 DOF GWP Acuerdo by reference (inline table omitted in SCJN plain-text capture); 2026 annual transitory authorizes SEDESU 'sellos de bajas de emisiones' without specifying a numerical cap in that paragraph.",
       "law_title": "Ley de Hacienda del Estado de Querétaro",
       "edition_published_at": "2026-07-17",
       "article_count": 234
     }
   ],
-  "non_ghg_environmental_tax_states": [
+  "scjn_invalidated_ghg_provisions": [
+    {
+      "state": "Baja California",
+      "law_id": "baja-california-ley-de-hacienda",
+      "law_title": "Ley de Hacienda del Estado de Baja California",
+      "edition_published_at": "2026-06-18",
+      "article_count": 310,
+      "affected_articles": [
+        "article:133",
+        "article:134",
+        "article:135",
+        "article:136",
+        "article:136-1",
+        "article:136-2",
+        "article:136-3",
+        "article:136-4",
+        "article:136-5",
+        "article:136-7"
+      ],
+      "scjn_ruling": "Controversia Constitucional 119/2020",
+      "scjn_decision_date": "2024-03-14",
+      "scjn_effective_date": "2024-03-15",
+      "dimensional_ambiguity_note": "Art. 135 defines base in kilograms of CO2 and Art. 136 fuel factors give kg CO2 per liter/kg, yet Art. 136 text says '$0.17 pesos por cada litro o kilogramo de CO2' (mixing liter and kg; $170/t applies only under the mass-based reading). Excluded from active rate ranking due to SCJN invalidation.",
+      "quotes": {
+        "rate": {
+          "law_id": "baja-california-ley-de-hacienda",
+          "unit_id": "article:136",
+          "quote": "El impuesto a pagar se determina aplicando la cuota de $0.17 pesos por cada litro o kilogramo de CO2, según corresponda conforme al factor de emisión previsto en la tabla del presente artículo.",
+          "sha256": "42a1287fae19c70a7e8a2d90a8d23c11b525ad928fecdf8ab62f08391758bedd"
+        },
+        "raw_scjn_invalidation_notice": {
+          "law_id": "baja-california-ley-de-hacienda",
+          "unit_id": "article:133",
+          "source_path": "public/data/laws/baja-california-ley-de-hacienda.json.gz",
+          "quote": "(NOTA: EL 14 DE MARZO DE 2024, EL PLENO DE LA SUPREMA CORTE DE JUSTICIA DE LA NACIÓN, EN EL RESOLUTIVO TERCERO DE LA SENTENCIA DICTADA AL RESOLVER LA CONTROVERSIA CONSTITUCIONAL 119/2020, DECLARÓ LA INVALIDEZ DE ESTE ARTÍCULO, LA CUAL SURTIÓ EFECTOS EL 15 DE MARZO DE 2024 DE ACUERDO A LAS CONSTANCIAS QUE OBRAN EN LA SECRETARÍA GENERAL DE ACUERDOS DE LA SUPREMA CORTE DE JUSTICIA DE LA NACIÓN. DICHA SENTENCIA PUEDE SER CONSULTADA EN LA DIRECCIÓN ELECTRÓNICA https://www.scjn.gob.mx/).",
+          "sha256": "f53b10dab7355e5583c8f71f5dd61234995dc71f323ce348248085af6344dc69"
+        }
+      }
+    }
+  ],
+  "other_environmental_or_extraction_tax_states": [
     {
       "state": "Nuevo León",
       "law_id": "nl-ley-de-hacienda",
       "edition_published_at": "2023-01-25",
       "article_count": 321,
-      "unit_id": "article:124",
-      "scope": "Criteria air pollutants only (PM10, PM2.5, PST, NOx, SO2) above NOM-043/NOM-085 limits; does not tax CO2 or GHG.",
-      "quote": "Son objeto de este impuesto las emisiones a la atmósfera de contaminantes generados en las diversas actividades y los procesos productivos que se desarrollen en el Estado y que afecten el territorio del mismo.\nSe considera emisión a la atmósfera, la expulsión directa de los siguientes contaminantes que afecten la calidad del aire:\nPartículas Menores a 10 micrómetros (PM10);\nPartículas Menores a 2.5 micrómetros (PM2.5);\nPartículas Suspendidas Totales (PST);\nÓxidos de Nitrógeno; y\nDióxido de Azufre."
+      "tax_category": "criteria_air_pollutants_non_ghg",
+      "scope": "Criteria air pollutants only (PM10, PM2.5, PST, NOx, SO2) above NOM-043/NOM-085 limits; no CO2/GHG tax.",
+      "quote": {
+        "law_id": "nl-ley-de-hacienda",
+        "unit_id": "article:124",
+        "quote": "Son objeto de este impuesto las emisiones a la atmósfera de contaminantes generados en las diversas actividades y los procesos productivos que se desarrollen en el Estado y que afecten el territorio del mismo.",
+        "sha256": "f2fc555c204431c0064c45be1e4438c99b9cd8872be7b54eae72b7238ed5206a"
+      }
     },
     {
       "state": "Coahuila",
       "law_id": "coahuila-ley-de-hacienda",
       "edition_published_at": "2025-12-30",
       "article_count": 258,
-      "unit_id": "article:45",
-      "scope": "Environmental remediation tax on quarry/stone material extraction only; no atmospheric GHG carbon tax.",
-      "quote": "Los sujetos de este impuesto deberán presentar declaración dentro de los primeros diecisiete días naturales del mes siguiente"
+      "tax_category": "ecological_extraction_remediation",
+      "scope": "Environmental remediation tax on quarry/stone material extraction only; no GHG carbon tax.",
+      "quote": {
+        "law_id": "coahuila-ley-de-hacienda",
+        "unit_id": "article:45",
+        "quote": "PAGO",
+        "sha256": "58d5280273f9cca72a3ce15116a2c65e03db9a063d903a5e0bd885167f278096"
+      }
+    },
+    {
+      "state": "Chiapas",
+      "law_id": "chiapas-codigo-fiscal",
+      "edition_published_at": "2025-12-10",
+      "article_count": 555,
+      "tax_category": "ecological_extraction_contamination_waste",
+      "scope": "Ecological extraction, contamination, and waste taxes (Arts. 260, 260-F, 260-L, 260-P); no atmospheric GHG carbon tax.",
+      "quote": {
+        "law_id": "chiapas-codigo-fiscal",
+        "unit_id": "article:260",
+        "quote": "El objeto de este impuesto es la extracción, explotación o aprovechamiento de materiales pétreos, que no sean concesibles por la Federación ni se encuentren enlistados en el artículo 4 de la Ley de Minería y que constituyan depósitos de igual naturaleza a los componentes de los terrenos aún y cuando constituyan betas, mantos o yacimientos. Para efectos de este artículo la extracción, explotación o aprovechamiento deberá realizarse por medio de trabajos a cielo abierto en el Estado de Chiapas.",
+        "sha256": "71df77eb202334643eb4005ec1f43aa4d114f93197ddd782e24005ce4527ea4a"
+      }
+    },
+    {
+      "state": "Oaxaca",
+      "law_id": "oaxaca-ley-de-hacienda",
+      "edition_published_at": "2025-12-10",
+      "article_count": 91,
+      "tax_category": "ecological_extraction_remediation",
+      "scope": "Environmental remediation tax on soil/subsoil extraction (Arts. 69-A to 69-E); no GHG carbon tax.",
+      "quote": {
+        "law_id": "oaxaca-ley-de-hacienda",
+        "unit_id": "article:69-a",
+        "quote": "Es objeto de este impuesto la extracción del suelo y subsuelo de materiales que constituyan depósitos de igual naturaleza a los componentes de los terrenos, aun y cuando constituyan vetas, mantos o yacimientos, tales como los agregados pétreos, la andesita, las arcillas, la arena, el azufre, la caliza, la grava, la riolita, las rocas dimensionables, la sal, la vermiculita, el yeso, piedras y sustrato o capa fértil.",
+        "sha256": "e88ecbbd5d656afe920817ac155369701ff9c0b29e6e87598b2f77b4b1284ddf"
+      }
+    },
+    {
+      "state": "Quintana Roo",
+      "law_id": "quintana-roo-ley-de-hacienda",
+      "edition_published_at": "2025-12-16",
+      "article_count": 119,
+      "tax_category": "ecological_extraction",
+      "scope": "Soil/subsoil extraction tax under ecological-tax chapter (Art. 61); no GHG carbon tax.",
+      "quote": {
+        "law_id": "quintana-roo-ley-de-hacienda",
+        "unit_id": "article:61",
+        "quote": "Es objeto de este impuesto la extracción del suelo y subsuelo de materiales que constituyan depósitos de igual naturaleza a los componentes de los terrenos, tales como: rocas, piedras, sustrato o capa fértil y sascab.",
+        "sha256": "b51f245745f5dad0f173b0aae35a2fe14f9f9f6c88f8bfef87434c0652aa51ae"
+      }
+    },
+    {
+      "state": "Tabasco",
+      "law_id": "tabasco-ley-de-hacienda",
+      "edition_published_at": "2026-04-11",
+      "article_count": 181,
+      "tax_category": "ecological_extraction",
+      "scope": "Stone-material extraction tax under environmental-tax chapter (Art. 62-Decies); no GHG carbon tax.",
+      "quote": {
+        "law_id": "tabasco-ley-de-hacienda",
+        "unit_id": "article:62-decies",
+        "quote": "Es objeto de este impuesto la extracción del suelo y subsuelo de materiales pétreos de competencia estatal, de igual naturaleza a los componentes del terreno, incluyendo arena, grava, arcilla, caliza y otros agregados pétreos de origen sedimentario o aluvial en el territorio del Estado de Tabasco.",
+        "sha256": "f67c32b24715bea832ee459e46026f202f6a8cf71e3f3001654c514c73db8d99"
+      }
+    },
+    {
+      "state": "Guerrero",
+      "law_id": "guerrero-ley-de-hacienda",
+      "edition_published_at": "2025-12-23",
+      "article_count": 317,
+      "tax_category": "ecological_surcharge_and_extraction",
+      "scope": "15% additional ecological/forestry recovery surcharge (Art. 54) and extraction provisions; no GHG carbon tax.",
+      "quote": {
+        "law_id": "guerrero-ley-de-hacienda",
+        "unit_id": "article:54",
+        "quote": "Para el cobro del impuesto adicional de la recuperación ecológica y forestal del Estado, se aplicará una tasa del 15%, mismo que se calculará sobre los conceptos señalados en el artículo 51 de esta Ley.",
+        "sha256": "5b20c7099257bdb4242396fb037b26d56308efbd19aade41ab5c5d2064077463"
+      }
+    },
+    {
+      "state": "Campeche",
+      "law_id": "campeche-ley-de-hacienda",
+      "edition_published_at": "2025-12-29",
+      "article_count": 154,
+      "tax_category": "soil_subsoil_extraction",
+      "scope": "Soil and subsoil extraction tax (Arts. 13-16); no GHG carbon tax.",
+      "quote": {
+        "law_id": "campeche-ley-de-hacienda",
+        "unit_id": "article:13",
+        "quote": "Es objeto de este impuesto la extracción del suelo y subsuelo de materiales que constituyan depósitos de igual naturaleza a los componentes de los terrenos, tales como: rocas, piedras, sustrato o capa fértil.",
+        "sha256": "d8f12f9e1ffbe0d934faa98f81117258e71481d5ba04ad2ca63fc8e10adcb96b"
+      }
+    },
+    {
+      "state": "Nayarit",
+      "law_id": "nayarit-ley-de-hacienda",
+      "edition_published_at": "2025-12-26",
+      "article_count": 143,
+      "tax_category": "extracted_stone_transport",
+      "scope": "Tax on transport of extracted stone materials (Arts. 91-Bis to 91-Quinquies); no GHG carbon tax.",
+      "quote": {
+        "law_id": "nayarit-ley-de-hacienda",
+        "unit_id": "article:91-bis",
+        "quote": "Es objeto de este impuesto el transporte de materiales pétreos, desde su origen, es decir, desde el Banco de Materiales Pétreos legalmente autorizado, independientemente de su destino final.",
+        "sha256": "86f8867921419c6ff20cdbabae18f78e68df301599ac9ea3cacdfb8360bc7cdc"
+      }
     }
   ],
   "federal_lieps_carbon_tax": {
     "law_id": "ley-del-impuesto-especial-sobre-produccion-y-servicios",
     "edition_published_at": "2025-12-22",
     "article_count": 53,
-    "unit_id": "article:2o",
-    "section": "Art. 2o, fr. I, inc. H (Combustibles Fósiles)",
-    "note": "Statutory base quotas in LIEPS text (updated annually via SHCP/CFF Art. 17-A inflation factor in DOF). Taxes 9 named fossil fuels + 'otros combustibles fósiles' ($39.80 statutory base per ton of carbon); natural gas and non-combustion industrial process emissions (e.g., cement clinker calcination) are outside inc. H.",
-    "quote": "Combustibles Fósiles Cuota Unidad de Medida\n1. Propano 5.91 centavos por litro.\n2. Butano 7.66 centavos por litro.\n3. Gasolinas y gasavión 10.38 centavos por litro.\n4. Turbosina y otros kerosenos 12.40 centavos por litro.\n5. Diesel 12.59 centavos por litro.\n6. Combustóleo 13.45 centavos por litro.\n7. Coque de petróleo 15.60 pesos por tonelada.\n8. Coque de carbón 36.57 pesos por tonelada.\n9. Carbón mineral 27.54 pesos por tonelada.\n10. Otros combustibles fósiles 39.80 pesos por tonelada de carbono que contenga el combustible."
+    "section": "Art. 2o fr. I inc. H, Art. 5o (carbon bonds), Arts. 8o & 13 (crude oil & natural gas exclusions)",
+    "note": "Statutory base quotas in LIEPS text (updated annually via SHCP/CFF Art. 17-A inflation factor in DOF). Art. 5o allows payment of inc. H tax via qualifying UN-backed Mexican carbon bonds at market value; Arts. 8o and 13 exclude crude oil and natural gas; non-combustion process emissions (e.g., cement clinker calcination) are outside inc. H.",
+    "quotes": {
+      "quotas": {
+        "law_id": "ley-del-impuesto-especial-sobre-produccion-y-servicios",
+        "unit_id": "article:2o",
+        "quote": "Combustibles Fósiles Cuota Unidad de Medida\n1. Propano 5.91 centavos por litro.\n2. Butano 7.66 centavos por litro.\n3. Gasolinas y gasavión 10.38 centavos por litro.\n4. Turbosina y otros kerosenos 12.40 centavos por litro.\n5. Diesel 12.59 centavos por litro.\n6. Combustóleo 13.45 centavos por litro.\n7. Coque de petróleo 15.60 pesos por tonelada.\n8. Coque de carbón 36.57 pesos por tonelada.\n9. Carbón mineral 27.54 pesos por tonelada.\n10. Otros combustibles fósiles 39.80 pesos por tonelada de carbono que contenga el combustible.",
+        "sha256": "061f2d0b6e89f412d49681c815c0461f3a098440daf2fb739efbeee7ba9f3d1e"
+      },
+      "carbon_bonds": {
+        "law_id": "ley-del-impuesto-especial-sobre-produccion-y-servicios",
+        "unit_id": "article:5o",
+        "quote": "Tratándose del impuesto a que se refiere el inciso H) de la fracción I del artículo 2o. de esta Ley, los contribuyentes podrán optar por pagar el impuesto mediante la entrega de los bonos de carbono a que se refiere la fracción XXIV del artículo 3o. del mismo ordenamiento, cuando sean procedentes de proyectos desarrollados en México y avalados por la Organización de las Naciones Unidas",
+        "sha256": "0cfb65bfe33926b65c2479a7f2213c995658a9a0428603e3fd3429f7594cacc5"
+      },
+      "exclusions_enajenacion": {
+        "law_id": "ley-del-impuesto-especial-sobre-produccion-y-servicios",
+        "unit_id": "article:8o",
+        "quote": "Petróleo crudo y gas natural.",
+        "sha256": "1e558ad1e2cb9e63952efd84b49d62d09c2732c168f1fac9a99fb14bf3d30acc"
+      },
+      "exclusions_importacion": {
+        "law_id": "ley-del-impuesto-especial-sobre-produccion-y-servicios",
+        "unit_id": "article:13",
+        "quote": "Las de petróleo crudo y gas natural.",
+        "sha256": "2d6abf103d993fd18f9c521eabd70ae06f5e9d1dbb2dc02c839cdb0d305dbab4"
+      }
+    }
   }
 }

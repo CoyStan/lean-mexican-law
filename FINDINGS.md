@@ -179,12 +179,12 @@ Generated deterministically from [site/site-data.json](site/site-data.json) by `
 | 140 | `MxLaw.ReglamentosBrechas` | `corpus_certified_orphans_exact_counts` | [MxLaw/ReglamentosBrechas.lean#L331](MxLaw/ReglamentosBrechas.lean#L331) |
 | 141 | `MxLaw.ReglamentosBrechas` | `mandated_reglamentos_deadlines_and_chains` | [MxLaw/ReglamentosBrechas.lean#L357](MxLaw/ReglamentosBrechas.lean#L357) |
 | 142 | `MxLaw.ReglamentosBrechas` | `orphaned_reglamentos_anchored_in_generated_corpus` | [MxLaw/ReglamentosBrechas.lean#L372](MxLaw/ReglamentosBrechas.lean#L372) |
-| 143 | `MxLaw.ImpuestosCarbono` | `tamaulipas_25000t_whole_base_cliff_2026` | [MxLaw/ImpuestosCarbono.lean#L194](MxLaw/ImpuestosCarbono.lean#L194) |
-| 144 | `MxLaw.ImpuestosCarbono` | `morelos_sce_regressive_inversion_and_cliffs_2026` | [MxLaw/ImpuestosCarbono.lean#L206](MxLaw/ImpuestosCarbono.lean#L206) |
-| 145 | `MxLaw.ImpuestosCarbono` | `cdmx_edomex_monthly_cliff_vs_guanajuato_marginal` | [MxLaw/ImpuestosCarbono.lean#L218](MxLaw/ImpuestosCarbono.lean#L218) |
-| 146 | `MxLaw.ImpuestosCarbono` | `gwp_cross_state_inversion_ch4_vs_n2o` | [MxLaw/ImpuestosCarbono.lean#L242](MxLaw/ImpuestosCarbono.lean#L242) |
-| 147 | `MxLaw.ImpuestosCarbono` | `cbam_art9_offset_double_payment_and_domestic_split` | [MxLaw/ImpuestosCarbono.lean#L256](MxLaw/ImpuestosCarbono.lean#L256) |
-| 148 | `MxLaw.ImpuestosCarbono` | `carbon_tax_atlas_partition_and_spread_2026` | [MxLaw/ImpuestosCarbono.lean#L297](MxLaw/ImpuestosCarbono.lean#L297) |
-| 149 | `MxLaw.ImpuestosCarbono` | `carbon_tax_statutes_anchored_in_generated_corpus` | [MxLaw/ImpuestosCarbono.lean#L317](MxLaw/ImpuestosCarbono.lean#L317) |
+| 143 | `MxLaw.ImpuestosCarbono` | `tamaulipas_25000t_whole_base_cliff_2026` | [MxLaw/ImpuestosCarbono.lean#L283](MxLaw/ImpuestosCarbono.lean#L283) |
+| 144 | `MxLaw.ImpuestosCarbono` | `morelos_sce_regressive_inversion_and_cliffs_2026` | [MxLaw/ImpuestosCarbono.lean#L298](MxLaw/ImpuestosCarbono.lean#L298) |
+| 145 | `MxLaw.ImpuestosCarbono` | `cdmx_edomex_monthly_cliff_vs_guanajuato_marginal` | [MxLaw/ImpuestosCarbono.lean#L317](MxLaw/ImpuestosCarbono.lean#L317) |
+| 146 | `MxLaw.ImpuestosCarbono` | `gwp_cross_state_inversion_ch4_vs_n2o` | [MxLaw/ImpuestosCarbono.lean#L343](MxLaw/ImpuestosCarbono.lean#L343) |
+| 147 | `MxLaw.ImpuestosCarbono` | `cbam_art9_offset_double_payment_and_domestic_split` | [MxLaw/ImpuestosCarbono.lean#L357](MxLaw/ImpuestosCarbono.lean#L357) |
+| 148 | `MxLaw.ImpuestosCarbono` | `carbon_tax_atlas_partition_and_spread_2026` | [MxLaw/ImpuestosCarbono.lean#L410](MxLaw/ImpuestosCarbono.lean#L410) |
+| 149 | `MxLaw.ImpuestosCarbono` | `carbon_tax_statutes_anchored_in_generated_corpus` | [MxLaw/ImpuestosCarbono.lean#L435](MxLaw/ImpuestosCarbono.lean#L435) |
 
 > **Not legal advice:** Nothing in this repository constitutes legal, tax, labor, or compliance advice, nor an official determination of *vigencia*.

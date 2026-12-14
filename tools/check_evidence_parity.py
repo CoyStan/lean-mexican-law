@@ -258,53 +258,98 @@ def check_scorecard_invariants() -> None:
 
 
 def check_carbon_tax_parity() -> None:
+    import hashlib
+
     audit = json.loads((ROOT / "reviews/impuestos_carbono_mexico_audit.json").read_text("utf8"))
     src = (ROOT / "MxLaw/ImpuestosCarbono.lean").read_text("utf8")
+    assert audit["schema_version"] == 2
 
-    # 1. Partition struct
-    p = _extract_struct_nats(src, "ParticionCarbonoEstados")
+    def verify_quote_obj(q: dict, label: str) -> None:
+        assert q.get("law_id") and q.get("unit_id") and q.get("quote"), f"Incomplete quote in {label}"
+        digest = hashlib.sha256(q["quote"].encode("utf8")).hexdigest()
+        assert q["sha256"] == digest, f"SHA-256 mismatch on quote {label}: {q['sha256']} != {digest}"
+
+    # 1. Verify all 32 jurisdiction ledger rows & derived counts
+    ledger = audit["jurisdiction_ledger_32"]
+    assert len(ledger) == 32
+    assert len({r["state"] for r in ledger}) == 32
+    assert sum(r["fiscal_law_count"] for r in ledger) == 79
     part = audit["partition"]
-    expected_p = {
-        "totalStates": part["total_states"],
-        "stateFiscalLawsScanned": part["state_fiscal_laws_scanned"],
-        "ghgCarbonTaxStates": part["ghg_carbon_tax_states"],
-        "nonGhgEnvironmentalTaxStates": part["non_ghg_environmental_tax_states"],
-        "noGhgTaxInPinnedFiscalLaws": part["no_ghg_tax_in_pinned_fiscal_laws"],
-    }
-    for k, v in expected_p.items():
-        assert p.get(k) == v, f"Carbon partition mismatch on {k}: Lean={p.get(k)} JSON={v}"
+    assert part["total_states"] == 32
+    assert part["state_fiscal_laws_scanned"] == 79
+    assert part["ghg_enacted_uninvalidated_states"] == sum(1 for r in ledger if r["classification"] == "ghg_enacted_uninvalidated") == 11
+    assert part["ghg_scjn_invalidated_states"] == sum(1 for r in ledger if r["classification"] == "ghg_scjn_invalidated_in_text") == 1
+    assert part["other_environmental_or_extraction_tax_states"] == sum(1 for r in ledger if r["classification"] == "other_environmental_or_extraction_tax") == 9
+    assert part["no_environmental_or_ghg_tax_in_pinned_fiscal_laws"] == sum(1 for r in ledger if r["classification"] == "none_in_pinned_fiscal_laws") == 11
 
-    # 2. All 12 GHG carbon-tax states
-    m_list = re.search(r"def estadosCarbono2026 : List ImpuestoCarbonoEstatal := \[(.*?)\n\]", src, re.S)
-    assert m_list, "Missing estadosCarbono2026"
+    m_pad = re.search(r"def padron32Estados : List RegistroEntidad32 := \[(.*?)\n\]", src, re.S)
+    assert m_pad, "Missing padron32Estados"
+    pblocks = re.findall(r"\{[^{}]+\}", m_pad.group(1))
+    assert len(pblocks) == 32
+    cls_map = {
+        "ghg_enacted_uninvalidated": "geiVigenteSinNotaInvalidez",
+        "ghg_scjn_invalidated_in_text": "geiInvalidadoScjn",
+        "other_environmental_or_extraction_tax": "otroAmbientalOExtraccion",
+        "none_in_pinned_fiscal_laws": "sinImpuestoAmbientalEnFiscales",
+    }
+    for blk, row in zip(pblocks, ledger):
+        st = re.search(r'state := "([^"]+)"', blk).group(1)
+        cnt = int(re.search(r"fiscalLawCount := (\d+)", blk).group(1))
+        cls = re.search(r"clasificacion := \.(\w+)", blk).group(1)
+        assert (st, cnt, cls) == (row["state"], row["fiscal_law_count"], cls_map[row["classification"]])
+
+    # 2. Verify all 11 uninvalidated GHG states (including GWP, thresholds, offsets, natural gas, quotes)
+    m_list = re.search(r"def estadosCarbonoVigentes2026 : List ImpuestoCarbonoEstatal := \[(.*?)\n\]", src, re.S)
+    assert m_list, "Missing estadosCarbonoVigentes2026"
     blocks = re.findall(r"\{[^{}]+\}", m_list.group(1))
-    assert len(blocks) == len(audit["ghg_carbon_tax_states"]) == 12
+    states = audit["enacted_uninvalidated_ghg_states"]
+    assert len(blocks) == len(states) == 11
     gwp_map = {
         "present_in_text": "presenteEnTexto",
+        "externally_incorporated_2015_dof_acuerdo": "incorporadoExternamenteDof2015",
         "omitted_in_scjn_text": "omitidaEnTextoScjn",
-        "fuel_factor_table_not_gwp": "tablaFactorCombustible",
     }
-    for blk, row in zip(blocks, audit["ghg_carbon_tax_states"]):
+    for blk, row in zip(blocks, states):
         st = re.search(r'state := "([^"]+)"', blk).group(1)
         lid = re.search(r'lawId := "([^"]+)"', blk).group(1)
+        thr = int(re.search(r"thresholdTons := (\d+)", blk).group(1))
         cliff = re.search(r"hasWholeBaseCliff := (true|false)", blk).group(1) == "true"
         off = re.search(r"hasOffsetMechanism := (true|false)", blk).group(1) == "true"
         ng = int(re.search(r"naturalGasReduction2026Pct := (\d+)", blk).group(1))
         gwp = re.search(r"gwpTableStatus := \.(\w+)", blk).group(1)
-        assert st == row["state"], (st, row["state"])
-        assert lid == row["law_id"], (lid, row["law_id"])
-        assert cliff == ("cliff" in row["threshold_kind"]), (st, cliff)
-        assert off == (row["offset_cap_pct"] is not None or bool(row.get("offset_delegated_to_lineamientos"))), (st, off)
-        assert ng == (row["natural_gas_reduction_2026_pct"] or 0), (st, ng)
-        assert gwp == gwp_map[row["gwp_table_status"]], (st, gwp)
+        assert st == row["state"] and lid == row["law_id"] and thr == row["threshold_tons"]
+        assert cliff == ("cliff" in row["threshold_kind"])
+        assert off == (row["offset_cap_pct"] is not None or bool(row.get("offset_delegated_to_lineamientos")))
+        assert ng == (row["natural_gas_reduction_2026_pct"] or 0)
+        assert gwp == gwp_map[row["gwp_table_status"]]
+        assert row["raw_scjn_invalidation_on_carbon_articles"] is False
+        exp_ch4 = "none" if row["gwp_ch4"] is None else f"some {row['gwp_ch4']}"
+        exp_n2o = "none" if row["gwp_n2o"] is None else f"some {row['gwp_n2o']}"
+        assert f"gwpCh4 := {exp_ch4}" in blk and f"gwpN2o := {exp_n2o}" in blk, st
         if row["rate_uma_hundredths"] is not None:
             assert f"cuota := .umaIndexada {row['rate_uma_hundredths']}" in blk, st
             assert f"rateCentavos2026 := umaHundredthsToCentavos2026 {row['rate_uma_hundredths']}" in blk, st
             assert (row["rate_uma_hundredths"] * audit["uma_2026_daily_centavos"] + 50) // 100 == row["rate_mxn_centavos_2026"], st
         else:
             assert f"rateCentavos2026 := {row['rate_mxn_centavos_2026']}" in blk, st
+        for qk, qv in row["quotes"].items():
+            verify_quote_obj(qv, f"{st}.{qk}")
 
-    print("[evidence parity] Carbon taxes: 32-state/79-law partition + 12 GHG tax states match verbatim.")
+    # 3. Verify SCJN-invalidated Baja California record, 9 non-GHG states, and Federal LIEPS quote digests
+    inv = audit["scjn_invalidated_ghg_provisions"]
+    assert len(inv) == 1 and inv[0]["state"] == "Baja California" and inv[0]["scjn_effective_date"] == "2024-03-15"
+    for qk, qv in inv[0]["quotes"].items():
+        verify_quote_obj(qv, f"BC.{qk}")
+
+    other = audit["other_environmental_or_extraction_tax_states"]
+    assert len(other) == 9
+    for rec in other:
+        verify_quote_obj(rec["quote"], f"other.{rec['state']}")
+
+    for qk, qv in audit["federal_lieps_carbon_tax"]["quotes"].items():
+        verify_quote_obj(qv, f"LIEPS.{qk}")
+
+    print("[evidence parity] Carbon taxes: 32-state/79-law ledger + 11 uninvalidated GHG + 1 SCJN-invalidated + 9 other + LIEPS digests match JSON<->Lean.")
 
 
 check_scjn_parity()

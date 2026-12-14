@@ -15587,49 +15587,49 @@
       "module": "ImpuestosCarbono",
       "theorem": "tamaulipas_25000t_whole_base_cliff_2026",
       "file": "MxLaw/ImpuestosCarbono.lean",
-      "line": 194
+      "line": 283
     },
     {
       "full_name": "MxLaw.ImpuestosCarbono.morelos_sce_regressive_inversion_and_cliffs_2026",
       "module": "ImpuestosCarbono",
       "theorem": "morelos_sce_regressive_inversion_and_cliffs_2026",
       "file": "MxLaw/ImpuestosCarbono.lean",
-      "line": 206
+      "line": 298
     },
     {
       "full_name": "MxLaw.ImpuestosCarbono.cdmx_edomex_monthly_cliff_vs_guanajuato_marginal",
       "module": "ImpuestosCarbono",
       "theorem": "cdmx_edomex_monthly_cliff_vs_guanajuato_marginal",
       "file": "MxLaw/ImpuestosCarbono.lean",
-      "line": 218
+      "line": 317
     },
     {
       "full_name": "MxLaw.ImpuestosCarbono.gwp_cross_state_inversion_ch4_vs_n2o",
       "module": "ImpuestosCarbono",
       "theorem": "gwp_cross_state_inversion_ch4_vs_n2o",
       "file": "MxLaw/ImpuestosCarbono.lean",
-      "line": 242
+      "line": 343
     },
     {
       "full_name": "MxLaw.ImpuestosCarbono.cbam_art9_offset_double_payment_and_domestic_split",
       "module": "ImpuestosCarbono",
       "theorem": "cbam_art9_offset_double_payment_and_domestic_split",
       "file": "MxLaw/ImpuestosCarbono.lean",
-      "line": 256
+      "line": 357
     },
     {
       "full_name": "MxLaw.ImpuestosCarbono.carbon_tax_atlas_partition_and_spread_2026",
       "module": "ImpuestosCarbono",
       "theorem": "carbon_tax_atlas_partition_and_spread_2026",
       "file": "MxLaw/ImpuestosCarbono.lean",
-      "line": 297
+      "line": 410
     },
     {
       "full_name": "MxLaw.ImpuestosCarbono.carbon_tax_statutes_anchored_in_generated_corpus",
       "module": "ImpuestosCarbono",
       "theorem": "carbon_tax_statutes_anchored_in_generated_corpus",
       "file": "MxLaw/ImpuestosCarbono.lean",
-      "line": 317
+      "line": 435
     }
   ],
   "editorial_scalars": {
