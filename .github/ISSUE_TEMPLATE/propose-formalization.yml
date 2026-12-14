@@ -1,0 +1,44 @@
+name: Propose a Lean formalization or hypothesis / Proponer hipótesis o módulo en Lean
+description: Suggest a concrete statutory question, cross-law interaction, or quantitative rule to verify in Lean.
+title: "[Proposal] "
+labels: ["formalization", "proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Lean shines on **quantitative rules, cross-law interactions, thresholds, deadlines, and structural invariants** (e.g. UMA vs. minimum wage, tax cliffs, transition schedules, or comparative bills). Open an issue in **Spanish or English** to pitch a question or claim to test.
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Concrete claim or question to test / Afirmación o pregunta concreta a verificar
+      placeholder: "¿Es cierto que la interacción entre la Ley A (art. X) y la Ley B (art. Y) produce un salto o contradicción?"
+    validations:
+      required: true
+  - type: dropdown
+    id: track
+    attributes:
+      label: Target track / Categoría
+      options:
+        - Enacted Mexican law (MxLaw/) / Ley mexicana vigente
+        - Pending legislative bill (Iniciativas/) / Iniciativa de reforma
+        - Cross-jurisdiction comparison (comparative/) / Comparación internacional
+        - Empirical companion using Lean parameters / Proyecto empírico externo con datos
+    validations:
+      required: true
+  - type: textarea
+    id: statutes
+    attributes:
+      label: Statutes, articles, and parameters involved / Leyes, artículos y parámetros involucrados
+      description: List the exact laws, articles, transitory clauses, or official parameters (UMA, SMG, DOF dates).
+    validations:
+      required: true
+  - type: dropdown
+    id: ownership
+    attributes:
+      label: Would you like to implement a PR for this? / ¿Te gustaría trabajar en el PR?
+      options:
+        - Yes, I want to try implementing it in Lean / Sí, quiero intentar implementarlo en Lean
+        - I can help with legal analysis & test cases, looking for a Lean collaborator / Puedo aportar análisis jurídico y casos de prueba
+        - Just pitching the idea for the backlog / Solo propongo la idea
+    validations:
+      required: true

@@ -1,0 +1,43 @@
+name: Corpus, freshness, or parsing bug / Error de captura, vigencia o parser
+description: Report an outdated law edition, regex extraction error, partial-paragraph repeal bug, or verify an unverified candidate in faults/*.csv.
+title: "[Corpus/Parser] "
+labels: ["corpus-parser", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form (in **Spanish or English**) to report outdated statutory editions, missing tables/dates, regex false positives, or to submit a verification for an unverified row in `faults/*.csv`.
+  - type: input
+    id: law_unit
+    attributes:
+      label: Law ID, article, or ref_key / Ley, artículo o ref_key
+      placeholder: "ley-de-hacienda-estado / article:123 (or ref_key from faults/*.csv)"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Proposed classification / Clasificación propuesta
+      options:
+        - corpus_gap (stale edition, missing table, or split artifact / edición desactualizada o corte roto)
+        - extractor_error (regex misread or wrong cross-law target / error del regex)
+        - confirmed_defect (verified real defect in official text / defecto confirmado en texto oficial)
+        - pending_vacatio_legis (future effective date / vacatio legis vigente)
+        - resolved_by_jurisprudence (binding SCJN thesis / resuelto por jurisprudencia)
+        - other technical bug / otro error técnico
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Observed behavior vs. official text / Qué aparece vs. el texto oficial
+      description: Include the problematic snippet, regex match, or missing reform date.
+    validations:
+      required: true
+  - type: input
+    id: official_source
+    attributes:
+      label: Official gazette URL & date (if applicable) / Liga oficial y fecha
+      placeholder: "https://... (YYYY-MM-DD)"
+    validations:
+      required: false

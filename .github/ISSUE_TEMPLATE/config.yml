@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Radar Normativo (live Spanish reader & visual findings)
+    url: https://radar-normativo.com.mx/
+    about: Browse the 824 statutes, citations, and plain-Spanish visual audits online.
+  - name: Corrections & Methodological Log (CORRECTIONS.md)
+    url: https://github.com/CoyStan/lean-mexican-law/blob/main/CORRECTIONS.md
+    about: See previously reported false positives, upstream fixes, and audit updates.
+  - name: Contributing Guide (CONTRIBUTING.md)
+    url: https://github.com/CoyStan/lean-mexican-law/blob/main/CONTRIBUTING.md
+    about: Standards for Lean modules, candidate verification, and empirical companions.

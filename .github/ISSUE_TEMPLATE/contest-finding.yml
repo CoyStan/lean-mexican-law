@@ -1,0 +1,57 @@
+name: Contest or correct a finding / Impugnar un hallazgo
+description: Challenge a theorem, calculation, statutory reading, or confirmed defect with official sources.
+title: "[Correction] "
+labels: ["correction", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form (in **Spanish or English**) to dispute or refine any Lean theorem, calculation, statutory reading, or confirmed defect. Substantive corrections are logged publicly in `CORRECTIONS.md`.
+  - type: input
+    id: target
+    attributes:
+      label: Finding, module, or fault ID / Hallazgo, módulo o ID
+      description: Module/theorem name (e.g. `MxLaw.ImpuestosCarbono`), finding ID, or `fault_id` / `ref_key` from `faults/*.csv`.
+      placeholder: "MxLaw.ImpuestosCarbono / umbrales / cff:article:82"
+    validations:
+      required: true
+  - type: dropdown
+    id: issue_kind
+    attributes:
+      label: What is wrong or missing? / ¿Qué está mal o falta?
+      options:
+        - Superseded by a recent reform / Superado por reforma reciente
+        - Misread statutory text or omitted transitory / Lectura incompleta o transitorio omitido
+        - Binding SCJN jurisprudence resolves or modifies it / Jurisprudencia de la SCJN lo resuelve o modifica
+        - Arithmetic or parameter error / Error de cálculo o parámetro
+        - Second defensible legal reading exists / Existe una segunda lectura jurídica razonable
+        - Confirmed defect is actually a false positive / El defecto confirmado es un falso positivo
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What the repo says vs. what the official text says / Qué dice el repo vs. el texto oficial
+      description: Quote the relevant statutory text, transitory article, or SCJN thesis.
+      placeholder: "El repo afirma X, pero el artículo transitorio Y publicado el YYYY-MM-DD establece Z..."
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Official source URL and publication date / Fuente oficial y fecha
+      description: DOF, state Periódico Oficial, Congreso estatal, or SCJN Semanario Judicial registry number.
+      placeholder: "DOF YYYY-MM-DD: https://..."
+    validations:
+      required: true
+  - type: dropdown
+    id: review_origin
+    attributes:
+      label: Review origin / Origen de la revisión
+      description: We label human legal reviews and AI-assisted reviews separately.
+      options:
+        - Human review (read official text directly) / Revisión humana directa
+        - Human + AI-assisted review / Revisión humana asistida por IA
+        - Automated / AI agent review / Revisión automatizada o por agente de IA
+    validations:
+      required: true
