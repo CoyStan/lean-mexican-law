@@ -338,7 +338,9 @@ def isCompliantFinalTrace (tr : FinalEmergencyTrace) : Prop :=
       tr.postExpiryHoursFromNotify ≤ 4 ∧
       tr.determinationHoursFromStart = tr.condusefNotifyHour + tr.postExpiryHoursFromNotify
   | .condusefFromFirstContact =>
-      tr.initialMeasuresHours ≤ 4 ∧
+      tr.condusefNotifyHour ≤ tr.initialMeasuresHours ∧
+      tr.initialMeasuresHours ≤ tr.condusefNotifyHour + 4 ∧
+      tr.condusefNotifyHour ≤ tr.determinationHoursFromStart ∧
       tr.determinationHoursFromStart ≤ tr.condusefNotifyHour + 24
   | .exceptionalMissingElement =>
       tr.initialMeasuresHours ≤ 4 ∧
@@ -403,6 +405,12 @@ theorem emergency_protocol_diputados_bounded_vs_senado_unbounded :
     (∀ tr : FinalEmergencyTrace,
       tr.branch = .condusefAfter24hExpiry → isCompliantFinalTrace tr → tr.postExpiryHoursFromNotify ≤ 4) ∧
     (∀ tr : FinalEmergencyTrace,
+      tr.branch = .condusefFromFirstContact → isCompliantFinalTrace tr →
+      tr.condusefNotifyHour ≤ tr.initialMeasuresHours ∧
+      tr.initialMeasuresHours ≤ tr.condusefNotifyHour + 4 ∧
+      tr.condusefNotifyHour ≤ tr.determinationHoursFromStart ∧
+      tr.determinationHoursFromStart ≤ tr.condusefNotifyHour + 24) ∧
+    (∀ tr : FinalEmergencyTrace,
       tr.branch = .exceptionalMissingElement → tr.missingElementObjIndispensable = false →
       ¬ isCompliantFinalTrace tr) ∧
     (∀ H : Nat, ∃ tr : FinalEmergencyTrace,
@@ -417,10 +425,11 @@ theorem emergency_protocol_diputados_bounded_vs_senado_unbounded :
     finalDec10Institutional.emergencyCareWithoutNetworkRestrictions = false ∧
     finalDec10Institutional.art68Bis1Art25IIDictamenBusinessDays =
       2 * diputadosInstitutional.art68Bis1Art25IIDictamenBusinessDays := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
   · intro t; unfold diputadosTotalHours; have := t.hBase; have := t.hExt; omega
   · intro tr hb hc; unfold isCompliantFinalTrace at hc; rw [hb] at hc; exact hc.2
   · intro tr hb hc; unfold isCompliantFinalTrace at hc; rw [hb] at hc; exact hc.2.1
+  · intro tr hb hc; unfold isCompliantFinalTrace at hc; rw [hb] at hc; exact hc
   · intro tr hb hfalse hc; unfold isCompliantFinalTrace at hc; rw [hb] at hc; exact Bool.false_ne_true (hfalse ▸ hc.2.1)
   · intro H
     refine ⟨{ branch := .exceptionalMissingElement

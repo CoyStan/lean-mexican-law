@@ -488,13 +488,14 @@ def check_sgmm_reform_parity() -> None:
     assert meta["uma_2026_daily_centavos"] == 11731
     assert len(meta["legislative_chronology"]) == 4
 
-    # Verify individual per-statute article counts directly against MxLaw/Gen modules and Lean Theorem 1
+    # Verify individual per-statute article counts directly against MxLaw/Gen `articles` (excluding transitorios)
     gen_counts: dict[str, int] = {}
     for p in (ROOT / "MxLaw/Gen").glob("L_*.lean"):
         txt_p = p.read_text("utf8")
         m_id = re.search(r'id := "([^"]+)"', txt_p)
         if m_id:
-            gen_counts[m_id.group(1)] = len(re.findall(r'\{ key := "', txt_p))
+            art_section = txt_p.split("def transitorios")[0]
+            gen_counts[m_id.group(1)] = len(re.findall(r'\{ key := "', art_section))
 
     statutes = audit["affected_statutes"]
     expected_counts = {
@@ -508,7 +509,9 @@ def check_sgmm_reform_parity() -> None:
     for st in statutes:
         lid = st["law_id"]
         assert lid in gen_counts, f"Affected law {lid} not in MxLaw/Gen"
-        assert st["article_count"] == expected_counts[lid], (lid, st["article_count"])
+        assert gen_counts[lid] == st["article_count"] == expected_counts[lid], (
+            lid, gen_counts[lid], st["article_count"], expected_counts[lid]
+        )
     assert sum(st["article_count"] for st in statutes) == 1772
 
     quotes = audit["corpus_quotes"]
