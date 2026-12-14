@@ -642,10 +642,10 @@ def check_calendario_2027_parity() -> None:
     assert cal["cutoff_date"] == "2026-12-14"
     assert cal["base_commit"] == "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8"
     assert cal["laws_scanned"] == 824
-    assert isinstance(cal.get("limitations_es"), list) and len(cal["limitations_es"]) >= 4
+    assert isinstance(cal.get("limitations_es"), list) and len(cal["limitations_es"]) >= 5
 
     entries = cal["entries"]
-    assert len(entries) == cal["totals"]["total_entries"] == 61, len(entries)
+    assert len(entries) == cal["totals"]["total_entries"] == 59, len(entries)
     ids = [e["id"] for e in entries]
     titles = [e["title_es"] for e in entries]
     assert len(ids) == len(set(ids)), "Duplicate entry IDs in calendario_reformas_2027.json"
@@ -656,10 +656,9 @@ def check_calendario_2027_parity() -> None:
         for p in (ROOT / "MxLaw/Gen").glob("L_*.lean")
     }
 
-    # Optional local verification against compiler parquet + pinned LFT DOF HTML
+    # Optional local verification against compiler parquet + pinned DOF HTML/PNG sources
     parquet_path = ROOT.parent / "mx-law-compiler" / "build" / "tables" / "unit_texts.parquet"
     blocks_path = ROOT.parent / "mx-law-compiler" / "build" / "tables" / "unit_blocks.parquet"
-    lft_html_path = ROOT.parent / "mx-law-compiler" / "sources" / "labor_jornada_2027" / "raw" / "dof_20260501_lft_jornada.html"
     unit_lookup: dict[tuple[str, str], str] | None = None
     if parquet_path.exists() and blocks_path.exists():
         try:
@@ -681,11 +680,24 @@ def check_calendario_2027_parity() -> None:
         except ImportError:
             unit_lookup = None
 
-    lft_norm_text: str | None = None
-    if lft_html_path.exists():
+    dof_files = {
+        "dof_20260501_lft_jornada_sha256": ROOT.parent / "mx-law-compiler" / "sources" / "labor_jornada_2027" / "raw" / "dof_20260501_lft_jornada.html",
+        "dof_20261113_lisr_2027_sha256": ROOT.parent / "mx-law-compiler" / "sources" / "calendario_2027" / "raw" / "dof_20261113_lisr_2027.html",
+        "dof_20261113_lfd_2027_sha256": ROOT.parent / "mx-law-compiler" / "sources" / "calendario_2027" / "raw" / "dof_20261113_lfd_2027.html",
+        "dof_20201216_lss_pensiones_sha256": ROOT.parent / "mx-law-compiler" / "sources" / "calendario_2027" / "raw" / "dof_20201216_lss_pensiones.html",
+    }
+    lss_png = ROOT.parent / "mx-law-compiler" / "sources" / "calendario_2027" / "raw" / "dof_20201216_lss_transitorio_segundo_tabla.png"
+    dof_norm_texts: list[str] | None = None
+    if all(p.exists() for p in dof_files.values()) and lss_png.exists():
         import html as html_lib
-        assert hashlib.sha256(lft_html_path.read_bytes()).hexdigest() == cal["pinned_sources"]["lft_jornada_dof_2026_05_01_sha256"]
-        lft_norm_text = re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", " ", lft_html_path.read_text("utf8")))).strip()
+        dof_norm_texts = []
+        for k, p in dof_files.items():
+            raw = p.read_bytes()
+            assert hashlib.sha256(raw).hexdigest() == cal["pinned_sources"][k], f"DOF SHA mismatch on {k}"
+            dof_norm_texts.append(
+                re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", " ", raw.decode("utf8", errors="replace")))).strip()
+            )
+        assert hashlib.sha256(lss_png.read_bytes()).hexdigest() == cal["pinned_sources"]["dof_20201216_lss_transitorio_segundo_tabla_png_sha256"]
 
     sgmm = json.loads((ROOT / "reviews" / "iniciativas" / "reforma_sgmm_2026_12_10.json").read_text("utf8"))
     sgmm_quotes = {q["quote"] for q in sgmm["decree_quotes"]}
@@ -695,6 +707,7 @@ def check_calendario_2027_parity() -> None:
 
     for e in entries:
         assert e["law_id"] in gen_law_ids, f"Unknown law_id {e['law_id']} on {e['id']}"
+        assert " / " not in e["law_title"], f"Editorial subtitle in law_title on {e['id']}: {e['law_title']}"
         for aid in e.get("affected_law_ids", []):
             assert aid in gen_law_ids, f"Unknown affected_law_id {aid} on {e['id']}"
         assert 0 < len(e["title_es"]) <= 78 and "..." not in e["title_es"], e["title_es"]
@@ -713,15 +726,16 @@ def check_calendario_2027_parity() -> None:
             combined = unit_lookup.get((e["law_id"], e["unit_id"]))
             assert combined is not None, f"Missing corpus unit {(e['law_id'], e['unit_id'])} for {e['id']}"
             assert (e["quote"] in combined) or (re.sub(r"\s+", " ", e["quote"]) in re.sub(r"\s+", " ", combined)), f"Quote mismatch on {e['id']}"
-        elif e["source_kind"] == "dof_pinned_decree" and lft_norm_text is not None:
-            assert re.sub(r"\s+", " ", e["quote"]) in lft_norm_text, f"LFT DOF quote mismatch on {e['id']}"
+        elif e["source_kind"] == "dof_pinned_decree" and dof_norm_texts is not None:
+            norm_q = re.sub(r"\s+", " ", e["quote"])
+            assert any(norm_q in t for t in dof_norm_texts), f"Pinned DOF quote mismatch on {e['id']}"
         elif e["source_kind"] == "pre_dof_ratified":
             assert e["quote"] in sgmm_quotes, f"Pre-DOF quote mismatch on {e['id']}"
 
     t = cal["totals"]
     assert t["distinct_laws"] == len({e["law_id"] for e in entries}) == 40
     assert t["distinct_jurisdictions"] == len({e["jurisdiction"] for e in entries}) == 15
-    assert t["ics_eligible_entries"] == sum(1 for e in entries if e["ics_eligible"]) == 34
+    assert t["ics_eligible_entries"] == sum(1 for e in entries if e["ics_eligible"]) == 35
     assert t["by_status"] == dict(sorted(Counter(e["status"] for e in entries).items()))
     assert t["by_level"] == dict(sorted(Counter(e["level"] for e in entries).items()))
     assert t["by_materia"] == dict(sorted(Counter(e["materia"] for e in entries).items()))
@@ -729,8 +743,8 @@ def check_calendario_2027_parity() -> None:
     modes = []
     if unit_lookup is not None:
         modes.append("verbatim parquet")
-    if lft_norm_text is not None:
-        modes.append("LFT DOF HTML")
+    if dof_norm_texts is not None:
+        modes.append("4 DOF HTML + LSS PNG")
     mode_note = f" + {' + '.join(modes)}" if modes else " (CI stdlib-only mode)"
     print(f"[evidence parity] Calendario reformas 2027 v1: {len(entries)} entries / {t['distinct_laws']} laws / {t['distinct_jurisdictions']} jurisdictions / {t['ics_eligible_entries']} .ics dates{mode_note} verified.")
 
