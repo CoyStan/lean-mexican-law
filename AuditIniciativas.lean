@@ -1,11 +1,13 @@
 import Iniciativas.LeyGeneralIA_2026_12_10
 import Iniciativas.LeyGeneralIA_2026_12_10_StressTest
+import Iniciativas.ReformaSGMM_2026_12_10
 
 /-!
 # AuditIniciativas.lean
 
 Trust-minimization axiom audit for quarantined proposed legislative initiatives
-under `Iniciativas/`. Kept strictly separate from `Audit.lean` (enacted law).
+and ratified pre-DOF decrees under `Iniciativas/`. Kept strictly separate from
+`Audit.lean` (enacted law).
 -/
 
 #print axioms Iniciativas.LeyGeneralIA_2026_12_10.bill_quarantine_and_coverage
@@ -17,3 +19,11 @@ under `Iniciativas/`. Kept strictly separate from `Audit.lean` (enacted law).
 
 #print axioms Iniciativas.LeyGeneralIA_2026_12_10_StressTest.constitutional_enablement_gap_at_day_one
 #print axioms Iniciativas.LeyGeneralIA_2026_12_10_StressTest.art161_carveout_non_contradiction
+
+#print axioms Iniciativas.ReformaSGMM_2026_12_10.decree_five_statutes_anchored_in_corpus
+#print axioms Iniciativas.ReformaSGMM_2026_12_10.lisf_art201_frII_dictamen_juridico_deletion_breaks_frIII
+#print axioms Iniciativas.ReformaSGMM_2026_12_10.cross_law_sanction_mismatch_and_lfpc96_shift
+#print axioms Iniciativas.ReformaSGMM_2026_12_10.emergency_protocol_diputados_bounded_vs_senado_unbounded
+#print axioms Iniciativas.ReformaSGMM_2026_12_10.senior_age_floors_60_70_80_scope_and_boundaries
+#print axioms Iniciativas.ReformaSGMM_2026_12_10.lisf_art485_and_lpdusf_art94_fine_surge_2026
+#print axioms Iniciativas.ReformaSGMM_2026_12_10.transitorios_chained_clock_and_split_enforcement

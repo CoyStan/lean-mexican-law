@@ -473,9 +473,71 @@ def check_carbon_optimization_parity() -> None:
     print(f"[evidence parity] Multi-law carbon optimization v2: {len(anc_laws)} laws / {anc_art_count} articles + {len(quotes)} SHA-256 quotes{source_note} + 5 Spanish findings with figure data + 6 Lean theorems verified.")
 
 
+def check_sgmm_reform_parity() -> None:
+    import hashlib
+    audit = json.loads((ROOT / "reviews" / "iniciativas" / "reforma_sgmm_2026_12_10.json").read_text(encoding="utf8"))
+    src = (ROOT / "Iniciativas" / "ReformaSGMM_2026_12_10.lean").read_text(encoding="utf8")
+    assert audit["schema_version"] == 1
+    meta = audit["iniciativa"]
+    assert meta["id"] == "reforma_sgmm_2026_12_10"
+    assert meta["sil_asunto_final"] == 5233261
+    assert meta["cross_initiative_verified"] is False
+    assert meta["uma_2026_daily_centavos"] == 11731
+
+    gen_law_ids = {
+        re.search(r'id := "([^"]+)"', p.read_text("utf8")).group(1)
+        for p in (ROOT / "MxLaw/Gen").glob("L_*.lean")
+    }
+    statutes = audit["affected_statutes"]
+    assert len(statutes) == 5, len(statutes)
+    for st in statutes:
+        assert st["law_id"] in gen_law_ids, f"Affected law {st['law_id']} not in MxLaw/Gen"
+    assert sum(st["article_count"] for st in statutes) == 1772
+
+    quotes = audit["corpus_quotes"]
+    assert len(quotes) == 8, len(quotes)
+    parquet_path = ROOT.parent / "mx-law-compiler" / "build" / "tables" / "unit_texts.parquet"
+    unit_lookup: dict[tuple[str, str], str] | None = None
+    if parquet_path.exists():
+        try:
+            import polars as pl
+            df = pl.read_parquet(parquet_path)
+            need_laws = list({q["law_id"] for q in quotes})
+            sub = df.filter(pl.col("law_id").is_in(need_laws))
+            unit_lookup = {(r["law_id"], r["unit_id"]): r["body_text"] for r in sub.to_dicts()}
+        except ImportError:
+            unit_lookup = None
+    for q in quotes:
+        lid, uid, txt = q["law_id"], q["unit_id"], q["quote"]
+        assert lid in gen_law_ids, f"Quote {q['id']} law_id {lid!r} not in MxLaw/Gen"
+        digest = hashlib.sha256(txt.encode("utf8")).hexdigest()
+        assert q["sha256"] == digest, f"SHA-256 mismatch on {q['id']}"
+        if unit_lookup is not None:
+            body = unit_lookup.get((lid, uid))
+            assert body is not None and txt in body, f"Quote {q['id']} not verbatim in unit_texts.parquet ({lid} {uid})"
+
+    findings = audit["findings"]
+    assert len(findings) == 7, len(findings)
+    assert [f["order"] for f in findings] == [1, 2, 3, 4, 5, 6, 7]
+    declared_theorems = set(re.findall(r"^theorem ([A-Za-z0-9_]+)", src, re.M))
+    seen_theorems: set[str] = set()
+    for f in findings:
+        for text_field in (f["short_title_es"], f["headline_es"]):
+            assert "Lean 4" not in text_field, f"Disallowed 'Lean 4' in {f['id']}"
+        for full_thm in f["lean_theorems"]:
+            assert full_thm.startswith("Iniciativas.ReformaSGMM_2026_12_10."), full_thm
+            short_thm = full_thm.split(".")[-1]
+            assert short_thm in declared_theorems, f"Missing theorem {full_thm}"
+            seen_theorems.add(short_thm)
+    assert seen_theorems == declared_theorems and len(seen_theorems) == 7, (seen_theorems, declared_theorems)
+    source_note = " + verbatim parquet check" if unit_lookup is not None else ""
+    print(f"[evidence parity] Reforma SGMM 2026-12-10: 5 laws / 1,772 articles + {len(quotes)} SHA-256 quotes{source_note} + 7 findings + 7 Lean theorems verified.")
+
+
 check_scjn_parity()
 check_reglamentos_parity()
 check_scorecard_invariants()
 check_carbon_tax_parity()
 check_carbon_optimization_parity()
+check_sgmm_reform_parity()
 print("Evidence-to-Lean parity passed cleanly.")
