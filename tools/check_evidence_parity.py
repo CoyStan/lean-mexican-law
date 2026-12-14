@@ -392,19 +392,52 @@ def check_carbon_optimization_parity() -> None:
     audit = json.loads((ROOT / "reviews/optimizacion_carbono_multiley.json").read_text("utf8"))
     src = (ROOT / "MxLaw/OptimizacionCarbono.lean").read_text("utf8")
     assert audit["schema_version"] == 1
-    assert audit["coupled_laws_count"] == 8 and audit["anchored_articles_count"] == 24
-    assert audit.get("epistemic_note_es")
+    assert audit["base_commit"] == "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8"
+    assert audit["uma_2026_daily_centavos"] == 11731
+    assert audit.get("epistemic_note_es") and audit.get("normalization_note_es")
     assert isinstance(audit.get("limitations_es"), list) and len(audit["limitations_es"]) >= 5
 
+    # Parse actual anchored statutes and article lists directly from Lean Theorem 6
+    m_anc = re.search(r"theorem normas_multiley_ancladas_en_corpus :(.*?)by\n  decide \+kernel", src, re.S)
+    assert m_anc, "Missing normas_multiley_ancladas_en_corpus"
+    anc_laws = re.findall(r'MxLaw\.Gen\.L_\w+\.law\.id = "([^"]+)"', m_anc.group(1))
+    anc_lists = re.findall(r'\(\[([^\]]+)\] : List String\)\.all', m_anc.group(1))
+    anc_art_count = sum(len(re.findall(r'"([^"]+)"', lst)) for lst in anc_lists)
+    assert len(anc_laws) == len(set(anc_laws)) == audit["coupled_laws_count"] == 10, (len(anc_laws), audit["coupled_laws_count"])
+    assert anc_art_count == audit["anchored_articles_count"] == 29, (anc_art_count, audit["anchored_articles_count"])
+
     quotes = audit["quotes"]
-    assert len(quotes) == 14
+    assert len(quotes) == 17
+    gen_law_ids = {
+        re.search(r'id := "([^"]+)"', p.read_text("utf8")).group(1)
+        for p in (ROOT / "MxLaw/Gen").glob("L_*.lean")
+    }
+    # Optional local verification against compiler unit_texts.parquet when sibling repo exists
+    parquet_path = ROOT.parent / "mx-law-compiler" / "build" / "tables" / "unit_texts.parquet"
+    unit_lookup: dict[tuple[str, str], str] | None = None
+    if parquet_path.exists():
+        try:
+            import polars as pl
+            df = pl.read_parquet(parquet_path)
+            need_laws = list({q["law_id"] for q in quotes.values()})
+            sub = df.filter(pl.col("law_id").is_in(need_laws))
+            unit_lookup = {(r["law_id"], r["unit_id"]): r["body_text"] for r in sub.to_dicts()}
+        except ImportError:
+            unit_lookup = None
+
     for qk, qv in quotes.items():
-        assert qv.get("law_id") and qv.get("unit_id") and qv.get("quote"), f"Incomplete quote {qk}"
-        digest = hashlib.sha256(qv["quote"].encode("utf8")).hexdigest()
+        lid, uid, txt = qv.get("law_id"), qv.get("unit_id"), qv.get("quote")
+        assert lid and uid and txt, f"Incomplete quote {qk}"
+        assert lid in gen_law_ids, f"Quote {qk} law_id {lid!r} not in MxLaw/Gen"
+        digest = hashlib.sha256(txt.encode("utf8")).hexdigest()
         assert qv["sha256"] == digest, f"SHA-256 mismatch on {qk}"
+        if unit_lookup is not None:
+            body = unit_lookup.get((lid, uid))
+            assert body is not None and txt in body, f"Quote {qk} not verbatim in unit_texts.parquet ({lid} {uid})"
 
     findings = audit["findings"]
     assert len(findings) == 4 and [f["order"] for f in findings] == [1, 2, 3, 4]
+    declared_theorems = set(re.findall(r"^theorem ([A-Za-z0-9_]+)", src, re.M))
     seen_theorems: set[str] = set()
     for f in findings:
         st = f["short_title_es"]
@@ -412,13 +445,15 @@ def check_carbon_optimization_parity() -> None:
         for text_field in (st, f["headline_es"], f["summary_es"]):
             assert "Lean 4" not in text_field, f"Disallowed 'Lean 4' in {f['id']}"
         for full_thm in f["lean_theorems"]:
+            assert full_thm.startswith("MxLaw.OptimizacionCarbono."), full_thm
             short_thm = full_thm.split(".")[-1]
-            assert f"theorem {short_thm}" in src, f"Missing theorem {full_thm} in OptimizacionCarbono.lean"
+            assert short_thm in declared_theorems, f"Missing theorem {full_thm} in OptimizacionCarbono.lean"
             seen_theorems.add(short_thm)
         for ev in f["evidence"]:
             assert ev in quotes, f"Unknown quote key {ev} in {f['id']}"
-    assert len(seen_theorems) == 6, f"Expected all 6 OptimizacionCarbono theorems covered, got {seen_theorems}"
-    print("[evidence parity] Multi-law carbon optimization: 14 SHA-256 quotes + 4 Spanish findings + 6 Lean theorems verified.")
+    assert seen_theorems == declared_theorems and len(seen_theorems) == 6, (seen_theorems, declared_theorems)
+    source_note = " + verbatim parquet check" if unit_lookup is not None else ""
+    print(f"[evidence parity] Multi-law carbon optimization: {len(anc_laws)} laws / {anc_art_count} articles + {len(quotes)} SHA-256 quotes{source_note} + 4 Spanish findings + 6 Lean theorems verified.")
 
 
 check_scjn_parity()

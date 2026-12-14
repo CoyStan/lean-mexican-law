@@ -185,11 +185,11 @@ Generated deterministically from [site/site-data.json](site/site-data.json) by `
 | 146 | `MxLaw.ImpuestosCarbono` | `gwp_cross_state_inversion_ch4_vs_n2o` | [MxLaw/ImpuestosCarbono.lean#L326](MxLaw/ImpuestosCarbono.lean#L326) |
 | 147 | `MxLaw.ImpuestosCarbono` | `carbon_tax_atlas_partition_and_spread_2026` | [MxLaw/ImpuestosCarbono.lean#L341](MxLaw/ImpuestosCarbono.lean#L341) |
 | 148 | `MxLaw.ImpuestosCarbono` | `carbon_tax_statutes_anchored_in_generated_corpus` | [MxLaw/ImpuestosCarbono.lean#L366](MxLaw/ImpuestosCarbono.lean#L366) |
-| 149 | `MxLaw.OptimizacionCarbono` | `yucatan_exclusividad_desplaza_energia_limpia` | [MxLaw/OptimizacionCarbono.lean#L190](MxLaw/OptimizacionCarbono.lean#L190) |
-| 150 | `MxLaw.OptimizacionCarbono` | `estimulo_interanual_premia_contaminar_mas` | [MxLaw/OptimizacionCarbono.lean#L230](MxLaw/OptimizacionCarbono.lean#L230) |
-| 151 | `MxLaw.OptimizacionCarbono` | `subsidio_cruzado_lisr_y_dispersion_efectiva_46x` | [MxLaw/OptimizacionCarbono.lean#L370](MxLaw/OptimizacionCarbono.lean#L370) |
-| 152 | `MxLaw.OptimizacionCarbono` | `tamaulipas_acantilado_2041_y_fraccionamiento` | [MxLaw/OptimizacionCarbono.lean#L393](MxLaw/OptimizacionCarbono.lean#L393) |
-| 153 | `MxLaw.OptimizacionCarbono` | `trilema_diseno_impuesto_carbono` | [MxLaw/OptimizacionCarbono.lean#L455](MxLaw/OptimizacionCarbono.lean#L455) |
-| 154 | `MxLaw.OptimizacionCarbono` | `normas_multiley_ancladas_en_corpus` | [MxLaw/OptimizacionCarbono.lean#L495](MxLaw/OptimizacionCarbono.lean#L495) |
+| 149 | `MxLaw.OptimizacionCarbono` | `yucatan_exclusividad_desplaza_energia_limpia` | [MxLaw/OptimizacionCarbono.lean#L233](MxLaw/OptimizacionCarbono.lean#L233) |
+| 150 | `MxLaw.OptimizacionCarbono` | `estimulo_interanual_premia_contaminar_mas` | [MxLaw/OptimizacionCarbono.lean#L289](MxLaw/OptimizacionCarbono.lean#L289) |
+| 151 | `MxLaw.OptimizacionCarbono` | `subsidio_cruzado_lisr_y_dispersion_efectiva_46x` | [MxLaw/OptimizacionCarbono.lean#L460](MxLaw/OptimizacionCarbono.lean#L460) |
+| 152 | `MxLaw.OptimizacionCarbono` | `tamaulipas_acantilado_2041_y_fraccionamiento` | [MxLaw/OptimizacionCarbono.lean#L490](MxLaw/OptimizacionCarbono.lean#L490) |
+| 153 | `MxLaw.OptimizacionCarbono` | `frontera_pareto_diseno_impuesto_carbono` | [MxLaw/OptimizacionCarbono.lean#L569](MxLaw/OptimizacionCarbono.lean#L569) |
+| 154 | `MxLaw.OptimizacionCarbono` | `normas_multiley_ancladas_en_corpus` | [MxLaw/OptimizacionCarbono.lean#L616](MxLaw/OptimizacionCarbono.lean#L616) |
 
 > **Not legal advice:** Nothing in this repository constitutes legal, tax, labor, or compliance advice, nor an official determination of *vigencia*.

@@ -218,10 +218,10 @@ three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) appears.
 #print axioms MxLaw.ImpuestosCarbono.carbon_tax_atlas_partition_and_spread_2026
 #print axioms MxLaw.ImpuestosCarbono.carbon_tax_statutes_anchored_in_generated_corpus
 
--- 12. Multi-law carbon-tax optimization, dynamic non-monotonicity & mechanism-design frontier (8 coupled laws)
+-- 12. Multi-law carbon-tax optimization, dynamic non-monotonicity & Pareto frontier (10 coupled laws, 29 articles)
 #print axioms MxLaw.OptimizacionCarbono.yucatan_exclusividad_desplaza_energia_limpia
 #print axioms MxLaw.OptimizacionCarbono.estimulo_interanual_premia_contaminar_mas
 #print axioms MxLaw.OptimizacionCarbono.subsidio_cruzado_lisr_y_dispersion_efectiva_46x
 #print axioms MxLaw.OptimizacionCarbono.tamaulipas_acantilado_2041_y_fraccionamiento
-#print axioms MxLaw.OptimizacionCarbono.trilema_diseno_impuesto_carbono
+#print axioms MxLaw.OptimizacionCarbono.frontera_pareto_diseno_impuesto_carbono
 #print axioms MxLaw.OptimizacionCarbono.normas_multiley_ancladas_en_corpus

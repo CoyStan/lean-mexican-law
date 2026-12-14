@@ -4,23 +4,24 @@
   "base_commit": "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8",
   "uma_2026_daily_centavos": 11731,
   "uma_2026_effective_from": "2026-02-01",
-  "coupled_laws_count": 8,
-  "anchored_articles_count": 24,
-  "epistemic_note_es": "Estudio multiley sobre la interacción simultánea de la LISR federal, la LIEPS federal, la LGCC federal y las leyes de hacienda de Yucatán, Tamaulipas, Guanajuato, Colima y Zacatecas en la captura fija de 824 textos de la SCJN. Los teoremas en Lean certifican propiedades matemáticas exactas de los modelos explícitos (incluyendo empresa con utilidad fiscal suficiente y cumplimiento de requisitos de deducción del art. 27 LISR para el efecto cruzado de 30%). No constituye asesoría fiscal ni legal.",
+  "coupled_laws_count": 10,
+  "anchored_articles_count": 29,
+  "normalization_note_es": "Las 17 citas coinciden textualmente con los cuerpos canónicos del corpus capturado de Radar Normativo (unit_texts.parquet). En los artículos 25 y 28 de la LISR el cuerpo canónico omite los numerales romanos de fracción conservados en la presentación original de la SCJN.",
+  "epistemic_note_es": "Estudio multiley sobre 10 ordenamientos federales y estatales (LISR, CFF, LGCC, LIEPS, Querétaro, Yucatán, Tamaulipas, Guanajuato, Colima y Zacatecas) en la captura fija de 824 textos de la SCJN. Los 6 teoremas en Lean certifican consecuencias matemáticas exactas bajo hipótesis explícitas; no es asesoría fiscal ni legal ni certifica vigencia.",
   "limitations_es": [
-    "El cruce de 30% con el ISR federal supone una persona moral con utilidad fiscal suficiente para absorber la deducción y cumplimiento de los requisitos del artículo 27 de la LISR (estricta indispensabilidad y comprobación fiscal).",
-    "Los modelos dinámicos de Colima, Zacatecas, Yucatán y Tamaulipas representan la redacción literal del estímulo de 20% interanual con tasa constante; reglas administrativas locales pueden exigir acreditación adicional de reducciones efectivas.",
-    "El cálculo de Yucatán compara los artículos 47-AQ-Bis y 47-AQ-Ter bajo su cláusula literal de exclusividad anual; no incluye el costo privado de inversión en energía renovable o captura forestal.",
-    "El modelo de fraccionamiento mide el incentivo aritmético puro de los umbrales por persona moral sin modelar costos societarios ni facultades de recaracterización fiscal (artículo 5o.-A del CFF).",
-    "Todos los textos provienen de la captura fija de 824 leyes de la SCJN (base_commit 46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8); no certifica vigencia ni sustituye asesoría profesional."
+    "El efecto de primer orden de 30% en el ISR federal es condicional: exige utilidad fiscal suficiente, cumplimiento del artículo 27 de la LISR y que no operen restricciones de los artículos 16, 28 fracciones I, II o XXXII (la reforma del 13 de noviembre de 2026 fija 20% en art. 28 fr. XXXII con entrada en vigor el 1 de enero de 2027) ni pérdidas fiscales; el gasto deducible también puede incidir en la base de PTU (art. 9), sin implicar un ahorro automático adicional de 10% por los topes individuales de PTU.",
+    "Tanto el artículo 35 de Zacatecas como el artículo 47-AQ de Yucatán exigen expresamente acreditar reducciones efectivas con documentación contable y jurídicamente procedente; además Yucatán excluye los estímulos del artículo 47-AQ-Bis del cálculo de disminución y prohíbe generar saldos a favor. Los contraejemplos modelan reducciones documentadas seguidas de repunte bajo tasa constante y emisiones arriba de exenciones en cada periodo.",
+    "El teorema de Yucatán mantiene fijas las emisiones reales de gas natural (eNg) al variar deducciones admisibles bajo el artículo 47-AQ-Bis; una inversión que reduzca físicamente el consumo de gas sí reduce eNg directamente. Con la UMA de 2026 ($117.31), multiplicar 700 t × 2.70 UMA da $221,715.90 exactos ($221,718.00 si la cuota unitaria se redondea primero a $316.74).",
+    "En Guanajuato, la cuota neta modelada de $10.50/t aplica a toneladas gravables de gas natural bajo la combinación expresa del transitorio cuarto y el artículo 78-Y fracción III; la exención de las primeras 35 t (fracción I) se mantiene separada porque el artículo 78-Y indica «alguno de los estímulos siguientes, según corresponda». En Querétaro, el transitorio quinto para 2026 permite además reducir la base con sellos estatales de SEDESU.",
+    "El ejemplo de $17,596,500 en Tamaulipas corresponde a 50,000 t que no son de gas natural y sin otros estímulos (con gas natural elegible en 2026 el pago con 85% de reducción es $2,639,475). El análisis de fraccionamiento supone contribuyentes legalmente distintos y no modela costos societarios ni normas antiabuso; el artículo 5o.-A del CFF es federal y su mención es únicamente de cautela general."
   ],
   "findings": [
     {
       "id": "yucatan_desplazamiento_limpias",
       "order": 1,
-      "short_title_es": "En Yucatán, el estímulo al gas anula incentivos solares",
-      "headline_es": "Al prohibir combinar la reducción de 93% al gas natural (art. 47-AQ-Ter) con renovables o captura forestal (art. 47-AQ-Bis), una planta de gas obtiene $0 de ahorro fiscal por invertir en energía limpia hasta el 93% de sus emisiones.",
-      "summary_es": "El artículo 47-AQ-Ter de la Ley de Hacienda de Yucatán otorga hasta 93% de reducción de base al gas natural, pero prohíbe expresamente acumularlo con el artículo 47-AQ-Bis (renovables, biogás, eficiencia energética, captura forestal hasta 20%, calcinación y 500 t) durante todo el ejercicio fiscal. Lean demuestra de forma universal que conviene quedarse en 47-AQ-Ter siempre que 100 veces la deducción limpia sea menor o igual a 93 veces las emisiones de gas natural: en todo ese rango el incentivo fiscal marginal por invertir en solar o reforestación es exactamente $0. Por ejemplo, una planta de 10,000 t de gas natural sigue pagando $221,715.90 invierta 0 t o 5,000 t en proyectos limpios, mientras un diseño aditivo llevaría su base a cero.",
+      "short_title_es": "Yucatán limita el ahorro adicional por energía limpia",
+      "headline_es": "Al prohibir acumular la reducción de 93% al gas natural (art. 47-AQ-Ter) con el artículo 47-AQ-Bis durante todo el ejercicio, las deducciones limpias adicionales generan $0 de ahorro fiscal hasta el 93% de las emisiones de gas.",
+      "summary_es": "El artículo 47-AQ-Ter de la Ley de Hacienda de Yucatán otorga hasta 93% de reducción de base por uso de gas natural, pero impide aplicar simultáneamente los estímulos del artículo 47-AQ-Bis (renovables, biogás, eficiencia energética, captura forestal hasta 20%, calcinación y una deducción separada de hasta 500 t) en el mismo año. Manteniendo fijas las emisiones reales de gas natural, Lean demuestra que elegir 47-AQ-Ter minimiza la base gravable siempre que 100 veces el total de deducciones admisibles bajo 47-AQ-Bis sea menor o igual a 93 veces las emisiones de gas natural: en todo ese tramo el beneficio marginal de sumar deducciones limpias es $0. Con 10,000 t de gas natural, pasar de la deducción base de 500 t a 5,500 t mediante electricidad solar elegible deja la base óptima fija en 700 t ($221,715.90 exactos con UMA de $117.31; $221,718.00 con cuota unitaria redondeada a $316.74), mientras un esquema aditivo la llevaría a cero.",
       "lean_theorems": [
         "MxLaw.OptimizacionCarbono.yucatan_exclusividad_desplaza_energia_limpia"
       ],
@@ -32,9 +33,9 @@
     {
       "id": "premio_interanual_contamina_mas",
       "order": 2,
-      "short_title_es": "En cuatro estados, contaminar más puede bajar el impuesto",
-      "headline_es": "Los descuentos por bajar emisiones 20% de un año a otro en Colima, Zacatecas, Yucatán y Tamaulipas permiten pagar menos impuesto total en dos o tres años emitiendo exactamente lo mismo o incluso más CO₂.",
-      "summary_es": "Cuatro leyes estatales otorgan una rebaja porcentual sin tope cuando las emisiones caen 20% o más respecto al año previo: 15% sobre el mismo ejercicio en Colima (art. 41-z-bis-28) y 20% (Zacatecas, art. 35) o 15% (Yucatán, art. 47-AQ; Tamaulipas, art. 52-duotricies) sobre el ejercicio inmediato siguiente. Lean demuestra para cualquier tasa positiva r > 0 que en Colima subir el año 1 de 95 a 100 toneladas (+5 t más de contaminación) reduce el impuesto de dos años de 175r a 168r; y en Zacatecas, Yucatán y Tamaulipas desplazar emisiones al año 3 en diente de sierra ((5,4,6) frente a (5,5,5)) o incluso contaminar 6.7% más en total ((5,4,7) = 16 frente a 15) produce un impuesto acumulado estrictamente menor. También se demuestra que una regla basada en emisiones acumuladas cierra ambas brechas para toda trayectoria posible.",
+      "short_title_es": "Una rebaja puede favorecer mayores emisiones acumuladas",
+      "headline_es": "Bajo tasa constante y emisiones arriba de exenciones en cada año, los descuentos por caer 20% interanual en Colima, Zacatecas, Yucatán y Tamaulipas permiten pagar menos impuesto acumulado emitiendo más CO₂.",
+      "summary_es": "Cuatro leyes estatales otorgan una rebaja porcentual sin tope cuando las emisiones bajan 20% o más respecto al ejercicio previo: 15% sobre el mismo año en Colima (art. 41-z-bis-28, fuera de exenciones del art. 41-z-bis-27) y 20% (Zacatecas, art. 35) o 15% (Yucatán, art. 47-AQ; Tamaulipas, art. 52-duotricies) sobre el ejercicio inmediato siguiente. Con emisiones gravadas en cada año, Lean demuestra contraejemplos condicionales sobre reducciones documentadas seguidas de repunte: en Colima, subir el año 1 de 95 a 100 unidades (+5 más) reduce el impuesto de dos años de 175r a 168r; y en los otros tres estados, con 50,000, 40,000 y 70,000 t (160,000 t totales, todas por encima del umbral de 25,000 t de Tamaulipas), el impuesto acumulado es estrictamente menor que con 50,000 t constantes (150,000 t). Una regla basada en emisiones acumuladas elimina ambos efectos.",
       "lean_theorems": [
         "MxLaw.OptimizacionCarbono.estimulo_interanual_premia_contaminar_mas"
       ],
@@ -48,34 +49,37 @@
     {
       "id": "subsidio_lisr_y_dispersion_46x",
       "order": 3,
-      "short_title_es": "Al cruzar ISR federal y estados, la tasa neta varía 46 veces",
-      "headline_es": "Con el ISR corporativo de 30% (LISR art. 9 y deducciones del art. 25), la Federación absorbe 30% de cada peso cobrado por un estado y el costo neto por tonelada va de $10.50 a $484.49.",
-      "summary_es": "Cuando se apilan sobre una misma empresa rentable la Ley del ISR federal (tasa de 30%, gastos estrictamente indispensables deducibles en el art. 25 sin exclusión de impuestos estatales propios en el art. 28 fr. I), la exención federal del IEPS al gas natural (art. 8o.) y los estímulos estatales acumulados en Guanajuato (80% de reducción al gas natural en el transitorio cuarto más 25% por participar en el mercado federal de emisiones en el art. 78-Y fr. III), el costo neto después de ISR cae a $10.50 por tonelada en Guanajuato frente a $484.49 en Querétaro (más de 46 veces de diferencia sobre la misma tonelada de CO₂), mientras 30% de cada peso estatal reduce la recaudación federal de ISR.",
+      "short_title_es": "El costo por tonelada puede variar más de 46 veces",
+      "headline_es": "Bajo deducibilidad plena en el ISR federal de 30% (LISR arts. 9, 25, 27 y 28), el costo marginal neto por tonelada va de $10.50 en gas natural con descuento en Guanajuato a $484.49 en Querétaro.",
+      "summary_es": "Con un modelo explícito de ISR corporativo de 30% (LISR art. 9), si una empresa rentable deduce plenamente su impuesto estatal al carbono (arts. 25 fr. III, 27 y 28) sin tope activo de pérdidas ni restricciones del art. 16 o art. 28 frs. I, II y XXXII, cada peso estatal reduce el ISR federal en 30 centavos y deja un efecto neto de primer orden de 70 centavos. Al combinar la exención federal del IEPS al gas natural (art. 8o.), la reducción de 80% de base al gas natural en Guanajuato (transitorio cuarto) y la reducción de 25% de cuota para participantes del mercado federal de emisiones (art. 78-Y fr. III, separada de la exención de 35 t de la fr. I), la tasa marginal neta baja a $10.50 por tonelada frente a $484.49 en Querétaro (5.9 UMA × 70%, redondeo final único): más de 46 veces de diferencia sobre la misma tonelada de CO₂.",
       "lean_theorems": [
         "MxLaw.OptimizacionCarbono.subsidio_cruzado_lisr_y_dispersion_efectiva_46x"
       ],
       "evidence": [
         "lisr_art9_rate",
         "lisr_art25_deducciones",
+        "lisr_art27_indispensables",
         "lisr_art28_no_deducibles",
         "lieps_art8_gas_natural",
-        "guanajuato_trans4_gas_mas_sce"
+        "guanajuato_trans4_gas_mas_sce",
+        "queretaro_83bis11_rate"
       ]
     },
     {
-      "id": "acantilado_2041_y_trilema",
+      "id": "acantilado_2041_y_frontera_pareto",
       "order": 4,
-      "short_title_es": "Salto al doble en 2041 y trilema de diseño fiscal",
-      "headline_es": "Tamaulipas duplica de golpe su cobro al gas natural en 2041 (de 50% a 0% de reducción) y ningún umbral por empresa puede exentar pequeños emisores sin abrir arbitraje de fraccionamiento.",
-      "summary_es": "En Tamaulipas, la tabla del artículo 52-tertricies reduce el estímulo al gas natural en pasos máximos de 5 puntos entre 2024 y 2040 (de 90% a 50%), pero cae 50 puntos en un solo día el 1 de enero de 2041 (de 50% a 0%), duplicando el impuesto efectivo de la noche a la mañana. Además, Lean demuestra de forma universal que cualquier umbral positivo por entidad (T > 0) permite reducir a $0 el impuesto dividiendo k·T toneladas entre k personas morales (por ejemplo, $17,596,500 a $0 al dividir 50,000 t en dos empresas de 25,000 t en Tamaulipas), y formaliza el trilema de diseño que obliga a elegir qué objetivo priorizar entre exención administrativa, ausencia de fraccionamiento, monotonía intertemporal, incentivos aditivos a energías limpias y neutralidad con el ISR federal.",
+      "short_title_es": "Tamaulipas elimina el descuento al gas en 2041",
+      "headline_es": "El artículo 52-tertricies duplica el factor de pago al gas natural el 1 de enero de 2041 (de 50% a 0% de reducción), y Lean demuestra la frontera de Pareto entre exentar pequeños emisores y evitar fraccionamiento.",
+      "summary_es": "En su dominio legal de 2024 a 2041, la tabla del artículo 52-tertricies de Tamaulipas reduce el estímulo sobre el pago de gas natural en pasos de cuando mucho 5 puntos al año hasta llegar a 50% en 2040, y cae a 0% en 2041, duplicando el factor de pago a emisiones y cuota constantes. Además, como el artículo 52-tertricies reduce el pago y no la masa emitida, una planta de gas natural arriba de 25,000 t sigue cruzando el umbral del artículo 52-quatertricies ($2,639,475 en 2026 para 50,000 t de gas natural frente a $17,596,500 sin gas ni otros estímulos). Lean demuestra de forma conductual que ninguna tarifa con umbral positivo por entidad puede exentar pequeños emisores y ser subaditiva al mismo tiempo, definiendo una frontera de Pareto de dos puntos que domina a los esquemas estatales actuales.",
       "lean_theorems": [
         "MxLaw.OptimizacionCarbono.tamaulipas_acantilado_2041_y_fraccionamiento",
-        "MxLaw.OptimizacionCarbono.trilema_diseno_impuesto_carbono",
+        "MxLaw.OptimizacionCarbono.frontera_pareto_diseno_impuesto_carbono",
         "MxLaw.OptimizacionCarbono.normas_multiley_ancladas_en_corpus"
       ],
       "evidence": [
         "tamaulipas_52_tertricies_tabla",
         "tamaulipas_52_quatertricies_umbral",
+        "cff_art5a_razon_negocios",
         "lgcc_art94_sce"
       ]
     }
@@ -93,11 +97,23 @@
       "quote": "Los contribuyentes podrán efectuar las deducciones siguientes:\nLas devoluciones que se reciban o los descuentos o bonificaciones que se hagan en el ejercicio.\nEl costo de lo vendido.\nLos gastos netos de descuentos, bonificaciones o devoluciones.",
       "sha256": "b2010b48f2275d61d54250b095c2735291c81deb7ac34fcffbb2171a3cca1da4"
     },
+    "lisr_art27_indispensables": {
+      "law_id": "lisr",
+      "unit_id": "article:27",
+      "quote": "Las deducciones autorizadas en este Título deberán reunir los siguientes requisitos:\nSer estrictamente indispensables para los fines de la actividad del contribuyente",
+      "sha256": "29174ff5417307c460f4cabe050a65f71635fff9ed6c11ad7932c91ab647dcae"
+    },
     "lisr_art28_no_deducibles": {
       "law_id": "lisr",
       "unit_id": "article:28",
       "quote": "Para los efectos de este Título, no serán deducibles:\nLos pagos por impuesto sobre la renta a cargo del propio contribuyente o de terceros ni los de contribuciones en la parte subsidiada o que originalmente correspondan a terceros, conforme a las disposiciones relativas, excepto tratándose de aportaciones pagadas al Instituto Mexicano del Seguro Social a cargo de los patrones, incluidas las previstas en la Ley del Seguro de Desempleo.",
       "sha256": "127e411313adf45f7b5b7f1d08654773be212059564e88cd961f4a79762df60a"
+    },
+    "cff_art5a_razon_negocios": {
+      "law_id": "cff",
+      "unit_id": "article:5o-a",
+      "quote": "Los actos jurídicos que carezcan de una razón de negocios y que generen un beneficio fiscal directo o indirecto, tendrán los efectos fiscales que correspondan a los que se habrían realizado para la obtención del beneficio económico razonablemente esperado por el contribuyente.",
+      "sha256": "94f5d78d930b8d817910e4edb16dcfa53bcb43ad13c43e2124e0cc31c80afd2e"
     },
     "lgcc_art94_sce": {
       "law_id": "ley-general-de-cambio-climatico",
@@ -110,6 +126,12 @@
       "unit_id": "article:8o",
       "quote": "Petróleo crudo y gas natural.",
       "sha256": "1e558ad1e2cb9e63952efd84b49d62d09c2732c168f1fac9a99fb14bf3d30acc"
+    },
+    "queretaro_83bis11_rate": {
+      "law_id": "queretaro-ley-de-hacienda",
+      "unit_id": "article:83-bis-11",
+      "quote": "El impuesto se causará en el momento que los sujetos de este impuesto realicen emisiones a la atmósfera, gravadas por este impuesto que afecten el territorio del Estado, aplicando una cuota impositiva por el equivalente a 5.9 UMA por tonelada emitida de Bióxido de Carbono Equivalente (CO2e) o la conversión del mismo, establecida en el artículo 83 BIS-10 de esta Ley.",
+      "sha256": "ebd6db82ed24af65ab940deb433748b7ef1773619e15c2801d68296f41316ce4"
     },
     "yucatan_47aq_yoy": {
       "law_id": "yucatan-ley-de-hacienda",
