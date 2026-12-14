@@ -515,7 +515,7 @@ def check_sgmm_reform_parity() -> None:
     assert sum(st["article_count"] for st in statutes) == 1772
 
     quotes = audit["corpus_quotes"]
-    assert len(quotes) == 12, len(quotes)
+    assert len(quotes) == 11, len(quotes)
     corpus_quote_ids = {q["id"] for q in quotes}
     parquet_path = ROOT.parent / "mx-law-compiler" / "build" / "tables" / "unit_texts.parquet"
     unit_lookup: dict[tuple[str, str], str] | None = None
@@ -539,7 +539,7 @@ def check_sgmm_reform_parity() -> None:
             assert body is not None and txt in body, f"Quote {q['id']} not verbatim in unit_texts.parquet ({lid} {uid})"
 
     decree_quotes = audit["decree_quotes"]
-    assert len(decree_quotes) == 10, len(decree_quotes)
+    assert len(decree_quotes) == 11, len(decree_quotes)
     decree_quote_ids = {dq["id"] for dq in decree_quotes}
     for dq in decree_quotes:
         assert dq["physical_pdf_page"] == dq["printed_page"] + 2, dq["id"]

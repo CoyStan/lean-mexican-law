@@ -22,12 +22,16 @@ and remitted to the Federal Executive for promulgation and publication in the
   until DOF publication and snapshot re-pin; never counted in the 824 enacted laws).
 - **Primary official source (returned minuta ratified 2026-12-10):**
   SEGOB SIL `asun_5233261_20261210_1796932475.pdf`
-  (`SHA-256: 73f3c358f10b08d28a3b4418a37da3d4777667061e4da43b99b00c77e3721ffc`;
-  physical PDF pages `2`–`30` correspond to cover letter + printed decree pages `1`–`27` + certification).
-- **Senate legislative file (committee dictamen & appended comparison table, 2026-12-09):**
+  (`SHA-256: 73f3c358f10b08d28a3b4418a37da3d4777667061e4da43b99b00c77e3721ffc`, `106` physical PDF pages:
+  physical p. `2` is the Senate cover letter, physical pp. `3`–`29` are printed decree pages `1`–`27`,
+  physical p. `30` is the certification, and physical pp. `31`–`106` are Deputies' reservas — Gaceta
+  annexes `7185-RA-1`, `RA-2`, `RA-4`, `RA-5` — rejected for admission to discussion per SIL
+  `pp_TramitesAnteriores.php?Asunto=5233261` and NOT part of the approved decree).
+- **Senate legislative file (committee dictamen & approved Dec 9 plenary reserva, 2026-12-09):**
   SEGOB SIL `asun_5231352_20261209_1796865830.pdf`
   (`SHA-256: e0dcf014799396fc7fe658655f83db478982ad03b1ebbbbb998b623914b932ff`;
-  physical page `93` is a comparison table in the Senate file showing `LISF Art. 201 fr. II` ¶2 marked `"Se elimina"`).
+  physical page `93` is inside the comparison table of a plenary reserva approved by the Senate on
+  December 9 showing `LISF Art. 201 fr. II` ¶2 marked `"Se elimina"`).
 - **Chamber of Deputies original minuta (2026-12-02):**
   Minuta `CD-LXVI-III-1P-151`, SEGOB SIL `asun_5218388_20261202_1796228636.pdf`
   (`SHA-256: c3a24efab2f29a377e0d44355b453ae3bfaa545887e40bfcd65587f68b811f27`).
