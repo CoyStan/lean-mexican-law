@@ -24,10 +24,10 @@ and remitted to the Federal Executive for promulgation and publication in the
   SEGOB SIL `asun_5233261_20261210_1796932475.pdf`
   (`SHA-256: 73f3c358f10b08d28a3b4418a37da3d4777667061e4da43b99b00c77e3721ffc`;
   physical PDF pages `2`–`30` correspond to cover letter + printed decree pages `1`–`27` + certification).
-- **Senate committee dictamen & comparison table (2026-12-09):**
+- **Senate legislative file (committee dictamen & appended comparison table, 2026-12-09):**
   SEGOB SIL `asun_5231352_20261209_1796865830.pdf`
   (`SHA-256: e0dcf014799396fc7fe658655f83db478982ad03b1ebbbbb998b623914b932ff`;
-  physical page `93` contains the `LISF Art. 201 fr. II` `"Se elimina"` comparison row).
+  physical page `93` is a comparison table in the Senate file showing `LISF Art. 201 fr. II` ¶2 marked `"Se elimina"`).
 - **Chamber of Deputies original minuta (2026-12-02):**
   Minuta `CD-LXVI-III-1P-151`, SEGOB SIL `asun_5218388_20261202_1796228636.pdf`
   (`SHA-256: c3a24efab2f29a377e0d44355b453ae3bfaa545887e40bfcd65587f68b811f27`).
@@ -143,7 +143,7 @@ def art201Before : Art201Spec :=
 Post-reform `LISF Art. 201` under the December 10, 2026 returned minuta (`Artículo Tercero`,
 printed pp. 6, 10–11; physical PDF pp. 8, 12–13): reforms the entirety of `fracción II`
 with only `incisos a)` and `b)` (ending with an orphan `, y` and no ellipses for ¶2),
-matching physical p. 93 of Senate Dictamen `asun_5231352` where ¶2 is struck through with
+matching physical p. 93 of a comparison table in the Senate file `asun_5231352` where ¶2 is struck through with
 `"Se elimina"`. This removes both the `dictamen jurídico` mandate and CNSF's delegation to
 set signatory requirements from `fr. II`, while leaving `fr. III` intact and replacing `fr. I`
 `inc. j`'s general technical catch-all with premium-adjustment methods.

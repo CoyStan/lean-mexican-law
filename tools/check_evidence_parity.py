@@ -478,7 +478,7 @@ def check_sgmm_reform_parity() -> None:
     audit = json.loads((ROOT / "reviews" / "iniciativas" / "reforma_sgmm_2026_12_10.json").read_text(encoding="utf8"))
     src = (ROOT / "Iniciativas" / "ReformaSGMM_2026_12_10.lean").read_text(encoding="utf8")
     audit_inic = (ROOT / "AuditIniciativas.lean").read_text(encoding="utf8")
-    assert audit["schema_version"] == 2
+    assert audit["schema_version"] == 3, audit["schema_version"]
     meta = audit["iniciativa"]
     assert meta["id"] == "reforma_sgmm_2026_12_10"
     assert meta["sil_asunto_final"] == 5233261
@@ -516,6 +516,7 @@ def check_sgmm_reform_parity() -> None:
 
     quotes = audit["corpus_quotes"]
     assert len(quotes) == 12, len(quotes)
+    corpus_quote_ids = {q["id"] for q in quotes}
     parquet_path = ROOT.parent / "mx-law-compiler" / "build" / "tables" / "unit_texts.parquet"
     unit_lookup: dict[tuple[str, str], str] | None = None
     if parquet_path.exists():
@@ -539,6 +540,7 @@ def check_sgmm_reform_parity() -> None:
 
     decree_quotes = audit["decree_quotes"]
     assert len(decree_quotes) == 10, len(decree_quotes)
+    decree_quote_ids = {dq["id"] for dq in decree_quotes}
     for dq in decree_quotes:
         assert dq["physical_pdf_page"] == dq["printed_page"] + 2, dq["id"]
         digest = hashlib.sha256(dq["quote"].encode("utf8")).hexdigest()
@@ -568,12 +570,25 @@ def check_sgmm_reform_parity() -> None:
     audited_theorems = set(re.findall(r"^#print axioms Iniciativas\.ReformaSGMM_2026_12_10\.([A-Za-z0-9_]+)", audit_inic, re.M))
     assert audited_theorems == declared_theorems and len(declared_theorems) == 7, (audited_theorems, declared_theorems)
     seen_theorems: set[str] = set()
+    used_corpus_quotes: set[str] = set()
+    used_decree_quotes: set[str] = set()
+    by_id: dict[str, dict] = {}
     for f in findings:
+        by_id[f["id"]] = f
         st = f["short_title_es"]
         assert 0 < len(st) <= 60, f"short_title_es too long ({len(st)}): {st}"
         assert f.get("summary_es") and len(f["summary_es"]) >= 80, f"Missing summary_es on {f['id']}"
         assert len(f["printed_decree_pages"]) == len(f["physical_pdf_pages"]) >= 1
         assert [p + 2 for p in f["printed_decree_pages"]] == f["physical_pdf_pages"], f["id"]
+        assert isinstance(f.get("corpus_evidence"), list), f"Missing corpus_evidence on {f['id']}"
+        assert isinstance(f.get("decree_evidence"), list) and f["decree_evidence"], f"Missing decree_evidence on {f['id']}"
+        assert isinstance(f.get("figure"), dict) and f["figure"], f"Missing figure on {f['id']}"
+        for qid in f["corpus_evidence"]:
+            assert qid in corpus_quote_ids, f"Unknown corpus quote {qid} in {f['id']}"
+            used_corpus_quotes.add(qid)
+        for qid in f["decree_evidence"]:
+            assert qid in decree_quote_ids, f"Unknown decree quote {qid} in {f['id']}"
+            used_decree_quotes.add(qid)
         for text_field in (st, f["headline_es"], f["summary_es"]):
             assert "Lean 4" not in text_field, f"Disallowed 'Lean 4' in {f['id']}"
         for full_thm in f["lean_theorems"]:
@@ -582,13 +597,39 @@ def check_sgmm_reform_parity() -> None:
             assert short_thm in declared_theorems, f"Missing theorem {full_thm}"
             seen_theorems.add(short_thm)
     assert seen_theorems == declared_theorems, (seen_theorems, declared_theorems)
+    assert used_corpus_quotes == corpus_quote_ids, f"Unused corpus quotes: {corpus_quote_ids - used_corpus_quotes}"
+    assert used_decree_quotes == decree_quote_ids, f"Unused decree quotes: {decree_quote_ids - used_decree_quotes}"
+
+    # Cross-check figure numbers against Lean definitions
+    fig1 = by_id["lisf_201_frII_dictamen_juridico_borrado"]["figure"]
+    assert fig1["deleted_quote"] in corpus_quote_ids and fig1["surviving_reference_quote"] in corpus_quote_ids
+    assert fig1["decree_quote"] in decree_quote_ids and fig1["senate_table"]["sil_asunto"] == 5231352
+    fig2 = by_id["lpdusf_94_xv_bis_remision_cruzada_erronea"]["figure"]
+    assert fig2["sanction_quote"] in decree_quote_ids and fig2["cited_quote"] in decree_quote_ids
+    assert (fig2["fine_min_uma"], fig2["fine_max_uma"]) == (1000, 5000)
+    fig4 = by_id["urgencias_bucle_sin_tope_y_recorte_condusef"]["figure"]
+    assert fig4["deputies"]["cap_hours"] == sum(fig4["deputies"]["steps_hours"]) == 96
+    assert fig4["final"]["ordinary_determination_hours"] == 24 and fig4["final"]["exceptional_cap_hours"] is None
+    assert fig4["dictamen_business_days"] == {"in_force": 60, "deputies": 15, "final": 30}
+    fig5 = by_id["reglas_edad_60_70_80_alcance_y_direccion"]["figure"]
+    assert (fig5["product_from_age"], fig5["entry_cap_floor"], fig5["renewal_cap_floor"]) == (60, 70, 80)
+    fig6 = by_id["multas_lisf_485_y_lpdusf_94"]["figure"]
+    lean_bands = re.findall(r"def lisf485Band([IV]+)\s*:\s*FineBand\s*:=\s*⟨(\d+),\s*(\d+),\s*(\d+),\s*(\d+)⟩", src)
+    assert len(lean_bands) == len(fig6["lisf_485_bands"]) == 5
+    for (fr, omin, omax, nmin, nmax), row in zip(lean_bands, fig6["lisf_485_bands"]):
+        assert (row["fraction"], row["old_min"], row["old_max"], row["new_min"], row["new_max"]) == (
+            fr, int(omin), int(omax), int(nmin), int(nmax)
+        )
+    fig7 = by_id["transitorios_reloj_encadenado_180_mas_180"]["figure"]
+    assert [c["day"] for c in fig7["clocks"]] == [1, 180, 181, 361]
+
     modes = []
     if unit_lookup is not None:
         modes.append("verbatim parquet")
     if pdf_verified:
         modes.append("3 PDF SHA-256")
     mode_note = f" + {' + '.join(modes)}" if modes else " (CI stdlib-only mode)"
-    print(f"[evidence parity] Reforma SGMM 2026-12-10 v2: 5 laws / 1,772 articles + {len(quotes)} corpus quotes + {len(decree_quotes)} decree quotes + 7 findings + 7 audited Lean theorems{mode_note} verified.")
+    print(f"[evidence parity] Reforma SGMM 2026-12-10 v3: 5 laws / 1,772 articles + {len(quotes)} corpus quotes + {len(decree_quotes)} decree quotes + 7 findings with figures + 7 audited Lean theorems{mode_note} verified.")
 
 
 check_scjn_parity()

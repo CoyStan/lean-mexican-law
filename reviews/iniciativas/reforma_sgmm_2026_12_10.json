@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "quarantine_policy": "Ratified pre-DOF legislative decree quarantined from enacted law (MxLaw/Gen and summary.json) until published in the Diario Oficial de la Federación and re-pinned. Verified ONLY against the pinned 824-law enacted corpus (base_commit 46852ba75a7f).",
   "iniciativa": {
     "id": "reforma_sgmm_2026_12_10",
@@ -281,7 +281,7 @@
       "severity": "critical_drafting_defect",
       "short_title_es": "La LISF elimina un dictamen que aún exige citar",
       "headline_es": "Al reformar completa la fracción II del artículo 201 de la LISF sin preservar su segundo párrafo, el texto suprime el mandato del dictamen jurídico y los requisitos de quien lo firma, pero deja intacta la fracción III que exige su firma.",
-      "summary_es": "Hoy, el segundo párrafo de la fracción II del artículo 201 de la LISF obliga a que toda documentación contractual de seguros cuente con un dictamen jurídico que certifique que no contiene cláusulas inequitativas o lesivas, y faculta a la CNSF a fijar requisitos para quien lo suscriba. El decreto reformó toda la fracción II solo con incisos a) y b) (terminando en una «, y» huérfana), y el cuadro comparativo del dictamen del Senado (p. física 93 de asun_5231352) tacha ese párrafo con la leyenda «Se elimina». Sin embargo, la fracción III sigue exigiendo que el dictamen de congruencia sea firmado por quien suscribió el dictamen jurídico conforme a la fracción II. Adicionalmente, la reforma sustituye la cláusula técnica abierta del inciso j) de la fracción I por los métodos de ajuste de primas.",
+      "summary_es": "Hoy, el segundo párrafo de la fracción II del artículo 201 de la LISF exige que la documentación contractual de los productos de seguros cuente con un dictamen jurídico que certifique su apego legal y la ausencia de estipulaciones inequitativas o lesivas, y faculta a la CNSF a fijar requisitos para quien lo suscriba. El decreto reformó toda la fracción II solo con incisos a) y b) (terminando en una «, y» huérfana), y un cuadro comparativo del expediente del Senado (p. 93 del PDF de asun_5231352) tacha ese párrafo con la leyenda «Se elimina». Sin embargo, la fracción III sigue exigiendo que el dictamen de congruencia sea firmado por quien suscribió el dictamen jurídico conforme a la fracción II. Adicionalmente, la reforma sustituye la cláusula técnica abierta del inciso j) de la fracción I por los métodos de ajuste de primas.",
       "printed_decree_pages": [
         6,
         10,
@@ -292,6 +292,24 @@
         12,
         13
       ],
+      "corpus_evidence": [
+        "lisf_201_frII_p2_dictamen_juridico",
+        "lisf_201_frIII_cites_frII_dictamen",
+        "lisf_201_frI_j_catchall"
+      ],
+      "decree_evidence": [
+        "decree_lisf_201_frII_end"
+      ],
+      "figure": {
+        "deleted_quote": "lisf_201_frII_p2_dictamen_juridico",
+        "surviving_reference_quote": "lisf_201_frIII_cites_frII_dictamen",
+        "decree_quote": "decree_lisf_201_frII_end",
+        "senate_table": {
+          "sil_asunto": 5231352,
+          "physical_pdf_page": 93,
+          "mark": "Se elimina"
+        }
+      },
       "lean_theorems": [
         "Iniciativas.ReformaSGMM_2026_12_10.decree_five_statutes_anchored_in_corpus",
         "Iniciativas.ReformaSGMM_2026_12_10.lisf_art201_frII_dictamen_juridico_deletion_breaks_frIII"
@@ -312,6 +330,24 @@
         10,
         22
       ],
+      "corpus_evidence": [],
+      "decree_evidence": [
+        "decree_lpdusf_94_xv_bis",
+        "decree_lisf_200_vi_c"
+      ],
+      "figure": {
+        "sanction_quote": "decree_lpdusf_94_xv_bis",
+        "cited_quote": "decree_lisf_200_vi_c",
+        "fine_min_uma": 1000,
+        "fine_max_uma": 5000,
+        "sanctioned_conducts_es": [
+          "cambios unilaterales de cobertura",
+          "ajustes de primas sin justificación técnica",
+          "cancelaciones no previstas en la documentación contractual"
+        ],
+        "cited_inciso": "c",
+        "cited_inciso_topic_es": "informar las diferencias entre la atención dentro y fuera de red, los tabuladores y los posibles costos"
+      },
       "lean_theorems": [
         "Iniciativas.ReformaSGMM_2026_12_10.cross_law_sanction_mismatch_and_lfpc96_shift"
       ]
@@ -337,6 +373,25 @@
         19,
         22
       ],
+      "corpus_evidence": [
+        "lfpc_96_p2_de_oficio",
+        "lpdusf_96_graves_xi_a_xvi"
+      ],
+      "decree_evidence": [
+        "decree_lfpc_96_new_p2"
+      ],
+      "figure": {
+        "before_paragraphs_es": [
+          "Verificación general de la Profeco",
+          "De oficio, sobre «el párrafo anterior»"
+        ],
+        "after_paragraphs_es": [
+          "Verificación general de la Profeco",
+          "Coadyuvancia a solicitud de la Condusef",
+          "De oficio, sobre «el párrafo anterior»"
+        ],
+        "new_paragraph_position": 2
+      },
       "lean_theorems": [
         "Iniciativas.ReformaSGMM_2026_12_10.decree_five_statutes_anchored_in_corpus",
         "Iniciativas.ReformaSGMM_2026_12_10.cross_law_sanction_mismatch_and_lfpc96_shift"
@@ -369,6 +424,35 @@
         25,
         26
       ],
+      "corpus_evidence": [
+        "lpdusf_68_bis_1_old_60_days"
+      ],
+      "decree_evidence": [
+        "decree_lpdusf_50_ter_p3_exception",
+        "decree_lpdusf_116_p2_no_faculta",
+        "decree_lscs_203_ter_iv_final"
+      ],
+      "figure": {
+        "deputies": {
+          "cap_hours": 96,
+          "steps_hours": [
+            72,
+            24
+          ]
+        },
+        "final": {
+          "ordinary_initial_hours": 4,
+          "ordinary_determination_hours": 24,
+          "after_expiry_hours": 4,
+          "exceptional_report_every_hours": 24,
+          "exceptional_cap_hours": null
+        },
+        "dictamen_business_days": {
+          "in_force": 60,
+          "deputies": 15,
+          "final": 30
+        }
+      },
       "lean_theorems": [
         "Iniciativas.ReformaSGMM_2026_12_10.emergency_protocol_diputados_bounded_vs_senado_unbounded"
       ]
@@ -394,6 +478,17 @@
         13,
         16
       ],
+      "corpus_evidence": [
+        "lisf_208_frIII_gastos_medicos"
+      ],
+      "decree_evidence": [
+        "decree_lisf_208_quinquies_ii_iii"
+      ],
+      "figure": {
+        "product_from_age": 60,
+        "entry_cap_floor": 70,
+        "renewal_cap_floor": 80
+      },
       "lean_theorems": [
         "Iniciativas.ReformaSGMM_2026_12_10.senior_age_floors_60_70_80_scope_and_boundaries"
       ]
@@ -421,6 +516,99 @@
         26,
         27
       ],
+      "corpus_evidence": [
+        "lisf_485_frV_old_cap",
+        "lisf_489_residual",
+        "lpdusf_94_frVI_3000",
+        "lpdusf_94_reincidencia",
+        "lgs_422_residual_16000"
+      ],
+      "decree_evidence": [
+        "decree_lisf_485_iv_t",
+        "decree_lpdusf_94_xv_bis"
+      ],
+      "figure": {
+        "lisf_485_bands": [
+          {
+            "fraction": "I",
+            "old_min": 200,
+            "old_max": 2000,
+            "new_min": 1500,
+            "new_max": 15000
+          },
+          {
+            "fraction": "II",
+            "old_min": 1000,
+            "old_max": 5000,
+            "new_min": 7000,
+            "new_max": 40000
+          },
+          {
+            "fraction": "III",
+            "old_min": 3000,
+            "old_max": 15000,
+            "new_min": 22000,
+            "new_max": 110000
+          },
+          {
+            "fraction": "IV",
+            "old_min": 5000,
+            "old_max": 20000,
+            "new_min": 40000,
+            "new_max": 150000
+          },
+          {
+            "fraction": "V",
+            "old_min": 20000,
+            "old_max": 100000,
+            "new_min": 150000,
+            "new_max": 800000
+          }
+        ],
+        "lisf_485_iv_t": {
+          "min_uma": 40000,
+          "max_uma": 150000,
+          "omitted": [
+            {
+              "article": "200 fr. VII",
+              "what_es": "aviso de renovación con 20 días"
+            },
+            {
+              "article": "208 Quater",
+              "what_es": "fondo individualizado"
+            },
+            {
+              "article": "208 Quinquies",
+              "what_es": "producto para personas de 60 años o más"
+            }
+          ]
+        },
+        "lisf_489_residual": {
+          "min_uma": 200,
+          "max_uma": 5000
+        },
+        "lpdusf_94": {
+          "xv_bis": {
+            "min_uma": 1000,
+            "max_uma": 5000
+          },
+          "xv_ter": {
+            "min_uma": 22000,
+            "max_uma": 110000
+          },
+          "highest_ordinary": {
+            "fraction": "VI",
+            "max": 3000
+          }
+        },
+        "lgs": {
+          "art_421_quater": {
+            "min_uma": 500,
+            "max_uma": 2000
+          },
+          "art_422_residual_max": 16000
+        }
+      },
       "lean_theorems": [
         "Iniciativas.ReformaSGMM_2026_12_10.lisf_art485_and_lpdusf_art94_fine_surge_2026"
       ]
@@ -442,6 +630,40 @@
         28,
         29
       ],
+      "corpus_evidence": [],
+      "decree_evidence": [
+        "decree_transitorio_cuarto_y_septimo"
+      ],
+      "figure": {
+        "clocks": [
+          {
+            "id": "general",
+            "day": 1,
+            "transitorio": "Primero",
+            "what_es": "Entrada en vigor general"
+          },
+          {
+            "id": "urgencias",
+            "day": 180,
+            "transitorio": "Séptimo",
+            "what_es": "Canal de urgencias y su multa"
+          },
+          {
+            "id": "reglas",
+            "day": 181,
+            "transitorio": "Segundo y Tercero",
+            "what_es": "Fecha límite para las reglas secundarias"
+          },
+          {
+            "id": "adecuacion",
+            "day": 361,
+            "transitorio": "Cuarto",
+            "what_es": "Adecuación de contratos y sistemas",
+            "depends_on": "reglas",
+            "open_ended": true
+          }
+        ]
+      },
       "lean_theorems": [
         "Iniciativas.ReformaSGMM_2026_12_10.transitorios_chained_clock_and_split_enforcement"
       ]
@@ -449,7 +671,7 @@
   ],
   "limitations_es": [
     "Cronología y estatus de publicación: la minuta devuelta fue firmada por el Senado el 9 de diciembre de 2026 (Oficio DGPL-1P3A.-5056) y registrada como ratificada por la Cámara de Diputados el 10 de diciembre de 2026 en la crónica del SIL (asunto 5233261, 314-104-0) y turnada al Ejecutivo; al 14 de diciembre de 2026 no consta su publicación en el DOF y el decreto aún podría recibir observaciones presidenciales (art. 72 inciso c) constitucional) o fe de erratas.",
-    "Interpretación sistemática vs. texto literal: la eliminación textual del segundo párrafo de LISF art. 201 fr. II (marcada «Se elimina» en la p. física 93 del dictamen del Senado asun_5231352), la remisión de LPDUSF art. 94 fr. XV Bis a LISF art. 200 fr. VI inc. c), y el corrimiento de LFPC art. 96 reflejan consecuencias literales del texto ratificado; los tribunales o una reforma posterior podrían intentar subsanarlos por interpretación sistemática (cf. ejecutoria SCJN 7351 sobre uso de puntos suspensivos) o decreto correctivo.",
+    "Interpretación sistemática vs. texto literal y alcance de LISF art. 201: la eliminación textual del segundo párrafo de LISF art. 201 fr. II (marcada «Se elimina» en un cuadro comparativo del expediente del Senado, p. 93 del PDF de asun_5231352), la remisión de LPDUSF art. 94 fr. XV Bis a LISF art. 200 fr. VI inc. c), y el corrimiento de LFPC art. 96 reflejan consecuencias literales del texto ratificado. Esta revisión no evaluó si otros mecanismos de supervisión (como el registro del art. 202, reglas de la CNSF o facultades de la Condusef) cubren revisiones equivalentes, y los tribunales o una reforma posterior podrían intentar subsanar estos defectos por interpretación sistemática (cf. ejecutoria SCJN 7351 sobre uso de puntos suspensivos) o decreto correctivo.",
     "Rama excepcional de urgencias e intervención de Condusef: la ausencia de techo numérico en LPDUSF art. 50 Ter ¶3 aplica condicionalmente cuando falta un elemento objetivamente indispensable sin que medie una resolución bajo art. 114 ¶2; invocar una falta infundada es sancionable conforme al art. 119 y art. 94 fr. XV Ter, y el art. 116 conserva las facultades de Condusef en otros procedimientos.",
     "Reglas de edad 60/70/80 y suscripción: cumplir la edad elegible bajo LISF art. 208 Quinquies no garantiza aceptación ni renovación automática, pues subsisten los requisitos de contratación y renovación (fracciones I y V); y el art. 203 Quinquies de la LSCS otorga derecho a solicitar modificaciones, no garantía de aprobación.",
     "Valuación de multas y desindexación 2016: los montos en pesos usan la UMA diaria de 2026 ($117.31) solo como referencia ilustrativa; las obligaciones que entren en vigor en 2027 o después aplicarán la UMA vigente en ese momento, y las multas residuales (LISF art. 489, LGS art. 422) operan únicamente a falta de sanción específica.",
