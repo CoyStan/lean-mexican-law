@@ -257,7 +257,58 @@ def check_scorecard_invariants() -> None:
     print("[evidence parity] Reform CI scorecard: 92 instruments, 17 flagged, 237 shifts, 127 findings verified.")
 
 
+def check_carbon_tax_parity() -> None:
+    audit = json.loads((ROOT / "reviews/impuestos_carbono_mexico_audit.json").read_text("utf8"))
+    src = (ROOT / "MxLaw/ImpuestosCarbono.lean").read_text("utf8")
+
+    # 1. Partition struct
+    p = _extract_struct_nats(src, "ParticionCarbonoEstados")
+    part = audit["partition"]
+    expected_p = {
+        "totalStates": part["total_states"],
+        "stateFiscalLawsScanned": part["state_fiscal_laws_scanned"],
+        "ghgCarbonTaxStates": part["ghg_carbon_tax_states"],
+        "nonGhgEnvironmentalTaxStates": part["non_ghg_environmental_tax_states"],
+        "noGhgTaxInPinnedFiscalLaws": part["no_ghg_tax_in_pinned_fiscal_laws"],
+    }
+    for k, v in expected_p.items():
+        assert p.get(k) == v, f"Carbon partition mismatch on {k}: Lean={p.get(k)} JSON={v}"
+
+    # 2. All 12 GHG carbon-tax states
+    m_list = re.search(r"def estadosCarbono2026 : List ImpuestoCarbonoEstatal := \[(.*?)\n\]", src, re.S)
+    assert m_list, "Missing estadosCarbono2026"
+    blocks = re.findall(r"\{[^{}]+\}", m_list.group(1))
+    assert len(blocks) == len(audit["ghg_carbon_tax_states"]) == 12
+    gwp_map = {
+        "present_in_text": "presenteEnTexto",
+        "omitted_in_scjn_text": "omitidaEnTextoScjn",
+        "fuel_factor_table_not_gwp": "tablaFactorCombustible",
+    }
+    for blk, row in zip(blocks, audit["ghg_carbon_tax_states"]):
+        st = re.search(r'state := "([^"]+)"', blk).group(1)
+        lid = re.search(r'lawId := "([^"]+)"', blk).group(1)
+        cliff = re.search(r"hasWholeBaseCliff := (true|false)", blk).group(1) == "true"
+        off = re.search(r"hasOffsetMechanism := (true|false)", blk).group(1) == "true"
+        ng = int(re.search(r"naturalGasReduction2026Pct := (\d+)", blk).group(1))
+        gwp = re.search(r"gwpTableStatus := \.(\w+)", blk).group(1)
+        assert st == row["state"], (st, row["state"])
+        assert lid == row["law_id"], (lid, row["law_id"])
+        assert cliff == ("cliff" in row["threshold_kind"]), (st, cliff)
+        assert off == (row["offset_cap_pct"] is not None or bool(row.get("offset_delegated_to_lineamientos"))), (st, off)
+        assert ng == (row["natural_gas_reduction_2026_pct"] or 0), (st, ng)
+        assert gwp == gwp_map[row["gwp_table_status"]], (st, gwp)
+        if row["rate_uma_hundredths"] is not None:
+            assert f"cuota := .umaIndexada {row['rate_uma_hundredths']}" in blk, st
+            assert f"rateCentavos2026 := umaHundredthsToCentavos2026 {row['rate_uma_hundredths']}" in blk, st
+            assert (row["rate_uma_hundredths"] * audit["uma_2026_daily_centavos"] + 50) // 100 == row["rate_mxn_centavos_2026"], st
+        else:
+            assert f"rateCentavos2026 := {row['rate_mxn_centavos_2026']}" in blk, st
+
+    print("[evidence parity] Carbon taxes: 32-state/79-law partition + 12 GHG tax states match verbatim.")
+
+
 check_scjn_parity()
 check_reglamentos_parity()
 check_scorecard_invariants()
+check_carbon_tax_parity()
 print("Evidence-to-Lean parity passed cleanly.")

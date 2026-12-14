@@ -26,6 +26,7 @@
     {"name": "CondominioMexico", "lean_module": "MxLaw.CondominioMexico", "category": "statutory", "formal": true},
     {"name": "OptimoSalarial", "lean_module": "MxLaw.OptimoSalarial", "category": "patch", "formal": true},
     {"name": "ScjnInvalidaciones", "lean_module": "MxLaw.ScjnInvalidaciones", "category": "jurisprudence", "formal": true},
-    {"name": "ReglamentosBrechas", "lean_module": "MxLaw.ReglamentosBrechas", "category": "audit", "formal": true}
+    {"name": "ReglamentosBrechas", "lean_module": "MxLaw.ReglamentosBrechas", "category": "audit", "formal": true},
+    {"name": "ImpuestosCarbono", "lean_module": "MxLaw.ImpuestosCarbono", "category": "statutory", "formal": true}
   ]
 }

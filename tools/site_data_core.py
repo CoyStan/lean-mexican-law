@@ -3482,8 +3482,8 @@ for module in HAND_MODULES:
     assert not re.search(r"\bsorry\b", code) and not re.search(r"\bnative_decide\b", code), module
 n_modules = len(list((root / "MxLaw").rglob("*.lean")))
 assert len(HAND_MODULES) == len(set(HAND_MODULES))
-assert len(FORMAL_MODULES) == len(set(FORMAL_MODULES)) == 22
-assert (len(STATUTORY_MODULES), len(JURISPRUDENCE_MODULES), len(LINTER_MODULES), len(AUDIT_MODULES), len(PATCH_MODULES), len(TEST_MODULES)) == (12, 3, 1, 4, 2, 1)
+assert len(FORMAL_MODULES) == len(set(FORMAL_MODULES)) == 23
+assert (len(STATUTORY_MODULES), len(JURISPRUDENCE_MODULES), len(LINTER_MODULES), len(AUDIT_MODULES), len(PATCH_MODULES), len(TEST_MODULES)) == (13, 3, 1, 4, 2, 1)
 mutation_src = (root / "MxLaw/Mutation.lean").read_text("utf8")
 MUTATION_TESTS = re.findall(r"^theorem (mutation_\w+)", mutation_src, re.M)
 assert len(MUTATION_TESTS) == len(set(MUTATION_TESTS)) == 8 and "theorem baseline_is_clean" in mutation_src, MUTATION_TESTS

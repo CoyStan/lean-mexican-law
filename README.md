@@ -6,9 +6,9 @@
 >
 > **Open to corrections:** Issues and PRs are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md) and our public [CORRECTIONS.md](CORRECTIONS.md) log.
 
-Machine-checked compilation of **824 enacted Mexican federal and state statutes** (`261,217` articles, `67,591` kernel-checked citations) paired with **22 formal Lean proof modules** (`142` audited enacted-law theorems in [Audit.lean](Audit.lean)), a **quarantined pre-vote legislative bill track** ([Iniciativas/](Iniciativas/), `8` theorems), a **quarantined topical case-study track** ([Cases/](Cases/), `6` theorems), and a **cross-jurisdiction EU AI Act vs. Mexico AI Bill formal bridge** ([comparative/eu_mx_ai_act/](comparative/eu_mx_ai_act/), `12` theorems importing `eu-law-lean`).
+Machine-checked compilation of **824 enacted Mexican federal and state statutes** (`261,217` articles, `67,591` kernel-checked citations) paired with **23 formal Lean proof modules** (`149` audited enacted-law theorems in [Audit.lean](Audit.lean)), a **quarantined pre-vote legislative bill track** ([Iniciativas/](Iniciativas/), `8` theorems), a **quarantined topical case-study track** ([Cases/](Cases/), `6` theorems), and a **cross-jurisdiction EU AI Act vs. Mexico AI Bill formal bridge** ([comparative/eu_mx_ai_act/](comparative/eu_mx_ai_act/), `12` theorems importing `eu-law-lean`).
 
-Built on core Lean (`v4.36.0`, no Mathlib): zero `sorry`, zero `admit`, zero `native_decide`, standard Lean axioms only, lexed and verified in CI across all **862 tracked Lean files** by [tools/audit.sh](tools/audit.sh) (plus standalone comparative axiom check in CI) and evidence-checked by [tools/check_evidence_parity.py](tools/check_evidence_parity.py).
+Built on core Lean (`v4.36.0`, no Mathlib): zero `sorry`, zero `admit`, zero `native_decide`, standard Lean axioms only, lexed and verified in CI across all **863 tracked Lean files** by [tools/audit.sh](tools/audit.sh) (plus standalone comparative axiom check in CI) and evidence-checked by [tools/check_evidence_parity.py](tools/check_evidence_parity.py).
 
 ### Five Headline Results
 
@@ -40,7 +40,7 @@ Built on core Lean (`v4.36.0`, no Mathlib): zero `sorry`, zero `admit`, zero `na
 | **Kernel-verified citations** | **67,591** (`52,017` intra-law + `15,574` cross-law) + **12,721** fracción checks (`45` Apartado-qualified units) | [data/references.csv](data/references.csv) |
 | **Confirmed citation defects (triaged)** | **253** across **113** families (`240` `open_defect` + `13` `pending_vacatio_legis`); plus `2` CFF Art. 82 orphan sanctions proved in `CffArt81_82.lean` | [faults/confirmed_defects.csv](faults/confirmed_defects.csv) |
 | **SCJN invalidations & regulatory gaps** | **868** candidate SCJN-note articles (`143` laws; `483` confirmed unrepealed in `496` audited, `59` high-severity cited) · **15** orphaned *Reglamentos* (`1,304` arts.) · **4** overdue secondary-norm mandates (`3` express *Reglamento* + `1` regulatory provisions; `2` chained clocks) · **39** gazette duplicate keys · **520** live citations to `16` abrogated federal laws | [reviews/](reviews/) |
-| **Enacted Lean modules** | **25** hand-written modules (`Basic`, `Params`, `22` formal analyses, `Mutation`) + **824** per-law modules (**849 total**, **142** audited theorems) | [MxLaw/](MxLaw/) |
+| **Enacted Lean modules** | **26** hand-written modules (`Basic`, `Params`, `23` formal analyses, `Mutation`) + **824** per-law modules (**850 total**, **149** audited theorems) | [MxLaw/](MxLaw/) |
 | **Quarantined pre-vote bills** | **2** modules (`LeyGeneralIA_2026_12_10`, `LeyGeneralIA_2026_12_10_StressTest`, **8** audited theorems; isolated from `MxLaw/` and `summary.json`) | [Iniciativas/](Iniciativas/) |
 | **Quarantined topical case studies** | **1** module (`LeyAgraria_PueblosAfromexicanos`, **6** audited theorems; isolated from `MxLaw/` and `summary.json`) | [Cases/](Cases/) |
 | **Cross-jurisdiction comparative package** | **1** standalone package (`comparative/eu_mx_ai_act/`, **12** audited theorems + **34** `#guard` startup checks bridging EU AI Act & MX AI Bill) | [comparative/eu_mx_ai_act/](comparative/eu_mx_ai_act/) |
@@ -49,13 +49,14 @@ Built on core Lean (`v4.36.0`, no Mathlib): zero `sorry`, zero `admit`, zero `na
 
 ## Formal Lean Modules
 
-### Enacted Law (`MxLaw/`: 22 Formal + Core / Params / Mutation)
+### Enacted Law (`MxLaw/`: 23 Formal + Core / Params / Mutation)
 
 | Module | Topic | Key Machine-Checked Result |
 | --- | --- | --- |
 | [Basic.lean](MxLaw/Basic.lean) | Core Level-1 AST & verifier | Single-pass `O(N+M)` `scanRefs`, `ByteTrie` `scanDups`, 6 soundness/completeness meta-theorems. |
 | [Params.lean](MxLaw/Params.lean) | Typed 2026 statutory constants | Exact centavo `SMG`, `UMA`, RMF 2026 brackets, integration factors, and ordering proofs. |
 | [Mutation.lean](MxLaw/Mutation.lean) | Negative / mutation tests | Proves `scanRefs`, `scanDups`, Apartado checks, and `BillLinter` catch 8 injected failure modes. |
+| [ImpuestosCarbono.lean](MxLaw/ImpuestosCarbono.lean) | Subnational & federal carbon taxes | 7 theorems across 79 state fiscal laws (`12` GHG-tax states, `11.9x` 2026 price spread `$58`–`$692.13/t`): Tamaulipas `$8.80M` single-ton cliff, Morelos SCE regressive inversion & `$500k` cliffs, CDMX/Edomex vs. Guanajuato marginal rule, IPCC GWP inversion (`CH4` vs. `N2O`), and EU CBAM Art. 9 offset double-payment law. |
 | [ScjnInvalidaciones.lean](MxLaw/ScjnInvalidaciones.lean) | SCJN constitutional invalidations | 6 theorems: model classification implications, partial-invalidation witness pair, 868-candidate/496-audited/153-ruling partitions, 59 embedded high-severity records, and 5 directly checked `MxLaw.Gen` article flags (`CNPP Art. 167`, `LFGR Arts. 72-77`). |
 | [ReglamentosBrechas.lean](MxLaw/ReglamentosBrechas.lean) | Orphaned & overdue *Reglamentos* | 6 theorems: chained-clock delay arithmetic, expired deterministic-mandate transition rule, exact 161-reglamento partition (`15` orphaned / `1,304` arts.), 145-weekday transition bound for 2026 *Cine*, `4` overdue secondary-norm mandates (`3` express + `1` broader; `2` chained clocks), and structural `id`/`articles.length` anchoring to 10 `MxLaw.Gen` modules. |
 | [OptimoSalarial.lean](MxLaw/OptimoSalarial.lean) | Closed-form payroll optimality | 10 theorems proving pointwise optimality of `N*_τ(g)` for any wage distribution, the Payroll Reform Trilemma, 2-instrument zero-gap realizability, and exact bounds for the Eternal 2-Slope reform. |
@@ -98,7 +99,7 @@ To stay strictly honest about what a proof assistant certifies versus what belon
 | **Level 0 · Official source text** | Pinned corpus of 824 federal and state statutes (`data/provenance.json`) plus official DOF / SCJN captures verified by SHA-256. | Establishes exact text provenance; cannot detect gazette print errors until checked against official PDFs ([reviews/official_verifications.json](reviews/official_verifications.json)). |
 | **Level 1 · Outline & cross-reference graph** | **824 generated modules** (`MxLaw/Gen/*.lean`) + [Basic.lean](MxLaw/Basic.lean) checking `261,217` articles and `67,591` citations. | Certifies structural keys, `scanRefs`, and `scanDups` with zero missed duplicates. Does **not** execute statutory prose or validate legal effect. |
 | **Level 2 · Typed quantities, dates & definitions** | [Params.lean](MxLaw/Params.lean) (exact centavo `SMG`, `UMA`, RMF 2026 brackets, integration factors) and typed definitions across all formal modules. | Enforces exact integer sorts and explicit statutory parameters; cannot determine whether a future RMF or decree supersedes a parameter without updating the capture. |
-| **Level 3 · Executable rules, proofs & mechanism design** | **22 hand-written enacted modules** (`142` audited theorems) + quarantined `Iniciativas/` (`8`), `Cases/` (`6`), and `comparative/eu_mx_ai_act/` (`12`). | Certifies exact universal properties (`∀`), counterexamples, contradictions, constitutional-review overlays, regulatory-gap cascades, and before/after patch behavior of the encoded models. |
+| **Level 3 · Executable rules, proofs & mechanism design** | **23 hand-written enacted modules** (`149` audited theorems) + quarantined `Iniciativas/` (`8`), `Cases/` (`6`), and `comparative/eu_mx_ai_act/` (`12`). | Certifies exact universal properties (`∀`), counterexamples, contradictions, constitutional-review overlays, regulatory-gap cascades, carbon-tax cliffs/CBAM interactions, and before/after patch behavior of the encoded models. |
 | **Level 4 · Disputed facts, judgment & legal authority** | Explicitly **outside** the Lean kernel. Where literal text clashes with binding SCJN *jurisprudencia* or two statutory readings diverge, both readings are modeled side by side and tagged via `legal_status`. | Constitutionality, *vigencia*, open-textured standards, fact-finding, and policy choices belong strictly to courts, agencies, legislatures, and affected citizens. |
 
 > **Not legal advice:** Nothing in this repository or its web showcase constitutes legal, tax, labor, or compliance advice, nor an official determination of *vigencia*. Always consult the *Diario Oficial de la Federación*, state official gazettes, and qualified Mexican legal counsel.
@@ -110,7 +111,7 @@ To stay strictly honest about what a proof assistant certifies versus what belon
 Requires [elan](https://github.com/leanprover/elan) (pins `leanprover/lean4:v4.36.0`) and Python 3.11+ (stdlib only, no pip installs, no Mathlib). For AI coding agents, see [SKILL.md](SKILL.md) and [AGENTS.md](AGENTS.md).
 
 ```bash
-# 1. Build core + all 22 formal enacted modules + quarantined Iniciativas & Cases (~20 s)
+# 1. Build core + all 23 formal enacted modules + quarantined Iniciativas & Cases (~20 s)
 mapfile -t MODS < <(python3 -c 'import json; print("\n".join(m["lean_module"] for m in json.load(open("tools/modules.json"))["modules"]))')
 lake build "${MODS[@]}" Iniciativas Cases
 
@@ -131,7 +132,7 @@ python3 tools/check_evidence_parity.py
 # 5. Build and audit the standalone EU AI Act vs. Mexico AI Bill comparative package
 (cd comparative/eu_mx_ai_act && lake build EuMxAiCompare && lake env lean AuditCompare.lean)
 
-# 6. Optional: RAM-safe tiered kernel rebuild of all 849 enacted modules (16 GB RAM laptop)
+# 6. Optional: RAM-safe tiered kernel rebuild of all 850 enacted modules (16 GB RAM laptop)
 ./tools/build_all.sh 1 2 3
 ```
 
@@ -147,16 +148,16 @@ python3 tools/check_evidence_parity.py
 
 ## Repository Layout
 
-- `MxLaw/`: 25 hand-written Lean modules (`Basic`, `Params`, 22 formal analyses, `Mutation`) + `MxLaw/Gen/` (824 generated per-law modules; `849` total)
+- `MxLaw/`: 26 hand-written Lean modules (`Basic`, `Params`, 23 formal analyses, `Mutation`) + `MxLaw/Gen/` (824 generated per-law modules; `850` total)
 - `Iniciativas/`: quarantined pre-vote legislative bill modules (separate `[[lean_lib]]`, never imported by `MxLaw.lean`)
 - `Cases/`: quarantined topical and reader-requested cross-instrument case studies (separate `[[lean_lib]]`, never imported by `MxLaw.lean` or counted in `summary.json`)
 - `comparative/eu_mx_ai_act/`: standalone comparative Lean package importing `ValentinStrach/eu-law-lean`
-- `Audit.lean`, `AuditIniciativas.lean`, `AuditCases.lean` & `tools/audit.sh`: automated single-pass lexer + 824-law parity + `#print axioms` verification gates (`142` enacted + `8` bill + `6` case + `12` comparative = `168` audited theorems)
+- `Audit.lean`, `AuditIniciativas.lean`, `AuditCases.lean` & `tools/audit.sh`: automated single-pass lexer + 824-law parity + `#print axioms` verification gates (`149` enacted + `8` bill + `6` case + `12` comparative = `175` audited theorems)
 - `SKILL.md` & `AGENTS.md`: public agent skill and operating rules for AI coding and legal-analysis agents
 - `site/site-data.json` & `FINDINGS.md`: theorem-verified JSON contract and plain Markdown findings table
 - `data/`: pinned CSV exports (`laws.csv`, `units.csv`, `references.csv`, `definitions.csv`, `provenance.json`)
 - `faults/`: kernel-checked defect tables with `legal_status` triage (`confirmed_defects.csv`, `unresolved.csv`, `repealed_targets.csv`, `repealed_fracciones.csv`, `missing_fracciones.csv`, `duplicate_keys.csv`, `relative_range_defects.csv`, `SCHEMA.md`)
-- `reviews/`: official-source verifications, duplicate-key audit, UMA scan, abolished-organs & abrogated-laws audits, SCJN invalidations, orphaned & mandated reglamentos (`reglamentos_brechas_audit.json`), vacatio legis, relative/range verifications, full-statute JSON audits, 25 legislative patches, 2024-2026 Reform CI scorecard, and quarantined `reviews/iniciativas/` and `reviews/cases/` manifests
+- `reviews/`: official-source verifications, duplicate-key audit, UMA scan, abolished-organs & abrogated-laws audits, SCJN invalidations, orphaned & mandated reglamentos (`reglamentos_brechas_audit.json`), 79-law subnational carbon-tax audit (`impuestos_carbono_mexico_audit.json`), vacatio legis, relative/range verifications, full-statute JSON audits, 25 legislative patches, 2024-2026 Reform CI scorecard, and quarantined `reviews/iniciativas/` and `reviews/cases/` manifests
 - `tools/`: `modules.json`, `generate.py`, `lint_bill.py`, `export_site_data.py`, `export_faults.py`, `check_freshness.py`, `mcp_server.py`, `build_pages_redirect.py`, `check_site_agreement.py`, `check_evidence_parity.py`, `build_all.sh`, `audit.sh`
 - `docs/`: `MCP.md`, plus `index.html` & `404.html` lightweight GitHub Pages redirector (preserves legacy `#hash` deep links to `radar-normativo.com.mx`)
 - [CONTRIBUTING.md](CONTRIBUTING.md) · [CORRECTIONS.md](CORRECTIONS.md) · [CITATION.cff](CITATION.cff)
