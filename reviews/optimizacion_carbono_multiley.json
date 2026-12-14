@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "verified_date": "2026-12-14",
   "base_commit": "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8",
   "uma_2026_daily_centavos": 11731,
@@ -11,6 +11,7 @@
   "limitations_es": [
     "El efecto de primer orden de 30% en el ISR federal es condicional: exige utilidad fiscal suficiente, cumplimiento del artículo 27 de la LISR y que no operen restricciones de los artículos 16, 28 fracciones I, II o XXXII (la reforma del 13 de noviembre de 2026 fija 20% en art. 28 fr. XXXII con entrada en vigor el 1 de enero de 2027) ni pérdidas fiscales; el gasto deducible también puede incidir en la base de PTU (art. 9), sin implicar un ahorro automático adicional de 10% por los topes individuales de PTU.",
     "Tanto el artículo 35 de Zacatecas como el artículo 47-AQ de Yucatán exigen expresamente acreditar reducciones efectivas con documentación contable y jurídicamente procedente; además Yucatán excluye los estímulos del artículo 47-AQ-Bis del cálculo de disminución y prohíbe generar saldos a favor. Los contraejemplos modelan reducciones documentadas seguidas de repunte bajo tasa constante y emisiones arriba de exenciones en cada periodo.",
+    "Los artículos 35 (Zacatecas), 47-AQ (Yucatán) y 52-duotricies (Tamaulipas) otorgan la rebaja «del impuesto que le corresponda pagar en el ejercicio inmediato siguiente en el que se observe la disminución». El módulo lo lee como el ejercicio posterior a la caída (donde 50,000, 40,000 y 70,000 t pagan menos que 50,000 constantes); también puede leerse como el mismo ejercicio en que se observa la caída, caso en el cual ese ejemplo de tres años deja de aplicar pero 100 y 80 siguen pagando menos que 95 y 80, igual que en Colima.",
     "El teorema de Yucatán mantiene fijas las emisiones reales de gas natural (eNg) al variar deducciones admisibles bajo el artículo 47-AQ-Bis; una inversión que reduzca físicamente el consumo de gas sí reduce eNg directamente. Con la UMA de 2026 ($117.31), multiplicar 700 t × 2.70 UMA da $221,715.90 exactos ($221,718.00 si la cuota unitaria se redondea primero a $316.74).",
     "En Guanajuato, la cuota neta modelada de $10.50/t aplica a toneladas gravables de gas natural bajo la combinación expresa del transitorio cuarto y el artículo 78-Y fracción III; la exención de las primeras 35 t (fracción I) se mantiene separada porque el artículo 78-Y indica «alguno de los estímulos siguientes, según corresponda». En Querétaro, el transitorio quinto para 2026 permite además reducir la base con sellos estatales de SEDESU.",
     "El ejemplo de $17,596,500 en Tamaulipas corresponde a 50,000 t que no son de gas natural y sin otros estímulos (con gas natural elegible en 2026 el pago con 85% de reducción es $2,639,475). El análisis de fraccionamiento supone contribuyentes legalmente distintos y no modela costos societarios ni normas antiabuso; el artículo 5o.-A del CFF es federal y su mención es únicamente de cautela general."
@@ -28,7 +29,19 @@
       "evidence": [
         "yucatan_47aq_ter_93pct",
         "yucatan_47aq_ter_exclusividad"
-      ]
+      ],
+      "figure": {
+        "gas_tons": 10000,
+        "other_tons": 0,
+        "deduction_tons_before": 500,
+        "deduction_tons_after": 5500,
+        "gas_reduction_pct": 93,
+        "rate_uma_hundredths": 270,
+        "base_tons_with_gas_option": 700,
+        "base_tons_with_clean_option": 4500,
+        "base_tons_if_additive": 0,
+        "tax_centavos": 22171590
+      }
     },
     {
       "id": "premio_interanual_contamina_mas",
@@ -44,14 +57,55 @@
         "zacatecas_art35_yoy",
         "yucatan_47aq_yoy",
         "tamaulipas_52_duotricies_yoy"
-      ]
+      ],
+      "figure": {
+        "drop_pct": 20,
+        "next_year": [
+          {
+            "state": "Zacatecas",
+            "rebate_pct": 20
+          },
+          {
+            "state": "Yucatán",
+            "rebate_pct": 15
+          },
+          {
+            "state": "Tamaulipas",
+            "rebate_pct": 15
+          }
+        ],
+        "same_year": [
+          {
+            "state": "Colima",
+            "rebate_pct": 15
+          }
+        ],
+        "flat_tons": [
+          50000,
+          50000,
+          50000
+        ],
+        "dip_tons": [
+          50000,
+          40000,
+          70000
+        ],
+        "same_year_low": [
+          95,
+          80
+        ],
+        "same_year_high": [
+          100,
+          80
+        ]
+      }
     },
     {
       "id": "subsidio_lisr_y_dispersion_46x",
       "order": 3,
       "short_title_es": "El costo por tonelada puede variar más de 46 veces",
-      "headline_es": "Bajo deducibilidad plena en el ISR federal de 30% (LISR arts. 9, 25, 27 y 28), el costo marginal neto por tonelada va de $10.50 en gas natural con descuento en Guanajuato a $484.49 en Querétaro.",
-      "summary_es": "Con un modelo explícito de ISR corporativo de 30% (LISR art. 9), si una empresa rentable deduce plenamente su impuesto estatal al carbono (arts. 25 fr. III, 27 y 28) sin tope activo de pérdidas ni restricciones del art. 16 o art. 28 frs. I, II y XXXII, cada peso estatal reduce el ISR federal en 30 centavos y deja un efecto neto de primer orden de 70 centavos. Al combinar la exención federal del IEPS al gas natural (art. 8o.), la reducción de 80% de base al gas natural en Guanajuato (transitorio cuarto) y la reducción de 25% de cuota para participantes del mercado federal de emisiones (art. 78-Y fr. III, separada de la exención de 35 t de la fr. I), la tasa marginal neta baja a $10.50 por tonelada frente a $484.49 en Querétaro (5.9 UMA × 70%, redondeo final único): más de 46 veces de diferencia sobre la misma tonelada de CO₂.",
+      "headline_es": "Al comparar el caso más reducido de Guanajuato ($15.00 por tonelada de gas natural) con la cuota completa de Querétaro ($692.13), la diferencia ya es de 46 veces antes del ISR; si el impuesto estatal se deduce en el ISR de 30%, ambos bajan 30% ($10.50 y $484.49) y la Federación absorbe esa parte.",
+      "summary_es": "Aquí se combinan dos efectos distintos que conviene leer por separado. Primero, con las reducciones que el propio texto de Guanajuato acumula en su transitorio cuarto y en el artículo 78-Y fracción III (80% menos base para gas natural más 25% menos cuota para participantes del mercado federal de emisiones, aparte de la exención federal del IEPS al gas natural en el art. 8o.), una tonelada gravable de gas natural queda en $15.00 frente a $692.13 de la cuota completa en Querétaro (5.9 UMA con UMA de $117.31): 46 veces de diferencia al comparar el caso más reducido de un estado con la cuota plena de otro. Segundo, si una empresa rentable deduce plenamente el impuesto estatal en el ISR federal de 30% (LISR arts. 9, 25 fr. III, 27 y 28), ambas cifras bajan 30% (a $10.50 y $484.49, manteniendo la misma relación de 46 veces) y la hacienda federal absorbe ese 30%.",
       "lean_theorems": [
         "MxLaw.OptimizacionCarbono.subsidio_cruzado_lisr_y_dispersion_efectiva_46x"
       ],
@@ -63,25 +117,133 @@
         "lieps_art8_gas_natural",
         "guanajuato_trans4_gas_mas_sce",
         "queretaro_83bis11_rate"
-      ]
+      ],
+      "figure": {
+        "low": {
+          "state": "Guanajuato",
+          "rate_centavos": 10000,
+          "gas_base_reduction_pct": 80,
+          "market_rate_reduction_pct": 25
+        },
+        "high": {
+          "state": "Querétaro",
+          "rate_uma_hundredths": 590
+        },
+        "income_tax_pct": 30
+      }
     },
     {
-      "id": "acantilado_2041_y_frontera_pareto",
+      "id": "tamaulipas_gas_2041",
       "order": 4,
       "short_title_es": "Tamaulipas elimina el descuento al gas en 2041",
-      "headline_es": "El artículo 52-tertricies duplica el factor de pago al gas natural el 1 de enero de 2041 (de 50% a 0% de reducción), y Lean demuestra la frontera de Pareto entre exentar pequeños emisores y evitar fraccionamiento.",
-      "summary_es": "En su dominio legal de 2024 a 2041, la tabla del artículo 52-tertricies de Tamaulipas reduce el estímulo sobre el pago de gas natural en pasos de cuando mucho 5 puntos al año hasta llegar a 50% en 2040, y cae a 0% en 2041, duplicando el factor de pago a emisiones y cuota constantes. Además, como el artículo 52-tertricies reduce el pago y no la masa emitida, una planta de gas natural arriba de 25,000 t sigue cruzando el umbral del artículo 52-quatertricies ($2,639,475 en 2026 para 50,000 t de gas natural frente a $17,596,500 sin gas ni otros estímulos). Lean demuestra de forma conductual que ninguna tarifa con umbral positivo por entidad puede exentar pequeños emisores y ser subaditiva al mismo tiempo, definiendo una frontera de Pareto de dos puntos que domina a los esquemas estatales actuales.",
+      "headline_es": "La tabla del artículo 52-tertricies baja el descuento al gas natural en pasos de cuando mucho 5 puntos al año hasta llegar a 50% en 2040, y cae a 0% el 1 de enero de 2041, duplicando el factor de pago de un día a otro.",
+      "summary_es": "Entre 2024 y 2040, el artículo 52-tertricies de la Ley de Hacienda de Tamaulipas reduce el estímulo sobre el pago por emisiones de gas natural de forma gradual: de 90% en 2024 y 2025 hasta 50% en 2040, sin bajar nunca más de 5 puntos porcentuales entre un año y el siguiente. El 1 de enero de 2041 el descuento desaparece de golpe (de 50% a 0%), lo que duplica el factor de pago a emisiones y cuota constantes. Además, como el artículo 52-tertricies reduce el pago y no las toneladas emitidas, una planta de gas natural arriba de 25,000 t sigue cruzando el umbral del artículo 52-quatertricies.",
       "lean_theorems": [
         "MxLaw.OptimizacionCarbono.tamaulipas_acantilado_2041_y_fraccionamiento",
-        "MxLaw.OptimizacionCarbono.frontera_pareto_diseno_impuesto_carbono",
         "MxLaw.OptimizacionCarbono.normas_multiley_ancladas_en_corpus"
       ],
       "evidence": [
         "tamaulipas_52_tertricies_tabla",
-        "tamaulipas_52_quatertricies_umbral",
-        "cff_art5a_razon_negocios",
         "lgcc_art94_sce"
-      ]
+      ],
+      "figure": {
+        "schedule": [
+          {
+            "year": 2024,
+            "reduction_pct": 90
+          },
+          {
+            "year": 2025,
+            "reduction_pct": 90
+          },
+          {
+            "year": 2026,
+            "reduction_pct": 85
+          },
+          {
+            "year": 2027,
+            "reduction_pct": 85
+          },
+          {
+            "year": 2028,
+            "reduction_pct": 80
+          },
+          {
+            "year": 2029,
+            "reduction_pct": 80
+          },
+          {
+            "year": 2030,
+            "reduction_pct": 75
+          },
+          {
+            "year": 2031,
+            "reduction_pct": 75
+          },
+          {
+            "year": 2032,
+            "reduction_pct": 70
+          },
+          {
+            "year": 2033,
+            "reduction_pct": 70
+          },
+          {
+            "year": 2034,
+            "reduction_pct": 65
+          },
+          {
+            "year": 2035,
+            "reduction_pct": 65
+          },
+          {
+            "year": 2036,
+            "reduction_pct": 60
+          },
+          {
+            "year": 2037,
+            "reduction_pct": 60
+          },
+          {
+            "year": 2038,
+            "reduction_pct": 55
+          },
+          {
+            "year": 2039,
+            "reduction_pct": 55
+          },
+          {
+            "year": 2040,
+            "reduction_pct": 50
+          },
+          {
+            "year": 2041,
+            "reduction_pct": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "umbral_y_division",
+      "order": 5,
+      "short_title_es": "Un umbral por contribuyente premia dividir la empresa",
+      "headline_es": "Con cualquier umbral positivo por contribuyente, una tarifa no puede exentar a emisores pequeños y al mismo tiempo volver inútil dividir una empresa en varias.",
+      "summary_es": "En Tamaulipas, bajo el umbral de 25,000 toneladas por contribuyente del artículo 52-quatertricies (3 UMA = $351.93/t con UMA de 2026), una sola empresa que emita 50,000 t sin gas natural ni otros estímulos paga $17,596,500 al año ($2,639,475 si son 50,000 t de gas natural elegible en 2026 con 85% de reducción de pago), mientras que dos empresas legalmente distintas de 25,000 t cada una pagan $0. Lean demuestra que esta tensión no depende solo de Tamaulipas ni de cobrar sobre toda la base: con cualquier umbral positivo por persona moral (incluso si solo se cobra el excedente, donde el ahorro aún sería de $8,798,250), es matemáticamente imposible exentar pequeños emisores y eliminar el incentivo a dividir la operación. El ejemplo supone contribuyentes legalmente distintos y no modela reglas antiabuso ni costos societarios.",
+      "lean_theorems": [
+        "MxLaw.OptimizacionCarbono.tamaulipas_acantilado_2041_y_fraccionamiento",
+        "MxLaw.OptimizacionCarbono.frontera_pareto_diseno_impuesto_carbono"
+      ],
+      "evidence": [
+        "tamaulipas_52_quatertricies_umbral",
+        "cff_art5a_razon_negocios"
+      ],
+      "figure": {
+        "threshold_tons": 25000,
+        "rate_uma_hundredths": 300,
+        "tons": 50000,
+        "entities": 2,
+        "gas_reduction_pct_2026": 85
+      }
     }
   ],
   "quotes": {

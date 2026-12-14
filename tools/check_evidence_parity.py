@@ -391,11 +391,11 @@ def check_carbon_optimization_parity() -> None:
 
     audit = json.loads((ROOT / "reviews/optimizacion_carbono_multiley.json").read_text("utf8"))
     src = (ROOT / "MxLaw/OptimizacionCarbono.lean").read_text("utf8")
-    assert audit["schema_version"] == 1
+    assert audit["schema_version"] == 2
     assert audit["base_commit"] == "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8"
     assert audit["uma_2026_daily_centavos"] == 11731
     assert audit.get("epistemic_note_es") and audit.get("normalization_note_es")
-    assert isinstance(audit.get("limitations_es"), list) and len(audit["limitations_es"]) >= 5
+    assert isinstance(audit.get("limitations_es"), list) and len(audit["limitations_es"]) >= 6
 
     # Parse actual anchored statutes and article lists directly from Lean Theorem 6
     m_anc = re.search(r"theorem normas_multiley_ancladas_en_corpus :(.*?)by\n  decide \+kernel", src, re.S)
@@ -436,14 +436,25 @@ def check_carbon_optimization_parity() -> None:
             assert body is not None and txt in body, f"Quote {qk} not verbatim in unit_texts.parquet ({lid} {uid})"
 
     findings = audit["findings"]
-    assert len(findings) == 4 and [f["order"] for f in findings] == [1, 2, 3, 4]
+    expected_ids = [
+        "yucatan_desplazamiento_limpias",
+        "premio_interanual_contamina_mas",
+        "subsidio_lisr_y_dispersion_46x",
+        "tamaulipas_gas_2041",
+        "umbral_y_division",
+    ]
+    assert [f["id"] for f in findings] == expected_ids, [f["id"] for f in findings]
+    assert [f["order"] for f in findings] == [1, 2, 3, 4, 5]
     declared_theorems = set(re.findall(r"^theorem ([A-Za-z0-9_]+)", src, re.M))
     seen_theorems: set[str] = set()
     for f in findings:
         st = f["short_title_es"]
         assert 0 < len(st) <= 60, f"short_title_es too long ({len(st)}): {st}"
+        assert isinstance(f.get("figure"), dict) and f["figure"], f"Missing figure object on {f['id']}"
         for text_field in (st, f["headline_es"], f["summary_es"]):
             assert "Lean 4" not in text_field, f"Disallowed 'Lean 4' in {f['id']}"
+            for banned in ("subaditiva", "conductual", "domina a los esquemas", "frontera de Pareto"):
+                assert banned.lower() not in text_field.lower(), f"Disallowed jargon {banned!r} in {f['id']}"
         for full_thm in f["lean_theorems"]:
             assert full_thm.startswith("MxLaw.OptimizacionCarbono."), full_thm
             short_thm = full_thm.split(".")[-1]
@@ -452,8 +463,14 @@ def check_carbon_optimization_parity() -> None:
         for ev in f["evidence"]:
             assert ev in quotes, f"Unknown quote key {ev} in {f['id']}"
     assert seen_theorems == declared_theorems and len(seen_theorems) == 6, (seen_theorems, declared_theorems)
+    # Cross-check figure numerical invariants
+    by_id = {f["id"]: f["figure"] for f in findings}
+    yuc = by_id["yucatan_desplazamiento_limpias"]
+    assert (yuc["base_tons_with_gas_option"] * yuc["rate_uma_hundredths"] * audit["uma_2026_daily_centavos"]) // 100 == yuc["tax_centavos"] == 22171590
+    sched = by_id["tamaulipas_gas_2041"]["schedule"]
+    assert len(sched) == 18 and sched[0] == {"year": 2024, "reduction_pct": 90} and sched[-2] == {"year": 2040, "reduction_pct": 50} and sched[-1] == {"year": 2041, "reduction_pct": 0}
     source_note = " + verbatim parquet check" if unit_lookup is not None else ""
-    print(f"[evidence parity] Multi-law carbon optimization: {len(anc_laws)} laws / {anc_art_count} articles + {len(quotes)} SHA-256 quotes{source_note} + 4 Spanish findings + 6 Lean theorems verified.")
+    print(f"[evidence parity] Multi-law carbon optimization v2: {len(anc_laws)} laws / {anc_art_count} articles + {len(quotes)} SHA-256 quotes{source_note} + 5 Spanish findings with figure data + 6 Lean theorems verified.")
 
 
 check_scjn_parity()
