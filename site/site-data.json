@@ -39,7 +39,7 @@
     "hand_modules": 26,
     "formal_modules": 23,
     "mutation_tests": 8,
-    "audited_theorems": 149,
+    "audited_theorems": 148,
     "proposals_total": 25,
     "proposals_hygiene": 15,
     "proposals_alternatives": 10,
@@ -15587,49 +15587,42 @@
       "module": "ImpuestosCarbono",
       "theorem": "tamaulipas_25000t_whole_base_cliff_2026",
       "file": "MxLaw/ImpuestosCarbono.lean",
-      "line": 283
+      "line": 266
     },
     {
       "full_name": "MxLaw.ImpuestosCarbono.morelos_sce_regressive_inversion_and_cliffs_2026",
       "module": "ImpuestosCarbono",
       "theorem": "morelos_sce_regressive_inversion_and_cliffs_2026",
       "file": "MxLaw/ImpuestosCarbono.lean",
-      "line": 298
+      "line": 281
     },
     {
       "full_name": "MxLaw.ImpuestosCarbono.cdmx_edomex_monthly_cliff_vs_guanajuato_marginal",
       "module": "ImpuestosCarbono",
       "theorem": "cdmx_edomex_monthly_cliff_vs_guanajuato_marginal",
       "file": "MxLaw/ImpuestosCarbono.lean",
-      "line": 317
+      "line": 300
     },
     {
       "full_name": "MxLaw.ImpuestosCarbono.gwp_cross_state_inversion_ch4_vs_n2o",
       "module": "ImpuestosCarbono",
       "theorem": "gwp_cross_state_inversion_ch4_vs_n2o",
       "file": "MxLaw/ImpuestosCarbono.lean",
-      "line": 343
-    },
-    {
-      "full_name": "MxLaw.ImpuestosCarbono.cbam_art9_offset_double_payment_and_domestic_split",
-      "module": "ImpuestosCarbono",
-      "theorem": "cbam_art9_offset_double_payment_and_domestic_split",
-      "file": "MxLaw/ImpuestosCarbono.lean",
-      "line": 357
+      "line": 326
     },
     {
       "full_name": "MxLaw.ImpuestosCarbono.carbon_tax_atlas_partition_and_spread_2026",
       "module": "ImpuestosCarbono",
       "theorem": "carbon_tax_atlas_partition_and_spread_2026",
       "file": "MxLaw/ImpuestosCarbono.lean",
-      "line": 410
+      "line": 341
     },
     {
       "full_name": "MxLaw.ImpuestosCarbono.carbon_tax_statutes_anchored_in_generated_corpus",
       "module": "ImpuestosCarbono",
       "theorem": "carbon_tax_statutes_anchored_in_generated_corpus",
       "file": "MxLaw/ImpuestosCarbono.lean",
-      "line": 435
+      "line": 366
     }
   ],
   "editorial_scalars": {

@@ -1,6 +1,6 @@
 ---
 name: mexican-law-lean-verifier
-description: Inspect, query, and formally verify Mexican federal and state legislation (824 laws, 149+ audited Lean theorems, SCJN invalidations, orphaned/mandated reglamentos, subnational carbon taxes, quarantined pre-vote bills, and comparative EU-vs-MX proofs) using CoyStan/lean-mexican-law.
+description: Inspect, query, and formally verify Mexican federal and state legislation (824 laws, 148+ audited Lean theorems, SCJN invalidations, orphaned/mandated reglamentos, subnational carbon taxes, quarantined pre-vote bills, and comparative EU-vs-MX proofs) using CoyStan/lean-mexican-law.
 ---
 
 # Mexican Law in Lean: Agent Skill
@@ -13,7 +13,7 @@ Never mix quarantined tracks into enacted-law counts (`MxLaw/`, `summary.json`, 
 
 | Path | Track | Contents | Audit Gate |
 | --- | --- | --- | --- |
-| `MxLaw/*.lean` + `MxLaw/Gen/L_*.lean` | **Enacted Law** | 26 hand-written modules (23 formal analyses + `Basic`, `Params`, `Mutation`) + 824 generated per-law modules (475 federal + 349 state) | `Audit.lean` (`149` theorems) |
+| `MxLaw/*.lean` + `MxLaw/Gen/L_*.lean` | **Enacted Law** | 26 hand-written modules (23 formal analyses + `Basic`, `Params`, `Mutation`) + 824 generated per-law modules (475 federal + 349 state) | `Audit.lean` (`148` theorems) |
 | `Iniciativas/*.lean` | **Quarantined Bills** | Pre-vote legislative proposals (e.g., Senate AI Bill `LXVI/3PPO-383/165643`). Never imported by `MxLaw.lean`. | `AuditIniciativas.lean` (`8` theorems) |
 | `Cases/*.lean` | **Quarantined Case Studies** | Reader-requested or topical multi-instrument analyses (e.g., `LeyAgraria_PueblosAfromexicanos`). Never imported by `MxLaw.lean`. | `AuditCases.lean` (`6` theorems) |
 | `comparative/eu_mx_ai_act/` | **Comparative Bridge** | Standalone Lean package importing `ValentinStrach/eu-law-lean` alongside Mexico's AI Bill (`12` theorems, `34` `#guard` startup checks). | `AuditCompare.lean` |

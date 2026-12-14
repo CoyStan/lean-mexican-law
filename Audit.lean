@@ -209,11 +209,10 @@ three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) appears.
 #print axioms MxLaw.ReglamentosBrechas.mandated_reglamentos_deadlines_and_chains
 #print axioms MxLaw.ReglamentosBrechas.orphaned_reglamentos_anchored_in_generated_corpus
 
--- 11. Mexican subnational & federal carbon taxes (79 state fiscal laws, 12 GHG tax states, EU CBAM Art. 9)
+-- 11. Mexican subnational & federal carbon taxes (79 state fiscal laws, 11 uninvalidated + 1 SCJN-invalidated GHG states)
 #print axioms MxLaw.ImpuestosCarbono.tamaulipas_25000t_whole_base_cliff_2026
 #print axioms MxLaw.ImpuestosCarbono.morelos_sce_regressive_inversion_and_cliffs_2026
 #print axioms MxLaw.ImpuestosCarbono.cdmx_edomex_monthly_cliff_vs_guanajuato_marginal
 #print axioms MxLaw.ImpuestosCarbono.gwp_cross_state_inversion_ch4_vs_n2o
-#print axioms MxLaw.ImpuestosCarbono.cbam_art9_offset_double_payment_and_domestic_split
 #print axioms MxLaw.ImpuestosCarbono.carbon_tax_atlas_partition_and_spread_2026
 #print axioms MxLaw.ImpuestosCarbono.carbon_tax_statutes_anchored_in_generated_corpus

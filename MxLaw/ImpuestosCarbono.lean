@@ -9,7 +9,7 @@ import MxLaw.Gen.L_cdmx_codigo_fiscal
 import MxLaw.Gen.L_ley_del_impuesto_especial_sobre_produccion_y_servicios
 
 /-!
-# Mexican Subnational and Federal Carbon Taxes: 32-State Atlas, Cliffs, GWP Inversion, and EU CBAM Offset Model
+# Mexican Subnational and Federal Carbon Taxes: 32-State Atlas, Threshold Jumps, and GWP Inversion
 
 Formalizes structural and arithmetic findings from scanning all 79 state fiscal/hacienda laws
 across all 32 Mexican states plus Federal LIEPS (Arts. 2o fr. I inc. H, 5o, 8o, 13) in the
@@ -18,17 +18,17 @@ Verbatim statutory excerpts (with per-quote SHA-256 digests and raw SCJN invalid
 live in `reviews/impuestos_carbono_mexico_audit.json` and are verified against this module by
 `tools/check_evidence_parity.py`.
 
-Key findings verified here:
+Key findings verified here (6 theorems):
 1. **Complete 32-State Ledger (79 state fiscal laws scanned):** 11 states with GHG carbon-tax
    texts carrying no raw SCJN invalidation notice (`6` UMA-indexed + `5` fixed-MXN), 1 state
    whose GHG carbon tax was explicitly invalidated by the SCJN (`Baja California`,
-   `Controversia Constitucional 119/2020`, effective `2024-03-15`, excluded from the active
-   rate ranking), 9 states with non-GHG environmental/ecological/extraction taxes, and 11
-   states with none in pinned fiscal laws (`11 + 1 + 9 + 11 = 32`).
+   `Controversia Constitucional 119/2020`, effective `2024-03-15`, excluded from the rate
+   ranking), 9 states with non-GHG environmental/ecological/extraction taxes, and 11 states
+   with none in pinned fiscal laws (`11 + 1 + 9 + 11 = 32`).
 2. **11.9x Statutory Price Spread (UMA effective `2026-02-01` = `$117.31`):** Across the 11
    uninvalidated states, list-derived minimum is `$58.00/tCO2e` (Estado de México) and maximum
    is `$692.13/tCO2e` (Querétaro, `5.9 UMA`).
-3. **Tamaulipas `$8.80M MXN` Whole-Base Cliff (`Art. 52-quatertricies`):** Under an annual
+3. **Tamaulipas `$8.80M MXN` Whole-Base Jump (`Art. 52-quatertricies`):** Under an annual
    constant-UMA no-incentives model of literal `Art. 52-quatertricies` + `52-octovicies` +
    `52-quintricies` (`3 UMA/t`; monthly payment/reconciliation governed by `Art. 52-novovicies`),
    `25,000 t = $0` vs. `25,001 t = $8,798,601.93 MXN` (whereas a marginal excess rule owes
@@ -38,20 +38,16 @@ Key findings verified here:
    While `sceOperativo = false` (current pre-operational status), a non-SCE plant at `99,999 t`
    owes `$10,323,176.76` (floor centavos; `$10,323,176.77` nearest centavo; quarterly payment
    under `Art. 58-quinquies-5`), over 10x the `$1,000,000` flat fee of a `1,000,000 t` SCE
-   plant, with `+$500,000` single-ton step cliffs at `1,000,001 t` and `2,000,001 t`. Once
+   plant, with `+$500,000` single-ton step jumps at `1,000,001 t` and `2,000,001 t`. Once
    `sceOperativo = true`, `Transitorio Tercero` (`transitory:tercero#13`) excludes SCE
    participants from payment (`$0`).
-5. **CDMX / Edomex 1-Ton Monthly Cliffs vs. Guanajuato Marginal Exemption:** Exact `999 kg ->
+5. **CDMX / Edomex 1-Ton Monthly Jumps vs. Guanajuato Marginal Exemption:** Exact `999 kg ->
    1,000 kg` jumps in CDMX (`$60`) and Edomex (`$58`) vs. Guanajuato's continuous marginal
    `35 t` rule (`∀ t ≥ 35`).
-6. **Cross-State IPCC GWP Inversion:** Proved directly over the structured state records:
-   IPCC AR5 states (`CH4 = 28`, `N2O = 265`) weight methane strictly heavier than Morelos
-   (`CH4 = 23`), while Morelos weights nitrous oxide (`N2O = 296`) strictly heavier than AR5.
-7. **Conditional EU CBAM Art. 9 Offset Model:** Under the explicit economic-model assumption
-   that `rState ≤ pCbam` and EU CBAM Art. 9 credits only cash tax effectively paid (`(T - k) * rState`)
-   and not domestic offsets `k` priced at `cOff > 0`, offsetting strictly increases an EU
-   exporter's combined cost by exact `k * cOff`, while strictly saving a domestic non-exporter
-   `k * (rState - cOff)` whenever `0 < k` and `cOff < rState`.
+6. **Cross-State IPCC GWP Inversion & Generated-Corpus Anchoring:** Proved directly over the
+   structured state records: IPCC AR5 states (`CH4 = 28`, `N2O = 265`) weight methane strictly
+   heavier than Morelos (`CH4 = 23`), while Morelos weights nitrous oxide (`N2O = 296`) strictly
+   heavier than AR5; plus exact compiled statute & active article-key anchoring in `MxLaw.Gen`.
 
 Epistemic boundary: certifies exact arithmetic consequences of the pinned statutory texts and
 explicitly stated models. Absence of a raw SCJN invalidation notice does not establish
@@ -258,19 +254,6 @@ def monthlyWholeBaseKgTax (rateCentavosPerTon : Centavos) (kg : Nat) : Centavos 
 def guanajuatoAnnualTax (tons : Nat) : Centavos :=
   if tons ≤ 35 then 0 else (tons - 35) * 10000
 
-/-- Conditional economic model of combined Mexico + EU CBAM cost assuming `rState ≤ pCbam` and
-    that EU CBAM Art. 9 deducts only the cash state carbon tax effectively paid (`(T - k) * rState`)
-    and does not credit domestic offset certificates `k` purchased at unit cost `cOff`. -/
-def combinedCostWithOffsets (T k pCbam rState cOff : Nat) : Nat :=
-  let cashStateTax := (T - k) * rState
-  let offsetSpend := k * cOff
-  let cbamPayable := T * pCbam - cashStateTax
-  cashStateTax + offsetSpend + cbamPayable
-
-/-- Pure domestic non-exporter cost (zero CBAM exposure) when offsetting `k` of `T` tons. -/
-def domesticCostWithOffsets (T k rState cOff : Nat) : Nat :=
-  (T - k) * rState + k * cOff
-
 /-- Helper: true iff `law` contains an unrepealed compiled article with exact key `k`. -/
 def hasActiveArticle (law : MxLaw.Law) (k : String) : Bool :=
   law.articles.any (fun u => u.key == k && !u.repealed)
@@ -349,59 +332,7 @@ theorem gwp_cross_state_inversion_ch4_vs_n2o :
       | _, _ => false)).length = 4 := by
   decide
 
-/-- Theorem 5 (Conditional Economic Model: EU CBAM Art. 9 Offset Double-Payment vs. Domestic Split):
-    Under the explicit model assumptions `k ≤ T`, `rState ≤ pCbam`, and cash-only CBAM Art. 9
-    deduction of `(T - k) * rState`, offsetting `k > 0` tons at `cOff > 0` strictly INCREASES
-    an EU exporter's combined (Mexico + EU CBAM) cost by exact `k * cOff`, while for a domestic
-    non-exporter with `cOff < rState` the exact same offset strictly SAVES `k * (rState - cOff)`. -/
-theorem cbam_art9_offset_double_payment_and_domestic_split
-    (T k pCbam rState cOff : Nat)
-    (hk : k ≤ T) (hLe : rState ≤ pCbam) :
-    combinedCostWithOffsets T k pCbam rState cOff =
-      combinedCostWithOffsets T 0 pCbam rState cOff + k * cOff ∧
-    (0 < k → 0 < cOff →
-      combinedCostWithOffsets T 0 pCbam rState cOff <
-        combinedCostWithOffsets T k pCbam rState cOff) ∧
-    (cOff ≤ rState →
-      domesticCostWithOffsets T k rState cOff + k * (rState - cOff) =
-        domesticCostWithOffsets T 0 rState cOff) ∧
-    (0 < k → cOff < rState →
-      domesticCostWithOffsets T k rState cOff <
-        domesticCostWithOffsets T 0 rState cOff) := by
-  have hCashLe : (T - k) * rState ≤ T * pCbam := by
-    calc
-      (T - k) * rState ≤ T * rState := Nat.mul_le_mul_right rState (Nat.sub_le T k)
-      _ ≤ T * pCbam := Nat.mul_le_mul_left T hLe
-  have hCash0Le : T * rState ≤ T * pCbam := Nat.mul_le_mul_left T hLe
-  have hCombEq :
-      combinedCostWithOffsets T k pCbam rState cOff =
-        combinedCostWithOffsets T 0 pCbam rState cOff + k * cOff := by
-    unfold combinedCostWithOffsets
-    simp only [Nat.sub_zero, Nat.zero_mul, Nat.add_zero]
-    omega
-  have hDomEq : cOff ≤ rState →
-      domesticCostWithOffsets T k rState cOff + k * (rState - cOff) =
-        domesticCostWithOffsets T 0 rState cOff := by
-    intro hcLe
-    unfold domesticCostWithOffsets
-    simp only [Nat.sub_zero, Nat.zero_mul, Nat.add_zero]
-    have hSplit : (T - k) * rState + k * rState = T * rState := by
-      rw [← Nat.add_mul, Nat.sub_add_cancel hk]
-    have hK : k * cOff + k * (rState - cOff) = k * rState := by
-      rw [← Nat.mul_add, Nat.add_sub_of_le hcLe]
-    omega
-  refine ⟨hCombEq, ?_, hDomEq, ?_⟩
-  · intro hkPos hcPos
-    rw [hCombEq]
-    have hProdPos : 0 < k * cOff := Nat.mul_pos hkPos hcPos
-    omega
-  · intro hkPos hcLt
-    have hEq := hDomEq (Nat.le_of_lt hcLt)
-    have hDiffPos : 0 < rState - cOff := Nat.sub_pos_of_lt hcLt
-    have hProdPos : 0 < k * (rState - cOff) := Nat.mul_pos hkPos hDiffPos
-    omega
-
-/-- Theorem 6 (Exhaustive 32-State Ledger & List-Derived 2026 Price Spread):
+/-- Theorem 5 (Exhaustive 32-State Ledger & List-Derived 2026 Price Spread):
     All 32 rows of `padron32Estados` have distinct state names and sum to 79 state fiscal laws:
     11 uninvalidated GHG states (`6` UMA-indexed + `5` fixed-MXN), 1 SCJN-invalidated GHG state
     (`Baja California`, `CC 119/2020`), 9 other environmental/extraction states, and 11 with none.
@@ -429,7 +360,7 @@ theorem carbon_tax_atlas_partition_and_spread_2026 :
     69213 > 11 * 5800 := by
   decide
 
-/-- Theorem 7 (Generated-Corpus Statute & Article-Key Anchoring): Six headline state fiscal
+/-- Theorem 6 (Generated-Corpus Statute & Article-Key Anchoring): Six headline state fiscal
     codes plus Federal LIEPS compile into `MxLaw.Gen` with exact matching `id`, `edition`,
     `articles.length`, AND active (`repealed = false`) key carbon-tax article identifiers. -/
 theorem carbon_tax_statutes_anchored_in_generated_corpus :

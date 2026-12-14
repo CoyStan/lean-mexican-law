@@ -20,7 +20,7 @@ Generated deterministically from [site/site-data.json](site/site-data.json) by `
 | Active *salario mínimo* articles classified | **938** across **260** laws |
 | Verified legislative proposals (`hygiene` + `alternatives`) | **25** (15 + 10) |
 | Total Lean modules (`hand-written` + `per-law`) | **850** (26 + 824) |
-| Axiom-audited theorems (`Audit.lean`) | **149** (standard axioms only) |
+| Axiom-audited theorems (`Audit.lean`) | **148** (standard axioms only) |
 
 ## Key Machine-Checked Monetary & Structural Figures
 
@@ -33,7 +33,7 @@ Generated deterministically from [site/site-data.json](site/site-data.json) by `
 | CPEUM art. 54 coalition vs. party seats | [/#art54](https://radar-normativo.com.mx/#art54) | `334` seats vs. `310` cap (`+24`) |
 | CFF art. 82 orphan sanctions (repealed `2013`) | [/#cff](https://radar-normativo.com.mx/#cff) | `2` fines still updated in RMF `2026` |
 
-## Audited Lean Theorems (149)
+## Audited Lean Theorems (148)
 
 | # | Module | Theorem | Source |
 | ---: | --- | --- | --- |
@@ -179,12 +179,11 @@ Generated deterministically from [site/site-data.json](site/site-data.json) by `
 | 140 | `MxLaw.ReglamentosBrechas` | `corpus_certified_orphans_exact_counts` | [MxLaw/ReglamentosBrechas.lean#L331](MxLaw/ReglamentosBrechas.lean#L331) |
 | 141 | `MxLaw.ReglamentosBrechas` | `mandated_reglamentos_deadlines_and_chains` | [MxLaw/ReglamentosBrechas.lean#L357](MxLaw/ReglamentosBrechas.lean#L357) |
 | 142 | `MxLaw.ReglamentosBrechas` | `orphaned_reglamentos_anchored_in_generated_corpus` | [MxLaw/ReglamentosBrechas.lean#L372](MxLaw/ReglamentosBrechas.lean#L372) |
-| 143 | `MxLaw.ImpuestosCarbono` | `tamaulipas_25000t_whole_base_cliff_2026` | [MxLaw/ImpuestosCarbono.lean#L283](MxLaw/ImpuestosCarbono.lean#L283) |
-| 144 | `MxLaw.ImpuestosCarbono` | `morelos_sce_regressive_inversion_and_cliffs_2026` | [MxLaw/ImpuestosCarbono.lean#L298](MxLaw/ImpuestosCarbono.lean#L298) |
-| 145 | `MxLaw.ImpuestosCarbono` | `cdmx_edomex_monthly_cliff_vs_guanajuato_marginal` | [MxLaw/ImpuestosCarbono.lean#L317](MxLaw/ImpuestosCarbono.lean#L317) |
-| 146 | `MxLaw.ImpuestosCarbono` | `gwp_cross_state_inversion_ch4_vs_n2o` | [MxLaw/ImpuestosCarbono.lean#L343](MxLaw/ImpuestosCarbono.lean#L343) |
-| 147 | `MxLaw.ImpuestosCarbono` | `cbam_art9_offset_double_payment_and_domestic_split` | [MxLaw/ImpuestosCarbono.lean#L357](MxLaw/ImpuestosCarbono.lean#L357) |
-| 148 | `MxLaw.ImpuestosCarbono` | `carbon_tax_atlas_partition_and_spread_2026` | [MxLaw/ImpuestosCarbono.lean#L410](MxLaw/ImpuestosCarbono.lean#L410) |
-| 149 | `MxLaw.ImpuestosCarbono` | `carbon_tax_statutes_anchored_in_generated_corpus` | [MxLaw/ImpuestosCarbono.lean#L435](MxLaw/ImpuestosCarbono.lean#L435) |
+| 143 | `MxLaw.ImpuestosCarbono` | `tamaulipas_25000t_whole_base_cliff_2026` | [MxLaw/ImpuestosCarbono.lean#L266](MxLaw/ImpuestosCarbono.lean#L266) |
+| 144 | `MxLaw.ImpuestosCarbono` | `morelos_sce_regressive_inversion_and_cliffs_2026` | [MxLaw/ImpuestosCarbono.lean#L281](MxLaw/ImpuestosCarbono.lean#L281) |
+| 145 | `MxLaw.ImpuestosCarbono` | `cdmx_edomex_monthly_cliff_vs_guanajuato_marginal` | [MxLaw/ImpuestosCarbono.lean#L300](MxLaw/ImpuestosCarbono.lean#L300) |
+| 146 | `MxLaw.ImpuestosCarbono` | `gwp_cross_state_inversion_ch4_vs_n2o` | [MxLaw/ImpuestosCarbono.lean#L326](MxLaw/ImpuestosCarbono.lean#L326) |
+| 147 | `MxLaw.ImpuestosCarbono` | `carbon_tax_atlas_partition_and_spread_2026` | [MxLaw/ImpuestosCarbono.lean#L341](MxLaw/ImpuestosCarbono.lean#L341) |
+| 148 | `MxLaw.ImpuestosCarbono` | `carbon_tax_statutes_anchored_in_generated_corpus` | [MxLaw/ImpuestosCarbono.lean#L366](MxLaw/ImpuestosCarbono.lean#L366) |
 
 > **Not legal advice:** Nothing in this repository constitutes legal, tax, labor, or compliance advice, nor an official determination of *vigencia*.

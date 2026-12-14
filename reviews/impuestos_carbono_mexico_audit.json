@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "verified_date": "2026-12-14",
   "base_commit": "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8",
   "uma_2026_daily_centavos": 11731,
@@ -497,7 +497,8 @@
       },
       "law_title": "Ley de Hacienda del Estado de Durango",
       "edition_published_at": "2025-12-26",
-      "article_count": 151
+      "article_count": 151,
+      "statutory_discrepancy_note_es": "El artículo 85 lista seis familias de gases sin nombrar el hexafluoruro de azufre (SF6), pero la tabla de conversión del artículo 87 sí incluye SF6 = 23,500."
     },
     {
       "state": "Guanajuato",
@@ -539,7 +540,9 @@
       },
       "law_title": "Ley de Hacienda para el Estado de Guanajuato",
       "edition_published_at": "2025-12-31",
-      "article_count": 165
+      "article_count": 165,
+      "statutory_discrepancy_note_es": "El artículo 78-C lista seis familias de gases sin nombrar el hexafluoruro de azufre (SF6), pero la tabla de conversión del artículo 78-E sí incluye SF6 = 23,500.",
+      "sce_note_es": "El artículo 78-Y fracción III reduce en 25% la cuota ($75 por tonelada) para participantes del Sistema de Comercio de Emisiones federal; el cuarto transitorio (#5) reduce en 80% la base gravable del gas natural entre 2024 y 2027 (75% entre 2028 y 2030)."
     },
     {
       "state": "Morelos",
@@ -580,7 +583,8 @@
       },
       "law_title": "Ley General de Hacienda del Estado de Morelos",
       "edition_published_at": "2026-03-02",
-      "article_count": 246
+      "article_count": 246,
+      "sce_note_es": "El artículo 58-quinquies-4 establece una cuota fija anual ($1,000,000 entre 100,000 y 1,000,000 t; $1,500,000 entre 1,000,001 y 2,000,000 t; $2,000,000 desde 2,000,001 t) para participantes del Sistema de Comercio de Emisiones federal, mientras que el tercero transitorio del decreto del 31 de diciembre de 2024 (transitory:tercero#13) excluye del pago a esas mismas empresas una vez que entre en vigor la fase operativa de dicho sistema."
     },
     {
       "state": "Zacatecas",
@@ -615,7 +619,8 @@
       "note": "Art. 16 references a GWP table omitted in SCJN plain-text capture; Art. 35 grants a 20% next-year tax reduction for >=20% YoY emission reduction.",
       "law_title": "Ley de Hacienda del Estado de Zacatecas",
       "edition_published_at": "2026-08-22",
-      "article_count": 153
+      "article_count": 153,
+      "note_es": "El artículo 16 remite a una tabla de equivalencias omitida en la captura de texto plano de la SCJN; el artículo 35 otorga una reducción de 20% del impuesto en el ejercicio siguiente cuando las emisiones disminuyan 20% o más de un año a otro."
     },
     {
       "state": "Yucatán",
@@ -656,7 +661,8 @@
       "note": "Art. 47-AJ GWP table omitted in SCJN plain-text capture. Art. 47-AQ grants 15% next-year tax reduction for >=20% YoY reduction. Art. 47-AQ-Bis allows up to 20% of captured forestry tons (6.68 tCO2e/ha humid, 2.26 tCO2e/ha dry), up to 100% renewables/efficiency/calcination, and up to 500 t deduction; mutually exclusive with Art. 47-AQ-Ter up to 93% natural gas base reduction.",
       "law_title": "Ley General de Hacienda del Estado de Yucatán",
       "edition_published_at": "2025-12-31",
-      "article_count": 243
+      "article_count": 243,
+      "note_es": "La tabla de equivalencias del artículo 47-AJ se omite en la captura de texto plano de la SCJN. El artículo 47-AQ otorga 15% de reducción al año siguiente si las emisiones bajan 20% o más. El artículo 47-AQ-Bis permite descontar hasta 20% con captura forestal estatal (6.68 tCO2e/ha en selva húmeda y 2.26 tCO2e/ha en selva seca), hasta 100% por renovables, eficiencia o calcinación, y hasta 500 t; es excluyente con la reducción de hasta 93% de la base por gas natural del artículo 47-AQ-Ter."
     },
     {
       "state": "San Luis Potosí",
@@ -691,7 +697,8 @@
       "note": "Art. 36-quater lists 8 gas families (adds black carbon, CFCs, HCFCs, omits SF6); Art. 36-sexies GWP table omitted in SCJN plain-text capture; Art. 36-septies expressly authorizes general sector-wide fiscal incentives by the state Executive.",
       "law_title": "Ley de Hacienda para el Estado de San Luis Potosí",
       "edition_published_at": "2026-11-20",
-      "article_count": 168
+      "article_count": 168,
+      "note_es": "El artículo 36-quater lista ocho familias de gases (añade carbono negro, CFC y HCFC, y omite SF6); la tabla de equivalencias del artículo 36-sexies se omite en la captura de texto plano de la SCJN; el artículo 36-septies autoriza expresamente al Ejecutivo estatal a otorgar estímulos fiscales generales por sector."
     },
     {
       "state": "Tamaulipas",
@@ -747,7 +754,8 @@
       "note": "Literal Art. 52-quatertricies contains no marginal 'excedente' wording: under an annual constant-UMA no-incentives model, 25,000 t = $0 vs. 25,001 t = 25,001 * 3 UMA = $8,798,601.93 MXN (monthly payment/reconciliation governed by Art. 52-novovicies). Art. 52-duotricies also grants a 15% next-year reduction for >=20% YoY decrease, up to 25% certified-offset base reduction, and 100% exemption for carbon neutrality; Art. 52-tertricies reduces natural-gas tax by 85% in 2026-2027, stepping down to 50% in 2040 and 0% in 2041.",
       "law_title": "Ley de Hacienda para el Estado de Tamaulipas",
       "edition_published_at": "2026-08-18",
-      "article_count": 185
+      "article_count": 185,
+      "note_es": "La redacción literal del artículo 52-quatertricies no contiene cláusula de pago solo sobre el excedente: bajo un modelo anual con UMA constante y sin estímulos, 25,000 t pagan $0 frente a $8,798,601.93 por 25,001 t (25,001 × 3 UMA; los pagos mensuales se rigen por el artículo 52-novovicies). El artículo 52-duotricies prevé también 15% de reducción al año siguiente si las emisiones bajan 20% o más, hasta 25% de reducción de base por compensaciones certificadas y exención total por neutralidad de carbono; el artículo 52-tertricies reduce en 85% el impuesto al gas natural en 2026-2027, bajando gradualmente hasta 50% en 2040 y 0% en 2041."
     },
     {
       "state": "Colima",
@@ -783,7 +791,9 @@
       "note": "Art. 41-z-bis-22 references Table 1 (omitted in SCJN plain-text capture) and IPCC AR6 supplementary factors; Art. 41-z-bis-28 allows up to 50% base reduction via IMADES 'sellos de bajo carbono' and 15% tax reduction for >=20% YoY emission drop.",
       "law_title": "Ley de Hacienda del Estado de Colima",
       "edition_published_at": "2026-06-30",
-      "article_count": 175
+      "article_count": 175,
+      "sce_note_es": "El artículo 41-z-bis-27 exenta a los participantes del Sistema de Comercio de Emisiones federal únicamente cuando dicho sistema entre en su fase operativa; también exenta a contribuyentes carbono neutrales.",
+      "note_es": "El artículo 41-z-bis-22 remite a la Tabla 1 (omitida en la captura de texto plano de la SCJN) y a factores supletorios del IPCC AR6; el artículo 41-z-bis-28 permite reducir hasta 50% de la base mediante «sellos de bajo carbono» del IMADES y 15% del impuesto cuando las emisiones bajen 20% o más de un año a otro."
     },
     {
       "state": "Querétaro",
@@ -825,7 +835,8 @@
       "note": "Highest statutory rate among uninvalidated states (5.9 UMA = $692.13/tCO2e from 2026-02-01, 11.93x Estado de México). Art. 83-bis-10 incorporates the August 14, 2015 DOF GWP Acuerdo by reference (inline table omitted in SCJN plain-text capture); 2026 annual transitory authorizes SEDESU 'sellos de bajas de emisiones' without specifying a numerical cap in that paragraph.",
       "law_title": "Ley de Hacienda del Estado de Querétaro",
       "edition_published_at": "2026-07-17",
-      "article_count": 234
+      "article_count": 234,
+      "note_es": "Cuota legal más alta entre los once estados sin nota de invalidez (5.9 UMA = $692.13 por tonelada desde el 1 de febrero de 2026, 11.93 veces la cuota del Estado de México). El artículo 83-bis-10 incorpora por referencia el acuerdo federal de equivalencias publicado en el DOF el 14 de agosto de 2015 (sin tabla en el texto capturado); el transitorio quinto para 2026 autoriza reducir la base con «sellos de bajas de emisiones» de la SEDESU sin fijar un tope porcentual en ese párrafo."
     }
   ],
   "scjn_invalidated_ghg_provisions": [
@@ -865,7 +876,8 @@
           "quote": "(NOTA: EL 14 DE MARZO DE 2024, EL PLENO DE LA SUPREMA CORTE DE JUSTICIA DE LA NACIÓN, EN EL RESOLUTIVO TERCERO DE LA SENTENCIA DICTADA AL RESOLVER LA CONTROVERSIA CONSTITUCIONAL 119/2020, DECLARÓ LA INVALIDEZ DE ESTE ARTÍCULO, LA CUAL SURTIÓ EFECTOS EL 15 DE MARZO DE 2024 DE ACUERDO A LAS CONSTANCIAS QUE OBRAN EN LA SECRETARÍA GENERAL DE ACUERDOS DE LA SUPREMA CORTE DE JUSTICIA DE LA NACIÓN. DICHA SENTENCIA PUEDE SER CONSULTADA EN LA DIRECCIÓN ELECTRÓNICA https://www.scjn.gob.mx/).",
           "sha256": "f53b10dab7355e5583c8f71f5dd61234995dc71f323ce348248085af6344dc69"
         }
-      }
+      },
+      "dimensional_ambiguity_note_es": "El artículo 135 define la base en kilogramos de CO2 y la tabla del artículo 136 da factores en kg de CO2 por litro o kilogramo de combustible, pero el artículo 136 dice «$0.17 pesos por cada litro o kilogramo de CO2» (mezclando litros y kilogramos; $170 por tonelada solo aplica bajo la lectura en masa). Excluido de la escala de cuotas por haber sido declarado inválido por la Suprema Corte."
     }
   ],
   "other_environmental_or_extraction_tax_states": [
@@ -881,7 +893,8 @@
         "unit_id": "article:124",
         "quote": "Son objeto de este impuesto las emisiones a la atmósfera de contaminantes generados en las diversas actividades y los procesos productivos que se desarrollen en el Estado y que afecten el territorio del mismo.",
         "sha256": "f2fc555c204431c0064c45be1e4438c99b9cd8872be7b54eae72b7238ed5206a"
-      }
+      },
+      "scope_es": "Solo contaminantes criterio a la atmósfera (PM10, PM2.5, PST, NOx y SO2) por encima de los límites de las NOM-043 y NOM-085; sin impuesto a gases de efecto invernadero."
     },
     {
       "state": "Coahuila",
@@ -895,7 +908,8 @@
         "unit_id": "article:45",
         "quote": "PAGO",
         "sha256": "58d5280273f9cca72a3ce15116a2c65e03db9a063d903a5e0bd885167f278096"
-      }
+      },
+      "scope_es": "Impuesto de remediación ambiental exclusivamente sobre la extracción de materiales pétreos; sin impuesto a gases de efecto invernadero."
     },
     {
       "state": "Chiapas",
@@ -909,7 +923,8 @@
         "unit_id": "article:260",
         "quote": "El objeto de este impuesto es la extracción, explotación o aprovechamiento de materiales pétreos, que no sean concesibles por la Federación ni se encuentren enlistados en el artículo 4 de la Ley de Minería y que constituyan depósitos de igual naturaleza a los componentes de los terrenos aún y cuando constituyan betas, mantos o yacimientos. Para efectos de este artículo la extracción, explotación o aprovechamiento deberá realizarse por medio de trabajos a cielo abierto en el Estado de Chiapas.",
         "sha256": "71df77eb202334643eb4005ec1f43aa4d114f93197ddd782e24005ce4527ea4a"
-      }
+      },
+      "scope_es": "Impuestos ecológicos sobre extracción de materiales pétreos, contaminación y residuos (artículos 260, 260-F, 260-L y 260-P); sin impuesto atmosférico a gases de efecto invernadero."
     },
     {
       "state": "Oaxaca",
@@ -923,7 +938,8 @@
         "unit_id": "article:69-a",
         "quote": "Es objeto de este impuesto la extracción del suelo y subsuelo de materiales que constituyan depósitos de igual naturaleza a los componentes de los terrenos, aun y cuando constituyan vetas, mantos o yacimientos, tales como los agregados pétreos, la andesita, las arcillas, la arena, el azufre, la caliza, la grava, la riolita, las rocas dimensionables, la sal, la vermiculita, el yeso, piedras y sustrato o capa fértil.",
         "sha256": "e88ecbbd5d656afe920817ac155369701ff9c0b29e6e87598b2f77b4b1284ddf"
-      }
+      },
+      "scope_es": "Impuesto de remediación ambiental por extracción de materiales del suelo y subsuelo (artículos 69-A a 69-E); sin impuesto a gases de efecto invernadero."
     },
     {
       "state": "Quintana Roo",
@@ -937,7 +953,8 @@
         "unit_id": "article:61",
         "quote": "Es objeto de este impuesto la extracción del suelo y subsuelo de materiales que constituyan depósitos de igual naturaleza a los componentes de los terrenos, tales como: rocas, piedras, sustrato o capa fértil y sascab.",
         "sha256": "b51f245745f5dad0f173b0aae35a2fe14f9f9f6c88f8bfef87434c0652aa51ae"
-      }
+      },
+      "scope_es": "Impuesto por extracción de materiales del suelo y subsuelo en su capítulo de impuestos ecológicos (artículo 61); sin impuesto a gases de efecto invernadero."
     },
     {
       "state": "Tabasco",
@@ -951,7 +968,8 @@
         "unit_id": "article:62-decies",
         "quote": "Es objeto de este impuesto la extracción del suelo y subsuelo de materiales pétreos de competencia estatal, de igual naturaleza a los componentes del terreno, incluyendo arena, grava, arcilla, caliza y otros agregados pétreos de origen sedimentario o aluvial en el territorio del Estado de Tabasco.",
         "sha256": "f67c32b24715bea832ee459e46026f202f6a8cf71e3f3001654c514c73db8d99"
-      }
+      },
+      "scope_es": "Impuesto sobre extracción de materiales pétreos en su capítulo ambiental (artículo 62-Decies); sin impuesto a gases de efecto invernadero."
     },
     {
       "state": "Guerrero",
@@ -965,7 +983,8 @@
         "unit_id": "article:54",
         "quote": "Para el cobro del impuesto adicional de la recuperación ecológica y forestal del Estado, se aplicará una tasa del 15%, mismo que se calculará sobre los conceptos señalados en el artículo 51 de esta Ley.",
         "sha256": "5b20c7099257bdb4242396fb037b26d56308efbd19aade41ab5c5d2064077463"
-      }
+      },
+      "scope_es": "Impuesto adicional de 15% para recuperación ecológica y forestal (artículo 54) y disposiciones sobre extracción; sin impuesto a gases de efecto invernadero."
     },
     {
       "state": "Campeche",
@@ -979,7 +998,8 @@
         "unit_id": "article:13",
         "quote": "Es objeto de este impuesto la extracción del suelo y subsuelo de materiales que constituyan depósitos de igual naturaleza a los componentes de los terrenos, tales como: rocas, piedras, sustrato o capa fértil.",
         "sha256": "d8f12f9e1ffbe0d934faa98f81117258e71481d5ba04ad2ca63fc8e10adcb96b"
-      }
+      },
+      "scope_es": "Impuesto por extracción de materiales del suelo y subsuelo (artículos 13 a 16); sin impuesto a gases de efecto invernadero."
     },
     {
       "state": "Nayarit",
@@ -993,7 +1013,8 @@
         "unit_id": "article:91-bis",
         "quote": "Es objeto de este impuesto el transporte de materiales pétreos, desde su origen, es decir, desde el Banco de Materiales Pétreos legalmente autorizado, independientemente de su destino final.",
         "sha256": "86f8867921419c6ff20cdbabae18f78e68df301599ac9ea3cacdfb8360bc7cdc"
-      }
+      },
+      "scope_es": "Impuesto al transporte de materiales pétreos extraídos (artículos 91-Bis a 91-Quinquies); sin impuesto a gases de efecto invernadero."
     }
   ],
   "federal_lieps_carbon_tax": {
@@ -1027,6 +1048,162 @@
         "quote": "Las de petróleo crudo y gas natural.",
         "sha256": "2d6abf103d993fd18f9c521eabd70ae06f5e9d1dbb2dc02c839cdb0d305dbab4"
       }
+    },
+    "section_es": "Artículo 2o. fracción I inciso H (cuotas a combustibles fósiles), artículo 5o. (pago con bonos de carbono avalados por la ONU) y artículos 8o. y 13 (exclusión de petróleo crudo y gas natural).",
+    "note_es": "Cuotas base en el texto de la Ley del IEPS (actualizadas cada año por inflación en el DOF conforme al artículo 17-A del Código Fiscal de la Federación). El artículo 5o. permite pagar el impuesto del inciso H mediante bonos de carbono de proyectos en México avalados por la ONU a valor de mercado; los artículos 8o. y 13 excluyen petróleo crudo y gas natural, y las emisiones de proceso sin combustión (como la calcinación en cemento) quedan fuera del inciso H."
+  },
+  "rounding_policy_es": "Las cuotas mostradas para estados indexados a la UMA se redondean al centavo más cercano ((centésimas de UMA × 11,731 + 50) // 100, con UMA diaria 2026 de $117.31 vigente desde el 1 de febrero de 2026); en Lean los cálculos de pago especifican explícitamente si usan piso entero en centavos o redondeo al centavo más cercano.",
+  "epistemic_note_es": "Revisión exhaustiva de las 32 entidades federativas a partir de las 79 leyes fiscales y de hacienda estatales más la Ley del IEPS federal en la captura fija de 824 ordenamientos de la SCJN (base_commit 46852ba75a7f), verificada contra el texto de los artículos y contra las notas de invalidez de la SCJN en las líneas originales. Doce estados incluyen un impuesto sobre gases de efecto invernadero en su texto fiscal: once sin nota de invalidez de la SCJN sobre esos artículos y uno declarado inválido por la SCJN (Baja California, Controversia Constitucional 119/2020, efectos desde el 15 de marzo de 2024). La ausencia de una nota de invalidez no acredita que el cobro se aplique hoy sin revisar leyes de ingresos anuales, reglas administrativas o amparos particulares. No constituye asesoría fiscal ni legal.",
+  "limitations_es": [
+    "El análisis cubre una captura fija de 824 textos legales de la SCJN (base_commit 46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8); cada ley conserva su propia fecha de edición registrada en el padrón.",
+    "Que un impuesto estatal no tenga nota de invalidez de la SCJN en el texto capturado no equivale a confirmar que se cobre efectivamente hoy: pueden existir modificaciones en leyes de ingresos anuales, reglas administrativas o amparos individuales.",
+    "Los saltos de una tonelada en Tamaulipas (de 25,000 a 25,001 t) y en Morelos (de 1,000,000 a 1,000,001 t) corresponden a lecturas literales del texto legal bajo un modelo anual con UMA constante de 2026 ($117.31 desde el 1 de febrero de 2026) y sin estímulos optativos; los pagos mensuales en Tamaulipas o trimestrales en Morelos pueden tener ajustes operativos.",
+    "En cinco de los once estados (Zacatecas, Yucatán, San Luis Potosí, Tamaulipas y Colima) la tabla de equivalencias de gases se omite en la captura de texto plano de la SCJN, y en Querétaro se incorpora por referencia un acuerdo federal publicado en el DOF en 2015.",
+    "Los teoremas en Lean certifican consecuencias aritméticas y estructurales de los textos capturados bajo modelos explícitos; este trabajo no es asesoría fiscal ni legal ni certifica vigencia."
+  ],
+  "findings": [
+    {
+      "id": "atlas_32_estados",
+      "order": 1,
+      "short_title_es": "Solo once estados gravan gases de efecto invernadero",
+      "headline_es": "De las 79 leyes fiscales revisadas en las 32 entidades, once gravan gases de efecto invernadero sin nota de invalidez, una fue declarada inválida por la Corte, nueve cobran otros impuestos ambientales y once ninguno.",
+      "summary_es": "Al revisar las 79 leyes fiscales y de hacienda estatales de las 32 entidades en la captura fija de la SCJN, once estados tienen en su texto un impuesto a gases de efecto invernadero sin nota de invalidez de la Suprema Corte (seis en UMA y cinco en pesos fijos). Baja California sí tuvo uno, pero el Pleno de la Corte lo declaró inválido en la Controversia Constitucional 119/2020 (con efectos desde el 15 de marzo de 2024). Nueve estados más cobran otros impuestos ambientales o de extracción de materiales sin gravar gases de efecto invernadero, y once no tienen impuestos ambientales en sus leyes fiscales capturadas. En el ámbito federal, la Ley del IEPS grava combustibles fósiles por contenido de carbono, con exclusión expresa del petróleo crudo y del gas natural.",
+      "lean_theorems": [
+        "MxLaw.ImpuestosCarbono.carbon_tax_atlas_partition_and_spread_2026",
+        "MxLaw.ImpuestosCarbono.carbon_tax_statutes_anchored_in_generated_corpus"
+      ],
+      "evidence": [
+        {
+          "state": "Baja California",
+          "quote_key": "raw_scjn_invalidation_notice"
+        },
+        {
+          "state": "Estado de México",
+          "quote_key": "rate"
+        },
+        {
+          "state": "Querétaro",
+          "quote_key": "rate"
+        },
+        {
+          "state": "Federal",
+          "quote_key": "quotas"
+        }
+      ]
+    },
+    {
+      "id": "cuota_por_tonelada",
+      "order": 2,
+      "short_title_es": "La cuota por tonelada varía casi doce veces entre estados",
+      "headline_es": "Con la UMA de 2026 ($117.31), la cuota legal por tonelada de dióxido de carbono equivalente va de $58.00 en el Estado de México a $692.13 en Querétaro.",
+      "summary_es": "Entre los once estados que tienen impuesto a gases de efecto invernadero sin nota de invalidez en su texto, cinco fijan una cuota en pesos nominales (Estado de México $58.00, Ciudad de México $60.00, Durango $100.00, Guanajuato $100.00 y Zacatecas $250.00) y seis la indexan a la UMA diaria (Morelos 0.88 UMA = $103.23, Yucatán 2.70 UMA = $316.74, San Luis Potosí 3 UMA = $351.93, Tamaulipas 3 UMA efectivas = $351.93, Colima 5 UMA = $586.55 y Querétaro 5.9 UMA = $692.13, usando la UMA de $117.31 aplicable desde el 1 de febrero de 2026). La cuota más alta es 11.93 veces la más baja. Baja California ($0.17 por litro o kilogramo en su texto original) queda fuera de esta escala por haber sido declarada inválida por la Suprema Corte.",
+      "lean_theorems": [
+        "MxLaw.ImpuestosCarbono.carbon_tax_atlas_partition_and_spread_2026"
+      ],
+      "evidence": [
+        {
+          "state": "Estado de México",
+          "quote_key": "rate"
+        },
+        {
+          "state": "Ciudad de México",
+          "quote_key": "rate"
+        },
+        {
+          "state": "Morelos",
+          "quote_key": "rate"
+        },
+        {
+          "state": "Tamaulipas",
+          "quote_key": "effective_rate"
+        },
+        {
+          "state": "Colima",
+          "quote_key": "rate"
+        },
+        {
+          "state": "Querétaro",
+          "quote_key": "rate"
+        }
+      ]
+    },
+    {
+      "id": "umbrales",
+      "order": 3,
+      "short_title_es": "Tres formas de escribir un umbral: de $100 a $8.8 millones",
+      "headline_es": "Según cómo se redacte el umbral, una tonelada extra puede costar $100 en Guanajuato, saltar de $0 a $8,798,601.93 en Tamaulipas o cobrar diez veces menos a un gran emisor en Morelos.",
+      "summary_es": "Las leyes estatales muestran tres diseños distintos de umbral. Primero, el cobro sobre base completa sin cláusula de excedente: en Tamaulipas (artículos 52-octovicies, 52-quatertricies y 52-quintricies, 3 UMA = $351.93/t), bajo un modelo anual literal con UMA constante y sin estímulos, 25,000 toneladas pagan $0 y 25,001 toneladas pagan $8,798,601.93 (frente a $351.93 si solo se cobrara la tonelada adicional); el mismo patrón aparece en escala mensual pequeña en Ciudad de México ($0 en 999 kg y $60.00 en 1,000 kg) y Estado de México ($0 en 999 kg y $58.00 en 1,000 kg). Segundo, la tabla escalonada de Morelos (artículo 58-quinquies-4): mientras el sistema federal de comercio de emisiones no esté en fase operativa, una planta de 99,999 t fuera de ese sistema paga $10,323,176.76 (piso entero; $10,323,176.77 redondeado al centavo), más de diez veces el $1,000,000 de cuota fija anual de una planta de 1,000,000 t dentro de la tabla, con saltos de $500,000 al cruzar 1,000,000 y 2,000,000 t; una vez que entre en vigor la fase operativa federal, el tercero transitorio del 31 de diciembre de 2024 deja a esas empresas en $0. Tercero, la exención marginal de Guanajuato (artículos 78-F y 78-Y), que cobra $100 únicamente por cada tonelada arriba de 35 al año, sin salto.",
+      "lean_theorems": [
+        "MxLaw.ImpuestosCarbono.tamaulipas_25000t_whole_base_cliff_2026",
+        "MxLaw.ImpuestosCarbono.morelos_sce_regressive_inversion_and_cliffs_2026",
+        "MxLaw.ImpuestosCarbono.cdmx_edomex_monthly_cliff_vs_guanajuato_marginal"
+      ],
+      "evidence": [
+        {
+          "state": "Tamaulipas",
+          "quote_key": "threshold"
+        },
+        {
+          "state": "Tamaulipas",
+          "quote_key": "effective_rate"
+        },
+        {
+          "state": "Morelos",
+          "quote_key": "rate"
+        },
+        {
+          "state": "Morelos",
+          "quote_key": "sce_operational_exemption"
+        },
+        {
+          "state": "Guanajuato",
+          "quote_key": "threshold"
+        },
+        {
+          "state": "Ciudad de México",
+          "quote_key": "rate"
+        },
+        {
+          "state": "Estado de México",
+          "quote_key": "rate"
+        }
+      ]
+    },
+    {
+      "id": "equivalencias_gases",
+      "order": 4,
+      "short_title_es": "El mismo gas pesa distinto según el estado donde se emite",
+      "headline_es": "Cuatro estados convierten el metano a 28 toneladas equivalentes y el óxido nitroso a 265, Morelos usa 23 y 296, y cinco textos omiten su tabla de equivalencias.",
+      "summary_es": "Para convertir gases distintos al dióxido de carbono en toneladas equivalentes, cada ley fija sus propios factores. En los cinco estados cuya tabla aparece en el texto capturado, Estado de México, Ciudad de México, Durango y Guanajuato multiplican el metano por 28 y el óxido nitroso por 265, mientras Morelos multiplica el metano por 23 y el óxido nitroso por 296: así, el metano pesa más en los cuatro primeros estados, pero el óxido nitroso pesa más en Morelos. Además, cinco estados (Zacatecas, Yucatán, San Luis Potosí, Tamaulipas y Colima) omiten su tabla de equivalencias en la captura de texto plano de la SCJN, Querétaro remite a un acuerdo federal publicado en el DOF en 2015, y Durango y Guanajuato incluyen el hexafluoruro de azufre (SF6 = 23,500) en la tabla de conversión aunque el artículo que enumera los gases gravados no lo nombra.",
+      "lean_theorems": [
+        "MxLaw.ImpuestosCarbono.gwp_cross_state_inversion_ch4_vs_n2o"
+      ],
+      "evidence": [
+        {
+          "state": "Estado de México",
+          "quote_key": "rate"
+        },
+        {
+          "state": "Morelos",
+          "quote_key": "rate"
+        },
+        {
+          "state": "Durango",
+          "quote_key": "rate"
+        },
+        {
+          "state": "Guanajuato",
+          "quote_key": "rate"
+        },
+        {
+          "state": "Querétaro",
+          "quote_key": "rate"
+        },
+        {
+          "state": "Zacatecas",
+          "quote_key": "rate"
+        }
+      ]
     }
-  }
+  ]
 }

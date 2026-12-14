@@ -262,12 +262,16 @@ def check_carbon_tax_parity() -> None:
 
     audit = json.loads((ROOT / "reviews/impuestos_carbono_mexico_audit.json").read_text("utf8"))
     src = (ROOT / "MxLaw/ImpuestosCarbono.lean").read_text("utf8")
-    assert audit["schema_version"] == 2
+    assert audit["schema_version"] == 3, audit["schema_version"]
+    assert audit.get("epistemic_note_es") and audit.get("rounding_policy_es")
+    assert isinstance(audit.get("limitations_es"), list) and len(audit["limitations_es"]) >= 5
 
     def verify_quote_obj(q: dict, label: str) -> None:
         assert q.get("law_id") and q.get("unit_id") and q.get("quote"), f"Incomplete quote in {label}"
         digest = hashlib.sha256(q["quote"].encode("utf8")).hexdigest()
         assert q["sha256"] == digest, f"SHA-256 mismatch on quote {label}: {q['sha256']} != {digest}"
+
+    quote_index: dict[tuple[str, str], dict] = {}
 
     # 1. Verify all 32 jurisdiction ledger rows & derived counts
     ledger = audit["jurisdiction_ledger_32"]
@@ -334,22 +338,52 @@ def check_carbon_tax_parity() -> None:
             assert f"rateCentavos2026 := {row['rate_mxn_centavos_2026']}" in blk, st
         for qk, qv in row["quotes"].items():
             verify_quote_obj(qv, f"{st}.{qk}")
+            quote_index[(st, qk)] = qv
+        for en_key in ("note", "sce_note", "statutory_discrepancy_note"):
+            if row.get(en_key):
+                assert row.get(f"{en_key}_es"), f"Missing {en_key}_es on {st}"
 
     # 3. Verify SCJN-invalidated Baja California record, 9 non-GHG states, and Federal LIEPS quote digests
     inv = audit["scjn_invalidated_ghg_provisions"]
     assert len(inv) == 1 and inv[0]["state"] == "Baja California" and inv[0]["scjn_effective_date"] == "2024-03-15"
+    assert inv[0].get("dimensional_ambiguity_note_es"), "Missing dimensional_ambiguity_note_es on Baja California"
     for qk, qv in inv[0]["quotes"].items():
         verify_quote_obj(qv, f"BC.{qk}")
+        quote_index[(inv[0]["state"], qk)] = qv
 
     other = audit["other_environmental_or_extraction_tax_states"]
     assert len(other) == 9
     for rec in other:
+        assert rec.get("scope_es"), f"Missing scope_es on {rec['state']}"
         verify_quote_obj(rec["quote"], f"other.{rec['state']}")
 
+    assert audit["federal_lieps_carbon_tax"].get("note_es") and audit["federal_lieps_carbon_tax"].get("section_es")
     for qk, qv in audit["federal_lieps_carbon_tax"]["quotes"].items():
         verify_quote_obj(qv, f"LIEPS.{qk}")
+        quote_index[("Federal", qk)] = qv
 
-    print("[evidence parity] Carbon taxes: 32-state/79-law ledger + 11 uninvalidated GHG + 1 SCJN-invalidated + 9 other + LIEPS digests match JSON<->Lean.")
+    # 4. Verify schema v3 findings, exact IDs, short_title_es length/wording, Lean theorem names & evidence pointers
+    findings = audit["findings"]
+    assert [f["id"] for f in findings] == ["atlas_32_estados", "cuota_por_tonelada", "umbrales", "equivalencias_gases"]
+    assert [f["order"] for f in findings] == [1, 2, 3, 4]
+    for f in findings:
+        st = f["short_title_es"]
+        assert 0 < len(st) <= 60, f"short_title_es length {len(st)} out of bounds: {st}"
+        assert f.get("headline_es") and f.get("summary_es")
+        for text_field in (st, f["headline_es"], f["summary_es"]):
+            assert "Lean 4" not in text_field, f"Disallowed 'Lean 4' in {f['id']}"
+        for banned in ("cliff", "GWP", "SCE", "CBAM", "vigente", "activo", "regressive", "25,001x"):
+            assert banned.lower() not in st.lower(), f"Banned token {banned!r} in short_title_es of {f['id']}"
+        assert f["lean_theorems"], f"Empty lean_theorems on {f['id']}"
+        for full_thm in f["lean_theorems"]:
+            short_thm = full_thm.split(".")[-1]
+            assert f"theorem {short_thm}" in src, f"Missing theorem {full_thm} in ImpuestosCarbono.lean"
+        assert f["evidence"], f"Empty evidence on {f['id']}"
+        for ev in f["evidence"]:
+            key = (ev["state"], ev["quote_key"])
+            assert key in quote_index, f"Unresolved evidence pointer {key} in {f['id']}"
+
+    print("[evidence parity] Carbon taxes v3: 32-state/79-law ledger + 4 Spanish findings + all notes_es/scope_es + quote digests match JSON<->Lean.")
 
 
 check_scjn_parity()
