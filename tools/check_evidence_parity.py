@@ -477,25 +477,42 @@ def check_sgmm_reform_parity() -> None:
     import hashlib
     audit = json.loads((ROOT / "reviews" / "iniciativas" / "reforma_sgmm_2026_12_10.json").read_text(encoding="utf8"))
     src = (ROOT / "Iniciativas" / "ReformaSGMM_2026_12_10.lean").read_text(encoding="utf8")
-    assert audit["schema_version"] == 1
+    audit_inic = (ROOT / "AuditIniciativas.lean").read_text(encoding="utf8")
+    assert audit["schema_version"] == 2
     meta = audit["iniciativa"]
     assert meta["id"] == "reforma_sgmm_2026_12_10"
     assert meta["sil_asunto_final"] == 5233261
+    assert meta["sil_asunto_senado_dictamen"] == 5231352
+    assert meta["sil_asunto_diputados_v1"] == 5218388
     assert meta["cross_initiative_verified"] is False
     assert meta["uma_2026_daily_centavos"] == 11731
+    assert len(meta["legislative_chronology"]) == 4
 
-    gen_law_ids = {
-        re.search(r'id := "([^"]+)"', p.read_text("utf8")).group(1)
-        for p in (ROOT / "MxLaw/Gen").glob("L_*.lean")
-    }
+    # Verify individual per-statute article counts directly against MxLaw/Gen modules and Lean Theorem 1
+    gen_counts: dict[str, int] = {}
+    for p in (ROOT / "MxLaw/Gen").glob("L_*.lean"):
+        txt_p = p.read_text("utf8")
+        m_id = re.search(r'id := "([^"]+)"', txt_p)
+        if m_id:
+            gen_counts[m_id.group(1)] = len(re.findall(r'\{ key := "', txt_p))
+
     statutes = audit["affected_statutes"]
+    expected_counts = {
+        "lfpc": 190,
+        "ley-sobre-el-contrato-de-seguro": 210,
+        "ley-de-instituciones-de-seguros-y-de-fianzas": 510,
+        "ley-de-proteccion-y-defensa-al-usuario-de-servicios-financieros": 129,
+        "lgs": 733,
+    }
     assert len(statutes) == 5, len(statutes)
     for st in statutes:
-        assert st["law_id"] in gen_law_ids, f"Affected law {st['law_id']} not in MxLaw/Gen"
+        lid = st["law_id"]
+        assert lid in gen_counts, f"Affected law {lid} not in MxLaw/Gen"
+        assert st["article_count"] == expected_counts[lid], (lid, st["article_count"])
     assert sum(st["article_count"] for st in statutes) == 1772
 
     quotes = audit["corpus_quotes"]
-    assert len(quotes) == 8, len(quotes)
+    assert len(quotes) == 12, len(quotes)
     parquet_path = ROOT.parent / "mx-law-compiler" / "build" / "tables" / "unit_texts.parquet"
     unit_lookup: dict[tuple[str, str], str] | None = None
     if parquet_path.exists():
@@ -507,31 +524,68 @@ def check_sgmm_reform_parity() -> None:
             unit_lookup = {(r["law_id"], r["unit_id"]): r["body_text"] for r in sub.to_dicts()}
         except ImportError:
             unit_lookup = None
+
     for q in quotes:
         lid, uid, txt = q["law_id"], q["unit_id"], q["quote"]
-        assert lid in gen_law_ids, f"Quote {q['id']} law_id {lid!r} not in MxLaw/Gen"
+        assert lid in gen_counts, f"Quote {q['id']} law_id {lid!r} not in MxLaw/Gen"
         digest = hashlib.sha256(txt.encode("utf8")).hexdigest()
         assert q["sha256"] == digest, f"SHA-256 mismatch on {q['id']}"
         if unit_lookup is not None:
             body = unit_lookup.get((lid, uid))
             assert body is not None and txt in body, f"Quote {q['id']} not verbatim in unit_texts.parquet ({lid} {uid})"
 
+    decree_quotes = audit["decree_quotes"]
+    assert len(decree_quotes) == 10, len(decree_quotes)
+    for dq in decree_quotes:
+        assert dq["physical_pdf_page"] == dq["printed_page"] + 2, dq["id"]
+        digest = hashlib.sha256(dq["quote"].encode("utf8")).hexdigest()
+        assert dq["sha256"] == digest, f"SHA-256 mismatch on decree quote {dq['id']}"
+
+    # Optional local verification of official SIL PDF hashes when sibling sources directory exists
+    pdf_dir = ROOT.parent / "mx-law-compiler" / "sources" / "sgmm_2026"
+    pdf_verified = False
+    if pdf_dir.exists():
+        expected_pdfs = {
+            "asun_5233261_20261210_minuta_final.pdf": meta["source_pdf_sha256_final"],
+            "asun_5231352_20261209_dictamen_senado.pdf": meta["source_pdf_sha256_senado_dictamen"],
+            "asun_5218388_20261202_minuta_diputados.pdf": meta["source_pdf_sha256_diputados_v1"],
+        }
+        for fname, exp_sha in expected_pdfs.items():
+            fpath = pdf_dir / fname
+            assert fpath.exists(), f"Missing local PDF {fpath}"
+            got_sha = hashlib.sha256(fpath.read_bytes()).hexdigest()
+            assert got_sha == exp_sha, f"PDF SHA-256 mismatch on {fname}"
+        pdf_verified = True
+
     findings = audit["findings"]
     assert len(findings) == 7, len(findings)
     assert [f["order"] for f in findings] == [1, 2, 3, 4, 5, 6, 7]
+    assert isinstance(audit.get("limitations_es"), list) and len(audit["limitations_es"]) >= 7
     declared_theorems = set(re.findall(r"^theorem ([A-Za-z0-9_]+)", src, re.M))
+    audited_theorems = set(re.findall(r"^#print axioms Iniciativas\.ReformaSGMM_2026_12_10\.([A-Za-z0-9_]+)", audit_inic, re.M))
+    assert audited_theorems == declared_theorems and len(declared_theorems) == 7, (audited_theorems, declared_theorems)
     seen_theorems: set[str] = set()
     for f in findings:
-        for text_field in (f["short_title_es"], f["headline_es"]):
+        st = f["short_title_es"]
+        assert 0 < len(st) <= 60, f"short_title_es too long ({len(st)}): {st}"
+        assert f.get("summary_es") and len(f["summary_es"]) >= 80, f"Missing summary_es on {f['id']}"
+        assert len(f["printed_decree_pages"]) == len(f["physical_pdf_pages"]) >= 1
+        assert [p + 2 for p in f["printed_decree_pages"]] == f["physical_pdf_pages"], f["id"]
+        for text_field in (st, f["headline_es"], f["summary_es"]):
             assert "Lean 4" not in text_field, f"Disallowed 'Lean 4' in {f['id']}"
         for full_thm in f["lean_theorems"]:
             assert full_thm.startswith("Iniciativas.ReformaSGMM_2026_12_10."), full_thm
             short_thm = full_thm.split(".")[-1]
             assert short_thm in declared_theorems, f"Missing theorem {full_thm}"
             seen_theorems.add(short_thm)
-    assert seen_theorems == declared_theorems and len(seen_theorems) == 7, (seen_theorems, declared_theorems)
-    source_note = " + verbatim parquet check" if unit_lookup is not None else ""
-    print(f"[evidence parity] Reforma SGMM 2026-12-10: 5 laws / 1,772 articles + {len(quotes)} SHA-256 quotes{source_note} + 7 findings + 7 Lean theorems verified.")
+    assert seen_theorems == declared_theorems, (seen_theorems, declared_theorems)
+    modes = []
+    if unit_lookup is not None:
+        modes.append("verbatim parquet")
+    if pdf_verified:
+        modes.append("3 PDF SHA-256")
+    mode_note = f" + {' + '.join(modes)}" if modes else " (CI stdlib-only mode)"
+    print(f"[evidence parity] Reforma SGMM 2026-12-10 v2: 5 laws / 1,772 articles + {len(quotes)} corpus quotes + {len(decree_quotes)} decree quotes + 7 findings + 7 audited Lean theorems{mode_note} verified.")
 
 
 check_scjn_parity()

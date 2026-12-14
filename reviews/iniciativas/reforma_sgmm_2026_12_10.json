@@ -1,33 +1,63 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "quarantine_policy": "Ratified pre-DOF legislative decree quarantined from enacted law (MxLaw/Gen and summary.json) until published in the Diario Oficial de la Federación and re-pinned. Verified ONLY against the pinned 824-law enacted corpus (base_commit 46852ba75a7f).",
   "iniciativa": {
     "id": "reforma_sgmm_2026_12_10",
     "title": "Proyecto de Decreto por el que se reforman, adicionan y derogan diversas disposiciones de la LFPC, LSCS, LISF, LPDUSF y LGS en materia de seguros de gastos médicos mayores",
     "legislative_status": "ratified_awaiting_dof",
-    "chambers_approved": [
-      "Cámara de Diputados (minuta original CD-LXVI-III-1P-151, 2026-12-02)",
-      "Cámara de Senadores (dictamen y reservas de pleno, Oficio DGPL-1P3A.-5056, 2026-12-09)",
-      "Cámara de Diputados (ratificación final 314-104-0, turnada al Ejecutivo Federal, 2026-12-10)"
+    "legislative_chronology": [
+      {
+        "date": "2026-11-26",
+        "chamber": "Cámara de Diputados",
+        "event": "Iniciativa presentada",
+        "sil_asunto": 5213305,
+        "source_pdf_url": "http://sil.gobernacion.gob.mx/Archivos/Documentos/2026/11/asun_5213305_20261126_1795709285.pdf",
+        "source_pdf_sha256": "76f7b25a5b4f17343c3eb3c867880c27c1a1a3352f662f5ceedee3939616c9f9"
+      },
+      {
+        "date": "2026-12-02",
+        "chamber": "Cámara de Diputados",
+        "event": "Minuta original CD-LXVI-III-1P-151 remitida al Senado",
+        "sil_asunto": 5218388,
+        "source_pdf_url": "http://sil.gobernacion.gob.mx/Archivos/Documentos/2026/12/asun_5218388_20261202_1796228636.pdf",
+        "source_pdf_sha256": "c3a24efab2f29a377e0d44355b453ae3bfaa545887e40bfcd65587f68b811f27"
+      },
+      {
+        "date": "2026-12-09",
+        "chamber": "Cámara de Senadores",
+        "event": "Dictamen de comisiones y aprobación con reservas de pleno (Oficio DGPL-1P3A.-5056)",
+        "sil_asunto": 5231352,
+        "source_pdf_url": "http://sil.gobernacion.gob.mx/Archivos/Documentos/2026/12/asun_5231352_20261209_1796865830.pdf",
+        "source_pdf_sha256": "e0dcf014799396fc7fe658655f83db478982ad03b1ebbbbb998b623914b932ff"
+      },
+      {
+        "date": "2026-12-10",
+        "chamber": "Cámara de Diputados",
+        "event": "Publicación de minuta devuelta (Gaceta 7185-I-1, Anexo I-1); votación registrada en SIL diputadosCronica pg. 6 (314 a favor, 104 en contra, 0 abstenciones) y turno al Ejecutivo Federal",
+        "sil_asunto": 5233261,
+        "sil_chronicle_url": "http://sil.gobernacion.gob.mx/movil/?pg=msil/MMinuto/asunto/5233261",
+        "source_pdf_url": "http://sil.gobernacion.gob.mx/Archivos/Documentos/2026/12/asun_5233261_20261210_1796932475.pdf",
+        "source_pdf_sha256": "73f3c358f10b08d28a3b4418a37da3d4777667061e4da43b99b00c77e3721ffc"
+      }
     ],
     "legislature": "LXVI",
     "gaceta_id": "Gaceta Parlamentaria Año XXX, Número 7185-I-1, Anexo I-1 (2026-12-10)",
     "sil_asunto_final": 5233261,
+    "sil_asunto_senado_dictamen": 5231352,
     "sil_asunto_diputados_v1": 5218388,
-    "sil_asunto_iniciativa": 5213305,
     "ratified_date": "2026-12-10",
+    "dof_status_checked_date": "2026-12-14",
     "snapshot_timestamp_utc": "2026-12-14T16:27:00Z",
-    "source_pdf_url_final": "http://sil.gobernacion.gob.mx/Archivos/Documentos/2026/12/asun_5233261_20261210_1796932475.pdf",
     "source_pdf_sha256_final": "73f3c358f10b08d28a3b4418a37da3d4777667061e4da43b99b00c77e3721ffc",
-    "source_pdf_url_diputados_v1": "http://sil.gobernacion.gob.mx/Archivos/Documentos/2026/12/asun_5218388_20261202_1796228636.pdf",
+    "source_pdf_sha256_senado_dictamen": "e0dcf014799396fc7fe658655f83db478982ad03b1ebbbbb998b623914b932ff",
     "source_pdf_sha256_diputados_v1": "c3a24efab2f29a377e0d44355b453ae3bfaa545887e40bfcd65587f68b811f27",
-    "source_pdf_url_iniciativa": "http://sil.gobernacion.gob.mx/Archivos/Documentos/2026/11/asun_5213305_20261126_1795709285.pdf",
-    "source_pdf_sha256_iniciativa": "76f7b25a5b4f17343c3eb3c867880c27c1a1a3352f662f5ceedee3939616c9f9",
+    "pagination_note": "In asun_5233261_20261210_1796932475.pdf, physical PDF page N corresponds to printed decree page N-2 (physical p. 2 is the Senate cover letter, physical pp. 3-29 are printed decree pp. 1-27, physical p. 30 is the certification).",
     "enacted_corpus_laws": 824,
     "base_commit": "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8",
     "cross_initiative_verified": false,
     "lean_module": "Iniciativas.ReformaSGMM_2026_12_10",
-    "uma_2026_daily_centavos": 11731
+    "uma_2026_daily_centavos": 11731,
+    "uma_desindexacion_note": "Bajo el Tercero Transitorio del decreto constitucional de desindexación del salario mínimo (DOF 2016-01-27), las menciones previas a «días de salario» en leyes de multas remiten en general a la UMA; los montos en pesos mostrados son valuaciones ilustrativas con la UMA diaria 2026 ($117.31, vigente desde 2026-02-01)."
   },
   "affected_statutes": [
     {
@@ -82,6 +112,13 @@
       "sha256": "a7e007d2a0c18b438646078c4ce8e8c47ab95e29d839e392512b37ef87f37eb4"
     },
     {
+      "id": "lisf_201_frI_j_catchall",
+      "law_id": "ley-de-instituciones-de-seguros-y-de-fianzas",
+      "unit_id": "article:201",
+      "quote": "Cualquier otro elemento técnico que sea necesario para la adecuada instrumentación de la operación de que se trate.",
+      "sha256": "e5de754ca6b21601e0e912d539aa22c9a5e910249157b00649e0eb189019542f"
+    },
+    {
       "id": "lfpc_96_p2_de_oficio",
       "law_id": "lfpc",
       "unit_id": "article:96",
@@ -103,11 +140,32 @@
       "sha256": "abe4aba0296d3868d2234361ba388e969de56b9c5e58a9a9463644b7a0f9e953"
     },
     {
+      "id": "lisf_489_residual",
+      "law_id": "ley-de-instituciones-de-seguros-y-de-fianzas",
+      "unit_id": "article:489",
+      "quote": "La infracción a preceptos de esta Ley, a las disposiciones de carácter general que de ella emanen o a los reglamentos respectivos, y que no tenga una sanción específica señalada en esta Ley, será sancionada con multa de 200 a 5,000 Días de Salario.",
+      "sha256": "49c385198b75f21fead3cf79a3b7b8e7e8e20a87a0930a8025c41d059050051b"
+    },
+    {
       "id": "lpdusf_68_bis_1_old_60_days",
       "law_id": "ley-de-proteccion-y-defensa-al-usuario-de-servicios-financieros",
       "unit_id": "article:68-bis-1",
       "quote": "La Comisión Nacional contará con un término de sesenta días hábiles para expedir el dictamen correspondiente.",
       "sha256": "b76258971091cd24543f2b40454f2bc480be1d6f4de19dee56fa6967cb16ad94"
+    },
+    {
+      "id": "lpdusf_94_frVI_3000",
+      "law_id": "ley-de-proteccion-y-defensa-al-usuario-de-servicios-financieros",
+      "unit_id": "article:94",
+      "quote": "Multa de 250 a 3000 días de salario, a la Institución Financiera:",
+      "sha256": "b73b861057cd55096389e556da43edbe9e451323fab05e55631ac6532433dd0a"
+    },
+    {
+      "id": "lpdusf_94_reincidencia",
+      "law_id": "ley-de-proteccion-y-defensa-al-usuario-de-servicios-financieros",
+      "unit_id": "article:94",
+      "quote": "En caso de reincidencia, de conformidad con lo señalado por el artículo siguiente, la Comisión Nacional podrá sancionar a las Instituciones Financieras con multa de hasta el doble de la originalmente impuesta.",
+      "sha256": "0b17a2d2be0b5ab7717da685280969a70ebe6e26efa28e6dd8d790accef10b3b"
     },
     {
       "id": "lpdusf_96_graves_xi_a_xvi",
@@ -124,14 +182,116 @@
       "sha256": "3350df0b46ef47e04fe3f1910d411413c0c7781aa31e7464b01139b035a06392"
     }
   ],
+  "decree_quotes": [
+    {
+      "id": "decree_lisf_201_frII_end",
+      "source_doc": "asun_5233261_20261210_1796932475.pdf",
+      "printed_page": 11,
+      "physical_pdf_page": 13,
+      "provision": "LISF Art. 201 fr. II inc. b)",
+      "quote": "b) Ser escrita en idioma español y con caracteres legibles a simple vista, de conformidad con lo que establezcan las disposiciones de carácter general a que se refiere el presente artículo, y",
+      "sha256": "bc5cb39cbd5848b5bcb58c33d78d5bd6c5c870089f8532bc18881425106a80ef"
+    },
+    {
+      "id": "decree_lpdusf_94_xv_bis",
+      "source_doc": "asun_5233261_20261210_1796932475.pdf",
+      "printed_page": 20,
+      "physical_pdf_page": 22,
+      "provision": "LPDUSF Art. 94 fr. XV Bis",
+      "quote": "XV Bis. Multa de 1,000 a 5,000 Unidades de Medida y Actualización, a la Institución Financiera que durante la vigencia del contrato y contraviniendo lo dispuesto en el inciso c) fracción VI del artículo 200 de la Ley de Instituciones de Seguros y de Fianzas, realice cambios unilaterales de cobertura, ajustes de primas sin justificación técnica o cancelaciones no previstas en la documentación contractual.",
+      "sha256": "c18f606730739aca1eb1ba4fff75c4769cee69c0f5ee99ac5adf76cf626fac60"
+    },
+    {
+      "id": "decree_lisf_200_vi_c",
+      "source_doc": "asun_5233261_20261210_1796932475.pdf",
+      "printed_page": 8,
+      "physical_pdf_page": 10,
+      "provision": "LISF Art. 200 fr. VI inc. c)",
+      "quote": "c) Informar al asegurado y/o contratante de manera clara y previa, las diferencias entre la atención dentro y fuera de red, los tabuladores aplicables, así como los posibles costos a cargo del asegurado;",
+      "sha256": "0382ccab2b42ddeea14af2a12b533cbaa5e07d4af445b5d3cb76787eae0ab009"
+    },
+    {
+      "id": "decree_lfpc_96_new_p2",
+      "source_doc": "asun_5233261_20261210_1796932475.pdf",
+      "printed_page": 3,
+      "physical_pdf_page": 5,
+      "provision": "LFPC Art. 96 nuevo segundo párrafo",
+      "quote": "A solicitud de la Comisión Nacional para la Protección y Defensa de los Usuarios de Servicios Financieros, la Procuraduría coadyuvará en la substanciación de los procedimientos de verificación y supervisión de las Instituciones de Seguros o Sociedades Mutualistas, en su caso, que prestan el servicio de seguros en materia de gastos médicos.",
+      "sha256": "fe75b95b3736184bd90bec41d90c4531e043a69b7b1528745afc9efa9e5302d6"
+    },
+    {
+      "id": "decree_lpdusf_50_ter_p3_exception",
+      "source_doc": "asun_5233261_20261210_1796932475.pdf",
+      "printed_page": 19,
+      "physical_pdf_page": 21,
+      "provision": "LPDUSF Art. 50 Ter párrafo tercero",
+      "quote": "Si excepcionalmente no puede emitir su determinación dentro de dicho plazo por faltar un elemento objetivamente indispensable para decidir, deberá dentro del mismo plazo identificarlo, acreditar las gestiones para obtenerlo conforme al párrafo anterior, explicar por qué impide decidir e informar qué acciones puede realizar entretanto. En este caso, informará a la persona solicitante, al menos cada veinticuatro horas las gestiones realizadas y la información pendiente, y comunicará su determinación dentro de las cuatro horas siguientes a la recepción de dicho elemento. Las solicitudes adicionales de información no reiniciarán los plazos.",
+      "sha256": "690727b94d7369e74e8a529a4e00ac8097b58262fecc0acc14e2dff5bc269d52"
+    },
+    {
+      "id": "decree_lpdusf_116_p2_no_faculta",
+      "source_doc": "asun_5233261_20261210_1796932475.pdf",
+      "printed_page": 23,
+      "physical_pdf_page": 25,
+      "provision": "LPDUSF Art. 116 párrafo segundo",
+      "quote": "La gestión prevista en este Título no faculta a la Comisión Nacional para autorizar tratamientos, resolver con efectos vinculantes sobre la procedencia de la cobertura u ordenar a la Institución de Seguros o Sociedad Mutualista, en su caso, el pago de los servicios médicos, ni para garantizar dicho pago. Lo anterior, sin perjuicio de las facultades que esta Ley le confiere a la Comisión Nacional, en otros procedimientos.",
+      "sha256": "6e012ba383a99c8a0d2573f6524e4de7456ad695cbc2b0b42b56cddf9c81ca7b"
+    },
+    {
+      "id": "decree_lscs_203_ter_iv_final",
+      "source_doc": "asun_5233261_20261210_1796932475.pdf",
+      "printed_page": 5,
+      "physical_pdf_page": 7,
+      "provision": "LSCS Art. 203 Ter fr. IV",
+      "quote": "IV. El derecho del asegurado de acudir a cualquier hospital o médico en casos de urgencia médica o riesgo a la vida y la obligación de la empresa aseguradora de cubrir los gastos, conforme a la cobertura contratada y a lo señalado en la fracción III de este artículo.",
+      "sha256": "b042e416e650e3edbed33589cab49495ebb1444938987d876ca819f94b111939"
+    },
+    {
+      "id": "decree_lisf_208_quinquies_ii_iii",
+      "source_doc": "asun_5233261_20261210_1796932475.pdf",
+      "printed_page": 14,
+      "physical_pdf_page": 16,
+      "provision": "LISF Art. 208 Quinquies fr. II y III",
+      "quote": "II. La edad máxima para la contratación inicial del seguro, que deberá ser de al menos setenta años cumplidos. Para este efecto, se tomará en cuenta la edad de la persona asegurada en la fecha de celebración del contrato correspondiente a la primera vigencia; III. La edad máxima para la renovación anual del seguro previamente contratado, que deberá ser de al menos ochenta años cumplidos. Para este efecto, se tomará en cuenta la edad de la persona asegurada en la fecha de inicio de la vigencia renovada;",
+      "sha256": "f7ea33b8697eba69e260ea8caed769b7a2557fb9835f716a382e233bbf6646f6"
+    },
+    {
+      "id": "decree_lisf_485_iv_t",
+      "source_doc": "asun_5233261_20261210_1796932475.pdf",
+      "printed_page": 17,
+      "physical_pdf_page": 19,
+      "provision": "LISF Art. 485 fr. IV inc. t)",
+      "quote": "t) A las Instituciones que incumplan con las obligaciones previstas en los artículos 99, tercer párrafo; 200, fracción VI, incisos c), d), e) f), g) y 294 fracción XXII, así como las disposiciones a que se refiere el artículo 208 Ter de esta Ley.",
+      "sha256": "4f066c2b7f8419a400c9cd71562271cac5d5640859bd01eab95b1c08101f8f7f"
+    },
+    {
+      "id": "decree_transitorio_cuarto_y_septimo",
+      "source_doc": "asun_5233261_20261210_1796932475.pdf",
+      "printed_page": 26,
+      "physical_pdf_page": 28,
+      "provision": "Transitorio Cuarto",
+      "quote": "Cuarto. Las instituciones de seguros, hospitales privados y demás sujetos obligados contarán con un plazo de ciento ochenta días naturales, contados a partir de la entrada en vigor de las disposiciones secundarias que correspondan, para adecuar contratos, sistemas, comprobantes, plataformas y procedimientos internos a efecto de cumplir con el presente Decreto.",
+      "sha256": "3a1b1492b82d150dfabd8d36e715e78720ef151f6ccc10446434392ad0e739e7"
+    }
+  ],
   "findings": [
     {
       "id": "lisf_201_frII_dictamen_juridico_borrado",
       "order": 1,
       "severity": "critical_drafting_defect",
-      "short_title_es": "Borrado accidental del dictamen jurídico obligatorio en la LISF",
-      "headline_es": "Al reformar completa la fracción II del artículo 201 de la LISF sin puntos suspensivos para su segundo párrafo, el decreto suprime el dictamen jurídico que certifica que ninguna póliza en México contenga cláusulas abusivas, y deja rota la fracción III.",
-      "decree_pages": [6, 10, 11],
+      "short_title_es": "La LISF elimina un dictamen que aún exige citar",
+      "headline_es": "Al reformar completa la fracción II del artículo 201 de la LISF sin preservar su segundo párrafo, el texto suprime el mandato del dictamen jurídico y los requisitos de quien lo firma, pero deja intacta la fracción III que exige su firma.",
+      "summary_es": "Hoy, el segundo párrafo de la fracción II del artículo 201 de la LISF obliga a que toda documentación contractual de seguros cuente con un dictamen jurídico que certifique que no contiene cláusulas inequitativas o lesivas, y faculta a la CNSF a fijar requisitos para quien lo suscriba. El decreto reformó toda la fracción II solo con incisos a) y b) (terminando en una «, y» huérfana), y el cuadro comparativo del dictamen del Senado (p. física 93 de asun_5231352) tacha ese párrafo con la leyenda «Se elimina». Sin embargo, la fracción III sigue exigiendo que el dictamen de congruencia sea firmado por quien suscribió el dictamen jurídico conforme a la fracción II. Adicionalmente, la reforma sustituye la cláusula técnica abierta del inciso j) de la fracción I por los métodos de ajuste de primas.",
+      "printed_decree_pages": [
+        6,
+        10,
+        11
+      ],
+      "physical_pdf_pages": [
+        8,
+        12,
+        13
+      ],
       "lean_theorems": [
         "Iniciativas.ReformaSGMM_2026_12_10.decree_five_statutes_anchored_in_corpus",
         "Iniciativas.ReformaSGMM_2026_12_10.lisf_art201_frII_dictamen_juridico_deletion_breaks_frIII"
@@ -141,9 +301,17 @@
       "id": "lpdusf_94_xv_bis_remision_cruzada_erronea",
       "order": 2,
       "severity": "critical_drafting_defect",
-      "short_title_es": "Multa de Condusef apuntando al inciso equivocado de la LISF",
-      "headline_es": "El artículo 94 fracción XV Bis de la LPDUSF multa cambios unilaterales de cobertura y aumentos de prima citando el artículo 200 fracción VI inciso c) de la LISF, que en realidad solo regula informar diferencias dentro y fuera de red.",
-      "decree_pages": [8, 20],
+      "short_title_es": "Una multa de Condusef cita el inciso equivocado",
+      "headline_es": "El artículo 94 fracción XV Bis de la LPDUSF multa cambios unilaterales de cobertura, ajustes de primas sin justificación técnica o cancelaciones citando el artículo 200 fracción VI inciso c) de la LISF, que solo regula informar diferencias dentro y fuera de red.",
+      "summary_es": "La nueva fracción XV Bis del artículo 94 de la LPDUSF impone multa de 1,000 a 5,000 UMA a quien, durante la vigencia del contrato y contraviniendo el artículo 200 fracción VI inciso c) de la LISF, realice cambios unilaterales de cobertura, ajustes de primas sin justificación técnica o cancelaciones no previstas en la documentación contractual. Pero el texto del inciso c) únicamente obliga a informar previamente las diferencias entre atención dentro y fuera de red, tabuladores y posibles costos. Ningún inciso a) a g) cubre de forma integral esas tres conductas (aunque el inciso g) sí prohíbe restricciones por no participar en programas preventivos), y el Senado eliminó del inciso d) la referencia original a la metodología de ajuste de primas y cancelación.",
+      "printed_decree_pages": [
+        8,
+        20
+      ],
+      "physical_pdf_pages": [
+        10,
+        22
+      ],
       "lean_theorems": [
         "Iniciativas.ReformaSGMM_2026_12_10.cross_law_sanction_mismatch_and_lfpc96_shift"
       ]
@@ -152,9 +320,23 @@
       "id": "lfpc_96_corrimiento_de_oficio_vs_solicitud",
       "order": 3,
       "severity": "high_structural_defect",
-      "short_title_es": "Corrimiento de párrafo en la LFPC enfrenta «de oficio» contra «a solicitud»",
-      "headline_es": "Insertar un nuevo segundo párrafo en el artículo 96 de la LFPC desplaza al tercero el párrafo que ordena actuar «de oficio» sobre «el párrafo anterior», haciéndolo apuntar a la coadyuvancia «a solicitud de la Condusef».",
-      "decree_pages": [1, 2, 3],
+      "short_title_es": "Dos reglas de verificación quedan en tensión",
+      "headline_es": "Insertar un nuevo segundo párrafo en el artículo 96 de la LFPC desplaza al tercero la regla que ordena actuar «de oficio» sobre «el párrafo anterior», redirigiéndola a la coadyuvancia «a solicitud de la Condusef»; además hay dos cláusulas contradictorias de corrimiento de fracciones.",
+      "summary_es": "En la LFPC vigente, el segundo párrafo del artículo 96 ordena a Profeco actuar de oficio conforme a la LFPA respecto de la verificación general del primer párrafo («el párrafo anterior»). Al insertar en segundo lugar la coadyuvancia «a solicitud de la Condusef» y recorrer el párrafo existente al tercero, la referencia literal «el párrafo anterior» apunta ahora a la coadyuvancia por solicitud y se desconecta del primer párrafo (aunque una interpretación sistemática podría armonizar ambos pasos). Adicionalmente, los encabezados de reforma ordenan recorrer las fracciones subsecuentes al insertar IX Quater y IX Quinquies en el art. 24 LFPC y XV Bis y XV Ter en el art. 94 LPDUSF, pero el propio cuerpo impreso mantiene sin cambios X–XXVII y XVI–XVII (lo que además deja ambigua la remisión del art. 96 LPDUSF sobre faltas graves «de la XI a la XVI»).",
+      "printed_decree_pages": [
+        1,
+        2,
+        3,
+        17,
+        20
+      ],
+      "physical_pdf_pages": [
+        3,
+        4,
+        5,
+        19,
+        22
+      ],
       "lean_theorems": [
         "Iniciativas.ReformaSGMM_2026_12_10.decree_five_statutes_anchored_in_corpus",
         "Iniciativas.ReformaSGMM_2026_12_10.cross_law_sanction_mismatch_and_lfpc96_shift"
@@ -164,9 +346,29 @@
       "id": "urgencias_bucle_sin_tope_y_recorte_condusef",
       "order": 4,
       "severity": "high_substantive_change",
-      "short_title_es": "Urgencias médicas: de tope de 96 horas a prórroga sin límite y Condusef sin poder de orden",
-      "headline_es": "Frente a la minuta original de Diputados (tope estricto de 96 h y facultad de autorizar atención urgente), el texto final del Senado permite avisos cada 24 h sin tope máximo por información faltante y prohíbe expresamente a Condusef autorizar tratamientos u ordenar pagos.",
-      "decree_pages": [5, 18, 19, 20, 21, 22, 23],
+      "short_title_es": "Urgencias sin plazo final en casos excepcionales",
+      "headline_es": "Frente a la minuta de Diputados (procedimiento sumario de Condusef con tope de 96 h y facultad de autorizar atención urgente), el texto final permite prórrogas con reportes cada 24 h sin techo numérico en la rama excepcional, impide a Condusef ordenar pagos en esta gestión y sujeta urgencias fuera de red a tabuladores.",
+      "summary_es": "La minuta del 2 de diciembre creaba un procedimiento sumario ante Condusef con tope estricto de 96 horas (72 h + 24 h), facultad para autorizar atención urgente tras opinión de Conamed (art. 113), cobertura de urgencias «sin restricciones de red» (LSCS 203 Ter IV), dictámenes de salud en 15 días hábiles (art. 68 Bis 1) y daño por demora como título ejecutivo (art. 68 Bis). El texto final del 10 de diciembre conserva la atención hospitalaria inmediata y fija plazos continuos de 4 h y 24 h en la rama ordinaria (y 4 h tras notificación de Condusef si ya venció el plazo bajo art. 114), pero en la rama excepcional por falta de un «elemento objetivamente indispensable» (art. 50 Ter ¶3) exige reportes cada 24 h sin fijar un número máximo de ciclos; el art. 116 ¶2 prohíbe a Condusef autorizar tratamientos u ordenar pagos dentro de esta gestión especial (preservando otras vías); la LSCS 203 Ter IV remite ahora a los tabuladores de la fracción III; el dictamen para operaciones del art. 25 fr. II LISF pasa de 15 a 30 días hábiles (frente a 60 vigentes), y se retiró la adición de daño por demora al art. 68 Bis (manteniendo el título ejecutivo general vigente).",
+      "printed_decree_pages": [
+        5,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "physical_pdf_pages": [
+        7,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
       "lean_theorems": [
         "Iniciativas.ReformaSGMM_2026_12_10.emergency_protocol_diputados_bounded_vs_senado_unbounded"
       ]
@@ -175,9 +377,23 @@
       "id": "reglas_edad_60_70_80_alcance_y_direccion",
       "order": 5,
       "severity": "medium_clarification",
-      "short_title_es": "Las reglas de 70 y 80 años son pisos de cobertura, no prohibiciones, y solo aplican al producto básico 60+",
-      "headline_es": "El artículo 208 Quinquies exige que la edad máxima sea «de al menos» 70 años al contratar y «de al menos» 80 al renovar, pero únicamente en el producto individual estandarizado para personas de 60+ (art. 208 fr. IV), no en toda póliza comercial.",
-      "decree_pages": [5, 6, 11, 14],
+      "short_title_es": "Qué significan las edades de 60, 70 y 80 años",
+      "headline_es": "El artículo 208 Quinquies fija pisos mínimos al tope máximo (al menos 70 años al contratar y al menos 80 al renovar), no prohibiciones, pero solo aplica al producto básico estandarizado 60+ y sujeto a requisitos de suscripción.",
+      "summary_es": "A diferencia de la minuta de Diputados (que estandarizaba gastos médicos mayores para todas las edades en el art. 208 fr. IV LISF), el texto final acotó esa fracción a productos individuales de gastos médicos para personas de 60 años o más. El art. 208 Quinquies ordena que la edad máxima de contratación inicial sea «de al menos 70 años cumplidos» y la de renovación «de al menos 80 años cumplidos»: son pisos legales para esos topes, no un impedimento para asegurar a mayores de 80, aunque no protegen legalmente el ingreso por primera vez a los 71 ni la renovación a los 81, y tampoco equivalen a aceptación automática porque las fracciones I y V mantienen requisitos de contratación y renovación. Además, la LSCS art. 203 Quinquies permite solicitar modificaciones (enumerando la «disminución de suma asegurada») tanto en pólizas individuales (60+) como colectivas (vía el contratante), mientras la LISF art. 200 fr. VI inc. f) limita expresamente la obligación de oferta a seguros individuales.",
+      "printed_decree_pages": [
+        5,
+        6,
+        9,
+        11,
+        14
+      ],
+      "physical_pdf_pages": [
+        7,
+        8,
+        11,
+        13,
+        16
+      ],
       "lean_theorems": [
         "Iniciativas.ReformaSGMM_2026_12_10.senior_age_floors_60_70_80_scope_and_boundaries"
       ]
@@ -186,9 +402,25 @@
       "id": "multas_lisf_485_y_lpdusf_94",
       "order": 6,
       "severity": "medium_quantitative",
-      "short_title_es": "Salto de hasta 8x a 13.3x en multas de la LISF (hasta $93.8 millones) y 55x en Condusef",
-      "headline_es": "Con UMA 2026 ($117.31), las cinco bandas del artículo 485 de la LISF suben 7x–8x (hasta $93.85M), las seis infracciones de registro pasan de fr. III a fr. IV (13.33x en mínimo), y el art. 94 fr. XV Ter de la LPDUSF sube 55x sobre el techo previo de Condusef.",
-      "decree_pages": [15, 16, 17, 20, 24, 25],
+      "short_title_es": "Aumentan las multas para las aseguradoras",
+      "headline_es": "Las cinco bandas del artículo 485 de la LISF multiplican sus montos entre 7x y 8x (hasta $93.85 millones en valuación 2026), y el art. 94 fr. XV Ter de la LPDUSF alcanza 110,000 UMA (36⅔x la banda ordinaria de 3,000 unidades de fr. VI y 55x las de 2,000).",
+      "summary_es": "Con la UMA diaria de 2026 ($117.31) como referencia ilustrativa (recordando que el decreto constitucional de desindexación de 2016 ya convierte a UMA las menciones legales a «días de salario»), las cinco bandas de la LISF art. 485 suben entre 7x y 8x en todos sus extremos (hasta 800,000 UMA = $93,848,000 en fr. V) y las seis infracciones de registro pasan de fr. III a fr. IV (13⅓x en piso y 10x en techo). Sin embargo, el nuevo inciso t) de la fr. IV (40,000–150,000 UMA) omite los artículos 200 fr. VII (aviso de renovación en 20 días), 208 Quater (fondo individualizado) y 208 Quinquies (producto 60+), dejándolos en la multa residual del art. 489 (200–5,000 unidades: 30x menor en techo). En Condusef (art. 94 LPDUSF), la nueva fr. XV Ter (22,000–110,000 UMA = $2.58M–$12.90M) equivale a 36⅔x la banda ordinaria más alta vigente (fr. VI: 3,000 unidades) y 55x las bandas de 2,000 unidades, además de coexistir con topes especiales en UDI (fr. IV), monto condenado (fr. IX / art. 84) y doble por reincidencia. En la LGS, el art. 421 Quáter multa el catálogo del art. 43 con 500–2,000 UMA, dejando 43 Bis y 43 Ter sujetos al techo residual condicional del art. 422 (hasta 16,000 unidades).",
+      "printed_decree_pages": [
+        15,
+        16,
+        17,
+        20,
+        24,
+        25
+      ],
+      "physical_pdf_pages": [
+        17,
+        18,
+        19,
+        22,
+        26,
+        27
+      ],
       "lean_theorems": [
         "Iniciativas.ReformaSGMM_2026_12_10.lisf_art485_and_lpdusf_art94_fine_surge_2026"
       ]
@@ -197,17 +429,31 @@
       "id": "transitorios_reloj_encadenado_180_mas_180",
       "order": 7,
       "severity": "medium_timing",
-      "short_title_es": "Reloj encadenado: 360 días (o sin tope) para portabilidad y hospitales, pero 180 días fijos para urgencias",
-      "headline_es": "El Transitorio Cuarto da 180 días a aseguradoras y hospitales a partir de las reglas secundarias de CNSF y Salud (hasta 360 días o indefinido si se retrasan), mientras el Séptimo activa el canal de urgencias y multas de $12.9M a los 180 días fijos.",
-      "decree_pages": [25, 26, 27],
+      "short_title_es": "Las nuevas obligaciones tienen plazos distintos",
+      "headline_es": "El decreto separa cuatro orígenes de plazo: el canal de urgencias arranca en el día 180 desde el DOF (Transitorio Séptimo), mientras la adecuación general depende de que entren en vigor las reglas secundarias (día 361 si se cumplen puntualmente, o sin tope si se retrasan).",
+      "summary_es": "Tomando la publicación en el DOF como día 0: el Transitorio Primero fija la entrada en vigor general al día siguiente (día 1); Segundo y Tercero dan 180 días naturales siguientes a la entrada en vigor para emitir reglas secundarias (día 181); y Cuarto otorga a aseguradoras y hospitales 180 días naturales adicionales a partir de que entren en vigor las disposiciones secundarias correspondientes (día 361 si entran en vigor exactamente el día 181, o indefinidamente después si se retrasan, al no haber fecha límite subsidiaria). En contraste, el Transitorio Séptimo activa los artículos 50 Ter, 94 fr. XV Ter y el Título Noveno de la LPDUSF exactamente a los 180 días naturales desde la publicación en el DOF, con independencia del Cuarto. Además, el Transitorio Segundo enumera cuatro temas para la CNSF pero omite citar expresamente los artículos 208 Quater y 208 Quinquies (que quedan bajo el mandato general del Tercero o facultades generales).",
+      "printed_decree_pages": [
+        25,
+        26,
+        27
+      ],
+      "physical_pdf_pages": [
+        27,
+        28,
+        29
+      ],
       "lean_theorems": [
         "Iniciativas.ReformaSGMM_2026_12_10.transitorios_chained_clock_and_split_enforcement"
       ]
     }
   ],
   "limitations_es": [
-    "El decreto fue ratificado por ambas Cámaras el 10 de diciembre de 2026 y turnado al Ejecutivo Federal; al momento de esta auditoría aún no se publica en el Diario Oficial de la Federación y podría ser objeto de observaciones presidenciales (art. 72 inciso c) constitucional) o fe de erratas.",
-    "Los defectos de técnica legislativa (borrado del párrafo segundo de LISF art. 201 fr. II, remisión de LPDUSF art. 94 fr. XV Bis a LISF art. 200 fr. VI inc. c, y corrimiento en LFPC art. 96) reflejan la lectura literal del texto ratificado en la Gaceta Parlamentaria 7185-I-1; los tribunales o una reforma posterior podrían intentar subsanarlos por interpretación sistemática o decreto correctivo.",
-    "El análisis compara la minuta original de Diputados (2 dic 2026) contra el texto final ratificado (10 dic 2026) y el corpus vigente fijo de 824 leyes (base_commit 46852ba75a7f). No constituye asesoría legal, actuarial ni de seguros."
+    "Cronología y estatus de publicación: la minuta devuelta fue firmada por el Senado el 9 de diciembre de 2026 (Oficio DGPL-1P3A.-5056) y registrada como ratificada por la Cámara de Diputados el 10 de diciembre de 2026 en la crónica del SIL (asunto 5233261, 314-104-0) y turnada al Ejecutivo; al 14 de diciembre de 2026 no consta su publicación en el DOF y el decreto aún podría recibir observaciones presidenciales (art. 72 inciso c) constitucional) o fe de erratas.",
+    "Interpretación sistemática vs. texto literal: la eliminación textual del segundo párrafo de LISF art. 201 fr. II (marcada «Se elimina» en la p. física 93 del dictamen del Senado asun_5231352), la remisión de LPDUSF art. 94 fr. XV Bis a LISF art. 200 fr. VI inc. c), y el corrimiento de LFPC art. 96 reflejan consecuencias literales del texto ratificado; los tribunales o una reforma posterior podrían intentar subsanarlos por interpretación sistemática (cf. ejecutoria SCJN 7351 sobre uso de puntos suspensivos) o decreto correctivo.",
+    "Rama excepcional de urgencias e intervención de Condusef: la ausencia de techo numérico en LPDUSF art. 50 Ter ¶3 aplica condicionalmente cuando falta un elemento objetivamente indispensable sin que medie una resolución bajo art. 114 ¶2; invocar una falta infundada es sancionable conforme al art. 119 y art. 94 fr. XV Ter, y el art. 116 conserva las facultades de Condusef en otros procedimientos.",
+    "Reglas de edad 60/70/80 y suscripción: cumplir la edad elegible bajo LISF art. 208 Quinquies no garantiza aceptación ni renovación automática, pues subsisten los requisitos de contratación y renovación (fracciones I y V); y el art. 203 Quinquies de la LSCS otorga derecho a solicitar modificaciones, no garantía de aprobación.",
+    "Valuación de multas y desindexación 2016: los montos en pesos usan la UMA diaria de 2026 ($117.31) solo como referencia ilustrativa; las obligaciones que entren en vigor en 2027 o después aplicarán la UMA vigente en ese momento, y las multas residuales (LISF art. 489, LGS art. 422) operan únicamente a falta de sanción específica.",
+    "Plazos transitorios independientes: el cálculo del día 361 bajo el Transitorio Cuarto asume emisión y entrada en vigor de cada disposición secundaria exactamente el día 181; en la práctica, distintas reglas secundarias de CNSF y Secretaría de Salud pueden entrar en vigor en fechas diferentes.",
+    "Alcance del análisis: este trabajo audita la estructura formal y aritmética del texto legislativo contra la captura fija de 824 leyes vigentes (base_commit 46852ba75a7f). No constituye asesoría jurídica, actuarial ni de seguros."
   ]
 }
