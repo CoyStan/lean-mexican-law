@@ -632,10 +632,114 @@ def check_sgmm_reform_parity() -> None:
     print(f"[evidence parity] Reforma SGMM 2026-12-10 v3: 5 laws / 1,772 articles + {len(quotes)} corpus quotes + {len(decree_quotes)} decree quotes + 7 findings with figures + 7 audited Lean theorems{mode_note} verified.")
 
 
+def check_calendario_2027_parity() -> None:
+    import hashlib
+    from collections import Counter
+
+    cal = json.loads((ROOT / "reviews" / "calendario_reformas_2027.json").read_text(encoding="utf8"))
+    assert cal["schema_version"] == 1, cal["schema_version"]
+    assert cal["id"] == "calendario_reformas_2027"
+    assert cal["cutoff_date"] == "2026-12-14"
+    assert cal["base_commit"] == "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8"
+    assert cal["laws_scanned"] == 824
+    assert isinstance(cal.get("limitations_es"), list) and len(cal["limitations_es"]) >= 4
+
+    entries = cal["entries"]
+    assert len(entries) == cal["totals"]["total_entries"] == 61, len(entries)
+    ids = [e["id"] for e in entries]
+    titles = [e["title_es"] for e in entries]
+    assert len(ids) == len(set(ids)), "Duplicate entry IDs in calendario_reformas_2027.json"
+    assert len(titles) == len(set(titles)), "Duplicate title_es in calendario_reformas_2027.json"
+
+    gen_law_ids = {
+        re.search(r'id := "([^"]+)"', p.read_text("utf8")).group(1)
+        for p in (ROOT / "MxLaw/Gen").glob("L_*.lean")
+    }
+
+    # Optional local verification against compiler parquet + pinned LFT DOF HTML
+    parquet_path = ROOT.parent / "mx-law-compiler" / "build" / "tables" / "unit_texts.parquet"
+    blocks_path = ROOT.parent / "mx-law-compiler" / "build" / "tables" / "unit_blocks.parquet"
+    lft_html_path = ROOT.parent / "mx-law-compiler" / "sources" / "labor_jornada_2027" / "raw" / "dof_20260501_lft_jornada.html"
+    unit_lookup: dict[tuple[str, str], str] | None = None
+    if parquet_path.exists() and blocks_path.exists():
+        try:
+            import polars as pl
+            need_laws = list({e["law_id"] for e in entries})
+            df_u = pl.read_parquet(parquet_path).filter(pl.col("law_id").is_in(need_laws))
+            df_b = (
+                pl.read_parquet(blocks_path)
+                .filter((pl.col("block_type") == "annotation") & pl.col("law_id").is_in(need_laws))
+            )
+            anns: dict[tuple[str, str], str] = {}
+            for r in df_b.iter_rows(named=True):
+                k = (r["law_id"], r["unit_id"])
+                anns[k] = (anns.get(k, "") + "\n" + (r["annotation_text"] or "")).strip()
+            unit_lookup = {
+                (r["law_id"], r["unit_id"]): (r["body_text"] or "") + "\n" + anns.get((r["law_id"], r["unit_id"]), "")
+                for r in df_u.iter_rows(named=True)
+            }
+        except ImportError:
+            unit_lookup = None
+
+    lft_norm_text: str | None = None
+    if lft_html_path.exists():
+        import html as html_lib
+        assert hashlib.sha256(lft_html_path.read_bytes()).hexdigest() == cal["pinned_sources"]["lft_jornada_dof_2026_05_01_sha256"]
+        lft_norm_text = re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", " ", lft_html_path.read_text("utf8")))).strip()
+
+    sgmm = json.loads((ROOT / "reviews" / "iniciativas" / "reforma_sgmm_2026_12_10.json").read_text("utf8"))
+    sgmm_quotes = {q["quote"] for q in sgmm["decree_quotes"]}
+
+    cutoff_ord = date.fromisoformat(cal["cutoff_date"]).toordinal()
+    iso_re = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+    for e in entries:
+        assert e["law_id"] in gen_law_ids, f"Unknown law_id {e['law_id']} on {e['id']}"
+        for aid in e.get("affected_law_ids", []):
+            assert aid in gen_law_ids, f"Unknown affected_law_id {aid} on {e['id']}"
+        assert 0 < len(e["title_es"]) <= 78 and "..." not in e["title_es"], e["title_es"]
+        for txt in (e["title_es"], e["summary_es"]):
+            assert "Lean 4" not in txt and "teorema" not in txt.lower() and "—" not in txt, e["id"]
+        digest = hashlib.sha256(e["quote"].encode("utf8")).hexdigest()
+        assert e["quote_sha256"] == digest, f"SHA-256 mismatch on {e['id']}"
+        if e["ics_eligible"]:
+            assert e["effective_date"] and iso_re.match(e["effective_date"]), e["id"]
+            assert date.fromisoformat(e["effective_date"]).toordinal() > cutoff_ord, e["id"]
+        if e["status"] == "mandato_vencido":
+            assert e["ics_eligible"] is False
+            dl_ord = date.fromisoformat(e["effective_date"]).toordinal()
+            assert cutoff_ord - dl_ord == e["overdue_days_at_cutoff"], e["id"]
+        if e["source_kind"] == "corpus_enacted" and unit_lookup is not None:
+            combined = unit_lookup.get((e["law_id"], e["unit_id"]))
+            assert combined is not None, f"Missing corpus unit {(e['law_id'], e['unit_id'])} for {e['id']}"
+            assert (e["quote"] in combined) or (re.sub(r"\s+", " ", e["quote"]) in re.sub(r"\s+", " ", combined)), f"Quote mismatch on {e['id']}"
+        elif e["source_kind"] == "dof_pinned_decree" and lft_norm_text is not None:
+            assert re.sub(r"\s+", " ", e["quote"]) in lft_norm_text, f"LFT DOF quote mismatch on {e['id']}"
+        elif e["source_kind"] == "pre_dof_ratified":
+            assert e["quote"] in sgmm_quotes, f"Pre-DOF quote mismatch on {e['id']}"
+
+    t = cal["totals"]
+    assert t["distinct_laws"] == len({e["law_id"] for e in entries}) == 40
+    assert t["distinct_jurisdictions"] == len({e["jurisdiction"] for e in entries}) == 15
+    assert t["ics_eligible_entries"] == sum(1 for e in entries if e["ics_eligible"]) == 34
+    assert t["by_status"] == dict(sorted(Counter(e["status"] for e in entries).items()))
+    assert t["by_level"] == dict(sorted(Counter(e["level"] for e in entries).items()))
+    assert t["by_materia"] == dict(sorted(Counter(e["materia"] for e in entries).items()))
+
+    modes = []
+    if unit_lookup is not None:
+        modes.append("verbatim parquet")
+    if lft_norm_text is not None:
+        modes.append("LFT DOF HTML")
+    mode_note = f" + {' + '.join(modes)}" if modes else " (CI stdlib-only mode)"
+    print(f"[evidence parity] Calendario reformas 2027 v1: {len(entries)} entries / {t['distinct_laws']} laws / {t['distinct_jurisdictions']} jurisdictions / {t['ics_eligible_entries']} .ics dates{mode_note} verified.")
+
+
 check_scjn_parity()
 check_reglamentos_parity()
 check_scorecard_invariants()
 check_carbon_tax_parity()
 check_carbon_optimization_parity()
 check_sgmm_reform_parity()
+check_calendario_2027_parity()
 print("Evidence-to-Lean parity passed cleanly.")
