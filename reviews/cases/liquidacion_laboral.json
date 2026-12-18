@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "case_id": "liquidacion_laboral",
+  "case_date": "2026-12-18",
+  "status": "quarantined_case_study",
+  "quarantine_note": "Strictly separate from core MxLaw/ enacted-corpus metrics and Iniciativas/ (unapproved bills).",
+  "sources_manifest": "reviews/liquidacion_laboral/sources_manifest.json",
+  "lean_verification": {
+    "module": "Cases.LiquidacionLaboral",
+    "audit_file": "AuditCases.lean",
+    "theorems_count": 11,
+    "axioms_ceiling": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "theorems": [
+      "Cases.LiquidacionLaboral.corpus_lft_lisr_y_parametros_2026_verificados",
+      "Cases.LiquidacionLaboral.vacaciones_dignas_monotona",
+      "Cases.LiquidacionLaboral.prima_antiguedad_topada_dos_smg",
+      "Cases.LiquidacionLaboral.renuncia_menor_15_sin_prima_ni_indemnizacion",
+      "Cases.LiquidacionLaboral.renuncia_15_anios_con_prima",
+      "Cases.LiquidacionLaboral.isr_exencion_fraccion_mayor_seis_meses",
+      "Cases.LiquidacionLaboral.neto_no_supera_bruto",
+      "Cases.LiquidacionLaboral.prescripcion_art518_cierre_fin_de_mes",
+      "Cases.LiquidacionLaboral.casoDespidoInjustificado3Anios",
+      "Cases.LiquidacionLaboral.casoRenunciaVoluntaria2Anios",
+      "Cases.LiquidacionLaboral.casoRenuncia16AniosFrontera"
+    ]
+  },
+  "question_es": "Formalizacion en aritmetica entera de centavos (Nat) del calculo de liquidacion, finiquito, retencion estimada de ISR y plazos de prescripcion laboral conforme a la LFT (reforma-laboral, edicion 2026-05-14), la LISR (lisr, edicion 2026-11-13) y los parametros oficiales vigentes en 2026 (CONASAMI SMG/SMZLFN, INEGI/DOF UMA y Anexo 8 RMF 2026).",
+  "limitations_es": [
+    "Calculo aritmetico documental basado en la Ley Federal del Trabajo y la Ley del Impuesto sobre la Renta vigentes. No sustituye asesoria legal, el calculo definitivo de un contador o perito, ni el procedimiento de conciliacion prejudicial ante el Centro Federal o Local de Conciliacion Laboral.",
+    "La retencion de ISR sigue la tarifa mensual del art. 96 LISR (Anexo 8 RMF 2026) y la tasa efectiva del art. 96 parrafo sexto / art. 95 LISR; no incluye subsidio al empleo, impuesto local sobre nomina ni el procedimiento opcional del art. 174 del RLISR.",
+    "La exencion de aguinaldo (30 UMA), prima vacacional (15 UMA) y pagos por separacion (90 UMA por ano o fraccion mayor de 6 meses) aplica la UMA diaria 2026 ($117.31, DOF 2026-01-09) conforme al decreto constitucional de desindexacion de 2016.",
+    "El computo de prescripcion del art. 518 LFT (2 meses) se calcula por meses calendario con cierre al ultimo dia del mes destino y debe leerse junto con la prorroga por dia feriado (art. 522 LFT) y la suspension por solicitud de conciliacion prejudicial (art. 521 fr. III LFT)."
+  ],
+  "worked_cases": [
+    {
+      "id": "casoDespidoInjustificado3Anios",
+      "label_es": "Despido injustificado (3 anos 7 meses, $24,000/mes, Zona General)",
+      "lean_theorem": "Cases.LiquidacionLaboral.casoDespidoInjustificado3Anios",
+      "total_bruto_centavos": 11682790,
+      "isr_total_centavos": 877406,
+      "neto_estimado_centavos": 10805384
+    },
+    {
+      "id": "casoRenunciaVoluntaria2Anios",
+      "label_es": "Renuncia voluntaria (2 anos 2 meses, $15,000/mes, Zona General)",
+      "lean_theorem": "Cases.LiquidacionLaboral.casoRenunciaVoluntaria2Anios",
+      "total_bruto_centavos": 665754,
+      "isr_total_centavos": 17573,
+      "neto_estimado_centavos": 648181
+    },
+    {
+      "id": "casoRenuncia16AniosFrontera",
+      "label_es": "Renuncia voluntaria >= 15 anos en Frontera Norte (16 anos 3 meses, $30,000/mes, ZLFN)",
+      "lean_theorem": "Cases.LiquidacionLaboral.casoRenuncia16AniosFrontera",
+      "total_bruto_centavos": 18676926,
+      "isr_total_centavos": 84738,
+      "neto_estimado_centavos": 18592188
+    }
+  ]
+}

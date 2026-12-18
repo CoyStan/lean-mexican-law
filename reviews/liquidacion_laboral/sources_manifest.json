@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "study_id": "liquidacion_laboral",
+  "pinned_at": "2026-12-18",
+  "description": "Pinned official 2026 parameters (CONASAMI, INEGI/DOF UMA, SAT/DOF Anexo 8 RMF 2026) and enacted LFT/LISR statutory digests supporting Cases.LiquidacionLaboral.",
+  "external_sources": [
+    {
+      "id": "conasami_smg_2026",
+      "authority": "Comision Nacional de los Salarios Minimos (CONASAMI)",
+      "title": "Tabla de Salarios Minimos Generales y Profesionales vigentes a partir del 1 de enero de 2026",
+      "url": "https://www.gob.mx/cms/uploads/attachment/file/1041076/Tabla_de_Salarios_M_nimos_2026.pdf",
+      "index_url": "https://www.gob.mx/conasami/documentos/tabla-de-salarios-minimos-generales-y-profesionales-por-areas-geograficas",
+      "effective_date": "2026-01-01",
+      "retrieved_at": "2026-12-18",
+      "bytes": 193815,
+      "sha256": "240e00b084d14c4a6142fb4e4ad9d9ee66de499d94b0f554deb78eb04f7d9321",
+      "verified_values": {
+        "smg_general_daily_mxn": "315.04",
+        "smg_general_daily_centavos": 31504,
+        "smg_zlfn_daily_mxn": "440.87",
+        "smg_zlfn_daily_centavos": 44087
+      }
+    },
+    {
+      "id": "dof_uma_2026",
+      "authority": "Instituto Nacional de Estadistica y Geografia (INEGI) / Diario Oficial de la Federacion (DOF)",
+      "title": "Unidad de Medida y Actualizacion (valores vigentes a partir del 1 de febrero de 2026)",
+      "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=5778072&fecha=09/01/2026",
+      "publication_date": "2026-01-09",
+      "effective_date": "2026-02-01",
+      "retrieved_at": "2026-12-18",
+      "bytes": 55047,
+      "sha256": "819be0e1192df910cd246dd35a04520914cbc7a5ea8d0b6bb6d3c3fa7cffe285",
+      "verified_values": {
+        "uma_daily_mxn": "117.31",
+        "uma_daily_centavos": 11731,
+        "uma_monthly_mxn": "3566.22",
+        "uma_annual_mxn": "42794.64"
+      }
+    },
+    {
+      "id": "dof_anexo8_rmf_2026_art96",
+      "authority": "Secretaria de Hacienda y Credito Publico (SHCP) / SAT / Diario Oficial de la Federacion (DOF)",
+      "title": "Anexo 8 de la Resolucion Miscelanea Fiscal para 2026: Tarifa aplicable durante 2026 para pagos provisionales mensuales (art. 96 LISR)",
+      "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=5777219&fecha=28/12/2025",
+      "publication_date": "2025-12-28",
+      "effective_date": "2026-01-01",
+      "retrieved_at": "2026-12-18",
+      "bytes": 4470089,
+      "sha256": "53d87b69e20d153ae6214c75a5f10380cef6a7373678b5e3a9dfa63d14b9518f",
+      "verified_values": {
+        "brackets_count": 11,
+        "tarifa_mensual_art96_centavos_bps": [
+          { "limite_inferior": 1, "limite_superior": 84459, "cuota_fija": 0, "tasa_bps": 192 },
+          { "limite_inferior": 84460, "limite_superior": 716851, "cuota_fija": 1622, "tasa_bps": 640 },
+          { "limite_inferior": 716852, "limite_superior": 1259802, "cuota_fija": 42095, "tasa_bps": 1088 },
+          { "limite_inferior": 1259803, "limite_superior": 1464464, "cuota_fija": 101168, "tasa_bps": 1600 },
+          { "limite_inferior": 1464465, "limite_superior": 1753364, "cuota_fija": 133914, "tasa_bps": 1792 },
+          { "limite_inferior": 1753365, "limite_superior": 3536283, "cuota_fija": 185684, "tasa_bps": 2136 },
+          { "limite_inferior": 3536284, "limite_superior": 5573668, "cuota_fija": 566516, "tasa_bps": 2352 },
+          { "limite_inferior": 5573669, "limite_superior": 10641050, "cuota_fija": 1045709, "tasa_bps": 3000 },
+          { "limite_inferior": 10641051, "limite_superior": 14188066, "cuota_fija": 2565923, "tasa_bps": 3200 },
+          { "limite_inferior": 14188067, "limite_superior": 42564199, "cuota_fija": 3700969, "tasa_bps": 3400 },
+          { "limite_inferior": 42564200, "limite_superior": null, "cuota_fija": 13348854, "tasa_bps": 3500 }
+        ]
+      }
+    }
+  ],
+  "enacted_statutes_pinned": {
+    "reforma-laboral": {
+      "title": "Ley Federal del Trabajo",
+      "edition_published_at": "2026-05-14",
+      "articles_count": 1266,
+      "transitorios_count": 13,
+      "articles_sha256": {
+        "article:48": "fc80cfbf9e617a8262f5bd25b0d96344770e47a7bcc0f782d21eac5b8f4189a7",
+        "article:49": "14028adef0f6a68c2f72802e8268ffbff7660f7648bc63f17ff78e2fed92e92c",
+        "article:50": "67329d18d315b8541dff6cb61c8c3a7afea34649375313b640dff66330bb6c53",
+        "article:51": "8f4bd060d725f56bf84dfbb6890e4c1ec0950ae0f73201ced5c91f5a0df10c8d",
+        "article:52": "ee5d4a433009a226b6f7f24e68fd745e4357648095e043a9c4974f213c39ad23",
+        "article:76": "65b47d0e84165b64f9df24aaefa8d922ed176abff8cdfcd3d27df010205a3103",
+        "article:80": "e01386352886e316768d146fc27be1b34245d98048b2fa223c8228e170cfff13",
+        "article:84": "b0aca1e6c55a574033355e007b9305440752826b6a0f5aca48bdad2b3ecfe009",
+        "article:87": "d3510577dd4990379260bb8f878c48b486b0dd29e827a683cbca319ff00c1163",
+        "article:89": "7a4bb001abcc9f16342b01dd6fd8b9c8e4861c2bef68dd1f512a6d68a8f1729f",
+        "article:162": "08123cf33955bcc6164ac29f947f91c69e130a46d1eabbfc453e26245b802977",
+        "article:485": "6a769a8b69971f3982c5e43ff6e512fd8c5560752190bb61092084f4ee0b1184",
+        "article:486": "691af900cbd4bcd069c60af75cb0e5181018186f2d8b62678a9041ee4af08cb3",
+        "article:516": "7265ed289ad1c4047b955b59942436d31ecbe5b8751a438d764ee84acd35bd97",
+        "article:518": "d07a9eea1b42ddfe784d7353eeeb3a7b4c4800c5a98aebe969b47ec7ec779d5e",
+        "article:521": "2b56ff28a203281efe5d9a8bede268dd43c40f27860b0e9aabb16377e57a0d3b",
+        "article:522": "fbec1dde94c896792b05d04132e581b5966a9350f94acb8c3b765c343206332b"
+      }
+    },
+    "lisr": {
+      "title": "Ley del Impuesto sobre la Renta",
+      "edition_published_at": "2026-11-13",
+      "articles_count": 242,
+      "transitorios_count": 2,
+      "articles_sha256": {
+        "article:93": "9104444af7f1b1cdd895ff0d3ad66bc76c82614411878cc8bde2fb143f29f987",
+        "article:95": "c330c3b41dcd551d1e29fee4c02a26c381a3cddaa9abec2c462ec7ab147511b0",
+        "article:96": "f05d42b418d8c47baae2057616b62820d9265ffb6c25f54397d77cc58abf3b3b"
+      }
+    }
+  }
+}
