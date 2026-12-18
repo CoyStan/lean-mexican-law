@@ -1,4 +1,5 @@
 import Cases.LeyAgraria_PueblosAfromexicanos
+import Cases.LiquidacionLaboral
 
 /-!
 # AuditCases.lean
@@ -14,3 +15,15 @@ Kept strictly separate from `Audit.lean` (core enacted-law metrics) and
 #print axioms Cases.LeyAgraria_PueblosAfromexicanos.art106_stale_constitutional_pointer_and_patch
 #print axioms Cases.LeyAgraria_PueblosAfromexicanos.transitorio_tercero_calendar_day_offsets
 #print axioms Cases.LeyAgraria_PueblosAfromexicanos.three_ley_agraria_reglamentos_zero_coverage_and_sra_drift
+
+#print axioms Cases.LiquidacionLaboral.corpus_lft_lisr_y_parametros_2026_verificados
+#print axioms Cases.LiquidacionLaboral.vacaciones_dignas_monotona
+#print axioms Cases.LiquidacionLaboral.prima_antiguedad_topada_dos_smg
+#print axioms Cases.LiquidacionLaboral.renuncia_menor_15_sin_prima_ni_indemnizacion
+#print axioms Cases.LiquidacionLaboral.renuncia_15_anios_con_prima
+#print axioms Cases.LiquidacionLaboral.isr_exencion_fraccion_mayor_seis_meses
+#print axioms Cases.LiquidacionLaboral.neto_no_supera_bruto
+#print axioms Cases.LiquidacionLaboral.prescripcion_art518_cierre_fin_de_mes
+#print axioms Cases.LiquidacionLaboral.casoDespidoInjustificado3Anios
+#print axioms Cases.LiquidacionLaboral.casoRenunciaVoluntaria2Anios
+#print axioms Cases.LiquidacionLaboral.casoRenuncia16AniosFrontera
