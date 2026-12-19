@@ -27,3 +27,7 @@ Kept strictly separate from `Audit.lean` (core enacted-law metrics) and
 #print axioms Cases.LiquidacionLaboral.casoDespidoInjustificado3Anios
 #print axioms Cases.LiquidacionLaboral.casoRenunciaVoluntaria2Anios
 #print axioms Cases.LiquidacionLaboral.casoRenuncia16AniosFrontera
+#print axioms Cases.LiquidacionLaboral.parametros_enero_2027_verificados
+#print axioms Cases.LiquidacionLaboral.prima_antiguedad_enero_2027_no_menor_2026
+#print axioms Cases.LiquidacionLaboral.casoDespido10Anios_comparacion_2026_vs_enero_2027
+#print axioms Cases.LiquidacionLaboral.casoZlfn10Anios_comparacion_2026_vs_enero_2027

@@ -8,7 +8,7 @@
   "lean_verification": {
     "module": "Cases.LiquidacionLaboral",
     "audit_file": "AuditCases.lean",
-    "theorems_count": 11,
+    "theorems_count": 15,
     "axioms_ceiling": [
       "propext",
       "Classical.choice",
@@ -25,7 +25,11 @@
       "Cases.LiquidacionLaboral.prescripcion_art518_cierre_fin_de_mes",
       "Cases.LiquidacionLaboral.casoDespidoInjustificado3Anios",
       "Cases.LiquidacionLaboral.casoRenunciaVoluntaria2Anios",
-      "Cases.LiquidacionLaboral.casoRenuncia16AniosFrontera"
+      "Cases.LiquidacionLaboral.casoRenuncia16AniosFrontera",
+      "Cases.LiquidacionLaboral.parametros_enero_2027_verificados",
+      "Cases.LiquidacionLaboral.prima_antiguedad_enero_2027_no_menor_2026",
+      "Cases.LiquidacionLaboral.casoDespido10Anios_comparacion_2026_vs_enero_2027",
+      "Cases.LiquidacionLaboral.casoZlfn10Anios_comparacion_2026_vs_enero_2027"
     ]
   },
   "question_es": "Formalizacion en aritmetica entera de centavos (Nat) del calculo de liquidacion, finiquito, retencion estimada de ISR y plazos de prescripcion laboral conforme a la LFT (reforma-laboral, edicion 2026-05-14), la LISR (lisr, edicion 2026-11-13) y los parametros oficiales vigentes en 2026 (CONASAMI SMG/SMZLFN, INEGI/DOF UMA y Anexo 8 RMF 2026).",
