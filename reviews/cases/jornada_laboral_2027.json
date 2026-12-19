@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "case_id": "jornada_laboral_2027",
+  "case_date": "2026-12-19",
+  "status": "quarantined_case_study",
+  "quarantine_note": "Strictly separate from core MxLaw/ enacted-corpus metrics and Iniciativas/ (unapproved bills).",
+  "sources_manifest": "reviews/jornada_laboral_2027/sources_manifest.json",
+  "lean_verification": {
+    "module": "Cases.JornadaLaboral2027",
+    "audit_file": "AuditCases.lean",
+    "theorems_count": 12,
+    "axioms_ceiling": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "theorems": [
+      "Cases.JornadaLaboral2027.corpus_jornada_2027_verificado",
+      "Cases.JornadaLaboral2027.jornada_ordinaria_decreciente_2026_2030",
+      "Cases.JornadaLaboral2027.clasificacion_jornada_art60_casos",
+      "Cases.JornadaLaboral2027.caso_6x8_diurna_2026_cero_extra",
+      "Cases.JornadaLaboral2027.caso_6x8_diurna_2027_dos_horas_dobles",
+      "Cases.JornadaLaboral2027.caso_6x8_diurna_2030_exceso_semanal",
+      "Cases.JornadaLaboral2027.caso_48h_repartido_2030_ocho_horas_dobles",
+      "Cases.JornadaLaboral2027.caso_decima_hora_2027_divergencia_lecturas",
+      "Cases.JornadaLaboral2027.caso_quinta_hora_diaria_viola_tope_12h",
+      "Cases.JornadaLaboral2027.caso_quinto_dia_extra_banda_art68",
+      "Cases.JornadaLaboral2027.caso_semana_5dias_46h_convenio_divergencia",
+      "Cases.JornadaLaboral2027.caso_cuarta_hora_margen_sbc_isr_divergencia"
+    ]
+  },
+  "question_es": "Formalizacion en aritmetica entera de minutos (Nat) de la transicion gradual de la jornada ordinaria semanal (48 a 40 horas, 2026-2030), clasificacion de turnos del art. 60 LFT, bandas de tiempo extraordinario (arts. 66 y 68 LFT, Transitorio Cuarto) y margenes de SBC (art. 27 IX LSS) e ISR (art. 93 I LISR), distinguiendo las reglas fijas de las lecturas abiertas en la ley.",
+  "limitations_es": [
+    "Herramienta de lectura normativa verificada con Lean; no constituye asesoria legal, determinacion patronal vinculante ni criterio oficial del IMSS, SAT o STPS.",
+    "Donde la redaccion legal admite dos lecturas (umbral de la banda triple del art. 68 frente al Transitorio Cuarto en 2026-2029, redistribucion por convenio del art. 58 par. 2 frente al art. 61, o margen historico 3x3 en SBC/ISR), el modelo muestra ambas lecturas y prueba matematicamente su divergencia.",
+    "El valor horario en pesos ante la garantia de no reduccion salarial (Transitorio Septimo) y la unidad del tope de 5 veces del art. 93 I LISR (SMG vs. UMA) permanecen como parametros explicitos sin resolver en el texto legal.",
+    "Al corte documental del 8 de diciembre de 2026, no se localizaron en el DOF las disposiciones de caracter general de la STPS para el registro electronico del art. 132 fr. XXXIV LFT."
+  ],
+  "worked_cases": [
+    {
+      "id": "f2_6x8_diurna_2027",
+      "label_es": "Semana clasica 6x8 diurna en 2027 (46 h ordinarias + 2 h extra dobles = +4 h de pago)",
+      "lean_theorem": "Cases.JornadaLaboral2027.caso_6x8_diurna_2027_dos_horas_dobles",
+      "extra_total_min": 120,
+      "pago_extra_min": 240
+    },
+    {
+      "id": "f1_tenth_hour",
+      "label_es": "Decima hora extra semanal en 2027: divergencia 20 h (art. 66 literal) vs. 21 h (Transitorio Cuarto)",
+      "lean_theorem": "Cases.JornadaLaboral2027.caso_decima_hora_2027_divergencia_lecturas",
+      "extra_total_min": 600,
+      "pago_extra_cuarto_min": 1260,
+      "pago_extra_literal_min": 1200
+    },
+    {
+      "id": "f2_5x_46h_agreement_2027",
+      "label_es": "Semana comprimida 5x9.2 h (46 h) con convenio art. 58 en 2027: 0 h vs. 6 h extra",
+      "lean_theorem": "Cases.JornadaLaboral2027.caso_semana_5dias_46h_convenio_divergencia",
+      "pago_reparto_min": 0,
+      "pago_estricto_min": 792
+    }
+  ]
+}
