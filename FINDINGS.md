@@ -12,9 +12,9 @@ Generated deterministically from [site/site-data.json](site/site-data.json) by `
 | Statutes compiled in Lean (`federal` + `estatal`) | **824** (475 + 349) |
 | Articles (`units_with_hierarchy`) | **261,217** (259,816) |
 | Transitorios | **42,912** |
-| Kernel-verified citations (`intra` + `cross`) | **67,591** (52,017 + 15,574) |
-| Fraction references checked | **12,721** |
-| Confirmed live defects (`families` / `cards`) | **255** (114 / 101) |
+| Kernel-verified citations (`intra` + `cross`) | **65,235** (52,017 + 13,218) |
+| Fraction references checked | **12,725** |
+| Confirmed structural findings (`families` / `cards`) | **244** (114 / 101) |
 | Active articles citing 16 abrogated federal laws | **520** across **186** laws |
 | Confirmed gazette duplicate article keys | **39** across **20** state laws |
 | Active *salario mínimo* articles classified | **938** across **260** laws |

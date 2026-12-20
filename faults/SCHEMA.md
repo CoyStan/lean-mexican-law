@@ -18,6 +18,11 @@ and zero banned tokens.
 Rows are sorted by `(family, basis, law_id, unit_id, fault_id)`. No timestamps are written.
 Every row comes from a real file in this repo; a missing/malformed input aborts the run.
 
+## Reading legal status
+
+- `resolved_by_transitorio` records an express transitional rule. Under [DOF 2026-11-13, Artículo Segundo, fracción V and Transitorio Único](https://dof.gob.mx/nota_detalle_popup.php?codigo=5803758), references to the optional group regime in the CFF and RLISR are deemed repealed from 2027-01-01. The eight citations remain in the structural ledger. The clause does not name LIH or RISAT.
+- `orphan_sanction_inapplicable` labels the two CFF Art. 82 brackets whose matching Art. 81 offenses were repealed. `basis=proved` covers the missing counterparts only. Inapplicability on that basis is an editorial reading of [CFF Art. 5o.](https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf) and the principle of typicity (cf. [SCJN P./J. 100/2006](https://sjf2.scjn.gob.mx/detalle/tesis/174326)). The proof makes no ruling on a particular fine.
+
 ## Columns
 
 | Column | Meaning |
@@ -26,7 +31,7 @@ Every row comes from a real file in this repo; a missing/malformed input aborts 
 | `family` | `reference` · `numbering` · `logic` · `outdated` · `wording` |
 | `kind` | source-specific subtype (e.g. `repealed_targets`, `duplicate_article_number`, `abolished_organ_reference`) |
 | `basis` | epistemic status: `proved` · `mechanical` · `reading` |
-| `legal_status` | operative legal status: `open_defect` · `resolved_by_jurisprudence` · `contested_interpretation` · `pending_vacatio_legis` |
+| `legal_status` | operative legal status: `open_defect` · `resolved_by_jurisprudence` · `contested_interpretation` · `pending_vacatio_legis` · `resolved_by_transitorio` · `orphan_sanction_inapplicable` |
 | `effective_date` | ISO date (`YYYY-MM-DD`) when a future repeal or reform enters into force (`vacatio legis`); empty if already in force |
 | `jurisprudence_ref` | binding SCJN thesis and digital registry number when jurisprudence resolves or construes a textual clash |
 | `law_id` | law containing the fault (citing law for references) |
@@ -51,9 +56,10 @@ Every row comes from a real file in this repo; a missing/malformed input aborts 
 
 ## Basis
 
-- `proved` — certified by the Lean 4 kernel: all `faults/confirmed_defects.csv` rows; the two CFF
-  Art. 82 orphan sanctions (`cff82.xiii`→Art. 81 XIII, `cff82.xv`→Art. 81 XV, theorem
-  `exact_orphan_sanctions`); `confirmed_gazette_duplicate` entries of `reviews/duplicate_keys_audit.json`;
+- `proved` identifies structural facts certified by the Lean kernel. These include the
+  references in `faults/confirmed_defects.csv`, the two orphan links in CFF Art. 82
+  (`cff82.xiii`, `cff82.xv`, theorem `exact_orphan_sanctions`), the gazette duplicates
+  classified as `confirmed_gazette_duplicate` in `reviews/duplicate_keys_audit.json`, and
   CPEUM/LAMP/CNPP audit findings backed by a Lean theorem (`proved_in_lean` in the JSON, or the explicit
   finding→theorem map `LEAN_THEOREM_BY_FINDING` in the exporter for LAMP/CNPP).
 - `mechanical` — deterministic corpus-wide scans: `reviews/zombie_laws_audit.json` (one row per
@@ -75,5 +81,8 @@ Every row comes from a real file in this repo; a missing/malformed input aborts 
   excluded: the audit itself labels it a corpus gap, not a defect.
 - Excluded: the 11 `parser_or_capture_artifact` duplicate keys; zombie-organ rows that are not
   `live_zombie_reference` (those are not itemized in the audit JSON).
+- A radar link without an offset fills a gap only when no positioned citation covers the same
+  source unit, target law and article key. Repeated positioned mentions retain separate
+  `ref_key` values, including RLISR Art. 141 at offsets 17 and 710.
 - `confirmed_defects.csv` rows that share a `ref_key` are disambiguated with `#<cited_fraccion>` in `fault_id`.
 - Citations are automated textual mentions, not legal advice or statements of vigencia.

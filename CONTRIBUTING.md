@@ -29,6 +29,8 @@ To verify a candidate or flag a bad capture, stale edition, or regex false posit
 - `fault_kind` (`unresolved`, `repealed_target`, `repealed_fraccion`, `missing_fraccion`, or `duplicate_key`) and `ref_key` (or `law_id` + `unit_id`).
 - Proposed classification:
   - `confirmed_defect`: the citing provision is active and points to a repealed or nonexistent target in the official published text.
+  - Use `resolved_by_transitorio` for references expressly addressed by a transitional clause. Cite the decree, provision, scope and effective date.
+  - Use `orphan_sanction_inapplicable` for a sanction whose corresponding offense was repealed. Distinguish the proof of that link from the editorial assessment.
   - `pending_vacatio_legis`: a future effective date explains the clash (`YYYY-MM-DD`).
   - `resolved_by_jurisprudence`: a binding SCJN thesis resolves or construes the textual clash (include thesis & *registro digital*).
   - `corpus_gap`: the official published text is valid, and the discrepancy comes from a stale, truncated, or mis-split consolidation.

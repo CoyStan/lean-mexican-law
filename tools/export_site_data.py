@@ -109,6 +109,8 @@ def build_defect_cards_and_index(by_law_uid, by_law_key):
                 "cited_fraccion": cited_fraccion,
                 "link_target": link_target,
                 "fault_kind": effective_fault_kind,
+                "legal_status": item.get("legal_status", "open_defect"),
+                "effective_date": item.get("effective_date", ""),
                 "citing_quote": per_ref_quote,
                 "verified_date": verified_date,
                 "source_family": item["family"],
@@ -128,6 +130,8 @@ def build_defect_cards_and_index(by_law_uid, by_law_key):
                 "cited_key": cited_key,
                 "cited_fraccion": cited_fraccion,
                 "fault_kind": effective_fault_kind,
+                "legal_status": item.get("legal_status", "open_defect"),
+                "effective_date": item.get("effective_date", ""),
             })
 
         defect_cards.append({
@@ -150,8 +154,8 @@ def build_defect_cards_and_index(by_law_uid, by_law_key):
         })
 
     assert len(defect_cards) == len(core.cards) == 101
-    assert sum(c["count"] for c in defect_cards) == core.confirmed_total == 255
-    assert sum(len(c["refs"]) for c in defect_cards) == 255
+    assert sum(c["count"] for c in defect_cards) == core.confirmed_total == 244
+    assert sum(len(c["refs"]) for c in defect_cards) == core.confirmed_total
 
     by_law_sorted = {
         law_id: sorted(
@@ -160,7 +164,7 @@ def build_defect_cards_and_index(by_law_uid, by_law_key):
         )
         for law_id, entries in sorted(by_law.items())
     }
-    assert sum(len(v) for v in by_law_sorted.values()) == 255
+    assert sum(len(v) for v in by_law_sorted.values()) == core.confirmed_total
     assert set(by_law_sorted) <= set(core.laws)
     return defect_cards, by_law_sorted
 

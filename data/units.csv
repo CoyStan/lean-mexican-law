@@ -14041,7 +14041,7 @@ baja-california-sur-codigo-civil,article:71,article,70,71,71,false,book:primero,
 baja-california-sur-codigo-civil,article:72,article,71,72,72,false,book:primero,title:cuarto,chapter:ii,,,,,2
 baja-california-sur-codigo-civil,article:73,article,72,73,73,false,book:primero,title:cuarto,chapter:ii,,,,,1
 baja-california-sur-codigo-civil,article:74,article,73,74,74,true,book:primero,title:cuarto,chapter:ii,,,,,1
-baja-california-sur-codigo-civil,article:75,article,74,75,75,false,book:primero,title:cuarto,chapter:ii,,,,,1
+baja-california-sur-codigo-civil,article:75,article,74,75,75,true,book:primero,title:cuarto,chapter:ii,,,,,1
 baja-california-sur-codigo-civil,article:76,article,75,76,76,false,book:primero,title:cuarto,chapter:ii,,,,,1
 baja-california-sur-codigo-civil,article:77,article,76,77,77,false,book:primero,title:cuarto,chapter:ii,,,,,1
 baja-california-sur-codigo-civil,article:78,article,77,78,78,false,book:primero,title:cuarto,chapter:ii,,,,,1
@@ -78861,7 +78861,7 @@ durango-codigo-de-procedimientos-civiles,article:911,article,934,911,911,false,,
 durango-codigo-de-procedimientos-civiles,article:912,article,935,912,912,false,,title:decimoquinto,chapter:iv,,I|II|III|IV|V,,,2
 durango-codigo-de-procedimientos-civiles,article:913,article,936,913,913,false,,title:decimoquinto,chapter:iv,,,,,1
 durango-codigo-de-procedimientos-civiles,article:914,article,937,914,914,false,,title:decimoquinto,chapter:iv,,,,,1
-durango-codigo-de-procedimientos-civiles,article:914-a,article,938,914-A,914-a,false,,title:decimoquinto,chapter:iv,,,,,1
+durango-codigo-de-procedimientos-civiles,article:914-a,article,938,914-A,914-a,true,,title:decimoquinto,chapter:iv,,,,,1
 durango-codigo-de-procedimientos-civiles,article:915,article,939,915,915,false,,title:decimoquinto,chapter:iv,,,,,1
 durango-codigo-de-procedimientos-civiles,article:916,article,940,916,916,false,,title:decimoquinto,chapter:v,,I|II|III,,,3
 durango-codigo-de-procedimientos-civiles,article:917,article,941,917,917,false,,title:decimoquinto,chapter:v,,,,,1
@@ -82288,7 +82288,7 @@ edomex-codigo-civil,article:4-185,article,290,4.185,4-185,false,book:cuarto,titl
 edomex-codigo-civil,article:4-186,article,291,4.186,4-186,false,book:cuarto,title:sexto,chapter:ii,,,,,2
 edomex-codigo-civil,article:4-187,article,292,4.187,4-187,true,book:cuarto,title:sexto,chapter:ii,,,,,1
 edomex-codigo-civil,article:4-188,article,293,4.188,4-188,true,book:cuarto,title:sexto,chapter:ii,,,,,1
-edomex-codigo-civil,article:4,article,294,4,4,false,book:cuarto,title:sexto,chapter:ii,,,,,1
+edomex-codigo-civil,article:4,article,294,4,4,true,book:cuarto,title:sexto,chapter:ii,,,,,1
 edomex-codigo-civil,article:4-190,article,295,4.190,4-190,true,book:cuarto,title:sexto,chapter:ii,,,,,1
 edomex-codigo-civil,article:4-191,article,296,4.191,4-191,true,book:cuarto,title:sexto,chapter:ii,,,,,1
 edomex-codigo-civil,article:4-192,article,297,4.192,4-192,true,book:cuarto,title:sexto,chapter:ii,,,,,1
@@ -97125,7 +97125,7 @@ guerrero-codigo-civil,article:458,article,472,458,458,false,book:segundo,title:s
 guerrero-codigo-civil,article:459,article,473,459,459,false,book:segundo,title:segundo,chapter:iv,,,,,1
 guerrero-codigo-civil,article:460,article,474,460,460,false,book:segundo,title:segundo,chapter:iv,,I|II,,,2
 guerrero-codigo-civil,article:461,article,475,461,461,false,book:segundo,title:segundo,chapter:iv,,,,,1
-guerrero-codigo-civil,article:462,article,476,462,462,false,book:segundo,title:segundo,chapter:iv,,,,,1
+guerrero-codigo-civil,article:462,article,476,462,462,true,book:segundo,title:segundo,chapter:iv,,,,,1
 guerrero-codigo-civil,article:463,article,477,463,463,false,book:segundo,title:segundo,chapter:iv,,,,,1
 guerrero-codigo-civil,article:464,article,478,464,464,false,book:segundo,title:segundo,chapter:iv,,,,,3
 guerrero-codigo-civil,article:465,article,479,465,465,false,book:segundo,title:segundo,chapter:iv,,,,,1
@@ -114678,7 +114678,7 @@ jalisco-codigo-civil,article:3049,article,3126,3049,3049,false,book:sexto,title:
 jalisco-codigo-civil,article:3050,article,3127,3050,3050,false,book:sexto,title:quinto,chapter:vi,section:primera,I|II|III|IV,,,1
 jalisco-codigo-civil,article:3051,article,3128,3051,3051,false,book:sexto,title:quinto,chapter:vi,section:primera,,,,1
 jalisco-codigo-civil,article:3052,article,3129,3052,3052,false,book:sexto,title:quinto,chapter:vi,section:primera,,,,1
-jalisco-codigo-civil,article:3053,article,3130,3053,3053,false,book:sexto,title:quinto,chapter:vi,section:primera,,,,1
+jalisco-codigo-civil,article:3053,article,3130,3053,3053,true,book:sexto,title:quinto,chapter:vi,section:primera,,,,1
 jalisco-codigo-civil,article:3054,article,3131,3054,3054,false,book:sexto,title:quinto,chapter:vi,section:primera,,,,1
 jalisco-codigo-civil,article:3055,article,3132,3055,3055,false,book:sexto,title:quinto,chapter:vi,section:primera,,,,1
 jalisco-codigo-civil,article:3056,article,3133,3056,3056,false,book:sexto,title:quinto,chapter:vi,section:primera,,,,1
@@ -131724,7 +131724,7 @@ ley-federal-de-derechos,article:61,article,136,61,61,false,,title:i,chapter:v,se
 ley-federal-de-derechos,article:61-a,article,137,61-A,61-a,false,,title:i,chapter:v,section:primera,,,,6
 ley-federal-de-derechos,article:61-b,article,138,61-B,61-b,true,,title:i,chapter:v,section:primera,,,,1
 ley-federal-de-derechos,article:61-c,article,139,61-C,61-c,true,,title:i,chapter:v,section:primera,,,,1
-ley-federal-de-derechos,article:61-d,article,140,61-D,61-d,false,,title:i,chapter:v,section:primera,,,,1
+ley-federal-de-derechos,article:61-d,article,140,61-D,61-d,true,,title:i,chapter:v,section:primera,,,,1
 ley-federal-de-derechos,article:61-e,article,141,61-E,61-e,false,,title:i,chapter:v,section:primera,,,,5
 ley-federal-de-derechos,article:61-f,article,142,61-F,61-f,false,,title:i,chapter:v,section:primera,,,,1
 ley-federal-de-derechos,article:62,article,143,62,62,true,,title:i,chapter:vi,section:primera,,,,1
@@ -257216,7 +257216,7 @@ sonora-codigo-penal,article:301-g,article,407,301-G,301-g,false,book:segundo,tit
 sonora-codigo-penal,article:301-h,article,408,301-H,301-h,false,book:segundo,title:decimo-noveno,chapter:iii,,,,,1
 sonora-codigo-penal,article:301-i,article,409,301-I,301-i,false,book:segundo,title:decimo-noveno,chapter:iii,,,,,1
 sonora-codigo-penal,article:301-j,article,410,301-J,301-j,true,book:segundo,title:decimo-noveno,chapter:iv,,,,,1
-sonora-codigo-penal,article:30#2,article,411,30,30,false,book:segundo,title:decimo-noveno,chapter:iv,,,,,1
+sonora-codigo-penal,article:30#2,article,411,30,30,true,book:segundo,title:decimo-noveno,chapter:iv,,,,,1
 sonora-codigo-penal,article:301-l,article,412,301-L,301-l,true,book:segundo,title:decimo-noveno,chapter:iv,,,,,1
 sonora-codigo-penal,article:302,article,413,302,302,false,book:segundo,title:vigesimo,chapter:i,,,,,1
 sonora-codigo-penal,article:303,article,414,303,303,false,book:segundo,title:vigesimo,chapter:i,,I|II,,,1
@@ -264540,7 +264540,7 @@ tabasco-codigo-penal,article:181,article,212,181,181,true,book:segundo,title:dec
 tabasco-codigo-penal,article:181-bis,article,213,181 Bis,181-bis,true,book:segundo,title:decimo,chapter:ii,,,,,1
 tabasco-codigo-penal,article:182,article,214,182,182,true,book:segundo,title:decimo,chapter:ii,,,,,1
 tabasco-codigo-penal,article:183,article,215,183,183,true,book:segundo,title:decimo,chapter:ii,,,,,1
-tabasco-codigo-penal,article:183-bis,article,216,183 bis,183-bis,false,book:segundo,title:decimo,chapter:ii,,,,,1
+tabasco-codigo-penal,article:183-bis,article,216,183 bis,183-bis,true,book:segundo,title:decimo,chapter:ii,,,,,1
 tabasco-codigo-penal,article:184,article,217,184,184,true,book:segundo,title:decimo,chapter:ii,,,,,1
 tabasco-codigo-penal,article:185,article,218,185,185,true,book:segundo,title:decimo,chapter:ii,,,,,1
 tabasco-codigo-penal,article:185-bis,article,219,185 Bis,185-bis,true,book:segundo,title:decimo,chapter:ii,,,,,1
