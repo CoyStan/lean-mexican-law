@@ -1,5 +1,6 @@
 import Cases.LeyAgraria_PueblosAfromexicanos
 import Cases.LiquidacionLaboral
+import Cases.JornadaLaboral2027
 
 /-!
 # AuditCases.lean
@@ -31,3 +32,16 @@ Kept strictly separate from `Audit.lean` (core enacted-law metrics) and
 #print axioms Cases.LiquidacionLaboral.prima_antiguedad_enero_2027_no_menor_2026
 #print axioms Cases.LiquidacionLaboral.casoDespido10Anios_comparacion_2026_vs_enero_2027
 #print axioms Cases.LiquidacionLaboral.casoZlfn10Anios_comparacion_2026_vs_enero_2027
+
+#print axioms Cases.JornadaLaboral2027.corpus_jornada_2027_verificado
+#print axioms Cases.JornadaLaboral2027.jornada_ordinaria_decreciente_2026_2030
+#print axioms Cases.JornadaLaboral2027.clasificacion_jornada_art60_casos
+#print axioms Cases.JornadaLaboral2027.caso_6x8_diurna_2026_cero_extra
+#print axioms Cases.JornadaLaboral2027.caso_6x8_diurna_2027_dos_horas_dobles
+#print axioms Cases.JornadaLaboral2027.caso_6x8_diurna_2030_exceso_semanal
+#print axioms Cases.JornadaLaboral2027.caso_48h_repartido_2030_ocho_horas_dobles
+#print axioms Cases.JornadaLaboral2027.caso_decima_hora_2027_divergencia_lecturas
+#print axioms Cases.JornadaLaboral2027.caso_quinta_hora_diaria_viola_tope_12h
+#print axioms Cases.JornadaLaboral2027.caso_quinto_dia_extra_banda_art68
+#print axioms Cases.JornadaLaboral2027.caso_semana_5dias_46h_convenio_divergencia
+#print axioms Cases.JornadaLaboral2027.caso_cuarta_hora_margen_sbc_isr_divergencia

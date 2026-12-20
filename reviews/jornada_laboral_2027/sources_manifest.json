@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "study_id": "jornada_laboral_2027",
+  "pinned_at": "2026-12-08",
+  "base_commit": "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8",
+  "description": "Pinned official DOF decrees (CPEUM Art. 123 A IV & XI, DOF 2026-03-03; LFT jornada reform, DOF 2026-05-01), STPS DOF index negative check at cutoff 2026-12-08, and consolidated SCJN statute digests (CPEUM, LFT, LSS, LISR) supporting Cases.JornadaLaboral2027.",
+  "external_sources": [
+    {
+      "id": "dof_20260303_cpeum_123",
+      "authority": "Congreso de la Union / Diario Oficial de la Federacion (DOF)",
+      "title": "Decreto por el que se reforman las fracciones IV y XI del Apartado A del Articulo 123 de la Constitucion Politica de los Estados Unidos Mexicanos, en materia de reduccion de la jornada laboral",
+      "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5781417",
+      "dof_code": "5781417",
+      "publication_date": "2026-03-03",
+      "effective_date": "2026-03-03",
+      "edition": "vespertina",
+      "pinned_source_path": "sources/labor_jornada_2027/raw/dof_20260303_cpeum_123.html",
+      "bytes": 21179,
+      "sha256": "efcd8a15b6013d60f598f2d4bad895759da1064be50c878afbfb85662e47fdf1",
+      "provisions": [
+        "CPEUM Art. 123 Apartado A fr. IV",
+        "CPEUM Art. 123 Apartado A fr. XI",
+        "Transitorios Primero, Segundo, Tercero y Cuarto"
+      ]
+    },
+    {
+      "id": "dof_20260501_lft_jornada",
+      "authority": "Congreso de la Union / Diario Oficial de la Federacion (DOF)",
+      "title": "Decreto por el que se reforman, adicionan y derogan diversas disposiciones de la Ley Federal del Trabajo, en materia de reduccion de la jornada laboral",
+      "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5786537",
+      "dof_code": "5786537",
+      "publication_date": "2026-05-01",
+      "effective_date": "2026-05-01",
+      "pinned_source_path": "sources/labor_jornada_2027/raw/dof_20260501_lft_jornada.html",
+      "bytes": 30916,
+      "sha256": "74bc0f036e8c2d663c7d013512af3ebef2c0b150beb32f9c7c8032603f60ad26",
+      "provisions": [
+        "LFT Art. 58 par. 2",
+        "LFT Art. 59",
+        "LFT Art. 61",
+        "LFT Art. 66",
+        "LFT Art. 67 par. 2 (derogado)",
+        "LFT Art. 68",
+        "LFT Art. 69",
+        "LFT Art. 71 par. 2",
+        "LFT Art. 132 fr. XXXIV",
+        "LFT Art. 994 fr. IV Bis",
+        "Transitorios Primero a Septimo"
+      ]
+    },
+    {
+      "id": "dof_stps_132_xxxiv_scan",
+      "authority": "Diario Oficial de la Federacion (DOF) daily index scan",
+      "title": "Negative check for STPS general dispositions under LFT Art. 132 fr. XXXIV (2026-05-01 to 2026-12-08)",
+      "url": "https://dof.gob.mx/index.php",
+      "cutoff_date": "2026-12-08",
+      "pinned_source_path": "sources/labor_jornada_2027/dof_index_scan.json",
+      "bytes": 212135,
+      "sha256": "66ed7b4882b4a836034c7d94c10cca7ff67c8259de9feedde4cd5f3121b85c87",
+      "status": "not_located_at_cutoff",
+      "notes": "666 daily index requests (MAT/VES/EXT) covering 3,358 distinct notes (88 under STPS); no general dispositions under LFT Art. 132 fr. XXXIV located at cutoff."
+    }
+  ],
+  "enacted_statutes_pinned": {
+    "cpeum": {
+      "title": "Constitucion Politica de los Estados Unidos Mexicanos",
+      "edition_published_at": "2026-10-07",
+      "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=130&tPub=1",
+      "document_sha256": "d1253f8ad715132fec3a50bcb9af962473929c7c1bb24bfec455ba38096f3163",
+      "articles_count": 136,
+      "transitorios_count": 19,
+      "articles_sha256": {
+        "article:123": "da695d0543dfdc0863e2c3f975d5e123afdd2895c0c3d383ef18ab7add88a7f7"
+      }
+    },
+    "reforma-laboral": {
+      "title": "Ley Federal del Trabajo",
+      "edition_published_at": "2026-05-14",
+      "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=410&tPub=1",
+      "document_sha256": "98913ad493894039d583f7cda81a791ff48992460969ed0a1e0a0c207432ac1f",
+      "articles_count": 1266,
+      "transitorios_count": 13,
+      "articles_sha256": {
+        "article:58": "0ab64c2f22156f32b61758f89952720f07927a054cd6b025993526f41036bc10",
+        "article:59": "a9f9f31e2aa06b24910e7841028d77457b61c850c97cff079acbe0ed4c4304d0",
+        "article:60": "5b87581ae8d9909cc68ed97d8207c1163d682a288a7889f0f5960ce15b878d8a",
+        "article:61": "a347010cdbd301eb52f3c900f21430d575f1e45d7e7df4803d75bd5b8211c365",
+        "article:63": "ca015a2e7f74bf24edffefc479c750f032ee5ff682685375ebe50d7a9b40c5e8",
+        "article:64": "8c5e9d52eb405d833b31a5746a7b6f83208408bbc73b513adb74acf273ce64fc",
+        "article:66": "0db70b8377be608f41feb1edcd632cda1c683e82c12e3982197ba6f9bfc5e36a",
+        "article:67": "cfecbd78971b87125c862c3778d8d382ec48b3c13dd0de813bd44999e80603bf",
+        "article:68": "99581d74778638f655e4be6eaf5a06430679c13e587b97f294015a432ded81e8",
+        "article:69": "bac90b5c36cbab6b00e822f0da142faeb612c20f57c7a1c14372d43541744b73",
+        "article:71": "6f98f296d5a587c525451a9a55b3e340c6b27a378d31450180ccecac00a38c2a",
+        "article:89": "7a4bb001abcc9f16342b01dd6fd8b9c8e4861c2bef68dd1f512a6d68a8f1729f",
+        "article:132": "eb2ae5f667390c71324cf7cae32962e901428e7670e479a71f3fe7b2fd7dc1bf",
+        "article:784": "8f81098fb53162392352d0290adb8d277168c2b467a701c59a17e49438e137b6",
+        "article:994": "a1602aecf0becd777d1e64638474b38cf9e7e9411bcdb179537f945e68d980cb"
+      }
+    },
+    "lss": {
+      "title": "Ley del Seguro Social",
+      "edition_published_at": "2026-01-15",
+      "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=853&tPub=1",
+      "document_sha256": "707d24a17c22a65aedb9c912f187227fe75a7bf5b40ffb0675e5a54fda492ae1",
+      "articles_count": 385,
+      "transitorios_count": 27,
+      "articles_sha256": {
+        "article:27": "e588f8ca6d9d04bfcf93d84be274f29296a1dde0cc53b624fc71c99f3b5bec85"
+      }
+    },
+    "lisr": {
+      "title": "Ley del Impuesto sobre la Renta",
+      "edition_published_at": "2026-11-13",
+      "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=96834&tPub=1",
+      "document_sha256": "d17fe7011a4eac09b2c8ee7946e6948d294b746f67dcf295536abcbc6a33bed3",
+      "articles_count": 242,
+      "transitorios_count": 2,
+      "articles_sha256": {
+        "article:93": "9104444af7f1b1cdd895ff0d3ad66bc76c82614411878cc8bde2fb143f29f987"
+      }
+    }
+  }
+}
