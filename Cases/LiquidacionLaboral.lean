@@ -900,4 +900,304 @@ theorem casoRenuncia16AniosFrontera :
     r.limitePrescripcionArt516 = ⟨2027, 6, 10⟩ := by
   decide
 
+-- ===========================================================================
+-- 9. JANUARY 2027 PARAMETERS & 2026 VS. ENERO 2027 COMPARISON THEOREMS
+-- ===========================================================================
+
+/-- Parameter bundle for statutory monetary indices and monthly Art. 96 LISR tariff. -/
+structure ParametrosLiquidacion where
+  umaDaily           : Centavos
+  smgGeneral         : Centavos
+  smgZlfn            : Centavos
+  tarifaMensualArt96 : List TramoArt96
+  deriving Repr, DecidableEq
+
+/-- CONASAMI 2027 daily General Minimum Wage (`$348.12 MXN`, eff. 2027-01-01,
+    `Tabla_de_Salarios_Mi_nimos_2027.pdf`, SHA-256 pinned in `sources_manifest.json`). -/
+abbrev smgGeneral2027 : Centavos := 34812
+
+/-- CONASAMI 2027 daily Border Zone (ZLFN) Minimum Wage (`$462.91 MXN`, eff. 2027-01-01,
+    `Tabla_de_Salarios_Mi_nimos_2027.pdf`, SHA-256 pinned in `sources_manifest.json`). -/
+abbrev smgZlfn2027 : Centavos := 46291
+
+/-- Pinned 2026 statutory parameter bundle. -/
+def params2026 : ParametrosLiquidacion :=
+  { umaDaily := uma2026
+  , smgGeneral := smgGeneral2026
+  , smgZlfn := smgZlfn2026
+  , tarifaMensualArt96 := tarifaMensualArt96_2026 }
+
+/-- Pinned January 2027 statutory parameter bundle (`2027-01-01` to `2027-01-31`).
+    - SMG General `$348.12`, SMZLFN `$462.91` (CONASAMI 2027 PDF, eff. `2027-01-01`).
+    - UMA `$117.31` stays in force throughout January 2027 until `2027-02-01`.
+    - Art. 96 LISR tariff stays identical under LISR Art. 152 (10% cumulative inflation rule). -/
+def paramsEnero2027 : ParametrosLiquidacion :=
+  { umaDaily := uma2026
+  , smgGeneral := smgGeneral2027
+  , smgZlfn := smgZlfn2027
+  , tarifaMensualArt96 := tarifaMensualArt96_2026 }
+
+/-- Applicable daily minimum wage for zone `z` under parameter bundle `p`. -/
+def smgZonaCon (p : ParametrosLiquidacion) : ZonaSalarial → Centavos
+  | .general       => p.smgGeneral
+  | .fronteraNorte => p.smgZlfn
+
+/-- LFT Arts. 485 and 486 daily base wage for Prima de Antiguedad under parameter bundle `p`. -/
+def salarioBasePrimaCon (p : ParametrosLiquidacion) (z : ZonaSalarial) (salarioDiario : Centavos) :
+    Centavos :=
+  min (max salarioDiario (smgZonaCon p z)) (2 * smgZonaCon p z)
+
+/-- LFT Arts. 162, 485, and 486 Prima de Antiguedad under parameter bundle `p`. -/
+def primaAntiguedadCon (p : ParametrosLiquidacion) (z : ZonaSalarial) (tipo : TipoSeparacion)
+    (salarioDiario : Centavos) (aniosCompletos diasFraccionAnio : Nat) : Centavos :=
+  let base := salarioBasePrimaCon p z salarioDiario
+  let diasEquiv := aniosCompletos * 365 + diasFraccionAnio
+  match tipo with
+  | .renunciaVoluntaria =>
+    if aniosCompletos < 15 then 0
+    else divRound (base * 12 * diasEquiv) 365
+  | .despidoInjustificado | .rescisionPatron =>
+    divRound (base * 12 * diasEquiv) 365
+
+/-- LISR Art. 93 fr. XIII separation exemption ceiling under parameter bundle `p`. -/
+def exencionSeparacionIsrCon (p : ParametrosLiquidacion) (montoSeparacion : Centavos)
+    (aniosCompletos : Nat) (fraccionMayor6Meses : Bool) : Centavos :=
+  min montoSeparacion (90 * p.umaDaily * aniosServicioIsr aniosCompletos fraccionMayor6Meses)
+
+/-- LISR Art. 93 fr. XIV aguinaldo exemption ceiling under parameter bundle `p`. -/
+def exencionAguinaldoIsrCon (p : ParametrosLiquidacion) (aguinaldo : Centavos) : Centavos :=
+  min aguinaldo (30 * p.umaDaily)
+
+/-- LISR Art. 93 fr. XIV prima vacacional exemption ceiling under parameter bundle `p`. -/
+def exencionPrimaVacacionalIsrCon (p : ParametrosLiquidacion) (primaVacacional : Centavos) :
+    Centavos :=
+  min primaVacacional (15 * p.umaDaily)
+
+/-- Monthly ISR withholding per Art. 96 LISR under parameter bundle `p`. -/
+def isrMensualArt96Con (p : ParametrosLiquidacion) (base : Centavos) : Centavos :=
+  if base = 0 then 0 else isrMensualArt96Aux base p.tarifaMensualArt96
+
+/-- Effective withholding rate in basis points for Art. 95 / Art. 96 par. 6 LISR under `p`. -/
+def tasaEfectivaArt95BpsCon (p : ParametrosLiquidacion) (usmo : Centavos) : Bps :=
+  if usmo = 0 then 0 else divRound (isrMensualArt96Con p usmo * 10000) usmo
+
+/-- Separation ISR withholding under parameter bundle `p`. -/
+def isrSeparacionArt95Con (p : ParametrosLiquidacion) (baseGravableSeparacion usmo : Centavos) :
+    Centavos :=
+  if baseGravableSeparacion = 0 then 0
+  else if baseGravableSeparacion < usmo || usmo = 0 then
+    isrMensualArt96Con p baseGravableSeparacion
+  else
+    divRound (baseGravableSeparacion * tasaEfectivaArt95BpsCon p usmo) 10000
+
+/-- Parameterized deterministic severance, finiquito, ISR, and prescription engine. -/
+def calcularLiquidacionCon (p : ParametrosLiquidacion) (e : EntradaLiquidacion) :
+    ResultadoLiquidacion :=
+  let ant := antiguedadCalendario e.fechaIngreso e.fechaSeparacion
+  let diasVacCurso := vacacionesDignasDias (ant.aniosCompletos + 1)
+  let sdi := sdiIntegracion e.salarioDiario e.diasAguinaldo diasVacCurso
+    e.primaVacacionalBps e.prestacionesDiariasFijas
+  let basePrima := salarioBasePrimaCon p e.zona e.salarioDiario
+  let topeAplicado := e.salarioDiario > 2 * smgZonaCon p e.zona
+  let agProp := divRound (e.salarioDiario * e.diasAguinaldo * ant.diasAnioCalendario) 365
+  let vacPend := e.salarioDiario * e.vacacionesPendientesDias
+  let vacProp := divRound (e.salarioDiario * diasVacCurso * ant.diasFraccionAnio) 365
+  let vacTotal := vacPend + vacProp
+  let primaVac := divRound (vacTotal * e.primaVacacionalBps) 10000
+  let finBruto := e.salariosPendientes + agProp + vacTotal + primaVac
+  let ind90 := indemnizacionConstitucional e.tipo sdi
+  let ind20 := indemnizacion20Dias e.tipo e.aplica20Dias sdi ant.aniosCompletos ant.diasFraccionAnio
+  let pAnt := primaAntiguedadCon p e.zona e.tipo e.salarioDiario ant.aniosCompletos ant.diasFraccionAnio
+  let sepBruto := ind90 + ind20 + pAnt
+  let totBruto := finBruto + sepBruto
+  let exAg := exencionAguinaldoIsrCon p agProp
+  let exPv := exencionPrimaVacacionalIsrCon p primaVac
+  let baseFin := e.salariosPendientes + vacTotal + (agProp - exAg) + (primaVac - exPv)
+  let aniosIsr := aniosServicioIsr ant.aniosCompletos ant.fraccionMayor6Meses
+  let exSep := exencionSeparacionIsrCon p sepBruto ant.aniosCompletos ant.fraccionMayor6Meses
+  let baseSep := sepBruto - exSep
+  let usmo := e.salarioDiario * 30
+  let isrU := isrMensualArt96Con p usmo
+  let tasaBps := tasaEfectivaArt95BpsCon p usmo
+  let isrFin := isrMensualArt96Con p baseFin
+  let isrSep := isrSeparacionArt95Con p baseSep usmo
+  let isrTot := isrFin + isrSep
+  let neto := totBruto - isrTot
+  { antiguedad := ant
+  , diasVacacionesAnioCurso := diasVacCurso
+  , sdi := sdi
+  , salarioBasePrimaDiario := basePrima
+  , topePrimaAplicado := topeAplicado
+  , aguinaldoProporcional := agProp
+  , vacacionesPendientes := vacPend
+  , vacacionesProporcionales := vacProp
+  , vacacionesTotal := vacTotal
+  , primaVacacional := primaVac
+  , salariosPendientes := e.salariosPendientes
+  , finiquitoBruto := finBruto
+  , indemnizacion90Dias := ind90
+  , indemnizacion20DiasMonto := ind20
+  , primaAntiguedadMonto := pAnt
+  , separacionBruto := sepBruto
+  , totalBruto := totBruto
+  , exencionAguinaldo := exAg
+  , exencionPrimaVacacional := exPv
+  , baseGravableFiniquito := baseFin
+  , aniosServicioIsrAplicados := aniosIsr
+  , exencionSeparacion := exSep
+  , baseGravableSeparacion := baseSep
+  , usmo := usmo
+  , isrUsmo := isrU
+  , tasaEfectivaBps := tasaBps
+  , isrFiniquito := isrFin
+  , isrSeparacion := isrSep
+  , isrTotal := isrTot
+  , netoEstimado := neto
+  , limitePrescripcionArt518 := prescripcionArt518 e.fechaSeparacion
+  , limitePrescripcionArt516 := prescripcionArt516 e.fechaSeparacion }
+
+/-- Theorem 12: Kernel-verified January 2027 parameters (CONASAMI 2027 SMG/SMZLFN,
+    `2 × SMG` prima de antiguedad caps, UMA valid Jan 1-31 2027, and Art. 96 tariff length). -/
+theorem parametros_enero_2027_verificados :
+    paramsEnero2027.smgGeneral = 34812 ∧
+    paramsEnero2027.smgZlfn = 46291 ∧
+    2 * paramsEnero2027.smgGeneral = 69624 ∧
+    2 * paramsEnero2027.smgZlfn = 92582 ∧
+    params2026.smgGeneral < paramsEnero2027.smgGeneral ∧
+    params2026.smgZlfn < paramsEnero2027.smgZlfn ∧
+    paramsEnero2027.smgGeneral - params2026.smgGeneral = 3308 ∧
+    paramsEnero2027.smgZlfn - params2026.smgZlfn = 2204 ∧
+    paramsEnero2027.umaDaily = 11731 ∧
+    paramsEnero2027.umaDaily = params2026.umaDaily ∧
+    paramsEnero2027.tarifaMensualArt96 = params2026.tarifaMensualArt96 ∧
+    paramsEnero2027.tarifaMensualArt96.length = 11 := by
+  decide
+
+private theorem divRound_mono_num (a b d : Nat) (h : a ≤ b) :
+    divRound a d ≤ divRound b d := by
+  unfold divRound
+  split
+  · exact Nat.le_refl 0
+  · exact Nat.div_le_div_right (Nat.add_le_add_right h (d / 2))
+
+private theorem salarioBasePrimaCon_mono_smg
+    (z : ZonaSalarial) (w : Centavos) (p1 p2 : ParametrosLiquidacion)
+    (hsmg : smgZonaCon p1 z ≤ smgZonaCon p2 z) :
+    salarioBasePrimaCon p1 z w ≤ salarioBasePrimaCon p2 z w := by
+  unfold salarioBasePrimaCon
+  exact Nat.le_min.mpr
+    ⟨Nat.le_trans (Nat.min_le_left _ _)
+      (Nat.max_le.mpr ⟨Nat.le_max_left _ _, Nat.le_trans hsmg (Nat.le_max_right _ _)⟩),
+     Nat.le_trans (Nat.min_le_right _ _) (Nat.mul_le_mul_left 2 hsmg)⟩
+
+/-- Theorem 13: Universal monotonicity across 2026 -> January 2027. For EVERY worker, wage zone,
+    separation mode, daily salary, and tenure, the January 2027 prima de antiguedad is never
+    lower than the 2026 amount. -/
+theorem prima_antiguedad_enero_2027_no_menor_2026
+    (z : ZonaSalarial) (tipo : TipoSeparacion) (w : Centavos) (anios frac : Nat) :
+    primaAntiguedadCon params2026 z tipo w anios frac ≤
+      primaAntiguedadCon paramsEnero2027 z tipo w anios frac := by
+  have hsmg : smgZonaCon params2026 z ≤ smgZonaCon paramsEnero2027 z := by
+    cases z <;> decide
+  have hbase : salarioBasePrimaCon params2026 z w ≤ salarioBasePrimaCon paramsEnero2027 z w :=
+    salarioBasePrimaCon_mono_smg z w params2026 paramsEnero2027 hsmg
+  have hmul :
+      salarioBasePrimaCon params2026 z w * 12 * (anios * 365 + frac) ≤
+        salarioBasePrimaCon paramsEnero2027 z w * 12 * (anios * 365 + frac) :=
+    Nat.mul_le_mul_right _ (Nat.mul_le_mul_right 12 hbase)
+  unfold primaAntiguedadCon
+  cases tipo with
+  | renunciaVoluntaria =>
+    by_cases hlt : anios < 15
+    · simp [hlt]
+    · simp only [hlt, ↓reduceIte]
+      exact divRound_mono_num _ _ 365 hmul
+  | despidoInjustificado | rescisionPatron =>
+    exact divRound_mono_num _ _ 365 hmul
+
+/-- Comparison case (General zone): unjustified dismissal, 10 exact years (`2017-01-01` to
+    `2027-01-01`), `$800.00/day` (`> 2 × $348.12 = $696.24`), exercising the full 2026 -> 2027
+    prima de antiguedad cap shift. -/
+def entradaDespido10AniosGeneral : EntradaLiquidacion :=
+  { tipo := .despidoInjustificado
+  , zona := .general
+  , salarioDiario := 80000
+  , fechaIngreso := ⟨2017, 1, 1⟩
+  , fechaSeparacion := ⟨2027, 1, 1⟩
+  , diasAguinaldo := 15
+  , primaVacacionalBps := 2500
+  , vacacionesPendientesDias := 0
+  , salariosPendientes := 0
+  , prestacionesDiariasFijas := 0
+  , aplica20Dias := false
+  , conciliacionPresentada := false }
+
+/-- Theorem 14: Exact centavo comparison (2026 vs. January 2027) for 10 years in General zone
+    above the `2 × SMG` cap: prima de antiguedad rises from `$75,609.60` to `$83,548.80`
+    (`+$7,939.20` = `793920` centavos). -/
+theorem casoDespido10Anios_comparacion_2026_vs_enero_2027 :
+    let r26 := calcularLiquidacionCon params2026 entradaDespido10AniosGeneral
+    let r27 := calcularLiquidacionCon paramsEnero2027 entradaDespido10AniosGeneral
+    r26.antiguedad.aniosCompletos = 10 ∧
+    r26.antiguedad.diasFraccionAnio = 0 ∧
+    r26.salarioBasePrimaDiario = 63008 ∧
+    r27.salarioBasePrimaDiario = 69624 ∧
+    r26.topePrimaAplicado = true ∧
+    r27.topePrimaAplicado = true ∧
+    r26.primaAntiguedadMonto = 7560960 ∧
+    r27.primaAntiguedadMonto = 8354880 ∧
+    r27.primaAntiguedadMonto - r26.primaAntiguedadMonto = 793920 ∧
+    r26.totalBruto = 15178518 ∧
+    r27.totalBruto = 15972438 ∧
+    r27.totalBruto - r26.totalBruto = 793920 ∧
+    r26.isrTotal = 622878 ∧
+    r27.isrTotal = 729978 ∧
+    r27.isrTotal - r26.isrTotal = 107100 ∧
+    r26.netoEstimado = 14555640 ∧
+    r27.netoEstimado = 15242460 ∧
+    r27.netoEstimado - r26.netoEstimado = 686820 := by
+  decide
+
+/-- Comparison case (ZLFN): unjustified dismissal, 10 exact years (`2017-01-01` to `2027-01-01`),
+    `$1,000.00/day` (`> 2 × $462.91 = $925.82`), exercising the full ZLFN cap shift. -/
+def entradaDespido10AniosZlfn : EntradaLiquidacion :=
+  { tipo := .despidoInjustificado
+  , zona := .fronteraNorte
+  , salarioDiario := 100000
+  , fechaIngreso := ⟨2017, 1, 1⟩
+  , fechaSeparacion := ⟨2027, 1, 1⟩
+  , diasAguinaldo := 15
+  , primaVacacionalBps := 2500
+  , vacacionesPendientesDias := 0
+  , salariosPendientes := 0
+  , prestacionesDiariasFijas := 0
+  , aplica20Dias := false
+  , conciliacionPresentada := false }
+
+/-- Theorem 15: Exact centavo comparison (2026 vs. January 2027) for 10 years in ZLFN above the
+    `2 × SMZLFN` cap: daily cap rises from `$881.74` to `$925.82`, prima de antiguedad rises from
+    `$105,808.80` to `$111,098.40` (`+$5,289.60` = `528960` centavos). -/
+theorem casoZlfn10Anios_comparacion_2026_vs_enero_2027 :
+    let r26 := calcularLiquidacionCon params2026 entradaDespido10AniosZlfn
+    let r27 := calcularLiquidacionCon paramsEnero2027 entradaDespido10AniosZlfn
+    r26.antiguedad.aniosCompletos = 10 ∧
+    r26.antiguedad.diasFraccionAnio = 0 ∧
+    r26.salarioBasePrimaDiario = 88174 ∧
+    r27.salarioBasePrimaDiario = 92582 ∧
+    r26.topePrimaAplicado = true ∧
+    r27.topePrimaAplicado = true ∧
+    r26.primaAntiguedadMonto = 10580880 ∧
+    r27.primaAntiguedadMonto = 11109840 ∧
+    r27.primaAntiguedadMonto - r26.primaAntiguedadMonto = 528960 ∧
+    r26.totalBruto = 20102760 ∧
+    r27.totalBruto = 20631720 ∧
+    r27.totalBruto - r26.totalBruto = 528960 ∧
+    r26.isrTotal = 1437791 ∧
+    r27.isrTotal = 1517505 ∧
+    r27.isrTotal - r26.isrTotal = 79714 ∧
+    r26.netoEstimado = 18664969 ∧
+    r27.netoEstimado = 19114215 ∧
+    r27.netoEstimado - r26.netoEstimado = 449246 := by
+  decide
+
 end Cases.LiquidacionLaboral

@@ -64,8 +64,53 @@
           { "limite_inferior": 42564200, "limite_superior": null, "cuota_fija": 13348854, "tasa_bps": 3500 }
         ]
       }
+    },
+    {
+      "id": "conasami_smg_2027",
+      "authority": "Comision Nacional de los Salarios Minimos (CONASAMI)",
+      "title": "Tabla de Salarios Minimos Generales y Profesionales vigentes a partir del 1 de enero de 2027",
+      "url": "https://www.gob.mx/cms/uploads/attachment/file/1119691/Tabla_de_Salarios_Mi_nimos_2027.pdf",
+      "index_url": "https://www.gob.mx/conasami/documentos/tabla-de-salarios-minimos-generales-y-profesionales-por-areas-geograficas",
+      "effective_date": "2027-01-01",
+      "retrieved_at": "2026-12-19",
+      "bytes": 442443,
+      "sha256": "1563feaaa68d740364ca04803a48757b562474dc448d2b9886794198be08d798",
+      "verified_values": {
+        "smg_general_daily_mxn": "348.12",
+        "smg_general_daily_centavos": 34812,
+        "smg_general_mir_mxn": "11.83",
+        "smg_general_fijacion_pct": "6.5",
+        "smg_general_total_pct": "10.5",
+        "smg_zlfn_daily_mxn": "462.91",
+        "smg_zlfn_daily_centavos": 46291,
+        "smg_zlfn_mir_mxn": "0.00",
+        "smg_zlfn_fijacion_pct": "5.0",
+        "smg_zlfn_total_pct": "5.0"
+      }
+    },
+    {
+      "id": "conasami_prensa_2027",
+      "authority": "Comision Nacional de los Salarios Minimos (CONASAMI)",
+      "title": "Comunicado: Salario minimo aumenta 10.5% en 2027 y alcanza 10,588 pesos mensuales",
+      "url": "https://www.gob.mx/conasami/prensa/salario-minimo-aumenta-10-5-en-2027-y-alcanza-10-588-pesos-mensuales-avanza-la-recuperacion-del-poder-adquisitivo-442558?idiom=es",
+      "publication_date": "2026-12-07",
+      "effective_date": "2027-01-01",
+      "retrieved_at": "2026-12-19",
+      "bytes": 58717,
+      "sha256": "39fbf85d35e27a9ca57d6e64aba6ff07cd82e2a3e65ff3f004d96d0aee053bcb",
+      "verified_values": {
+        "smg_general_daily_mxn": "348.12",
+        "smg_general_monthly_equiv_mxn": "10588.65",
+        "smg_zlfn_daily_mxn": "462.91",
+        "smg_zlfn_monthly_equiv_mxn": "14080.18"
+      }
     }
   ],
+  "pending_official_publications_as_of_2026_12_19": {
+    "conasami_2027_dof": "Checked dof.gob.mx editions from 2026-12-07 through 2026-12-19; resolution not yet published in DOF as of 2026-12-19. Official CONASAMI PDF and press release on gob.mx are pinned above.",
+    "rmf_2027_anexo8_art96": "Not yet published in DOF as of 2026-12-19. Under LISR Art. 152 (10% cumulative inflation rule), the 2026 Art. 96 tariff (dof_anexo8_rmf_2026_art96) remains applicable in 2027.",
+    "uma_2027_inegi": "Updated annually in January to take effect 2027-02-01. Therefore dof_uma_2026 ($117.31/day) remains in force throughout January 2027 (2027-01-01 to 2027-01-31)."
+  },
   "enacted_statutes_pinned": {
     "reforma-laboral": {
       "title": "Ley Federal del Trabajo",
