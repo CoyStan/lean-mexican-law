@@ -175,7 +175,8 @@ TOOLS = [
                 "basis": {"type": "string", "enum": ["proved", "mechanical", "reading"]},
                 "legal_status": {
                     "type": "string",
-                    "enum": ["open_defect", "resolved_by_jurisprudence", "contested_interpretation", "pending_vacatio_legis"],
+                    "enum": ["open_defect", "resolved_by_jurisprudence", "contested_interpretation",
+                             "pending_vacatio_legis", "resolved_by_transitorio", "orphan_sanction_inapplicable"],
                 },
                 "query": {"type": "string"},
                 "limit": {"type": "integer", "minimum": 1, "maximum": 200, "default": 50},

@@ -29,6 +29,8 @@ LEGAL_STATUSES = {
     "resolved_by_jurisprudence",
     "contested_interpretation",
     "pending_vacatio_legis",
+    "resolved_by_transitorio",
+    "orphan_sanction_inapplicable",
 }
 OUTPUTS = ["all_faults.csv", "all_faults.jsonl", "all_faults.sqlite", "summary.json"]
 
@@ -102,8 +104,11 @@ def lean_theorems():
 def rows_confirmed_defects():
     src = "faults/confirmed_defects.csv"
     out = []
+    radar, positioned = set(), set()
     with open(ROOT / src, encoding="utf-8", newline="") as fh:
         for d in csv.DictReader(fh):
+            key = (d["law_id"], d["unit_id"], d["target_law_id"], d["cited_key"], d["cited_fraccion"])
+            (radar if "|radar|" in d["ref_key"] else positioned).add(key)
             out.append(row(
                 fault_id="reference:" + d["ref_key"] + ("#" + d["cited_fraccion"] if d["cited_fraccion"] else ""), family="reference", kind=d["fault_kind"],
                 basis="proved", legal_status=d.get("legal_status") or "open_defect",
@@ -112,6 +117,7 @@ def rows_confirmed_defects():
                 cited_fraccion=d["cited_fraccion"], title=d["title"], summary=d["summary"],
                 quote=d["citing_quote"], official_dates=d["official_dates"],
                 verified_date=d["verified_date"], source_file=src))
+    assert radar.isdisjoint(positioned), f"redundant radar faults: {sorted(radar & positioned)}"
     assert len(out) == len({r["fault_id"] for r in out}), "duplicate (ref_key, cited_fraccion) in confirmed_defects"
     return out
 
@@ -137,9 +143,12 @@ def rows_cff_orphans():
                 fault_id=f"reference:cff:art82:{pid}->art81:{t}", family="reference",
                 kind="orphan_sanction", basis="proved", law_id="cff", unit_id="article:82",
                 target_law_id="cff", cited_key="81", cited_fraccion=t,
-                title=f"CFF Art. 82 fracción {frac82} sanctions repealed Art. 81 fracción {t}",
-                summary=(f"Fine bracket {pid} of CFF Art. 82 still targets fracción {t} of Art. 81, "
-                         "repealed in DOF 2013-12-09; no RMF parameter update can remove it."),
+                legal_status="orphan_sanction_inapplicable",
+                title=f"CFF art. 82 fr. {frac82}. Sanción sin infracción típica correlativa",
+                summary=(f"La fracción {t} del art. 81 fue derogada. El monto del art. 82 fr. {frac82} "
+                         "por sí solo no tipifica la conducta. El art. 5o. del CFF exige aplicación estricta "
+                         "de las infracciones y sanciones (cf. SCJN P./J. 100/2006). "
+                         "La prueba identifica la remisión huérfana. La calificación jurídica es editorial."),
                 official_dates="DOF 2013-12-09 (repeal)", source_file=src,
                 lean_theorem="exact_orphan_sanctions"))
     return out
@@ -437,7 +446,28 @@ def self_test():
         assert all(r["jurisprudence_ref"] for r in rows1 if r["legal_status"] == "resolved_by_jurisprudence")
         assert any(r["fault_id"] == "numbering:lamp:lamp_art158_wrong_title" and r["legal_status"] == "contested_interpretation" for r in rows1)
         conf_vac = [r for r in rows1 if r["source_file"] == "faults/confirmed_defects.csv" and r["legal_status"] == "pending_vacatio_legis"]
-        assert len(conf_vac) == 13 and all(r["effective_date"] == "2027-01-01" for r in conf_vac), len(conf_vac)
+        assert [(r["law_id"], r["unit_id"], r["target_law_id"], r["cited_key"], r["effective_date"])
+                for r in conf_vac] == [
+            ("ley-federal-de-derechos", "article:244-k", "ley-federal-de-derechos", "244-e-1", "2027-01-01")
+        ]
+        transitory = [r for r in rows1 if r["legal_status"] == "resolved_by_transitorio"]
+        assert len(transitory) == 8
+        assert all(r["effective_date"] == "2027-01-01" and r["target_law_id"] == "lisr"
+                   and "Artículo Segundo, fracción V" in r["official_dates"] for r in transitory)
+        assert {(r["law_id"], r["unit_id"], r["cited_key"]) for r in transitory} == {
+            ("cff", "article:36-bis", "59"), ("cff", "article:81", "63"),
+            ("cff", "article:81", "66"), ("cff", "article:81", "68"),
+            ("rlisr", "article:20", "61"), ("rlisr", "article:20", "63"),
+            ("rlisr", "article:97", "68"), ("rlisr", "article:97", "69"),
+        }
+        orphans = [r for r in rows1 if r["legal_status"] == "orphan_sanction_inapplicable"]
+        assert len(orphans) == 2 and {r["cited_fraccion"] for r in orphans} == {"XIII", "XV"}
+        assert all(r["kind"] == "orphan_sanction" and r["basis"] == "proved"
+                   and r["lean_theorem"] == "exact_orphan_sanctions" for r in orphans)
+        assert {r["fault_id"] for r in rows1 if r["law_id"] == "rlisr" and r["unit_id"] == "article:141"
+                and r["target_law_id"] == "lisr" and r["cited_key"] == "84"} == {
+            "reference:rlisr|article:141|17|0|lisr|84", "reference:rlisr|article:141|710|0|lisr|84",
+        }
         banned = [
             "/ho" + "me/", "100" + "vh", "cla" + "ude", "gem" + "ini",
             "g" + "pt", "son" + "net", "op" + "us", "co" + "dex",

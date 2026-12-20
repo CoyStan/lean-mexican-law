@@ -1,19 +1,28 @@
 {
  "base_commit": "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8",
  "base_repo": "../radar-normativo-mx",
+ "bundle_sha256": "1f459a9549c15224996765405a091bea07d6893f02d31183349126683b00db41",
  "counts": {
   "corrections": {
-   "extended_key": 937,
+   "extended_key": 994,
    "retargeted_by_full_title": 263,
    "thousands_separator": 485
   },
   "definitions": 7042,
+  "edges_resolved": 152675,
   "laws": 824,
-  "references": 67591,
+  "references": 65235,
   "references_prepass": 62904,
   "units": 304129,
-  "unresolved_prepass": 652
+  "unresolved_prepass": 648
  },
+ "csv_sha256": {
+  "definitions.csv": "80b324d9a4d7ef84af536a0b9f3364d29306e5ce82bd85986efccd10723f89be",
+  "laws.csv": "f708ca9e10776a0b4b2c13fd28dc7c0bc1574379de8538c85738b08bf9926cfe",
+  "references.csv": "e1be9e1de682525bcb733b048c622168a7109f4b6f6ce6be184394819110ed77",
+  "units.csv": "c833aafbe4d9f8ef7488603a83698d60bb568d1ca78d394719e9fbdc52408ffb"
+ },
+ "resolver_version": "v3",
  "upstream_manifests": {
   "05_deterministic_enrichment": {
    "candidate_params_det": {
@@ -24,7 +33,7 @@
    "edges_enriched": {
     "path": "build/tables/edges_enriched.parquet",
     "rows": 152667,
-    "sha256": "dfe293b1c06c83da84679b988e91f1274b14ae902fa91936460963ebac2fd5e6"
+    "sha256": "299e728b06e0d910b2d68ff17f2fc67f235729fa6d51e8d3ec3b9b5667ded758"
    },
    "extractor_audit_tax": {
     "path": "reports/extractor_audit_tax.md",
@@ -43,7 +52,7 @@
    "relative_and_range_audit": {
     "path": "build/tables/relative_and_range_audit.parquet",
     "rows": 30105,
-    "sha256": "d6f43e2b656b7331e3dbedd9449e3d244fe8b5ffb6b7c5af52bccf30625da58c"
+    "sha256": "cb31dc3b4b947ea85379bdc899e00722f93c69e058539df3ecee4ebc9ba4f319"
    },
    "symbol_table": {
     "path": "build/tables/symbol_table.parquet",

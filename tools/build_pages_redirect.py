@@ -18,7 +18,7 @@ COUNTS = DATA["counts"]
 ALIASES = DATA["anchors"]["legacy_aliases"]
 
 HALLAZGOS_NAV = [
-    ("hallazgos", f"1 · Remisiones rotas confirmadas ({COUNTS['confirmed_defects_total']})"),
+    ("hallazgos", f"1 · Hallazgos estructurales ({COUNTS['confirmed_defects_total']})"),
     ("jornada", "2 · Reforma laboral 2027–2030 (40 horas)"),
     ("isr", "3 · ISR e IMSS 2026: doble precipicio de nómina"),
     ("resico", "4 · RESICO: saltos sobre base total y tope 2027"),
@@ -37,7 +37,7 @@ aliases_js = json.dumps(ALIASES, ensure_ascii=False, separators=(",", ":"))
 desc = (
     f"{COUNTS['laws']} leyes, constituciones y códigos mexicanos verificados en Lean "
     f"({COUNTS['references']:,} remisiones comprobadas, {COUNTS['confirmed_defects_total']} "
-    f"errores confirmados, {COUNTS['formal_modules']} análisis formales y "
+    f"hallazgos estructurales, {COUNTS['formal_modules']} análisis formales y "
     f"{COUNTS['proposals_total']} propuestas de corrección). "
     f"Ahora integrado con la biblioteca completa en Radar Normativo MX."
 )
@@ -143,7 +143,7 @@ lines = [
     f"| Transitorios | **{COUNTS['transitorios']:,}** |",
     f"| Kernel-verified citations (`intra` + `cross`) | **{COUNTS['references']:,}** ({COUNTS['references_intra_law']:,} + {COUNTS['references_cross_law']:,}) |",
     f"| Fraction references checked | **{COUNTS['fraction_references_checked']:,}** |",
-    f"| Confirmed live defects (`families` / `cards`) | **{COUNTS['confirmed_defects_total']:,}** ({COUNTS['confirmed_defect_families']:,} / {COUNTS['defect_cards_total']:,}) |",
+    f"| Confirmed structural findings (`families` / `cards`) | **{COUNTS['confirmed_defects_total']:,}** ({COUNTS['confirmed_defect_families']:,} / {COUNTS['defect_cards_total']:,}) |",
     f"| Active articles citing {COUNTS['zombie_laws_tracked']} abrogated federal laws | **{COUNTS['zombie_live_articles']:,}** across **{COUNTS['zombie_live_laws']:,}** laws |",
     f"| Confirmed gazette duplicate article keys | **{COUNTS['dup_confirmed']:,}** across **{COUNTS['dup_laws']:,}** state laws |",
     f"| Active *salario mínimo* articles classified | **{COUNTS['smg_articles']:,}** across **{COUNTS['smg_laws']:,}** laws |",

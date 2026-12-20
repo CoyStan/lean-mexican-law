@@ -462,9 +462,9 @@ EDITORIAL_COPY = {
         "evidence": ["el art. 61 fue derogado (P.O. 16/12/2024)", "el art. 69 fue derogado (P.O. 13/10/2018)", "reformado P.O. 04/11/2023"],
     },
     "cff_to_lisr": {
-        "tag": "Artículos derogados y vacatio legis",
+        "tag": "Derogación expresa y regla transitoria",
         "headline": "El Código Fiscal remite a un artículo del ISR y a una fracción del IVA ya derogados, más cuatro artículos del ISR cuya derogación entra en vigor en 2027",
-        "takeaway": "El artículo 81 del Código cita la fracción VIII del artículo 29 de la Ley del IVA (derogada en 2002) y los artículos 83 y 84 conservan la remisión al artículo 84 de la Ley del ISR (derogado en 2020). Además, los artículos 36 Bis y 81 citan los artículos 59, 63, 66 y 68 de la Ley del ISR (régimen opcional para grupos de sociedades), cuya derogación fue publicada el 13 de noviembre de 2026 con entrada en vigor el 1 de enero de 2027 (vacatio legis).",
+        "takeaway": "El artículo 81 del Código cita la fracción VIII del artículo 29 de la Ley del IVA (derogada en 2002) y los artículos 83 y 84 conservan la remisión al artículo 84 de la Ley del ISR (derogado en 2020). Además, los artículos 36 Bis y 81 citan los artículos 59, 63, 66 y 68 de la Ley del ISR (régimen opcional para grupos de sociedades), cuyas referencias en el CFF se tendrán por derogadas el 1 de enero de 2027 conforme al Artículo Segundo, fracción V, del decreto del 13 de noviembre de 2026.",
         "where": "Código Fiscal de la Federación, arts. 36 Bis, 81, 83 y 84",
         "reality": "Art. 84 de la LISR derogado en el DOF del 8 de diciembre de 2020; fracción VIII del art. 29 de la LIVA, en el del 30 de diciembre de 2002. Arts. 59, 63, 66 y 68 de la LISR derogados en el DOF del 13 de noviembre de 2026, con vigencia a partir del 1 de enero de 2027.",
         "quote_unit": "article:81",
@@ -480,11 +480,11 @@ EDITORIAL_COPY = {
         "evidence": ["article:73 fr. IV: (DEROGADA, D.O.F. 8 DE DICIEMBRE DE 2005)"],
     },
     "rlisr_to_lisr": {
-        "tag": "Vacatio legis 2027",
+        "tag": "Regla transitoria de 2027",
         "headline": "El Reglamento del ISR remite a cuatro artículos de sociedades integradoras cuya derogación entra en vigor el 1 de enero de 2027",
-        "takeaway": "Los artículos 20 y 97 del reglamento remiten a los artículos 61, 63, 68 y 69 de la Ley del ISR, del régimen opcional para grupos de sociedades. Su derogación fue publicada el 13 de noviembre de 2026 y entra en vigor el 1 de enero de 2027; a partir de esa fecha estas remisiones reglamentarias quedarán huérfanas si no se reforma el reglamento.",
+        "takeaway": "Los artículos 20 y 97 del reglamento remiten a los artículos 61, 63, 68 y 69 de la Ley del ISR, del régimen opcional para grupos de sociedades. El Artículo Segundo, fracción V, del decreto del 13 de noviembre de 2026 dispone que las referencias a este régimen en el CFF y el RLISR se tendrán por derogadas desde el 1 de enero de 2027.",
         "where": "Reglamento de la Ley del ISR, arts. 20 y 97",
-        "reality": "Arts. 61, 63, 68 y 69 de la LISR derogados en el DOF del 13 de noviembre de 2026, con entrada en vigor el 1 de enero de 2027 (vacatio legis).",
+        "reality": "Arts. 61, 63, 68 y 69 de la LISR derogados en el DOF del 13 de noviembre de 2026, con entrada en vigor el 1 de enero de 2027.",
         "evidence": ["Artículo 61. (DEROGADO, D.O.F. 13 DE NOVIEMBRE DE 2026)", "Artículo 69. (DEROGADO, D.O.F. 13 DE NOVIEMBRE DE 2026)"],
     },
     "ley_organica_de_la_procuraduria_de_la_defensa_del_contribuyente_to_cff": {
@@ -4234,7 +4234,7 @@ for fam in EDITORIAL_ORDER:
             "count": len(orphans),
             "count_noun": "multas",
             "headline": f"El Código Fiscal conserva multas de hasta {xv['hi']} para dos infracciones derogadas en {CFF_REPEAL_YEAR}",
-            "takeaway": f"El artículo 82 multa las fracciones XIII ({xiii['lo']} a {xiii['hi']}) y XV ({xv['lo']} a {xv['hi']}) del artículo 81. Las dos fracciones se derogaron en diciembre de {CFF_REPEAL_YEAR} y sus montos se han seguido actualizando por inflación.",
+            "takeaway": f"El artículo 82 conserva los montos para las fracciones XIII ({xiii['lo']} a {xiii['hi']}) y XV ({xv['lo']} a {xv['hi']}) del artículo 81. Ambas infracciones se derogaron en diciembre de {CFF_REPEAL_YEAR}. La actualización de los montos por inflación no restablece la conducta sancionable (art. 5o. CFF, aplicación estricta, cf. SCJN P./J. 100/2006).",
             "where": "Código Fiscal de la Federación, art. 82, fracciones XIII y XV",
             "quote": f"De {xv['lo']}.00 a {xv['hi']}.00, para la establecida en la fracción XV.",
             "reality": f"Fracciones XIII y XV del art. 81 derogadas en el DOF del {CFF_REPEAL_DATE}.",
@@ -4242,6 +4242,7 @@ for fam in EDITORIAL_ORDER:
                 {
                     "law_id": "cff", "unit_id": "article:82", "target_law_id": "cff",
                     "cited_key": "81", "cited_fraccion": frac, "fault_kind": "orphan_sanction",
+                    "legal_status": "orphan_sanction_inapplicable",
                     "verified_date": level0["audit_date"], "family": fam,
                 }
                 for frac in ("XIII", "XV")
@@ -4318,14 +4319,14 @@ assert confirmed_total == sum(c["count"] for c in cards), confirmed_total
 N_FAMILIES = len(fam_groups) + 1
 N_TAIL_FAMILIES = len(set(card_groups) - set(EDITORIAL_COPY))
 assert summary["confirmed_defect_families"] == len(fam_groups) == len(EDITORIAL_COPY) + len(CARD_MERGE) + N_TAIL_FAMILIES
-# this edition: 253 structural references in 113 families plus the 2 orphan CFF fines; 49 curated cards
+# this edition: 242 structural references in 113 families plus the 2 orphan CFF fines; 49 curated cards
 # and one synthesized card for each remaining pair of citing and cited law
-assert (summary["confirmed_defects"], len(defect_rows), len(fam_groups), N_FAMILIES) == (253, 253, 113, 114)
-assert (summary["laws"], confirmed_total, N_CURATED, len(cards)) == (824, 255, 49, 49 + len(tail_cards)), (confirmed_total, N_CURATED, len(cards))
+assert (summary["confirmed_defects"], len(defect_rows), len(fam_groups), N_FAMILIES) == (242, 242, 113, 114)
+assert (summary["laws"], confirmed_total, N_CURATED, len(cards)) == (824, 244, 49, 49 + len(tail_cards)), (confirmed_total, N_CURATED, len(cards))
 assert (summary["federal_laws"], summary["state_laws"], summary["articles"]) == (475, 349, 261217)
 assert Counter(r["level"] for r in laws.values()) == {"federal": summary["federal_laws"], "estatal": summary["state_laws"]}
 assert sum(int(r["articles"]) for r in laws.values()) == summary["articles"]
-assert (summary["references"], summary["references_intra_law"], summary["references_cross_law"]) == (67591, 52017, 15574)
+assert (summary["references"], summary["references_intra_law"], summary["references_cross_law"]) == (65235, 52017, 13218)
 assert summary["references_intra_law"] + summary["references_cross_law"] == summary["references"]
 assert (summary["units_with_hierarchy"], summary["distinct_sections"]) == (259816, 33453) and summary["units_with_hierarchy"] <= summary["articles"]
 assert (summary["transitorios"], summary["definitions"], summary["apartado_qualified_units"]) == (42912, 7042, 45)
@@ -4347,9 +4348,9 @@ assert all(c["level"] == "state" for c in v4_cards) and sorted(c["kind"] for c i
 v12_cards = {c["family"]: c for c in cards if c["family"] in V12_FAMILIES}
 assert [(v12_cards[f]["level"], v12_cards[f]["count"], f in FEATURED) for f in V12_FAMILIES] == [
     ("federal", 4, True), ("state", 2, True), ("state", 2, True), ("federal", 7, True), ("federal", 1, True),
-    ("federal", 8, False), ("federal", 1, False)]
+    ("federal", 4, False), ("federal", 1, False)]
 assert all(c["kind"] == "repealed" and "evidence" in EDITORIAL_COPY[f] for f, c in v12_cards.items())
-assert summary["fraction_references_checked"] == 12721
+assert summary["fraction_references_checked"] == 12725
 n_featured = sum(c["family"] in FEATURED for c in cards)
 n_federal = sum(c["level"] == "federal" for c in cards)
 n_state = sum(c["level"] == "state" for c in cards)

@@ -150,8 +150,17 @@ for group in units_by_law.values():
     for kind in group:
         group[kind].sort(key=lambda r: int(r["ordinal"]))
 refs_by_target = defaultdict(list)
+positioned, radar = set(), set()
 for row in read("references"):
+    key = (row["law_id"], row["unit_id"], row["target_law_id"], row["cited_key"])
+    if row["source"] == "prepass":
+        assert row["span_start"], row
+        positioned.add(key)
+    else:
+        assert row["source"] == "radar_article_links" and not row["span_start"], row
+        radar.add(key)
     refs_by_target[row["target_law_id"]].append(row)
+assert positioned.isdisjoint(radar), f"duplicate radar reference: {min(positioned & radar)}"
 
 names = [module_name(law["law_id"]) for law in laws]
 assert len(set(names)) == len(names)
@@ -364,6 +373,14 @@ for kind, rows in fault_rows.items():
                 writer.writerow([row.get(c, "") for c in columns[:-1]] + [st])
 
 confirmed = [e for e in verified_entries if e["status"] == "confirmed_defect"]
+# Review rows are keyed by occurrence, so deleting a redundant reference
+# must also retire its verdict without dropping other spans or fractions.
+generated_faults = {
+    (kind, make_ref_key(r), r.get("cited_fraccion", ""))
+    for kind, rows in fault_rows.items() if kind != "duplicate_keys" for r in rows
+}
+for e in confirmed:
+    assert (e["fault_kind"], e["ref_key"], e.get("cited_fraccion", "")) in generated_faults, e["ref_key"]
 confirmed_path = root / "faults" / "confirmed_defects.csv"
 conf_cols = ["ref_key", "fault_kind", "family", "law_id", "unit_id", "target_law_id", "cited_key", "cited_fraccion", "title", "summary", "citing_quote", "target_finding", "official_dates", "verified_date", "verified_by", "legal_status", "effective_date"]
 with confirmed_path.open("w", encoding="utf8", newline="") as handle:

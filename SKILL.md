@@ -17,8 +17,8 @@ Never mix quarantined tracks into enacted-law counts (`MxLaw/`, `summary.json`, 
 | `Iniciativas/*.lean` | **Quarantined Bills** | Pre-vote legislative proposals (e.g., Senate AI Bill `LXVI/3PPO-383/165643`). Never imported by `MxLaw.lean`. | `AuditIniciativas.lean` (`8` theorems) |
 | `Cases/*.lean` | **Quarantined Case Studies** | Reader-requested or topical multi-instrument analyses (e.g., `LeyAgraria_PueblosAfromexicanos`). Never imported by `MxLaw.lean`. | `AuditCases.lean` (`6` theorems) |
 | `comparative/eu_mx_ai_act/` | **Comparative Bridge** | Standalone Lean package importing `ValentinStrach/eu-law-lean` alongside Mexico's AI Bill (`12` theorems, `34` `#guard` startup checks). | `AuditCompare.lean` |
-| `data/` | **Pinned Structural CSVs** | `laws.csv` (824), `units.csv` (304,129), `references.csv` (67,591), `definitions.csv` (7,042), `provenance.json`. | `tools/generate.py` |
-| `faults/` | **Kernel-Checked Faults** | `confirmed_defects.csv` (253 across 113 families), `unresolved.csv`, `repealed_targets.csv`, `repealed_fracciones.csv`, `missing_fracciones.csv`, `duplicate_keys.csv`, `relative_range_defects.csv`, `SCHEMA.md`. | `tools/export_faults.py` |
+| `data/` | **Pinned Structural CSVs** | `laws.csv` (824), `units.csv` (304,129), `references.csv` (65,235), `definitions.csv` (7,042), `provenance.json`. | `tools/generate.py` |
+| `faults/` | **Kernel-Checked Faults** | `confirmed_defects.csv` (242 across 113 families), `unresolved.csv`, `repealed_targets.csv`, `repealed_fracciones.csv`, `missing_fracciones.csv`, `duplicate_keys.csv`, `relative_range_defects.csv`, `SCHEMA.md`. | `tools/export_faults.py` |
 | `reviews/` | **Audited Evidence JSONs** | `official_verifications.json`, `scjn_invalidations_audit.json`, `reglamentos_brechas_audit.json`, `impuestos_carbono_mexico_audit.json`, `optimizacion_carbono_multiley.json`, `vacatio_legis_audit.json`, `zombie_laws_audit.json`, `zombie_organs_audit.json`, `reform_ci_scorecard_2024_2026.json`, `iniciativas/`, `cases/`. | `tools/check_site_agreement.py` & `tools/check_evidence_parity.py` |
 
 ## 2. Fast Agent Workflows (Zero External Python Dependencies)
@@ -34,7 +34,7 @@ bash tools/audit.sh
 
 ### Query faults, citations, or statutory metadata locally
 ```bash
-# Export unified 1,096-row fault SQLite / CSV / JSONL bundle (with legal_status triage)
+# Export unified 1,085-row fault SQLite / CSV / JSONL bundle (with legal_status triage)
 python3 tools/export_faults.py --out-dir build/faults_bundle
 python3 tools/export_faults.py --self-test
 
@@ -66,5 +66,5 @@ lake env lean AuditCompare.lean
 
 1. **Zero trust escapes:** Never introduce `sorry`, `admit`, `native_decide`, custom `axiom`, `@[extern ...]`, or `implemented_by` anywhere in `MxLaw/`, `Iniciativas/`, `Cases/`, `tools/`, or `comparative/`. `tools/audit.sh` lexes all 863 tracked Lean files and checks `#print axioms` on `Audit.lean`, `AuditIniciativas.lean`, and `AuditCases.lean` (`comparative/eu_mx_ai_act/AuditCompare.lean` runs in its own CI job).
 2. **Anchor claims to pinned data:** Whenever writing a new formal proof about a Mexican statute, anchor to compiled `MxLaw.Gen.L_*` declarations (`id`, `edition`, `articles.length`, `refs`) and record exact official-source citations in `reviews/`.
-3. **Respect `legal_status` triage:** Never present `pending_vacatio_legis`, `resolved_by_jurisprudence`, or `contested_interpretation` entries as unambiguous open defects. Model competing statutory readings explicitly when text is ambiguous.
+3. **Respect `legal_status` triage:** Never present `pending_vacatio_legis`, `resolved_by_transitorio`, `orphan_sanction_inapplicable`, `resolved_by_jurisprudence`, or `contested_interpretation` entries as unambiguous open defects. Model competing statutory readings explicitly when text is ambiguous.
 4. **Epistemic boundary:** Structural and formal proofs certify properties of the pinned statutory texts and encoded models. Never present outputs as legal advice, compliance determinations, or official statements of *vigencia*.
