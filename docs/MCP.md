@@ -1,6 +1,6 @@
 # Mexican Law Canonical Registry & Read-Only MCP Server (`mx-law-verifier`)
 
-Connect any MCP-compatible AI client to a deterministic, read-only local registry of **824 Mexican laws**, **304,129 units**, **835,709 canonical sub-article nodes** (`apartado`, `fracción`, `inciso`, `párrafo`) with exact SHA-256 hashes, **152,675 resolved citation edges**, and **1,085 verified Nivel 0-3 faults** with `legal_status` triage.
+Connect any MCP-compatible AI client to a deterministic, read-only local registry of **824 Mexican laws**, **304,132 units**, **835,714 canonical sub-article nodes** (`apartado`, `fracción`, `inciso`, `párrafo`) with exact SHA-256 hashes, **152,676 resolved citation edges**, and **1,085 verified Nivel 0-3 faults** with `legal_status` triage.
 
 Zero external Python dependencies: `tools/mcp_server.py` uses only the Python 3.11+ standard library and opens the SQLite database strictly in read-only mode (`mode=ro`). Compatible with schema v1 and schema v2 registry databases (requesting the `legal_status` filter on a schema v1 database returns an explicit unsupported-filter error instead of silently ignoring it).
 
@@ -42,7 +42,7 @@ zstd -d mx_law_registry.sqlite.zst
 | `search_faults` | Search all 1,085 verified Nivel 0-3 faults by `law_id`, `family`, epistemic `basis` (`proved`, `mechanical`, `reading`), `legal_status` (`open_defect`, `pending_vacatio_legis`, `resolved_by_transitorio`, `orphan_sanction_inapplicable`, `resolved_by_jurisprudence`, `contested_interpretation`), or text query. |
 | `verify_text_hash` | Cryptographically check whether a quoted excerpt matches the official pinned `raw_sha256` or `norm_sha256` at a given URN. |
 | `check_reform_impact` | Compute deterministic citation blast radius and composed sequential paragraph-shift collisions (apartado-aware) for proposed reform operations, returning content-addressed `receipt_id`, `impact_summary_id`, and `input_digest`. |
-| `find_relocated_nodes` | Find exact normalized-text (`norm_sha256`) matches across all 835,709 sub-article nodes to trace provisions relocated intra-article, cross-article, or cross-law. |
+| `find_relocated_nodes` | Find exact normalized-text (`norm_sha256`) matches across all 835,714 sub-article nodes to trace provisions relocated intra-article, cross-article, or cross-law. |
 
 ## Legal boundary
 

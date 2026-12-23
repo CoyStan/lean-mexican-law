@@ -1,7 +1,7 @@
 {
- "base_commit": "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8",
+ "base_commit": "b65fe23e98a32795f5c4cd345f1fa10a6f867fea",
  "base_repo": "../radar-normativo-mx",
- "bundle_sha256": "1f459a9549c15224996765405a091bea07d6893f02d31183349126683b00db41",
+ "bundle_sha256": "c95b01497b469c1dadbeb690ee96b4f2e769e34c12c32655326cbf4a73d9c0b1",
  "counts": {
   "corrections": {
    "extended_key": 994,
@@ -9,31 +9,31 @@
    "thousands_separator": 485
   },
   "definitions": 7042,
-  "edges_resolved": 152675,
+  "edges_resolved": 152676,
   "laws": 824,
   "references": 65235,
   "references_prepass": 62904,
-  "units": 304129,
+  "units": 304132,
   "unresolved_prepass": 648
  },
  "csv_sha256": {
   "definitions.csv": "80b324d9a4d7ef84af536a0b9f3364d29306e5ce82bd85986efccd10723f89be",
-  "laws.csv": "f708ca9e10776a0b4b2c13fd28dc7c0bc1574379de8538c85738b08bf9926cfe",
+  "laws.csv": "65d20a7ac21b27cd576b08f4229a5f99ef9578f97c69f9f5e4313f40ba6d8892",
   "references.csv": "e1be9e1de682525bcb733b048c622168a7109f4b6f6ce6be184394819110ed77",
-  "units.csv": "c833aafbe4d9f8ef7488603a83698d60bb568d1ca78d394719e9fbdc52408ffb"
+  "units.csv": "3b71ea575355e622e1fa511015d60cf6d6af14b6a2b12c8872e2e036c1441204"
  },
  "resolver_version": "v3",
  "upstream_manifests": {
   "05_deterministic_enrichment": {
    "candidate_params_det": {
     "path": "build/tables/candidate_params_det.parquet",
-    "rows": 103745,
-    "sha256": "b855ebfac85c39a71d5ba52aa93bd5125e246392b83dd078739e57ee2b124311"
+    "rows": 103746,
+    "sha256": "fa2259a009122d804634613cd916a2d0d9607c42f4ea3318aec7b7663767f933"
    },
    "edges_enriched": {
     "path": "build/tables/edges_enriched.parquet",
-    "rows": 152667,
-    "sha256": "299e728b06e0d910b2d68ff17f2fc67f235729fa6d51e8d3ec3b9b5667ded758"
+    "rows": 152668,
+    "sha256": "c1ae691d15ef1dc7726a0d469a9f00406ccf780df6320c8e543d2a2d918b94b3"
    },
    "extractor_audit_tax": {
     "path": "reports/extractor_audit_tax.md",

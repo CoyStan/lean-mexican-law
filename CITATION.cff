@@ -9,7 +9,7 @@ repository-code: "https://github.com/CoyStan/lean-mexican-law"
 url: "https://radar-normativo.com.mx/"
 license: MIT
 abstract: >-
-  Machine-checked structural index of 824 Mexican federal and state statutes (261,217 articles,
+  Machine-checked structural index of 824 Mexican federal and state statutes (261,220 articles,
   67,591 verified intra-law and cross-law citations, AST hierarchy paths, and 7,042 statutory
   definitions) paired with 19 formal Lean 4 proof modules covering fiscal, labor, pension,
   electoral, constitutional, amparo, criminal-procedure, minimum-wage, and legislative bill-linting properties.
