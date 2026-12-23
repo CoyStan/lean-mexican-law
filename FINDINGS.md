@@ -18,7 +18,7 @@ Generated deterministically from [site/site-data.json](site/site-data.json) by `
 | Active articles citing 16 abrogated federal laws | **520** across **186** laws |
 | Confirmed gazette duplicate article keys | **39** across **20** state laws |
 | Active *salario mínimo* articles classified | **938** across **260** laws |
-| Verified legislative proposals (`hygiene` + `alternatives`) | **25** (15 + 10) |
+| Verified legislative proposals (`hygiene` + `alternatives`) | **25** (14 + 11) |
 | Total Lean modules (`hand-written` + `per-law`) | **851** (27 + 824) |
 | Axiom-audited theorems (`Audit.lean`) | **154** (standard axioms only) |
 
@@ -99,9 +99,9 @@ Generated deterministically from [site/site-data.json](site/site-data.json) by `
 | 60 | `MxLaw.CpeumAuditoria` | `scjn_presidency_art94_vs_art97_contradiction` | [MxLaw/CpeumAuditoria.lean#L95](MxLaw/CpeumAuditoria.lean#L95) |
 | 61 | `MxLaw.CpeumAuditoria` | `tdj_art100_pigeonhole_recusal_impossible` | [MxLaw/CpeumAuditoria.lean#L111](MxLaw/CpeumAuditoria.lean#L111) |
 | 62 | `MxLaw.CpeumAuditoria` | `art74_iv_transition_budget_zero_days` | [MxLaw/CpeumAuditoria.lean#L149](MxLaw/CpeumAuditoria.lean#L149) |
-| 63 | `MxLaw.AmparoAuditoria` | `amparo_audit_counts` | [MxLaw/AmparoAuditoria.lean#L44](MxLaw/AmparoAuditoria.lean#L44) |
-| 64 | `MxLaw.AmparoAuditoria` | `extradition_art126_vs_art127_antinomy` | [MxLaw/AmparoAuditoria.lean#L63](MxLaw/AmparoAuditoria.lean#L63) |
-| 65 | `MxLaw.AmparoAuditoria` | `art158_wrong_title_reference` | [MxLaw/AmparoAuditoria.lean#L85](MxLaw/AmparoAuditoria.lean#L85) |
+| 63 | `MxLaw.AmparoAuditoria` | `amparo_audit_counts` | [MxLaw/AmparoAuditoria.lean#L47](MxLaw/AmparoAuditoria.lean#L47) |
+| 64 | `MxLaw.AmparoAuditoria` | `extradition_art126_vs_art127_antinomy` | [MxLaw/AmparoAuditoria.lean#L66](MxLaw/AmparoAuditoria.lean#L66) |
+| 65 | `MxLaw.AmparoAuditoria` | `art158_wrong_title_reference` | [MxLaw/AmparoAuditoria.lean#L90](MxLaw/AmparoAuditoria.lean#L90) |
 | 66 | `MxLaw.CnppAuditoria` | `cnpp_audit_counts` | [MxLaw/CnppAuditoria.lean#L30](MxLaw/CnppAuditoria.lean#L30) |
 | 67 | `MxLaw.CnppAuditoria` | `art476_hearing_windows_disjoint` | [MxLaw/CnppAuditoria.lean#L54](MxLaw/CnppAuditoria.lean#L54) |
 | 68 | `MxLaw.CnppAuditoria` | `electronic_notification_art82_vs_art87_clash` | [MxLaw/CnppAuditoria.lean#L78](MxLaw/CnppAuditoria.lean#L78) |

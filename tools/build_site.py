@@ -2808,7 +2808,7 @@ window_label = f"{ambiguous_years[0]}–{ambiguous_years[-1]}"
 REPO_BLOB = "https://github.com/CoyStan/lean-mexican-law/blob/main/"
 PR_TIERS = [("higiene_univoca", "Correcciones unívocas", PR_HYGIENE), ("alternativa_diseno", "Múltiples soluciones", PR_ALTERNATIVES)]
 PR_LEAN = sum(p["lean_verified"] for p in pr_hygiene) + len(pr_alternatives)
-assert PR_LEAN == 20 and sum(p["lean_verified"] for p in pr_hygiene) == 10
+assert PR_LEAN == 20 and sum(p["lean_verified"] for p in pr_hygiene) == 9
 
 
 def word_diff(old, new):

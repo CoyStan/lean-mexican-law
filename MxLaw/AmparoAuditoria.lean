@@ -15,9 +15,12 @@ Mexicanos* (SCJN consolidated edition, 238,554 chars, 113 extracted deadlines/th
 2. `extradition_art126_vs_art127_antinomy`: proves Art. 126 (`deOficioYDePlano`) and Art. 127 fr. I
    (`incidenteDeOficio`) assign mutually exclusive suspension procedures to the exact same act
    (`extradición`).
-3. `art158_wrong_title_reference`: proves Art. 158 routes suspension compliance to `Título Quinto`
-   (Fines & Crimes, Arts. 236–271) rather than `Título Tercero` (Compliance & Execution,
-   Arts. 192–214), which are disjoint title indices (`5 ≠ 3`).
+3. `art158_wrong_title_reference`: proves only the textual fact that Art. 158 routes suspension
+   compliance to `Título Quinto` (Fines & Crimes, Arts. 236–271) and not to `Título Tercero`
+   (Compliance & Execution, Arts. 192–214), which are disjoint titles (`5 ≠ 3`). Whether that is
+   a drafting error is a `contested_interpretation`: circuit court theses I.7o.C.4 K (11a.),
+   I.3o.C.69 K (10a.) and XXVI.2 K (10a.) read the reference as written. The theorem name is
+   kept so existing links stay stable.
 4. `art88_and_art129_paragraph_shifts`: proves both paragraph off-by-one shifts: Art. 88 ¶4 cites
    paragraph `1` instead of paragraph `2` (`1 ≠ 2`), and Art. 129 fr. XII cites CPEUM Art. 22
    paragraph `2` instead of paragraph `3` (`2 ≠ 3`).
@@ -68,7 +71,7 @@ theorem extradition_art126_vs_art127_antinomy :
   rw [h1] at h2
   cases h2
 
-/-! ## 3. Wrong Title Reference in Art. 158 (Título Quinto vs. Título Tercero) -/
+/-! ## 3. Contested Title Reference in Art. 158 (Título Quinto vs. Título Tercero) -/
 
 def art158CitedTitle : Nat := 5         -- Título Quinto: Medidas Disciplinarias, Sanciones y Delitos (Arts. 236-271)
 def complianceActualTitle : Nat := 3    -- Título Tercero: Cumplimiento y Ejecución (Arts. 192-214)
@@ -82,6 +85,8 @@ def titleArticleRange (titleNum : Nat) : Nat × Nat :=
   | 5 => (236, 271)
   | _ => (0, 0)
 
+/-- Textual fact only: the cited Title differs from, and does not overlap, the Title on compliance.
+It does not decide the `contested_interpretation` of whether the reference is an error. -/
 theorem art158_wrong_title_reference :
     art158CitedTitle ≠ complianceActualTitle ∧
     (titleArticleRange complianceActualTitle).2 < (titleArticleRange art158CitedTitle).1 := by

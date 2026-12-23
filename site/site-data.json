@@ -41,8 +41,8 @@
     "mutation_tests": 8,
     "audited_theorems": 154,
     "proposals_total": 25,
-    "proposals_hygiene": 15,
-    "proposals_alternatives": 10,
+    "proposals_hygiene": 14,
+    "proposals_alternatives": 11,
     "zombie_laws_tracked": 16,
     "zombie_live_articles": 520,
     "zombie_live_laws": 186,
@@ -205,7 +205,6 @@
       "patch_cpeum_art79_122_art95_ii",
       "patch_cnpp_arts187_192_para6",
       "patch_cnpp_art471_para3",
-      "patch_lamp_art158_titulo3",
       "patch_lamp_art88_and_art129",
       "patch_cnpp_art417_inimputable",
       "patch_cnpp_art240_negation",
@@ -226,7 +225,8 @@
       "alt_lisr_art93_xiv_aguinaldo_smg",
       "alt_lisr_art93_xiii_liquidacion_zlfn",
       "alt_lisr_art151_deducciones_uma",
-      "alt_issste_10uma_vs_10sm"
+      "alt_issste_10uma_vs_10sm",
+      "alt_lamp_art158_remision_titulo"
     ]
   },
   "charts": {
@@ -13061,11 +13061,11 @@
   "proposals": {
     "audit_date": "2026-12-10",
     "base_commit": "a0ff5837f796c6f241fb40e164b31f0f5b206db9",
-    "hygiene_count": 15,
-    "alternatives_count": 10,
+    "hygiene_count": 14,
+    "alternatives_count": 11,
     "total_proposals": 25,
     "hygiene_by_subgroup": {
-      "citas_rotas": 5,
+      "citas_rotas": 4,
       "polaridad_y_erratas": 4,
       "sanciones_y_organos": 6
     },
@@ -13344,26 +13344,6 @@
         "label": "Ley de Amparo",
         "hygiene": [
           {
-            "id": "patch_lamp_art158_titulo3",
-            "tier": "higiene_univoca",
-            "subgroup": "citas_rotas",
-            "law_id": "lamp",
-            "law_name": "Ley de Amparo",
-            "articles": [
-              "article:158"
-            ],
-            "title_es": "Re-apuntar ejecución de la suspensión al Título Tercero en vez del Quinto (art. 158)",
-            "rationale_es": "El Título Quinto regula multas y delitos (arts. 236–271); las reglas de cumplimiento y ejecución están en el Título Tercero (arts. 192–214).",
-            "check_law": "lamp",
-            "check_article": "article:158",
-            "texto_vigente": "Para la ejecución y cumplimiento del auto de suspensión se observarán las disposiciones relativas al Título Quinto de esta Ley.",
-            "texto_propuesto": "Para la ejecución y cumplimiento del auto de suspensión se observarán las disposiciones relativas al Título Tercero de esta Ley.",
-            "lean_verified": true,
-            "lean_ref": "MxLaw.AmparoAuditoria.art158_wrong_title_reference",
-            "law_group": "lamp",
-            "law_group_label": "Ley de Amparo"
-          },
-          {
             "id": "patch_lamp_art88_and_art129",
             "tier": "higiene_univoca",
             "subgroup": "citas_rotas",
@@ -13426,7 +13406,25 @@
             "lean_ref": "MxLaw.AmparoAuditoria.art254_unitless_fine_vs_uma_clause"
           }
         ],
-        "alternatives": []
+        "alternatives": [
+          {
+            "id": "alt_lamp_art158_remision_titulo",
+            "tier": "alternativa_diseno",
+            "law_name": "Ley de Amparo art. 158 (cumplimiento de la suspensión)",
+            "law_group": "lamp",
+            "law_group_label": "Ley de Amparo",
+            "defect_summary_es": "Lectura controvertida, no un error indiscutido: el art. 158 remite al Título Quinto (medidas de apremio, sanciones y delitos, arts. 236–271) y no al Título Tercero (Cumplimiento y Ejecución, arts. 192–214). Tres tesis de Tribunales Colegiados de Circuito aplican la remisión tal como está escrita: I.7o.C.4 K (11a.), I.3o.C.69 K (10a.) y XXVI.2 K (10a.). Lean solo verifica que ambos Títulos son distintos y no se traslapan; no decide cuál lectura es la correcta.",
+            "option_a_title": "Opción A · Conservar la remisión al Título Quinto y precisar su alcance",
+            "option_a_es": "Mantener el texto vigente y aclarar que la remisión comprende las medidas de apremio y sanciones, sin perjuicio del incidente por exceso o defecto del Título Tercero (arts. 206 a 209).",
+            "option_b_title": "Opción B · Remitir también al Título Tercero, en lo conducente",
+            "option_b_es": "Si el Congreso busca aplicar a la suspensión las reglas de cumplimiento de las sentencias de amparo, decirlo expresamente y conservar la remisión al Título Quinto. Es un cambio de diseño, no una corrección de errata.",
+            "lean_ref": "MxLaw.AmparoAuditoria.art158_wrong_title_reference",
+            "texto_vigente_ref": "Ley de Amparo, art. 158",
+            "texto_vigente": "Para la ejecución y cumplimiento del auto de suspensión se observarán las disposiciones relativas al Título Quinto de esta Ley.",
+            "redaccion_opcion_a": "Para la ejecución y cumplimiento del auto de suspensión se observarán las disposiciones relativas al Título Quinto de esta Ley en materia de medidas disciplinarias y de apremio, responsabilidades, sanciones y delitos, sin perjuicio del incidente por exceso o defecto previsto en el Capítulo V del Título Tercero.",
+            "redaccion_opcion_b": "Para la ejecución y cumplimiento del auto de suspensión se observarán las disposiciones relativas al Título Quinto de esta Ley y, en lo conducente, las del Título Tercero."
+          }
+        ]
       },
       {
         "key": "cpeum",
@@ -14871,9 +14869,9 @@
           "pill": "Art. 158",
           "formal": true,
           "legal_status": "contested_interpretation",
-          "jurisprudence_ref": "SCJN 2a./J. 121/2017 (10a.) y criterios judiciales sobre remisión al régimen sancionador del Título Quinto",
+          "jurisprudence_ref": "Tribunales Colegiados de Circuito: I.7o.C.4 K (11a.) (apoyo principal), I.3o.C.69 K (10a.) y XXVI.2 K (10a.); sobre vincular a autoridades no responsables prevaleció después 1a./J. 2/2025 (11a.) (CC 203/2024)",
           "headline": "Anomalía textual en la remisión para cumplir la suspensión (art. 158 → Título Quinto frente a Título Tercero)",
-          "body": "El artículo 158 remite la ejecución y cumplimiento del auto de suspensión al Título Quinto (medidas disciplinarias, responsabilidades, sanciones y delitos, arts. 236–271) en lugar del Título Tercero (Cumplimiento y Ejecución, arts. 192–214). Estatus interpretativo: la remisión al Título Quinto es textual, pero existen criterios judiciales que la interpretan como una remisión deliberada al régimen de medidas de apremio y sanciones y no necesariamente como un error de remisión.",
+          "body": "El artículo 158 remite la ejecución y cumplimiento del auto de suspensión al Título Quinto (medidas disciplinarias, responsabilidades, sanciones y delitos, arts. 236–271) y no al Título Tercero (Cumplimiento y Ejecución, arts. 192–214). Estatus interpretativo: la remisión es textual y no se presenta como un error indiscutido. Tres tesis aisladas de Tribunales Colegiados de Circuito la leen tal como está escrita: I.7o.C.4 K (11a.) distingue el art. 158 de los arts. 192 y 197 del Título Tercero; I.3o.C.69 K (10a.) y XXVI.2 K (10a.) advierten la diferencia frente al art. 143 de la ley abrogada y tratan el art. 158 como un sistema de cumplimiento propio. Después, la Primera Sala de la SCJN sostuvo en la jurisprudencia 1a./J. 2/2025 (11a.) (contradicción de criterios 203/2024) que sí puede vincularse a una autoridad no señalada como responsable, con apoyo en el art. 158 y, por analogía, en el art. 197 del Título Tercero.",
           "quotes": [
             [
               "Art. 158",
@@ -15695,21 +15693,21 @@
       "module": "AmparoAuditoria",
       "theorem": "amparo_audit_counts",
       "file": "MxLaw/AmparoAuditoria.lean",
-      "line": 44
+      "line": 47
     },
     {
       "full_name": "MxLaw.AmparoAuditoria.extradition_art126_vs_art127_antinomy",
       "module": "AmparoAuditoria",
       "theorem": "extradition_art126_vs_art127_antinomy",
       "file": "MxLaw/AmparoAuditoria.lean",
-      "line": 63
+      "line": 66
     },
     {
       "full_name": "MxLaw.AmparoAuditoria.art158_wrong_title_reference",
       "module": "AmparoAuditoria",
       "theorem": "art158_wrong_title_reference",
       "file": "MxLaw/AmparoAuditoria.lean",
-      "line": 85
+      "line": 90
     },
     {
       "full_name": "MxLaw.CnppAuditoria.cnpp_audit_counts",

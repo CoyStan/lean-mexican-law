@@ -77,7 +77,7 @@ Built on core Lean (`v4.36.0`, no Mathlib): zero `sorry`, zero `admit`, zero `na
 | [JurisprudenciaLaboral.lean](MxLaw/JurisprudenciaLaboral.lean) | SCJN labor & ISSSTE rulings | Art. 48 simple vs. compound crossover at month 118; ISSSTE 10-UMA vs. 10-SMG (`-$59,319/mo`). |
 | [BillLinter.lean](MxLaw/BillLinter.lean) | Pre-publication bill linter | Replays DOF 2024-09-15 & 2025-04-16 breakages; quantifies pending 30-day aguinaldo ripple (`4.92x`). |
 | [CpeumAuditoria.lean](MxLaw/CpeumAuditoria.lean) | 136-article CPEUM audit | 8 theorems covering Art. 94/97, Art. 100 TDJ pigeonhole, Art. 127 III, Art. 74 IV, quorums. |
-| [AmparoAuditoria.lean](MxLaw/AmparoAuditoria.lean) | 272-article Amparo audit | 5 zero-axiom theorems: Art. 126/127 extradition, Art. 158 wrong Title, Art. 88/129 shifts, Art. 254 (with SCJN `legal_status` tags). |
+| [AmparoAuditoria.lean](MxLaw/AmparoAuditoria.lean) | 272-article Amparo audit | 5 zero-axiom theorems: Art. 126/127 extradition, Art. 158 Title reference (`contested_interpretation`), Art. 88/129 shifts, Art. 254 (with SCJN `legal_status` tags). |
 | [CnppAuditoria.lean](MxLaw/CnppAuditoria.lean) | 490-article CNPP audit | 7 theorems: Art. 476 disjoint windows, Art. 82/87 clash, Art. 417 & Art. 240 polarity flips (with SCJN `legal_status` tags). |
 | [ParchesVerificados.lean](MxLaw/ParchesVerificados.lean) | Verified Before/After patches | 15 theorems proving proposed phase-outs, marginal tables, and universal self-indexing (`∀ S`) eliminate each cliff. |
 
