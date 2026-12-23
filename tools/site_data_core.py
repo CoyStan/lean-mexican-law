@@ -3628,8 +3628,8 @@ for law_id, unit_id, entity, tag, where in ORGAN_HIGHLIGHTS:
     organ_cards.append({"law_id": law_id, "unit_id": unit_id, "entity_key": entity, "tag": tag, "where": where, "quote": ref["evidence_quote"].strip()})
 
 # ---------------------------------------------------------------------------------------------
-# Propuestas de ley: reviews/parches_legislativos.json holds the twenty-five proposals (fifteen one-answer
-# corrections, ten design choices with two options each) and MxLaw/ParchesVerificados.lean the eleven
+# Propuestas de ley: reviews/parches_legislativos.json holds the twenty-five proposals (fourteen one-answer
+# corrections, eleven design choices with two options each) and MxLaw/ParchesVerificados.lean the eleven
 # theorems about them. Both files must agree on the inventory; the before/after figures are recomputed
 # here from the Lean definitions and matched against the statements the kernel checked.
 # ---------------------------------------------------------------------------------------------
@@ -3655,14 +3655,14 @@ pr_inventory = {
     for name in ("hygienePatchCount", "citasRotasPatches", "designAlternativeCount", "totalProposalsCount",
                  "polaridadErratasPatches", "sancionesOrganosPatches")
 }
-assert list(pr_inventory.values()) == [15, 5, 10, 25, 4, 6], pr_inventory
-assert (parches["hygiene_count"], parches["alternatives_count"], parches["total_proposals"]) == (15, 10, 25)
-assert parches["hygiene_by_subgroup"] == dict(zip(PR_SUBGROUPS, (5, 4, 6)))
+assert list(pr_inventory.values()) == [14, 4, 11, 25, 4, 6], pr_inventory
+assert (parches["hygiene_count"], parches["alternatives_count"], parches["total_proposals"]) == (14, 11, 25)
+assert parches["hygiene_by_subgroup"] == dict(zip(PR_SUBGROUPS, (4, 4, 6)))
 assert parches["proposals_by_law_group"] == {"cnpp": 8, "lisr": 5, "lamp": 4, "cpeum": 3, "lss": 3, "cff": 1, "uma": 1}
 pr_hygiene, pr_alternatives = parches["hygiene_patches"], parches["design_alternatives"]
 assert all(p["tier"] == "higiene_univoca" for p in pr_hygiene) and all(p["tier"] == "alternativa_diseno" for p in pr_alternatives)
 PR_HYGIENE, PR_ALTERNATIVES, PR_TOTAL = len(pr_hygiene), len(pr_alternatives), len(pr_hygiene) + len(pr_alternatives)
-assert (PR_HYGIENE, PR_ALTERNATIVES, PR_TOTAL) == (15, 10, 25)
+assert (PR_HYGIENE, PR_ALTERNATIVES, PR_TOTAL) == (14, 11, 25)
 assert Counter(p["subgroup"] for p in pr_hygiene) == parches["hygiene_by_subgroup"]
 assert len({p["id"] for p in pr_hygiene + pr_alternatives}) == PR_TOTAL
 assert all(isinstance(p["lean_verified"], bool) and p["lean_verified"] == (p["lean_ref"] is not None) for p in pr_hygiene)
@@ -3671,7 +3671,9 @@ assert all(all(p.get(k) for k in ("texto_vigente_ref", "texto_vigente", "redacci
 pr_refs = [p["lean_ref"] for p in pr_hygiene + pr_alternatives if p.get("lean_ref")]
 assert all(re.fullmatch(r"MxLaw\.\w+\.\w+", ref) for ref in pr_refs), pr_refs
 assert all(ref.rsplit(".", 1)[1] in PARCHES_THEOREMS for ref in pr_refs if ref.startswith("MxLaw.ParchesVerificados.")), pr_refs
-assert all(p["lean_ref"].startswith("MxLaw.ParchesVerificados.") for p in pr_alternatives)
+# every alternative rests on a before/after theorem, except the contested reading of Ley de Amparo art. 158, which
+# cites the textual theorem of its own audit module
+assert [p["id"] for p in pr_alternatives if not p["lean_ref"].startswith("MxLaw.ParchesVerificados.")] == ["alt_lamp_art158_remision_titulo"]
 for ref in pr_refs:
     module, theorem = ref.split(".")[1:]
     assert module in FORMAL_MODULES and f"theorem {theorem}" in (root / f"MxLaw/{module}.lean").read_text("utf8"), ref
@@ -3690,7 +3692,7 @@ for p in pr_alternatives:
 for key, g in pr_groups.items():
     (g["label"],) = {p["law_group_label"] for p in g["hygiene"] + g["alternatives"]}
     assert len(g["hygiene"]) + len(g["alternatives"]) == parches["proposals_by_law_group"][key], key
-assert [(len(g["hygiene"]), len(g["alternatives"])) for g in pr_groups.values()] == [(7, 1), (0, 5), (4, 0), (2, 1), (0, 3), (1, 0), (1, 0)]
+assert [(len(g["hygiene"]), len(g["alternatives"])) for g in pr_groups.values()] == [(7, 1), (0, 5), (3, 1), (2, 1), (0, 3), (1, 0), (1, 0)]
 assert [g["label"] for g in pr_groups.values()] == [
     "CNPP", "ISR y Subsidio", "Ley de Amparo", "Constitución (CPEUM)", "Seguridad social (LSS e ISSSTE)", "Código Fiscal (CFF)",
     f"Desindexación UMA ({UMA_SCAN_LAWS} leyes)"]

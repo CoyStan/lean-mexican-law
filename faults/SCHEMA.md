@@ -33,7 +33,7 @@ Every row comes from a real file in this repo; a missing/malformed input aborts 
 | `basis` | epistemic status: `proved` · `mechanical` · `reading` |
 | `legal_status` | operative legal status: `open_defect` · `resolved_by_jurisprudence` · `contested_interpretation` · `pending_vacatio_legis` · `resolved_by_transitorio` · `orphan_sanction_inapplicable` |
 | `effective_date` | ISO date (`YYYY-MM-DD`) when a future repeal or reform enters into force (`vacatio legis`); empty if already in force |
-| `jurisprudence_ref` | binding SCJN thesis and digital registry number when jurisprudence resolves or construes a textual clash |
+| `jurisprudence_ref` | SCJN jurisprudence (with digital registry number when recorded) or circuit court theses that resolve or construe a textual clash; circuit court theses are labeled as such |
 | `law_id` | law containing the fault (citing law for references) |
 | `unit_id` | unit (`article:N`) inside `law_id`; empty for law-level rows. Multi-article audit findings use the first article; the rest are listed in `summary` as `[units: …]` |
 | `target_law_id` | cited law (reference faults) |

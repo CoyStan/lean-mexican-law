@@ -2,6 +2,34 @@
 
 This file records every substantive correction, false positive caught during verification, and methodological refinement made to `lean-mexican-law`, so readers can audit how numbers changed over time.
 
+## 2026-12-23: Ley de Amparo Art. 158, Citation and Patch Reconciliation (PR #13)
+- **What was wrong (follow-up to Issue #5, reported by `@fronteranorte`):** After PR #6 reclassified Art. 158 as `contested_interpretation`, three places still disagreed with that status.
+  - `reviews/amparo_audit.json` cited `SCJN 2a./J. 121/2017 (10a.)` as support. That thesis is real and mentions Art. 158, but it decides when the *recurso de queja* is available; it does not address the reference to Título Quinto.
+  - `reviews/parches_legislativos.json` still listed `patch_lamp_art158_titulo3` as an unambiguous one-answer correction.
+  - `README.md` and the comments in `MxLaw/AmparoAuditoria.lean` still said "wrong Title".
+- **Fix:**
+  - The citation now names three isolated circuit court theses (not SCJN): `I.7o.C.4 K (11a.)` as primary support, plus `I.3o.C.69 K (10a.)` and `XXVI.2 K (10a.)`. All three read the reference to Título Quinto as written.
+  - The entry also records that on a related point, binding authorities not named as responsible, the First Chamber of the SCJN later reached the opposite result from `I.7o.C.4 K (11a.)` in `1a./J. 2/2025 (11a.)` (CC 203/2024), relying on Art. 158 and, by analogy, Art. 197 of Título Tercero.
+  - The patch was withdrawn from the one-answer corrections and replaced by the design alternative `alt_lamp_art158_remision_titulo`, with an explicit caveat about the contested reading.
+- **Audit impact:** proposals go from `15` corrections + `10` alternatives to `14` + `11` (total unchanged at `25`). The theorem `art158_wrong_title_reference` is unchanged: it proves only that the two Titles differ and do not overlap. Its name is kept so existing links stay stable.
+
+## 2026-12-20: Repeal Detection, Duplicate Rows, and LISR/CFF Status (PR #12)
+- **Root cause (points 2 to 5 of Issue #8, reported by `@Ar0d3x`):** Editorial `N. DE E.` notes and leftover amounts hid some repeal marks; the same citation could be exported twice, once with a position and once as an unpositioned `radar` row; and two groups of findings needed a more precise legal status.
+- **Fix and audit impact:**
+  - **Repeals:** repealed articles across the 824 laws went from `20,582` to `20,590` (`LFD 61-D` plus 7 state cases).
+  - **Duplicates:** 11 redundant federal rows removed. `confirmed_defects.csv` went from `253` to `242` rows and `all_faults.*` from `1,096` to `1,085`. The two distinct `RLISR 141` citations to `LISR 84` were kept.
+  - **LISR 59 to 71:** 8 CFF and RLISR citations moved from `pending_vacatio_legis` to `resolved_by_transitorio` (`effective_date` `2027-01-01`), per Art. Segundo, fr. V of the transitory provisions in DOF 2026-11-13.
+  - **CFF 82 frs. XIII and XV:** marked `orphan_sanction_inapplicable`, with a note on the strict-application rule in CFF Art. 5o. The theorem is unchanged.
+- **Still open:** point 1 of Issue #8 (articles missing from `data/units.csv`, such as LFI 14 Bis 4 and LRCDN 23) needs a fix in the upstream parser.
+
+## 2026-12-11: Legal Status Separated from Literal Text (PR #6)
+- **What was wrong (Issue #5, reported by `@fronteranorte`):** The fault layer described literal textual clashes without saying whether courts had resolved them or whether a repeal had taken effect.
+- **Fix:** Added `legal_status`, `effective_date`, and `jurisprudence_ref` to the reviews, the fault export, and the site data. The literal-text theorems did not change.
+- **Audit impact:**
+  - CNPP arts. 82 and 87 (`1a./J. 46/2023 (11a.)`, reg. `2026152`) and Ley de Amparo arts. 126 and 127 (`1a./J. 165/2024 (11a.)`, reg. `2029664`): `resolved_by_jurisprudence`.
+  - Ley de Amparo Art. 158: `contested_interpretation`. The citation recorded then was corrected on 2026-12-23 (see above).
+  - 13 citations affected by the DOF 2026-11-13 decree: `pending_vacatio_legis`, effective `2027-01-01`. PR #12 later removed 4 of these rows as duplicates and moved 8 to `resolved_by_transitorio`.
+
 ## 2026-12-11 — Partial-Paragraph Repeal Notes & Active Derogation Clauses (`is_repealed` Fix)
 - **Root cause (reported in Issue #4 by `@Ar0d3x`):** The upstream `is_repealed` regex in `mx-law-compiler/pipeline/01_load_snapshot.py` checked only whether the opening text started with `(DEROGADO...` or `Se deroga`, which falsely flagged articles whose first block is a **partial-paragraph repeal annotation** followed by active paragraphs (such as `cff article:154`, `lfpa article:69-c`, and `lgsm article:117`) as well as active statutory derogation clauses (`Se deroga el/la...`).
 - **Fix:** Tightened `is_unit_repealed()` upstream so only full-unit repeal tombstones set `is_repealed=true`, added regression assertions in `mx-law-compiler/verifiers/test_snapshot.py` and `tools/generate.py`, and rebuilt all `MxLaw/Gen/*.lean` modules.

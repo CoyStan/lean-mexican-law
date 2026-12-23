@@ -44,7 +44,7 @@
         "article:158"
       ],
       "title_es": "Anomalía textual en la remisión para cumplir la suspensión (art. 158 -> Título Quinto frente a Título Tercero)",
-      "summary_es": "El artículo 158 remite la ejecución y cumplimiento del auto de suspensión al Título Quinto (medidas disciplinarias, responsabilidades, sanciones y delitos, arts. 236–271) en lugar del Título Tercero (Cumplimiento y Ejecución, arts. 192–214). Estatus interpretativo: la remisión al Título Quinto es textual, pero existen criterios judiciales que la interpretan como una remisión deliberada al régimen de medidas de apremio y sanciones y no necesariamente como un error de remisión.",
+      "summary_es": "El artículo 158 remite la ejecución y cumplimiento del auto de suspensión al Título Quinto (medidas disciplinarias, responsabilidades, sanciones y delitos, arts. 236–271) y no al Título Tercero (Cumplimiento y Ejecución, arts. 192–214). Estatus interpretativo: la remisión es textual y no se presenta como un error indiscutido. Tres tesis aisladas de Tribunales Colegiados de Circuito la leen tal como está escrita: I.7o.C.4 K (11a.) distingue el art. 158 de los arts. 192 y 197 del Título Tercero; I.3o.C.69 K (10a.) y XXVI.2 K (10a.) advierten la diferencia frente al art. 143 de la ley abrogada y tratan el art. 158 como un sistema de cumplimiento propio. Después, la Primera Sala de la SCJN sostuvo en la jurisprudencia 1a./J. 2/2025 (11a.) (contradicción de criterios 203/2024) que sí puede vincularse a una autoridad no señalada como responsable, con apoyo en el art. 158 y, por analogía, en el art. 197 del Título Tercero.",
       "quotes": [
         {
           "article_id": "article:158",
@@ -52,7 +52,7 @@
         }
       ],
       "legal_status": "contested_interpretation",
-      "jurisprudence_ref": "SCJN 2a./J. 121/2017 (10a.) y criterios judiciales sobre remisión al régimen sancionador del Título Quinto"
+      "jurisprudence_ref": "Tribunales Colegiados de Circuito: I.7o.C.4 K (11a.) (apoyo principal), I.3o.C.69 K (10a.) y XXVI.2 K (10a.); sobre vincular a autoridades no responsables prevaleció después 1a./J. 2/2025 (11a.) (CC 203/2024)"
     },
     {
       "id": "lamp_art88_wrong_paragraph",

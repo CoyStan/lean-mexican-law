@@ -13,9 +13,9 @@ standard axioms only) of the mathematical and structural properties of the legis
 proposals cataloged in `reviews/parches_legislativos.json`:
 
 1. **Inventory (`parches_inventory`)**:
-   15 unambiguous legislative hygiene patches (`5` broken cross-references, `4` polarity
+   14 unambiguous legislative hygiene patches (`4` broken cross-references, `4` polarity
    inversions / typographic errata, `6` orphan sanctions / defunct agencies / mis-anchored caps)
-   plus `10` structural design alternatives (`25` proposals total).
+   plus `11` structural design alternatives (`25` proposals total).
 2. **Subsidio al Empleo 2026 Linear Phase-Out (`subsidio_phaseout_eliminates_cliff`)**:
    Gradual `$1,500.00 MXN` (`150000`-centavo) phase-out (`$11,492.66 → $12,992.66`)
    eliminates the `-$535.64 MXN` notch at `$11,492.67` (`1113690 → 1113690`), reduces the
@@ -69,21 +69,21 @@ namespace MxLaw.ParchesVerificados
 
 /-! ## 1. Inventory (`reviews/parches_legislativos.json`) -/
 
-def citasRotasPatches : Nat := 5
+def citasRotasPatches : Nat := 4
 def polaridadErratasPatches : Nat := 4
 def sancionesOrganosPatches : Nat := 6
-def hygienePatchCount : Nat := 15
-def designAlternativeCount : Nat := 10
+def hygienePatchCount : Nat := 14
+def designAlternativeCount : Nat := 11
 def totalProposalsCount : Nat := 25
 
 /-- **Theorem 1 (`parches_inventory`)**:
 Exact catalog arithmetic for `reviews/parches_legislativos.json`:
-`5 + 4 + 6 = 15` hygiene patches and `15 + 10 = 25` total proposals. -/
+`4 + 4 + 6 = 14` hygiene patches and `14 + 11 = 25` total proposals. -/
 theorem parches_inventory :
     citasRotasPatches + polaridadErratasPatches + sancionesOrganosPatches = hygienePatchCount ∧
     hygienePatchCount + designAlternativeCount = totalProposalsCount ∧
-    5 + 4 + 6 = 15 ∧
-    15 + 10 = 25 := by
+    4 + 4 + 6 = 14 ∧
+    14 + 11 = 25 := by
   decide
 
 /-! ## 2. Subsidio al Empleo 2026 Linear Phase-Out -/
