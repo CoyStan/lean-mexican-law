@@ -10,7 +10,7 @@ Generated deterministically from [site/site-data.json](site/site-data.json) by `
 | Metric | Count |
 | --- | ---: |
 | Statutes compiled in Lean (`federal` + `estatal`) | **824** (475 + 349) |
-| Articles (`units_with_hierarchy`) | **261,217** (259,816) |
+| Articles (`units_with_hierarchy`) | **261,220** (259,819) |
 | Transitorios | **42,912** |
 | Kernel-verified citations (`intra` + `cross`) | **65,235** (52,017 + 13,218) |
 | Fraction references checked | **12,725** |

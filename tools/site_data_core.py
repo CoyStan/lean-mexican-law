@@ -4325,12 +4325,12 @@ assert summary["confirmed_defect_families"] == len(fam_groups) == len(EDITORIAL_
 # and one synthesized card for each remaining pair of citing and cited law
 assert (summary["confirmed_defects"], len(defect_rows), len(fam_groups), N_FAMILIES) == (242, 242, 113, 114)
 assert (summary["laws"], confirmed_total, N_CURATED, len(cards)) == (824, 244, 49, 49 + len(tail_cards)), (confirmed_total, N_CURATED, len(cards))
-assert (summary["federal_laws"], summary["state_laws"], summary["articles"]) == (475, 349, 261217)
+assert (summary["federal_laws"], summary["state_laws"], summary["articles"]) == (475, 349, 261220)
 assert Counter(r["level"] for r in laws.values()) == {"federal": summary["federal_laws"], "estatal": summary["state_laws"]}
 assert sum(int(r["articles"]) for r in laws.values()) == summary["articles"]
 assert (summary["references"], summary["references_intra_law"], summary["references_cross_law"]) == (65235, 52017, 13218)
 assert summary["references_intra_law"] + summary["references_cross_law"] == summary["references"]
-assert (summary["units_with_hierarchy"], summary["distinct_sections"]) == (259816, 33453) and summary["units_with_hierarchy"] <= summary["articles"]
+assert (summary["units_with_hierarchy"], summary["distinct_sections"]) == (259819, 33453) and summary["units_with_hierarchy"] <= summary["articles"]
 assert (summary["transitorios"], summary["definitions"], summary["apartado_qualified_units"]) == (42912, 7042, 45)
 assert sum(int(r["transitorios"]) for r in laws.values()) == summary["transitorios"]
 l1_cards = {c["family"]: c for c in cards if c["family"] in L1_FAMILIES}

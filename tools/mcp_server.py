@@ -225,7 +225,7 @@ TOOLS = [
     },
     {
         "name": "find_relocated_nodes",
-        "description": "Search across all 835,709 canonical sub-article nodes (824 Mexican laws) by exact norm_sha256 to trace where a provision or text excerpt appears in other articles or other laws.",
+        "description": "Search across all 835,714 canonical sub-article nodes (824 Mexican laws) by exact norm_sha256 to trace where a provision or text excerpt appears in other articles or other laws.",
         "inputSchema": {
             "type": "object",
             "properties": {

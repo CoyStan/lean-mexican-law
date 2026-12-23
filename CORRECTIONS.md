@@ -2,6 +2,15 @@
 
 This file records every substantive correction, false positive caught during verification, and methodological refinement made to `lean-mexican-law`, so readers can audit how numbers changed over time.
 
+## 2026-12-23: Three Articles Missing From `data/units.csv` (Issue #8, Point 1)
+- **What was wrong (reported by `@Ar0d3x`):** three articles in force had no unit, because their headings are misspelled in the source text and the upstream parser left them in the front matter:
+  - `ley-de-fondos-de-inversion` `article:14-bis-4` (published as `ARTICULO BIS 14.`)
+  - `ley-de-responsabilidad-civil-por-danos-nucleares` `article:23` (published as `ARICULO (sic) 23.-`)
+  - `durango-codigo-civil` `article:640` (published as `ART.- 640.-`)
+- **Fix:** `radar-normativo-mx` PR #382 (`b65fe23e`) reads those headings by the SCJN's own article reference and adds a gate that fails when an SCJN article has no unit. `data/*.csv` was rebuilt from that commit.
+- **Audit impact:** units go from `304,129` to `304,132` and articles from `261,217` to `261,220`. `references.csv`, `definitions.csv`, the `242` confirmed citation defects and the `1,085` fault rows do not change. Later articles of the same three laws only move one position in `ordinal`.
+- **Scope:** the reviews under `reviews/` keep the base commit they were checked against.
+
 ## 2026-12-23: Ley de Amparo Art. 158, Citation and Patch Reconciliation (PR #13)
 - **What was wrong (follow-up to Issue #5, reported by `@fronteranorte`):** After PR #6 reclassified Art. 158 as `contested_interpretation`, three places still disagreed with that status.
   - `reviews/amparo_audit.json` cited `SCJN 2a./J. 121/2017 (10a.)` as support. That thesis is real and mentions Art. 158, but it decides when the *recurso de queja* is available; it does not address the reference to Título Quinto.
@@ -20,7 +29,7 @@ This file records every substantive correction, false positive caught during ver
   - **Duplicates:** 11 redundant federal rows removed. `confirmed_defects.csv` went from `253` to `242` rows and `all_faults.*` from `1,096` to `1,085`. The two distinct `RLISR 141` citations to `LISR 84` were kept.
   - **LISR 59 to 71:** 8 CFF and RLISR citations moved from `pending_vacatio_legis` to `resolved_by_transitorio` (`effective_date` `2027-01-01`), per Art. Segundo, fr. V of the transitory provisions in DOF 2026-11-13.
   - **CFF 82 frs. XIII and XV:** marked `orphan_sanction_inapplicable`, with a note on the strict-application rule in CFF Art. 5o. The theorem is unchanged.
-- **Still open:** point 1 of Issue #8 (articles missing from `data/units.csv`, such as LFI 14 Bis 4 and LRCDN 23) needs a fix in the upstream parser.
+- **Point 1 of Issue #8** (articles missing from `data/units.csv`, such as LFI 14 Bis 4 and LRCDN 23) needed a fix in the upstream parser. Resolved on 2026-12-23 (see above).
 
 ## 2026-12-11: Legal Status Separated from Literal Text (PR #6)
 - **What was wrong (Issue #5, reported by `@fronteranorte`):** The fault layer described literal textual clashes without saying whether courts had resolved them or whether a repeal had taken effect.

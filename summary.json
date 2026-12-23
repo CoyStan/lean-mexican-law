@@ -1,6 +1,6 @@
 {
  "apartado_qualified_units": 45,
- "articles": 261217,
+ "articles": 261220,
  "confirmed_defect_families": 113,
  "confirmed_defects": 242,
  "confirmed_gazette_duplicates": 39,
@@ -17,7 +17,7 @@
  "incisos": 48777,
  "laws": 824,
  "missing_fracciones": 120,
- "parrafos": 503499,
+ "parrafos": 503504,
  "references": 65235,
  "references_cross_law": 13218,
  "references_intra_law": 52017,
@@ -28,7 +28,7 @@
  "repealed_targets": 898,
  "state_laws": 349,
  "transitorios": 42912,
- "units_with_hierarchy": 259816,
+ "units_with_hierarchy": 259819,
  "unresolved": 648,
  "zombie_law_active_articles": 520,
  "zombie_law_distinct_laws": 186
