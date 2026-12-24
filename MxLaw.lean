@@ -27,6 +27,7 @@ import MxLaw.ImpuestosCarbono
 import MxLaw.OptimizacionCarbono
 import MxLaw.Sgmm2026
 import MxLaw.ImssBienestar2026
+import MxLaw.ApologiaDelito33
 import MxLaw.Gen.L_aguascalientes_codigo_civil
 import MxLaw.Gen.L_aguascalientes_codigo_de_procedimientos_civiles
 import MxLaw.Gen.L_aguascalientes_codigo_fiscal

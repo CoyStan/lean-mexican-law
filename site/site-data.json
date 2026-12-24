@@ -35,11 +35,11 @@
     "defect_cards_repealed": 68,
     "defect_cards_missing": 33,
     "instruments_with_defects": 101,
-    "lean_modules_total": 853,
-    "hand_modules": 29,
-    "formal_modules": 26,
+    "lean_modules_total": 854,
+    "hand_modules": 30,
+    "formal_modules": 27,
     "mutation_tests": 8,
-    "audited_theorems": 181,
+    "audited_theorems": 201,
     "proposals_total": 25,
     "proposals_hygiene": 14,
     "proposals_alternatives": 11,
@@ -16520,6 +16520,146 @@
       "theorem": "lgs_anchors_before_decree",
       "file": "MxLaw/ImssBienestar2026.lean",
       "line": 634
+    },
+    {
+      "full_name": "MxLaw.ApologiaDelito33.rules_anchored_in_corpus",
+      "module": "ApologiaDelito33",
+      "theorem": "rules_anchored_in_corpus",
+      "file": "MxLaw/ApologiaDelito33.lean",
+      "line": 337
+    },
+    {
+      "full_name": "MxLaw.ApologiaDelito33.aggregate_counts",
+      "module": "ApologiaDelito33",
+      "theorem": "aggregate_counts",
+      "file": "MxLaw/ApologiaDelito33.lean",
+      "line": 358
+    },
+    {
+      "full_name": "MxLaw.ApologiaDelito33.named_groups",
+      "module": "ApologiaDelito33",
+      "theorem": "named_groups",
+      "file": "MxLaw/ApologiaDelito33.lean",
+      "line": 375
+    },
+    {
+      "full_name": "MxLaw.ApologiaDelito33.no_crime_without_direct_incitement",
+      "module": "ApologiaDelito33",
+      "theorem": "no_crime_without_direct_incitement",
+      "file": "MxLaw/ApologiaDelito33.lean",
+      "line": 545
+    },
+    {
+      "full_name": "MxLaw.ApologiaDelito33.literal_liability_iff_no_guards",
+      "module": "ApologiaDelito33",
+      "theorem": "literal_liability_iff_no_guards",
+      "file": "MxLaw/ApologiaDelito33.lean",
+      "line": 554
+    },
+    {
+      "full_name": "MxLaw.ApologiaDelito33.divergence_set",
+      "module": "ApologiaDelito33",
+      "theorem": "divergence_set",
+      "file": "MxLaw/ApologiaDelito33.lean",
+      "line": 568
+    },
+    {
+      "full_name": "MxLaw.ApologiaDelito33.four_groups_partition",
+      "module": "ApologiaDelito33",
+      "theorem": "four_groups_partition",
+      "file": "MxLaw/ApologiaDelito33.lean",
+      "line": 586
+    },
+    {
+      "full_name": "MxLaw.ApologiaDelito33.depiction_alone_is_never_reached",
+      "module": "ApologiaDelito33",
+      "theorem": "depiction_alone_is_never_reached",
+      "file": "MxLaw/ApologiaDelito33.lean",
+      "line": 598
+    },
+    {
+      "full_name": "MxLaw.ApologiaDelito33.direct_incitement_stays_punishable",
+      "module": "ApologiaDelito33",
+      "theorem": "direct_incitement_stays_punishable",
+      "file": "MxLaw/ApologiaDelito33.lean",
+      "line": 614
+    },
+    {
+      "full_name": "MxLaw.ApologiaDelito33.same_novel_across_codes",
+      "module": "ApologiaDelito33",
+      "theorem": "same_novel_across_codes",
+      "file": "MxLaw/ApologiaDelito33.lean",
+      "line": 638
+    },
+    {
+      "full_name": "MxLaw.ApologiaDelito33.aguascalientes_book_and_reading",
+      "module": "ApologiaDelito33",
+      "theorem": "aguascalientes_book_and_reading",
+      "file": "MxLaw/ApologiaDelito33.lean",
+      "line": 655
+    },
+    {
+      "full_name": "MxLaw.ApologiaDelito33.vicio_reaches_lawful_conduct",
+      "module": "ApologiaDelito33",
+      "theorem": "vicio_reaches_lawful_conduct",
+      "file": "MxLaw/ApologiaDelito33.lean",
+      "line": 677
+    },
+    {
+      "full_name": "MxLaw.ApologiaDelito33.morelos_book_worse_than_song",
+      "module": "ApologiaDelito33",
+      "theorem": "morelos_book_worse_than_song",
+      "file": "MxLaw/ApologiaDelito33.lean",
+      "line": 704
+    },
+    {
+      "full_name": "MxLaw.ApologiaDelito33.chiapas_reaches_private_speech",
+      "module": "ApologiaDelito33",
+      "theorem": "chiapas_reaches_private_speech",
+      "file": "MxLaw/ApologiaDelito33.lean",
+      "line": 730
+    },
+    {
+      "full_name": "MxLaw.ApologiaDelito33.publicidad_not_written_on_apologia_in_15_codes",
+      "module": "ApologiaDelito33",
+      "theorem": "publicidad_not_written_on_apologia_in_15_codes",
+      "file": "MxLaw/ApologiaDelito33.lean",
+      "line": 743
+    },
+    {
+      "full_name": "MxLaw.ApologiaDelito33.chiapas_condition_defeats_itself",
+      "module": "ApologiaDelito33",
+      "theorem": "chiapas_condition_defeats_itself",
+      "file": "MxLaw/ApologiaDelito33.lean",
+      "line": 773
+    },
+    {
+      "full_name": "MxLaw.ApologiaDelito33.nayarit_misplaced_full_stop",
+      "module": "ApologiaDelito33",
+      "theorem": "nayarit_misplaced_full_stop",
+      "file": "MxLaw/ApologiaDelito33.lean",
+      "line": 801
+    },
+    {
+      "full_name": "MxLaw.ApologiaDelito33.crime_committed_leaves_five_codes",
+      "module": "ApologiaDelito33",
+      "theorem": "crime_committed_leaves_five_codes",
+      "file": "MxLaw/ApologiaDelito33.lean",
+      "line": 815
+    },
+    {
+      "full_name": "MxLaw.ApologiaDelito33.michoacan_punishes_allusion",
+      "module": "ApologiaDelito33",
+      "theorem": "michoacan_punishes_allusion",
+      "file": "MxLaw/ApologiaDelito33.lean",
+      "line": 831
+    },
+    {
+      "full_name": "MxLaw.ApologiaDelito33.baja_california_sur_title_and_text",
+      "module": "ApologiaDelito33",
+      "theorem": "baja_california_sur_title_and_text",
+      "file": "MxLaw/ApologiaDelito33.lean",
+      "line": 843
     }
   ],
   "editorial_scalars": {
