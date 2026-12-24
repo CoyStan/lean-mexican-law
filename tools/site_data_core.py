@@ -3480,7 +3480,12 @@ for module in HAND_MODULES:
     # prose in backticks may name the tactic or the placeholder; the proofs may not use either
     code = re.sub(r"`[^`\n]*`", "", (root / f"MxLaw/{module}.lean").read_text("utf8"))
     assert not re.search(r"\bsorry\b", code) and not re.search(r"\bnative_decide\b", code), module
-n_modules = len(list((root / "MxLaw").rglob("*.lean")))
+# MxLaw/Kernel and MxLaw/Calc are support code: registered apart and outside the module counts of the site.
+SUPPORT_MODULES = [m["name"] for m in _MODULES_REG["support_modules"]]
+_lean_files = {str(p.relative_to(root / "MxLaw").with_suffix("")).replace("/", ".") for p in (root / "MxLaw").rglob("*.lean")}
+_support_files = {name for name in _lean_files if name.startswith(("Kernel.", "Calc."))}
+assert _support_files == set(SUPPORT_MODULES) and len(SUPPORT_MODULES) == len(_support_files), _support_files ^ set(SUPPORT_MODULES)
+n_modules = len(_lean_files - _support_files)
 assert len(HAND_MODULES) == len(set(HAND_MODULES))
 assert len(FORMAL_MODULES) == len(set(FORMAL_MODULES)) == 27
 assert (len(STATUTORY_MODULES), len(JURISPRUDENCE_MODULES), len(LINTER_MODULES), len(AUDIT_MODULES), len(PATCH_MODULES), len(TEST_MODULES)) == (16, 3, 1, 4, 3, 1)

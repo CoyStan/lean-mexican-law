@@ -224,7 +224,9 @@ def antiguedadCalendario (ingreso separacion : Fecha) : Antiguedad :=
       else
         let prevMonth := if separacion.month > 1 then separacion.month - 1 else 12
         let prevYear := if separacion.month > 1 then separacion.year else separacion.year - 1
-        (separacion.day + daysInMonth prevYear prevMonth - ingreso.day, 1)
+        -- The last completed month ends on the last day of a month shorter than `ingreso.day`.
+        let prevDays := daysInMonth prevYear prevMonth
+        (separacion.day + (prevDays - min ingreso.day prevDays), 1)
     let sepMonthsTotal := separacion.year * 12 + (separacion.month - 1) - borrowMonth
     let ingMonthsTotal := ingreso.year * 12 + (ingreso.month - 1)
     let diffMonths := sepMonthsTotal - ingMonthsTotal

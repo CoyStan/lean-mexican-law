@@ -2,6 +2,16 @@
 
 This file records every substantive correction, false positive caught during verification, and methodological refinement made to `lean-mexican-law`, so readers can audit how numbers changed over time.
 
+## 2026-12-24: Months That End in a Shorter Month (`Cases.LiquidacionLaboral`)
+- **What was wrong:** `antiguedadCalendario` lost days when the day of hiring does not exist in the month before the separation. From 2024-08-31 to 2026-03-01 it counted 1 year, 6 months and 0 days. The sixth month ends on 2026-02-28, so there is one more day. The fraction then exceeds six months and LISR Art. 93 fr. XIII counts another year.
+- **Effect:** only for hirings on days 29 to 31 and separations on days 1 to 3 of some months. In those cases the exemption was one year short (MXN 10,557.90) and the estimated withholding was too high. Gross amounts and the worked cases of the module do not change.
+- **How it was found:** a second calculation written from the statutes ([benchmarks/oracle.py](benchmarks/oracle.py)) gave another result.
+- **Fix:** the last completed month ends on the last day of the shorter month. `MxLaw.Calc.Liquidacion.month_end_fraction_over_six_months` and the case `liquidacion-isr-month-end` cover it.
+
+## 2026-12-24: Provenance Check That Could Be Skipped
+- **What was wrong:** `tools/generate.py` returned without checking anything if `data/provenance.json` or its hashes were missing.
+- **Fix:** a missing manifest, base commit, file hash or bundle hash now stops the generator before it writes anything. The generated files do not change.
+
 ## 2026-12-23: Three Articles Missing From `data/units.csv` (Issue #8, Point 1)
 - **What was wrong (reported by `@Ar0d3x`):** three articles in force had no unit, because their headings are misspelled in the source text and the upstream parser left them in the front matter:
   - `ley-de-fondos-de-inversion` `article:14-bis-4` (published as `ARTICULO BIS 14.`)

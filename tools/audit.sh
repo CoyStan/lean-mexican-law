@@ -3,96 +3,33 @@
 #   1. Rejects sorry, native_decide, custom axioms, @[extern, or implemented_by across MxLaw/,
 #      MxLaw/Gen/, MxLaw.lean, Iniciativas/, Cases/, and comparative/eu_mx_ai_act/.
 #   2. Verifies 1:1 parity between data/laws.csv, MxLaw/Gen/L_*.lean, and MxLaw.lean imports.
-#   3. Runs `lake env lean Audit.lean` (plus AuditIniciativas.lean and AuditCases.lean) and fails
-#      if any theorem rests on anything beyond Lean's three standard axioms
-#      (propext, Classical.choice, Quot.sound).
+#   3. Runs `lake env lean Audit.lean` (plus AuditIniciativas.lean, AuditCases.lean and
+#      AuditKernel.lean) and fails if any theorem rests on anything beyond Lean's three standard
+#      axioms (propext, Classical.choice, Quot.sound).
+#   4. Runs tools/check_env_axioms.py, which checks the same for every constant of every
+#      hand-written module and compares the theorems found with those written in the source.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 LAKE="${LAKE:-lake}"
 
 python3 - <<'PY'
-import csv, re
+import csv, re, sys
 from pathlib import Path
 
+sys.path.insert(0, "tools")
+from lean_source import strip_lean_comments_and_strings
+
 targets = (
-    sorted(Path("MxLaw").glob("*.lean"))
-    + sorted(Path("MxLaw/Gen").glob("*.lean"))
+    sorted(Path("MxLaw").rglob("*.lean"))
     + [Path("MxLaw.lean")]
     + sorted(Path("Iniciativas").glob("*.lean"))
     + sorted(Path("Cases").glob("*.lean"))
     + sorted(Path("comparative/eu_mx_ai_act").glob("*.lean"))
     + sorted(Path("comparative/eu_mx_ai_act/EuMxAiCompare").glob("*.lean"))
     + sorted(Path("tools").glob("*.lean"))
-    + [Path("Audit.lean"), Path("AuditIniciativas.lean"), Path("AuditCases.lean")]
+    + [Path("Audit.lean"), Path("AuditIniciativas.lean"), Path("AuditCases.lean"), Path("AuditKernel.lean")]
 )
-
-def strip_lean_comments_and_strings(src: str) -> str:
-    """Single-pass Lean lexer stripping nested `/- ... -/` comments, `--` line comments,
-    char literals (`'a'`, `'\"'`, `'\\''`), and string literals while preserving token boundaries."""
-    out = []
-    i, n = 0, len(src)
-    block_depth = 0
-    in_str = False
-    in_line = False
-    while i < n:
-        ch = src[i]
-        nxt = src[i + 1] if i + 1 < n else ""
-        if in_line:
-            if ch == "\n":
-                in_line = False
-                out.append("\n")
-            i += 1
-        elif block_depth > 0:
-            if ch == "/" and nxt == "-":
-                block_depth += 1
-                i += 2
-            elif ch == "-" and nxt == "/":
-                block_depth -= 1
-                if block_depth == 0:
-                    out.append(" ")
-                i += 2
-            else:
-                if ch == "\n":
-                    out.append("\n")
-                i += 1
-        elif in_str:
-            if ch == "\\" and i + 1 < n:
-                i += 2
-            elif ch == '"':
-                in_str = False
-                out.append('""')
-                i += 1
-            else:
-                if ch == "\n":
-                    out.append("\n")
-                i += 1
-        else:
-            if ch == "/" and nxt == "-":
-                block_depth = 1
-                i += 2
-            elif ch == "-" and nxt == "-":
-                in_line = True
-                i += 2
-            elif ch == "'":
-                # Lean char literal: `'x'` or `'\x'` (including `'"'` or `'\''`);
-                # do not consume identifier prime suffixes like `x'`.
-                if i + 2 < n and src[i + 1] != "\\" and src[i + 1] != "\n" and src[i + 2] == "'":
-                    out.append("''")
-                    i += 3
-                elif i + 3 < n and src[i + 1] == "\\" and src[i + 3] == "'":
-                    out.append("''")
-                    i += 4
-                else:
-                    out.append(ch)
-                    i += 1
-            elif ch == '"':
-                in_str = True
-                i += 1
-            else:
-                out.append(ch)
-                i += 1
-    return "".join(out)
 
 FORBIDDEN_RE = re.compile(
     r"\bsorry\b|\badmit\b|\bnative_decide\b|\baxiom\b|@\[\s*extern\b|\bimplemented_by\b"
@@ -101,15 +38,13 @@ FORBIDDEN_RE = re.compile(
 bad = []
 scanned = 0
 for p in targets:
-    if not p.exists():
-        continue
     scanned += 1
     code = strip_lean_comments_and_strings(p.read_text("utf8"))
     if FORBIDDEN_RE.search(code):
         bad.append(str(p))
 if bad:
     raise SystemExit(f"Forbidden construct found in: {bad}")
-print(f"[1/3] Static scan clean across {scanned} Lean files: zero sorry, admit, native_decide, custom axiom, @[extern, implemented_by.")
+print(f"[1/4] Static scan clean across {scanned} Lean files: zero sorry, admit, native_decide, custom axiom, @[extern, implemented_by.")
 
 # Fail-closed 1:1 parity check between data/laws.csv, MxLaw/Gen/*.lean, and MxLaw.lean imports.
 with (Path("data") / "laws.csv").open(encoding="utf8", newline="") as fh:
@@ -124,38 +59,26 @@ if root_imports != expected_mods:
     missing = sorted(expected_mods - root_imports)[:5]
     extra = sorted(root_imports - expected_mods)[:5]
     raise SystemExit(f"MxLaw.lean import mismatch vs data/laws.csv: missing={missing} extra={extra}")
-print(f"[2/3] Generated module parity verified: {len(expected_mods)} laws match MxLaw/Gen/*.lean and MxLaw.lean.")
+print(f"[2/4] Generated module parity verified: {len(expected_mods)} laws match MxLaw/Gen/*.lean and MxLaw.lean.")
 PY
 
-out=$("$LAKE" env lean Audit.lean)
-echo "$out"
-extra=$(echo "$out" | tr '\n' ' ' | grep -oE '\[[^]]*\]' | tr -d '[] ' | tr ',' '\n' | sort -u | grep -vE '^(propext|Classical\.choice|Quot\.sound|)$' || true)
-if [ -n "$extra" ]; then
-  echo "Unexpected axioms detected in Audit.lean: $extra" >&2
-  exit 1
-fi
-if [ -f AuditIniciativas.lean ]; then
-  out_inic=$("$LAKE" env lean AuditIniciativas.lean)
-  echo "$out_inic"
-  extra_inic=$(echo "$out_inic" | tr '\n' ' ' | grep -oE '\[[^]]*\]' | tr -d '[] ' | tr ',' '\n' | sort -u | grep -vE '^(propext|Classical\.choice|Quot\.sound|)$' || true)
-  if [ -n "$extra_inic" ]; then
-    echo "Unexpected axioms detected in AuditIniciativas.lean: $extra_inic" >&2
+# Readable summaries: the axioms of the headline theorems, one per line.
+audit_named() {
+  local out extra
+  out=$("$LAKE" env lean "$1")
+  echo "$out"
+  extra=$(echo "$out" | tr '\n' ' ' | grep -oE '\[[^]]*\]' | tr -d '[] ' | tr ',' '\n' | sort -u | grep -vE '^(propext|Classical\.choice|Quot\.sound|)$' || true)
+  if [ -n "$extra" ]; then
+    echo "Unexpected axioms detected in $1: $extra" >&2
     exit 1
   fi
-fi
-if [ ! -f AuditCases.lean ]; then
-  echo "Missing AuditCases.lean (fail-closed)." >&2
-  exit 1
-fi
-out_cases=$("$LAKE" env lean AuditCases.lean)
-echo "$out_cases"
-extra_cases=$(echo "$out_cases" | tr '\n' ' ' | grep -oE '\[[^]]*\]' | tr -d '[] ' | tr ',' '\n' | sort -u | grep -vE '^(propext|Classical\.choice|Quot\.sound|)$' || true)
-if [ -n "$extra_cases" ]; then
-  echo "Unexpected axioms detected in AuditCases.lean: $extra_cases" >&2
-  exit 1
-fi
+}
+for file in Audit.lean AuditIniciativas.lean AuditCases.lean AuditKernel.lean; do
+  audit_named "$file"
+done
+
 python3 - <<'PY'
-import json, re
+import json, re, sys
 from pathlib import Path
 
 declared = set()
@@ -177,5 +100,17 @@ if declared != audited:
 if declared != manifest_theorems:
     raise SystemExit(f"Cases/manifest theorem mismatch: declared={sorted(declared)} manifest={sorted(manifest_theorems)}")
 print(f"[cases parity] {len(declared)} declared Cases theorems match AuditCases.lean and reviews/cases/*.json.")
+
+sys.path.insert(0, "tools")
+from lean_source import hand_written_modules, public_theorems
+kernel = {t for m, p in hand_written_modules(Path(".")).items() if m.startswith(("MxLaw.Kernel.", "MxLaw.Calc.")) for t in public_theorems(p)}
+listed = set(re.findall(r"^#print axioms (\S+)$", Path("AuditKernel.lean").read_text("utf8"), re.M))
+if kernel != listed:
+    raise SystemExit(f"Kernel/AuditKernel theorem mismatch: {sorted(kernel ^ listed)}")
+print(f"[kernel parity] {len(kernel)} public theorems of MxLaw/Kernel and MxLaw/Calc match AuditKernel.lean.")
 PY
-echo "[3/3] Axiom audit passed: all audited theorems depend only on Lean's standard axioms."
+echo "[3/4] Named axiom audit passed: all listed theorems depend only on Lean's standard axioms."
+
+# The lists above are a selection. This step covers every declaration of every hand-written module.
+python3 tools/check_env_axioms.py
+echo "[4/4] Environment-wide axiom audit passed."

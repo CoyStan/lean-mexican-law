@@ -13,7 +13,7 @@ on:
 jobs:
   verify-formal-and-site:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -30,14 +30,14 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .lake/build
-          key: lake-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'tools/modules.json', 'MxLaw/*.lean', 'Iniciativas/*.lean', 'Cases/*.lean') }}
+          key: lake-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'tools/modules.json', 'tools/AuditEnv.lean', 'MxLaw/*.lean', 'MxLaw/Kernel/*.lean', 'MxLaw/Calc/*.lean', 'Iniciativas/*.lean', 'Cases/*.lean') }}
           restore-keys: |
             lake-
 
-      - name: Build MxLaw.Basic, all formal Lean proof modules, quarantined Iniciativas, and Cases
+      - name: Build MxLaw.Basic, all formal Lean proof modules, kernels, calculator, quarantined Iniciativas, and Cases
         run: |
-          mapfile -t MODS < <(python3 -c 'import json; print("\n".join(m["lean_module"] for m in json.load(open("tools/modules.json"))["modules"]))')
-          lake build "${MODS[@]}" Iniciativas Cases
+          mapfile -t MODS < <(python3 -c 'import json; r = json.load(open("tools/modules.json")); print("\n".join(m["lean_module"] for m in r["modules"] + r["support_modules"]))')
+          lake build "${MODS[@]}" Iniciativas Cases mxlaw-calc audit-env
 
       - name: Build any changed generated law modules (MxLaw/Gen/L_*.lean)
         run: |
@@ -59,7 +59,7 @@ jobs:
             fi
           fi
 
-      - name: Run axiom and trust-minimization audit (Audit.lean)
+      - name: Run named and environment-wide axiom audit (Audit*.lean, audit-env)
         run: bash tools/audit.sh
 
       - name: Verify generated Lean modules, faults, and summary are up to date
@@ -101,6 +101,15 @@ jobs:
           python3 tools/check_site_agreement.py
           python3 tools/check_evidence_parity.py
 
+      - name: Run worked cases against the compiled calculator
+        run: python3 tools/run_case_benchmark.py
+
+      - name: Run unit tests (fail-closed provenance, MCP calculators end to end, oracle, auditor)
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Run semantic mutation smoke test
+        run: python3 tools/semantic_mutation_check.py --smoke
+
   verify-comparative-eu-mx:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -117,7 +126,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: comparative/eu_mx_ai_act/.lake
-          key: lake-compare-${{ hashFiles('comparative/eu_mx_ai_act/lean-toolchain', 'comparative/eu_mx_ai_act/lakefile.toml', 'comparative/eu_mx_ai_act/lake-manifest.json', 'comparative/eu_mx_ai_act/**/*.lean', 'Iniciativas/*.lean') }}
+          key: lake-compare-${{ hashFiles('comparative/eu_mx_ai_act/lean-toolchain', 'comparative/eu_mx_ai_act/lakefile.toml', 'comparative/eu_mx_ai_act/lake-manifest.json', 'comparative/eu_mx_ai_act/**/*.lean', 'Iniciativas/*.lean', 'lakefile.toml') }}
           restore-keys: |
             lake-compare-
 
@@ -132,6 +141,7 @@ jobs:
             echo "Unexpected axioms in AuditCompare.lean: $extra" >&2
             exit 1
           fi
+          python3 ../../tools/check_env_axioms.py --comparative
 
   verify-all-generated-laws:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')

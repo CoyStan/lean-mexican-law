@@ -8,9 +8,9 @@
 
 Machine-checked compilation of **824 enacted Mexican federal and state statutes** (`261,220` articles, `65,235` kernel-checked citations) paired with **27 formal Lean proof modules** (`201` audited enacted-law theorems in [Audit.lean](Audit.lean)), a **quarantined pre-vote legislative bill track** ([Iniciativas/](Iniciativas/), `15` theorems), a **quarantined topical case-study track** ([Cases/](Cases/), `33` theorems), and a **cross-jurisdiction EU AI Act vs. Mexico AI Bill formal bridge** ([comparative/eu_mx_ai_act/](comparative/eu_mx_ai_act/), `12` theorems importing `eu-law-lean`).
 
-Built on core Lean (`v4.36.0`, no Mathlib): zero `sorry`, zero `admit`, zero `native_decide`, standard Lean axioms only, lexed and verified in CI across all **870 tracked Lean files** by [tools/audit.sh](tools/audit.sh) (plus standalone comparative axiom check in CI) and evidence-checked by [tools/check_evidence_parity.py](tools/check_evidence_parity.py).
+Built on core Lean (`v4.36.0`, no Mathlib): zero `sorry`, zero `admit`, zero `native_decide`, standard Lean axioms only, lexed and verified in CI across all **882 tracked Lean files** by [tools/audit.sh](tools/audit.sh) and evidence-checked by [tools/check_evidence_parity.py](tools/check_evidence_parity.py). The audit covers the axioms of **every** theorem in the hand-written modules, private ones included (`622` in the main package and `12` in the comparative one), and not only of the listed ones.
 
-### Five Headline Results
+### Headline Results
 
 1. **Citation graph, SCJN constitutional invalidations & legal-status triage (824 statutes):**
    - `242` confirmed citation defects across `113` families ([faults/confirmed_defects.csv](faults/confirmed_defects.csv)), triaged by `legal_status` (`233` `open_defect`, `8` `resolved_by_transitorio`, `1` `pending_vacatio_legis`) so pending DOF effective dates and SCJN-resolved clashes are never conflated with open defects.
@@ -26,6 +26,11 @@ Built on core Lean (`v4.36.0`, no Mathlib): zero `sorry`, zero `admit`, zero `na
    - Cross-jurisdiction Lean bridge importing `ValentinStrach/eu-law-lean` directly (`12` theorems, `34` `#guard` startup scenarios) comparing the EU AI Act (plus Digital Omnibus) against Mexico's bill on seed-startup fine caps, ex-ante conformity pathways, emotion/deepfake prohibitions, and horizontal duties.
 5. **Agent-ready verification ([SKILL.md](SKILL.md), [tools/mcp_server.py](tools/mcp_server.py)):**
    - Ships a drop-in public agent skill ([SKILL.md](SKILL.md)) and zero-dependency read-only MCP server (`resolve_urn`, `list_subarticles`, `citations_to`, `search_faults` with `legal_status` filtering, `verify_text_hash`, `check_reform_impact`, `find_relocated_nodes`) backed by the downloadable SQLite canonical registry (`835,714` sub-article URNs + SHA-256 hashes).
+
+6. **Compiled calculator and evaluation tools for agents ([docs/CALCULATOR_MCP.md](docs/CALCULATOR_MCP.md)):**
+   - `mxlaw-calc` runs the proved Lean functions for payroll tax in 2026, the workweek from 2026 to 2030, severance and *apología del delito* in the 33 penal codes. It returns the facts used, the edition, the contested readings, the inputs it does not cover and the theorem names. Four MCP tools give the same report.
+   - Two reusable kernels: [Bitemporal.lean](MxLaw/Kernel/Bitemporal.lean) separates the date whose law is asked for from the date up to which rulings are known, and [Defeasible.lean](MxLaw/Kernel/Defeasible.lean) resolves conflicts by rank, speciality and date, or says that they are not resolved.
+   - `111` worked and boundary cases, a second calculation written from the statutes, and `36` semantic mutations (`24` noticed by a proof, `12` by a case, `0` unnoticed). All were written for this repository and no second person has reviewed them.
 
 > **Epistemic boundary:** Structural checks certify properties of the pinned statutory texts; formal modules certify exact mathematical consequences **of the encoded statutory models** (not legal advice, not official *vigencia*, and not a prediction of how a court will rule). The editorial labels for jurisprudence, interpretation, transitional rules, pending reforms and orphan sanctions are documented in [faults/SCHEMA.md](faults/SCHEMA.md).
 
@@ -44,6 +49,8 @@ Built on core Lean (`v4.36.0`, no Mathlib): zero `sorry`, zero `admit`, zero `na
 | **Quarantined pre-vote bills** | **3** modules (`LeyGeneralIA_2026_12_10`, `LeyGeneralIA_2026_12_10_StressTest`, `ReformaSGMM_2026_12_10`, **15** audited theorems; isolated from `MxLaw/` and `summary.json`) | [Iniciativas/](Iniciativas/) |
 | **Quarantined topical case studies** | **3** modules (`LeyAgraria_PueblosAfromexicanos`, `LiquidacionLaboral`, `JornadaLaboral2027`, **33** audited theorems; isolated from `MxLaw/` and `summary.json`) | [Cases/](Cases/) |
 | **Cross-jurisdiction comparative package** | **1** standalone package (`comparative/eu_mx_ai_act/`, **12** audited theorems + **34** `#guard` startup checks bridging EU AI Act & MX AI Bill) | [comparative/eu_mx_ai_act/](comparative/eu_mx_ai_act/) |
+| **Kernels and calculator** | **10** modules (`MxLaw/Kernel/`, `MxLaw/Calc/`, **57** audited theorems; not imported by `MxLaw.lean` and not counted as enacted law) | [AuditKernel.lean](AuditKernel.lean) |
+| **Evidence behind each module** | Of `46` hand-written modules, `9` have quotations checked by hash, `9` have values read by code from a pinned text or record, `22` rest on manual transcription alone, and `6` state no rule | [reviews/evidence_coverage.json](reviews/evidence_coverage.json) |
 
 ---
 
@@ -84,6 +91,16 @@ Built on core Lean (`v4.36.0`, no Mathlib): zero `sorry`, zero `admit`, zero `na
 | [CnppAuditoria.lean](MxLaw/CnppAuditoria.lean) | 490-article CNPP audit | 7 theorems: Art. 476 disjoint windows, Art. 82/87 clash, Art. 417 & Art. 240 polarity flips (with SCJN `legal_status` tags). |
 | [ParchesVerificados.lean](MxLaw/ParchesVerificados.lean) | Verified Before/After patches | 15 theorems proving proposed phase-outs, marginal tables, and universal self-indexing (`∀ S`) eliminate each cliff. |
 
+### Kernels and Calculator (`MxLaw/Kernel/`, `MxLaw/Calc/`)
+
+| Module | Topic | Key Machine-Checked Result |
+| --- | --- | --- |
+| [Bitemporal.lean](MxLaw/Kernel/Bitemporal.lean) | Two dates: effect and knowledge | An act not yet known changes no earlier answer; a prospective annulment leaves the past alone and a retrospective one gives a past date two texts; the replay does not depend on the order in which acts were filed; a provision that waits for rules is never operative without evidence. |
+| [BitemporalMx.lean](MxLaw/Kernel/BitemporalMx.lean) | Jalisco `Art. 142`, two December 2026 decrees, time record | After `SCJN AI 48/2026` only the clause on *vicio* is void, with effects from `2026-03-08`, and the printed text still has it; the kernel agrees with `ApologiaDelito33`, `Sgmm2026.phase` and `ImssBienestar2026.inForce`. |
+| [Defeasible.lean](MxLaw/Kernel/Defeasible.lean) | Rank, speciality, date and exceptions | One answer whatever the order of the rules; a superior rule in conflict always prevails; two rules from incomparable sources in conflict always give `escalationNeeded`. |
+| [DefeasibleMx.lean](MxLaw/Kernel/DefeasibleMx.lean) | Morelos `Arts. 246` and `246 BIS`, workweek | Agreement with the hand-written modules for every act; the result for a critical song depends on reading `Art. 246 BIS` as the special or the later rule; overtime pay is decided exactly when the readings of `LFT Art. 68` agree. |
+| [Calc/](MxLaw/Calc/) | `mxlaw-calc` | The subsidy warning is raised exactly for the amounts that lose net pay; hours and amounts of the output add up; the calculator of 2026 severance is the audited engine. |
+
 ### Quarantined Pre-Vote Bills, Case Studies & Comparative Bridge
 
 | Track | Module / Package | Key Machine-Checked Result |
@@ -119,8 +136,14 @@ Requires [elan](https://github.com/leanprover/elan) (pins `leanprover/lean4:v4.3
 mapfile -t MODS < <(python3 -c 'import json; print("\n".join(m["lean_module"] for m in json.load(open("tools/modules.json"))["modules"]))')
 lake build "${MODS[@]}" Iniciativas Cases
 
-# 2. Run the automated lexer, 824-law parity, and #print axioms audit
+# 2. Run the automated lexer, 824-law parity, #print axioms and environment-wide axiom audit
 bash tools/audit.sh
+
+# 2b. Build the calculator, run the worked cases, the unit tests and the mutations
+lake build mxlaw-calc
+python3 tools/run_case_benchmark.py
+python3 -m unittest discover -s tests
+python3 tools/semantic_mutation_check.py --smoke   # without --smoke: all mutations, about 10 minutes
 
 # 3. Pre-publication legislative bill linter across all 824 laws (< 3 s)
 python3 tools/lint_bill.py --self-test
@@ -135,6 +158,7 @@ python3 tools/check_evidence_parity.py
 
 # 5. Build and audit the standalone EU AI Act vs. Mexico AI Bill comparative package
 (cd comparative/eu_mx_ai_act && lake build EuMxAiCompare && lake env lean AuditCompare.lean)
+python3 tools/check_env_axioms.py --comparative
 
 # 6. Optional: RAM-safe tiered kernel rebuild of all 850 enacted modules (16 GB RAM laptop)
 ./tools/build_all.sh 1 2 3
@@ -146,24 +170,26 @@ python3 tools/check_evidence_parity.py
 
 - **2024-2026 Federal Reform CI Scorecard (`historical` mode):** [reviews/reform_ci_scorecard_2024_2026.json](reviews/reform_ci_scorecard_2024_2026.json) replays **92** consecutive DOF instruments (`86` decrees, `4` anexos, `2` acuerdos) across **15** flagship federal laws/codes with article-level historical existence checks, detecting **237** shifted paragraphs and **127** blast-radius findings (`92` high, `12` medium, `23` low) across **17** flagged decrees, each with content-addressed `receipt_id`, `impact_summary_id`, and `input_digest`.
 - **Downloadable Open Registry & Fault Bundle:** [GitHub Releases](https://github.com/CoyStan/lean-mexican-law/releases) distributes the deterministic, indexed SQLite registry (`mx_law_registry.sqlite.zst`: `824` laws, `304,132` units, `835,714` sub-article canonical `node_urn`s with `raw_sha256` / `norm_sha256`, resolved citation edges, and `1,085` verified Nivel 0-3 faults) plus standalone `all_faults.{sqlite,csv,jsonl}` and `SHA256SUMS.txt`.
-- **Read-Only MCP Server (`mx-law-verifier`):** Connect any MCP-compatible AI client directly to the local SQLite registry via pure-stdlib [tools/mcp_server.py](tools/mcp_server.py) (`resolve_urn`, `list_subarticles`, `citations_to`, `search_faults`, `verify_text_hash`, `check_reform_impact`, `find_relocated_nodes`). Setup guide: [docs/MCP.md](docs/MCP.md).
+- **Read-Only MCP Server (`mx-law-verifier`):** Connect any MCP-compatible AI client directly to the local SQLite registry via pure-stdlib [tools/mcp_server.py](tools/mcp_server.py) (`resolve_urn`, `list_subarticles`, `citations_to`, `search_faults`, `verify_text_hash`, `check_reform_impact`, `find_relocated_nodes`). It also runs the compiled calculator with four `eval_*` tools ([docs/CALCULATOR_MCP.md](docs/CALCULATOR_MCP.md)). Setup guide: [docs/MCP.md](docs/MCP.md).
 
 ---
 
 ## Repository Layout
 
 - `MxLaw/`: 26 hand-written Lean modules (`Basic`, `Params`, 23 formal analyses, `Mutation`) + `MxLaw/Gen/` (824 generated per-law modules; `850` total)
+- `MxLaw/Kernel/` and `MxLaw/Calc/`: reusable kernels with their Mexican instances, and the calculator `mxlaw-calc`
+- `benchmarks/` and `tests/`: worked cases, second calculation, mutation report and unit tests
 - `Iniciativas/`: quarantined pre-vote legislative bill modules (separate `[[lean_lib]]`, never imported by `MxLaw.lean`)
 - `Cases/`: quarantined topical and reader-requested cross-instrument case studies (separate `[[lean_lib]]`, never imported by `MxLaw.lean` or counted in `summary.json`)
 - `comparative/eu_mx_ai_act/`: standalone comparative Lean package importing `ValentinStrach/eu-law-lean`
-- `Audit.lean`, `AuditIniciativas.lean`, `AuditCases.lean` & `tools/audit.sh`: automated single-pass lexer + 824-law parity + `#print axioms` verification gates (`201` enacted + `15` bill + `33` case + `12` comparative = `261` audited theorems)
+- `Audit.lean`, `AuditIniciativas.lean`, `AuditCases.lean`, `AuditKernel.lean` & `tools/audit.sh`: automated single-pass lexer + 824-law parity + `#print axioms` verification gates (`201` enacted + `15` bill + `33` case + `57` kernel and calculator + `12` comparative = `318` listed theorems), and `lake exe audit-env` over every declaration
 - `SKILL.md` & `AGENTS.md`: public agent skill and operating rules for AI coding and legal-analysis agents
 - `site/site-data.json` & `FINDINGS.md`: theorem-verified JSON contract and plain Markdown findings table
 - `data/`: pinned CSV exports (`laws.csv`, `units.csv`, `references.csv`, `definitions.csv`, `provenance.json`)
 - `faults/`: kernel-checked defect tables with `legal_status` triage (`confirmed_defects.csv`, `unresolved.csv`, `repealed_targets.csv`, `repealed_fracciones.csv`, `missing_fracciones.csv`, `duplicate_keys.csv`, `relative_range_defects.csv`, `SCHEMA.md`)
 - `reviews/`: official-source verifications, duplicate-key audit, UMA scan, abolished-organs & abrogated-laws audits, SCJN invalidations, orphaned & mandated reglamentos (`reglamentos_brechas_audit.json`), 79-law subnational carbon-tax audit (`impuestos_carbono_mexico_audit.json`), vacatio legis, relative/range verifications, full-statute JSON audits, 25 legislative patches, 2024-2026 Reform CI scorecard, and quarantined `reviews/iniciativas/` and `reviews/cases/` manifests
-- `tools/`: `modules.json`, `generate.py`, `lint_bill.py`, `export_site_data.py`, `export_faults.py`, `check_freshness.py`, `mcp_server.py`, `build_pages_redirect.py`, `check_site_agreement.py`, `check_evidence_parity.py`, `build_all.sh`, `audit.sh`
-- `docs/`: `MCP.md`, plus `index.html` & `404.html` lightweight GitHub Pages redirector (preserves legacy `#hash` deep links to `radar-normativo.com.mx`)
+- `tools/`: `modules.json`, `generate.py`, `lint_bill.py`, `export_site_data.py`, `export_faults.py`, `check_freshness.py`, `mcp_server.py`, `build_pages_redirect.py`, `check_site_agreement.py`, `check_evidence_parity.py`, `check_env_axioms.py`, `run_case_benchmark.py`, `semantic_mutation_check.py`, `build_all.sh`, `audit.sh`
+- `docs/`: `MCP.md`, `CALCULATOR_MCP.md`, plus `index.html` & `404.html` lightweight GitHub Pages redirector (preserves legacy `#hash` deep links to `radar-normativo.com.mx`)
 - [CONTRIBUTING.md](CONTRIBUTING.md) · [CORRECTIONS.md](CORRECTIONS.md) · [CITATION.cff](CITATION.cff)
 
 ## License

@@ -11,19 +11,53 @@ Fails closed if:
      `reviews/dof_2026_12/` (hashes, quotes, dates, printed structure, theorem list).
   5. `MxLaw/ApologiaDelito33.lean` drifts from the article texts of the 33 penal codes pinned in
      `reviews/apologia_delito_33_audit.json` (every flag and penalty is derived again from the text).
+  6. The kernels, the workweek tables or the 2026 monetary parameters drift from
+     `reviews/kernel_2027_evidence.json`, the penal-code audit or the pinned source manifests.
+  7. `reviews/evidence_coverage.json` is not the manifest that this run computes. It states, for each
+     hand-written module, what kind of check ties it to its sources and how many were made.
+
+Usage: python3 tools/check_evidence_parity.py [--write-coverage]
 
 Zero external Python dependencies (stdlib only).
 """
 
 from __future__ import annotations
 
+import argparse
+import csv
+import hashlib
 import json
 import re
-from collections import Counter
+import sys
+from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+from lean_source import hand_written_modules, theorems
+
+# From the strongest tie to the sources to the weakest. A module gets the strongest one it has.
+TIERS = {
+    "verbatim_hash": "A quotation is hashed again and compared with its recorded SHA-256. Where the source text is in the repository, the quotation is also searched in it.",
+    "deterministic_extraction": "A value of the Lean source is read by code and compared with the same value read from a pinned text, table or reviewed record.",
+    "aggregate_check": "Totals and internal sums are compared. Single values are not.",
+    "human_classification": "No automated check ties the module to its sources. The rule and its parameters were transcribed and classified by hand.",
+}
+# Modules that state no rule of any instrument, so there is no source to compare them with.
+WITHOUT_RULES = {
+    "MxLaw.Basic", "MxLaw.Mutation", "MxLaw.Kernel.Bitemporal", "MxLaw.Kernel.Defeasible",
+    "MxLaw.Calc.Core", "MxLaw.Calc.Main",
+}
+COVERAGE: dict[str, Counter] = defaultdict(Counter)
+EVIDENCE: dict[str, set] = defaultdict(set)
+
+
+def cover(module: str, tier: str, count: int, *files: str) -> None:
+    """Adds `count` checks, made just before the call, to the coverage manifest."""
+    assert tier in TIERS and tier != "human_classification" and count > 0, (module, tier, count)
+    COVERAGE[module][tier] += count
+    EVIDENCE[module].update(files)
 
 
 def _extract_struct_nats(src: str, struct_name: str) -> dict[str, int]:
@@ -148,6 +182,9 @@ def check_scjn_parity() -> None:
     assert len(lean_recs) == 59 and lean_sorted == json_high, (
         f"SCJN high-severity mismatch: len(lean)={len(lean_recs)} len(json)={len(json_high)}"
     )
+    source = "reviews/scjn_invalidations_audit.json"
+    cover("MxLaw.ScjnInvalidaciones", "aggregate_check", len(expected), source)
+    cover("MxLaw.ScjnInvalidaciones", "deterministic_extraction", len(lean_recs), source)
     print(f"[evidence parity] SCJN: 29 totals + {len(lean_recs)} high-severity records match verbatim.")
 
 
@@ -241,6 +278,9 @@ def check_reglamentos_parity() -> None:
         else:
             assert f"downstreamDays := some {row['downstream_period_value']}" in blk, lid
 
+    source = "reviews/reglamentos_brechas_audit.json"
+    cover("MxLaw.ReglamentosBrechas", "aggregate_check", len(expected_p), source)
+    cover("MxLaw.ReglamentosBrechas", "deterministic_extraction", len(blocks) + len(mblocks), source)
     print("[evidence parity] Reglamentos: 161-item partition + 10 orphans + 4 mandates match verbatim.")
 
 
@@ -388,6 +428,9 @@ def check_carbon_tax_parity() -> None:
             key = (ev["state"], ev["quote_key"])
             assert key in quote_index, f"Unresolved evidence pointer {key} in {f['id']}"
 
+    source = "reviews/impuestos_carbono_mexico_audit.json"
+    cover("MxLaw.ImpuestosCarbono", "verbatim_hash", len(quote_index) + len(other), source)
+    cover("MxLaw.ImpuestosCarbono", "deterministic_extraction", len(pblocks) + len(blocks), source)
     print("[evidence parity] Carbon taxes v3: 32-state/79-law ledger + 4 Spanish findings + all notes_es/scope_es + quote digests match JSON<->Lean.")
 
 
@@ -474,6 +517,9 @@ def check_carbon_optimization_parity() -> None:
     assert (yuc["base_tons_with_gas_option"] * yuc["rate_uma_hundredths"] * audit["uma_2026_daily_centavos"]) // 100 == yuc["tax_centavos"] == 22171590
     sched = by_id["tamaulipas_gas_2041"]["schedule"]
     assert len(sched) == 18 and sched[0] == {"year": 2024, "reduction_pct": 90} and sched[-2] == {"year": 2040, "reduction_pct": 50} and sched[-1] == {"year": 2041, "reduction_pct": 0}
+    source = "reviews/optimizacion_carbono_multiley.json"
+    cover("MxLaw.OptimizacionCarbono", "verbatim_hash", len(quotes), source)
+    cover("MxLaw.OptimizacionCarbono", "deterministic_extraction", len(anc_laws) + anc_art_count, source)
     source_note = " + verbatim parquet check" if unit_lookup is not None else ""
     print(f"[evidence parity] Multi-law carbon optimization v2: {len(anc_laws)} laws / {anc_art_count} articles + {len(quotes)} SHA-256 quotes{source_note} + 5 Spanish findings with figure data + 6 Lean theorems verified.")
 
@@ -634,6 +680,9 @@ def check_sgmm_reform_parity() -> None:
     if pdf_verified:
         modes.append("3 PDF SHA-256")
     mode_note = f" + {' + '.join(modes)}" if modes else " (CI stdlib-only mode)"
+    source = "reviews/iniciativas/reforma_sgmm_2026_12_10.json"
+    cover("Iniciativas.ReformaSGMM_2026_12_10", "verbatim_hash", len(quotes) + len(decree_quotes), source)
+    cover("Iniciativas.ReformaSGMM_2026_12_10", "deterministic_extraction", len(statutes) + len(lean_bands), source)
     print(f"[evidence parity] Reforma SGMM 2026-12-10 v3: 5 laws / 1,772 articles + {len(quotes)} corpus quotes + {len(decree_quotes)} decree quotes + 7 findings with figures + 7 audited Lean theorems{mode_note} verified.")
 
 
@@ -814,6 +863,8 @@ def check_dof_december_2026_parity() -> None:
             assert len(ids) == len(set(ids)) and set(ids) == {e for f in findings for e in f[f"{kind}_evidence"]}, kind
         for f in findings:
             assert 0 < len(f["short_title_es"]) <= 60, f["id"]
+        sources = [f"reviews/{audit_name}.json", dof["text_file"], "reviews/dof_2026_12/sources_manifest.json"]
+        cover(f"MxLaw.{module}", "verbatim_hash", 1 + len(audit["decree_quotes"]) + len(audit["corpus_quotes"]), *sources)
         totals.update(decree=len(audit["decree_quotes"]), corpus=len(audit["corpus_quotes"]), findings=len(findings), theorems=len(declared))
 
     # SGMM: dates of Transitorios Primero, Segundo and Séptimo recomputed with datetime.
@@ -851,6 +902,8 @@ def check_dof_december_2026_parity() -> None:
     assert lines[k_line + 3].startswith("a) ") and lines[k_line + 4].startswith("b) ") and lines[k_line + 5] == "III. ..."
     assert "dictamen jurídico" not in text
 
+    cover("MxLaw.Sgmm2026", "deterministic_extraction", len(lean_dates) + 3 + len(incisos))
+
     # IMSS-Bienestar: dates, list of states, board seats and terms of Art. 57 read from the pinned text.
     imss = json.loads((ROOT / "reviews/imss_bienestar_2026_audit.json").read_text("utf8"))
     src = (ROOT / "MxLaw/ImssBienestar2026.lean").read_text("utf8")
@@ -874,6 +927,7 @@ def check_dof_december_2026_parity() -> None:
     for name, qid in (("maxAnswer", "ley_57_ii"), ("maxSendFile", "ley_57_iii"), ("boardAnalysis", "ley_57_iv"), ("maxDraftOpinion", "ley_57_v")):
         assert f"{words[int(lean_pin(src, name))]} días hábiles" in fr57[qid], name
     assert lean_pin(src, "minTransitionYears") == "10" and "diez años calendario" in fr57["ley_57_viii"]
+    cover("MxLaw.ImssBienestar2026", "deterministic_extraction", 2 + len(lean_states) + 8 + 5)
     mode = "verbatim parquet" if corpus_verbatim else "hash only, CI stdlib-only mode"
     print(f"[evidence parity] DOF December 2026 (notas 5808800 and 5808618): 2 pinned texts + {totals['decree']} verbatim decree quotes + {totals['corpus']} earlier-text quotes ({mode}) + {totals['findings']} findings + {totals['theorems']} audited Lean theorems verified.")
 
@@ -1013,8 +1067,225 @@ def check_apologia_delito_33_parity() -> None:
             mode = "verbatim parquet"
         except ImportError:
             pass
+    source = "reviews/apologia_delito_33_audit.json"
+    texts = [c for c in codes if "text" in c]
+    cover("MxLaw.ApologiaDelito33", "verbatim_hash", len(texts) + len(quotes) + 2, source)
+    # Nine flags, the kind and the penalty of each article.
+    cover("MxLaw.ApologiaDelito33", "deterministic_extraction", len(texts) * 11, source)
     print(f"[evidence parity] Apología del delito: 33 penal codes, {sum('text' in c for c in codes)} pinned articles with flags and penalties derived from the text, {len(quotes) + 1} further quotes ({mode}), {len(findings)} findings, {len(declared)} audited Lean theorems verified.")
 
+
+def check_kernel_parity() -> None:
+    """Instances of the kernels and workweek tables against the quotations pinned for them."""
+    path = "reviews/kernel_2027_evidence.json"
+    evidence = json.loads((ROOT / path).read_text("utf8"))
+    apologia_path = "reviews/apologia_delito_33_audit.json"
+    apologia = json.loads((ROOT / apologia_path).read_text("utf8"))
+    with (ROOT / "data/laws.csv").open(encoding="utf8", newline="") as fh:
+        editions = {r["law_id"]: r["edition_published_at"] for r in csv.DictReader(fh)}
+    groups = [evidence["reform_notes"], evidence["corpus_quotes"], evidence["dof_quotes"]]
+    for q in [q for group in groups for q in group]:
+        assert q["sha256"] == hashlib.sha256(q["quote"].encode("utf8")).hexdigest(), q["id"]
+        assert "law_id" not in q or editions[q["law_id"]] == q["edition"], q["id"]
+    quote = {q["id"]: q["quote"] for group in groups for q in group}
+    note = {q["id"]: q["date"].replace("-", "") for q in evidence["reform_notes"]}
+    months = "ENERO FEBRERO MARZO ABRIL MAYO JUNIO JULIO AGOSTO SEPTIEMBRE OCTUBRE NOVIEMBRE DICIEMBRE".split()
+    for q in evidence["reform_notes"]:
+        day, month, year = re.search(r"P\.O\. (\d+) DE (\w+) DE (\d{4})", q["quote"]).groups()
+        assert q["date"] == f"{year}-{months.index(month) + 1:02d}-{int(day):02d}", q["id"]
+
+    # Jalisco Art. 142: the clauses joined are the printed article, and the dates are those of the note.
+    src = (ROOT / "MxLaw/Kernel/BitemporalMx.lean").read_text("utf8")
+    vicio = re.search(r'^def vicioClause : String := "([^"]+)"$', src, re.M)[1]
+    block = re.search(r"^def art142Printed : List Clause :=\n(.*?) \]$", src, re.M | re.S)[1]
+    clauses = [vicio if ref else text for text, ref in re.findall(r'⟨"\w+", (?:"([^"]*)"|(vicioClause))⟩', block)]
+    jalisco = next(c for c in apologia["codes"] if c["law_id"] == "jalisco-codigo-penal")
+    ruling = apologia["scjn_ruling"]
+    assert len(clauses) == 3 and "".join(clauses) == jalisco["text"]
+    assert vicio.strip() == ruling["struck_words"]
+    dates = {name: value for name, value in re.findall(r"^def (\w+) : Nat := (\d{8})$", src, re.M)}
+    assert dates == {
+        "decreePublished": note["jalisco_142_reform"],
+        "decreeInForce": ruling["effects_from"].replace("-", ""),
+        "rulingIssued": ruling["ruling_date"].replace("-", ""),
+    }
+    day, month, year = re.search(r"EFECTOS RETROACTIVOS AL (\d+) DE (\w+) DE (\d{4})", ruling["official_note"]).groups()
+    assert dates["decreeInForce"] == f"{year}{months.index(month) + 1:02d}{int(day):02d}"
+    decree = re.search(r"DECRETO NÚMERO (\S+?),", ruling["official_note"])[1]
+    assert f'"Decreto {decree}"' in src and f'"SCJN {ruling["case"]}"' in src
+    assert "salvo en materia penal" in quote["cpeum_105_retroactivity"]
+    cover("MxLaw.Kernel.BitemporalMx", "verbatim_hash", 3, path, apologia_path)
+    cover("MxLaw.Kernel.BitemporalMx", "deterministic_extraction", len(clauses) + len(dates) + 2)
+
+    # Morelos: dates of the two articles.
+    src = (ROOT / "MxLaw/Kernel/DefeasibleMx.lean").read_text("utf8")
+    assert re.search(r"^  \| _ => some (\d+)$", src, re.M)[1] == note["morelos_246_reform"]
+    assert set(re.findall(r'id := "246-bis(?:-exemption)?", authority := \.codigoEstatal, enacted := some (\d+)', src)) == {
+        note["morelos_246_bis_addition"]}
+    cover("MxLaw.Kernel.DefeasibleMx", "verbatim_hash", 2, path)
+    cover("MxLaw.Kernel.DefeasibleMx", "deterministic_extraction", 2)
+
+    # Workweek: tables and limits of MxLaw.Jornada2027, in half-hours.
+    src = (ROOT / "MxLaw/Jornada2027.lean").read_text("utf8")
+    words = {"cuatro": 4, "siete": 7, "ocho": 8, "doce": 12}
+
+    def table(name: str) -> dict[str, int]:
+        body = re.search(rf"^def {name} : TransitionYear → HalfHours\n((?:  \|.*\n)+)", src, re.M)[1]
+        return {y: int(n) for y, n in re.findall(r"\.y(\d{4}) => (\d+)", body)}
+
+    def printed(text: str) -> dict[str, int]:
+        return {y: 2 * int(h) for y, h in re.findall(r"\b(20\d\d) (\d{1,2})\b", text)}
+
+    def limit(name: str) -> int:
+        return int(re.search(rf"^def {name} : (?:HalfHours|Nat) := (\d+)", src, re.M)[1])
+
+    assert table("segundoWeeklyOrdinary") == printed(quote["lft_transitorio_segundo_table"]) == printed(quote["cpeum_transitorio_tercero_table"])
+    assert table("cuartoWeeklyOvertime") == printed(quote["lft_transitorio_cuarto_table"])
+    for name, qid in (("cpeumOvertimeCeiling", "cpeum_123_xi_overtime_limit"), ("art66LiteralWeekly", "lft_66_overtime_limit")):
+        found = re.search(r"no excederá de (\w+) horas en una semana.*hasta (\w+) horas diarias, en un máximo de (\w+) días", quote[qid])
+        weekly, daily, days = (words[w] for w in found.groups())
+        assert limit(name) == 2 * weekly and limit("art66DailyCap") == 2 * daily and limit("art66MaxDays") == days, name
+    assert limit("art68WeeklyBand") == 2 * words[re.search(r"mayor de (\w+) horas a la semana", quote["lft_68_triple_band"])[1]]
+    assert limit("art68DailyCeiling") == 2 * words[re.search(r"mayor a (\w+) horas diarias", quote["lft_68_daily_ceiling"])[1]]
+    day, night, mixed = re.search(r"de (\w+) horas la diurna, (\w+) la nocturna y (\w+) horas y media la mixta", quote["lft_61_daily_length"]).groups()
+    daily = {k: int(n) for k, n in re.findall(r"^  \| \.(diurna|nocturna|mixta)\s+=> (\d+)", src, re.M)}
+    assert daily == {"diurna": 2 * words[day], "nocturna": 2 * words[night], "mixta": 2 * words[mixed] + 1}
+    cover("MxLaw.Jornada2027", "verbatim_hash", len(evidence["dof_quotes"]), path)
+    cover("MxLaw.Jornada2027", "deterministic_extraction", 5 + 5 + 6 + 3, path)
+
+    mode = "hash only, CI stdlib-only mode"
+    parquet = ROOT.parent / "mx-law-compiler" / "build" / "tables" / "unit_blocks.parquet"
+    if parquet.exists():
+        try:
+            import polars as pl
+            blocks = pl.read_parquet(parquet).filter(pl.col("block_type") == "annotation")
+            for q in evidence["reform_notes"]:
+                rows = blocks.filter((pl.col("law_id") == q["law_id"]) & (pl.col("unit_id") == q["unit_id"]))
+                assert q["quote"] in rows["annotation_text"].to_list(), q["id"]
+            mode = "reform notes verbatim in parquet"
+        except ImportError:
+            pass
+    print(f"[evidence parity] Kernels and workweek: {len(quote)} quotations ({mode}), Jalisco Art. 142 rebuilt from its clauses, dates and tables read from the texts.")
+
+
+def check_parameter_parity() -> None:
+    """2026 amounts in Lean against the values recorded for each official document."""
+    path = "reviews/liquidacion_laboral/sources_manifest.json"
+    values = {s["id"]: s.get("verified_values", {}) for s in json.loads((ROOT / path).read_text("utf8"))["external_sources"]}
+    uma, wages, wages_2027 = values["dof_uma_2026"], values["conasami_smg_2026"], values["conasami_smg_2027"]
+
+    def cents(text: str) -> int:
+        whole, fraction = text.split(".")
+        return int(whole) * 100 + int(fraction)
+
+    params = (ROOT / "MxLaw/Params.lean").read_text("utf8")
+    lean = {k: int(v) for k, v in re.findall(r"^abbrev (\w+) : Centavos := (\d+)$", params, re.M)}
+    assert lean == {
+        "umaDaily2026": uma["uma_daily_centavos"], "umaAnnual2026": cents(uma["uma_annual_mxn"]),
+        "smgGeneral2026": wages["smg_general_daily_centavos"], "smgZlfn2026": wages["smg_zlfn_daily_centavos"]}
+    assert cents(uma["uma_daily_mxn"]) == lean["umaDaily2026"] and cents(wages["smg_general_daily_mxn"]) == lean["smgGeneral2026"]
+    cover("MxLaw.Params", "deterministic_extraction", len(lean), path)
+
+    tariff = [(b["limite_inferior"], b["limite_superior"], b["cuota_fija"], b["tasa_bps"])
+              for b in values["dof_anexo8_rmf_2026_art96"]["tarifa_mensual_art96_centavos_bps"]]
+    isr = (ROOT / "MxLaw/IsrTarifas.lean").read_text("utf8")
+    severance = (ROOT / "Cases/LiquidacionLaboral.lean").read_text("utf8")
+    number = lambda text: None if text == "none" else int(text.removeprefix("some "))
+    rows_isr = re.findall(r"\{ lower := (\d+),\s+upper := (none|some \d+),\s+fixedFee := (\d+),\s+rateBps := (\d+) \}", isr)
+    rows_sev = re.findall(r"\{ limiteInferior := (\d+),\s+limiteSuperior := (none|some \d+),\s+cuotaFija := (\d+),\s+tasaBps := (\d+)\s*\}", severance)
+    for rows in (rows_isr, rows_sev):
+        assert [tuple(map(number, row)) for row in rows] == tariff and len(rows) == 11
+    # The subsidy is 15.02% of the monthly UMA, rounded to the centavo. Its income limit has no pinned text.
+    subsidy = int(re.search(r"^def flatSubsidy2026 : Centavos := (\d+)$", isr, re.M)[1])
+    assert subsidy == (cents(uma["uma_monthly_mxn"]) * 1502 + 5000) // 10000
+    cover("MxLaw.IsrTarifas", "deterministic_extraction", 11 * 4 + 1, path)
+    lean_2027 = {k: int(v) for k, v in re.findall(r"^abbrev (smg\w+2027) : Centavos := (\d+)$", severance, re.M)}
+    assert lean_2027 == {"smgGeneral2027": wages_2027["smg_general_daily_centavos"], "smgZlfn2027": wages_2027["smg_zlfn_daily_centavos"]}
+    cover("Cases.LiquidacionLaboral", "deterministic_extraction", 11 * 4 + len(lean_2027), path)
+    print(f"[evidence parity] 2026 amounts: {len(lean)} indices, the 11-bracket tariff in two modules, the subsidy and {len(lean_2027)} wages of 2027 match the recorded values.")
+
+
+def check_corpus_anchors() -> None:
+    """Laws that a module imports from the corpus, and the editions it states for them."""
+    with (ROOT / "data/laws.csv").open(encoding="utf8", newline="") as fh:
+        editions = {"L_" + re.sub(r"[^A-Za-z0-9]", "_", r["law_id"]): r["edition_published_at"] for r in csv.DictReader(fh)}
+    laws = stated = 0
+    for module, path in hand_written_modules(ROOT).items():
+        src = path.read_text("utf8")
+        imported = re.findall(r"^import MxLaw\.Gen\.(L_\w+)$", src, re.M)
+        claims = re.findall(r'MxLaw\.Gen\.(L_\w+)\.law\.edition = "([^"]*)"', src)
+        for name in imported:
+            assert name in editions and (ROOT / f"MxLaw/Gen/{name}.lean").exists(), (module, name)
+        for name, edition in claims:
+            assert editions[name] == edition, (module, name, edition)
+        if imported:
+            cover(module, "deterministic_extraction", len(imported) + len(claims), "data/laws.csv")
+        laws += len(imported)
+        stated += len(claims)
+    print(f"[evidence parity] Corpus anchors: {laws} imports of pinned laws and {stated} stated editions match data/laws.csv.")
+
+
+# Older review files that do not state the commit of the corpus they used. The list can only shrink:
+# a new file without base_commit is an error.
+WITHOUT_BASE_COMMIT = {
+    "reviews/cases/jornada_laboral_2027.json", "reviews/cases/ley_agraria_pueblos_afromexicanos.json",
+    "reviews/cases/liquidacion_laboral.json", "reviews/dof_2026_12/sources_manifest.json",
+    "reviews/duplicate_keys_audit.json", "reviews/iniciativas/ley_general_ia_2026_12_10.json",
+    "reviews/iniciativas/ley_general_ia_2026_12_10_eu_comparison.json",
+    "reviews/iniciativas/ley_general_ia_2026_12_10_stress_test.json",
+    "reviews/iniciativas/reforma_sgmm_2026_12_10.json", "reviews/liquidacion_laboral/sources_manifest.json",
+    "reviews/official_verifications.json", "reviews/relative_range_verifications.json",
+    "reviews/salario_minimo_260_leyes.json", "reviews/zombie_laws_audit.json",
+}
+COVERAGE_PATH = ROOT / "reviews/evidence_coverage.json"
+
+
+def coverage_manifest() -> dict:
+    data_base = json.loads((ROOT / "data/provenance.json").read_text("utf8"))["base_commit"]
+    modules = hand_written_modules(ROOT)
+    assert set(COVERAGE) <= set(modules), set(COVERAGE) - set(modules)
+    bundles = []
+    for path in sorted((ROOT / "reviews").rglob("*.json")):
+        name = str(path.relative_to(ROOT))
+        if path == COVERAGE_PATH:
+            continue
+        content = json.loads(path.read_text("utf8"))
+        base = content.get("base_commit")
+        assert (base is None) == (name in WITHOUT_BASE_COMMIT), f"{name}: base_commit {base}"
+        assert base is None or re.fullmatch(r"[0-9a-f]{40}", base), f"{name}: {base}"
+        bundles.append({"path": name, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "base_commit": base})
+    base_of = {b["path"]: b["base_commit"] for b in bundles} | {"data/laws.csv": data_base}
+    rows = []
+    for module, path in modules.items():
+        counts = {tier: COVERAGE[module][tier] for tier in TIERS if COVERAGE[module][tier]}
+        files = sorted(EVIDENCE[module])
+        assert not (counts and module in WITHOUT_RULES), module
+        rows.append({
+            "lean_module": module,
+            "explicit_theorems": len(theorems(path)),
+            "assurance_tier": "not_applicable" if module in WITHOUT_RULES else next(iter(counts), "human_classification"),
+            "check_count": sum(counts.values()),
+            "checks_by_tier": counts,
+            "evidence": [{"path": f, "base_commit": base_of.get(f)} for f in files],
+        })
+    by_tier = Counter(r["assurance_tier"] for r in rows)
+    return {
+        "schema_version": 1,
+        "description": "What ties each hand-written Lean module to its sources. Written by tools/check_evidence_parity.py --write-coverage and compared with a new computation in CI. The tier describes the evidence, not the quality of the legal reading.",
+        "tiers": TIERS | {"not_applicable": "The module states no rule of any instrument."},
+        "corpus_base_commit": data_base,
+        "totals": {
+            "modules": len(rows), "explicit_theorems": sum(r["explicit_theorems"] for r in rows),
+            "checks": sum(r["check_count"] for r in rows), "modules_by_tier": {t: by_tier[t] for t in [*TIERS, "not_applicable"]},
+            "evidence_files": len(bundles), "evidence_files_without_base_commit": len(WITHOUT_BASE_COMMIT)},
+        "modules": rows,
+        "evidence_files": bundles,
+    }
+
+
+parser = argparse.ArgumentParser(description="Evidence-to-Lean parity checks.")
+parser.add_argument("--write-coverage", action="store_true", help="write reviews/evidence_coverage.json")
+options = parser.parse_args()
 
 check_scjn_parity()
 check_reglamentos_parity()
@@ -1025,4 +1296,16 @@ check_sgmm_reform_parity()
 check_calendario_2027_parity()
 check_dof_december_2026_parity()
 check_apologia_delito_33_parity()
+check_kernel_parity()
+check_parameter_parity()
+check_corpus_anchors()
+
+manifest = coverage_manifest()
+rendered = json.dumps(manifest, ensure_ascii=False, indent=1) + "\n"
+if options.write_coverage:
+    COVERAGE_PATH.write_text(rendered, "utf8")
+if not COVERAGE_PATH.exists() or COVERAGE_PATH.read_text("utf8") != rendered:
+    raise SystemExit("reviews/evidence_coverage.json is missing or out of date: run tools/check_evidence_parity.py --write-coverage and review the diff")
+t = manifest["totals"]
+print(f"[evidence coverage] {t['modules']} modules, {t['checks']} checks, by tier: " + ", ".join(f"{k} {v}" for k, v in t["modules_by_tier"].items()) + ".")
 print("Evidence-to-Lean parity passed cleanly.")

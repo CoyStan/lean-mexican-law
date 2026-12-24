@@ -1,0 +1,368 @@
+{
+ "schema_version": 1,
+ "description": "Last full run of tools/semantic_mutation_check.py. `noticed_by` names the theorems that failed or the cases with another value.",
+ "totals": {
+  "mutations": 36,
+  "killed_by_proof": 24,
+  "killed_by_benchmark": 12,
+  "survived": 0,
+  "invalid_mutant": 0
+ },
+ "mutations": [
+  {
+   "id": "isr-subsidy-limit",
+   "kind": "threshold",
+   "file": "MxLaw/IsrTarifas.lean",
+   "outcome": "killed_by_proof",
+   "noticed_by": [
+    "MxLaw.IsrTarifas.subsidio_empleo_cliff_2026",
+    "MxLaw.IsrTarifas.netPayWithSubsidy_eq_art96_above_limit",
+    "MxLaw.IsrTarifas.dead_zone_theorem_2026"
+   ]
+  },
+  {
+   "id": "isr-subsidy-amount",
+   "kind": "amount",
+   "file": "MxLaw/IsrTarifas.lean",
+   "outcome": "killed_by_proof",
+   "noticed_by": [
+    "MxLaw.IsrTarifas.subsidio_empleo_cliff_2026",
+    "MxLaw.IsrTarifas.dead_zone_theorem_2026",
+    "MxLaw.IsrTarifas.subsidy_effective_zero_tax_band"
+   ]
+  },
+  {
+   "id": "isr-round-half-up",
+   "kind": "rounding",
+   "file": "MxLaw/IsrTarifas.lean",
+   "outcome": "killed_by_proof",
+   "noticed_by": [
+    "MxLaw.IsrTarifas.gross_isr_le_income",
+    "MxLaw.IsrTarifas.within_bracket_monotone",
+    "MxLaw.IsrTarifas.boundary_continuity_check",
+    "MxLaw.IsrTarifas.rmf_2026_b9_b10_micro_cliff",
+    "MxLaw.IsrTarifas.pure_art96_rollover_flat_example",
+    "MxLaw.IsrTarifas.subsidio_empleo_cliff_2026",
+    "MxLaw.IsrTarifas.dead_zone_theorem_2026",
+    "MxLaw.IsrTarifas.subsidy_effective_zero_tax_band"
+   ]
+  },
+  {
+   "id": "isr-rate-digits-swapped",
+   "kind": "rate",
+   "file": "MxLaw/IsrTarifas.lean",
+   "outcome": "killed_by_proof",
+   "noticed_by": [
+    "MxLaw.IsrTarifas.boundary_continuity_check"
+   ]
+  },
+  {
+   "id": "isr-top-rate",
+   "kind": "rate",
+   "file": "MxLaw/IsrTarifas.lean",
+   "outcome": "killed_by_proof",
+   "noticed_by": [
+    "MxLaw.IsrTarifas.all_brackets_fee_and_rate_bounded"
+   ]
+  },
+  {
+   "id": "week-ordinary-2028",
+   "kind": "threshold",
+   "file": "MxLaw/Jornada2027.lean",
+   "outcome": "killed_by_proof",
+   "noticed_by": [
+    "MxLaw.Jornada2027.ordinary_cap_strictly_decreasing"
+   ]
+  },
+  {
+   "id": "week-overtime-2029",
+   "kind": "threshold",
+   "file": "MxLaw/Jornada2027.lean",
+   "outcome": "killed_by_proof",
+   "noticed_by": [
+    "MxLaw.Jornada2027.art68_threshold_ambiguity_2029"
+   ]
+  },
+  {
+   "id": "week-mixed-shift",
+   "kind": "threshold",
+   "file": "MxLaw/Jornada2027.lean",
+   "outcome": "killed_by_benchmark",
+   "noticed_by": [
+    "jornada-2027-mixed-8"
+   ]
+  },
+  {
+   "id": "week-overtime-days",
+   "kind": "cap",
+   "file": "MxLaw/Jornada2027.lean",
+   "outcome": "killed_by_benchmark",
+   "noticed_by": [
+    "jornada-2027-night-8",
+    "jornada-2027-mixed-8",
+    "jornada-2030-five-overtime-days",
+    "jornada-2028-total-spread"
+   ]
+  },
+  {
+   "id": "week-triple-band",
+   "kind": "cap",
+   "file": "MxLaw/Jornada2027.lean",
+   "outcome": "killed_by_benchmark",
+   "noticed_by": [
+    "jornada-2030-over-constitution"
+   ]
+  },
+  {
+   "id": "week-constitutional-ceiling",
+   "kind": "cap",
+   "file": "MxLaw/Jornada2027.lean",
+   "outcome": "killed_by_proof",
+   "noticed_by": [
+    "MxLaw.Kernel.DefeasibleMx.overtime_limit_is_min_with_constitution"
+   ]
+  },
+  {
+   "id": "severance-fifteen-years-inclusive",
+   "kind": "threshold",
+   "file": "Cases/LiquidacionLaboral.lean",
+   "outcome": "killed_by_proof",
+   "noticed_by": [
+    "Cases.LiquidacionLaboral.renuncia_menor_15_sin_prima_ni_indemnizacion",
+    "Cases.LiquidacionLaboral.renuncia_15_anios_con_prima",
+    "Cases.LiquidacionLaboral.prima_antiguedad_enero_2027_no_menor_2026"
+   ]
+  },
+  {
+   "id": "severance-prima-cap",
+   "kind": "cap",
+   "file": "Cases/LiquidacionLaboral.lean",
+   "outcome": "killed_by_proof",
+   "noticed_by": [
+    "Cases.LiquidacionLaboral.salarioBasePrimaCon_mono_smg",
+    "Cases.LiquidacionLaboral.casoDespido10Anios_comparacion_2026_vs_enero_2027",
+    "Cases.LiquidacionLaboral.casoZlfn10Anios_comparacion_2026_vs_enero_2027"
+   ]
+  },
+  {
+   "id": "severance-rounding",
+   "kind": "rounding",
+   "file": "Cases/LiquidacionLaboral.lean",
+   "outcome": "killed_by_proof",
+   "noticed_by": [
+    "Cases.LiquidacionLaboral.renuncia_15_anios_con_prima",
+    "Cases.LiquidacionLaboral.isrMensualArt96_le_base",
+    "Cases.LiquidacionLaboral.isrSeparacionArt95_le_base",
+    "Cases.LiquidacionLaboral.casoDespidoInjustificado3Anios",
+    "Cases.LiquidacionLaboral.casoRenunciaVoluntaria2Anios",
+    "Cases.LiquidacionLaboral.casoRenuncia16AniosFrontera",
+    "Cases.LiquidacionLaboral.divRound_mono_num",
+    "Cases.LiquidacionLaboral.casoDespido10Anios_comparacion_2026_vs_enero_2027",
+    "Cases.LiquidacionLaboral.casoZlfn10Anios_comparacion_2026_vs_enero_2027"
+   ]
+  },
+  {
+   "id": "severance-six-months-inclusive",
+   "kind": "threshold",
+   "file": "Cases/LiquidacionLaboral.lean",
+   "outcome": "killed_by_benchmark",
+   "noticed_by": [
+    "liquidacion-isr-six-months-exact",
+    "liquidacion-better-benefits"
+   ]
+  },
+  {
+   "id": "severance-month-end-days",
+   "kind": "date",
+   "file": "Cases/LiquidacionLaboral.lean",
+   "outcome": "killed_by_proof",
+   "noticed_by": [
+    "MxLaw.Calc.Liquidacion.month_end_fraction_over_six_months"
+   ]
+  },
+  {
+   "id": "severance-no-clamping",
+   "kind": "date",
+   "file": "Cases/LiquidacionLaboral.lean",
+   "outcome": "killed_by_proof",
+   "noticed_by": [
+    "Cases.LiquidacionLaboral.prescripcion_art518_cierre_fin_de_mes"
+   ]
+  },
+  {
+   "id": "severance-vacation-steps",
+   "kind": "threshold",
+   "file": "Cases/LiquidacionLaboral.lean",
+   "outcome": "killed_by_benchmark",
+   "noticed_by": [
+    "liquidacion-dismissal-15-years-less-a-day"
+   ]
+  },
+  {
+   "id": "severance-minimum-wage-2027",
+   "kind": "amount",
+   "file": "Cases/LiquidacionLaboral.lean",
+   "outcome": "killed_by_proof",
+   "noticed_by": [
+    "Cases.LiquidacionLaboral.parametros_enero_2027_verificados",
+    "Cases.LiquidacionLaboral.casoDespido10Anios_comparacion_2026_vs_enero_2027"
+   ]
+  },
+  {
+   "id": "severance-uma-days-exempt",
+   "kind": "cap",
+   "file": "Cases/LiquidacionLaboral.lean",
+   "outcome": "killed_by_proof",
+   "noticed_by": [
+    "MxLaw.Calc.Liquidacion.params_2026_engine_is_audited_engine"
+   ]
+  },
+  {
+   "id": "apologia-morelos-exemption-guard",
+   "kind": "exception",
+   "file": "MxLaw/ApologiaDelito33.lean",
+   "outcome": "killed_by_proof",
+   "noticed_by": [
+    "MxLaw.Kernel.DefeasibleMx.morelos_kernel_agrees"
+   ]
+  },
+  {
+   "id": "apologia-jalisco-ruling",
+   "kind": "exception",
+   "file": "MxLaw/ApologiaDelito33.lean",
+   "outcome": "killed_by_proof",
+   "noticed_by": [
+    "MxLaw.ApologiaDelito33.aggregate_counts",
+    "MxLaw.ApologiaDelito33.vicio_reaches_lawful_conduct"
+   ]
+  },
+  {
+   "id": "apologia-private-speech",
+   "kind": "exception",
+   "file": "MxLaw/ApologiaDelito33.lean",
+   "outcome": "killed_by_proof",
+   "noticed_by": [
+    "MxLaw.ApologiaDelito33.chiapas_reaches_private_speech"
+   ]
+  },
+  {
+   "id": "apologia-sinaloa-penalty",
+   "kind": "amount",
+   "file": "MxLaw/ApologiaDelito33.lean",
+   "outcome": "killed_by_benchmark",
+   "noticed_by": [
+    "apologia-all-novel"
+   ]
+  },
+  {
+   "id": "apologia-yucatan-penalty",
+   "kind": "amount",
+   "file": "MxLaw/ApologiaDelito33.lean",
+   "outcome": "killed_by_benchmark",
+   "noticed_by": [
+    "apologia-yucatan-information"
+   ]
+  },
+  {
+   "id": "insurance-septimo-date",
+   "kind": "date",
+   "file": "MxLaw/Sgmm2026.lean",
+   "outcome": "killed_by_proof",
+   "noticed_by": [
+    "MxLaw.Sgmm2026.transitorios_calendar_dates",
+    "MxLaw.Sgmm2026.dated_witnesses_2026_12_23_to_2027_12_20"
+   ]
+  },
+  {
+   "id": "kernel-effective-day",
+   "kind": "date",
+   "file": "MxLaw/Kernel/Bitemporal.lean",
+   "outcome": "killed_by_proof",
+   "noticed_by": [
+    "MxLaw.Kernel.Bitemporal.retrospective_annulment_reaches_past"
+   ]
+  },
+  {
+   "id": "kernel-unknown-as-absent",
+   "kind": "exception",
+   "file": "MxLaw/Kernel/Bitemporal.lean",
+   "outcome": "killed_by_proof",
+   "noticed_by": [
+    "MxLaw.Kernel.Bitemporal.missing_evidence_is_undetermined"
+   ]
+  },
+  {
+   "id": "kernel-posterior-inverted",
+   "kind": "priority",
+   "file": "MxLaw/Kernel/Defeasible.lean",
+   "outcome": "killed_by_proof",
+   "noticed_by": [
+    "MxLaw.Kernel.DefeasibleMx.morelos_resolution"
+   ]
+  },
+  {
+   "id": "kernel-state-over-federal",
+   "kind": "priority",
+   "file": "MxLaw/Kernel/Defeasible.lean",
+   "outcome": "killed_by_proof",
+   "noticed_by": [
+    "MxLaw.Kernel.Defeasible.above_strict_partial_order",
+    "MxLaw.Kernel.Defeasible.hierarchy_is_partial"
+   ]
+  },
+  {
+   "id": "calc-dead-zone-flag",
+   "kind": "threshold",
+   "file": "MxLaw/Calc/Isr.lean",
+   "outcome": "killed_by_proof",
+   "noticed_by": [
+    "MxLaw.Calc.Isr.dead_zone_flag_exact"
+   ]
+  },
+  {
+   "id": "calc-parameters-after-january",
+   "kind": "date",
+   "file": "MxLaw/Calc/Liquidacion.lean",
+   "outcome": "killed_by_benchmark",
+   "noticed_by": [
+    "liquidacion-february-2027"
+   ]
+  },
+  {
+   "id": "calc-parameters-in-january",
+   "kind": "date",
+   "file": "MxLaw/Calc/Liquidacion.lean",
+   "outcome": "killed_by_benchmark",
+   "noticed_by": [
+    "liquidacion-january-2026"
+   ]
+  },
+  {
+   "id": "calc-service-before-1970",
+   "kind": "date",
+   "file": "MxLaw/Calc/Liquidacion.lean",
+   "outcome": "killed_by_benchmark",
+   "noticed_by": [
+    "liquidacion-before-1970"
+   ]
+  },
+  {
+   "id": "calc-january-subsidy",
+   "kind": "exception",
+   "file": "MxLaw/Calc/Isr.lean",
+   "outcome": "killed_by_benchmark",
+   "noticed_by": [
+    "isr-january"
+   ]
+  },
+  {
+   "id": "calc-missing-range-hidden",
+   "kind": "exception",
+   "file": "MxLaw/Calc/Apologia.lean",
+   "outcome": "killed_by_benchmark",
+   "noticed_by": [
+    "apologia-morelos-range-missing"
+   ]
+  }
+ ]
+}

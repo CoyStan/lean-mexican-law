@@ -32,5 +32,18 @@
     {"name": "Sgmm2026", "lean_module": "MxLaw.Sgmm2026", "category": "statutory", "formal": true},
     {"name": "ImssBienestar2026", "lean_module": "MxLaw.ImssBienestar2026", "category": "statutory", "formal": true},
     {"name": "ApologiaDelito33", "lean_module": "MxLaw.ApologiaDelito33", "category": "statutory", "formal": true}
+  ],
+  "support_description": "Reusable kernels and the calculator, in MxLaw/Kernel and MxLaw/Calc. Not imported by MxLaw.lean and not counted as formalizations of enacted law. Audited in AuditKernel.lean.",
+  "support_modules": [
+    {"name": "Calc.Apologia", "lean_module": "MxLaw.Calc.Apologia", "category": "calculator"},
+    {"name": "Calc.Core", "lean_module": "MxLaw.Calc.Core", "category": "calculator"},
+    {"name": "Calc.Isr", "lean_module": "MxLaw.Calc.Isr", "category": "calculator"},
+    {"name": "Calc.Jornada", "lean_module": "MxLaw.Calc.Jornada", "category": "calculator"},
+    {"name": "Calc.Liquidacion", "lean_module": "MxLaw.Calc.Liquidacion", "category": "calculator"},
+    {"name": "Calc.Main", "lean_module": "MxLaw.Calc.Main", "category": "calculator"},
+    {"name": "Kernel.Bitemporal", "lean_module": "MxLaw.Kernel.Bitemporal", "category": "kernel"},
+    {"name": "Kernel.BitemporalMx", "lean_module": "MxLaw.Kernel.BitemporalMx", "category": "kernel"},
+    {"name": "Kernel.Defeasible", "lean_module": "MxLaw.Kernel.Defeasible", "category": "kernel"},
+    {"name": "Kernel.DefeasibleMx", "lean_module": "MxLaw.Kernel.DefeasibleMx", "category": "kernel"}
   ]
 }

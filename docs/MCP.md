@@ -44,6 +44,17 @@ zstd -d mx_law_registry.sqlite.zst
 | `check_reform_impact` | Compute deterministic citation blast radius and composed sequential paragraph-shift collisions (apartado-aware) for proposed reform operations, returning content-addressed `receipt_id`, `impact_summary_id`, and `input_digest`. |
 | `find_relocated_nodes` | Find exact normalized-text (`norm_sha256`) matches across all 835,714 sub-article nodes to trace provisions relocated intra-article, cross-article, or cross-law. |
 
+## Evaluation tools
+
+Four more tools run the compiled Lean calculator and return its report. They need `lake build mxlaw-calc` and not the registry. Inputs, report and limits: [CALCULATOR_MCP.md](CALCULATOR_MCP.md).
+
+| Tool | Purpose |
+| --- | --- |
+| `eval_isr_payroll_2026` | Monthly withholding on wages for February to December 2026, with the subsidy cliff. |
+| `eval_jornada_2027` | Ordinary, double and triple hours of a week from 2026 to 2030 under each open reading. |
+| `eval_liquidacion_laboral` | Severance and final pay for separations from 2026-02-01 to 2027-01-31. |
+| `eval_apologia_33` | One act of expression against one of the 33 penal codes, or all of them, under three readings. |
+
 ## Legal boundary
 
-Every response carries the pinned `base_commit`, `snapshot_sha256`, and a disclaimer: outputs represent structural and arithmetic verification against a dated official snapshot, not legal advice, compliance determinations, or statements of vigencia.
+Every response of the registry tools carries the pinned `base_commit`, `snapshot_sha256`, and a disclaimer: outputs represent structural and arithmetic verification against a dated official snapshot, not legal advice, compliance determinations, or statements of vigencia.

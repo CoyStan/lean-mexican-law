@@ -21,31 +21,38 @@ provenance_path = data / "provenance.json"
 chunk = 400
 
 
+REQUIRED_CSVS = {"definitions.csv", "laws.csv", "references.csv", "units.csv"}
+
+
 def verify_data_provenance():
-    """Fail closed if data/provenance.json binds CSV SHA-256 digests and any CSV drifted."""
+    """Stop unless data/provenance.json names its base commit and the SHA-256 of every input CSV.
+
+    Nothing is generated from data whose origin is not on record: a missing manifest, a missing
+    hash and a different hash are all errors."""
+    def stop(reason):
+        raise SystemExit(f"provenance error: {reason}")
+
     if not provenance_path.exists():
-        return
+        stop(f"missing {provenance_path.relative_to(root)}")
     prov = json.loads(provenance_path.read_text("utf8"))
-    csv_hashes = prov.get("csv_sha256")
-    if not csv_hashes:
-        return
-    computed = {}
+    if not re.fullmatch(r"[0-9a-f]{40}", prov.get("base_commit") or ""):
+        stop("base_commit is missing or is not a full commit hash")
+    csv_hashes = prov.get("csv_sha256") or {}
+    if set(csv_hashes) != REQUIRED_CSVS:
+        stop(f"csv_sha256 must cover exactly {sorted(REQUIRED_CSVS)}; it has {sorted(csv_hashes)}")
     for fname, expected in sorted(csv_hashes.items()):
         fpath = data / fname
         if not fpath.exists():
-            raise SystemExit(f"provenance mismatch: missing {fpath}")
+            stop(f"missing {fpath.relative_to(root)}")
         with fpath.open("rb") as fh:
             actual = hashlib.file_digest(fh, "sha256").hexdigest()
         if actual != expected:
-            raise SystemExit(f"provenance mismatch on {fname}: {actual} != {expected}")
-        computed[fname] = actual
-    expected_bundle = prov.get("bundle_sha256")
-    if expected_bundle:
-        actual_bundle = hashlib.sha256(
-            "\n".join(f"{k}:{v}" for k, v in sorted(computed.items())).encode("utf8")
-        ).hexdigest()
-        if actual_bundle != expected_bundle:
-            raise SystemExit(f"provenance bundle_sha256 mismatch: {actual_bundle} != {expected_bundle}")
+            stop(f"hash mismatch on {fname}: {actual} != {expected}")
+    if not prov.get("bundle_sha256"):
+        stop("bundle_sha256 is missing")
+    bundle = hashlib.sha256("\n".join(f"{k}:{v}" for k, v in sorted(csv_hashes.items())).encode("utf8")).hexdigest()
+    if bundle != prov["bundle_sha256"]:
+        stop(f"bundle_sha256 mismatch: {bundle} != {prov['bundle_sha256']}")
 
 
 verify_data_provenance()
