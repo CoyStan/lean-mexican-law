@@ -19,8 +19,8 @@ Generated deterministically from [site/site-data.json](site/site-data.json) by `
 | Confirmed gazette duplicate article keys | **39** across **20** state laws |
 | Active *salario mínimo* articles classified | **938** across **260** laws |
 | Verified legislative proposals (`hygiene` + `alternatives`) | **25** (14 + 11) |
-| Total Lean modules (`hand-written` + `per-law`) | **853** (29 + 824) |
-| Axiom-audited theorems (`Audit.lean`) | **181** (standard axioms only) |
+| Total Lean modules (`hand-written` + `per-law`) | **854** (30 + 824) |
+| Axiom-audited theorems (`Audit.lean`) | **201** (standard axioms only) |
 
 ## Key Machine-Checked Monetary & Structural Figures
 
@@ -33,7 +33,7 @@ Generated deterministically from [site/site-data.json](site/site-data.json) by `
 | CPEUM art. 54 coalition vs. party seats | [/#art54](https://radar-normativo.com.mx/#art54) | `334` seats vs. `310` cap (`+24`) |
 | CFF art. 82 orphan sanctions (repealed `2013`) | [/#cff](https://radar-normativo.com.mx/#cff) | `2` fines still updated in RMF `2026` |
 
-## Audited Lean Theorems (181)
+## Audited Lean Theorems (201)
 
 | # | Module | Theorem | Source |
 | ---: | --- | --- | --- |
@@ -218,5 +218,25 @@ Generated deterministically from [site/site-data.json](site/site-data.json) by `
 | 179 | `MxLaw.ImssBienestar2026` | `offset_boundary_example` | [MxLaw/ImssBienestar2026.lean#L558](MxLaw/ImssBienestar2026.lean#L558) |
 | 180 | `MxLaw.ImssBienestar2026` | `offset_readings_diverge_exactly_when_lcf_conditions_fail` | [MxLaw/ImssBienestar2026.lean#L609](MxLaw/ImssBienestar2026.lean#L609) |
 | 181 | `MxLaw.ImssBienestar2026` | `lgs_anchors_before_decree` | [MxLaw/ImssBienestar2026.lean#L634](MxLaw/ImssBienestar2026.lean#L634) |
+| 182 | `MxLaw.ApologiaDelito33` | `rules_anchored_in_corpus` | [MxLaw/ApologiaDelito33.lean#L337](MxLaw/ApologiaDelito33.lean#L337) |
+| 183 | `MxLaw.ApologiaDelito33` | `aggregate_counts` | [MxLaw/ApologiaDelito33.lean#L358](MxLaw/ApologiaDelito33.lean#L358) |
+| 184 | `MxLaw.ApologiaDelito33` | `named_groups` | [MxLaw/ApologiaDelito33.lean#L375](MxLaw/ApologiaDelito33.lean#L375) |
+| 185 | `MxLaw.ApologiaDelito33` | `no_crime_without_direct_incitement` | [MxLaw/ApologiaDelito33.lean#L545](MxLaw/ApologiaDelito33.lean#L545) |
+| 186 | `MxLaw.ApologiaDelito33` | `literal_liability_iff_no_guards` | [MxLaw/ApologiaDelito33.lean#L554](MxLaw/ApologiaDelito33.lean#L554) |
+| 187 | `MxLaw.ApologiaDelito33` | `divergence_set` | [MxLaw/ApologiaDelito33.lean#L568](MxLaw/ApologiaDelito33.lean#L568) |
+| 188 | `MxLaw.ApologiaDelito33` | `four_groups_partition` | [MxLaw/ApologiaDelito33.lean#L586](MxLaw/ApologiaDelito33.lean#L586) |
+| 189 | `MxLaw.ApologiaDelito33` | `depiction_alone_is_never_reached` | [MxLaw/ApologiaDelito33.lean#L598](MxLaw/ApologiaDelito33.lean#L598) |
+| 190 | `MxLaw.ApologiaDelito33` | `direct_incitement_stays_punishable` | [MxLaw/ApologiaDelito33.lean#L614](MxLaw/ApologiaDelito33.lean#L614) |
+| 191 | `MxLaw.ApologiaDelito33` | `same_novel_across_codes` | [MxLaw/ApologiaDelito33.lean#L638](MxLaw/ApologiaDelito33.lean#L638) |
+| 192 | `MxLaw.ApologiaDelito33` | `aguascalientes_book_and_reading` | [MxLaw/ApologiaDelito33.lean#L655](MxLaw/ApologiaDelito33.lean#L655) |
+| 193 | `MxLaw.ApologiaDelito33` | `vicio_reaches_lawful_conduct` | [MxLaw/ApologiaDelito33.lean#L677](MxLaw/ApologiaDelito33.lean#L677) |
+| 194 | `MxLaw.ApologiaDelito33` | `morelos_book_worse_than_song` | [MxLaw/ApologiaDelito33.lean#L704](MxLaw/ApologiaDelito33.lean#L704) |
+| 195 | `MxLaw.ApologiaDelito33` | `chiapas_reaches_private_speech` | [MxLaw/ApologiaDelito33.lean#L730](MxLaw/ApologiaDelito33.lean#L730) |
+| 196 | `MxLaw.ApologiaDelito33` | `publicidad_not_written_on_apologia_in_15_codes` | [MxLaw/ApologiaDelito33.lean#L743](MxLaw/ApologiaDelito33.lean#L743) |
+| 197 | `MxLaw.ApologiaDelito33` | `chiapas_condition_defeats_itself` | [MxLaw/ApologiaDelito33.lean#L773](MxLaw/ApologiaDelito33.lean#L773) |
+| 198 | `MxLaw.ApologiaDelito33` | `nayarit_misplaced_full_stop` | [MxLaw/ApologiaDelito33.lean#L801](MxLaw/ApologiaDelito33.lean#L801) |
+| 199 | `MxLaw.ApologiaDelito33` | `crime_committed_leaves_five_codes` | [MxLaw/ApologiaDelito33.lean#L815](MxLaw/ApologiaDelito33.lean#L815) |
+| 200 | `MxLaw.ApologiaDelito33` | `michoacan_punishes_allusion` | [MxLaw/ApologiaDelito33.lean#L831](MxLaw/ApologiaDelito33.lean#L831) |
+| 201 | `MxLaw.ApologiaDelito33` | `baja_california_sur_title_and_text` | [MxLaw/ApologiaDelito33.lean#L843](MxLaw/ApologiaDelito33.lean#L843) |
 
 > **Not legal advice:** Nothing in this repository constitutes legal, tax, labor, or compliance advice, nor an official determination of *vigencia*.

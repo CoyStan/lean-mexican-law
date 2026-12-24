@@ -27,6 +27,7 @@ import MxLaw.ImpuestosCarbono
 import MxLaw.OptimizacionCarbono
 import MxLaw.Sgmm2026
 import MxLaw.ImssBienestar2026
+import MxLaw.ApologiaDelito33
 
 /-!
 # Audit.lean: Automated Axiom Audit for All Formal Lean Proof Modules
@@ -258,3 +259,25 @@ three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) appears.
 #print axioms MxLaw.ImssBienestar2026.offset_boundary_example
 #print axioms MxLaw.ImssBienestar2026.offset_readings_diverge_exactly_when_lcf_conditions_fail
 #print axioms MxLaw.ImssBienestar2026.lgs_anchors_before_decree
+
+-- 15. Apología del delito in the 33 penal codes
+#print axioms MxLaw.ApologiaDelito33.rules_anchored_in_corpus
+#print axioms MxLaw.ApologiaDelito33.aggregate_counts
+#print axioms MxLaw.ApologiaDelito33.named_groups
+#print axioms MxLaw.ApologiaDelito33.no_crime_without_direct_incitement
+#print axioms MxLaw.ApologiaDelito33.literal_liability_iff_no_guards
+#print axioms MxLaw.ApologiaDelito33.divergence_set
+#print axioms MxLaw.ApologiaDelito33.four_groups_partition
+#print axioms MxLaw.ApologiaDelito33.depiction_alone_is_never_reached
+#print axioms MxLaw.ApologiaDelito33.direct_incitement_stays_punishable
+#print axioms MxLaw.ApologiaDelito33.same_novel_across_codes
+#print axioms MxLaw.ApologiaDelito33.aguascalientes_book_and_reading
+#print axioms MxLaw.ApologiaDelito33.vicio_reaches_lawful_conduct
+#print axioms MxLaw.ApologiaDelito33.morelos_book_worse_than_song
+#print axioms MxLaw.ApologiaDelito33.chiapas_reaches_private_speech
+#print axioms MxLaw.ApologiaDelito33.publicidad_not_written_on_apologia_in_15_codes
+#print axioms MxLaw.ApologiaDelito33.chiapas_condition_defeats_itself
+#print axioms MxLaw.ApologiaDelito33.nayarit_misplaced_full_stop
+#print axioms MxLaw.ApologiaDelito33.crime_committed_leaves_five_codes
+#print axioms MxLaw.ApologiaDelito33.michoacan_punishes_allusion
+#print axioms MxLaw.ApologiaDelito33.baja_california_sur_title_and_text

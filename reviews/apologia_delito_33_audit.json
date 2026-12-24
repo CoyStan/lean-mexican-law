@@ -1,0 +1,633 @@
+{
+ "schema_version": 1,
+ "id": "apologia_delito_33",
+ "verified_date": "2026-12-24",
+ "base_commit": "b65fe23e98a32795f5c4cd345f1fa10a6f867fea",
+ "lean_module": "MxLaw.ApologiaDelito33",
+ "epistemic_note_es": "Los teoremas en Lean describen el texto de los artículos y las consecuencias de las lecturas que se declaran. No son asesoría legal, no predicen cómo resolverá una autoridad o un tribunal y no determinan vigencia.",
+ "totals": {
+  "codes": 33,
+  "standalone_apologia": 23,
+  "public_incitement_only": 3,
+  "neither": 7,
+  "vicio_printed": 18,
+  "vicio_after_ai_48_2026": 17,
+  "exposed_codes": 21
+ },
+ "search_scope": {
+  "terms": [
+   "apología",
+   "provocación",
+   "incitación",
+   "inducción",
+   "instigación",
+   "ensalzar",
+   "encomio",
+   "exaltación",
+   "glorificación",
+   "enaltecer",
+   "vicio"
+  ],
+  "note_es": "Se buscaron los términos y sus formas verbales en todos los artículos de los 33 códigos. En los 7 códigos sin tipo general solo aparecen en la participación, la discriminación, la sedición, el suicidio y otros delitos específicos."
+ },
+ "findings": [
+  {
+   "id": "mapa_33_codigos",
+   "order": 1,
+   "legal_status": "structural_finding",
+   "short_title_es": "23 códigos castigan la apología, 3 solo incitar, 7 nada",
+   "summary_es": "De los 33 códigos, 23 castigan hacer apología por sí misma, 3 castigan solo incitar o provocar y 7 no tienen un tipo general. Solo Campeche define el término y exige incitación directa. Solo Aguascalientes excluye la finalidad cultural.",
+   "lean_theorems": [
+    "MxLaw.ApologiaDelito33.rules_anchored_in_corpus",
+    "MxLaw.ApologiaDelito33.aggregate_counts",
+    "MxLaw.ApologiaDelito33.named_groups"
+   ]
+  },
+  {
+   "id": "cuando_aplica",
+   "order": 2,
+   "legal_status": "contested_interpretation",
+   "short_title_es": "21 códigos alcanzan una obra que no incita a nadie",
+   "summary_es": "Leído al pie de la letra, el texto de 21 códigos alcanza una obra literaria que se lea como elogio de un delito aunque no incite. Son los que no definen la apología, no exigen incitación directa y no protegen la finalidad cultural. Con el estándar de incitación (CPEUM 6 y 14, CADH 13.5) no la alcanza ninguno. Una obra que solo muestra un delito, sin elogiarlo, queda fuera en los 33.",
+   "lean_theorems": [
+    "MxLaw.ApologiaDelito33.no_crime_without_direct_incitement",
+    "MxLaw.ApologiaDelito33.literal_liability_iff_no_guards",
+    "MxLaw.ApologiaDelito33.divergence_set",
+    "MxLaw.ApologiaDelito33.four_groups_partition",
+    "MxLaw.ApologiaDelito33.depiction_alone_is_never_reached",
+    "MxLaw.ApologiaDelito33.direct_incitement_stays_punishable"
+   ]
+  },
+  {
+   "id": "misma_novela",
+   "order": 3,
+   "legal_status": "structural_finding",
+   "short_title_es": "La misma novela: de nada a 160 meses de prisión",
+   "summary_es": "La misma novela no es delito en Ciudad de México, Campeche o Coahuila, está exenta en Aguascalientes, tiene trabajo comunitario en el código federal y prisión en Jalisco (6 a 12 meses), Nayarit (1 a 5 años) y Morelos (un tercio de la pena del delito exaltado).",
+   "lean_theorems": [
+    "MxLaw.ApologiaDelito33.same_novel_across_codes",
+    "MxLaw.ApologiaDelito33.aguascalientes_book_and_reading"
+   ]
+  },
+  {
+   "id": "vicio_sin_definir",
+   "order": 4,
+   "legal_status": "open_defect",
+   "short_title_es": "18 códigos hablan de «vicio» y ninguno lo define",
+   "summary_es": "El código federal y 17 estados castigan la apología de «algún vicio» o provocar «conductas viciosas» sin decir qué es. En Jalisco la SCJN invalidó esas palabras (AI 48/2026, 2026-09-28), así que quedan 17.",
+   "lean_theorems": [
+    "MxLaw.ApologiaDelito33.vicio_reaches_lawful_conduct"
+   ]
+  },
+  {
+   "id": "morelos_libro_y_cancion",
+   "order": 5,
+   "legal_status": "open_defect",
+   "short_title_es": "En Morelos la canción tiene tope y el libro no",
+   "summary_es": "El artículo 246 BIS fija de 6 meses a 1 año para la música en eventos públicos y excluye la finalidad crítica o informativa. El artículo 246, para lo demás, impone un tercio de la pena del delito exaltado y no excluye nada. El libro sale peor cuando el máximo del delito pasa de 36 meses. El 246 BIS no nombra la finalidad cultural ni la artística.",
+   "lean_theorems": [
+    "MxLaw.ApologiaDelito33.morelos_book_worse_than_song"
+   ]
+  },
+  {
+   "id": "chiapas_privado_y_condicion",
+   "order": 6,
+   "legal_status": "open_defect",
+   "short_title_es": "Chiapas alcanza lo privado y su condición se anula sola",
+   "summary_es": "El artículo 378 Bis dice «de manera pública o privada» y condiciona la pena a que «la apología de éste [...] no se ejecutare». Leída como «ninguna de las cuatro cosas», la pena no se aplica nunca a quien sí hizo la apología.",
+   "lean_theorems": [
+    "MxLaw.ApologiaDelito33.chiapas_reaches_private_speech",
+    "MxLaw.ApologiaDelito33.chiapas_condition_defeats_itself"
+   ]
+  },
+  {
+   "id": "nayarit_punto",
+   "order": 7,
+   "legal_status": "open_defect",
+   "short_title_es": "Nayarit: un punto mal puesto cambia el sentido",
+   "summary_es": "El artículo 238 imprime «Si el delito no se ejecutare en caso contrario». Así, la pena por participar en «el delito cometido» se suma cuando no hubo delito. La prisión de 1 a 5 años se aplica en los dos casos.",
+   "lean_theorems": [
+    "MxLaw.ApologiaDelito33.nayarit_misplaced_full_stop"
+   ]
+  },
+  {
+   "id": "publicamente",
+   "order": 8,
+   "legal_status": "contested_interpretation",
+   "short_title_es": "15 códigos escriben «públicamente» solo junto a provocar",
+   "summary_es": "En 15 códigos la palabra «públicamente» acompaña a provocar o inducir y no se repite para la apología. El modelo exige publicidad de todos modos.",
+   "lean_theorems": [
+    "MxLaw.ApologiaDelito33.publicidad_not_written_on_apologia_in_15_codes"
+   ]
+  },
+  {
+   "id": "si_el_delito_ocurre",
+   "order": 9,
+   "legal_status": "contested_interpretation",
+   "short_title_es": "Si otro comete el delito, 16 textos no dan pena al autor",
+   "summary_es": "En 18 códigos la pena se fija para el caso de que el delito no se ejecute. Si se ejecuta, remiten a la participación del provocador o callan. Para quien no incitó, 16 de los 21 códigos expuestos no fijan pena.",
+   "lean_theorems": [
+    "MxLaw.ApologiaDelito33.crime_committed_leaves_five_codes"
+   ]
+  },
+  {
+   "id": "michoacan_alusion",
+   "order": 10,
+   "legal_status": "open_defect",
+   "short_title_es": "Michoacán castiga la sola «alusión» a un grupo delictivo",
+   "summary_es": "El segundo párrafo del artículo 163 quinquies castiga a quien por cualquier medio «haga alusión o promoción de grupos delictivos». La excepción del 163 Sexies es solo para el periodismo.",
+   "lean_theorems": [
+    "MxLaw.ApologiaDelito33.michoacan_punishes_allusion"
+   ]
+  },
+  {
+   "id": "bcs_titulo_y_texto",
+   "order": 11,
+   "legal_status": "structural_finding",
+   "short_title_es": "Baja California Sur: el título dice apología, el texto no",
+   "summary_es": "El artículo 176 se titula apología, pero castiga incitar «en forma directa o indirecta» y provocar o recomendar «conductas viciosas». No castiga el elogio.",
+   "lean_theorems": [
+    "MxLaw.ApologiaDelito33.baja_california_sur_title_and_text"
+   ]
+  }
+ ],
+ "codes": [
+  {
+   "jurisdiction": "Federal",
+   "lean_constructor": "federal",
+   "law_id": "codigo-penal-federal",
+   "edition": "2026-11-13",
+   "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=643&tPub=1",
+   "kind": "standalone_apologia",
+   "unit_id": "article:208",
+   "penalty_phrase": "de diez a ciento ochenta jornadas de trabajo en favor de la comunidad",
+   "text": "Al que provoque públicamente a cometer un delito, o haga la apología de éste o de algún vicio, se le aplicarán de diez a ciento ochenta jornadas de trabajo en favor de la comunidad, si el delito no se ejecutare; en caso contrario se aplicará al provocador la sanción que le corresponda por su participación en el delito cometido.",
+   "sha256": "0f1d42d89960c51f9ffcb1a8bdf729e2122207dc00de891b959547769779218f"
+  },
+  {
+   "jurisdiction": "Aguascalientes",
+   "lean_constructor": "aguascalientes",
+   "law_id": "aguascalientes-codigo-penal",
+   "edition": "2026-10-12",
+   "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=94225&tPub=1",
+   "kind": "standalone_apologia",
+   "unit_id": "article:178-e",
+   "penalty_phrase": "de 6 meses a 1 año de prisión",
+   "text": "Provocación a cometer un delito o apología del delito.- Comete el delito de provocación o apología del delito quien, mediante la difusión pública de imágenes, mensajes, expresiones, interpretaciones o representaciones que exalten, justifiquen o glorifiquen algún tipo penal de los contenidos en este Código, a personas vinculadas con la delincuencia organizada, al uso de armas prohibidas, al narcotráfico, a grupos delictivos o a la violencia contra la autoridad o la sociedad, a través de música, representaciones artísticas de cualquier tipo, o mediante cualquier otro medio expresivo, ya sea de forma presencial o mediante su transmisión por medios de comunicación o plataformas digitales, en el contexto de espectáculos abiertos al público, públicos o realizados por particulares.\nA quien incurra en esta conducta se le impondrá una pena de 6 meses a 1 año de prisión y de 6,000 a 8,000 días multa, cuando el delito del que se haya hecho apología no se haya ejecutado.\nEn caso de que el delito instigado se lleve a cabo, se impondrá al responsable la pena prevista para el delito consumado, en atención a su calidad de instigador y al grado de participación que haya tenido en su comisión.\nLas penas de prisión y multa señaladas se aumentarán hasta en una mitad más respecto de los mínimos y máximos establecidos, cuando el mensaje esté dirigido a niñas, niños o adolescentes, se difunda en centros escolares, culturales o recreativos, o se relacione con la promoción explícita de grupos delictivos organizados.\nAdemás de la sanción penal correspondiente, en todos los casos se impondrá al responsable la obligación de reparar íntegramente los daños y perjuicios ocasionados.\nNo se configurará el delito cuando el contenido tenga una finalidad informativa, periodística, crítica, educativa, cultural o de denuncia social, y no tenga por objeto la incitación o promoción del delito.\nLa imposición de la pena prevista en este artículo no excluirá la aplicación de sanciones de carácter administrativo que, en su caso, correspondan conforme a la legislación municipal o estatal aplicable en materia de espectáculos, cultura, seguridad pública o prevención del delito.\nEl presente delito se perseguirá por noticia criminal, sin necesidad de querella o denuncia previa.",
+   "sha256": "ed431fb78749cb05c5a7a57ecd6c1a0f7e21ba5a340876ef34e00c20836f09b5"
+  },
+  {
+   "jurisdiction": "Baja California",
+   "lean_constructor": "bajaCalifornia",
+   "law_id": "baja-california-codigo-penal",
+   "edition": "2026-11-13",
+   "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=6370&tPub=1",
+   "kind": "standalone_apologia",
+   "unit_id": "article:249",
+   "penalty_phrase": "prisión de uno a tres años",
+   "text": "Tipo y punibilidad.- Al que provoque públicamente a cometer un delito o haga apología de éste o de algún vicio, se le aplicará prisión de uno a tres años y hasta cincuenta días multa, si el delito no se ejecutare. En caso contrario, se aplicará al provocador la sanción que le corresponda por su participación en el delito cometido.",
+   "sha256": "dc94776c9a6a28ce8b5e1c4a26cecb2a2e0edfe0c3e81d9047037160859aa573"
+  },
+  {
+   "jurisdiction": "Baja California Sur",
+   "lean_constructor": "bajaCaliforniaSur",
+   "law_id": "baja-california-sur-codigo-penal",
+   "edition": "2026-10-28",
+   "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=103894&tPub=1",
+   "kind": "public_incitement_only",
+   "unit_id": "article:176",
+   "penalty_phrase": "de seis meses a tres años de prisión",
+   "text": "Apología de un delito o de un vicio. A quien públicamente, en forma directa o indirecta, incite a la comisión de un delito, se le impondrá de seis meses a tres años de prisión y multa hasta por cincuenta días.\nAsí mismo a quien en forma pública provoque o recomiende la realización de conductas viciosas, se le aplicará de diez a cincuenta jornadas de trabajo a favor de la comunidad o, en su caso, multa de diez a cincuenta días.",
+   "sha256": "748218ae39a6109c5ccfa093a147324cd9084917ed121cdd48d00cd7dbf1d1b9"
+  },
+  {
+   "jurisdiction": "Campeche",
+   "lean_constructor": "campeche",
+   "law_id": "campeche-codigo-penal",
+   "edition": "2026-10-14",
+   "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=88922&tPub=1",
+   "kind": "standalone_apologia",
+   "unit_id": "article:280",
+   "penalty_phrase": "de veinticuatro a ciento cuarenta y cuatro jornadas de trabajo a favor de la comunidad",
+   "text": "Se impondrán de veinticuatro a ciento cuarenta y cuatro jornadas de trabajo a favor de la comunidad o multa de treinta a ciento cincuenta días de salario, al que públicamente provoque a otro a cometer un delito, o haga apología de éste o de algún vicio, si el delito no se ejecutare. En caso contrario, se impondrá al provocador la sanción que corresponda por su participación en la comisión del delito.\nPara los efectos de este Capítulo, se entiende por provocación cuando directamente se incita por cualquier medio que facilite la publicidad, o ante una concurrencia de personas, a la comisión de un delito. Se entiende por apología la exposición ante una concurrencia de personas o por cualquier medio que facilite la publicidad, de ideas o doctrinas que ensalcen el crimen o enaltezcan a su autor. La apología sólo será delictiva como forma de provocación y si por su naturaleza y circunstancias constituye una incitación directa a cometer un delito.",
+   "sha256": "e39b8bfabfff973218b2b3727a3862c7482dfb8859735a1bd7e710075a9a2efd"
+  },
+  {
+   "jurisdiction": "Chiapas",
+   "lean_constructor": "chiapas",
+   "law_id": "chiapas-codigo-penal",
+   "edition": "2026-10-28",
+   "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=55156&tPub=1",
+   "kind": "standalone_apologia",
+   "unit_id": "article:378-bis",
+   "penalty_phrase": "prisión de seis meses a tres años",
+   "text": "A quien por cualquier medio de manera pública o privada incite a la violencia o a cometer un delito, o haga la apología de éste o de algún vicio, se le impondrá prisión de seis meses a tres años y multa de diez veces el valor diario de la Unidad de Medida y Actualización, si la violencia, el delito, la apología de éste o algún vicio no se ejecutare. En caso contrario se aplicará al provocador la sanción que le corresponda por su participación en el delito cometido.\nSi el responsable de la conducta delictuosa, es o ha sido servidor público, la pena a la que se refiere el primer párrafo, se aumentará en una mitad más y se impondrá además en su caso, la destitución del empleo, cargo o comisión e inhabilitación por el término de la sanción privativa de libertad impuesta para desempeñar otro.\nCuando el responsable incite directa o indirectamente al odio, hostilidad, discriminación o violencia contra las personas por motivos como: el origen étnico o nacional, la pertenencia a un determinado grupo, el color de piel, la cultura, el sexo, el género, la edad, las discapacidades, la condición de vulnerabilidad, la condición social, económica, de salud o jurídica, la religión, la apariencia física, las características genéticas, la situación migratoria, el embarazo, la lengua, la tradición, la cultura, las opiniones, la orientación sexual, la identidad o filiación política, el estado civil, la situación familiar, las responsabilidades familiares, los antecedentes penales o cualquier otro motivo, las penas previstas se incrementarán hasta en dos terceras partes.",
+   "sha256": "e86e6e9d428b3c1fe92370085b20712614d0ccc89873720a82bcc508d77b262c"
+  },
+  {
+   "jurisdiction": "Chihuahua",
+   "lean_constructor": "chihuahua",
+   "law_id": "chihuahua-codigo-penal",
+   "edition": "2026-08-29",
+   "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=52963&tPub=1",
+   "kind": "neither"
+  },
+  {
+   "jurisdiction": "Ciudad de México",
+   "lean_constructor": "ciudadDeMexico",
+   "law_id": "cdmx-codigo-penal",
+   "edition": "2026-08-21",
+   "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=25361&tPub=1",
+   "kind": "neither"
+  },
+  {
+   "jurisdiction": "Coahuila",
+   "lean_constructor": "coahuila",
+   "law_id": "coahuila-codigo-penal",
+   "edition": "2026-11-06",
+   "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=124261&tPub=1",
+   "kind": "public_incitement_only",
+   "unit_id": "article:337",
+   "penalty_phrase": "prisión de tres meses a un año",
+   "text": "(Incitación a la comisión de un delito)\nSe impondrá prisión de tres meses a un año de prisión y de cincuenta a trescientos días multa, o de tres meses a un año de libertad supervisada y de cincuenta a trescientos días multa, a quien, en un lugar público, incite a otras personas a lesionar la integridad corporal de una o más personas determinadas, o a cometer uno o más delitos determinados cuyo término medio aritmético punible exceda de cinco años de prisión.\nSi la incitación es a cometer homicidio o violación, se triplicarán las penas de prisión y multa previstas en el párrafo precedente y no cabrán las penas alternativas de libertad supervisada y multa.\nSi se comete cualquiera de los delitos a que se refiere este artículo, a quien incitó a cometerlo se le considerará como determinador.",
+   "sha256": "da5b136f5cd15d4c1092769ba18eadc1440981b7f63246b065c7fa220c2d4c30"
+  },
+  {
+   "jurisdiction": "Colima",
+   "lean_constructor": "colima",
+   "law_id": "colima-codigo-penal",
+   "edition": "2026-10-10",
+   "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=102869&tPub=1",
+   "kind": "neither"
+  },
+  {
+   "jurisdiction": "Durango",
+   "lean_constructor": "durango",
+   "law_id": "durango-codigo-penal",
+   "edition": "2026-06-07",
+   "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=69042&tPub=1",
+   "kind": "standalone_apologia",
+   "unit_id": "article:288",
+   "penalty_phrase": "de tres a seis meses de prisión",
+   "text": "Se impondrá de tres a seis meses de prisión y multa de dieciocho a treinta y seis veces la Unidad de Medida y Actualización, al que provoque públicamente a cometer un delito o haga la apología de éste o de algún vicio, si el delito no se ejecutare.\nEn caso contrario, se impondrá la pena que le corresponda como instigador del delito cometido.",
+   "sha256": "6ca39101ae2186b9075f6ad1fe4e4d7eecfeeaad6e2f373300b49f41166153ed"
+  },
+  {
+   "jurisdiction": "Estado de México",
+   "lean_constructor": "estadoDeMexico",
+   "law_id": "edomex-codigo-penal",
+   "edition": "2026-11-24",
+   "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=16225&tPub=1",
+   "kind": "standalone_apologia",
+   "unit_id": "article:211-bis",
+   "penalty_phrase": "de tres a seis meses de prisión",
+   "text": "Al que provoque públicamente a cometer un delito, o haga la apología de éste o de algún vicio, si el delito no se ejecutare, se le impondrán de tres a seis meses de prisión y de treinta a sesenta días multa. En caso contrario, se impondrá la pena que le corresponda como instigador del delito cometido.\nSe excluye de este delito, al servidor público que en cumplimiento de su deber realice alguno de los actos de investigación reconocidos en el Código Nacional de Procedimientos Penales, siempre y cuando ejerza su función en términos de las disposiciones jurídicas aplicables.",
+   "sha256": "760b1c7c7ea20ebb8cbc6656c968157f5e101f265897d18eadac19236b7808a7"
+  },
+  {
+   "jurisdiction": "Guanajuato",
+   "lean_constructor": "guanajuato",
+   "law_id": "guanajuato-codigo-penal",
+   "edition": "2026-05-14",
+   "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=22399&tPub=1",
+   "kind": "neither"
+  },
+  {
+   "jurisdiction": "Guerrero",
+   "lean_constructor": "guerrero",
+   "law_id": "guerrero-codigo-penal",
+   "edition": "2026-05-22",
+   "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=104907&tPub=1",
+   "kind": "neither"
+  },
+  {
+   "jurisdiction": "Hidalgo",
+   "lean_constructor": "hidalgo",
+   "law_id": "hidalgo-codigo-penal",
+   "edition": "2026-09-25",
+   "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=5385&tPub=1",
+   "kind": "neither"
+  },
+  {
+   "jurisdiction": "Jalisco",
+   "lean_constructor": "jalisco",
+   "law_id": "jalisco-codigo-penal",
+   "edition": "2026-10-30",
+   "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=5757&tPub=1",
+   "kind": "standalone_apologia",
+   "unit_id": "article:142",
+   "penalty_phrase": "de seis meses a un año de prisión",
+   "text": "Se impondrán de seis meses a un año de prisión y multa de treinta a sesenta veces el valor diario de la Unidad de Medida y Actualización al que induzca públicamente o en espectáculo público a cometer algún delito o haga apología de éste O DE ALGÚN TIPO DE VICIO, si el delito no se ejecutare; si se ejecuta se aplicará al provocador la sanción que le corresponda por su participación en el delito cometido.",
+   "sha256": "bcb5fbf11a4114b37bcba37fef5b5fccd400bc68b9c34cc50059267d6ae3545f"
+  },
+  {
+   "jurisdiction": "Michoacán",
+   "lean_constructor": "michoacan",
+   "law_id": "michoacan-codigo-penal",
+   "edition": "2026-10-07",
+   "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=105162&tPub=1",
+   "kind": "standalone_apologia",
+   "unit_id": "article:163-quinquies",
+   "penalty_phrase": "de tres a seis meses de prisión",
+   "text": "Provocación y apología del delito.\nAl que provoque públicamente a cometer un delito, incite al consumo de sustancias ilícitas, o haga apología de éstos, se le impondrán de tres a seis meses de prisión y multa de ochenta a ciento cincuenta Unidades de Medida y Actualización, si el delito no se ejecutare; en caso contrario, se le impondrá la pena que corresponda por su participación en el delito cometido.\nSe aplicará la misma sanción a quien por medio de mantas, calcas, volantes, imágenes plasmadas, o cualquier otro medio u objeto haga alusión o promoción de grupos delictivos o personas vinculadas a los mismos.",
+   "sha256": "1dd09b0e874064c22a56d17df5ab500b1058994fd883f384c0d8dd44be943211"
+  },
+  {
+   "jurisdiction": "Morelos",
+   "lean_constructor": "morelos",
+   "law_id": "morelos-codigo-penal",
+   "edition": "2026-11-18",
+   "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=6539&tPub=1",
+   "kind": "standalone_apologia",
+   "unit_id": "article:246",
+   "penalty_phrase": "desde un tercio de la mínima y hasta un tercio de la máxima aplicable al delito exaltado",
+   "text": "Al que públicamente provoque a otro a cometer un delito o haga apología de éste, se le impondrá desde un tercio de la mínima y hasta un tercio de la máxima aplicable al delito exaltado.",
+   "sha256": "fadd0c181707213536f5c6bd427331466212e505e6641c7c79075cf4673653bf"
+  },
+  {
+   "jurisdiction": "Nayarit",
+   "lean_constructor": "nayarit",
+   "law_id": "nayarit-codigo-penal",
+   "edition": "2026-11-06",
+   "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=103393&tPub=1",
+   "kind": "standalone_apologia",
+   "unit_id": "article:238",
+   "penalty_phrase": "prisión de uno a cinco años",
+   "text": "Al que provoque públicamente a cometer algún delito o haga la apología de éste o de algún vicio, se le aplicará prisión de uno a cinco años y multa de diez a cincuenta días. Si el delito no se ejecutare en caso contrario, se aplicará al provocador la sanción anterior, sin perjuicio de la que corresponda por su participación en el delito cometido.",
+   "sha256": "a4f0eb2bd2225f96d86c9d72ad624d9236ba4aaaf308aae557e5840549b78b03"
+  },
+  {
+   "jurisdiction": "Nuevo León",
+   "lean_constructor": "nuevoLeon",
+   "law_id": "nl-codigo-penal",
+   "edition": "2026-11-13",
+   "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=7411&tPub=1",
+   "kind": "standalone_apologia",
+   "unit_id": "article:205",
+   "penalty_phrase": "PRISION DE SEIS MESES A TRES AÑOS",
+   "text": "AL QUE PROVOQUE PUBLICAMENTE A COMETER UN DELITO, O HAGA LA APOLOGIA DE ESTE O ALGUN VICIO, SE LE APLICARA PRISION DE SEIS MESES A TRES AÑOS Y MULTA DE DIEZ A CINCUENTA CUOTAS, SI EL DELITO NO SE EJECUTARE. EN CASO CONTRARIO, SE APLICARA AL PROVOCADOR LA SANCION QUE LE CORRESPONDA COMO PARTICIPE DEL DELITO COMETIDO.\nNO SE CONSIDERARA COMO DELITO LA PROVOCACION PUBLICA O PRIVADA DE LA COMISION DE UNO O MAS DELITOS, SI ACTUA EN UNA AVERIGUACION PREVIA O CARPETA DE INVESTIGACION CON LA AUTORIZACION ESCRITA DEL TITULAR DE LA FISCALIA GENERAL DE JUSTICIA DEL ESTADO DE NUEVO LEON O DE QUIEN ESTE DESIGNE MEDIANTE ACUERDO POR ESCRITO.",
+   "sha256": "2ad785d03908c2432c5daf5ef7fbd3ddcd1a033f3dd487043d7d75b3b1dbfc2e"
+  },
+  {
+   "jurisdiction": "Oaxaca",
+   "lean_constructor": "oaxaca",
+   "law_id": "oaxaca-codigo-penal",
+   "edition": "2026-07-25",
+   "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=6910&tPub=1",
+   "kind": "standalone_apologia",
+   "unit_id": "article:165-bis",
+   "penalty_phrase": "prisión de tres días a un año",
+   "text": "Al que provoque o motive públicamente a cometer un delito, o haga la apología de éste, se le aplicará prisión de tres días a un año y multa de veinte a cien veces el valor de la Unidad de Medida y Actualización vigente, si el delito no se ejecutare. En caso de que se cometa el delito, se aplicará a la persona que motivó o provocó su realización, la sanción que le corresponda por su participación en el delito cometido.\nCuando la realización de la conducta descrita en el párrafo que antecede se realice a través de videojuegos, medios electrónicos o digitales, redes sociales o cualquier otro medio que utilice una red pública o privada de telecomunicaciones, involucrando a una o varias personas menores de dieciocho años de edad o a una o varias personas que no tienen la capacidad para comprender el significado del hecho o para resistirlo, la pena de prisión y sanción pecuniaria que corresponda por el delito cometido, se impondrá al doble a la persona que motivó o provocó su realización.",
+   "sha256": "6788ab328e9598bfb987d7fbd21ae38e405bf16d7d638163d57c543d61185202"
+  },
+  {
+   "jurisdiction": "Puebla",
+   "lean_constructor": "puebla",
+   "law_id": "puebla-codigo-penal",
+   "edition": "2026-07-28",
+   "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=7625&tPub=1",
+   "kind": "standalone_apologia",
+   "unit_id": "article:229",
+   "penalty_phrase": "prisión de quince días a seis meses",
+   "text": "El que públicamente provoque a cometer un delito o haga apología de éste, o de algún vicio, o de quienes lo cometan, será sancionado con prisión de quince días a seis meses y multa de tres a treinta Unidades de Medida y Actualización, si el delito no se ejecutare. En caso contrario, se impondrá al provocador la sanción que le corresponda por su participación en el delito cometido",
+   "sha256": "811f339ae3b17dafecd5c70d84aebd6487f3c5a8c220721bd96012e126415030"
+  },
+  {
+   "jurisdiction": "Querétaro",
+   "lean_constructor": "queretaro",
+   "law_id": "queretaro-codigo-penal",
+   "edition": "2026-07-15",
+   "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=32001&tPub=1",
+   "kind": "standalone_apologia",
+   "unit_id": "article:221",
+   "penalty_phrase": "prisión de 3 meses a 1 año",
+   "text": "Al que públicamente provoque a cometer un delito o haga la apología de éste, se le impondrá prisión de 3 meses a 1 año y de 10 a 30 días multa.\nSe impondrá pena de prisión de 3 a 6 años y de 500 a 1000 días multa, al que utilice cualquier medio para convocar, organizar, promover o difundir la coordinación o ejecución de saqueos, daños, robos o cualquier acto violento que afecten supermercados, tiendas de autoservicio, mercados de alimentos, gasolineras, tiendas de abarrotes, farmacias, hospitales, comercios o cualquier otro tipo de instalaciones públicas o privadas.\nMisma pena se impondrá al que, derivado de la convocatoria realizada en términos del párrafo anterior, participe en la coordinación o ejecución de saqueos, daños o cualquier acto violento en agravio de los establecimientos señalados en el segundo párrafo.\nLas penas previstas en los supuestos anteriores, se aplicarán con independencia de las penas que le correspondan por la comisión de otros delitos.\nCuando en la ejecución de estos delitos se causen daños a bienes de uso o utilidad pública, las penas previstas se podrán incrementar hasta en una mitad de su duración y de tres a seis meses de trabajo a favor de la comunidad.",
+   "sha256": "adab0e685842f63af69031d17373c6686bdd9085f4b72dac560b93b35d16b9e6"
+  },
+  {
+   "jurisdiction": "Quintana Roo",
+   "lean_constructor": "quintanaRoo",
+   "law_id": "quintana-roo-codigo-penal",
+   "edition": "2026-04-10",
+   "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=7189&tPub=1",
+   "kind": "neither"
+  },
+  {
+   "jurisdiction": "San Luis Potosí",
+   "lean_constructor": "sanLuisPotosi",
+   "law_id": "san-luis-potosi-codigo-penal",
+   "edition": "2026-12-01",
+   "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=102687&tPub=1",
+   "kind": "standalone_apologia",
+   "unit_id": "article:188",
+   "penalty_phrase": "de tres meses a un año de prisión",
+   "text": "Comete el delito de provocación de un delito y apología del mismo, o de algún vicio, quien provoca públicamente a otro a cometer un delito, o hace la apología de éste, o de algún vicio, si el delito no se ejecuta.\nEste delito se sancionará con una pena de tres meses a un año de prisión y sanción pecuniaria de treinta a cien días del valor de la unidad de medida de actualización.\nLas penas previstas en el presente artículo se aumentarán hasta en una mitad más cuando:\nLa conducta se dirija intencionalmente a menores de dieciocho años de edad, o a personas que no tengan la capacidad para comprender el significado del hecho; o\nEl responsable tenga el carácter de servidor público y cometa el delito en ejercicio de sus funciones o mediante el uso de recursos e infraestructura institucionales. En este caso, se impondrá además como sanción, la destitución e inhabilitación para el desempeño de cualquier cargo, empleo, o comisión pública por un periodo igual al de la sanción privativa de la libertad impuesta.",
+   "sha256": "64da2935b12ce4ce28c065b8da04c27d7fdc990f03d0bb5c0337e5c7b6124994"
+  },
+  {
+   "jurisdiction": "Sinaloa",
+   "lean_constructor": "sinaloa",
+   "law_id": "sinaloa-codigo-penal",
+   "edition": "2026-10-07",
+   "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=6529&tPub=1",
+   "kind": "standalone_apologia",
+   "unit_id": "article:254",
+   "penalty_phrase": "prisión de tres meses a dos años",
+   "text": "Al que provoque públicamente a cometer un delito o haga apología de éste o de algún vicio, se le aplicará prisión de tres meses a dos años y de diez a cincuenta días multa, si el delito no se ejecutare.",
+   "sha256": "daa496e501942e0a02ecc23aff65ad56e259c3f72c082a1db551f4adc1032e6a"
+  },
+  {
+   "jurisdiction": "Sonora",
+   "lean_constructor": "sonora",
+   "law_id": "sonora-codigo-penal",
+   "edition": "2026-06-11",
+   "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=8458&tPub=1",
+   "kind": "standalone_apologia",
+   "unit_id": "article:175",
+   "penalty_phrase": "de diez a ciento ochenta jornadas de trabajo en favor de la comunidad",
+   "text": "Al que provoque públicamente a cometer un delito, haga la apología de éste o de algún vicio, se le aplicará, si el delito no se ejecutare, de diez a ciento ochenta jornadas de trabajo en favor de la comunidad; en caso contrario, se aplicará al provocador la sanción que corresponda por su participación en el delito cometido.",
+   "sha256": "b34ff8c4a361f68e3602b5ccb3be35af28b00e62b23e9d9e2cc4c59a6692decc"
+  },
+  {
+   "jurisdiction": "Tabasco",
+   "lean_constructor": "tabasco",
+   "law_id": "tabasco-codigo-penal",
+   "edition": "2026-09-12",
+   "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=12339&tPub=1",
+   "kind": "standalone_apologia",
+   "unit_id": "article:230",
+   "penalty_phrase": "de cuatro meses a un año de semilibertad",
+   "text": "Al que públicamente provoque a otro a cometer un delito, o haga apología de éste se le aplicará de cuatro meses a un año de semilibertad.",
+   "sha256": "5d0bea7508cd8eb3ce673358aeafa5248b3bf4d2520b7fe30cec9aedeefc7da8"
+  },
+  {
+   "jurisdiction": "Tamaulipas",
+   "lean_constructor": "tamaulipas",
+   "law_id": "tamaulipas-codigo-penal",
+   "edition": "2026-12-04",
+   "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=7985&tPub=1",
+   "kind": "standalone_apologia",
+   "unit_id": "article:202",
+   "penalty_phrase": "de tres días a un año de prisión",
+   "text": "Al que provoque públicamente a cometer un delito, o haga la apología de éste o de algún vicio, se le impondrá una sanción de tres días a un año de prisión y multa de uno a treinta veces el valor diario de la Unidad de Medida y Actualización si el delito no se ejecutare. En caso contrario, se le impondrá al provocador la sanción que le corresponda por su participación en el delito cometido.",
+   "sha256": "22f3d6ad3a3f87940fffbb371572ce55d3fd5d53023c5f78bf9ff477dcb322a1"
+  },
+  {
+   "jurisdiction": "Tlaxcala",
+   "lean_constructor": "tlaxcala",
+   "law_id": "tlaxcala-codigo-penal",
+   "edition": "2026-06-05",
+   "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=94534&tPub=1",
+   "kind": "standalone_apologia",
+   "unit_id": "article:359",
+   "penalty_phrase": "de tres a seis meses de prisión",
+   "text": "Se impondrá de tres a seis meses de prisión y multa de dieciocho a treinta y seis veces el valor de la Unidad de Medida y Actualización, a quien provoque públicamente a cometer un delito o haga la apología de éste o de algún vicio, si el delito no se ejecutare.\nEn caso contrario, se impondrá la pena que le corresponda como instigador del delito cometido.",
+   "sha256": "5c5952b0d8f691139dd4bd55670dccd4820574c3a73690978a39eb85df936fa9"
+  },
+  {
+   "jurisdiction": "Veracruz",
+   "lean_constructor": "veracruz",
+   "law_id": "veracruz-codigo-penal",
+   "edition": "2026-10-19",
+   "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=37430&tPub=1",
+   "kind": "standalone_apologia",
+   "unit_id": "article:268",
+   "penalty_phrase": "de uno a tres años de prisión",
+   "text": "A quien públicamente incite a cometer un delito o haga apología de éste o de un vicio, se le impondrán de uno a tres años de prisión y multa hasta de cuarenta días de salario.",
+   "sha256": "3c651008c39675f70e86a3a1fad2f103334c2f42535eb0f827471e632d2de40a"
+  },
+  {
+   "jurisdiction": "Yucatán",
+   "lean_constructor": "yucatan",
+   "law_id": "yucatan-codigo-penal",
+   "edition": "2026-11-03",
+   "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=17049&tPub=1",
+   "kind": "public_incitement_only",
+   "unit_id": "article:298",
+   "penalty_phrase": "prisión de uno a cuatro años",
+   "text": "Se sancionará con prisión de uno a cuatro años o de cincuenta a doscientos días-multa y de cincuenta a doscientos días de trabajo en favor de la comunidad, a quien difunda información que ataque a la moral, lesione derechos de terceros, falte al respeto de la vida privada de una o varias personas, provoque algún delito, tenga carácter sedicioso o de alguna otra forma perturbe el orden público.\nSe consideran de carácter sedicioso las informaciones que inciten a las personas para impedir u obstaculizar la aplicación de las leyes, impedir a la autoridad el libre ejercicio de sus funciones o evitar el cumplimento de alguna providencia judicial o administrativa.\nPara los efectos de este artículo se consideran que faltan al respeto a la vida privada las informaciones que penetran en la intimidad del hogar o en la conducta social de las personas o que tiendan a exhibirlas, a menoscabar su reputación o dañarlas en sus relaciones sociales.",
+   "sha256": "0a8759f7e4f2d45b2145e4b1aec56998ac355ca6bf739593884d5193a8381da0"
+  },
+  {
+   "jurisdiction": "Zacatecas",
+   "lean_constructor": "zacatecas",
+   "law_id": "zacatecas-codigo-penal",
+   "edition": "2026-09-16",
+   "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=8288&tPub=1",
+   "kind": "standalone_apologia",
+   "unit_id": "article:190",
+   "penalty_phrase": "de tres a seis meses de prisión",
+   "text": "Al que provoque públicamente a cometer un delito, o haga la apología de éste o de algún vicio, se le aplicarán de tres a seis meses de prisión y multa de cien a doscientas cuotas, si el delito no se ejecutare; en caso contrario se aplicará al provocador la sanción que le corresponda por su participación en el delito cometido.",
+   "sha256": "e79f07b2cdf1671f79c9289a535a062eea264bc368607e39924dc8a37e424636"
+  }
+ ],
+ "corpus_quotes": [
+  {
+   "id": "cpeum_6",
+   "law_id": "cpeum",
+   "unit_id": "article:6o",
+   "edition": "2026-10-07",
+   "quote": "La manifestación de las ideas no será objeto de ninguna inquisición judicial o administrativa, sino en el caso de que ataque a la moral, la vida privada o los derechos de terceros, provoque algún delito, o perturbe el orden público; el derecho de réplica será ejercido en los términos dispuestos por la ley. El derecho a la información será garantizado por el Estado.",
+   "sha256": "4d504b30ec40471ad7698105ba5dcf06775705f7a0c6fbaaa676323a0bfdcf3f"
+  },
+  {
+   "id": "cpeum_7",
+   "law_id": "cpeum",
+   "unit_id": "article:7o",
+   "edition": "2026-10-07",
+   "quote": "Es inviolable la libertad de difundir opiniones, información e ideas, a través de cualquier medio. No se puede restringir este derecho por vías o medios indirectos, tales como el abuso de controles oficiales o particulares, de papel para periódicos, de frecuencias radioeléctricas o de enseres y aparatos usados en la difusión de información o por cualesquiera otros medios y tecnologías de la información y comunicación encaminados a impedir la transmisión y circulación de ideas y opiniones.\nNinguna ley ni autoridad puede establecer la previa censura, ni coartar la libertad de difusión, que no tiene más límites que los previstos en el primer párrafo del artículo 6o. de esta Constitución. En ningún caso podrán secuestrarse los bienes utilizados para la difusión de información, opiniones e ideas, como instrumento del delito.",
+   "sha256": "b1705646c2461d6d0905aec7b5773281b7e8cf4877b129b762b69e8fca9941b3"
+  },
+  {
+   "id": "cpeum_14",
+   "law_id": "cpeum",
+   "unit_id": "article:14",
+   "edition": "2026-10-07",
+   "quote": "En los juicios del orden criminal queda prohibido imponer, por simple analogía, y aún por mayoría de razón, pena alguna que no esté decretada por una ley exactamente aplicable al delito de que se trata.",
+   "sha256": "06c0eef4fe30329e13b8e4a57cebde89a894ce425f721b158fdf9aac2cb3a6b2"
+  },
+  {
+   "id": "morelos_246_bis",
+   "law_id": "morelos-codigo-penal",
+   "unit_id": "article:246-bis",
+   "edition": "2026-11-18",
+   "quote": "Además de lo previsto en el artículo inmediato anterior, comete el delito de provocación o apología del delito quien, en eventos abiertos al público, difunda o propague mensajes, contenidos o expresiones que, mediante la exaltación, justificación, promoción o alabanza, inciten a la comisión de algún delito previsto en este Código o hagan apología de dicho delito o de personas vinculadas con la delincuencia organizada, a través de interpretaciones musicales, en estos casos, se impondrá una pena de seis meses a un año de prisión y de 200 a 500 veces el valor diario de la Unidad de Medida y Actualización, siempre que el delito objeto de la apología no se haya consumado.\nEn caso de que el delito propiciado se cometa, se impondrá al responsable de la apología en términos del presente artículo, la pena prevista para el delito consumado, atendiendo para su individualización a su calidad de instigador y al grado de participación que haya tenido en su comisión.\nLas penas de prisión y multa establecidas en el primer párrafo se aumentarán hasta en una mitad cuando el evento público esté dirigido a niñas, niños o adolescentes, o cuando la apología promueva de manera explícita a un grupo delictivo organizado, identificado o identificable.\nNo se configurará este delito cuando los mensajes, contenidos o expresiones difundidos tengan una finalidad informativa, periodística, crítica o de denuncia social, siempre que no tengan como propósito incitar o promover la comisión de delitos o ensalzar a personas vinculadas con la delincuencia organizada.",
+   "sha256": "1a7a81c17efac13995f101a99970f15e17aecfa4b4ea2952335cbcd9f2ec78bf"
+  },
+  {
+   "id": "morelos_106",
+   "law_id": "morelos-codigo-penal",
+   "unit_id": "article:106",
+   "edition": "2026-11-18",
+   "quote": "Al que prive de la vida a otro se le impondrán de veinte a cuarenta años de prisión y multa de mil a diez mil Unidades de Medida y Actualización.",
+   "sha256": "3c39484bbfcd652669b7445060857df3781328d27d34742f721c58f790c3270a"
+  },
+  {
+   "id": "morelos_174_i",
+   "law_id": "morelos-codigo-penal",
+   "unit_id": "article:174",
+   "edition": "2026-11-18",
+   "quote": "De seis meses a un año de prisión, de quince a noventa días de trabajo en favor de la comunidad, así como de diez a cincuenta días-multa, cuando el valor de la cosa no exceda de veinte veces el salario mínimo, o no sea posible determinar su valor;",
+   "sha256": "46a575c83cb095f28d36b2030361f7ea6d7451f5cfc52deb9477894b7aa7d91b"
+  },
+  {
+   "id": "michoacan_163_sexies",
+   "law_id": "michoacan-codigo-penal",
+   "unit_id": "article:163-sexies",
+   "edition": "2026-10-07",
+   "quote": "Quedan exceptuados de lo establecido en el artículo anterior y en la fracción IX del artículo 24, quienes informen en cualquier medio de comunicación, en ejercicio legítimo de su profesión u oficio periodísticos, atendiendo al derecho a la información.",
+   "sha256": "dceb9576fe20db4ffdeb03a745a9bd2d3810c49acfed5d02f2d8fc99ba7440fc"
+  },
+  {
+   "id": "tabasco_19",
+   "law_id": "tabasco-codigo-penal",
+   "unit_id": "article:19",
+   "edition": "2026-09-12",
+   "quote": "La semilibertad consiste en la privación de libertad alternada con tratamiento en libertad. Se aplicará y se cumplirá, según las circunstancias del caso, de la manera siguiente: externación durante la semana de trabajo o educativa y reclusión de fin de semana; salida de fin de semana, con reclusión durante el resto de la semana; salida diurna con reclusión nocturna; o salida nocturna y reclusión diurna.",
+   "sha256": "4ca86b6276350908c32383cbc1ba31d39b025ddd9b2dad374d0a36cccf156c54"
+  },
+  {
+   "id": "yucatan_217",
+   "law_id": "yucatan-codigo-penal",
+   "unit_id": "article:217",
+   "edition": "2026-11-03",
+   "quote": "(DEROGADO, D.O. 7 DE DICIEMBRE DE 2010)",
+   "sha256": "441b7581d36c0f76f28271b8dfd6c5a05e1b7e41cd17dbbf126824a704b4309e",
+   "note_es": "Artículo derogado. Contenía este delito."
+  },
+  {
+   "id": "guerrero_203_violencia_mediatica",
+   "law_id": "guerrero-codigo-penal",
+   "unit_id": "article:203",
+   "edition": "2026-05-22",
+   "quote": "Violencia mediática: Se entiende como todo acto a través de cualquier medio de comunicación, que de manera directa o indirecta promueva estereotipos sexistas, haga apología de la violencia contra las mujeres y las niñas, produzca o permita la producción y difusión de discurso de odio sexista, discriminación de género o desigualdad entre mujeres y hombres, que cause daño a las mujeres y niñas de tipo psicológico, sexual, físico, económico, patrimonial o feminicida. La violencia mediática se ejerce por cualquier persona física o moral que utilice un medio de comunicación para producir y difundir contenidos que atentan contra la autoestima, salud, integridad, libertad y seguridad de las mujeres y niñas, que impide su desarrollo y que atenta contra la igualdad;",
+   "sha256": "bea5be8dc5c968d91b309d29dc3e7882c4f05497ad99b33a2a1068b19f270c23",
+   "note_es": "Única otra mención de «apología» en los 33 códigos, dentro de una definición del delito de violencia de género."
+  }
+ ],
+ "scjn_ruling": {
+  "case": "AI 48/2026",
+  "ruling_date": "2026-09-28",
+  "law_id": "jalisco-codigo-penal",
+  "unit_id": "article:142",
+  "struck_words": "O DE ALGÚN TIPO DE VICIO",
+  "effects_from": "2026-03-08",
+  "official_note": "(NOTA: EL 28 DE SEPTIEMBRE DE 2026, EL PLENO DE LA SUPREMA CORTE DE JUSTICIA DE LA NACIÓN, EN EL APARTADO VIII, ASÍ COMO EN LOS RESOLUTIVOS SEGUNDO Y TERCERO DE LA SENTENCIA DICTADA AL RESOLVER LA ACCIÓN DE INCONSTITUCIONALIDAD 48/2026, DECLARÓ LA INVALIDEZ DE LA PORCIÓN NORMATIVA DE ESTE ARTÍCULO INDICADA CON MAYÚSCULAS, LA CUAL SURTIÓ EFECTOS RETROACTIVOS AL 8 DE MARZO DE 2026, FECHA EN LA QUE ENTRÓ EN VIGOR EL DECRETO NÚMERO 30134/LXIV/26, DE ACUERDO A LAS CONSTANCIAS QUE OBRAN EN LA SECRETARÍA GENERAL DE ACUERDOS DE LA SUPREMA CORTE DE JUSTICIA DE LA NACIÓN. DICHA SENTENCIA PUEDE SER CONSULTADA EN LA DIRECCIÓN ELECTRÓNICA https://www.scjn.gob.mx/).",
+  "sha256": "7e7581593514ba3252d13fcaf020ee7f6dcef1c4e5b0ab6c09c1dd58d0b6b35e"
+ },
+ "treaty_quote": {
+  "id": "cadh_13_5",
+  "instrument": "Convención Americana sobre Derechos Humanos",
+  "dof_cod_nota": 4645612,
+  "publication_date": "1981-05-07",
+  "url": "https://dof.gob.mx/nota_detalle.php?codigo=4645612&fecha=07/05/1981",
+  "quote": "5. Estará prohibida por la ley toda propaganda en favor de la guerra y toda apología del odio nacional, racial o religioso que constituyan incitaciones a la violencia o cualquier otra acción ilegal similar contra cualquier persona o grupo de personas, por ningún motivo, inclusive los de raza color, religión, idioma u origen nacional.",
+  "sha256": "22407dcf0148af0f33aa4a44bc5bae35059c8d7ed61031b57e421d1754072ca5"
+ },
+ "limitations_es": [
+  "Que una obra «elogie» un delito es un dato de entrada del modelo. Ningún teorema lo decide.",
+  "No se modelan multas, agravantes, el elogio de personas que cometen delitos ni la parte general de cada código.",
+  "El artículo 246 BIS de Morelos empieza con «Además de lo previsto en el artículo inmediato anterior». Se lee como regla especial para la música; si se sumara al 246, la canción tampoco tendría tope.",
+  "El artículo 298 de Yucatán se aplica a quien difunde «información»; el modelo no trata una novela como información."
+ ]
+}

@@ -9,6 +9,8 @@ Fails closed if:
   3. `reviews/reform_ci_scorecard_2024_2026.json` fails internal aggregate invariants.
   4. `MxLaw/Sgmm2026.lean` or `MxLaw/ImssBienestar2026.lean` drifts from the DOF texts pinned in
      `reviews/dof_2026_12/` (hashes, quotes, dates, printed structure, theorem list).
+  5. `MxLaw/ApologiaDelito33.lean` drifts from the article texts of the 33 penal codes pinned in
+     `reviews/apologia_delito_33_audit.json` (every flag and penalty is derived again from the text).
 
 Zero external Python dependencies (stdlib only).
 """
@@ -876,6 +878,144 @@ def check_dof_december_2026_parity() -> None:
     print(f"[evidence parity] DOF December 2026 (notas 5808800 and 5808618): 2 pinned texts + {totals['decree']} verbatim decree quotes + {totals['corpus']} earlier-text quotes ({mode}) + {totals['findings']} findings + {totals['theorems']} audited Lean theorems verified.")
 
 
+def check_apologia_delito_33_parity() -> None:
+    """MxLaw.ApologiaDelito33 against the pinned text of each article: flags and penalties are derived again."""
+    import csv
+    import hashlib
+
+    def sha(text: str) -> str:
+        return hashlib.sha256(text.encode("utf8")).hexdigest()
+
+    audit = json.loads((ROOT / "reviews/apologia_delito_33_audit.json").read_text("utf8"))
+    src = (ROOT / "MxLaw/ApologiaDelito33.lean").read_text("utf8")
+    assert audit["schema_version"] == 1 and audit["lean_module"] == "MxLaw.ApologiaDelito33"
+    codes = audit["codes"]
+    with (ROOT / "data/laws.csv").open(encoding="utf8", newline="") as fh:
+        laws = {r["law_id"]: r for r in csv.DictReader(fh)}
+
+    # Rows of the Lean table, as {field: literal}.
+    table = re.search(r"^def rule : Jurisdiction → Rule\n(.*?)\n\n", src, re.M | re.S)[1]
+    lean = {}
+    for ctor, fields in re.findall(r"\| \.(\w+) =>\s*\{(.*?)\}", table, re.S):
+        lean[ctor] = dict(re.findall(r'(\w+) := ("[^"]*"|some "[^"]*"|\.\w+(?: (?:\d+|\(\w+ \d+\)))*|true)', fields))
+    assert len(codes) == len(lean) == 33 and {c["lean_constructor"] for c in codes} == set(lean)
+
+    words = {"uno": 1, "un": 1, "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "seis": 6, "diez": 10, "quince": 15,
+             "veinticuatro": 24, "ciento cuarenta y cuatro": 144, "ciento ochenta": 180}
+    units = {"día": 1, "días": 1, "mes": 30, "meses": 30, "año": 360, "años": 360}
+    number = "|".join(sorted(words, key=len, reverse=True)) + r"|\d+"
+    phrase_re = re.compile(rf"(?:de|prisión de) ({number})(?: (días?|mes(?:es)?|años?))? a ({number})(?: (días?|mes(?:es)?|años?))?(?: |$)")
+
+    def value(word: str) -> int:
+        return int(word) if word.isdigit() else words[word]
+
+    def lean_days(term: str) -> int:
+        unit, count = term.strip("()").split()
+        return int(count) * {"days": 1, "months": 30, "years": 360}[unit]
+
+    def lean_penalty(literal: str) -> tuple:
+        name, _, args = literal[1:].partition(" ")
+        nums = re.findall(r"\(\w+ \d+\)|\d+", args)
+        return (name, *(lean_days(x) if x.startswith("(") else int(x) for x in nums))
+
+    def text_penalty(phrase: str) -> tuple:
+        low = phrase.lower().replace("prision", "prisión")
+        if "tercio" in low:
+            return ("thirdOfPraisedCrime",)
+        m = phrase_re.search(low)
+        assert m, phrase
+        lo, lo_unit, hi, hi_unit = m.groups()
+        if "jornadas" in low:
+            return ("communityWork", value(lo), value(hi))
+        name = "semiLiberty" if "semilibertad" in low else "prison"
+        return (name, value(lo) * units[lo_unit or hi_unit], value(hi) * units[hi_unit])
+
+    apologia = re.compile(r"\b(?:haga|hace) (?:la )?apolog[ií]a|apología del delito quien", re.I)
+    vicio = re.compile(r"\bvicio\b|conductas viciosas", re.I)
+    for c in codes:
+        row, name = lean[c["lean_constructor"]], c["jurisdiction"]
+        assert row["lawId"] == f'"{c["law_id"]}"' and row["edition"] == f'"{c["edition"]}"', name
+        assert laws[c["law_id"]]["edition_published_at"] == c["edition"], name
+        kind = {"standalone_apologia": ".standaloneApologia", "public_incitement_only": ".publicIncitementOnly"}.get(c["kind"])
+        assert row.get("kind") == kind, name
+        if kind is None:
+            assert set(row) == {"lawId", "edition"} and "text" not in c, name
+            continue
+        text = c["text"]
+        assert sha(text) == c["sha256"] and row["article"] == f'some "{c["unit_id"].removeprefix("article:")}"', name
+        derived = {
+            "definesApologia": "Se entiende por apología" in text,
+            "requiresDirectIncitement": "sólo será delictiva" in text and "constituye una incitación directa" in text,
+            "hasCulturalSafeHarbor": bool(re.search(r"No se configurará el delito cuando .*\bcultural\b", text)),
+            "punishesUndefinedVicio": bool(vicio.search(text)),
+            "vicioStruckByScjn": audit["scjn_ruling"]["law_id"] == c["law_id"],
+            "coversPrivateSpeech": "de manera pública o privada incite" in text,
+            "onlyAtPublicShows": "en el contexto de espectáculos abiertos al público" in text,
+            "publicidadOnlyOnProvocar": bool(re.search(r"\b(?:provo(?:que|ca)|motive|induzca) p[uú]blicamente", text, re.I)),
+            # Nayarit prints the condition in a second sentence, so it does not limit the penalty.
+            "onlyIfCrimeNotCommitted": bool(re.search(r"no se (?:ejecut|haya ejecutado)", text, re.I)) and c["law_id"] != "nayarit-codigo-penal",
+        }
+        assert (kind == ".standaloneApologia") == bool(apologia.search(text)), name
+        for field, expected in derived.items():
+            assert (row.get(field) == "true") == expected, f"{name}: {field}"
+        assert c["penalty_phrase"] in text and lean_penalty(row["penalty"]) == text_penalty(c["penalty_phrase"]), name
+    by = {c["law_id"]: c for c in codes}
+    assert "multa de diez a cincuenta días. Si el delito no se ejecutare en caso contrario, se aplicará" in by["nayarit-codigo-penal"]["text"]
+    assert "si la violencia, el delito, la apología de éste o algún vicio no se ejecutare" in by["chiapas-codigo-penal"]["text"]
+    assert "cualquier otro medio u objeto haga alusión o promoción de grupos delictivos" in by["michoacan-codigo-penal"]["text"]
+    assert "en forma directa o indirecta, incite" in by["baja-california-sur-codigo-penal"]["text"]
+
+    quotes = {q["id"]: q for q in audit["corpus_quotes"]}
+    for q in [*quotes.values(), audit["treaty_quote"]]:
+        assert q["sha256"] == sha(q["quote"]), q["id"]
+    bis = quotes["morelos_246_bis"]["quote"]
+    assert "a través de interpretaciones musicales" in bis and "una pena de seis meses a un año de prisión" in bis
+    assert "finalidad informativa, periodística, crítica o de denuncia social" in bis and "cultural" not in bis and "artístic" not in bis
+    assert "de veinte a cuarenta años de prisión" in quotes["morelos_106"]["quote"]
+    assert "DEROGADO" in quotes["yucatan_217"]["quote"] and "provoque algún delito" in quotes["cpeum_6"]["quote"]
+    assert "que constituyan incitaciones a la violencia" in audit["treaty_quote"]["quote"]
+    ruling = audit["scjn_ruling"]
+    assert ruling["sha256"] == sha(ruling["official_note"]) and ruling["case"].removeprefix("AI ") in ruling["official_note"]
+    assert ruling["struck_words"] in by["jalisco-codigo-penal"]["text"]
+
+    t = audit["totals"]
+    kinds = Counter(c["kind"] for c in codes)
+    assert (t["codes"], t["standalone_apologia"], t["public_incitement_only"], t["neither"]) == (
+        33, kinds["standalone_apologia"], kinds["public_incitement_only"], kinds["neither"]) == (33, 23, 3, 7)
+    printed = sum(1 for r in lean.values() if "punishesUndefinedVicio" in r)
+    guards = ("definesApologia", "requiresDirectIncitement", "hasCulturalSafeHarbor")
+    exposed = {k for k, r in lean.items() if r.get("kind") == ".standaloneApologia" and not any(g in r for g in guards)}
+    listed = re.findall(r"\.(\w+)", re.search(r"def exposedCodes : List Jurisdiction :=\n(.*?)\]", src, re.S)[1])
+    assert t["vicio_printed"] == printed == 18 and t["vicio_after_ai_48_2026"] == printed - 1
+    assert t["exposed_codes"] == len(listed) == 21 and set(listed) == exposed
+
+    declared = set(re.findall(r"^theorem (\w+)", src, re.M))
+    audited = set(re.findall(r"^#print axioms MxLaw\.ApologiaDelito33\.(\w+)$", (ROOT / "Audit.lean").read_text("utf8"), re.M))
+    findings = audit["findings"]
+    assert audited == declared and {x for f in findings for x in f["lean_theorems"]} == {f"MxLaw.ApologiaDelito33.{x}" for x in declared}
+    assert [f["order"] for f in findings] == list(range(1, len(findings) + 1))
+    assert all(0 < len(f["short_title_es"]) <= 60 for f in findings)
+
+    mode = "hash only, CI stdlib-only mode"
+    parquet_path = ROOT.parent / "mx-law-compiler" / "build" / "tables" / "unit_texts.parquet"
+    if parquet_path.exists():
+        try:
+            import polars as pl
+            bodies = pl.read_parquet(parquet_path).filter(pl.col("law_id").is_in([*by, "cpeum"]))
+            pinned = [(c["law_id"], c["unit_id"], c["text"]) for c in codes if "text" in c]
+            pinned += [(q["law_id"], q["unit_id"], q["quote"]) for q in quotes.values()]
+            for law_id, unit_id, quote in pinned:
+                row = bodies.filter((pl.col("law_id") == law_id) & (pl.col("unit_id") == unit_id))
+                assert row.height == 1 and quote in row["body_text"][0], f"{law_id} {unit_id} not verbatim"
+            # No article outside the pinned ones mentions apología.
+            hits = bodies.filter(pl.col("unit_id").str.starts_with("article:") & pl.col("body_text").str.contains("(?i)apolog[ií]a"))
+            assert set(hits.select("law_id", "unit_id").rows()) <= {(a, b) for a, b, _ in pinned}
+            mode = "verbatim parquet"
+        except ImportError:
+            pass
+    print(f"[evidence parity] Apología del delito: 33 penal codes, {sum('text' in c for c in codes)} pinned articles with flags and penalties derived from the text, {len(quotes) + 1} further quotes ({mode}), {len(findings)} findings, {len(declared)} audited Lean theorems verified.")
+
+
 check_scjn_parity()
 check_reglamentos_parity()
 check_scorecard_invariants()
@@ -884,4 +1024,5 @@ check_carbon_optimization_parity()
 check_sgmm_reform_parity()
 check_calendario_2027_parity()
 check_dof_december_2026_parity()
+check_apologia_delito_33_parity()
 print("Evidence-to-Lean parity passed cleanly.")
