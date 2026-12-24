@@ -1,0 +1,4123 @@
+{
+ "schema_version": 1,
+ "description": "Worked and boundary cases for mxlaw-calc. The expected values were calculated from the statutes, with the arithmetic in `derivation`, and by benchmarks/oracle.py for the three calculators with amounts. They were not copied from the output of Lean. They are not official examples and no second person has reviewed them.",
+ "status_values": [
+  "ok",
+  "invalid_input",
+  "unsupported"
+ ],
+ "minimum_cases": 111,
+ "cases": [
+  {
+   "id": "isr-first-centavo",
+   "calculator": "isr_payroll_2026",
+   "facts": "Lowest income of the tariff, one centavo.",
+   "input": {
+    "gross_monthly_cents": 1
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "isr_before_subsidy_cents": 0,
+     "subsidy_credit_cents": 53565,
+     "isr_withheld_cents": 0,
+     "net_pay_cents": 1,
+     "effective_rate_bps": 0
+    }
+   },
+   "derivation": "First bracket: 0 + (1 - 1) x 1.92% = 0.",
+   "sources": [
+    "RMF 2026 Anexo 8 (DOF 2025-12-28)",
+    "LISR Art. 96"
+   ]
+  },
+  {
+   "id": "isr-bracket-1-top",
+   "calculator": "isr_payroll_2026",
+   "facts": "Top of the first bracket, no subsidy.",
+   "input": {
+    "gross_monthly_cents": 84459,
+    "subsidy_eligible": false
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "isr_before_subsidy_cents": 1621,
+     "subsidy_credit_cents": 0,
+     "isr_withheld_cents": 1621,
+     "net_pay_cents": 82838,
+     "effective_rate_bps": 191
+    }
+   },
+   "derivation": "(84459 - 1) x 192 / 10000 = 1621.59, truncated.",
+   "sources": [
+    "RMF 2026 Anexo 8 (DOF 2025-12-28)",
+    "LISR Art. 96"
+   ]
+  },
+  {
+   "id": "isr-bracket-2-bottom",
+   "calculator": "isr_payroll_2026",
+   "facts": "First centavo of the second bracket, no subsidy.",
+   "input": {
+    "gross_monthly_cents": 84460,
+    "subsidy_eligible": false
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "isr_before_subsidy_cents": 1622,
+     "subsidy_credit_cents": 0,
+     "isr_withheld_cents": 1622,
+     "net_pay_cents": 82838,
+     "effective_rate_bps": 192
+    }
+   },
+   "derivation": "Fixed fee of the second bracket, 16.22.",
+   "sources": [
+    "RMF 2026 Anexo 8 (DOF 2025-12-28)",
+    "LISR Art. 96"
+   ]
+  },
+  {
+   "id": "isr-bracket-2-top",
+   "calculator": "isr_payroll_2026",
+   "facts": "Top of the second bracket, no subsidy.",
+   "input": {
+    "gross_monthly_cents": 716851,
+    "subsidy_eligible": false
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "isr_before_subsidy_cents": 42095,
+     "subsidy_credit_cents": 0,
+     "isr_withheld_cents": 42095,
+     "net_pay_cents": 674756,
+     "effective_rate_bps": 587
+    }
+   },
+   "derivation": "1622 + (716851 - 84460) x 640 / 10000 = 42095.02, truncated.",
+   "sources": [
+    "RMF 2026 Anexo 8 (DOF 2025-12-28)",
+    "LISR Art. 96"
+   ]
+  },
+  {
+   "id": "isr-zero-tax-ceiling",
+   "calculator": "isr_payroll_2026",
+   "facts": "Last income whose tax the subsidy covers in full.",
+   "input": {
+    "gross_monthly_cents": 822283
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "isr_before_subsidy_cents": 53565,
+     "subsidy_credit_cents": 53565,
+     "isr_withheld_cents": 0,
+     "net_pay_cents": 822283,
+     "effective_rate_bps": 0
+    }
+   },
+   "derivation": "42095 + (822283 - 716852) x 1088 / 10000 = 53565.89, truncated to 53565, equal to the subsidy.",
+   "sources": [
+    "RMF 2026 Anexo 8 (DOF 2025-12-28)",
+    "LISR Art. 96",
+    "Decreto del subsidio para el empleo (DOF 2025-12-31)"
+   ]
+  },
+  {
+   "id": "isr-first-taxed-centavo",
+   "calculator": "isr_payroll_2026",
+   "facts": "One centavo more than the previous case.",
+   "input": {
+    "gross_monthly_cents": 822284
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "isr_before_subsidy_cents": 53566,
+     "subsidy_credit_cents": 53565,
+     "isr_withheld_cents": 1,
+     "net_pay_cents": 822283,
+     "effective_rate_bps": 0
+    }
+   },
+   "derivation": "Tax 53566.00 less subsidy 53565 leaves one centavo.",
+   "sources": [
+    "RMF 2026 Anexo 8 (DOF 2025-12-28)",
+    "LISR Art. 96",
+    "Decreto del subsidio para el empleo (DOF 2025-12-31)"
+   ]
+  },
+  {
+   "id": "isr-minimum-wage-month",
+   "calculator": "isr_payroll_2026",
+   "facts": "Thirty days of the general minimum wage of 2026.",
+   "input": {
+    "gross_monthly_cents": 945120
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "isr_before_subsidy_cents": 66930,
+     "subsidy_credit_cents": 53565,
+     "isr_withheld_cents": 13365,
+     "net_pay_cents": 931755,
+     "effective_rate_bps": 141
+    }
+   },
+   "derivation": "42095 + (945120 - 716852) x 1088 / 10000 = 66930.55; 66930 - 53565 = 13365. Withholding on the minimum wage is barred by LISR Art. 96, which the calculator does not apply: it sees an amount, not a wage category.",
+   "sources": [
+    "RMF 2026 Anexo 8 (DOF 2025-12-28)",
+    "LISR Art. 96",
+    "Decreto del subsidio para el empleo (DOF 2025-12-31)"
+   ]
+  },
+  {
+   "id": "isr-subsidy-limit",
+   "calculator": "isr_payroll_2026",
+   "facts": "Gross pay exactly at the limit of the subsidy, MXN 11,492.66.",
+   "input": {
+    "gross_monthly_cents": 1149266
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "isr_before_subsidy_cents": 89141,
+     "subsidy_credit_cents": 53565,
+     "isr_withheld_cents": 35576,
+     "net_pay_cents": 1113690,
+     "effective_rate_bps": 309,
+     "in_subsidy_dead_zone": false
+    },
+    "warnings": [
+     "subsidy_cliff_at_limit"
+    ],
+    "no_warnings": [
+     "subsidy_dead_zone"
+    ]
+   },
+   "derivation": "42095 + (1149266 - 716852) x 1088 / 10000 = 89141.64; 89141 - 53565 = 35576; net 1113690.",
+   "sources": [
+    "RMF 2026 Anexo 8 (DOF 2025-12-28)",
+    "LISR Art. 96",
+    "Decreto del subsidio para el empleo (DOF 2025-12-31)"
+   ]
+  },
+  {
+   "id": "isr-subsidy-cliff",
+   "calculator": "isr_payroll_2026",
+   "facts": "One centavo over the limit, MXN 11,492.67.",
+   "input": {
+    "gross_monthly_cents": 1149267
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "isr_before_subsidy_cents": 89141,
+     "subsidy_credit_cents": 0,
+     "isr_withheld_cents": 89141,
+     "net_pay_cents": 1060126,
+     "effective_rate_bps": 775,
+     "in_subsidy_dead_zone": true
+    },
+    "warnings": [
+     "subsidy_dead_zone"
+    ],
+    "no_warnings": [
+     "subsidy_cliff_at_limit"
+    ]
+   },
+   "derivation": "Tax 89141.75, truncated to 89141, with no subsidy; net 1060126, which is 535.64 pesos less than one centavo below.",
+   "sources": [
+    "RMF 2026 Anexo 8 (DOF 2025-12-28)",
+    "LISR Art. 96",
+    "Decreto del subsidio para el empleo (DOF 2025-12-31)"
+   ]
+  },
+  {
+   "id": "isr-dead-zone-last",
+   "calculator": "isr_payroll_2026",
+   "facts": "Last gross pay with less net pay than at the limit, MXN 12,093.69.",
+   "input": {
+    "gross_monthly_cents": 1209369
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "isr_before_subsidy_cents": 95680,
+     "subsidy_credit_cents": 0,
+     "isr_withheld_cents": 95680,
+     "net_pay_cents": 1113689,
+     "effective_rate_bps": 791,
+     "in_subsidy_dead_zone": true
+    },
+    "warnings": [
+     "subsidy_dead_zone"
+    ]
+   },
+   "derivation": "42095 + 492517 x 1088 / 10000 = 95680.84; net 1113689, one centavo short of 1113690.",
+   "sources": [
+    "RMF 2026 Anexo 8 (DOF 2025-12-28)",
+    "LISR Art. 96",
+    "Decreto del subsidio para el empleo (DOF 2025-12-31)"
+   ]
+  },
+  {
+   "id": "isr-dead-zone-recovered",
+   "calculator": "isr_payroll_2026",
+   "facts": "First gross pay that recovers the net pay of the limit, MXN 12,093.70.",
+   "input": {
+    "gross_monthly_cents": 1209370
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "isr_before_subsidy_cents": 95680,
+     "subsidy_credit_cents": 0,
+     "isr_withheld_cents": 95680,
+     "net_pay_cents": 1113690,
+     "effective_rate_bps": 791,
+     "in_subsidy_dead_zone": false
+    },
+    "no_warnings": [
+     "subsidy_dead_zone"
+    ]
+   },
+   "derivation": "42095 + 492518 x 1088 / 10000 = 95680.95; net 1113690.",
+   "sources": [
+    "RMF 2026 Anexo 8 (DOF 2025-12-28)",
+    "LISR Art. 96",
+    "Decreto del subsidio para el empleo (DOF 2025-12-31)"
+   ]
+  },
+  {
+   "id": "isr-limit-not-eligible",
+   "calculator": "isr_payroll_2026",
+   "facts": "Gross pay at the limit for a payment without subsidy.",
+   "input": {
+    "gross_monthly_cents": 1149266,
+    "subsidy_eligible": false
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "isr_before_subsidy_cents": 89141,
+     "subsidy_credit_cents": 0,
+     "isr_withheld_cents": 89141,
+     "net_pay_cents": 1060125,
+     "effective_rate_bps": 775
+    },
+    "no_warnings": [
+     "subsidy_cliff_at_limit",
+     "subsidy_dead_zone"
+    ]
+   },
+   "derivation": "No subsidy: net = 1149266 - 89141.",
+   "sources": [
+    "RMF 2026 Anexo 8 (DOF 2025-12-28)",
+    "LISR Art. 96",
+    "Decreto del subsidio para el empleo (DOF 2025-12-31)"
+   ]
+  },
+  {
+   "id": "isr-bracket-3-top",
+   "calculator": "isr_payroll_2026",
+   "facts": "Top of the third bracket.",
+   "input": {
+    "gross_monthly_cents": 1259802
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "isr_before_subsidy_cents": 101167,
+     "subsidy_credit_cents": 0,
+     "isr_withheld_cents": 101167,
+     "net_pay_cents": 1158635,
+     "effective_rate_bps": 803
+    }
+   },
+   "derivation": "42095 + (1259802 - 716852) x 1088 / 10000 = 101167.96, truncated.",
+   "sources": [
+    "RMF 2026 Anexo 8 (DOF 2025-12-28)",
+    "LISR Art. 96"
+   ]
+  },
+  {
+   "id": "isr-bracket-4-bottom",
+   "calculator": "isr_payroll_2026",
+   "facts": "First centavo of the fourth bracket.",
+   "input": {
+    "gross_monthly_cents": 1259803
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "isr_before_subsidy_cents": 101168,
+     "subsidy_credit_cents": 0,
+     "isr_withheld_cents": 101168,
+     "net_pay_cents": 1158635,
+     "effective_rate_bps": 803
+    }
+   },
+   "derivation": "Fixed fee of the fourth bracket.",
+   "sources": [
+    "RMF 2026 Anexo 8 (DOF 2025-12-28)",
+    "LISR Art. 96"
+   ]
+  },
+  {
+   "id": "isr-twenty-thousand",
+   "calculator": "isr_payroll_2026",
+   "facts": "MXN 20,000.00 in December.",
+   "input": {
+    "gross_monthly_cents": 2000000,
+    "month": 12
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "isr_before_subsidy_cents": 238365,
+     "subsidy_credit_cents": 0,
+     "isr_withheld_cents": 238365,
+     "net_pay_cents": 1761635,
+     "effective_rate_bps": 1191
+    }
+   },
+   "derivation": "185684 + (2000000 - 1753365) x 2136 / 10000 = 238365.23, truncated.",
+   "sources": [
+    "RMF 2026 Anexo 8 (DOF 2025-12-28)",
+    "LISR Art. 96"
+   ]
+  },
+  {
+   "id": "isr-bracket-9-top",
+   "calculator": "isr_payroll_2026",
+   "facts": "Top of the ninth bracket.",
+   "input": {
+    "gross_monthly_cents": 14188066
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "isr_before_subsidy_cents": 3700967,
+     "subsidy_credit_cents": 0,
+     "isr_withheld_cents": 3700967,
+     "net_pay_cents": 10487099,
+     "effective_rate_bps": 2608
+    }
+   },
+   "derivation": "2565923 + 3547015 x 3200 / 10000 = 3700967.80, truncated.",
+   "sources": [
+    "RMF 2026 Anexo 8 (DOF 2025-12-28)",
+    "LISR Art. 96"
+   ]
+  },
+  {
+   "id": "isr-bracket-10-bottom",
+   "calculator": "isr_payroll_2026",
+   "facts": "One centavo more: net pay falls by one centavo because of the rounding of the fixed fee.",
+   "input": {
+    "gross_monthly_cents": 14188067
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "isr_before_subsidy_cents": 3700969,
+     "subsidy_credit_cents": 0,
+     "isr_withheld_cents": 3700969,
+     "net_pay_cents": 10487098,
+     "effective_rate_bps": 2608
+    }
+   },
+   "derivation": "Fixed fee of the tenth bracket, 3700969.",
+   "sources": [
+    "RMF 2026 Anexo 8 (DOF 2025-12-28)",
+    "LISR Art. 96"
+   ]
+  },
+  {
+   "id": "isr-top-bracket",
+   "calculator": "isr_payroll_2026",
+   "facts": "MXN 500,000.00, in the open bracket.",
+   "input": {
+    "gross_monthly_cents": 50000000
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "isr_before_subsidy_cents": 15951384,
+     "subsidy_credit_cents": 0,
+     "isr_withheld_cents": 15951384,
+     "net_pay_cents": 34048616,
+     "effective_rate_bps": 3190
+    }
+   },
+   "derivation": "13348854 + (50000000 - 42564200) x 3500 / 10000 = 15951384.",
+   "sources": [
+    "RMF 2026 Anexo 8 (DOF 2025-12-28)",
+    "LISR Art. 96"
+   ]
+  },
+  {
+   "id": "isr-january",
+   "calculator": "isr_payroll_2026",
+   "facts": "January 2026, when the subsidy had another amount.",
+   "input": {
+    "gross_monthly_cents": 1000000,
+    "month": 1
+   },
+   "expect": {
+    "status": "unsupported",
+    "issues": [
+     {
+      "field": "month",
+      "kind": "unsupported"
+     }
+    ]
+   },
+   "derivation": "The amount for January is not pinned.",
+   "sources": [
+    "RMF 2026 Anexo 8 (DOF 2025-12-28)",
+    "LISR Art. 96",
+    "Decreto del subsidio para el empleo (DOF 2025-12-31)"
+   ]
+  },
+  {
+   "id": "isr-zero",
+   "calculator": "isr_payroll_2026",
+   "facts": "No income.",
+   "input": {
+    "gross_monthly_cents": 0
+   },
+   "expect": {
+    "status": "unsupported",
+    "issues": [
+     {
+      "field": "gross_monthly_cents",
+      "kind": "unsupported"
+     }
+    ]
+   },
+   "derivation": "The tariff starts at one centavo.",
+   "sources": [
+    "RMF 2026 Anexo 8 (DOF 2025-12-28)",
+    "LISR Art. 96"
+   ]
+  },
+  {
+   "id": "isr-decimals",
+   "calculator": "isr_payroll_2026",
+   "facts": "Amount in pesos with decimals instead of centavos.",
+   "input": {
+    "gross_monthly_cents": 11492.66
+   },
+   "expect": {
+    "status": "invalid_input",
+    "issues": [
+     {
+      "field": "gross_monthly_cents",
+      "kind": "invalid"
+     }
+    ]
+   },
+   "derivation": "Amounts are integers in centavos.",
+   "sources": []
+  },
+  {
+   "id": "isr-negative",
+   "calculator": "isr_payroll_2026",
+   "facts": "Negative amount.",
+   "input": {
+    "gross_monthly_cents": -1
+   },
+   "expect": {
+    "status": "invalid_input",
+    "issues": [
+     {
+      "field": "gross_monthly_cents",
+      "kind": "invalid"
+     }
+    ]
+   },
+   "derivation": "Amounts are not negative.",
+   "sources": []
+  },
+  {
+   "id": "isr-unknown-field",
+   "calculator": "isr_payroll_2026",
+   "facts": "A fact that the calculator does not know.",
+   "input": {
+    "gross_monthly_cents": 1000000,
+    "overtime_cents": 5000
+   },
+   "expect": {
+    "status": "unsupported",
+    "issues": [
+     {
+      "field": "overtime_cents",
+      "kind": "unsupported"
+     }
+    ]
+   },
+   "derivation": "An unknown fact could change the answer, so it is not ignored.",
+   "sources": []
+  },
+  {
+   "id": "isr-missing-gross",
+   "calculator": "isr_payroll_2026",
+   "facts": "No amount.",
+   "input": {},
+   "expect": {
+    "status": "invalid_input",
+    "issues": [
+     {
+      "field": "gross_monthly_cents",
+      "kind": "invalid"
+     }
+    ]
+   },
+   "derivation": "The amount is required.",
+   "sources": []
+  },
+  {
+   "id": "jornada-2026-six-days-of-eight",
+   "calculator": "jornada_2027",
+   "facts": "Six day shifts of 8 hours in 2026, 48 hours in total.",
+   "input": {
+    "year": 2026,
+    "daily_half_hours": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ]
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "readings.0.art_68_reading": "transitorio_cuarto_figure",
+     "readings.0.ordinary_half_hours": 96,
+     "readings.0.overtime_half_hours": 0,
+     "readings.0.double_half_hours": 0,
+     "readings.0.triple_half_hours": 0,
+     "readings.0.beyond_art_68_half_hours": 0,
+     "readings.0.overtime_pay_in_half_hour_wages": 0,
+     "readings.0.over_transition_figure": false,
+     "readings.0.over_constitutional_limit": false,
+     "readings.1.art_68_reading": "art_66_twelve_hours",
+     "readings.1.ordinary_half_hours": 96,
+     "readings.1.overtime_half_hours": 0,
+     "readings.1.double_half_hours": 0,
+     "readings.1.triple_half_hours": 0,
+     "readings.1.beyond_art_68_half_hours": 0,
+     "readings.1.overtime_pay_in_half_hour_wages": 0,
+     "readings.1.over_transition_figure": false,
+     "readings.1.over_constitutional_limit": false
+    },
+    "no_warnings": [
+     "even_spread_assumed"
+    ]
+   },
+   "derivation": "Ordinary limit 48 h in 2026, so 0 h of overtime, taken from the last day.",
+   "sources": [
+    "DOF 2026-03-03 (5781417)",
+    "DOF 2026-05-01 (5786537)"
+   ]
+  },
+  {
+   "id": "jornada-2027-six-days-of-eight",
+   "calculator": "jornada_2027",
+   "facts": "Six day shifts of 8 hours in 2027, 48 hours in total.",
+   "input": {
+    "year": 2027,
+    "daily_half_hours": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ]
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "readings.0.art_68_reading": "transitorio_cuarto_figure",
+     "readings.0.ordinary_half_hours": 92,
+     "readings.0.overtime_half_hours": 4,
+     "readings.0.double_half_hours": 4,
+     "readings.0.triple_half_hours": 0,
+     "readings.0.beyond_art_68_half_hours": 0,
+     "readings.0.overtime_pay_in_half_hour_wages": 8,
+     "readings.0.over_transition_figure": false,
+     "readings.0.over_constitutional_limit": false,
+     "readings.1.art_68_reading": "art_66_twelve_hours",
+     "readings.1.ordinary_half_hours": 92,
+     "readings.1.overtime_half_hours": 4,
+     "readings.1.double_half_hours": 4,
+     "readings.1.triple_half_hours": 0,
+     "readings.1.beyond_art_68_half_hours": 0,
+     "readings.1.overtime_pay_in_half_hour_wages": 8,
+     "readings.1.over_transition_figure": false,
+     "readings.1.over_constitutional_limit": false
+    },
+    "no_warnings": [
+     "even_spread_assumed"
+    ]
+   },
+   "derivation": "Ordinary limit 46 h in 2027, so 2 h of overtime, taken from the last day.",
+   "sources": [
+    "DOF 2026-03-03 (5781417)",
+    "DOF 2026-05-01 (5786537)"
+   ]
+  },
+  {
+   "id": "jornada-2028-six-days-of-eight",
+   "calculator": "jornada_2027",
+   "facts": "Six day shifts of 8 hours in 2028, 48 hours in total.",
+   "input": {
+    "year": 2028,
+    "daily_half_hours": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ]
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "readings.0.art_68_reading": "transitorio_cuarto_figure",
+     "readings.0.ordinary_half_hours": 88,
+     "readings.0.overtime_half_hours": 8,
+     "readings.0.double_half_hours": 8,
+     "readings.0.triple_half_hours": 0,
+     "readings.0.beyond_art_68_half_hours": 0,
+     "readings.0.overtime_pay_in_half_hour_wages": 16,
+     "readings.0.over_transition_figure": false,
+     "readings.0.over_constitutional_limit": false,
+     "readings.1.art_68_reading": "art_66_twelve_hours",
+     "readings.1.ordinary_half_hours": 88,
+     "readings.1.overtime_half_hours": 8,
+     "readings.1.double_half_hours": 8,
+     "readings.1.triple_half_hours": 0,
+     "readings.1.beyond_art_68_half_hours": 0,
+     "readings.1.overtime_pay_in_half_hour_wages": 16,
+     "readings.1.over_transition_figure": false,
+     "readings.1.over_constitutional_limit": false
+    },
+    "no_warnings": [
+     "even_spread_assumed"
+    ]
+   },
+   "derivation": "Ordinary limit 44 h in 2028, so 4 h of overtime, taken from the last day.",
+   "sources": [
+    "DOF 2026-03-03 (5781417)",
+    "DOF 2026-05-01 (5786537)"
+   ]
+  },
+  {
+   "id": "jornada-2029-six-days-of-eight",
+   "calculator": "jornada_2027",
+   "facts": "Six day shifts of 8 hours in 2029, 48 hours in total.",
+   "input": {
+    "year": 2029,
+    "daily_half_hours": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ]
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "readings.0.art_68_reading": "transitorio_cuarto_figure",
+     "readings.0.ordinary_half_hours": 84,
+     "readings.0.overtime_half_hours": 12,
+     "readings.0.double_half_hours": 8,
+     "readings.0.triple_half_hours": 4,
+     "readings.0.beyond_art_68_half_hours": 0,
+     "readings.0.overtime_pay_in_half_hour_wages": 28,
+     "readings.0.over_transition_figure": false,
+     "readings.0.over_constitutional_limit": false,
+     "readings.1.art_68_reading": "art_66_twelve_hours",
+     "readings.1.ordinary_half_hours": 84,
+     "readings.1.overtime_half_hours": 12,
+     "readings.1.double_half_hours": 8,
+     "readings.1.triple_half_hours": 4,
+     "readings.1.beyond_art_68_half_hours": 0,
+     "readings.1.overtime_pay_in_half_hour_wages": 28,
+     "readings.1.over_transition_figure": false,
+     "readings.1.over_constitutional_limit": false
+    },
+    "no_warnings": [
+     "even_spread_assumed"
+    ]
+   },
+   "derivation": "Ordinary limit 42 h in 2029, so 6 h of overtime, taken from the last day.",
+   "sources": [
+    "DOF 2026-03-03 (5781417)",
+    "DOF 2026-05-01 (5786537)"
+   ]
+  },
+  {
+   "id": "jornada-2030-six-days-of-eight",
+   "calculator": "jornada_2027",
+   "facts": "Six day shifts of 8 hours in 2030, 48 hours in total.",
+   "input": {
+    "year": 2030,
+    "daily_half_hours": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ]
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "readings.0.art_68_reading": "transitorio_cuarto_figure",
+     "readings.0.ordinary_half_hours": 80,
+     "readings.0.overtime_half_hours": 16,
+     "readings.0.double_half_hours": 8,
+     "readings.0.triple_half_hours": 8,
+     "readings.0.beyond_art_68_half_hours": 0,
+     "readings.0.overtime_pay_in_half_hour_wages": 40,
+     "readings.0.over_transition_figure": false,
+     "readings.0.over_constitutional_limit": false,
+     "readings.1.art_68_reading": "art_66_twelve_hours",
+     "readings.1.ordinary_half_hours": 80,
+     "readings.1.overtime_half_hours": 16,
+     "readings.1.double_half_hours": 8,
+     "readings.1.triple_half_hours": 8,
+     "readings.1.beyond_art_68_half_hours": 0,
+     "readings.1.overtime_pay_in_half_hour_wages": 40,
+     "readings.1.over_transition_figure": false,
+     "readings.1.over_constitutional_limit": false
+    },
+    "no_warnings": [
+     "even_spread_assumed"
+    ]
+   },
+   "derivation": "Ordinary limit 40 h, so 8 h of overtime: the whole last day. Art. 66 takes 4 h of a day as double and Art. 68 gives 4 h as triple.",
+   "sources": [
+    "DOF 2026-03-03 (5781417)",
+    "DOF 2026-05-01 (5786537)"
+   ]
+  },
+  {
+   "id": "jornada-2027-ten-hours-overtime",
+   "calculator": "jornada_2027",
+   "facts": "Day shifts of 11, 11, 10, 10, 7 and 7 hours in 2027.",
+   "input": {
+    "year": 2027,
+    "daily_half_hours": [
+     22,
+     22,
+     20,
+     20,
+     14,
+     14
+    ]
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "readings.0.art_68_reading": "transitorio_cuarto_figure",
+     "readings.0.ordinary_half_hours": 92,
+     "readings.0.overtime_half_hours": 20,
+     "readings.0.double_half_hours": 18,
+     "readings.0.triple_half_hours": 2,
+     "readings.0.beyond_art_68_half_hours": 0,
+     "readings.0.overtime_pay_in_half_hour_wages": 42,
+     "readings.0.over_transition_figure": true,
+     "readings.0.over_constitutional_limit": false,
+     "readings.1.art_68_reading": "art_66_twelve_hours",
+     "readings.1.ordinary_half_hours": 92,
+     "readings.1.overtime_half_hours": 20,
+     "readings.1.double_half_hours": 20,
+     "readings.1.triple_half_hours": 0,
+     "readings.1.beyond_art_68_half_hours": 0,
+     "readings.1.overtime_pay_in_half_hour_wages": 40,
+     "readings.1.over_transition_figure": true,
+     "readings.1.over_constitutional_limit": false,
+     "art_68_readings_diverge": true,
+     "pay_resolution": "escalation_needed"
+    },
+    "warnings": [
+     "art_68_readings_diverge",
+     "over_transition_figure"
+    ],
+    "no_warnings": [
+     "over_constitutional_limit"
+    ]
+   },
+   "derivation": "46 h ordinary and 10 h overtime. With the figure of transitorio Cuarto, 9 h double and 1 h triple: 18 + 3 = 21 hourly wages. With the 12 h of Art. 66, 10 h double: 20.",
+   "sources": [
+    "DOF 2026-03-03 (5781417)",
+    "DOF 2026-05-01 (5786537)"
+   ]
+  },
+  {
+   "id": "jornada-2028-twelve-hours-overtime",
+   "calculator": "jornada_2027",
+   "facts": "Day shifts of 11, 11, 11, 11, 6 and 6 hours in 2028.",
+   "input": {
+    "year": 2028,
+    "daily_half_hours": [
+     22,
+     22,
+     22,
+     22,
+     12,
+     12
+    ]
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "readings.0.art_68_reading": "transitorio_cuarto_figure",
+     "readings.0.ordinary_half_hours": 88,
+     "readings.0.overtime_half_hours": 24,
+     "readings.0.double_half_hours": 20,
+     "readings.0.triple_half_hours": 4,
+     "readings.0.beyond_art_68_half_hours": 0,
+     "readings.0.overtime_pay_in_half_hour_wages": 52,
+     "readings.0.over_transition_figure": true,
+     "readings.0.over_constitutional_limit": false,
+     "readings.1.art_68_reading": "art_66_twelve_hours",
+     "readings.1.ordinary_half_hours": 88,
+     "readings.1.overtime_half_hours": 24,
+     "readings.1.double_half_hours": 24,
+     "readings.1.triple_half_hours": 0,
+     "readings.1.beyond_art_68_half_hours": 0,
+     "readings.1.overtime_pay_in_half_hour_wages": 48,
+     "readings.1.over_transition_figure": true,
+     "readings.1.over_constitutional_limit": false,
+     "pay_resolution": "escalation_needed"
+    },
+    "warnings": [
+     "art_68_readings_diverge"
+    ]
+   },
+   "derivation": "44 h ordinary and 12 h overtime: 10 double and 2 triple (26 wages) or 12 double (24).",
+   "sources": [
+    "DOF 2026-03-03 (5781417)",
+    "DOF 2026-05-01 (5786537)"
+   ]
+  },
+  {
+   "id": "jornada-2029-twelve-hours-overtime",
+   "calculator": "jornada_2027",
+   "facts": "Day shifts of 11, 11, 11, 11, 5 and 5 hours in 2029.",
+   "input": {
+    "year": 2029,
+    "daily_half_hours": [
+     22,
+     22,
+     22,
+     22,
+     10,
+     10
+    ]
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "readings.0.art_68_reading": "transitorio_cuarto_figure",
+     "readings.0.ordinary_half_hours": 84,
+     "readings.0.overtime_half_hours": 24,
+     "readings.0.double_half_hours": 22,
+     "readings.0.triple_half_hours": 2,
+     "readings.0.beyond_art_68_half_hours": 0,
+     "readings.0.overtime_pay_in_half_hour_wages": 50,
+     "readings.0.over_transition_figure": true,
+     "readings.0.over_constitutional_limit": false,
+     "readings.1.art_68_reading": "art_66_twelve_hours",
+     "readings.1.ordinary_half_hours": 84,
+     "readings.1.overtime_half_hours": 24,
+     "readings.1.double_half_hours": 24,
+     "readings.1.triple_half_hours": 0,
+     "readings.1.beyond_art_68_half_hours": 0,
+     "readings.1.overtime_pay_in_half_hour_wages": 48,
+     "readings.1.over_transition_figure": true,
+     "readings.1.over_constitutional_limit": false
+    },
+    "warnings": [
+     "art_68_readings_diverge"
+    ]
+   },
+   "derivation": "42 h ordinary and 12 h overtime: 11 double and 1 triple (25 wages) or 12 double (24).",
+   "sources": [
+    "DOF 2026-03-03 (5781417)",
+    "DOF 2026-05-01 (5786537)"
+   ]
+  },
+  {
+   "id": "jornada-2030-readings-agree",
+   "calculator": "jornada_2027",
+   "facts": "Day shifts of 11, 11, 11, 11, 4 and 4 hours in 2030.",
+   "input": {
+    "year": 2030,
+    "daily_half_hours": [
+     22,
+     22,
+     22,
+     22,
+     8,
+     8
+    ]
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "readings.0.art_68_reading": "transitorio_cuarto_figure",
+     "readings.0.ordinary_half_hours": 80,
+     "readings.0.overtime_half_hours": 24,
+     "readings.0.double_half_hours": 24,
+     "readings.0.triple_half_hours": 0,
+     "readings.0.beyond_art_68_half_hours": 0,
+     "readings.0.overtime_pay_in_half_hour_wages": 48,
+     "readings.0.over_transition_figure": false,
+     "readings.0.over_constitutional_limit": false,
+     "readings.1.art_68_reading": "art_66_twelve_hours",
+     "readings.1.ordinary_half_hours": 80,
+     "readings.1.overtime_half_hours": 24,
+     "readings.1.double_half_hours": 24,
+     "readings.1.triple_half_hours": 0,
+     "readings.1.beyond_art_68_half_hours": 0,
+     "readings.1.overtime_pay_in_half_hour_wages": 48,
+     "readings.1.over_transition_figure": false,
+     "readings.1.over_constitutional_limit": false,
+     "art_68_readings_diverge": false,
+     "pay_resolution": "decided"
+    },
+    "no_warnings": [
+     "art_68_readings_diverge",
+     "over_constitutional_limit"
+    ]
+   },
+   "derivation": "40 h ordinary and 12 h overtime. Both figures are 12 h in 2030, so both readings give 24 wages.",
+   "sources": [
+    "DOF 2026-03-03 (5781417)",
+    "DOF 2026-05-01 (5786537)"
+   ]
+  },
+  {
+   "id": "jornada-2027-compressed-with-agreement",
+   "calculator": "jornada_2027",
+   "facts": "Four days of 10 hours and one of 6 in 2027, with a written agreement under LFT Art. 58.",
+   "input": {
+    "year": 2027,
+    "daily_half_hours": [
+     20,
+     20,
+     20,
+     20,
+     12
+    ],
+    "art_58_agreement": true
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "readings.0.art_68_reading": "transitorio_cuarto_figure",
+     "readings.0.ordinary_half_hours": 76,
+     "readings.0.overtime_half_hours": 16,
+     "readings.0.double_half_hours": 16,
+     "readings.0.triple_half_hours": 0,
+     "readings.0.beyond_art_68_half_hours": 0,
+     "readings.0.overtime_pay_in_half_hour_wages": 32,
+     "readings.0.over_transition_figure": false,
+     "readings.0.over_constitutional_limit": false,
+     "readings.1.art_68_reading": "art_66_twelve_hours",
+     "readings.1.ordinary_half_hours": 76,
+     "readings.1.overtime_half_hours": 16,
+     "readings.1.double_half_hours": 16,
+     "readings.1.triple_half_hours": 0,
+     "readings.1.beyond_art_68_half_hours": 0,
+     "readings.1.overtime_pay_in_half_hour_wages": 32,
+     "readings.1.over_transition_figure": false,
+     "readings.1.over_constitutional_limit": false,
+     "readings.2.art_68_reading": "transitorio_cuarto_figure",
+     "readings.2.ordinary_half_hours": 92,
+     "readings.2.overtime_half_hours": 0,
+     "readings.2.double_half_hours": 0,
+     "readings.2.triple_half_hours": 0,
+     "readings.2.beyond_art_68_half_hours": 0,
+     "readings.2.overtime_pay_in_half_hour_wages": 0,
+     "readings.2.over_transition_figure": false,
+     "readings.2.over_constitutional_limit": false,
+     "readings.3.art_68_reading": "art_66_twelve_hours",
+     "readings.3.ordinary_half_hours": 92,
+     "readings.3.overtime_half_hours": 0,
+     "readings.3.double_half_hours": 0,
+     "readings.3.triple_half_hours": 0,
+     "readings.3.beyond_art_68_half_hours": 0,
+     "readings.3.overtime_pay_in_half_hour_wages": 0,
+     "readings.3.over_transition_figure": false,
+     "readings.3.over_constitutional_limit": false,
+     "art_58_readings_diverge": true
+    },
+    "warnings": [
+     "art_58_readings_diverge"
+    ]
+   },
+   "derivation": "46 h fit the weekly limit. If Art. 61 binds each day, 2 h of four days are overtime: 8 h. If the agreement redistributes the week, none.",
+   "sources": [
+    "DOF 2026-03-03 (5781417)",
+    "DOF 2026-05-01 (5786537)"
+   ]
+  },
+  {
+   "id": "jornada-2027-compressed-without-agreement",
+   "calculator": "jornada_2027",
+   "facts": "The same week without an agreement.",
+   "input": {
+    "year": 2027,
+    "daily_half_hours": [
+     20,
+     20,
+     20,
+     20,
+     12
+    ]
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "readings.0.art_68_reading": "transitorio_cuarto_figure",
+     "readings.0.ordinary_half_hours": 76,
+     "readings.0.overtime_half_hours": 16,
+     "readings.0.double_half_hours": 16,
+     "readings.0.triple_half_hours": 0,
+     "readings.0.beyond_art_68_half_hours": 0,
+     "readings.0.overtime_pay_in_half_hour_wages": 32,
+     "readings.0.over_transition_figure": false,
+     "readings.0.over_constitutional_limit": false,
+     "readings.1.art_68_reading": "art_66_twelve_hours",
+     "readings.1.ordinary_half_hours": 76,
+     "readings.1.overtime_half_hours": 16,
+     "readings.1.double_half_hours": 16,
+     "readings.1.triple_half_hours": 0,
+     "readings.1.beyond_art_68_half_hours": 0,
+     "readings.1.overtime_pay_in_half_hour_wages": 32,
+     "readings.1.over_transition_figure": false,
+     "readings.1.over_constitutional_limit": false,
+     "art_58_readings_diverge": false
+    },
+    "no_warnings": [
+     "art_58_readings_diverge"
+    ]
+   },
+   "derivation": "Only the reading in which Art. 61 binds each day is left.",
+   "sources": [
+    "DOF 2026-03-03 (5781417)",
+    "DOF 2026-05-01 (5786537)"
+   ]
+  },
+  {
+   "id": "jornada-2027-night-42",
+   "calculator": "jornada_2027",
+   "facts": "Six night shifts of 7 hours in 2027.",
+   "input": {
+    "year": 2027,
+    "shift": "nocturna",
+    "daily_half_hours": [
+     14,
+     14,
+     14,
+     14,
+     14,
+     14
+    ]
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "readings.0.art_68_reading": "transitorio_cuarto_figure",
+     "readings.0.ordinary_half_hours": 84,
+     "readings.0.overtime_half_hours": 0,
+     "readings.0.double_half_hours": 0,
+     "readings.0.triple_half_hours": 0,
+     "readings.0.beyond_art_68_half_hours": 0,
+     "readings.0.overtime_pay_in_half_hour_wages": 0,
+     "readings.0.over_transition_figure": false,
+     "readings.0.over_constitutional_limit": false,
+     "readings.1.art_68_reading": "art_66_twelve_hours",
+     "readings.1.ordinary_half_hours": 84,
+     "readings.1.overtime_half_hours": 0,
+     "readings.1.double_half_hours": 0,
+     "readings.1.triple_half_hours": 0,
+     "readings.1.beyond_art_68_half_hours": 0,
+     "readings.1.overtime_pay_in_half_hour_wages": 0,
+     "readings.1.over_transition_figure": false,
+     "readings.1.over_constitutional_limit": false
+    }
+   },
+   "derivation": "7 h a day is the length of the night shift and 42 h are under 46.",
+   "sources": [
+    "DOF 2026-03-03 (5781417)",
+    "DOF 2026-05-01 (5786537)"
+   ]
+  },
+  {
+   "id": "jornada-2027-night-8",
+   "calculator": "jornada_2027",
+   "facts": "Five night shifts of 8 hours in 2027.",
+   "input": {
+    "year": 2027,
+    "shift": "nocturna",
+    "daily_half_hours": [
+     16,
+     16,
+     16,
+     16,
+     16
+    ]
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "readings.0.art_68_reading": "transitorio_cuarto_figure",
+     "readings.0.ordinary_half_hours": 70,
+     "readings.0.overtime_half_hours": 10,
+     "readings.0.double_half_hours": 8,
+     "readings.0.triple_half_hours": 2,
+     "readings.0.beyond_art_68_half_hours": 0,
+     "readings.0.overtime_pay_in_half_hour_wages": 22,
+     "readings.0.over_transition_figure": false,
+     "readings.0.over_constitutional_limit": false,
+     "readings.1.art_68_reading": "art_66_twelve_hours",
+     "readings.1.ordinary_half_hours": 70,
+     "readings.1.overtime_half_hours": 10,
+     "readings.1.double_half_hours": 8,
+     "readings.1.triple_half_hours": 2,
+     "readings.1.beyond_art_68_half_hours": 0,
+     "readings.1.overtime_pay_in_half_hour_wages": 22,
+     "readings.1.over_transition_figure": false,
+     "readings.1.over_constitutional_limit": false
+    }
+   },
+   "derivation": "One hour over the 7 h of each night, five nights: 5 h. Art. 66 allows four days, so 4 h are double and the fifth is triple.",
+   "sources": [
+    "DOF 2026-03-03 (5781417)",
+    "DOF 2026-05-01 (5786537)"
+   ]
+  },
+  {
+   "id": "jornada-2027-mixed-8",
+   "calculator": "jornada_2027",
+   "facts": "Five mixed shifts of 8 hours in 2027.",
+   "input": {
+    "year": 2027,
+    "shift": "mixta",
+    "daily_half_hours": [
+     16,
+     16,
+     16,
+     16,
+     16
+    ]
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "readings.0.art_68_reading": "transitorio_cuarto_figure",
+     "readings.0.ordinary_half_hours": 75,
+     "readings.0.overtime_half_hours": 5,
+     "readings.0.double_half_hours": 4,
+     "readings.0.triple_half_hours": 1,
+     "readings.0.beyond_art_68_half_hours": 0,
+     "readings.0.overtime_pay_in_half_hour_wages": 11,
+     "readings.0.over_transition_figure": false,
+     "readings.0.over_constitutional_limit": false,
+     "readings.1.art_68_reading": "art_66_twelve_hours",
+     "readings.1.ordinary_half_hours": 75,
+     "readings.1.overtime_half_hours": 5,
+     "readings.1.double_half_hours": 4,
+     "readings.1.triple_half_hours": 1,
+     "readings.1.beyond_art_68_half_hours": 0,
+     "readings.1.overtime_pay_in_half_hour_wages": 11,
+     "readings.1.over_transition_figure": false,
+     "readings.1.over_constitutional_limit": false
+    }
+   },
+   "derivation": "Half an hour over 7.5 h each day: 2.5 h.",
+   "sources": [
+    "DOF 2026-03-03 (5781417)",
+    "DOF 2026-05-01 (5786537)"
+   ]
+  },
+  {
+   "id": "jornada-2030-five-overtime-days",
+   "calculator": "jornada_2027",
+   "facts": "Five day shifts of 9 hours in 2030.",
+   "input": {
+    "year": 2030,
+    "daily_half_hours": [
+     18,
+     18,
+     18,
+     18,
+     18
+    ]
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "readings.0.art_68_reading": "transitorio_cuarto_figure",
+     "readings.0.ordinary_half_hours": 80,
+     "readings.0.overtime_half_hours": 10,
+     "readings.0.double_half_hours": 8,
+     "readings.0.triple_half_hours": 2,
+     "readings.0.beyond_art_68_half_hours": 0,
+     "readings.0.overtime_pay_in_half_hour_wages": 22,
+     "readings.0.over_transition_figure": false,
+     "readings.0.over_constitutional_limit": false,
+     "readings.1.art_68_reading": "art_66_twelve_hours",
+     "readings.1.ordinary_half_hours": 80,
+     "readings.1.overtime_half_hours": 10,
+     "readings.1.double_half_hours": 8,
+     "readings.1.triple_half_hours": 2,
+     "readings.1.beyond_art_68_half_hours": 0,
+     "readings.1.overtime_pay_in_half_hour_wages": 22,
+     "readings.1.over_transition_figure": false,
+     "readings.1.over_constitutional_limit": false
+    }
+   },
+   "derivation": "5 h of overtime on five days. Art. 66 allows four days a week, so the fifth hour is triple.",
+   "sources": [
+    "DOF 2026-03-03 (5781417)",
+    "DOF 2026-05-01 (5786537)"
+   ]
+  },
+  {
+   "id": "jornada-2030-over-constitution",
+   "calculator": "jornada_2027",
+   "facts": "Four day shifts of 12 hours and two of 8 in 2030.",
+   "input": {
+    "year": 2030,
+    "daily_half_hours": [
+     24,
+     24,
+     24,
+     24,
+     16,
+     16
+    ]
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "readings.0.art_68_reading": "transitorio_cuarto_figure",
+     "readings.0.ordinary_half_hours": 80,
+     "readings.0.overtime_half_hours": 48,
+     "readings.0.double_half_hours": 24,
+     "readings.0.triple_half_hours": 8,
+     "readings.0.beyond_art_68_half_hours": 16,
+     "readings.0.overtime_pay_in_half_hour_wages": null,
+     "readings.0.over_transition_figure": true,
+     "readings.0.over_constitutional_limit": true,
+     "readings.1.art_68_reading": "art_66_twelve_hours",
+     "readings.1.ordinary_half_hours": 80,
+     "readings.1.overtime_half_hours": 48,
+     "readings.1.double_half_hours": 24,
+     "readings.1.triple_half_hours": 8,
+     "readings.1.beyond_art_68_half_hours": 16,
+     "readings.1.overtime_pay_in_half_hour_wages": null,
+     "readings.1.over_transition_figure": true,
+     "readings.1.over_constitutional_limit": true
+    },
+    "warnings": [
+     "over_constitutional_limit",
+     "pay_undetermined_beyond_art_68"
+    ]
+   },
+   "derivation": "64 h: 40 ordinary and 24 h of overtime, twice the constitutional limit. 12 h double, 4 h triple and 8 h beyond Art. 68, whose rate is undetermined.",
+   "sources": [
+    "DOF 2026-03-03 (5781417)",
+    "DOF 2026-05-01 (5786537)"
+   ]
+  },
+  {
+   "id": "jornada-2027-exactly-twelve",
+   "calculator": "jornada_2027",
+   "facts": "Four day shifts of 11 hours and one of 8 in 2027, plus 6 hours on the sixth day.",
+   "input": {
+    "year": 2027,
+    "daily_half_hours": [
+     22,
+     22,
+     22,
+     22,
+     16,
+     12
+    ]
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "readings.0.art_68_reading": "transitorio_cuarto_figure",
+     "readings.0.ordinary_half_hours": 92,
+     "readings.0.overtime_half_hours": 24,
+     "readings.0.double_half_hours": 18,
+     "readings.0.triple_half_hours": 6,
+     "readings.0.beyond_art_68_half_hours": 0,
+     "readings.0.overtime_pay_in_half_hour_wages": 54,
+     "readings.0.over_transition_figure": true,
+     "readings.0.over_constitutional_limit": false,
+     "readings.1.art_68_reading": "art_66_twelve_hours",
+     "readings.1.ordinary_half_hours": 92,
+     "readings.1.overtime_half_hours": 24,
+     "readings.1.double_half_hours": 24,
+     "readings.1.triple_half_hours": 0,
+     "readings.1.beyond_art_68_half_hours": 0,
+     "readings.1.overtime_pay_in_half_hour_wages": 48,
+     "readings.1.over_transition_figure": true,
+     "readings.1.over_constitutional_limit": false
+    },
+    "no_warnings": [
+     "over_constitutional_limit"
+    ]
+   },
+   "derivation": "58 h: 46 ordinary and 12 h of overtime, exactly the constitutional limit.",
+   "sources": [
+    "DOF 2026-03-03 (5781417)",
+    "DOF 2026-05-01 (5786537)"
+   ]
+  },
+  {
+   "id": "jornada-2027-thirteen-hour-day",
+   "calculator": "jornada_2027",
+   "facts": "One day of 13 hours in 2027.",
+   "input": {
+    "year": 2027,
+    "daily_half_hours": [
+     26,
+     16,
+     16,
+     16,
+     8
+    ]
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "readings.0.art_68_reading": "transitorio_cuarto_figure",
+     "readings.0.ordinary_half_hours": 72,
+     "readings.0.overtime_half_hours": 10,
+     "readings.0.double_half_hours": 8,
+     "readings.0.triple_half_hours": 2,
+     "readings.0.beyond_art_68_half_hours": 0,
+     "readings.0.overtime_pay_in_half_hour_wages": 22,
+     "readings.0.over_transition_figure": false,
+     "readings.0.over_constitutional_limit": false,
+     "readings.1.art_68_reading": "art_66_twelve_hours",
+     "readings.1.ordinary_half_hours": 72,
+     "readings.1.overtime_half_hours": 10,
+     "readings.1.double_half_hours": 8,
+     "readings.1.triple_half_hours": 2,
+     "readings.1.beyond_art_68_half_hours": 0,
+     "readings.1.overtime_pay_in_half_hour_wages": 22,
+     "readings.1.over_transition_figure": false,
+     "readings.1.over_constitutional_limit": false,
+     "days_over_twelve_hours": 1
+    },
+    "warnings": [
+     "over_daily_ceiling"
+    ]
+   },
+   "derivation": "5 h over the 8 h of the day: 4 h double and 1 h triple. The day passes the 12 h of LFT Art. 68.",
+   "sources": [
+    "DOF 2026-03-03 (5781417)",
+    "DOF 2026-05-01 (5786537)"
+   ]
+  },
+  {
+   "id": "jornada-2028-total-spread",
+   "calculator": "jornada_2027",
+   "facts": "50 hours in 2028, given as a total over the six days that are assumed.",
+   "input": {
+    "year": 2028,
+    "weekly_half_hours": 100
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "readings.0.art_68_reading": "transitorio_cuarto_figure",
+     "readings.0.ordinary_half_hours": 88,
+     "readings.0.overtime_half_hours": 12,
+     "readings.0.double_half_hours": 4,
+     "readings.0.triple_half_hours": 8,
+     "readings.0.beyond_art_68_half_hours": 0,
+     "readings.0.overtime_pay_in_half_hour_wages": 32,
+     "readings.0.over_transition_figure": false,
+     "readings.0.over_constitutional_limit": false,
+     "readings.1.art_68_reading": "art_66_twelve_hours",
+     "readings.1.ordinary_half_hours": 88,
+     "readings.1.overtime_half_hours": 12,
+     "readings.1.double_half_hours": 4,
+     "readings.1.triple_half_hours": 8,
+     "readings.1.beyond_art_68_half_hours": 0,
+     "readings.1.overtime_pay_in_half_hour_wages": 32,
+     "readings.1.over_transition_figure": false,
+     "readings.1.over_constitutional_limit": false
+    },
+    "warnings": [
+     "even_spread_assumed"
+    ]
+   },
+   "derivation": "100 half-hours over six days are 17, 17, 17, 17, 16 and 16. Half an hour over 8 h on four days, and 48 h against a limit of 44: 6 h of overtime.",
+   "sources": [
+    "DOF 2026-03-03 (5781417)",
+    "DOF 2026-05-01 (5786537)"
+   ]
+  },
+  {
+   "id": "jornada-2025",
+   "calculator": "jornada_2027",
+   "facts": "A year before the transition.",
+   "input": {
+    "year": 2025,
+    "weekly_half_hours": 96
+   },
+   "expect": {
+    "status": "unsupported",
+    "issues": [
+     {
+      "field": "year",
+      "kind": "unsupported"
+     }
+    ]
+   },
+   "derivation": "The tables cover 2026 to 2030.",
+   "sources": [
+    "DOF 2026-03-03 (5781417)",
+    "DOF 2026-05-01 (5786537)"
+   ]
+  },
+  {
+   "id": "jornada-2031",
+   "calculator": "jornada_2027",
+   "facts": "A year after the transition.",
+   "input": {
+    "year": 2031,
+    "weekly_half_hours": 80
+   },
+   "expect": {
+    "status": "unsupported",
+    "issues": [
+     {
+      "field": "year",
+      "kind": "unsupported"
+     }
+    ]
+   },
+   "derivation": "The tables cover 2026 to 2030.",
+   "sources": [
+    "DOF 2026-03-03 (5781417)",
+    "DOF 2026-05-01 (5786537)"
+   ]
+  },
+  {
+   "id": "jornada-seventh-day",
+   "calculator": "jornada_2027",
+   "facts": "Work on seven days.",
+   "input": {
+    "year": 2027,
+    "weekly_half_hours": 96,
+    "days_worked": 7
+   },
+   "expect": {
+    "status": "unsupported",
+    "issues": [
+     {
+      "field": "days_worked",
+      "kind": "unsupported"
+     }
+    ]
+   },
+   "derivation": "The day of rest has its own pay (LFT Art. 73).",
+   "sources": [
+    "LFT Art. 73"
+   ]
+  },
+  {
+   "id": "jornada-two-ways",
+   "calculator": "jornada_2027",
+   "facts": "The week given twice.",
+   "input": {
+    "year": 2027,
+    "weekly_half_hours": 96,
+    "daily_half_hours": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ]
+   },
+   "expect": {
+    "status": "invalid_input",
+    "issues": [
+     {
+      "field": "weekly_half_hours",
+      "kind": "invalid"
+     }
+    ]
+   },
+   "derivation": "The two inputs can contradict each other.",
+   "sources": []
+  },
+  {
+   "id": "jornada-impossible-week",
+   "calculator": "jornada_2027",
+   "facts": "More hours than the days have.",
+   "input": {
+    "year": 2027,
+    "weekly_half_hours": 200,
+    "days_worked": 4
+   },
+   "expect": {
+    "status": "invalid_input",
+    "issues": [
+     {
+      "field": "weekly_half_hours",
+      "kind": "invalid"
+     }
+    ]
+   },
+   "derivation": "4 days have 192 half-hours.",
+   "sources": []
+  },
+  {
+   "id": "liquidacion-dismissal-3-years",
+   "calculator": "liquidacion_laboral",
+   "facts": "Unjustified dismissal after 3 years and 7 months at MXN 800.00 a day.",
+   "input": {
+    "separation": "despido_injustificado",
+    "zone": "general",
+    "daily_salary_cents": 80000,
+    "hire_date": "2022-09-15",
+    "separation_date": "2026-04-15"
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "tenure.complete_years": 3,
+     "tenure.days_since_anniversary": 212,
+     "tenure.days_in_calendar_year": 105,
+     "sdi_cents": 84274,
+     "indemnizacion_90_dias_cents": 7584660,
+     "indemnizacion_20_dias_por_anio_cents": 0,
+     "prima_antiguedad.amount_cents": 2707445,
+     "prima_antiguedad.daily_base_cents": 63008,
+     "prima_antiguedad.capped_at_two_minimum_wages": true,
+     "aguinaldo_proporcional_cents": 345205,
+     "vacaciones.total_cents": 836384,
+     "prima_vacacional_cents": 209096,
+     "finiquito_gross_cents": 1390685,
+     "separation_gross_cents": 10292105,
+     "total_gross_cents": 11682790,
+     "isr.separation_exempt_cents": 4223160,
+     "isr.on_finiquito_cents": 58705,
+     "isr.on_separation_cents": 818701,
+     "total_net_estimate_cents": 10805384,
+     "art_518_two_month_limit": "2026-06-15",
+     "art_516_one_year_limit": "2027-04-15"
+    },
+    "warnings": [
+     "prima_antiguedad_capped",
+     "reinstatement_alternative"
+    ]
+   },
+   "derivation": "SDI = 800 x (1 + 15/365 + 18 x 25%/365) = 842.74; 90 days = 75,846.60. Prima: 12 x 630.08 x (3 + 212/365) = 27,074.45.",
+   "sources": [
+    "LFT Arts. 48, 50, 76, 80, 84, 87, 162, 485 and 486",
+    "LISR Arts. 93, 95 and 96",
+    "CONASAMI 2026",
+    "INEGI UMA 2026"
+   ]
+  },
+  {
+   "id": "liquidacion-resignation-2-years",
+   "calculator": "liquidacion_laboral",
+   "facts": "Resignation after 2 years and 2 months with 4 days of vacation pending.",
+   "input": {
+    "separation": "renuncia_voluntaria",
+    "zone": "general",
+    "daily_salary_cents": 50000,
+    "hire_date": "2024-03-01",
+    "separation_date": "2026-05-01",
+    "pending_vacation_days": 4
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "tenure.complete_years": 2,
+     "tenure.days_since_anniversary": 61,
+     "tenure.days_in_calendar_year": 121,
+     "sdi_cents": 52603,
+     "indemnizacion_90_dias_cents": 0,
+     "indemnizacion_20_dias_por_anio_cents": 0,
+     "prima_antiguedad.amount_cents": 0,
+     "prima_antiguedad.daily_base_cents": 50000,
+     "prima_antiguedad.capped_at_two_minimum_wages": false,
+     "aguinaldo_proporcional_cents": 248630,
+     "vacaciones.total_cents": 333699,
+     "prima_vacacional_cents": 83425,
+     "finiquito_gross_cents": 665754,
+     "separation_gross_cents": 0,
+     "total_gross_cents": 665754,
+     "isr.separation_exempt_cents": 0,
+     "isr.on_finiquito_cents": 17573,
+     "isr.on_separation_cents": 0,
+     "total_net_estimate_cents": 648181,
+     "art_518_two_month_limit": "2026-07-01",
+     "art_516_one_year_limit": "2027-05-01"
+    },
+    "warnings": [
+     "resignation_under_15_years"
+    ]
+   },
+   "derivation": "No severance. Aguinaldo 500 x 15 x 121/365 = 2,486.30; vacation 4 x 500 + 500 x 16 x 61/365 = 3,336.99.",
+   "sources": [
+    "LFT Arts. 48, 50, 76, 80, 84, 87, 162, 485 and 486",
+    "LISR Arts. 93, 95 and 96",
+    "CONASAMI 2026",
+    "INEGI UMA 2026"
+   ]
+  },
+  {
+   "id": "liquidacion-resignation-16-years-border",
+   "calculator": "liquidacion_laboral",
+   "facts": "Resignation after 16 years in the northern border zone at MXN 1,000.00 a day.",
+   "input": {
+    "separation": "renuncia_voluntaria",
+    "zone": "frontera_norte",
+    "daily_salary_cents": 100000,
+    "hire_date": "2010-03-10",
+    "separation_date": "2026-06-10"
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "tenure.complete_years": 16,
+     "tenure.days_since_anniversary": 92,
+     "tenure.days_in_calendar_year": 161,
+     "sdi_cents": 105890,
+     "indemnizacion_90_dias_cents": 0,
+     "indemnizacion_20_dias_por_anio_cents": 0,
+     "prima_antiguedad.amount_cents": 17196104,
+     "prima_antiguedad.daily_base_cents": 88174,
+     "prima_antiguedad.capped_at_two_minimum_wages": true,
+     "aguinaldo_proporcional_cents": 661644,
+     "vacaciones.total_cents": 655342,
+     "prima_vacacional_cents": 163836,
+     "finiquito_gross_cents": 1480822,
+     "separation_gross_cents": 17196104,
+     "total_gross_cents": 18676926,
+     "isr.separation_exempt_cents": 16892640,
+     "isr.on_finiquito_cents": 69100,
+     "isr.on_separation_cents": 15638,
+     "total_net_estimate_cents": 18592188,
+     "art_518_two_month_limit": "2026-08-10",
+     "art_516_one_year_limit": "2027-06-10"
+    },
+    "no_warnings": [
+     "resignation_under_15_years"
+    ]
+   },
+   "derivation": "Base capped at 2 x 440.87 = 881.74. Prima 12 x 881.74 x (16 + 92/365) = 171,961.04.",
+   "sources": [
+    "LFT Arts. 48, 50, 76, 80, 84, 87, 162, 485 and 486",
+    "LISR Arts. 93, 95 and 96",
+    "CONASAMI 2026",
+    "INEGI UMA 2026"
+   ]
+  },
+  {
+   "id": "liquidacion-15-years-less-a-day",
+   "calculator": "liquidacion_laboral",
+   "facts": "Resignation one day before 15 years.",
+   "input": {
+    "separation": "renuncia_voluntaria",
+    "zone": "general",
+    "daily_salary_cents": 40000,
+    "hire_date": "2011-06-15",
+    "separation_date": "2026-06-14"
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "tenure.complete_years": 14,
+     "indemnizacion_90_dias_cents": 0,
+     "prima_antiguedad.amount_cents": 0,
+     "separation_gross_cents": 0,
+     "prima_antiguedad.fifteen_complete_years": false
+    },
+    "warnings": [
+     "resignation_under_15_years"
+    ]
+   },
+   "derivation": "14 complete years: LFT Art. 162 fr. III asks for 15.",
+   "sources": [
+    "LFT Arts. 48, 50, 76, 80, 84, 87, 162, 485 and 486",
+    "LISR Arts. 93, 95 and 96",
+    "CONASAMI 2026",
+    "INEGI UMA 2026"
+   ]
+  },
+  {
+   "id": "liquidacion-15-years-exact",
+   "calculator": "liquidacion_laboral",
+   "facts": "Resignation on the day that completes 15 years.",
+   "input": {
+    "separation": "renuncia_voluntaria",
+    "zone": "general",
+    "daily_salary_cents": 40000,
+    "hire_date": "2011-06-15",
+    "separation_date": "2026-06-15"
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "tenure.complete_years": 15,
+     "indemnizacion_90_dias_cents": 0,
+     "prima_antiguedad.amount_cents": 7200000,
+     "separation_gross_cents": 7200000,
+     "prima_antiguedad.fifteen_complete_years": true
+    },
+    "no_warnings": [
+     "resignation_under_15_years"
+    ]
+   },
+   "derivation": "12 x 400 x 15 = 72,000.00.",
+   "sources": [
+    "LFT Arts. 48, 50, 76, 80, 84, 87, 162, 485 and 486",
+    "LISR Arts. 93, 95 and 96",
+    "CONASAMI 2026",
+    "INEGI UMA 2026"
+   ]
+  },
+  {
+   "id": "liquidacion-dismissal-15-years-less-a-day",
+   "calculator": "liquidacion_laboral",
+   "facts": "Dismissal one day before 15 years: the prima does not depend on the 15 years.",
+   "input": {
+    "separation": "despido_injustificado",
+    "zone": "general",
+    "daily_salary_cents": 40000,
+    "hire_date": "2011-06-15",
+    "separation_date": "2026-06-14"
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "tenure.complete_years": 14,
+     "indemnizacion_90_dias_cents": 3807090,
+     "prima_antiguedad.amount_cents": 7198685,
+     "separation_gross_cents": 11005775
+    }
+   },
+   "derivation": "12 x 400 x (14 + 364/365) = 71,986.85.",
+   "sources": [
+    "LFT Arts. 48, 50, 76, 80, 84, 87, 162, 485 and 486",
+    "LISR Arts. 93, 95 and 96",
+    "CONASAMI 2026",
+    "INEGI UMA 2026"
+   ]
+  },
+  {
+   "id": "liquidacion-cap-exact",
+   "calculator": "liquidacion_laboral",
+   "facts": "Salary equal to two minimum wages, ten years.",
+   "input": {
+    "separation": "despido_injustificado",
+    "zone": "general",
+    "daily_salary_cents": 63008,
+    "hire_date": "2016-05-01",
+    "separation_date": "2026-05-01"
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "prima_antiguedad.amount_cents": 7560960,
+     "prima_antiguedad.daily_base_cents": 63008,
+     "prima_antiguedad.capped_at_two_minimum_wages": false
+    },
+    "no_warnings": [
+     "prima_antiguedad_capped"
+    ]
+   },
+   "derivation": "2 x 315.04 = 630.08 is not over the cap. 12 x 630.08 x 10 = 75,609.60.",
+   "sources": [
+    "LFT Arts. 48, 50, 76, 80, 84, 87, 162, 485 and 486",
+    "LISR Arts. 93, 95 and 96",
+    "CONASAMI 2026",
+    "INEGI UMA 2026"
+   ]
+  },
+  {
+   "id": "liquidacion-cap-plus-one",
+   "calculator": "liquidacion_laboral",
+   "facts": "One centavo over two minimum wages.",
+   "input": {
+    "separation": "despido_injustificado",
+    "zone": "general",
+    "daily_salary_cents": 63009,
+    "hire_date": "2016-05-01",
+    "separation_date": "2026-05-01"
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "prima_antiguedad.amount_cents": 7560960,
+     "prima_antiguedad.daily_base_cents": 63008,
+     "prima_antiguedad.capped_at_two_minimum_wages": true
+    },
+    "warnings": [
+     "prima_antiguedad_capped"
+    ]
+   },
+   "derivation": "The base stays at 630.08.",
+   "sources": [
+    "LFT Arts. 48, 50, 76, 80, 84, 87, 162, 485 and 486",
+    "LISR Arts. 93, 95 and 96",
+    "CONASAMI 2026",
+    "INEGI UMA 2026"
+   ]
+  },
+  {
+   "id": "liquidacion-cap-border",
+   "calculator": "liquidacion_laboral",
+   "facts": "MXN 900.00 a day in the border zone, ten years.",
+   "input": {
+    "separation": "despido_injustificado",
+    "zone": "frontera_norte",
+    "daily_salary_cents": 90000,
+    "hire_date": "2016-05-01",
+    "separation_date": "2026-05-01"
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "prima_antiguedad.amount_cents": 10580880,
+     "prima_antiguedad.daily_base_cents": 88174,
+     "prima_antiguedad.capped_at_two_minimum_wages": true
+    }
+   },
+   "derivation": "Cap 2 x 440.87 = 881.74; 12 x 881.74 x 10 = 105,808.80.",
+   "sources": [
+    "LFT Arts. 48, 50, 76, 80, 84, 87, 162, 485 and 486",
+    "LISR Arts. 93, 95 and 96",
+    "CONASAMI 2026",
+    "INEGI UMA 2026"
+   ]
+  },
+  {
+   "id": "liquidacion-below-minimum-wage",
+   "calculator": "liquidacion_laboral",
+   "facts": "Salary of MXN 300.00, under the general minimum wage, two years.",
+   "input": {
+    "separation": "despido_injustificado",
+    "zone": "general",
+    "daily_salary_cents": 30000,
+    "hire_date": "2024-05-01",
+    "separation_date": "2026-05-01"
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "prima_antiguedad.amount_cents": 756096,
+     "prima_antiguedad.daily_base_cents": 31504,
+     "prima_antiguedad.capped_at_two_minimum_wages": false
+    },
+    "warnings": [
+     "salary_below_minimum_wage"
+    ]
+   },
+   "derivation": "LFT Art. 485 raises the base to 315.04: 12 x 315.04 x 2 = 7,560.96.",
+   "sources": [
+    "LFT Arts. 48, 50, 76, 80, 84, 87, 162, 485 and 486",
+    "LISR Arts. 93, 95 and 96",
+    "CONASAMI 2026",
+    "INEGI UMA 2026"
+   ]
+  },
+  {
+   "id": "liquidacion-isr-six-months-exact",
+   "calculator": "liquidacion_laboral",
+   "facts": "Dismissal at 3 years and exactly 6 months.",
+   "input": {
+    "separation": "despido_injustificado",
+    "zone": "general",
+    "daily_salary_cents": 80000,
+    "hire_date": "2022-09-15",
+    "separation_date": "2026-03-15"
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "tenure.complete_years": 3,
+     "isr.separation_exempt_cents": 3167370,
+     "isr.on_separation_cents": 952464
+    }
+   },
+   "derivation": "A fraction of six months is not more than six months: 3 x 90 x 117.31 = 31,673.70 exempt.",
+   "sources": [
+    "LFT Arts. 48, 50, 76, 80, 84, 87, 162, 485 and 486",
+    "LISR Arts. 93, 95 and 96",
+    "CONASAMI 2026",
+    "INEGI UMA 2026"
+   ]
+  },
+  {
+   "id": "liquidacion-isr-six-months-plus-a-day",
+   "calculator": "liquidacion_laboral",
+   "facts": "One day later.",
+   "input": {
+    "separation": "despido_injustificado",
+    "zone": "general",
+    "daily_salary_cents": 80000,
+    "hire_date": "2022-09-15",
+    "separation_date": "2026-03-16"
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "tenure.complete_years": 3,
+     "isr.separation_exempt_cents": 4223160,
+     "isr.on_separation_cents": 810317
+    }
+   },
+   "derivation": "The fraction exceeds six months and counts as a year (LISR Art. 93 fr. XIII): 4 x 90 x 117.31 = 42,231.60.",
+   "sources": [
+    "LFT Arts. 48, 50, 76, 80, 84, 87, 162, 485 and 486",
+    "LISR Arts. 93, 95 and 96",
+    "CONASAMI 2026",
+    "INEGI UMA 2026"
+   ]
+  },
+  {
+   "id": "liquidacion-isr-month-end",
+   "calculator": "liquidacion_laboral",
+   "facts": "Hired on 2024-08-31 and dismissed on 2026-03-01. The sixth month ends on 2026-02-28.",
+   "input": {
+    "separation": "despido_injustificado",
+    "zone": "general",
+    "daily_salary_cents": 60000,
+    "hire_date": "2024-08-31",
+    "separation_date": "2026-03-01"
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "tenure.complete_years": 1,
+     "isr.separation_exempt_cents": 2111580,
+     "isr.on_separation_cents": 504490,
+     "tenure.extra_days": 1,
+     "tenure.extra_months": 6
+    }
+   },
+   "derivation": "1 year, 6 months and 1 day: two years for the exemption, 2 x 90 x 117.31 = 21,115.80. This case found a defect in the engine, corrected in the same change.",
+   "sources": [
+    "LFT Arts. 48, 50, 76, 80, 84, 87, 162, 485 and 486",
+    "LISR Arts. 93, 95 and 96",
+    "CONASAMI 2026",
+    "INEGI UMA 2026"
+   ]
+  },
+  {
+   "id": "liquidacion-twenty-days",
+   "calculator": "liquidacion_laboral",
+   "facts": "Dismissal of a worker of trust after 5 years at MXN 1,000.00, with 20 days per year.",
+   "input": {
+    "separation": "despido_injustificado",
+    "zone": "general",
+    "daily_salary_cents": 100000,
+    "hire_date": "2021-04-01",
+    "separation_date": "2026-04-01",
+    "twenty_days_per_year": true
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "sdi_cents": 105616,
+     "indemnizacion_90_dias_cents": 9505440,
+     "indemnizacion_20_dias_por_anio_cents": 10561600,
+     "total_gross_cents": 24221493
+    }
+   },
+   "derivation": "SDI = 1000 x (1 + 15/365 + 22 x 25%/365) = 1,056.16; 20 x 5 x 1,056.16 = 105,616.00.",
+   "sources": [
+    "LFT Arts. 48, 50, 76, 80, 84, 87, 162, 485 and 486",
+    "LISR Arts. 93, 95 and 96",
+    "CONASAMI 2026",
+    "INEGI UMA 2026"
+   ]
+  },
+  {
+   "id": "liquidacion-employer-breach",
+   "calculator": "liquidacion_laboral",
+   "facts": "The worker leaves for causes attributable to the employer, 20 days not asked for.",
+   "input": {
+    "separation": "rescision_imputable_al_patron",
+    "zone": "general",
+    "daily_salary_cents": 50000,
+    "hire_date": "2023-01-16",
+    "separation_date": "2026-07-16"
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "tenure.complete_years": 3,
+     "indemnizacion_90_dias_cents": 4740390,
+     "prima_antiguedad.amount_cents": 2097534,
+     "separation_gross_cents": 6837924,
+     "indemnizacion_20_dias_por_anio_cents": 0
+    },
+    "warnings": [
+     "twenty_days_not_included"
+    ]
+   },
+   "derivation": "90 days and prima as in a dismissal. The 20 days per year of LFT Art. 50 are flagged as left out.",
+   "sources": [
+    "LFT Arts. 48, 50, 76, 80, 84, 87, 162, 485 and 486",
+    "LISR Arts. 93, 95 and 96",
+    "CONASAMI 2026",
+    "INEGI UMA 2026"
+   ]
+  },
+  {
+   "id": "liquidacion-better-benefits",
+   "calculator": "liquidacion_laboral",
+   "facts": "30 days of aguinaldo, 50% vacation premium and MXN 50.00 of fixed daily benefits.",
+   "input": {
+    "separation": "despido_injustificado",
+    "zone": "general",
+    "daily_salary_cents": 70000,
+    "hire_date": "2020-02-17",
+    "separation_date": "2026-08-17",
+    "aguinaldo_days": 30,
+    "prima_vacacional_bps": 5000,
+    "fixed_daily_benefits_cents": 5000,
+    "pending_wages_cents": 350000
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "tenure.complete_years": 6,
+     "tenure.days_since_anniversary": 181,
+     "tenure.days_in_calendar_year": 229,
+     "sdi_cents": 82863,
+     "indemnizacion_90_dias_cents": 7457670,
+     "indemnizacion_20_dias_por_anio_cents": 0,
+     "prima_antiguedad.amount_cents": 4911517,
+     "prima_antiguedad.daily_base_cents": 63008,
+     "prima_antiguedad.capped_at_two_minimum_wages": true,
+     "aguinaldo_proporcional_cents": 1317534,
+     "vacaciones.total_cents": 763671,
+     "prima_vacacional_cents": 381836,
+     "finiquito_gross_cents": 2813041,
+     "separation_gross_cents": 12369187,
+     "total_gross_cents": 15182228,
+     "isr.separation_exempt_cents": 6334740,
+     "isr.on_finiquito_cents": 299272,
+     "isr.on_separation_cents": 746461,
+     "total_net_estimate_cents": 14136495,
+     "art_518_two_month_limit": "2026-10-17",
+     "art_516_one_year_limit": "2027-08-17"
+    }
+   },
+   "derivation": "SDI = 700 x (1 + 30/365 + 22 x 50%/365) + 50 = 828.63.",
+   "sources": [
+    "LFT Arts. 48, 50, 76, 80, 84, 87, 162, 485 and 486",
+    "LISR Arts. 93, 95 and 96",
+    "CONASAMI 2026",
+    "INEGI UMA 2026"
+   ]
+  },
+  {
+   "id": "liquidacion-back-pay-12",
+   "calculator": "liquidacion_laboral",
+   "facts": "Twelve months of back pay at MXN 30,000.00.",
+   "input": {
+    "separation": "despido_injustificado",
+    "zone": "general",
+    "daily_salary_cents": 100000,
+    "hire_date": "2020-05-04",
+    "separation_date": "2026-05-04",
+    "back_pay_months": 12,
+    "back_pay_monthly_salary_cents": 3000000
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "back_pay.scjn_simple_interest_cents": 36000000,
+     "back_pay.literal_compound_interest_cents": 36000000,
+     "back_pay.readings_diverge": false
+    },
+    "warnings": [
+     "back_pay_not_in_total"
+    ]
+   },
+   "derivation": "12 x 30,000. No interest yet.",
+   "sources": [
+    "LFT Art. 48",
+    "SCJN 2a./J. 165/2016"
+   ]
+  },
+  {
+   "id": "liquidacion-back-pay-13",
+   "calculator": "liquidacion_laboral",
+   "facts": "Thirteen months: first month of interest.",
+   "input": {
+    "separation": "despido_injustificado",
+    "zone": "general",
+    "daily_salary_cents": 100000,
+    "hire_date": "2020-05-04",
+    "separation_date": "2026-05-04",
+    "back_pay_months": 13,
+    "back_pay_monthly_salary_cents": 3000000
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "back_pay.scjn_simple_interest_cents": 36900000,
+     "back_pay.literal_compound_interest_cents": 36900000,
+     "back_pay.readings_diverge": false
+    }
+   },
+   "derivation": "2% of 15 x 30,000 = 9,000 under both readings.",
+   "sources": [
+    "LFT Art. 48",
+    "SCJN 2a./J. 165/2016"
+   ]
+  },
+  {
+   "id": "liquidacion-back-pay-14",
+   "calculator": "liquidacion_laboral",
+   "facts": "Fourteen months: the readings separate.",
+   "input": {
+    "separation": "despido_injustificado",
+    "zone": "general",
+    "daily_salary_cents": 100000,
+    "hire_date": "2020-05-04",
+    "separation_date": "2026-05-04",
+    "back_pay_months": 14,
+    "back_pay_monthly_salary_cents": 3000000
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "back_pay.scjn_simple_interest_cents": 37800000,
+     "back_pay.literal_compound_interest_cents": 37818000,
+     "back_pay.readings_diverge": true
+    }
+   },
+   "derivation": "Simple: 2 x 9,000 = 18,000. Compound: 9,000 + 2% of 459,000 = 18,180.",
+   "sources": [
+    "LFT Art. 48",
+    "SCJN 2a./J. 165/2016"
+   ]
+  },
+  {
+   "id": "liquidacion-january-2027",
+   "calculator": "liquidacion_laboral",
+   "facts": "Dismissal on 2027-01-15 after ten years, with the minimum wage of 2027.",
+   "input": {
+    "separation": "despido_injustificado",
+    "zone": "general",
+    "daily_salary_cents": 80000,
+    "hire_date": "2017-01-15",
+    "separation_date": "2027-01-15"
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "prima_antiguedad.amount_cents": 8354880,
+     "prima_antiguedad.daily_base_cents": 69624,
+     "prima_antiguedad.capped_at_two_minimum_wages": true,
+     "total_gross_cents": 16018465
+    }
+   },
+   "derivation": "Cap 2 x 348.12 = 696.24; 12 x 696.24 x 10 = 83,548.80.",
+   "sources": [
+    "LFT Arts. 48, 50, 76, 80, 84, 87, 162, 485 and 486",
+    "LISR Arts. 93, 95 and 96",
+    "CONASAMI 2026",
+    "INEGI UMA 2026",
+    "CONASAMI 2027"
+   ]
+  },
+  {
+   "id": "liquidacion-last-day-2026",
+   "calculator": "liquidacion_laboral",
+   "facts": "The same salary on 2026-12-31, with the minimum wage of 2026.",
+   "input": {
+    "separation": "despido_injustificado",
+    "zone": "general",
+    "daily_salary_cents": 80000,
+    "hire_date": "2016-12-31",
+    "separation_date": "2026-12-31"
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "prima_antiguedad.amount_cents": 7560960,
+     "prima_antiguedad.daily_base_cents": 63008,
+     "prima_antiguedad.capped_at_two_minimum_wages": true,
+     "art_518_two_month_limit": "2027-02-28",
+     "art_516_one_year_limit": "2027-12-31"
+    }
+   },
+   "derivation": "Cap 630.08; 12 x 630.08 x 10 = 75,609.60. The two-month limit falls on the last day of February.",
+   "sources": [
+    "LFT Arts. 48, 50, 76, 80, 84, 87, 162, 485 and 486",
+    "LISR Arts. 93, 95 and 96",
+    "CONASAMI 2026",
+    "INEGI UMA 2026"
+   ]
+  },
+  {
+   "id": "liquidacion-first-week",
+   "calculator": "liquidacion_laboral",
+   "facts": "Dismissal after 6 days.",
+   "input": {
+    "separation": "despido_injustificado",
+    "zone": "general",
+    "daily_salary_cents": 40000,
+    "hire_date": "2026-03-02",
+    "separation_date": "2026-03-07"
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "tenure.complete_years": 0,
+     "tenure.days_since_anniversary": 5,
+     "tenure.days_in_calendar_year": 6,
+     "sdi_cents": 41973,
+     "indemnizacion_90_dias_cents": 3777570,
+     "indemnizacion_20_dias_por_anio_cents": 0,
+     "prima_antiguedad.amount_cents": 6575,
+     "prima_antiguedad.daily_base_cents": 40000,
+     "prima_antiguedad.capped_at_two_minimum_wages": false,
+     "aguinaldo_proporcional_cents": 9863,
+     "vacaciones.total_cents": 6575,
+     "prima_vacacional_cents": 1644,
+     "finiquito_gross_cents": 18082,
+     "separation_gross_cents": 3784145,
+     "total_gross_cents": 3802227,
+     "isr.separation_exempt_cents": 0,
+     "isr.on_finiquito_cents": 126,
+     "isr.on_separation_cents": 298569,
+     "total_net_estimate_cents": 3503532,
+     "art_518_two_month_limit": "2026-05-07",
+     "art_516_one_year_limit": "2027-03-07"
+    }
+   },
+   "derivation": "No complete year: 5/365 of a year for the prima and 6 days of the calendar year for the aguinaldo.",
+   "sources": [
+    "LFT Arts. 48, 50, 76, 80, 84, 87, 162, 485 and 486",
+    "LISR Arts. 93, 95 and 96",
+    "CONASAMI 2026",
+    "INEGI UMA 2026"
+   ]
+  },
+  {
+   "id": "liquidacion-january-2026",
+   "calculator": "liquidacion_laboral",
+   "facts": "Separation in January 2026, before the UMA of 2026.",
+   "input": {
+    "separation": "despido_injustificado",
+    "zone": "general",
+    "daily_salary_cents": 40000,
+    "hire_date": "2020-01-01",
+    "separation_date": "2026-01-31"
+   },
+   "expect": {
+    "status": "unsupported",
+    "issues": [
+     {
+      "field": "separation_date",
+      "kind": "unsupported"
+     }
+    ]
+   },
+   "derivation": "The UMA pinned is in force from 2026-02-01.",
+   "sources": [
+    "INEGI UMA 2026"
+   ]
+  },
+  {
+   "id": "liquidacion-february-2027",
+   "calculator": "liquidacion_laboral",
+   "facts": "Separation after January 2027.",
+   "input": {
+    "separation": "despido_injustificado",
+    "zone": "general",
+    "daily_salary_cents": 40000,
+    "hire_date": "2020-01-01",
+    "separation_date": "2027-02-01"
+   },
+   "expect": {
+    "status": "unsupported",
+    "issues": [
+     {
+      "field": "separation_date",
+      "kind": "unsupported"
+     }
+    ]
+   },
+   "derivation": "The UMA of 2027 is not pinned.",
+   "sources": []
+  },
+  {
+   "id": "liquidacion-dates-inverted",
+   "calculator": "liquidacion_laboral",
+   "facts": "Separation before hiring.",
+   "input": {
+    "separation": "despido_injustificado",
+    "zone": "general",
+    "daily_salary_cents": 40000,
+    "hire_date": "2026-06-01",
+    "separation_date": "2026-05-01"
+   },
+   "expect": {
+    "status": "invalid_input",
+    "issues": [
+     {
+      "field": "separation_date",
+      "kind": "invalid"
+     }
+    ]
+   },
+   "derivation": "Impossible dates.",
+   "sources": []
+  },
+  {
+   "id": "liquidacion-impossible-date",
+   "calculator": "liquidacion_laboral",
+   "facts": "A 30 February.",
+   "input": {
+    "separation": "despido_injustificado",
+    "zone": "general",
+    "daily_salary_cents": 40000,
+    "hire_date": "2020-02-30",
+    "separation_date": "2026-05-01"
+   },
+   "expect": {
+    "status": "invalid_input",
+    "issues": [
+     {
+      "field": "hire_date",
+      "kind": "invalid"
+     }
+    ]
+   },
+   "derivation": "The date does not exist.",
+   "sources": []
+  },
+  {
+   "id": "liquidacion-before-1970",
+   "calculator": "liquidacion_laboral",
+   "facts": "Hired before the LFT of 1970.",
+   "input": {
+    "separation": "renuncia_voluntaria",
+    "zone": "general",
+    "daily_salary_cents": 40000,
+    "hire_date": "1970-04-30",
+    "separation_date": "2026-05-01"
+   },
+   "expect": {
+    "status": "unsupported",
+    "issues": [
+     {
+      "field": "hire_date",
+      "kind": "unsupported"
+     }
+    ]
+   },
+   "derivation": "Transitional rules of 1970 apply to earlier service.",
+   "sources": []
+  },
+  {
+   "id": "liquidacion-aguinaldo-under-15",
+   "calculator": "liquidacion_laboral",
+   "facts": "Aguinaldo of 10 days.",
+   "input": {
+    "separation": "despido_injustificado",
+    "zone": "general",
+    "daily_salary_cents": 40000,
+    "hire_date": "2020-01-01",
+    "separation_date": "2026-05-01",
+    "aguinaldo_days": 10
+   },
+   "expect": {
+    "status": "invalid_input",
+    "issues": [
+     {
+      "field": "aguinaldo_days",
+      "kind": "invalid"
+     }
+    ]
+   },
+   "derivation": "LFT Art. 87 sets 15 days as the minimum.",
+   "sources": [
+    "LFT Art. 87"
+   ]
+  },
+  {
+   "id": "liquidacion-resignation-with-back-pay",
+   "calculator": "liquidacion_laboral",
+   "facts": "Back pay on resignation.",
+   "input": {
+    "separation": "renuncia_voluntaria",
+    "zone": "general",
+    "daily_salary_cents": 40000,
+    "hire_date": "2020-01-01",
+    "separation_date": "2026-05-01",
+    "back_pay_months": 3,
+    "back_pay_monthly_salary_cents": 1200000
+   },
+   "expect": {
+    "status": "invalid_input",
+    "issues": [
+     {
+      "field": "back_pay_months",
+      "kind": "invalid"
+     }
+    ]
+   },
+   "derivation": "LFT Art. 48 gives back pay for dismissal.",
+   "sources": [
+    "LFT Art. 48"
+   ]
+  },
+  {
+   "id": "apologia-jalisco-vicio",
+   "calculator": "apologia_33",
+   "facts": "Jalisco: public praise of a vice and of no crime.",
+   "input": {
+    "jurisdiction": "jalisco",
+    "is_public": true,
+    "praises_crime": false,
+    "incitement": "none",
+    "vicio": "praised"
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "codes.0.article": "article:142",
+     "codes.0.edition": "2026-10-30",
+     "codes.0.readings.printed_text": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 180,
+       "max_days": 360
+      }
+     },
+     "codes.0.readings.after_scjn_ai_48_2026": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     },
+     "codes.0.readings.incitement_standard": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     }
+    },
+    "warnings": [
+     "jalisco_142_partially_annulled",
+     "readings_diverge"
+    ]
+   },
+   "derivation": "Art. 142 prints 'O DE ALGÚN TIPO DE VICIO' with 6 months to 1 year. SCJN AI 48/2026 struck those words.",
+   "sources": [
+    "reviews/apologia_delito_33_audit.json",
+    "SCJN AI 48/2026"
+   ]
+  },
+  {
+   "id": "apologia-jalisco-novel",
+   "calculator": "apologia_33",
+   "facts": "Jalisco: a public novel read as praise of a crime.",
+   "input": {
+    "jurisdiction": "jalisco",
+    "is_public": true,
+    "praises_crime": true,
+    "incitement": "none",
+    "cultural_purpose": true
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "codes.0.readings.printed_text": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 180,
+       "max_days": 360
+      }
+     },
+     "codes.0.readings.after_scjn_ai_48_2026": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 180,
+       "max_days": 360
+      }
+     },
+     "codes.0.readings.incitement_standard": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     }
+    },
+    "warnings": [
+     "readings_diverge"
+    ]
+   },
+   "derivation": "'haga apología de éste' stays after the ruling: 6 months to 1 year. Under the incitement standard there is no crime.",
+   "sources": [
+    "reviews/apologia_delito_33_audit.json"
+   ]
+  },
+  {
+   "id": "apologia-jalisco-crime-committed",
+   "calculator": "apologia_33",
+   "facts": "Jalisco: the same novel when somebody else commits the crime.",
+   "input": {
+    "jurisdiction": "jalisco",
+    "is_public": true,
+    "praises_crime": true,
+    "incitement": "none",
+    "cultural_purpose": true,
+    "crime_committed": true
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "codes.0.readings.printed_text": {
+      "outcome": "no_penalty_stated",
+      "liable": false,
+      "penalty": null
+     },
+     "codes.0.readings.after_scjn_ai_48_2026": {
+      "outcome": "no_penalty_stated",
+      "liable": false,
+      "penalty": null
+     },
+     "codes.0.readings.incitement_standard": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     }
+    }
+   },
+   "derivation": "The penalty is for the case 'si el delito no se ejecutare'. Otherwise only the 'provocador' is punished, and the novel provokes nobody.",
+   "sources": [
+    "reviews/apologia_delito_33_audit.json"
+   ]
+  },
+  {
+   "id": "apologia-jalisco-incitement-crime-committed",
+   "calculator": "apologia_33",
+   "facts": "Jalisco: direct public incitement and the crime is committed.",
+   "input": {
+    "jurisdiction": "jalisco",
+    "is_public": true,
+    "praises_crime": true,
+    "incitement": "direct",
+    "crime_committed": true
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "codes.0.readings.printed_text": {
+      "outcome": "punished_as_participant",
+      "liable": true,
+      "penalty": null
+     },
+     "codes.0.readings.after_scjn_ai_48_2026": {
+      "outcome": "punished_as_participant",
+      "liable": true,
+      "penalty": null
+     },
+     "codes.0.readings.incitement_standard": {
+      "outcome": "punished_as_participant",
+      "liable": true,
+      "penalty": null
+     }
+    },
+    "no_warnings": [
+     "readings_diverge"
+    ]
+   },
+   "derivation": "'se aplicará al provocador la sanción que le corresponda por su participación'.",
+   "sources": [
+    "reviews/apologia_delito_33_audit.json"
+   ]
+  },
+  {
+   "id": "apologia-morelos-book",
+   "calculator": "apologia_33",
+   "facts": "Morelos: a book that praises a homicide (20 to 40 years).",
+   "input": {
+    "jurisdiction": "morelos",
+    "is_public": true,
+    "praises_crime": true,
+    "incitement": "none",
+    "cultural_purpose": true,
+    "crime_min_days": 7200,
+    "crime_max_days": 14400
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "codes.0.article": "article:246",
+     "codes.0.readings.printed_text": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 2400,
+       "max_days": 4800
+      }
+     },
+     "codes.0.readings.after_scjn_ai_48_2026": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 2400,
+       "max_days": 4800
+      }
+     },
+     "codes.0.readings.incitement_standard": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     }
+    }
+   },
+   "derivation": "Art. 246: a third of the minimum and of the maximum, 7200/3 and 14400/3 days, 80 to 160 months.",
+   "sources": [
+    "reviews/apologia_delito_33_audit.json"
+   ]
+  },
+  {
+   "id": "apologia-morelos-critical-song",
+   "calculator": "apologia_33",
+   "facts": "Morelos: the same content as a critical song at a public event.",
+   "input": {
+    "jurisdiction": "morelos",
+    "is_public": true,
+    "praises_crime": true,
+    "incitement": "none",
+    "is_music": true,
+    "at_public_show": true,
+    "critical_purpose": true,
+    "crime_min_days": 7200,
+    "crime_max_days": 14400
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "codes.0.article": "article:246-bis",
+     "codes.0.readings.printed_text": {
+      "outcome": "exempt",
+      "liable": false,
+      "penalty": null
+     },
+     "codes.0.readings.after_scjn_ai_48_2026": {
+      "outcome": "exempt",
+      "liable": false,
+      "penalty": null
+     },
+     "codes.0.readings.incitement_standard": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     }
+    },
+    "warnings": [
+     "morelos_246_bis_as_special_rule"
+    ]
+   },
+   "derivation": "Art. 246 BIS, last paragraph: no crime with a critical purpose.",
+   "sources": [
+    "reviews/apologia_delito_33_audit.json"
+   ]
+  },
+  {
+   "id": "apologia-morelos-song",
+   "calculator": "apologia_33",
+   "facts": "Morelos: the song without a protected purpose.",
+   "input": {
+    "jurisdiction": "morelos",
+    "is_public": true,
+    "praises_crime": true,
+    "incitement": "none",
+    "is_music": true,
+    "at_public_show": true,
+    "crime_min_days": 7200,
+    "crime_max_days": 14400
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "codes.0.article": "article:246-bis",
+     "codes.0.readings.printed_text": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 180,
+       "max_days": 360
+      }
+     },
+     "codes.0.readings.after_scjn_ai_48_2026": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 180,
+       "max_days": 360
+      }
+     },
+     "codes.0.readings.incitement_standard": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     }
+    }
+   },
+   "derivation": "Art. 246 BIS: 6 months to 1 year, whatever the crime.",
+   "sources": [
+    "reviews/apologia_delito_33_audit.json"
+   ]
+  },
+  {
+   "id": "apologia-morelos-critical-book",
+   "calculator": "apologia_33",
+   "facts": "Morelos: critical purpose outside music.",
+   "input": {
+    "jurisdiction": "morelos",
+    "is_public": true,
+    "praises_crime": true,
+    "incitement": "none",
+    "critical_purpose": true,
+    "crime_min_days": 7200,
+    "crime_max_days": 14400
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "codes.0.readings.printed_text": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 2400,
+       "max_days": 4800
+      }
+     },
+     "codes.0.readings.after_scjn_ai_48_2026": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 2400,
+       "max_days": 4800
+      }
+     },
+     "codes.0.readings.incitement_standard": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     }
+    }
+   },
+   "derivation": "Art. 246 has no exemption.",
+   "sources": [
+    "reviews/apologia_delito_33_audit.json"
+   ]
+  },
+  {
+   "id": "apologia-morelos-range-missing",
+   "calculator": "apologia_33",
+   "facts": "Morelos: the book, without the penalty of the crime praised.",
+   "input": {
+    "jurisdiction": "morelos",
+    "is_public": true,
+    "praises_crime": true,
+    "incitement": "none"
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "codes.0.readings.printed_text": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "third_of_praised_crime"
+      }
+     },
+     "codes.0.readings.after_scjn_ai_48_2026": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "third_of_praised_crime"
+      }
+     },
+     "codes.0.readings.incitement_standard": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     }
+    },
+    "warnings": [
+     "crime_range_missing"
+    ]
+   },
+   "derivation": "The penalty is a fraction of a range that was not given. No number is made up.",
+   "sources": [
+    "reviews/apologia_delito_33_audit.json"
+   ]
+  },
+  {
+   "id": "apologia-bcs-praise",
+   "calculator": "apologia_33",
+   "facts": "Baja California Sur: praise of a crime.",
+   "input": {
+    "jurisdiction": "baja_california_sur",
+    "is_public": true,
+    "praises_crime": true,
+    "incitement": "none"
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "codes.0.drafting_defects": [
+      "undefined_vicio",
+      "title_does_not_match_text"
+     ],
+     "codes.0.rule_kind": "public_incitement_only",
+     "codes.0.readings.printed_text": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     },
+     "codes.0.readings.after_scjn_ai_48_2026": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     },
+     "codes.0.readings.incitement_standard": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     }
+    },
+    "no_warnings": [
+     "readings_diverge"
+    ]
+   },
+   "derivation": "Art. 176 is titled 'Apología', but the text punishes who 'incite a la comisión de un delito'.",
+   "sources": [
+    "reviews/apologia_delito_33_audit.json"
+   ]
+  },
+  {
+   "id": "apologia-bcs-indirect",
+   "calculator": "apologia_33",
+   "facts": "Baja California Sur: indirect public incitement.",
+   "input": {
+    "jurisdiction": "baja_california_sur",
+    "is_public": true,
+    "praises_crime": false,
+    "incitement": "indirect"
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "codes.0.readings.printed_text": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 180,
+       "max_days": 1080
+      }
+     },
+     "codes.0.readings.after_scjn_ai_48_2026": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 180,
+       "max_days": 1080
+      }
+     },
+     "codes.0.readings.incitement_standard": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     }
+    }
+   },
+   "derivation": "'en forma directa o indirecta': 6 months to 3 years. The standard asks for direct incitement.",
+   "sources": [
+    "reviews/apologia_delito_33_audit.json"
+   ]
+  },
+  {
+   "id": "apologia-bcs-vicio-recommended",
+   "calculator": "apologia_33",
+   "facts": "Baja California Sur: public recommendation of a vice.",
+   "input": {
+    "jurisdiction": "baja_california_sur",
+    "is_public": true,
+    "praises_crime": false,
+    "incitement": "none",
+    "vicio": "recommended"
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "codes.0.readings.printed_text": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "community_work",
+       "min_jornadas": 10,
+       "max_jornadas": 50
+      }
+     },
+     "codes.0.readings.after_scjn_ai_48_2026": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "community_work",
+       "min_jornadas": 10,
+       "max_jornadas": 50
+      }
+     },
+     "codes.0.readings.incitement_standard": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     }
+    }
+   },
+   "derivation": "Second paragraph of Art. 176: 10 to 50 days of community work.",
+   "sources": [
+    "reviews/apologia_delito_33_audit.json"
+   ]
+  },
+  {
+   "id": "apologia-chiapas-private",
+   "calculator": "apologia_33",
+   "facts": "Chiapas: praise of a crime in private.",
+   "input": {
+    "jurisdiction": "chiapas",
+    "is_public": false,
+    "praises_crime": true,
+    "incitement": "none"
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "codes.0.readings.printed_text": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 180,
+       "max_days": 1080
+      }
+     },
+     "codes.0.readings.after_scjn_ai_48_2026": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 180,
+       "max_days": 1080
+      }
+     },
+     "codes.0.readings.incitement_standard": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     }
+    }
+   },
+   "derivation": "Art. 378 Bis: 'de manera pública o privada', 6 months to 3 years.",
+   "sources": [
+    "reviews/apologia_delito_33_audit.json"
+   ]
+  },
+  {
+   "id": "apologia-federal-private",
+   "calculator": "apologia_33",
+   "facts": "Federal code: praise of a crime in private.",
+   "input": {
+    "jurisdiction": "federal",
+    "is_public": false,
+    "praises_crime": true,
+    "incitement": "none"
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "codes.0.readings.printed_text": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     },
+     "codes.0.readings.after_scjn_ai_48_2026": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     },
+     "codes.0.readings.incitement_standard": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     }
+    }
+   },
+   "derivation": "Art. 208 speaks of provoking 'públicamente'.",
+   "sources": [
+    "reviews/apologia_delito_33_audit.json"
+   ]
+  },
+  {
+   "id": "apologia-federal-public",
+   "calculator": "apologia_33",
+   "facts": "Federal code: public praise of a crime.",
+   "input": {
+    "jurisdiction": "federal",
+    "is_public": true,
+    "praises_crime": true,
+    "incitement": "none"
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "codes.0.article": "article:208",
+     "codes.0.edition": "2026-11-13",
+     "codes.0.readings.printed_text": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "community_work",
+       "min_jornadas": 10,
+       "max_jornadas": 180
+      }
+     },
+     "codes.0.readings.after_scjn_ai_48_2026": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "community_work",
+       "min_jornadas": 10,
+       "max_jornadas": 180
+      }
+     },
+     "codes.0.readings.incitement_standard": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     }
+    }
+   },
+   "derivation": "Art. 208: 10 to 180 days of community work.",
+   "sources": [
+    "reviews/apologia_delito_33_audit.json"
+   ]
+  },
+  {
+   "id": "apologia-tabasco",
+   "calculator": "apologia_33",
+   "facts": "Tabasco: public praise of a crime.",
+   "input": {
+    "jurisdiction": "tabasco",
+    "is_public": true,
+    "praises_crime": true,
+    "incitement": "none"
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "codes.0.readings.printed_text": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "semi_liberty",
+       "min_days": 120,
+       "max_days": 360
+      }
+     },
+     "codes.0.readings.after_scjn_ai_48_2026": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "semi_liberty",
+       "min_days": 120,
+       "max_days": 360
+      }
+     },
+     "codes.0.readings.incitement_standard": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     }
+    }
+   },
+   "derivation": "Art. 230: semi-liberty from 4 months to 1 year.",
+   "sources": [
+    "reviews/apologia_delito_33_audit.json"
+   ]
+  },
+  {
+   "id": "apologia-campeche-praise",
+   "calculator": "apologia_33",
+   "facts": "Campeche: praise without incitement.",
+   "input": {
+    "jurisdiction": "campeche",
+    "is_public": true,
+    "praises_crime": true,
+    "incitement": "none"
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "codes.0.readings.printed_text": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     },
+     "codes.0.readings.after_scjn_ai_48_2026": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     },
+     "codes.0.readings.incitement_standard": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     }
+    }
+   },
+   "derivation": "Art. 280 defines apología and asks for direct incitement.",
+   "sources": [
+    "reviews/apologia_delito_33_audit.json"
+   ]
+  },
+  {
+   "id": "apologia-campeche-direct",
+   "calculator": "apologia_33",
+   "facts": "Campeche: direct incitement.",
+   "input": {
+    "jurisdiction": "campeche",
+    "is_public": true,
+    "praises_crime": true,
+    "incitement": "direct"
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "codes.0.readings.printed_text": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "community_work",
+       "min_jornadas": 24,
+       "max_jornadas": 144
+      }
+     },
+     "codes.0.readings.after_scjn_ai_48_2026": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "community_work",
+       "min_jornadas": 24,
+       "max_jornadas": 144
+      }
+     },
+     "codes.0.readings.incitement_standard": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "community_work",
+       "min_jornadas": 24,
+       "max_jornadas": 144
+      }
+     }
+    }
+   },
+   "derivation": "24 to 144 days of community work.",
+   "sources": [
+    "reviews/apologia_delito_33_audit.json"
+   ]
+  },
+  {
+   "id": "apologia-aguascalientes-reading",
+   "calculator": "apologia_33",
+   "facts": "Aguascalientes: a novel read at a public show.",
+   "input": {
+    "jurisdiction": "aguascalientes",
+    "is_public": true,
+    "praises_crime": true,
+    "incitement": "none",
+    "at_public_show": true,
+    "cultural_purpose": true
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "codes.0.readings.printed_text": {
+      "outcome": "exempt",
+      "liable": false,
+      "penalty": null
+     },
+     "codes.0.readings.after_scjn_ai_48_2026": {
+      "outcome": "exempt",
+      "liable": false,
+      "penalty": null
+     },
+     "codes.0.readings.incitement_standard": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     }
+    }
+   },
+   "derivation": "Art. 178 E excludes a cultural purpose.",
+   "sources": [
+    "reviews/apologia_delito_33_audit.json"
+   ]
+  },
+  {
+   "id": "apologia-aguascalientes-print",
+   "calculator": "apologia_33",
+   "facts": "Aguascalientes: the novel in print.",
+   "input": {
+    "jurisdiction": "aguascalientes",
+    "is_public": true,
+    "praises_crime": true,
+    "incitement": "none",
+    "cultural_purpose": true
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "codes.0.readings.printed_text": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     },
+     "codes.0.readings.after_scjn_ai_48_2026": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     },
+     "codes.0.readings.incitement_standard": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     }
+    }
+   },
+   "derivation": "The article covers public shows only.",
+   "sources": [
+    "reviews/apologia_delito_33_audit.json"
+   ]
+  },
+  {
+   "id": "apologia-nayarit-crime-committed",
+   "calculator": "apologia_33",
+   "facts": "Nayarit: praise when the crime is committed.",
+   "input": {
+    "jurisdiction": "nayarit",
+    "is_public": true,
+    "praises_crime": true,
+    "incitement": "none",
+    "crime_committed": true
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "codes.0.readings.printed_text": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 360,
+       "max_days": 1800
+      }
+     },
+     "codes.0.readings.after_scjn_ai_48_2026": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 360,
+       "max_days": 1800
+      }
+     },
+     "codes.0.readings.incitement_standard": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     }
+    }
+   },
+   "derivation": "Art. 238 prints the condition after a full stop, so the 1 to 5 years do not depend on it.",
+   "sources": [
+    "reviews/apologia_delito_33_audit.json"
+   ]
+  },
+  {
+   "id": "apologia-michoacan-allusion",
+   "calculator": "apologia_33",
+   "facts": "Michoacán: a mention of a criminal group, without praise.",
+   "input": {
+    "jurisdiction": "michoacan",
+    "is_public": true,
+    "praises_crime": false,
+    "incitement": "none",
+    "alludes_to_criminal_group": true
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "codes.0.readings.printed_text": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 90,
+       "max_days": 180
+      }
+     },
+     "codes.0.readings.after_scjn_ai_48_2026": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 90,
+       "max_days": 180
+      }
+     },
+     "codes.0.readings.incitement_standard": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     }
+    }
+   },
+   "derivation": "Art. 163 quinquies, last paragraph: 'haga alusión o promoción', 3 to 6 months.",
+   "sources": [
+    "reviews/apologia_delito_33_audit.json"
+   ]
+  },
+  {
+   "id": "apologia-michoacan-journalism",
+   "calculator": "apologia_33",
+   "facts": "Michoacán: the same mention in journalism.",
+   "input": {
+    "jurisdiction": "michoacan",
+    "is_public": true,
+    "praises_crime": false,
+    "incitement": "none",
+    "alludes_to_criminal_group": true,
+    "is_journalism": true
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "codes.0.readings.printed_text": {
+      "outcome": "exempt",
+      "liable": false,
+      "penalty": null
+     },
+     "codes.0.readings.after_scjn_ai_48_2026": {
+      "outcome": "exempt",
+      "liable": false,
+      "penalty": null
+     },
+     "codes.0.readings.incitement_standard": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     }
+    }
+   },
+   "derivation": "Exempt under Art. 163 sexies.",
+   "sources": [
+    "reviews/apologia_delito_33_audit.json"
+   ]
+  },
+  {
+   "id": "apologia-cdmx-direct",
+   "calculator": "apologia_33",
+   "facts": "Mexico City: direct public incitement.",
+   "input": {
+    "jurisdiction": "ciudad_de_mexico",
+    "is_public": true,
+    "praises_crime": true,
+    "incitement": "direct"
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "codes.0.article": null,
+     "codes.0.rule_kind": "neither",
+     "codes.0.readings.printed_text": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     },
+     "codes.0.readings.after_scjn_ai_48_2026": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     },
+     "codes.0.readings.incitement_standard": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     }
+    }
+   },
+   "derivation": "The code has no general offence of this kind.",
+   "sources": [
+    "reviews/apologia_delito_33_audit.json"
+   ]
+  },
+  {
+   "id": "apologia-yucatan-information",
+   "calculator": "apologia_33",
+   "facts": "Yucatán: information that directly provokes a crime.",
+   "input": {
+    "jurisdiction": "yucatan",
+    "is_public": true,
+    "praises_crime": false,
+    "incitement": "direct",
+    "is_information": true
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "codes.0.readings.printed_text": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 360,
+       "max_days": 1440
+      }
+     },
+     "codes.0.readings.after_scjn_ai_48_2026": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 360,
+       "max_days": 1440
+      }
+     },
+     "codes.0.readings.incitement_standard": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 360,
+       "max_days": 1440
+      }
+     }
+    }
+   },
+   "derivation": "Art. 298: 1 to 4 years for spreading information that 'provoque algún delito'.",
+   "sources": [
+    "reviews/apologia_delito_33_audit.json"
+   ]
+  },
+  {
+   "id": "apologia-coahuila-minor-crime",
+   "calculator": "apologia_33",
+   "facts": "Coahuila: incitement to a crime that is not serious.",
+   "input": {
+    "jurisdiction": "coahuila",
+    "is_public": true,
+    "praises_crime": false,
+    "incitement": "direct"
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "codes.0.readings.printed_text": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     },
+     "codes.0.readings.after_scjn_ai_48_2026": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     },
+     "codes.0.readings.incitement_standard": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     }
+    }
+   },
+   "derivation": "Art. 337 asks for a crime with an average penalty over five years.",
+   "sources": [
+    "reviews/apologia_delito_33_audit.json"
+   ]
+  },
+  {
+   "id": "apologia-all-novel",
+   "calculator": "apologia_33",
+   "facts": "All codes: a public novel read as praise of a crime.",
+   "input": {
+    "jurisdiction": "ALL",
+    "is_public": true,
+    "praises_crime": true,
+    "incitement": "none",
+    "cultural_purpose": true,
+    "at_public_show": true,
+    "crime_min_days": 7200,
+    "crime_max_days": 14400
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "codes_evaluated": 33,
+     "liable_counts": {
+      "printed_text": 21,
+      "after_scjn_ai_48_2026": 21,
+      "incitement_standard": 0
+     },
+     "codes.0.jurisdiction": "federal",
+     "codes.0.readings.printed_text": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "community_work",
+       "min_jornadas": 10,
+       "max_jornadas": 180
+      }
+     },
+     "codes.1.jurisdiction": "aguascalientes",
+     "codes.1.readings.printed_text": {
+      "outcome": "exempt",
+      "liable": false,
+      "penalty": null
+     },
+     "codes.2.jurisdiction": "baja_california",
+     "codes.2.readings.printed_text": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 360,
+       "max_days": 1080
+      }
+     },
+     "codes.3.jurisdiction": "baja_california_sur",
+     "codes.3.readings.printed_text": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     },
+     "codes.4.jurisdiction": "campeche",
+     "codes.4.readings.printed_text": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     },
+     "codes.5.jurisdiction": "chiapas",
+     "codes.5.readings.printed_text": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 180,
+       "max_days": 1080
+      }
+     },
+     "codes.6.jurisdiction": "chihuahua",
+     "codes.6.readings.printed_text": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     },
+     "codes.7.jurisdiction": "ciudad_de_mexico",
+     "codes.7.readings.printed_text": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     },
+     "codes.8.jurisdiction": "coahuila",
+     "codes.8.readings.printed_text": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     },
+     "codes.9.jurisdiction": "colima",
+     "codes.9.readings.printed_text": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     },
+     "codes.10.jurisdiction": "durango",
+     "codes.10.readings.printed_text": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 90,
+       "max_days": 180
+      }
+     },
+     "codes.11.jurisdiction": "estado_de_mexico",
+     "codes.11.readings.printed_text": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 90,
+       "max_days": 180
+      }
+     },
+     "codes.12.jurisdiction": "guanajuato",
+     "codes.12.readings.printed_text": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     },
+     "codes.13.jurisdiction": "guerrero",
+     "codes.13.readings.printed_text": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     },
+     "codes.14.jurisdiction": "hidalgo",
+     "codes.14.readings.printed_text": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     },
+     "codes.15.jurisdiction": "jalisco",
+     "codes.15.readings.printed_text": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 180,
+       "max_days": 360
+      }
+     },
+     "codes.16.jurisdiction": "michoacan",
+     "codes.16.readings.printed_text": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 90,
+       "max_days": 180
+      }
+     },
+     "codes.17.jurisdiction": "morelos",
+     "codes.17.readings.printed_text": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 2400,
+       "max_days": 4800
+      }
+     },
+     "codes.18.jurisdiction": "nayarit",
+     "codes.18.readings.printed_text": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 360,
+       "max_days": 1800
+      }
+     },
+     "codes.19.jurisdiction": "nuevo_leon",
+     "codes.19.readings.printed_text": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 180,
+       "max_days": 1080
+      }
+     },
+     "codes.20.jurisdiction": "oaxaca",
+     "codes.20.readings.printed_text": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 3,
+       "max_days": 360
+      }
+     },
+     "codes.21.jurisdiction": "puebla",
+     "codes.21.readings.printed_text": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 15,
+       "max_days": 180
+      }
+     },
+     "codes.22.jurisdiction": "queretaro",
+     "codes.22.readings.printed_text": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 90,
+       "max_days": 360
+      }
+     },
+     "codes.23.jurisdiction": "quintana_roo",
+     "codes.23.readings.printed_text": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     },
+     "codes.24.jurisdiction": "san_luis_potosi",
+     "codes.24.readings.printed_text": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 90,
+       "max_days": 360
+      }
+     },
+     "codes.25.jurisdiction": "sinaloa",
+     "codes.25.readings.printed_text": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 90,
+       "max_days": 720
+      }
+     },
+     "codes.26.jurisdiction": "sonora",
+     "codes.26.readings.printed_text": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "community_work",
+       "min_jornadas": 10,
+       "max_jornadas": 180
+      }
+     },
+     "codes.27.jurisdiction": "tabasco",
+     "codes.27.readings.printed_text": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "semi_liberty",
+       "min_days": 120,
+       "max_days": 360
+      }
+     },
+     "codes.28.jurisdiction": "tamaulipas",
+     "codes.28.readings.printed_text": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 3,
+       "max_days": 360
+      }
+     },
+     "codes.29.jurisdiction": "tlaxcala",
+     "codes.29.readings.printed_text": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 90,
+       "max_days": 180
+      }
+     },
+     "codes.30.jurisdiction": "veracruz",
+     "codes.30.readings.printed_text": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 360,
+       "max_days": 1080
+      }
+     },
+     "codes.31.jurisdiction": "yucatan",
+     "codes.31.readings.printed_text": {
+      "outcome": "no_crime",
+      "liable": false,
+      "penalty": null
+     },
+     "codes.32.jurisdiction": "zacatecas",
+     "codes.32.readings.printed_text": {
+      "outcome": "punished",
+      "liable": true,
+      "penalty": {
+       "kind": "prison",
+       "min_days": 90,
+       "max_days": 180
+      }
+     },
+     "diverging_codes": [
+      "federal",
+      "baja_california",
+      "chiapas",
+      "durango",
+      "estado_de_mexico",
+      "jalisco",
+      "michoacan",
+      "morelos",
+      "nayarit",
+      "nuevo_leon",
+      "oaxaca",
+      "puebla",
+      "queretaro",
+      "san_luis_potosi",
+      "sinaloa",
+      "sonora",
+      "tabasco",
+      "tamaulipas",
+      "tlaxcala",
+      "veracruz",
+      "zacatecas"
+     ]
+    },
+    "warnings": [
+     "readings_diverge"
+    ]
+   },
+   "derivation": "23 codes punish praise. Campeche asks for direct incitement and Aguascalientes exempts culture: 21 are left, each with the penalty printed in its article.",
+   "sources": [
+    "reviews/apologia_delito_33_audit.json"
+   ]
+  },
+  {
+   "id": "apologia-all-direct-call",
+   "calculator": "apologia_33",
+   "facts": "All codes: direct public call to a serious crime by information at a show.",
+   "input": {
+    "jurisdiction": "ALL",
+    "is_public": true,
+    "praises_crime": true,
+    "incitement": "direct",
+    "at_public_show": true,
+    "is_information": true,
+    "incites_serious_crime": true,
+    "crime_min_days": 7200,
+    "crime_max_days": 14400
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "codes_evaluated": 33,
+     "liable_counts": {
+      "printed_text": 26,
+      "after_scjn_ai_48_2026": 26,
+      "incitement_standard": 26
+     },
+     "diverging_codes": []
+    },
+    "no_warnings": [
+     "readings_diverge"
+    ]
+   },
+   "derivation": "Every code with a rule: 23 + 3 = 26.",
+   "sources": [
+    "reviews/apologia_delito_33_audit.json"
+   ]
+  },
+  {
+   "id": "apologia-all-depiction",
+   "calculator": "apologia_33",
+   "facts": "All codes: a work that shows a crime without praise.",
+   "input": {
+    "jurisdiction": "ALL",
+    "is_public": true,
+    "praises_crime": false,
+    "incitement": "none",
+    "cultural_purpose": true
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "codes_evaluated": 33,
+     "liable_counts": {
+      "printed_text": 0,
+      "after_scjn_ai_48_2026": 0,
+      "incitement_standard": 0
+     }
+    }
+   },
+   "derivation": "No code reaches a mere depiction.",
+   "sources": [
+    "reviews/apologia_delito_33_audit.json"
+   ]
+  },
+  {
+   "id": "apologia-all-vicio",
+   "calculator": "apologia_33",
+   "facts": "All codes: public praise of a vice.",
+   "input": {
+    "jurisdiction": "ALL",
+    "is_public": true,
+    "praises_crime": false,
+    "incitement": "none",
+    "vicio": "praised",
+    "cultural_purpose": true
+   },
+   "expect": {
+    "status": "ok",
+    "result": {
+     "codes_evaluated": 33,
+     "liable_counts": {
+      "printed_text": 16,
+      "after_scjn_ai_48_2026": 15,
+      "incitement_standard": 0
+     }
+    }
+   },
+   "derivation": "18 codes print the word. Campeche defines apología by crimes and Baja California Sur asks for provoking or recommending: 16. After AI 48/2026, 15.",
+   "sources": [
+    "reviews/apologia_delito_33_audit.json"
+   ]
+  },
+  {
+   "id": "apologia-unknown-state",
+   "calculator": "apologia_33",
+   "facts": "A jurisdiction that does not exist.",
+   "input": {
+    "jurisdiction": "texas",
+    "is_public": true,
+    "praises_crime": true,
+    "incitement": "none"
+   },
+   "expect": {
+    "status": "invalid_input",
+    "issues": [
+     {
+      "field": "jurisdiction",
+      "kind": "invalid"
+     }
+    ]
+   },
+   "derivation": "33 codes and ALL are accepted.",
+   "sources": []
+  },
+  {
+   "id": "apologia-missing-fact",
+   "calculator": "apologia_33",
+   "facts": "Whether the work incites is not said.",
+   "input": {
+    "jurisdiction": "jalisco",
+    "is_public": true,
+    "praises_crime": true
+   },
+   "expect": {
+    "status": "invalid_input",
+    "issues": [
+     {
+      "field": "incitement",
+      "kind": "invalid"
+     }
+    ]
+   },
+   "derivation": "The answer depends on it, so it is not assumed.",
+   "sources": []
+  },
+  {
+   "id": "apologia-half-range",
+   "calculator": "apologia_33",
+   "facts": "Only the minimum of the range.",
+   "input": {
+    "jurisdiction": "morelos",
+    "is_public": true,
+    "praises_crime": true,
+    "incitement": "none",
+    "crime_min_days": 100
+   },
+   "expect": {
+    "status": "invalid_input",
+    "issues": [
+     {
+      "field": "crime_min_days",
+      "kind": "invalid"
+     }
+    ]
+   },
+   "derivation": "The two limits go together.",
+   "sources": []
+  },
+  {
+   "id": "apologia-contradiction",
+   "calculator": "apologia_33",
+   "facts": "A serious crime is incited and nothing is incited.",
+   "input": {
+    "jurisdiction": "coahuila",
+    "is_public": true,
+    "praises_crime": true,
+    "incitement": "none",
+    "incites_serious_crime": true
+   },
+   "expect": {
+    "status": "invalid_input",
+    "issues": [
+     {
+      "field": "incites_serious_crime",
+      "kind": "invalid"
+     }
+    ]
+   },
+   "derivation": "The facts contradict each other.",
+   "sources": []
+  }
+ ]
+}

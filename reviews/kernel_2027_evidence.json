@@ -1,0 +1,131 @@
+{
+ "schema_version": 1,
+ "id": "kernel_2027_evidence",
+ "verified_date": "2026-12-24",
+ "base_commit": "cc1a8d75f4eeb680330d83cb556b48d392ca3a4e",
+ "lean_modules": [
+  "MxLaw.Kernel.BitemporalMx",
+  "MxLaw.Kernel.DefeasibleMx",
+  "MxLaw.Jornada2027"
+ ],
+ "description": "Quotations and dates behind the instances of the two kernels and the workweek tables. Article texts of Jalisco 142 and Morelos 246 and 246 BIS, and the official note on AI 48/2026, are in reviews/apologia_delito_33_audit.json.",
+ "reform_notes": [
+  {
+   "id": "jalisco_142_reform",
+   "law_id": "jalisco-codigo-penal",
+   "unit_id": "article:142",
+   "edition": "2026-10-30",
+   "quote": "(REFORMADO, P.O. 7 DE MARZO DE 2026)",
+   "date": "2026-03-07",
+   "sha256": "bd43e4abd61e0ca536fbf7760e8ff0ef1d3ec183e434eb1da4ac4825f6fa626b"
+  },
+  {
+   "id": "morelos_246_reform",
+   "law_id": "morelos-codigo-penal",
+   "unit_id": "article:246",
+   "edition": "2026-11-18",
+   "quote": "(REFORMADO, P.O. 29 DE JULIO DE 2009)",
+   "date": "2009-07-29",
+   "sha256": "70a395d2a283889e9c571e9d5e32b5b97ed873db614912cab40373843cef0283"
+  },
+  {
+   "id": "morelos_246_bis_addition",
+   "law_id": "morelos-codigo-penal",
+   "unit_id": "article:246-bis",
+   "edition": "2026-11-18",
+   "quote": "(ADICIONADO, P.O. 10 DE SEPTIEMBRE DE 2025)",
+   "date": "2025-09-10",
+   "sha256": "0289d8f13d7e096d54bd54863f6516d70e78ddd3f2524f4d2b6119a358582cff"
+  }
+ ],
+ "corpus_quotes": [
+  {
+   "id": "cpeum_105_retroactivity",
+   "law_id": "cpeum",
+   "unit_id": "article:105",
+   "edition": "2026-10-07",
+   "quote": "La declaración de invalidez de las resoluciones a que se refieren las fracciones I y II de este artículo no tendrá efectos retroactivos, salvo en materia penal, en la que regirán los principios generales y disposiciones legales aplicables de esta materia.",
+   "sha256": "75066db580d61309fc7f8e18a6a1094890178d2e921f69a664cb3468dbe23c8a"
+  }
+ ],
+ "dof_quotes": [
+  {
+   "id": "cpeum_123_xi_overtime_limit",
+   "locator": "CPEUM 123 A XI ¶1",
+   "quote": "El trabajo extraordinario no excederá de doce horas en una semana, las cuales podrán distribuirse en hasta cuatro horas diarias, en un máximo de cuatro días en ese periodo.",
+   "sha256": "eba2c92313ea95768a0aba4b0dd05a396ab41012c6e123fc455442460753bc9c",
+   "source_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5781417",
+   "source_sha256": "efcd8a15b6013d60f598f2d4bad895759da1064be50c878afbfb85662e47fdf1",
+   "source_date": "2026-03-03"
+  },
+  {
+   "id": "cpeum_transitorio_tercero_table",
+   "locator": "CPEUM decree transitorio Tercero",
+   "quote": "Año Jornada Laboral 2026 48 2027 46 2028 44 2029 42 2030 40",
+   "sha256": "7d3befc4f94cd30c46d766a192ee487da61cac0aea57c5da6fa23a16fd139cc7",
+   "source_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5781417",
+   "source_sha256": "efcd8a15b6013d60f598f2d4bad895759da1064be50c878afbfb85662e47fdf1",
+   "source_date": "2026-03-03"
+  },
+  {
+   "id": "lft_61_daily_length",
+   "locator": "LFT 61",
+   "quote": "La duración de la jornada diaria será de ocho horas la diurna, siete la nocturna y siete horas y media la mixta.",
+   "sha256": "ed6e9c9d63abe25143fa5ad5da2746308096b6b1fe3489979c627fdc6b9d0137",
+   "source_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5786537",
+   "source_sha256": "74bc0f036e8c2d663c7d013512af3ebef2c0b150beb32f9c7c8032603f60ad26",
+   "source_date": "2026-05-01"
+  },
+  {
+   "id": "lft_66_overtime_limit",
+   "locator": "LFT 66",
+   "quote": "se abonará como salario por este tiempo un cien por ciento más de lo fijado para las horas ordinarias. El trabajo extraordinario no excederá de doce horas en una semana, las cuales podrán distribuirse en hasta cuatro horas diarias, en un máximo de cuatro días en ese periodo.",
+   "sha256": "ebb3b5d364a019c6b850c30c90ec41785af37cbf01a1143f7afc11951624bae3",
+   "source_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5786537",
+   "source_sha256": "74bc0f036e8c2d663c7d013512af3ebef2c0b150beb32f9c7c8032603f60ad26",
+   "source_date": "2026-05-01"
+  },
+  {
+   "id": "lft_68_triple_band",
+   "locator": "LFT 68 ¶2",
+   "quote": "La prolongación del tiempo extraordinario que supere lo establecido en el artículo 66 de esta Ley, no podrá ser mayor de cuatro horas a la semana y obliga a la persona empleadora a pagar un doscientos por ciento más del salario que corresponda a las horas de la jornada ordinaria.",
+   "sha256": "b73e2e4b386694a5fac53ca2cd7d04ada8ad493b5ff9d3e1384f9556bca77918",
+   "source_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5786537",
+   "source_sha256": "74bc0f036e8c2d663c7d013512af3ebef2c0b150beb32f9c7c8032603f60ad26",
+   "source_date": "2026-05-01"
+  },
+  {
+   "id": "lft_68_daily_ceiling",
+   "locator": "LFT 68 ¶3",
+   "quote": "La suma de las jornadas ordinaria y extraordinaria, en ningún caso podrá ser mayor a doce horas diarias.",
+   "sha256": "2d07e44d40115da450266d8ef6396c7481a3e2965cf094eedaf9da00afdda63d",
+   "source_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5786537",
+   "source_sha256": "74bc0f036e8c2d663c7d013512af3ebef2c0b150beb32f9c7c8032603f60ad26",
+   "source_date": "2026-05-01"
+  },
+  {
+   "id": "lft_transitorio_segundo_table",
+   "locator": "LFT decree transitorio Segundo",
+   "quote": "Año Jornada Laboral 2026 48 2027 46 2028 44 2029 42 2030 40",
+   "sha256": "7d3befc4f94cd30c46d766a192ee487da61cac0aea57c5da6fa23a16fd139cc7",
+   "source_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5786537",
+   "source_sha256": "74bc0f036e8c2d663c7d013512af3ebef2c0b150beb32f9c7c8032603f60ad26",
+   "source_date": "2026-05-01"
+  },
+  {
+   "id": "lft_transitorio_cuarto_table",
+   "locator": "LFT decree transitorio Cuarto",
+   "quote": "Año Horas Extras 2026 9 2027 9 2028 10 2029 11 2030 12",
+   "sha256": "fa19e5e8987ef9b3967900dd07fe059b3df43a894dc6398065bba8390fa34e78",
+   "source_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5786537",
+   "source_sha256": "74bc0f036e8c2d663c7d013512af3ebef2c0b150beb32f9c7c8032603f60ad26",
+   "source_date": "2026-05-01"
+  }
+ ],
+ "limitations": [
+  "The day on which AI 48/2026 became known is taken as the day it was issued. The official note does not give the day of notification or publication.",
+  "The text of Jalisco Art. 142 before the reform published on 2026-03-07 is not in the repository.",
+  "The rank of human-rights treaties below the Constitution is a modelling choice.",
+  "Dates of Morelos Arts. 246 and 246 BIS are those of the editorial notes of the pinned edition."
+ ]
+}

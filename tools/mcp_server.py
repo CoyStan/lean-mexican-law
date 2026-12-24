@@ -2,16 +2,20 @@
 """Read-only Model Context Protocol (MCP) JSON-RPC 2.0 server over stdio for Mexican law verification.
 
 Pure Python 3.11+ stdlib (zero external dependencies beyond the exported SQLite registry).
-Backed strictly by build/export/mx_law_registry.sqlite opened in read-only mode.
+The seven registry tools are backed strictly by build/export/mx_law_registry.sqlite opened in
+read-only mode. The four eval_* tools run the compiled Lean calculator (`lake build mxlaw-calc`) and
+return its report as it is: no rule is computed in Python.
 
 Usage:
-  .venv/bin/python tools/mcp_server.py [--db build/export/mx_law_registry.sqlite]
+  .venv/bin/python tools/mcp_server.py [--db build/export/mx_law_registry.sqlite] [--calc-bin PATH]
+  python3 tools/mcp_server.py --calc-only     # only the eval_* tools, without the registry
 """
 import argparse
 import hashlib
 import json
 import re
 import sqlite3
+import subprocess
 import sys
 import unicodedata
 from collections import defaultdict
@@ -19,6 +23,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DB = ROOT / "build" / "export" / "mx_law_registry.sqlite"
+DEFAULT_CALC = ROOT / ".lake" / "build" / "bin" / "mxlaw-calc"
+CALC_TIMEOUT_SECONDS = 30
 PROTOCOL_VERSION = "2024-11-05"
 SERVER_INFO = {"name": "mx-law-verifier", "version": "0.1.0"}
 
@@ -240,8 +246,138 @@ TOOLS = [
 ]
 
 
+def _cents(description, minimum=0):
+    return {"type": "integer", "minimum": minimum, "description": f"{description}, in centavos (MXN 1.00 = 100)"}
+
+
+def _flag(description):
+    return {"type": "boolean", "default": False, "description": description}
+
+
+def _date(description):
+    return {"type": "string", "pattern": r"^\d{4}-\d{2}-\d{2}$", "description": f"{description}, YYYY-MM-DD"}
+
+
+# One tool per calculator of MxLaw/Calc. The schema only describes the input: the binary validates it.
+# tests/test_mcp_calculators.py checks that the fields are those that the binary accepts.
+_CALC_NOTE = (
+    " Runs proved Lean functions over pinned texts and returns the result, the facts used, the edition, the warnings on"
+    " contested readings, the inputs that the model does not cover, and the theorem names. Not legal advice."
+)
+CALC_TOOLS = [
+    {
+        "name": "eval_isr_payroll_2026",
+        "description": "Monthly income tax withholding on wages in Mexico for February to December 2026 (LISR Art. 96 and the employment subsidy), with the subsidy cliff flagged." + _CALC_NOTE,
+        "inputSchema": {
+            "type": "object",
+            "required": ["gross_monthly_cents"],
+            "additionalProperties": False,
+            "properties": {
+                "gross_monthly_cents": _cents("Taxable monthly pay", 1),
+                "month": {"type": "integer", "minimum": 2, "maximum": 12, "description": "Month of 2026. January used another subsidy amount and is rejected."},
+                "subsidy_eligible": {"type": "boolean", "default": True, "description": "Whether the payment gives a right to the employment subsidy"},
+            },
+        },
+    },
+    {
+        "name": "eval_jornada_2027",
+        "description": "Ordinary, double and triple hours of a working week in Mexico from 2026 to 2030, under each open reading of LFT Arts. 58 and 68, with the constitutional overtime limit." + _CALC_NOTE,
+        "inputSchema": {
+            "type": "object",
+            "required": ["year"],
+            "additionalProperties": False,
+            "properties": {
+                "year": {"type": "integer", "minimum": 2026, "maximum": 2030},
+                "daily_half_hours": {"type": "array", "minItems": 1, "maxItems": 6, "items": {"type": "integer", "minimum": 0, "maximum": 48}, "description": "Half-hours worked each day, in order (8 hours = 16). Give this or weekly_half_hours."},
+                "weekly_half_hours": {"type": "integer", "minimum": 0, "maximum": 288, "description": "Half-hours worked in the week, spread evenly over days_worked"},
+                "days_worked": {"type": "integer", "minimum": 1, "maximum": 6, "default": 6, "description": "Only with weekly_half_hours"},
+                "shift": {"type": "string", "enum": ["diurna", "nocturna", "mixta"], "default": "diurna"},
+                "art_58_agreement": _flag("Whether there is a written agreement to distribute the week (LFT Art. 58)"),
+            },
+        },
+    },
+    {
+        "name": "eval_liquidacion_laboral",
+        "description": "Severance and final pay in Mexico for separations from 2026-02-01 to 2027-01-31: 90 days, 20 days per year, prima de antiguedad with its cap, aguinaldo, vacation, withholding and time limits." + _CALC_NOTE,
+        "inputSchema": {
+            "type": "object",
+            "required": ["separation", "zone", "daily_salary_cents", "hire_date", "separation_date"],
+            "additionalProperties": False,
+            "properties": {
+                "separation": {"type": "string", "enum": ["despido_injustificado", "renuncia_voluntaria", "rescision_imputable_al_patron"]},
+                "zone": {"type": "string", "enum": ["general", "frontera_norte"], "description": "Minimum wage zone"},
+                "daily_salary_cents": _cents("Daily base salary", 1),
+                "hire_date": _date("First day of work"),
+                "separation_date": _date("Day of separation"),
+                "aguinaldo_days": {"type": "integer", "minimum": 15, "maximum": 365, "default": 15},
+                "prima_vacacional_bps": {"type": "integer", "minimum": 2500, "maximum": 100000, "default": 2500, "description": "Vacation premium in basis points (25% = 2500)"},
+                "pending_vacation_days": {"type": "integer", "minimum": 0, "maximum": 365, "default": 0},
+                "pending_wages_cents": _cents("Wages owed"),
+                "fixed_daily_benefits_cents": _cents("Other fixed benefits that integrate the daily salary"),
+                "twenty_days_per_year": _flag("Add the 20 days per year of LFT Art. 50 fr. II"),
+                "back_pay_months": {"type": "integer", "minimum": 0, "maximum": 240, "description": "Months from dismissal to payment. Needs back_pay_monthly_salary_cents."},
+                "back_pay_monthly_salary_cents": _cents("Monthly salary for back pay", 1),
+            },
+        },
+    },
+    {
+        "name": "eval_apologia_33",
+        "description": "Whether an act of expression is reached by the offence of apologia del delito in one of the 33 Mexican penal codes or in all, under the printed text, after SCJN AI 48/2026 and under the incitement standard, with the penalty, the article and its drafting defects." + _CALC_NOTE,
+        "inputSchema": {
+            "type": "object",
+            "required": ["jurisdiction", "is_public", "praises_crime", "incitement"],
+            "additionalProperties": False,
+            "properties": {
+                "jurisdiction": {"type": "string", "description": "ALL, federal, or a state in snake_case, such as jalisco, nuevo_leon or ciudad_de_mexico"},
+                "is_public": {"type": "boolean"},
+                "praises_crime": {"type": "boolean", "description": "Whether the expression praises a crime. The tool does not read the work."},
+                "incitement": {"type": "string", "enum": ["none", "indirect", "direct"]},
+                "at_public_show": _flag("Performed at an event open to the public"),
+                "is_music": _flag("Musical performance"),
+                "cultural_purpose": _flag("Cultural or artistic purpose"),
+                "critical_purpose": _flag("Informative, critical or social denunciation purpose"),
+                "is_journalism": _flag("Journalism"),
+                "is_information": _flag("Spreads information"),
+                "vicio": {"type": "string", "enum": ["not_mentioned", "praised", "recommended"], "default": "not_mentioned"},
+                "alludes_to_criminal_group": _flag("Mentions a criminal group"),
+                "incites_serious_crime": _flag("The crime incited is determinate and its average penalty exceeds five years"),
+                "crime_committed": _flag("The crime was committed"),
+                "crime_min_days": {"type": "integer", "minimum": 0, "maximum": 100000, "description": "Minimum prison of the crime praised, in days (month = 30, year = 360). Used by Morelos Art. 246."},
+                "crime_max_days": {"type": "integer", "minimum": 0, "maximum": 100000, "description": "Maximum prison of the crime praised, in days"},
+            },
+        },
+    },
+]
+
+
+def run_calculator(binary: Path, tool: str, arguments: dict):
+    """(report, is_error). The report is the JSON of `mxlaw-calc`, unchanged."""
+    def unavailable(message):
+        return {"status": "calculator_unavailable", "result": None, "message": message}, True
+
+    request = json.dumps({"calculator": tool.removeprefix("eval_"), "input": arguments}, ensure_ascii=False)
+    try:
+        run = subprocess.run([str(binary)], input=request, capture_output=True, text=True, encoding="utf8", timeout=CALC_TIMEOUT_SECONDS)
+    except subprocess.TimeoutExpired:
+        return unavailable(f"mxlaw-calc did not finish in {CALC_TIMEOUT_SECONDS} seconds")
+    except OSError as error:
+        return unavailable(f"mxlaw-calc could not be run: {error}. Build it with: lake build mxlaw-calc")
+    if run.returncode not in (0, 2, 3):
+        return unavailable(f"mxlaw-calc ended with code {run.returncode}: {run.stderr.strip()[:500]}")
+    try:
+        report = json.loads(run.stdout)
+    except json.JSONDecodeError:
+        return unavailable(f"mxlaw-calc did not write JSON: {run.stdout[:200]!r}")
+    return report, report["status"] == "invalid_input"
+
+
 class RegistryServer:
-    def __init__(self, db_path: Path):
+    def __init__(self, db_path: Path | None, calc_binary: Path = DEFAULT_CALC):
+        """Without `db_path` the server only has the eval_* tools."""
+        self.calc_binary = calc_binary
+        self.registry_tools = [] if db_path is None else TOOLS
+        if db_path is None:
+            return
         if not db_path.exists():
             raise FileNotFoundError(f"Canonical registry SQLite not found: {db_path}")
         self.con = sqlite3.connect(f"file:{db_path.resolve()}?mode=ro", uri=True)
@@ -764,7 +900,7 @@ class RegistryServer:
                 },
             }
         if method == "tools/list":
-            return {"jsonrpc": "2.0", "id": req_id, "result": {"tools": TOOLS}}
+            return {"jsonrpc": "2.0", "id": req_id, "result": {"tools": self.registry_tools + CALC_TOOLS}}
         if method == "tools/call":
             name = params.get("name")
             arguments = params.get("arguments") or {}
@@ -776,11 +912,16 @@ class RegistryServer:
                 "verify_text_hash": self.tool_verify_text_hash,
                 "check_reform_impact": self.tool_check_reform_impact,
                 "find_relocated_nodes": self.tool_find_relocated_nodes,
-            }
-            if name not in dispatch:
+            } if self.registry_tools else {}
+            is_calculator = any(tool["name"] == name for tool in CALC_TOOLS)
+            if name not in dispatch and not is_calculator:
                 return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32601, "message": f"Unknown tool: {name}"}}
             if not isinstance(arguments, dict):
                 return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32602, "message": "Tool arguments must be an object"}}
+            if is_calculator:
+                report, is_error = run_calculator(self.calc_binary, name, arguments)
+                content = [{"type": "text", "text": json.dumps(report, ensure_ascii=False)}]
+                return {"jsonrpc": "2.0", "id": req_id, "result": {"content": content, "isError": is_error}}
             result = dispatch[name](arguments)
             return {
                 "jsonrpc": "2.0",
@@ -790,8 +931,8 @@ class RegistryServer:
         return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32601, "message": f"Method not found: {method}"}}
 
 
-def serve_stdio(db_path: Path):
-    srv = RegistryServer(db_path)
+def serve_stdio(db_path: Path | None, calc_binary: Path = DEFAULT_CALC):
+    srv = RegistryServer(db_path, calc_binary)
     for raw_line in sys.stdin:
         line = raw_line.strip()
         if not line:
@@ -806,4 +947,7 @@ def serve_stdio(db_path: Path):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Read-only MCP stdio server for Mexican law canonical URN and fault verification.")
     parser.add_argument("--db", type=Path, default=DEFAULT_DB, help="path to mx_law_registry.sqlite")
-    serve_stdio(parser.parse_args().db)
+    parser.add_argument("--calc-bin", type=Path, default=DEFAULT_CALC, help="path to the compiled mxlaw-calc")
+    parser.add_argument("--calc-only", action="store_true", help="serve only the eval_* tools, without the registry")
+    options = parser.parse_args()
+    serve_stdio(None if options.calc_only else options.db, options.calc_bin)

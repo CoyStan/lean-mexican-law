@@ -64,7 +64,7 @@ To pitch a concrete statutory question before coding, open a **[Propose a formal
 - **Zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms** (every audited theorem must rely only on standard Lean axioms, checked by `tools/audit.sh`).
 - **Pinned provenance:** cite exact DOF / *Periódico Oficial* decree dates, SCJN edition dates, or official parameters (INEGI UMA, CONASAMI SMG, RMF) in the module docstring and record verbatim quotes with SHA-256 hashes in `reviews/*.json`.
 - **Neutral framing:** strictly non-partisan language, explicit non-legal-advice notice, and explicit assumptions/limitations whenever a model omits administrative rules, amparos, or secondary interpretations.
-- **Registration:** wire enacted modules into `MxLaw.lean`, `Audit.lean`, `tools/modules.json`, and `tools/check_evidence_parity.py`.
+- **Registration:** wire enacted modules into `MxLaw.lean`, `Audit.lean`, `tools/modules.json`, and `tools/check_evidence_parity.py`, and regenerate `reviews/evidence_coverage.json` with `python3 tools/check_evidence_parity.py --write-coverage`. New files in `reviews/` must state the full `base_commit` of the corpus they used.
 
 ---
 
@@ -84,13 +84,18 @@ All checks below run offline with Lean (via [elan](https://github.com/leanprover
 ```bash
 # Build all hand-written enacted modules + quarantined tracks
 python3 -c 'import json; print("\n".join(m["lean_module"] for m in json.load(open("tools/modules.json"))["modules"]))' \
-  | xargs lake build Iniciativas Cases
+  | xargs lake build Iniciativas Cases mxlaw-calc audit-env
 
 # Run lexer + axiom audit across all tracked Lean files
 bash tools/audit.sh
 
 # Run evidence, schema, and quote parity checks
 python3 tools/check_evidence_parity.py
+
+# Run worked cases, unit tests and the mutation smoke test
+python3 tools/run_case_benchmark.py
+python3 -m unittest discover -s tests
+python3 tools/semantic_mutation_check.py --smoke
 
 # Run deterministic CLI & exporter self-tests
 python3 tools/lint_bill.py --self-test

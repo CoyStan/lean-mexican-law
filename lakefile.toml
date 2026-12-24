@@ -13,3 +13,15 @@ globs = ["Iniciativas.+"]
 [[lean_lib]]
 name = "Cases"
 globs = ["Cases.+"]
+
+# Calculator over the proved functions: tools/run_case_benchmark.py and tools/mcp_server.py call it.
+[[lean_exe]]
+name = "mxlaw-calc"
+root = "MxLaw.Calc.Main"
+
+# Axiom audit of every theorem in the environment, not only the ones listed in Audit*.lean.
+[[lean_exe]]
+name = "audit-env"
+root = "AuditEnv"
+srcDir = "tools"
+supportInterpreter = true

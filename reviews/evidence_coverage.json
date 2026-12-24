@@ -1,0 +1,775 @@
+{
+ "schema_version": 1,
+ "description": "What ties each hand-written Lean module to its sources. Written by tools/check_evidence_parity.py --write-coverage and compared with a new computation in CI. The tier describes the evidence, not the quality of the legal reading.",
+ "tiers": {
+  "verbatim_hash": "A quotation is hashed again and compared with its recorded SHA-256. Where the source text is in the repository, the quotation is also searched in it.",
+  "deterministic_extraction": "A value of the Lean source is read by code and compared with the same value read from a pinned text, table or reviewed record.",
+  "aggregate_check": "Totals and internal sums are compared. Single values are not.",
+  "human_classification": "No automated check ties the module to its sources. The rule and its parameters were transcribed and classified by hand.",
+  "not_applicable": "The module states no rule of any instrument."
+ },
+ "corpus_base_commit": "b65fe23e98a32795f5c4cd345f1fa10a6f867fea",
+ "totals": {
+  "modules": 46,
+  "explicit_theorems": 622,
+  "checks": 964,
+  "modules_by_tier": {
+   "verbatim_hash": 9,
+   "deterministic_extraction": 9,
+   "aggregate_check": 0,
+   "human_classification": 22,
+   "not_applicable": 6
+  },
+  "evidence_files": 36,
+  "evidence_files_without_base_commit": 14
+ },
+ "modules": [
+  {
+   "lean_module": "Cases.JornadaLaboral2027",
+   "explicit_theorems": 12,
+   "assurance_tier": "deterministic_extraction",
+   "check_count": 8,
+   "checks_by_tier": {
+    "deterministic_extraction": 8
+   },
+   "evidence": [
+    {
+     "path": "data/laws.csv",
+     "base_commit": "b65fe23e98a32795f5c4cd345f1fa10a6f867fea"
+    }
+   ]
+  },
+  {
+   "lean_module": "Cases.LeyAgraria_PueblosAfromexicanos",
+   "explicit_theorems": 6,
+   "assurance_tier": "deterministic_extraction",
+   "check_count": 11,
+   "checks_by_tier": {
+    "deterministic_extraction": 11
+   },
+   "evidence": [
+    {
+     "path": "data/laws.csv",
+     "base_commit": "b65fe23e98a32795f5c4cd345f1fa10a6f867fea"
+    }
+   ]
+  },
+  {
+   "lean_module": "Cases.LiquidacionLaboral",
+   "explicit_theorems": 21,
+   "assurance_tier": "deterministic_extraction",
+   "check_count": 50,
+   "checks_by_tier": {
+    "deterministic_extraction": 50
+   },
+   "evidence": [
+    {
+     "path": "data/laws.csv",
+     "base_commit": "b65fe23e98a32795f5c4cd345f1fa10a6f867fea"
+    },
+    {
+     "path": "reviews/liquidacion_laboral/sources_manifest.json",
+     "base_commit": null
+    }
+   ]
+  },
+  {
+   "lean_module": "Iniciativas.LeyGeneralIA_2026_12_10",
+   "explicit_theorems": 6,
+   "assurance_tier": "human_classification",
+   "check_count": 0,
+   "checks_by_tier": {},
+   "evidence": []
+  },
+  {
+   "lean_module": "Iniciativas.LeyGeneralIA_2026_12_10_StressTest",
+   "explicit_theorems": 2,
+   "assurance_tier": "human_classification",
+   "check_count": 0,
+   "checks_by_tier": {},
+   "evidence": []
+  },
+  {
+   "lean_module": "Iniciativas.ReformaSGMM_2026_12_10",
+   "explicit_theorems": 7,
+   "assurance_tier": "verbatim_hash",
+   "check_count": 37,
+   "checks_by_tier": {
+    "verbatim_hash": 22,
+    "deterministic_extraction": 15
+   },
+   "evidence": [
+    {
+     "path": "data/laws.csv",
+     "base_commit": "b65fe23e98a32795f5c4cd345f1fa10a6f867fea"
+    },
+    {
+     "path": "reviews/iniciativas/reforma_sgmm_2026_12_10.json",
+     "base_commit": null
+    }
+   ]
+  },
+  {
+   "lean_module": "MxLaw.AguinaldoPtu2026",
+   "explicit_theorems": 7,
+   "assurance_tier": "human_classification",
+   "check_count": 0,
+   "checks_by_tier": {},
+   "evidence": []
+  },
+  {
+   "lean_module": "MxLaw.AmparoAuditoria",
+   "explicit_theorems": 5,
+   "assurance_tier": "human_classification",
+   "check_count": 0,
+   "checks_by_tier": {},
+   "evidence": []
+  },
+  {
+   "lean_module": "MxLaw.ApologiaDelito33",
+   "explicit_theorems": 20,
+   "assurance_tier": "verbatim_hash",
+   "check_count": 357,
+   "checks_by_tier": {
+    "verbatim_hash": 38,
+    "deterministic_extraction": 319
+   },
+   "evidence": [
+    {
+     "path": "data/laws.csv",
+     "base_commit": "b65fe23e98a32795f5c4cd345f1fa10a6f867fea"
+    },
+    {
+     "path": "reviews/apologia_delito_33_audit.json",
+     "base_commit": "b65fe23e98a32795f5c4cd345f1fa10a6f867fea"
+    }
+   ]
+  },
+  {
+   "lean_module": "MxLaw.Art54Pluris",
+   "explicit_theorems": 12,
+   "assurance_tier": "human_classification",
+   "check_count": 0,
+   "checks_by_tier": {},
+   "evidence": []
+  },
+  {
+   "lean_module": "MxLaw.Basic",
+   "explicit_theorems": 11,
+   "assurance_tier": "not_applicable",
+   "check_count": 0,
+   "checks_by_tier": {},
+   "evidence": []
+  },
+  {
+   "lean_module": "MxLaw.BillLinter",
+   "explicit_theorems": 10,
+   "assurance_tier": "human_classification",
+   "check_count": 0,
+   "checks_by_tier": {},
+   "evidence": []
+  },
+  {
+   "lean_module": "MxLaw.Calc.Apologia",
+   "explicit_theorems": 3,
+   "assurance_tier": "human_classification",
+   "check_count": 0,
+   "checks_by_tier": {},
+   "evidence": []
+  },
+  {
+   "lean_module": "MxLaw.Calc.Core",
+   "explicit_theorems": 0,
+   "assurance_tier": "not_applicable",
+   "check_count": 0,
+   "checks_by_tier": {},
+   "evidence": []
+  },
+  {
+   "lean_module": "MxLaw.Calc.Isr",
+   "explicit_theorems": 2,
+   "assurance_tier": "deterministic_extraction",
+   "check_count": 1,
+   "checks_by_tier": {
+    "deterministic_extraction": 1
+   },
+   "evidence": [
+    {
+     "path": "data/laws.csv",
+     "base_commit": "b65fe23e98a32795f5c4cd345f1fa10a6f867fea"
+    }
+   ]
+  },
+  {
+   "lean_module": "MxLaw.Calc.Jornada",
+   "explicit_theorems": 4,
+   "assurance_tier": "deterministic_extraction",
+   "check_count": 2,
+   "checks_by_tier": {
+    "deterministic_extraction": 2
+   },
+   "evidence": [
+    {
+     "path": "data/laws.csv",
+     "base_commit": "b65fe23e98a32795f5c4cd345f1fa10a6f867fea"
+    }
+   ]
+  },
+  {
+   "lean_module": "MxLaw.Calc.Liquidacion",
+   "explicit_theorems": 3,
+   "assurance_tier": "human_classification",
+   "check_count": 0,
+   "checks_by_tier": {},
+   "evidence": []
+  },
+  {
+   "lean_module": "MxLaw.Calc.Main",
+   "explicit_theorems": 0,
+   "assurance_tier": "not_applicable",
+   "check_count": 0,
+   "checks_by_tier": {},
+   "evidence": []
+  },
+  {
+   "lean_module": "MxLaw.CffArt81_82",
+   "explicit_theorems": 10,
+   "assurance_tier": "human_classification",
+   "check_count": 0,
+   "checks_by_tier": {},
+   "evidence": []
+  },
+  {
+   "lean_module": "MxLaw.CnppAuditoria",
+   "explicit_theorems": 7,
+   "assurance_tier": "human_classification",
+   "check_count": 0,
+   "checks_by_tier": {},
+   "evidence": []
+  },
+  {
+   "lean_module": "MxLaw.CondominioMexico",
+   "explicit_theorems": 45,
+   "assurance_tier": "human_classification",
+   "check_count": 0,
+   "checks_by_tier": {},
+   "evidence": []
+  },
+  {
+   "lean_module": "MxLaw.CpeumAuditoria",
+   "explicit_theorems": 8,
+   "assurance_tier": "human_classification",
+   "check_count": 0,
+   "checks_by_tier": {},
+   "evidence": []
+  },
+  {
+   "lean_module": "MxLaw.ErrorDeSaltoScjn",
+   "explicit_theorems": 10,
+   "assurance_tier": "human_classification",
+   "check_count": 0,
+   "checks_by_tier": {},
+   "evidence": []
+  },
+  {
+   "lean_module": "MxLaw.ImpuestosCarbono",
+   "explicit_theorems": 6,
+   "assurance_tier": "verbatim_hash",
+   "check_count": 90,
+   "checks_by_tier": {
+    "verbatim_hash": 33,
+    "deterministic_extraction": 57
+   },
+   "evidence": [
+    {
+     "path": "data/laws.csv",
+     "base_commit": "b65fe23e98a32795f5c4cd345f1fa10a6f867fea"
+    },
+    {
+     "path": "reviews/impuestos_carbono_mexico_audit.json",
+     "base_commit": "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8"
+    }
+   ]
+  },
+  {
+   "lean_module": "MxLaw.ImssBienestar2026",
+   "explicit_theorems": 18,
+   "assurance_tier": "verbatim_hash",
+   "check_count": 75,
+   "checks_by_tier": {
+    "verbatim_hash": 33,
+    "deterministic_extraction": 42
+   },
+   "evidence": [
+    {
+     "path": "data/laws.csv",
+     "base_commit": "b65fe23e98a32795f5c4cd345f1fa10a6f867fea"
+    },
+    {
+     "path": "reviews/dof_2026_12/nota_5808618.txt",
+     "base_commit": null
+    },
+    {
+     "path": "reviews/dof_2026_12/sources_manifest.json",
+     "base_commit": null
+    },
+    {
+     "path": "reviews/imss_bienestar_2026_audit.json",
+     "base_commit": "b65fe23e98a32795f5c4cd345f1fa10a6f867fea"
+    }
+   ]
+  },
+  {
+   "lean_module": "MxLaw.ImssNomina2026",
+   "explicit_theorems": 27,
+   "assurance_tier": "human_classification",
+   "check_count": 0,
+   "checks_by_tier": {},
+   "evidence": []
+  },
+  {
+   "lean_module": "MxLaw.IsrTarifas",
+   "explicit_theorems": 44,
+   "assurance_tier": "deterministic_extraction",
+   "check_count": 45,
+   "checks_by_tier": {
+    "deterministic_extraction": 45
+   },
+   "evidence": [
+    {
+     "path": "reviews/liquidacion_laboral/sources_manifest.json",
+     "base_commit": null
+    }
+   ]
+  },
+  {
+   "lean_module": "MxLaw.Jornada2027",
+   "explicit_theorems": 28,
+   "assurance_tier": "verbatim_hash",
+   "check_count": 27,
+   "checks_by_tier": {
+    "verbatim_hash": 8,
+    "deterministic_extraction": 19
+   },
+   "evidence": [
+    {
+     "path": "reviews/kernel_2027_evidence.json",
+     "base_commit": "cc1a8d75f4eeb680330d83cb556b48d392ca3a4e"
+    }
+   ]
+  },
+  {
+   "lean_module": "MxLaw.JurisprudenciaLaboral",
+   "explicit_theorems": 8,
+   "assurance_tier": "human_classification",
+   "check_count": 0,
+   "checks_by_tier": {},
+   "evidence": []
+  },
+  {
+   "lean_module": "MxLaw.Kernel.Bitemporal",
+   "explicit_theorems": 19,
+   "assurance_tier": "not_applicable",
+   "check_count": 0,
+   "checks_by_tier": {},
+   "evidence": []
+  },
+  {
+   "lean_module": "MxLaw.Kernel.BitemporalMx",
+   "explicit_theorems": 16,
+   "assurance_tier": "verbatim_hash",
+   "check_count": 13,
+   "checks_by_tier": {
+    "verbatim_hash": 3,
+    "deterministic_extraction": 10
+   },
+   "evidence": [
+    {
+     "path": "data/laws.csv",
+     "base_commit": "b65fe23e98a32795f5c4cd345f1fa10a6f867fea"
+    },
+    {
+     "path": "reviews/apologia_delito_33_audit.json",
+     "base_commit": "b65fe23e98a32795f5c4cd345f1fa10a6f867fea"
+    },
+    {
+     "path": "reviews/kernel_2027_evidence.json",
+     "base_commit": "cc1a8d75f4eeb680330d83cb556b48d392ca3a4e"
+    }
+   ]
+  },
+  {
+   "lean_module": "MxLaw.Kernel.Defeasible",
+   "explicit_theorems": 15,
+   "assurance_tier": "not_applicable",
+   "check_count": 0,
+   "checks_by_tier": {},
+   "evidence": []
+  },
+  {
+   "lean_module": "MxLaw.Kernel.DefeasibleMx",
+   "explicit_theorems": 10,
+   "assurance_tier": "verbatim_hash",
+   "check_count": 4,
+   "checks_by_tier": {
+    "verbatim_hash": 2,
+    "deterministic_extraction": 2
+   },
+   "evidence": [
+    {
+     "path": "reviews/kernel_2027_evidence.json",
+     "base_commit": "cc1a8d75f4eeb680330d83cb556b48d392ca3a4e"
+    }
+   ]
+  },
+  {
+   "lean_module": "MxLaw.LiquidacionLft",
+   "explicit_theorems": 6,
+   "assurance_tier": "human_classification",
+   "check_count": 0,
+   "checks_by_tier": {},
+   "evidence": []
+  },
+  {
+   "lean_module": "MxLaw.Mutation",
+   "explicit_theorems": 9,
+   "assurance_tier": "not_applicable",
+   "check_count": 0,
+   "checks_by_tier": {},
+   "evidence": []
+  },
+  {
+   "lean_module": "MxLaw.OptimizacionCarbono",
+   "explicit_theorems": 6,
+   "assurance_tier": "verbatim_hash",
+   "check_count": 76,
+   "checks_by_tier": {
+    "verbatim_hash": 17,
+    "deterministic_extraction": 59
+   },
+   "evidence": [
+    {
+     "path": "data/laws.csv",
+     "base_commit": "b65fe23e98a32795f5c4cd345f1fa10a6f867fea"
+    },
+    {
+     "path": "reviews/optimizacion_carbono_multiley.json",
+     "base_commit": "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8"
+    }
+   ]
+  },
+  {
+   "lean_module": "MxLaw.OptimoSalarial",
+   "explicit_theorems": 19,
+   "assurance_tier": "human_classification",
+   "check_count": 0,
+   "checks_by_tier": {},
+   "evidence": []
+  },
+  {
+   "lean_module": "MxLaw.Params",
+   "explicit_theorems": 1,
+   "assurance_tier": "deterministic_extraction",
+   "check_count": 4,
+   "checks_by_tier": {
+    "deterministic_extraction": 4
+   },
+   "evidence": [
+    {
+     "path": "reviews/liquidacion_laboral/sources_manifest.json",
+     "base_commit": null
+    }
+   ]
+  },
+  {
+   "lean_module": "MxLaw.ParchesVerificados",
+   "explicit_theorems": 80,
+   "assurance_tier": "human_classification",
+   "check_count": 0,
+   "checks_by_tier": {},
+   "evidence": []
+  },
+  {
+   "lean_module": "MxLaw.PensionesLss2030",
+   "explicit_theorems": 6,
+   "assurance_tier": "human_classification",
+   "check_count": 0,
+   "checks_by_tier": {},
+   "evidence": []
+  },
+  {
+   "lean_module": "MxLaw.ReglamentosBrechas",
+   "explicit_theorems": 6,
+   "assurance_tier": "deterministic_extraction",
+   "check_count": 32,
+   "checks_by_tier": {
+    "deterministic_extraction": 24,
+    "aggregate_check": 8
+   },
+   "evidence": [
+    {
+     "path": "data/laws.csv",
+     "base_commit": "b65fe23e98a32795f5c4cd345f1fa10a6f867fea"
+    },
+    {
+     "path": "reviews/reglamentos_brechas_audit.json",
+     "base_commit": "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8"
+    }
+   ]
+  },
+  {
+   "lean_module": "MxLaw.Resico",
+   "explicit_theorems": 26,
+   "assurance_tier": "human_classification",
+   "check_count": 0,
+   "checks_by_tier": {},
+   "evidence": []
+  },
+  {
+   "lean_module": "MxLaw.RetiroAfore2026",
+   "explicit_theorems": 33,
+   "assurance_tier": "human_classification",
+   "check_count": 0,
+   "checks_by_tier": {},
+   "evidence": []
+  },
+  {
+   "lean_module": "MxLaw.SalarioMinimoCascada",
+   "explicit_theorems": 11,
+   "assurance_tier": "human_classification",
+   "check_count": 0,
+   "checks_by_tier": {},
+   "evidence": []
+  },
+  {
+   "lean_module": "MxLaw.ScjnInvalidaciones",
+   "explicit_theorems": 6,
+   "assurance_tier": "deterministic_extraction",
+   "check_count": 92,
+   "checks_by_tier": {
+    "deterministic_extraction": 63,
+    "aggregate_check": 29
+   },
+   "evidence": [
+    {
+     "path": "data/laws.csv",
+     "base_commit": "b65fe23e98a32795f5c4cd345f1fa10a6f867fea"
+    },
+    {
+     "path": "reviews/scjn_invalidations_audit.json",
+     "base_commit": "0740098c9684809fecf199f57acdddb00d219231"
+    }
+   ]
+  },
+  {
+   "lean_module": "MxLaw.Sgmm2026",
+   "explicit_theorems": 11,
+   "assurance_tier": "verbatim_hash",
+   "check_count": 40,
+   "checks_by_tier": {
+    "verbatim_hash": 24,
+    "deterministic_extraction": 16
+   },
+   "evidence": [
+    {
+     "path": "data/laws.csv",
+     "base_commit": "b65fe23e98a32795f5c4cd345f1fa10a6f867fea"
+    },
+    {
+     "path": "reviews/dof_2026_12/nota_5808800.txt",
+     "base_commit": null
+    },
+    {
+     "path": "reviews/dof_2026_12/sources_manifest.json",
+     "base_commit": null
+    },
+    {
+     "path": "reviews/sgmm_2026_audit.json",
+     "base_commit": "b65fe23e98a32795f5c4cd345f1fa10a6f867fea"
+    }
+   ]
+  }
+ ],
+ "evidence_files": [
+  {
+   "path": "reviews/amparo_audit.json",
+   "sha256": "b6f715a93beef7e2ae911651954605b5167c30827359d0de60900e119e45fe7f",
+   "base_commit": "a0ff5837f796c6f241fb40e164b31f0f5b206db9"
+  },
+  {
+   "path": "reviews/apologia_delito_33_audit.json",
+   "sha256": "19a7e94381dfa249de06164a45fc489392d54ad420555d7b5cc35e7255b7eb03",
+   "base_commit": "b65fe23e98a32795f5c4cd345f1fa10a6f867fea"
+  },
+  {
+   "path": "reviews/calendario_reformas_2027.json",
+   "sha256": "f3dde1ca428c8bd7d91710bfe07081902f55fb6f987540b42a00b36f8b7847d0",
+   "base_commit": "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8"
+  },
+  {
+   "path": "reviews/cases/jornada_laboral_2027.json",
+   "sha256": "d7f98f215e3e23c45b6ee5b42061bea39bcdf6455596a251e5d96bd57da8d7af",
+   "base_commit": null
+  },
+  {
+   "path": "reviews/cases/ley_agraria_pueblos_afromexicanos.json",
+   "sha256": "e2c1572b974a0cf725b4d4d1d835ce9ad23df61bad09914410158d696b670ac8",
+   "base_commit": null
+  },
+  {
+   "path": "reviews/cases/liquidacion_laboral.json",
+   "sha256": "61e6b0749f96e872798c23ff05e74725dad6b0bc6e044ab26329f5702479870a",
+   "base_commit": null
+  },
+  {
+   "path": "reviews/cnpp_audit.json",
+   "sha256": "d94fd24f6e048f51d86af642c018b60423b92806db8bff28d88e9216bb652b74",
+   "base_commit": "a0ff5837f796c6f241fb40e164b31f0f5b206db9"
+  },
+  {
+   "path": "reviews/cpeum_audit.json",
+   "sha256": "8ff7798ee8aa1f1547660410ccc6d0d6169f5269e717e4aa2b1a0409fe6fb8ed",
+   "base_commit": "a0ff5837f796c6f241fb40e164b31f0f5b206db9"
+  },
+  {
+   "path": "reviews/dof_2026_12/sources_manifest.json",
+   "sha256": "9e54e33da4add173859b7b5eb5eb575ec2a3db2ca801c3b7c94930434e1ca952",
+   "base_commit": null
+  },
+  {
+   "path": "reviews/duplicate_keys_audit.json",
+   "sha256": "1a1ed606ca8238d78916af3e53642ddec259c8500eb8a06f53d054c9ecf17c4a",
+   "base_commit": null
+  },
+  {
+   "path": "reviews/impuestos_carbono_mexico_audit.json",
+   "sha256": "95ecce2177a3c2d4279d7a86fb9fab3e8e583a4993ca5d6023017ed21f4b0de1",
+   "base_commit": "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8"
+  },
+  {
+   "path": "reviews/imss_bienestar_2026_audit.json",
+   "sha256": "6c6974f422abae69a7fbaf68ffd16afe19189522b0cfd2c27eea2b1c6766ea06",
+   "base_commit": "b65fe23e98a32795f5c4cd345f1fa10a6f867fea"
+  },
+  {
+   "path": "reviews/iniciativas/ley_general_ia_2026_12_10.json",
+   "sha256": "112a4cc912dc54f1045cd6ea451fe3e66fbb79e5bd20123b5a11e2dd1740ff42",
+   "base_commit": null
+  },
+  {
+   "path": "reviews/iniciativas/ley_general_ia_2026_12_10_eu_comparison.json",
+   "sha256": "c2eb99f8ba44161fec0df5bf201d1b43541faae5cbdd0b5b2c6701140c57ea0f",
+   "base_commit": null
+  },
+  {
+   "path": "reviews/iniciativas/ley_general_ia_2026_12_10_stress_test.json",
+   "sha256": "1cd50f9c075843cea44b0e7ee7c472130e8bac880d8364bdd8683de2c9e7f227",
+   "base_commit": null
+  },
+  {
+   "path": "reviews/iniciativas/reforma_sgmm_2026_12_10.json",
+   "sha256": "298084341c7bd3c443a804440d2e08959c507d13288b57fdcf2d23f50f1f4dac",
+   "base_commit": null
+  },
+  {
+   "path": "reviews/jornada_laboral_2027/sources_manifest.json",
+   "sha256": "6e40d4f7aa76fd550ecd7ac0377916c9b8f3f847c807182a5c3d38240f2a62e8",
+   "base_commit": "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8"
+  },
+  {
+   "path": "reviews/kernel_2027_evidence.json",
+   "sha256": "8683d6738563137b3e038cfed0639702d427032ad61015d59928e7dcd508e7ed",
+   "base_commit": "cc1a8d75f4eeb680330d83cb556b48d392ca3a4e"
+  },
+  {
+   "path": "reviews/level0_dof_audit.json",
+   "sha256": "5d64ee292a8759846c60141442fa1c339024982f8cad270dad7f89e37b33f77c",
+   "base_commit": "0740098c9684809fecf199f57acdddb00d219231"
+  },
+  {
+   "path": "reviews/liquidacion_laboral/sources_manifest.json",
+   "sha256": "cebf1fb9dd855df8165a88a1bcdec99dd67a27066871775e87bd1236b2c99df4",
+   "base_commit": null
+  },
+  {
+   "path": "reviews/official_verifications.json",
+   "sha256": "cc67444162869fc729aa5ec4264ad884d01bff4da331c45ade020a261a13141f",
+   "base_commit": null
+  },
+  {
+   "path": "reviews/optimizacion_carbono_multiley.json",
+   "sha256": "e82ae7c8cfee484a7cffb6fc6366a26e1150b23e3fc63e3e213708919be97daf",
+   "base_commit": "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8"
+  },
+  {
+   "path": "reviews/parches_legislativos.json",
+   "sha256": "aa40a6f355cf5db27cdec32aec2febc328a903b1816d91ce1671d241630a5d58",
+   "base_commit": "a0ff5837f796c6f241fb40e164b31f0f5b206db9"
+  },
+  {
+   "path": "reviews/reform_ci_scorecard_2024_2026.json",
+   "sha256": "fa6dd4cc9fcbeaed6cc6a49014b810a8c3f88b05348b5069a5f34406a0452fd5",
+   "base_commit": "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8"
+  },
+  {
+   "path": "reviews/reglamentos_brechas_audit.json",
+   "sha256": "65810317a4c1d755c4eb2f68097bdbdd3f042f4f8bfdfe88720774110f37d993",
+   "base_commit": "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8"
+  },
+  {
+   "path": "reviews/relative_range_verifications.json",
+   "sha256": "6be452ee527115e1bf6254dda74fec0fb03c4ada0bcf7399891ac2c3cec6c4f0",
+   "base_commit": null
+  },
+  {
+   "path": "reviews/salario_minimo_260_leyes.json",
+   "sha256": "35a27bd2d1d00c363726ad55415c21f015f532879c1c80e528c795ea57244bd1",
+   "base_commit": null
+  },
+  {
+   "path": "reviews/scjn_invalidations_audit.json",
+   "sha256": "175a6544ba9cc29c7c6235134af427900c8f8c8b0ef607bbdd17911460956661",
+   "base_commit": "0740098c9684809fecf199f57acdddb00d219231"
+  },
+  {
+   "path": "reviews/sgmm_2026_audit.json",
+   "sha256": "97ecedc9ec8291ac057fc338a0ddc59cb746968c097f5b5e1582d0c42edba41e",
+   "base_commit": "b65fe23e98a32795f5c4cd345f1fa10a6f867fea"
+  },
+  {
+   "path": "reviews/track1_mechanism_graph.json",
+   "sha256": "b838938aa1807a650b7529c6346f000fa859678b83abbf72bbac7dacd1ba2c4d",
+   "base_commit": "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8"
+  },
+  {
+   "path": "reviews/track1_reform_curves.json",
+   "sha256": "f73bb7c0b1d62e5264f218f1760c5d2e26f8539cbde0d2342a72bdaa807cb9a9",
+   "base_commit": "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8"
+  },
+  {
+   "path": "reviews/track1_subject_network_analysis.json",
+   "sha256": "ee9e566ee5f819d71fb86075913765433b5a3bbc11058d8f8c2bb44bbec2889d",
+   "base_commit": "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8"
+  },
+  {
+   "path": "reviews/uma_desindexacion_audit.json",
+   "sha256": "52095c79a5ac2e6190c4ebb3ed24b7c3e95df71ca14b4c5fda1d0be22c70add3",
+   "base_commit": "94600072479d9f0d21af69424f789f601e0305a3"
+  },
+  {
+   "path": "reviews/vacatio_legis_audit.json",
+   "sha256": "438f8804422ba8255ad416f73826d774b85f79425833ff408f5e72fcdcd11295",
+   "base_commit": "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8"
+  },
+  {
+   "path": "reviews/zombie_laws_audit.json",
+   "sha256": "a316f089997b20d8a3b4a7d736e2ed91eca417bc37c0ac02d00e29d3cda603bf",
+   "base_commit": null
+  },
+  {
+   "path": "reviews/zombie_organs_audit.json",
+   "sha256": "66f7423ac6e6a4db610d2d0bd0501d7adcdb3ef22825a62d925d06177f35a6f2",
+   "base_commit": "a0ff5837f796c6f241fb40e164b31f0f5b206db9"
+  }
+ ]
+}
