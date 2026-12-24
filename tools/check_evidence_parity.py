@@ -7,6 +7,8 @@ Fails closed if:
   2. `MxLaw/ReglamentosBrechas.lean` drifts from `reviews/reglamentos_brechas_audit.json`
      (161-reglamento partition + all 10 corpus-certified orphans + all 4 overdue mandates).
   3. `reviews/reform_ci_scorecard_2024_2026.json` fails internal aggregate invariants.
+  4. `MxLaw/Sgmm2026.lean` or `MxLaw/ImssBienestar2026.lean` drifts from the DOF texts pinned in
+     `reviews/dof_2026_12/` (hashes, quotes, dates, printed structure, theorem list).
 
 Zero external Python dependencies (stdlib only).
 """
@@ -15,6 +17,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections import Counter
 from datetime import date
 from pathlib import Path
 
@@ -749,6 +752,130 @@ def check_calendario_2027_parity() -> None:
     print(f"[evidence parity] Calendario reformas 2027 v1: {len(entries)} entries / {t['distinct_laws']} laws / {t['distinct_jurisdictions']} jurisdictions / {t['ics_eligible_entries']} .ics dates{mode_note} verified.")
 
 
+def check_dof_december_2026_parity() -> None:
+    """MxLaw.Sgmm2026 and MxLaw.ImssBienestar2026 against the pinned DOF texts and their audits."""
+    import hashlib
+
+    def sha(text: str) -> str:
+        return hashlib.sha256(text.encode("utf8")).hexdigest()
+
+    def lean_pin(src: str, name: str) -> str:
+        m = re.search(rf'^def {name} : (?:Nat|String) := "?([^"\n]+)"?$', src, re.M)
+        assert m, f"Missing pin {name}"
+        return m.group(1)
+
+    def lean_date(src: str, name: str) -> date:
+        m = re.search(rf"^def {name} : CalendarDate := ⟨(\d+), (\d+), (\d+)⟩$", src, re.M)
+        assert m, f"Missing date {name}"
+        return date(*map(int, m.groups()))
+
+    manifest = json.loads((ROOT / "reviews/dof_2026_12/sources_manifest.json").read_text("utf8"))
+    pinned = {s["cod_nota"]: s for s in manifest["sources"]}
+    root_audit = (ROOT / "Audit.lean").read_text("utf8")
+    parquet_path = ROOT.parent / "mx-law-compiler" / "build" / "tables" / "unit_texts.parquet"
+    totals = Counter()
+    corpus_verbatim = False
+    for audit_name, module in (("sgmm_2026_audit", "Sgmm2026"), ("imss_bienestar_2026_audit", "ImssBienestar2026")):
+        audit = json.loads((ROOT / f"reviews/{audit_name}.json").read_text("utf8"))
+        src = (ROOT / f"MxLaw/{module}.lean").read_text("utf8")
+        dof = audit["dof"]
+        text = (ROOT / dof["text_file"]).read_text("utf8")
+        source = pinned[dof["cod_nota"]]
+        assert audit["schema_version"] == 1 and audit["lean_module"] == f"MxLaw.{module}"
+        assert sha(text) == dof["text_sha256"] == source["text"]["sha256"] == lean_pin(src, "dofTextSha256"), module
+        assert source["text"]["path"] == dof["text_file"] and source["html"]["url"] == dof["url"]
+        assert str(dof["cod_nota"]) == lean_pin(src, "dofCodNota") and dof["url"] == lean_pin(src, "dofUrl")
+        assert dof["publication_date"] == source["publication_date"] == lean_pin(src, "dofPublicationDate")
+
+        for q in audit["decree_quotes"]:
+            assert q["sha256"] == sha(q["quote"]) and q["quote"] in text, f"Decree quote {q['id']} not verbatim"
+        for q in audit["corpus_quotes"]:
+            assert q["sha256"] == sha(q["quote"]), f"SHA-256 mismatch on {q['id']}"
+        if parquet_path.exists():
+            try:
+                import polars as pl
+                bodies = pl.read_parquet(parquet_path)
+                corpus_verbatim = True
+                for q in audit["corpus_quotes"]:
+                    row = bodies.filter((pl.col("law_id") == q["law_id"]) & (pl.col("unit_id") == q["unit_id"]))
+                    assert row.height == 1 and q["quote"] in row["body_text"][0], f"Corpus quote {q['id']} not verbatim"
+            except ImportError:
+                pass
+
+        findings = audit["findings"]
+        assert [f["order"] for f in findings] == list(range(1, len(findings) + 1))
+        declared = set(re.findall(r"^theorem (\w+)", src, re.M))
+        assert set(re.findall(rf"^#print axioms MxLaw\.{module}\.(\w+)$", root_audit, re.M)) == declared
+        assert {t for f in findings for t in f["lean_theorems"]} == {f"MxLaw.{module}.{t}" for t in declared}
+        for kind in ("decree", "corpus"):
+            ids = [q["id"] for q in audit[f"{kind}_quotes"]]
+            assert len(ids) == len(set(ids)) and set(ids) == {e for f in findings for e in f[f"{kind}_evidence"]}, kind
+        for f in findings:
+            assert 0 < len(f["short_title_es"]) <= 60, f["id"]
+        totals.update(decree=len(audit["decree_quotes"]), corpus=len(audit["corpus_quotes"]), findings=len(findings), theorems=len(declared))
+
+    # SGMM: dates of Transitorios Primero, Segundo and Séptimo recomputed with datetime.
+    sgmm = json.loads((ROOT / "reviews/sgmm_2026_audit.json").read_text("utf8"))
+    text = (ROOT / sgmm["dof"]["text_file"]).read_text("utf8")
+    pub = date.fromisoformat(sgmm["dof"]["publication_date"]).toordinal()
+    assert {k: date.fromisoformat(v).toordinal() for k, v in sgmm["dates"].items()} == {
+        "general_start": pub + 1, "septimo_start": pub + 180, "cnsf_deadline": pub + 1 + 180}
+    # The same dates, the fine bands and the cited inciso, read from the Lean source.
+    src = (ROOT / "MxLaw/Sgmm2026.lean").read_text("utf8")
+    assert re.search(r"^def publicationDay : Nat := ordinal 2026 12 23$", src, re.M)
+    assert re.search(r"^def generalStart : Nat := publicationDay \+ 1$", src, re.M)
+    assert re.search(r"^def septimoStart : Nat := publicationDay \+ 180$", src, re.M)
+    assert re.search(r"^def cnsfDeadline : Nat := generalStart \+ 180$", src, re.M)
+    stated = re.search(r"^theorem transitorios_calendar_dates :(.*?):= by", src, re.M | re.S)[1]
+    lean_dates = {n: date(*map(int, ymd)).isoformat() for n, *ymd in re.findall(r"(\w+) = ordinal (\d+) (\d+) (\d+)", stated)}
+    assert lean_dates == {"generalStart": sgmm["dates"]["general_start"], "septimoStart": sgmm["dates"]["septimo_start"],
+                          "cnsfDeadline": sgmm["dates"]["cnsf_deadline"]}
+    for name, opening in (("lpdusf94XvBisBand", "XV Bis. Multa de {:,} a {:,} Unidades"),
+                          ("lpdusf94XvTerBand", "XV Ter. Multa de {:,} a {:,} veces"),
+                          ("lisf485IVBand", "IV. Multa de {:,} a {:,} veces")):
+        band = re.search(rf"^def {name} : UmaBand := ⟨(\d+), (\d+)⟩$", src, re.M)
+        assert band and text.count(opening.format(*map(int, band.groups()))) == 1, name
+    assert f"el inciso {lean_pin(src, 'xvBisCitedInciso')}) fracción VI del artículo 200" in text
+    incisos = re.findall(r'\("([a-z])", \.\w+\)', re.search(r"^def art200FrVI .*?\]$", src, re.M | re.S)[0])
+    assert incisos == list("abcdefg")
+    # Incisos a) to g) are printed between the opening of LISF Art. 200 fr. VI and its fr. VII.
+    lines = text.splitlines()
+    start = next(i for i, l in enumerate(lines) if l.startswith("VI. Las Instituciones de Seguros autorizadas para operar"))
+    end = next(i for i, l in enumerate(lines) if i > start and l.startswith("VII. En el caso de las Instituciones"))
+    assert [m[1] for l in lines[start:end] if (m := re.match(r"([a-z])\) ", l))] == list("abcdefg")
+    # LISF Art. 201: fr. I closes with "..." and fr. II runs from inciso b) straight to "III. ...".
+    k_line = next(i for i, l in enumerate(lines) if l.startswith("k) En su caso, los componentes asociados"))
+    assert lines[k_line + 1] == "..." and lines[k_line + 2].startswith("II. Para los efectos")
+    assert lines[k_line + 3].startswith("a) ") and lines[k_line + 4].startswith("b) ") and lines[k_line + 5] == "III. ..."
+    assert "dictamen jurídico" not in text
+
+    # IMSS-Bienestar: dates, list of states, board seats and terms of Art. 57 read from the pinned text.
+    imss = json.loads((ROOT / "reviews/imss_bienestar_2026_audit.json").read_text("utf8"))
+    src = (ROOT / "MxLaw/ImssBienestar2026.lean").read_text("utf8")
+    text = (ROOT / imss["dof"]["text_file"]).read_text("utf8")
+    start_general, start_financing = lean_date(src, "generalStart"), lean_date(src, "financingStart")
+    assert start_general.toordinal() == date.fromisoformat(imss["dof"]["publication_date"]).toordinal() + 1
+    assert imss["dates"] == {
+        "general_start": start_general.isoformat(), "financing_start": start_financing.isoformat(),
+        "exit_lower_bound": start_general.replace(year=start_general.year + 10).isoformat(),
+        "first_december_31_under_financing_rules": date(start_financing.year, 12, 31).isoformat()}
+    art7 = text[text.index("Artículo 7. IMSS-BIENESTAR brindará"):text.index("XXV. Las demás entidades")].splitlines()[1:]
+    printed_states = [re.sub(r"^[IVX]+\. |(;|, y)$", "", l) for l in art7]
+    assert printed_states == imss["states_named_in_art_7"]
+    lean_states = re.findall(r'"([^"]+)"', re.search(r"def statesNamedInArt7 : List String :=\n(.*?)\]", src, re.S)[1])
+    short = {"Michoacán de Ocampo": "Michoacán", "Veracruz de Ignacio de la Llave": "Veracruz"}
+    assert [short.get(s, s) for s in printed_states] == lean_states and len(lean_states) == 24
+    art12 = text[text.index("Artículo 12. La Junta"):text.index("Las personas integrantes de la Junta de Gobierno tendrán derecho a voz y voto.")]
+    assert len(re.findall(r"^[IVX]+\. ", art12, re.M)) + 1 == 8 == src.count("-- fr. ", src.index("inductive BoardSeat"), src.index("def boardSeats")) + 1
+    words = {60: "sesenta", 10: "diez", 90: "noventa", 20: "veinte"}
+    fr57 = {q["id"]: q["quote"] for q in imss["decree_quotes"] if q["id"].startswith("ley_57_")}
+    for name, qid in (("maxAnswer", "ley_57_ii"), ("maxSendFile", "ley_57_iii"), ("boardAnalysis", "ley_57_iv"), ("maxDraftOpinion", "ley_57_v")):
+        assert f"{words[int(lean_pin(src, name))]} días hábiles" in fr57[qid], name
+    assert lean_pin(src, "minTransitionYears") == "10" and "diez años calendario" in fr57["ley_57_viii"]
+    mode = "verbatim parquet" if corpus_verbatim else "hash only, CI stdlib-only mode"
+    print(f"[evidence parity] DOF December 2026 (notas 5808800 and 5808618): 2 pinned texts + {totals['decree']} verbatim decree quotes + {totals['corpus']} earlier-text quotes ({mode}) + {totals['findings']} findings + {totals['theorems']} audited Lean theorems verified.")
+
+
 check_scjn_parity()
 check_reglamentos_parity()
 check_scorecard_invariants()
@@ -756,4 +883,5 @@ check_carbon_tax_parity()
 check_carbon_optimization_parity()
 check_sgmm_reform_parity()
 check_calendario_2027_parity()
+check_dof_december_2026_parity()
 print("Evidence-to-Lean parity passed cleanly.")

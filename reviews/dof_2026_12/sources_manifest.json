@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "pinned_at": "2026-12-24",
+  "description": "Official DOF captures behind MxLaw.Sgmm2026 and MxLaw.ImssBienestar2026.",
+  "sources": [
+    {
+      "id": "dof_nota_5808800",
+      "authority": "Diario Oficial de la Federación (DOF)",
+      "title": "DECRETO por el que se reforman, adicionan y derogan diversas disposiciones de la Ley Federal de Protección al Consumidor; la Ley sobre el Contrato de Seguro; la Ley de Instituciones de Seguros y de Fianzas; la Ley de Protección y Defensa al Usuario de Servicios Financieros, y la Ley General de Salud.",
+      "cod_nota": 5808800,
+      "publication_date": "2026-12-23",
+      "edition": "matutina",
+      "retrieved_date": "2026-12-24",
+      "html": {
+        "url": "https://dof.gob.mx/nota_detalle.php?codigo=5808800&fecha=23/12/2026",
+        "bytes": 183979,
+        "sha256": "9bea3be273ea88023b070072acebeab0eded40294cba7388e818835e228f4a29",
+        "note": "The page includes site navigation, so its hash can change while the note does not. The pinned object is the extracted text."
+      },
+      "text": {
+        "path": "reviews/dof_2026_12/nota_5808800.txt",
+        "bytes": 49196,
+        "sha256": "2bb1ec6ff854f68b9f46d4b93eb550137752dbb259f846bf1798343328cf0e21",
+        "lines": 228,
+        "extracted_with": "tools/extract_dof_note.py"
+      },
+      "edition_pdf": {
+        "url": "https://dof.gob.mx/abrirPDF.php?archivo=23122026-MAT.pdf&anio=2026&repo=",
+        "bytes": 14665453,
+        "sha256": "bad962f314a86f44fd457afdacdf22344c05e86e38a3ea8470c59668930fdfb7",
+        "lines_found_in_pdf": 226,
+        "comparison": "Every line of the decree was found in the text layer of the PDF, ignoring blanks, hyphens and the style of quotation marks. The two remaining lines are the notice that the DOF site adds below each note."
+      }
+    },
+    {
+      "id": "dof_nota_5808618",
+      "authority": "Diario Oficial de la Federación (DOF)",
+      "title": "DECRETO por el que se reforman, adicionan y derogan diversas disposiciones de la Ley General de Salud y se expide la Ley de Servicios de Salud del Instituto Mexicano del Seguro Social para el Bienestar.",
+      "cod_nota": 5808618,
+      "publication_date": "2026-12-22",
+      "edition": "matutina",
+      "retrieved_date": "2026-12-24",
+      "html": {
+        "url": "https://dof.gob.mx/nota_detalle.php?codigo=5808618&fecha=22/12/2026",
+        "bytes": 364000,
+        "sha256": "a4bd9f4dab237d39d0ea65833f2b2a0f061f6d262bd39e727510014e6f3522ec",
+        "note": "The page includes site navigation, so its hash can change while the note does not. The pinned object is the extracted text."
+      },
+      "text": {
+        "path": "reviews/dof_2026_12/nota_5808618.txt",
+        "bytes": 108629,
+        "sha256": "35e020d9f4fcdca4db2b127459ebb878dd5f21bb583e06e642f82cc713cbccc5",
+        "lines": 488,
+        "extracted_with": "tools/extract_dof_note.py"
+      },
+      "edition_pdf": {
+        "url": "https://dof.gob.mx/abrirPDF.php?archivo=22122026-MAT.pdf&anio=2026&repo=",
+        "bytes": 8392733,
+        "sha256": "9c7cc19185a9c157e92f50aa28f3224ea2a6e3772268f7692453c98ddf867bac",
+        "lines_found_in_pdf": 486,
+        "comparison": "Every line of the decree was found in the text layer of the PDF, ignoring blanks, hyphens and the style of quotation marks. The two remaining lines are the notice that the DOF site adds below each note."
+      }
+    }
+  ]
+}

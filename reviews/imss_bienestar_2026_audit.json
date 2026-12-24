@@ -1,0 +1,404 @@
+{
+  "schema_version": 1,
+  "id": "imss_bienestar_2026",
+  "verified_date": "2026-12-24",
+  "base_commit": "b65fe23e98a32795f5c4cd345f1fa10a6f867fea",
+  "lean_module": "MxLaw.ImssBienestar2026",
+  "dof": {
+    "cod_nota": 5808618,
+    "publication_date": "2026-12-22",
+    "edition": "matutina",
+    "url": "https://dof.gob.mx/nota_detalle.php?codigo=5808618&fecha=22/12/2026",
+    "text_file": "reviews/dof_2026_12/nota_5808618.txt",
+    "text_sha256": "35e020d9f4fcdca4db2b127459ebb878dd5f21bb583e06e642f82cc713cbccc5"
+  },
+  "sources_manifest": "reviews/dof_2026_12/sources_manifest.json",
+  "epistemic_note_es": "Los teoremas en Lean describen la estructura del texto publicado y las consecuencias de las lecturas que se declaran. No son asesoría legal ni fiscal, no predicen cómo resolverá una autoridad o un tribunal y no determinan vigencia. Las cantidades de los ejemplos son números ilustrativos, no datos de una entidad.",
+  "dates": {
+    "general_start": "2026-12-23",
+    "financing_start": "2027-01-01",
+    "exit_lower_bound": "2036-12-23",
+    "first_december_31_under_financing_rules": "2027-12-31"
+  },
+  "states_named_in_art_7": [
+    "Baja California",
+    "Baja California Sur",
+    "Campeche",
+    "Chiapas",
+    "Ciudad de México",
+    "Colima",
+    "Guerrero",
+    "Hidalgo",
+    "México",
+    "Michoacán de Ocampo",
+    "Morelos",
+    "Nayarit",
+    "Oaxaca",
+    "Puebla",
+    "Quintana Roo",
+    "San Luis Potosí",
+    "Sinaloa",
+    "Sonora",
+    "Tabasco",
+    "Tamaulipas",
+    "Tlaxcala",
+    "Veracruz de Ignacio de la Llave",
+    "Yucatán",
+    "Zacatecas"
+  ],
+  "findings": [
+    {
+      "id": "salida_con_junta_y_diez_anios",
+      "order": 1,
+      "legal_status": "procedural_structure",
+      "short_title_es": "Salir exige a la Junta y diez años de transición",
+      "headline_es": "Ninguna secuencia de actos completa el procedimiento del artículo 57 sin autorización de la Junta de Gobierno y sin un plan con al menos diez años calendario de transición, contados desde que se presenta el plan.",
+      "summary_es": "El procedimiento es el mismo si lo inicia la entidad o IMSS-BIENESTAR, y cualquiera que sea la causa del artículo 56. La contraparte puede aceptar o negar, pero en ambos casos el expediente llega a la Junta, que decide. La Junta es un órgano de IMSS-BIENESTAR: puede autorizar una terminación pedida por el propio organismo aunque la entidad se oponga, mientras que una entidad no puede salir por decisión propia. La ley pide después un plan que mantenga la atención y los derechos laborales. Como el artículo 57 está en vigor desde el 23 de diciembre de 2026, ninguna transición por esta vía concluye antes del 23 de diciembre de 2036. Es una cota inferior: no cuenta el tiempo de los pasos previos. El artículo no dice en qué fecha deja de tener efectos el convenio. El modelo no cubre cláusulas de terminación propias de los convenios ya firmados, que el Transitorio Décimo mantiene vigentes, ni litigios o reformas posteriores.",
+      "decree_evidence": [
+        "ley_11",
+        "ley_56",
+        "ley_57_i",
+        "ley_57_vi",
+        "ley_57_vii",
+        "ley_57_viii",
+        "ley_6_ii",
+        "transitorio_decimo"
+      ],
+      "corpus_evidence": [],
+      "lean_theorems": [
+        "MxLaw.ImssBienestar2026.termination_requires_board_and_ten_year_transition",
+        "MxLaw.ImssBienestar2026.no_exit_without_board_authorization",
+        "MxLaw.ImssBienestar2026.no_exit_completed_before_2036_12_23",
+        "MxLaw.ImssBienestar2026.ten_year_boundary_and_counterparty_answer"
+      ]
+    },
+    {
+      "id": "plazos_y_silencio",
+      "order": 2,
+      "legal_status": "procedural_structure",
+      "short_title_es": "180 días hábiles hasta el dictamen, y un silencio sin regla",
+      "headline_es": "Los plazos de las fracciones II a V suman 180 días hábiles antes de que el proyecto de dictamen llegue al pleno. El artículo no dice qué pasa si la contraparte no contesta.",
+      "summary_es": "La contraparte tiene 60 días hábiles, la Dirección General 10, el análisis de la Junta 90 y el proyecto de dictamen 20. La votación ocurre en la sesión ordinaria que corresponda, sin fecha fija en la ley, y la resolución se notifica en 5 días hábiles. La fracción III cuenta su plazo desde la notificación de la respuesta: si no hay respuesta, el artículo no prevé el paso siguiente. El artículo 17, fracción XXI, permite a la Dirección General presentar solicitudes de terminación a la Junta sin mencionar esa respuesta, y el artículo 1 señala leyes supletorias. El modelo admite la primera vía y no analiza la segunda. Tampoco hay plazo para que la entidad presente el plan de transición, que solo ella puede presentar.",
+      "decree_evidence": [
+        "ley_1",
+        "ley_17_xxi",
+        "ley_57_ii",
+        "ley_57_iii",
+        "ley_57_iv",
+        "ley_57_v"
+      ],
+      "corpus_evidence": [],
+      "lean_theorems": [
+        "MxLaw.ImssBienestar2026.terms_before_plenary_add_up_to_180_business_days",
+        "MxLaw.ImssBienestar2026.notified_termination_moves_by_answer_or_by_filing"
+      ]
+    },
+    {
+      "id": "junta_sin_voto_estatal",
+      "order": 3,
+      "legal_status": "institutional_structure",
+      "short_title_es": "Las entidades no votan en la Junta que decide la salida",
+      "headline_es": "La Junta de Gobierno tiene ocho integrantes con voz y voto: siete del Ejecutivo Federal y una persona representante del sindicato mayoritario. Ninguno representa a una entidad federativa.",
+      "summary_es": "El artículo 7 nombra 24 entidades con servicios federalizados y deja abierta la lista a las que firmen convenio. Las otras ocho son Aguascalientes, Chihuahua, Coahuila, Durango, Guanajuato, Jalisco, Nuevo León y Querétaro. Las personas titulares de los ejecutivos de las entidades federalizadas sí integran el Consejo General de Coordinación (LGS art. 77 bis 35 K), pero la terminación anticipada la aprueba la Junta (Ley art. 13 fr. XIII).",
+      "decree_evidence": [
+        "ley_12_opening",
+        "ley_12_vote",
+        "ley_13_xiii",
+        "ley_7_xxv"
+      ],
+      "corpus_evidence": [],
+      "lean_theorems": [
+        "MxLaw.ImssBienestar2026.board_that_decides_exit_has_no_state_seat",
+        "MxLaw.ImssBienestar2026.art7_names_24_of_32_states"
+      ]
+    },
+    {
+      "id": "proporcion_y_piso",
+      "order": 4,
+      "legal_status": "contested_interpretation",
+      "short_title_es": "La aportación estatal tiene dos reglas que pueden chocar",
+      "headline_es": "La aportación estatal debe calcularse en la misma proporción que los recursos federales y no puede bajar respecto del año anterior. Si los recursos federales bajan y había aportación previa, ninguna cantidad cumple las dos reglas.",
+      "summary_es": "La proporción está en el último párrafo del artículo 77 bis 13 de la LGS y el piso en el artículo 63 de la Ley. Si los recursos federales suben o se mantienen, toda cantidad que guarde la proporción respeta también el piso. Si bajan, las reglas se excluyen, salvo que la proporción se lea como aplicable solo a los aumentos. El artículo 77 bis 12 dice que el monto federal no debe ser inferior al del año anterior y también que está sujeto a la disponibilidad presupuestaria; el artículo 62 de la Ley repite el piso federal sin esa última frase. La ley no da una fórmula para el monto: IMSS-BIENESTAR lo determina cada año con una lista abierta de factores, y no se aclara cómo se concilia esa determinación con la proporción.",
+      "decree_evidence": [
+        "lgs_77_bis_13_last",
+        "ley_63_p2",
+        "lgs_77_bis_12_p1",
+        "ley_62",
+        "lgs_77_bis_13_i",
+        "lgs_77_bis_17_p1"
+      ],
+      "corpus_evidence": [],
+      "lean_theorems": [
+        "MxLaw.ImssBienestar2026.proportion_implies_floor_unless_federal_falls",
+        "MxLaw.ImssBienestar2026.state_contribution_boundary_example",
+        "MxLaw.ImssBienestar2026.fund_transfer_exceeds_11_percent_of_federal"
+      ]
+    },
+    {
+      "id": "compensacion_con_participaciones",
+      "order": 5,
+      "legal_status": "contested_interpretation",
+      "short_title_es": "El adeudo puede compensarse con participaciones",
+      "headline_es": "La Federación puede compensar la aportación no pagada con cargo a las participaciones de la entidad. La ley remite al último párrafo del artículo 9o. de la LCF, que habla de obligaciones «con la Federación» y pide acuerdo entre las partes o autorización de la propia LCF.",
+      "summary_es": "La compensación es una facultad («podrá»), no puede exceder el adeudo ni las participaciones que correspondan, y los párrafos citados no fijan un tope porcentual. Lean demuestra que el adeudo queda en cero solo si las participaciones alcanzan. Hay dos lecturas de la remisión: que las leyes de salud bastan para autorizar la compensación, o que además deben cumplirse las condiciones de la LCF. Difieren cuando el adeudo no cuenta como obligación con la Federación, o cuando no hay acuerdo ni autorización en la LCF. El artículo 68 de la Ley agrega que se hará en concordancia con lo pactado en los convenios. Además, el acceso a recursos federales está condicionado al pago previo y puntual de la aportación, condición que el modelo no incluye. Las reglas de financiamiento rigen desde el 1 de enero de 2027.",
+      "decree_evidence": [
+        "lgs_77_bis_13_i_offset",
+        "ley_68",
+        "lgs_77_bis_13_access",
+        "ley_71",
+        "transitorio_primero_p1",
+        "transitorio_primero_p2",
+        "lgs_77_bis_13_i_publication"
+      ],
+      "corpus_evidence": [
+        "lcf_9_last"
+      ],
+      "lean_theorems": [
+        "MxLaw.ImssBienestar2026.offset_bounds",
+        "MxLaw.ImssBienestar2026.offset_boundary_example",
+        "MxLaw.ImssBienestar2026.offset_readings_diverge_exactly_when_lcf_conditions_fail",
+        "MxLaw.ImssBienestar2026.two_starting_dates_and_first_amount_deadline",
+        "MxLaw.ImssBienestar2026.lgs_anchors_before_decree"
+      ]
+    }
+  ],
+  "limitations_es": [
+    "El Transitorio Primero no enumera las disposiciones «relativas al financiamiento». El módulo ubica ahí las reglas de aportación y compensación (LGS art. 77 bis 13; Ley arts. 63 a 68). El artículo 57 se trata como disposición general. El mismo transitorio ordena acciones presupuestarias previas durante 2026 y no dice cómo se fijan los montos de 2027.",
+    "El artículo 57 no precisa cuándo deja de tener efectos el convenio: con la resolución de la Junta, en una fecha que esta fije o al final de la transición. El modelo describe cuándo se completa el procedimiento.",
+    "La proporción se aplica a una entidad y a una sola base federal. El texto no aclara si esa base es nacional o por entidad, ni da regla de redondeo.",
+    "No se examina si las participaciones «que les correspondan» incluyen la parte de los municipios.",
+    "El artículo 56 puede leerse con dos o con tres causas, según la puntuación. El resultado no depende de ello.",
+    "El modelo representa el orden de los actos del artículo 57. No asigna consecuencias a un acto fuera de plazo, porque el artículo no las establece.",
+    "No se verificó si la aportación debida a IMSS-BIENESTAR, un organismo descentralizado, es una obligación «con la Federación» para efectos del artículo 9o. de la LCF.",
+    "El texto de la LCF proviene de la edición consolidada de la SCJN del 2024-01-03 fijada en el corpus. El sitio de la Cámara de Diputados no respondió el 24 de diciembre de 2026, por lo que no se contrastó con esa fuente."
+  ],
+  "decree_quotes": [
+    {
+      "id": "ley_1",
+      "provision": "Ley art. 1",
+      "dof_page": 14,
+      "quote": "Artículo 1. La presente Ley es de observancia general, en la forma y términos que esta establece; sus disposiciones son de orden público y de interés social. A falta de disposición expresa se aplicará supletoriamente la Ley General de Salud, la Ley Federal de las Entidades Paraestatales, la Ley Federal de Presupuesto y Responsabilidad Hacendaria, y demás normativa aplicable.",
+      "sha256": "7d68860e06d7f10f67ebae6bde15618f37d7e0f3053ac9292121407c3e263355"
+    },
+    {
+      "id": "ley_11",
+      "provision": "Ley art. 11",
+      "dof_page": 18,
+      "quote": "Artículo 11. La Junta de Gobierno es el máximo órgano colegiado de dirección y administración, responsable de ejercer la rectoría estratégica, salvaguardar el interés del organismo y asegurar el cumplimiento del objeto previsto en esta Ley.",
+      "sha256": "efa550010542c6616a56106c0523f5eed80b85a218c8b6b68b9dc38f345ce520"
+    },
+    {
+      "id": "ley_17_xxi",
+      "provision": "Ley art. 17 fr. XXI",
+      "dof_page": 21,
+      "quote": "XXI. Presentar a la Junta de Gobierno las solicitudes de terminación anticipada de los Convenios de Coordinación que se hayan celebrado con las Entidades Federativas con Servicios Federalizados, y",
+      "sha256": "8d216c42400143f1bfc126f4c4f5ab0d914083ac7c55282c8905342185c745f9"
+    },
+    {
+      "id": "ley_62",
+      "provision": "Ley art. 62",
+      "dof_page": 28,
+      "quote": "Artículo 62. El Gobierno Federal, conforme a lo que se establezca en el Presupuesto de Egresos de la Federación, destinará anualmente a través de IMSS-BIENESTAR recursos para la prestación de Servicios de Salud, así como para personal, equipamiento e infraestructura en las entidades federativas, cuyo monto no deberá ser inferior al del ejercicio inmediato anterior, en términos de lo dispuesto en el artículo 77 bis 12 de la Ley General de Salud, la presente Ley, y las demás disposiciones presupuestarias aplicables.",
+      "sha256": "9ffe9465e2625f93c588e022faf207e9ee0b07f51f4a28115d5929cd2a0d7adc"
+    },
+    {
+      "id": "ley_71",
+      "provision": "Ley art. 71",
+      "dof_page": 29,
+      "quote": "Artículo 71. El otorgamiento de cualquier recurso federal a que se refiere el artículo 62 de esta Ley, estará condicionado al cumplimiento previo y puntual de la Aportación Estatal referida en el artículo 63 de este ordenamiento, y de conformidad con lo establecido en las disposiciones correspondientes.",
+      "sha256": "72c739d16b559ced2b8d96c24e6108c4c466d4c63dfae3011252134affdd4b29"
+    },
+    {
+      "id": "lgs_77_bis_13_access",
+      "provision": "LGS art. 77 bis 13, penúltimo párrafo",
+      "dof_page": 10,
+      "quote": "El acceso, así como el otorgamiento de cualquier recurso federal a que se refiere este Título estará condicionado al cumplimiento previo y puntual de la Aportación Estatal prevista en el presente artículo, y de conformidad con lo establecido en las disposiciones correspondientes.",
+      "sha256": "f6a75695ff0030f6501cc139ace67ae70a499d89b6f2fbd1b1456b1b67a2591d"
+    },
+    {
+      "id": "ley_6_ii",
+      "provision": "Ley art. 6 fr. II",
+      "dof_page": 15,
+      "quote": "II. Convenios de Coordinación: Instrumento jurídico mediante el cual Servicios de Salud del Instituto Mexicano del Seguro Social para el Bienestar, en términos de lo establecido en la Ley General de Salud y esta Ley, formaliza por única ocasión con las Entidades Federativas con Servicios Federalizados la forma de colaboración en materia de personal, infraestructura, equipamiento, medicamentos y demás insumos asociados para la prestación gratuita de los servicios de salud para las personas sin seguridad social en términos del artículo 77 bis 6 de la Ley General de Salud;",
+      "sha256": "a84d5313030e268daa28cae7391511eaf47297371fc3b2df4a67a1bf2f84191d"
+    },
+    {
+      "id": "ley_7_xxv",
+      "provision": "Ley art. 7 fr. XXV",
+      "dof_page": 17,
+      "quote": "XXV. Las demás entidades federativas que suscriban el Convenio de Coordinación.",
+      "sha256": "44fb7961cfb5145aaab5929a67ab084649d1549ab75453ade4b9c2f5e7a0f3e2"
+    },
+    {
+      "id": "ley_12_opening",
+      "provision": "Ley art. 12, primer párrafo",
+      "dof_page": 18,
+      "quote": "Artículo 12. La Junta de Gobierno se integrará por la persona titular de la Secretaría, quien la presidirá y tendrá voto de calidad, y las personas titulares o representantes, según corresponda, de:",
+      "sha256": "3798b14988e09cd9736bac84980d1652dda11e96eaffcdeb33cea66e3b8f27e6"
+    },
+    {
+      "id": "ley_12_vote",
+      "provision": "Ley art. 12, segundo párrafo",
+      "dof_page": 18,
+      "quote": "Las personas integrantes de la Junta de Gobierno tendrán derecho a voz y voto.",
+      "sha256": "8d93167fcb405727028a7d6272199593d5bcf95a5c59d85e87949bcf001fce92"
+    },
+    {
+      "id": "ley_13_xiii",
+      "provision": "Ley art. 13 fr. XIII",
+      "dof_page": 19,
+      "quote": "XIII. Aprobar la celebración y, en su caso, la terminación anticipada de los Convenios de Coordinación con las Entidades Federativas con Servicios Federalizados para la transferencia de los Servicios de Salud a las Personas Beneficiarias;",
+      "sha256": "242f8ec4a895949a8e136055741acd5a50da4158a8bb588f58c8bd37b675ac4b"
+    },
+    {
+      "id": "ley_56",
+      "provision": "Ley art. 56",
+      "dof_page": 27,
+      "quote": "Artículo 56. Los Convenios de Coordinación podrán terminarse anticipadamente cuando se presenten razones de interés general, de común acuerdo, o cuando se demuestre que con la continuación de estos se ocasionaría algún daño o perjuicio grave a la salud de las Personas Beneficiarias en la Entidad Federativa con Servicios Federalizados, para lo cual se sujetarán al procedimiento señalado en la presente Ley.",
+      "sha256": "24d4b64ae2817d736903b20fbd4953da861df27b19be0a820bf9af7558e239a2"
+    },
+    {
+      "id": "ley_57_i",
+      "provision": "Ley art. 57 fr. I",
+      "dof_page": 27,
+      "quote": "I. La parte interesada deberá notificar formalmente a la contraparte su intención de dar por terminados los efectos del Convenio de Coordinación, para lo cual debe fundar y motivar las causas que determinan su decisión;",
+      "sha256": "ccf47a8774f861ed331b879105dcd0a87b37f8c7698ddf3a7664b19c12fdba58"
+    },
+    {
+      "id": "ley_57_ii",
+      "provision": "Ley art. 57 fr. II",
+      "dof_page": 27,
+      "quote": "II. La contraparte contará con un plazo de sesenta días hábiles para analizar la petición realizada, y notificar la respuesta fundada y motivada de la aceptación o negación de la solicitud realizada;",
+      "sha256": "fcba4c216567b7bc47d5e5aee3a38ac9d70929882a31abd3ae162d7399661927"
+    },
+    {
+      "id": "ley_57_iii",
+      "provision": "Ley art. 57 fr. III",
+      "dof_page": 27,
+      "quote": "III. En el término de diez días hábiles posteriores a la notificación de la respuesta, la persona titular de la Dirección General de IMSS-BIENESTAR remitirá a la Junta de Gobierno el expediente relativo a la solicitud de la terminación anticipada;",
+      "sha256": "d76a5532bc3058be42fbd47b96121ae4b03882227f0cfb5674859997ad852d07"
+    },
+    {
+      "id": "ley_57_iv",
+      "provision": "Ley art. 57 fr. IV",
+      "dof_page": 27,
+      "quote": "IV. La Junta de Gobierno en un término de noventa días hábiles efectuará el análisis de la petición realizada y las causas de la respuesta brindada, pudiendo allegarse de mayores elementos que le permitan resolver la petición;",
+      "sha256": "905abc7eb5f4547f818b2063e920766e03646b73b6992210b13ea5a07720a51a"
+    },
+    {
+      "id": "ley_57_v",
+      "provision": "Ley art. 57 fr. V",
+      "dof_page": 27,
+      "quote": "V. Transcurrido el término antes señalado, la Junta de Gobierno contará con un plazo de veinte días hábiles para la elaboración del proyecto de dictamen técnico, jurídico, médico y financiero en el que evaluará la capacidad operativa de la Entidad Federativa con Servicios Federalizados para hacerse cargo de los Servicios de Salud sin menoscabo de la calidad ni de la cobertura que se brinda a las Personas Beneficiarias;",
+      "sha256": "31c8eba7fec393262e524933613808af1310c368a6c165bfc7d21bda933b92a9"
+    },
+    {
+      "id": "ley_57_vi",
+      "provision": "Ley art. 57 fr. VI",
+      "dof_page": 27,
+      "quote": "VI. El proyecto de dictamen a que se refiere la fracción anterior deberá ser sometido a consideración del pleno de la Junta de Gobierno, quien determinará la procedencia de la terminación anticipada, debiendo notificar a la Entidad Federativa con Servicios Federalizados la resolución en un plazo de cinco días hábiles siguiente a la fecha de la sesión ordinaria que corresponda;",
+      "sha256": "bc9aaf8a79eb4afb2509704a4d9d138f04377cd1ce488a313b316574bd38223d"
+    },
+    {
+      "id": "ley_57_vii",
+      "provision": "Ley art. 57 fr. VII",
+      "dof_page": 27,
+      "quote": "VII. En caso de ser autorizada la terminación anticipada la Entidad Federativa con Servicios Federalizados deberá presentar a la Junta de Gobierno el plan de transición que asegure de manera vinculante que las Personas Beneficiarias continuarán recibiendo atención médica integral, hospitalaria, intervenciones quirúrgicas y suministro gratuito de medicamentos sin interrupciones, regresiones ni sobrecostos, así como salvaguardar los derechos laborales de las personas trabajadoras en los Establecimientos para la Atención Médica de IMSS-BIENESTAR, y",
+      "sha256": "874eb7af5e3527dca12aff5ea362b4a3f54f18b1ca1747b88a46810a6365775b"
+    },
+    {
+      "id": "ley_57_viii",
+      "provision": "Ley art. 57 fr. VIII",
+      "dof_page": 27,
+      "quote": "VIII. El plan a que se refiere la fracción anterior deberá contemplar un plazo mínimo de transición de diez años calendario a la fecha de la presentación de este.",
+      "sha256": "ae9117a2ac465c180ec26817e5f9f4d318df11765b867285fed7d6ef37feafd5"
+    },
+    {
+      "id": "ley_63_p2",
+      "provision": "Ley art. 63, segundo párrafo",
+      "dof_page": 29,
+      "quote": "La Aportación Estatal deberá calcularse e incrementarse en términos de lo dispuesto en la Ley General de Salud y la presente Ley, sin que la misma pueda ser inferior a la del ejercicio fiscal inmediato anterior.",
+      "sha256": "f280a2279041f6d6ab199fa072645de20d405e271d64278515970cb79f452b92"
+    },
+    {
+      "id": "ley_68",
+      "provision": "Ley art. 68",
+      "dof_page": 29,
+      "quote": "Artículo 68. Con la finalidad de cumplir con la prestación de los Servicios de Salud y los objetivos de IMSS-BIENESTAR, las Entidades Federativas con Servicios Federalizados deberán garantizar el cumplimiento de Aportación Estatal señalada en los artículos anteriores, para lo cual la Federación podrá compensar dichas obligaciones con cargo a las participaciones federales que les correspondan, en términos de lo establecido por el último párrafo del artículo 9o. de la Ley de Coordinación Fiscal, en concordancia con los términos pactados en los Convenios de Coordinación celebrados.",
+      "sha256": "813f3c0b5e329ebf793fe68500f59d9ce34eabef703ce9f19d10ffc1d7cd3a08"
+    },
+    {
+      "id": "lgs_77_bis_12_p1",
+      "provision": "LGS art. 77 bis 12, primer párrafo",
+      "dof_page": 9,
+      "quote": "Artículo 77 bis 12.- El Gobierno federal, conforme a lo que se establezca en el Presupuesto de Egresos de la Federación, destinará anualmente, a través de Servicios de Salud del Instituto Mexicano del Seguro Social para el Bienestar (IMSS-BIENESTAR), recursos para la Prestación gratuita de servicios de salud, medicamentos y demás insumos asociados a las personas sin seguridad social, así como para personal, equipamiento e infraestructura, cuyo monto no deberá ser inferior al del ejercicio fiscal inmediato anterior, en términos de lo que se establezca en las disposiciones presupuestarias aplicables y sujeto a la disponibilidad presupuestaria.",
+      "sha256": "b19bc04073be81f81eaef802b46c76b313dade49f67dbd985644c1976842b32c"
+    },
+    {
+      "id": "lgs_77_bis_13_i",
+      "provision": "LGS art. 77 bis 13 fr. I, primer párrafo",
+      "dof_page": 10,
+      "quote": "I. Las Entidades Federativas con Servicios Federalizados aportarán recursos de su presupuesto a Servicios de Salud del Instituto Mexicano del Seguro Social para el Bienestar (IMSS-BIENESTAR), en los términos que anualmente determine ese organismo. Dicho monto deberá fijarse con un enfoque de equidad, solidaridad y progresividad, así como considerar, entre otros factores, las características de cada Entidad Federativa con Servicios Federalizados, su población sin seguridad social, las necesidades potenciales de atención, la extensión de la red operativa de servicios y la capacidad contributiva solidaria.",
+      "sha256": "4171ad8e45cc65840c925361bfdfb9157c50900b622cc46513936877b15b4234"
+    },
+    {
+      "id": "lgs_77_bis_13_i_publication",
+      "provision": "LGS art. 77 bis 13 fr. I, segundo párrafo",
+      "dof_page": 10,
+      "quote": "Servicios de Salud del Instituto Mexicano del Seguro Social para el Bienestar (IMSS-BIENESTAR) deberá publicar a más tardar el 31 de diciembre de cada año, en el Diario Oficial de la Federación, los montos actualizados de la Aportación Estatal que deberá cubrir cada Entidad Federativa con Servicios Federalizados, así como las disposiciones necesarias para su implementación y ejecución.",
+      "sha256": "ecab114a25924935844c91372789a999ac8606c44b04ee251879b4471541836e"
+    },
+    {
+      "id": "lgs_77_bis_13_i_offset",
+      "provision": "LGS art. 77 bis 13 fr. I, tercer párrafo",
+      "dof_page": 10,
+      "quote": "Con la finalidad de cumplir con la Prestación gratuita de servicios de salud, medicamentos y demás insumos asociados a las personas sin seguridad social y los objetivos de Servicios de Salud del Instituto Mexicano del Seguro Social para el Bienestar (IMSS-BIENESTAR), las Entidades Federativas con Servicios Federalizados deberán garantizar el cumplimiento de la aportación señalada en la presente fracción, para lo cual, la Federación podrá compensar dichas obligaciones con cargo a las participaciones federales que les correspondan, en términos de lo establecido por el último párrafo del artículo 9o. de la Ley de Coordinación Fiscal, y",
+      "sha256": "e42a96f871a91cdd16119a762e36afc10996d21a8b6d2ca18396a44923ff5295"
+    },
+    {
+      "id": "lgs_77_bis_13_last",
+      "provision": "LGS art. 77 bis 13, último párrafo",
+      "dof_page": 10,
+      "quote": "La Aportación Estatal deberá calcularse e incrementarse en la misma proporción en que lo hagan los recursos referidos en el artículo 77 bis 12 de esta Ley.",
+      "sha256": "0440bf258e4f48338f79ca73d3929c8669a7bdedfcfca9c7c18c14530c7ff7c5"
+    },
+    {
+      "id": "lgs_77_bis_17_p1",
+      "provision": "LGS art. 77 bis 17, primer párrafo",
+      "dof_page": 12,
+      "quote": "Artículo 77 bis 17.- Servicios de Salud del Instituto Mexicano del Seguro Social para el Bienestar (IMSS-BIENESTAR) con cargo a los recursos a que se refiere el artículo 77 bis 12 de esta Ley, canalizará anualmente al Fondo a que hace referencia el Capítulo VI de este Título, el equivalente al 11% de la suma de los recursos señalados en los artículos 77 bis 12 y 77 bis 13 de esta Ley, y los asignará a los conceptos que señalan las fracciones I, II y III del artículo 77 bis 29, previa aprobación del Comité Técnico del Fondo de Salud para el Bienestar.",
+      "sha256": "332ff0fd49051b13f6e0fbf5cd00c3eed12cbd3a80b970e3b5f93ac7b8620136"
+    },
+    {
+      "id": "transitorio_primero_p1",
+      "provision": "Transitorio Primero, primer párrafo",
+      "dof_page": 30,
+      "quote": "Primero. El presente Decreto entrará en vigor el día siguiente al de su publicación en el Diario Oficial de la Federación.",
+      "sha256": "705525a1f3e1903cf4f12789f70500e1085e9c61533a0635226c49a2c960912a"
+    },
+    {
+      "id": "transitorio_primero_p2",
+      "provision": "Transitorio Primero, segundo párrafo",
+      "dof_page": 30,
+      "quote": "Las disposiciones relativas al financiamiento previstas en el presente Decreto entrarán en vigor el 01 de enero de 2027. Para tal efecto, las secretarías de Hacienda y Crédito Público y de Salud, y Servicios de Salud del Instituto Mexicano del Seguro Social para el Bienestar, en el ámbito de sus respectivas competencias, deberán realizar las acciones presupuestarias, administrativas y jurídicas necesarias durante el presente ejercicio a efecto de hacer posible su aplicación a la fecha de su entrada en vigor.",
+      "sha256": "2edc851116bd9c05a1691960707e9c5e3c73d24da715081f8d0bc6c423e1eae0"
+    },
+    {
+      "id": "transitorio_decimo",
+      "provision": "Transitorio Décimo",
+      "dof_page": 31,
+      "quote": "Décimo. Los Convenios de Coordinación que han suscrito las Entidades Federativas con Servicios Federalizados previo a la entrada en vigor del presente Decreto, mantendrán su vigencia, por lo que las Entidades Federativas con Servicios Federalizados deberán continuar realizando las acciones administrativas, jurídicas y presupuestarias necesarias para concluir la transferencia de recursos humanos, materiales y de infraestructura.",
+      "sha256": "2fa22eb2d25ff456e8f154d2857687565caf1de083eed70d440ed4314a172999"
+    }
+  ],
+  "corpus_quotes": [
+    {
+      "id": "lcf_9_last",
+      "law_id": "ley-de-coordinacion-fiscal",
+      "unit_id": "article:9o",
+      "edition_published_at": "2024-01-03",
+      "quote": "No estarán sujetas a lo dispuesto en el primer párrafo de este artículo, las compensaciones que se requieran efectuar a las Entidades como consecuencia de ajustes en participaciones o de descuentos originados del incumplimiento de metas pactadas con la Federación en materia de administración de contribuciones. Asimismo, procederán las compensaciones entre las participaciones federales e incentivos de las Entidades y de los Municipios y las obligaciones que tengan con la Federación, cuando exista acuerdo entre las partes interesadas o esta Ley así lo autorice.",
+      "sha256": "5dec35b18d33e55077c0a88f96ca1a622b1bd88ec42c10fea0f4ebe4e0c53d39"
+    }
+  ]
+}

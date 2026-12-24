@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "id": "sgmm_2026",
+  "verified_date": "2026-12-24",
+  "base_commit": "b65fe23e98a32795f5c4cd345f1fa10a6f867fea",
+  "lean_module": "MxLaw.Sgmm2026",
+  "dof": {
+    "cod_nota": 5808800,
+    "publication_date": "2026-12-23",
+    "edition": "matutina",
+    "url": "https://dof.gob.mx/nota_detalle.php?codigo=5808800&fecha=23/12/2026",
+    "text_file": "reviews/dof_2026_12/nota_5808800.txt",
+    "text_sha256": "2bb1ec6ff854f68b9f46d4b93eb550137752dbb259f846bf1798343328cf0e21"
+  },
+  "sources_manifest": "reviews/dof_2026_12/sources_manifest.json",
+  "epistemic_note_es": "Los teoremas en Lean describen la estructura del texto publicado y las consecuencias de las lecturas que se declaran. No son asesoría legal, no predicen cómo resolverá una autoridad o un tribunal y no determinan vigencia.",
+  "dates": {
+    "general_start": "2026-12-24",
+    "septimo_start": "2027-06-21",
+    "cnsf_deadline": "2027-06-22"
+  },
+  "findings": [
+    {
+      "id": "xv_bis_remite_a_un_deber_de_informar",
+      "order": 1,
+      "legal_status": "contested_interpretation",
+      "short_title_es": "La multa XV Bis cita un inciso que trata otro tema",
+      "headline_es": "El artículo 94, fracción XV Bis, de la LPDUSF remite al inciso c) de la fracción VI del artículo 200 de la LISF. Ese inciso existe en el texto publicado, pero trata de un deber de informar sobre la atención dentro y fuera de la red.",
+      "summary_es": "La fracción XV Bis multa con 1,000 a 5,000 UMA los cambios unilaterales de cobertura, los ajustes de primas sin justificación técnica y las cancelaciones no previstas, cuando se realizan «contraviniendo lo dispuesto en el inciso c)». El inciso c) lo crea el mismo decreto: en la edición previa de la LISF (2025-11-14) el artículo 200 solo tenía incisos a) y b). Leída al pie de la letra, la multa exige además que se haya incumplido el deber de informar de manera clara y previa las diferencias de atención, los tabuladores y los posibles costos. Si la remisión se trata como un error de redacción, basta la conducta. Lean demuestra que las dos lecturas difieren justo cuando la aseguradora cumplió todo el inciso c), y que, en la lectura literal, toda infracción de la XV Bis también cumple la descripción del artículo 485, fracción IV, inciso t), de la LISF (40,000 a 150,000 UMA). No se decide cuál lectura es la correcta.",
+      "decree_evidence": [
+        "lpdusf_94_xv_bis",
+        "lisf_200_vi_c",
+        "lisf_485_iv_opening",
+        "lisf_485_iv_t"
+      ],
+      "corpus_evidence": [],
+      "lean_theorems": [
+        "MxLaw.Sgmm2026.lisf200_VI_inciso_c_absent_before_and_present_in_decree",
+        "MxLaw.Sgmm2026.xvbis_readings_diverge_exactly_when_inciso_c_is_respected",
+        "MxLaw.Sgmm2026.inciso_c_two_disjoint_fine_bands"
+      ]
+    },
+    {
+      "id": "dictamen_juridico_fuera_de_la_fraccion_ii",
+      "order": 2,
+      "legal_status": "contested_interpretation",
+      "short_title_es": "La fracción III cita un dictamen que ya no se imprime",
+      "headline_es": "El decreto reimprime la fracción II del artículo 201 de la LISF sin el párrafo del dictamen jurídico y sin puntos suspensivos, pero deja igual la fracción III, que pide la firma de quien suscribió ese dictamen.",
+      "summary_es": "Antes del decreto, el segundo párrafo de la fracción II exigía un dictamen jurídico y encargaba a la CNSF los requisitos de quien lo firma. La fracción II publicada termina en el inciso b) y pasa directo a «III. ...». En la fracción I, en cambio, los puntos suspensivos sí conservan el párrafo final. Si rige lo impreso, la referencia de la fracción III se queda sin destino. Si la omisión se lee como un descuido y el párrafo anterior subsiste, la referencia funciona. Lean demuestra que la referencia queda rota solo en la primera lectura. A favor de la supresión, el párrafo inicial del Artículo Tercero reforma la fracción II completa, mientras que para otros artículos dice «el primer párrafo de la fracción I». A favor de la subsistencia, la lista de lo que «se deroga» no menciona ese párrafo.",
+      "decree_evidence": [
+        "enacting_clause_lisf",
+        "lisf_201_ii_opening",
+        "lisf_201_ii_a",
+        "lisf_201_ii_b"
+      ],
+      "corpus_evidence": [
+        "pre_lisf_201_ii_dictamen",
+        "pre_lisf_201_iii"
+      ],
+      "lean_theorems": [
+        "MxLaw.Sgmm2026.lisf201_III_cites_opinion_missing_from_printed_II"
+      ]
+    },
+    {
+      "id": "que_rige_desde_cada_fecha",
+      "order": 3,
+      "legal_status": "contested_interpretation",
+      "short_title_es": "Qué rige el 24 de diciembre y qué espera reglas",
+      "headline_es": "El decreto entra en vigor el 24 de diciembre de 2026 y el bloque de urgencias el 21 de junio de 2027. La regla de antigüedad ya está en el decreto, pero remite sus términos a reglas de la CNSF que no se activan por el solo paso de 180 días.",
+      "summary_es": "El Transitorio Segundo da a la CNSF 180 días naturales, hasta el 22 de junio de 2027, para emitir reglas de portabilidad, constancia, definiciones y comisiones. Ese plazo obliga a la autoridad y no activa nada por sí solo: si una disposición depende de esas reglas, Lean demuestra que sigue en espera en cualquier fecha posterior mientras no entren en vigor. Qué disposiciones dependen de ellas es una lectura. El artículo 203 Quater dice que cambiar de aseguradora no implica por sí mismo perder la antigüedad, «en los términos de las disposiciones de carácter general»: puede leerse que espera las reglas o que ya obliga. También queda abierto si el plazo de 180 días del Transitorio Cuarto, que nombra a los hospitales privados y que el Séptimo llama «plazo general de adecuación», alcanza a deberes cuyo texto no cita reglas, como el corte diario del artículo 43 Bis de la LGS. El modelo conserva las dos respuestas a cada pregunta. El canal de urgencias, su multa (fracción XV Ter) y el Título Noveno siguen su propia fecha.",
+      "decree_evidence": [
+        "transitorio_primero",
+        "transitorio_segundo",
+        "transitorio_cuarto",
+        "transitorio_septimo",
+        "lscs_203_quater_seniority",
+        "lisf_200_vi_e",
+        "lisf_294_xxii",
+        "lgs_43_bis"
+      ],
+      "corpus_evidence": [],
+      "lean_theorems": [
+        "MxLaw.Sgmm2026.transitorios_calendar_dates",
+        "MxLaw.Sgmm2026.provisions_in_force_by_date",
+        "MxLaw.Sgmm2026.rule_dependent_provisions_wait_for_rules_not_for_deadline",
+        "MxLaw.Sgmm2026.provisions_that_change_with_the_reading",
+        "MxLaw.Sgmm2026.dated_witnesses_2026_12_23_to_2027_12_20"
+      ]
+    },
+    {
+      "id": "productos_60_mas_sin_plazo_expreso",
+      "order": 4,
+      "legal_status": "contested_interpretation",
+      "short_title_es": "Fondo y productos 60+ sin plazo expreso para reglas",
+      "headline_es": "El fondo para primas (art. 208 Quater) y los productos para personas de 60 años o más (art. 208 Quinquies) dependen de reglas de la CNSF, pero el Transitorio Segundo no los menciona.",
+      "summary_es": "El Transitorio Segundo enumera cuatro temas: portabilidad, contenido de la constancia, definiciones homogéneas y transparencia de comisiones. Los artículos 208 Quater y 208 Quinquies de la LISF remiten sus condiciones a disposiciones de carácter general y no aparecen en esa lista. El Transitorio Tercero ordena adecuaciones regulatorias en términos generales en 180 días naturales. Queda abierto si las alcanza, y también si las partes sobre antigüedad (208 Quinquies fr. IV) y portabilidad del fondo (208 Quater fr. IV) caben en la «portabilidad de pólizas» del Segundo.",
+      "decree_evidence": [
+        "transitorio_segundo",
+        "transitorio_tercero",
+        "lisf_208_quater_first",
+        "lisf_208_quinquies_first",
+        "lisf_208_quater_iv",
+        "lisf_208_quinquies_iv"
+      ],
+      "corpus_evidence": [],
+      "lean_theorems": [
+        "MxLaw.Sgmm2026.senior_products_not_named_in_transitorio_segundo",
+        "MxLaw.Sgmm2026.added_articles_absent_before_decree"
+      ]
+    }
+  ],
+  "limitations_es": [
+    "El módulo clasifica 13 disposiciones del decreto, no todas. Las que no aparecen no se consideran ni activas ni pendientes.",
+    "La clasificación de cada disposición (si su texto remite o no a reglas secundarias) es un dato de entrada del modelo. Lean prueba las consecuencias de esa clasificación, no la clasificación misma.",
+    "El 21 de junio de 2027 toma «a los ciento ochenta días naturales siguientes» como el día 180. Si los 180 días tuvieran que transcurrir completos, el bloque de urgencias empezaría el 22 de junio.",
+    "La constancia de portabilidad (art. 203 Quater, segundo párrafo, LSCS) tiene un contenido mínimo en la ley y otro que determinará la CNSF. Por ese carácter mixto no se clasifica.",
+    "Los módulos MxLaw.Gen citados corresponden a ediciones previas al decreto y se usan solo para describir el texto anterior.",
+    "El análisis previo a la publicación (Iniciativas/ReformaSGMM_2026_12_10.lean) se conserva sin cambios. De sus 11 citas del decreto, 9 coinciden letra por letra con el DOF y 2 difieren solo en puntuación (LPDUSF art. 94 fr. XV Bis y LISF art. 485 fr. IV inciso t)."
+  ],
+  "decree_quotes": [
+    {
+      "id": "lpdusf_94_xv_bis",
+      "provision": "LPDUSF art. 94 fr. XV Bis",
+      "dof_page": 15,
+      "quote": "XV Bis. Multa de 1,000 a 5,000 Unidades de Medida y Actualización, a la Institución Financiera que durante la vigencia del contrato y contraviniendo lo dispuesto en el inciso c) fracción VI del artículo 200 de la Ley de Instituciones de Seguros y de Fianzas, realice cambios unilaterales de cobertura, ajustes de primas sin justificación técnica o cancelaciones no previstas en la documentación contractual;",
+      "sha256": "4708bd37789975d72513b9317ad60f4e3be5aa5853226c141d79c281ac9cc147"
+    },
+    {
+      "id": "lisf_200_vi_c",
+      "provision": "LISF art. 200 fr. VI inciso c)",
+      "dof_page": 9,
+      "quote": "c) Informar al asegurado y/o contratante de manera clara y previa, las diferencias entre la atención dentro y fuera de red, los tabuladores aplicables, así como los posibles costos a cargo del asegurado;",
+      "sha256": "0382ccab2b42ddeea14af2a12b533cbaa5e07d4af445b5d3cb76787eae0ab009"
+    },
+    {
+      "id": "lisf_485_iv_opening",
+      "provision": "LISF art. 485 fr. IV",
+      "dof_page": 13,
+      "quote": "IV. Multa de 40,000 a 150,000 veces la Unidad de Medida y Actualización:",
+      "sha256": "e67156233f12dc77bacd334118b25e786ad5b2db6f48808440f6e2dcf6d8e6a1"
+    },
+    {
+      "id": "lisf_485_iv_t",
+      "provision": "LISF art. 485 fr. IV inciso t)",
+      "dof_page": 13,
+      "quote": "t) A las Instituciones que incumplan con las obligaciones previstas en los artículos 99, tercer párrafo; 200, fracción VI, incisos c), d), e), f), g) y 294 fracción XXII, así como las disposiciones a que se refiere el artículo 208 Ter de esta Ley.",
+      "sha256": "849047532ea5f88f4026bccbc847f64006bd24244b7e807a4315c11ee78ebc41"
+    },
+    {
+      "id": "enacting_clause_lisf",
+      "provision": "Artículo Tercero del decreto, párrafo inicial",
+      "dof_page": 8,
+      "quote": "Artículo Tercero.- Se reforman el primer párrafo del artículo 73; el primer párrafo de la fracción I del artículo 96; la fracción VI del artículo 200; los incisos i) y j) de la fracción I, así como la fracción II del artículo 201; el tercer párrafo del artículo 208, y los primeros párrafos de las fracciones I, II, III, IV y su inciso m), y V del artículo 485; se adicionan un cuarto párrafo al artículo 73; un tercer párrafo al artículo 99; una fracción VII al artículo 200; un inciso k) a la fracción I del artículo 201; una fracción IV, recorriéndose en su orden las subsecuentes, y un sexto párrafo al artículo 208; un artículo 208 BIS; un artículo 208 TER; un artículo 208 QUATER; un artículo 208 QUINQUIES; una fracción XXII al artículo 294, y los incisos n), o), p), q), r), s) y t) a la fracción IV del artículo 485, y se derogan los incisos f), g), h), i), j) y k) de la fracción III del artículo 485, de la Ley de Instituciones de Seguros y de Fianzas, para quedar como sigue:",
+      "sha256": "ea5fe3da3eefe93cc9dd87275f368f379c4042b1659e7dcb0921ff6a843bb1f2"
+    },
+    {
+      "id": "lisf_208_quinquies_iv",
+      "provision": "LISF art. 208 Quinquies fr. IV",
+      "dof_page": 12,
+      "quote": "IV. Los requisitos para el reconocimiento de antigüedad para aquellos asegurados que ya cuenten previamente con una cobertura de gastos médicos en dicha Institución o en otra Institución de Seguros. Dicho reconocimiento de antigüedad tendrá como objetivo la reducción o eliminación de periodos de espera;",
+      "sha256": "0aeceeaa4918abe4ddfb3c03d5088b649b9b91bbfe61dc3c00e67b863746e184"
+    },
+    {
+      "id": "lisf_208_quater_iv",
+      "provision": "LISF art. 208 Quater, último párrafo, fr. IV",
+      "dof_page": 12,
+      "quote": "IV. Las bases y condiciones para la portabilidad del fondo individualizado entre Instituciones de Seguros, en su caso, y",
+      "sha256": "93ea58b7f3ad352b4a2995c5ec8d8b66a4b427a967bfe280449a49e696e8307f"
+    },
+    {
+      "id": "lgs_43_bis",
+      "provision": "LGS art. 43 Bis, primer párrafo",
+      "dof_page": 17,
+      "quote": "Artículo 43 Bis.- Los hospitales privados que presten servicios de internamiento, cirugía o atención hospitalaria continua deberán entregar diariamente al paciente, familiar responsable o representante legal, un corte desglosado del estado de cuenta del día, en formato físico o electrónico.",
+      "sha256": "f28b36bb5a7bd594b2a0f5f8ef691551fefc4b03340a39629231faec9f0cf648"
+    },
+    {
+      "id": "lisf_201_ii_opening",
+      "provision": "LISF art. 201 fr. II",
+      "dof_page": 10,
+      "quote": "II. Para los efectos de lo dispuesto en las fracciones III y IV del artículo 200 de este ordenamiento, la documentación contractual de los productos de seguros, se integrará por los contratos en que se formalicen las operaciones de seguros, así como por los modelos de cláusulas elaborados para ser incorporados mediante endosos adicionales a dichos contratos. Dicha documentación contractual deberá:",
+      "sha256": "e27536b8a7df5405a85ad9bc3230ad6ab7b5bd0d21a03da0b069d377557612b8"
+    },
+    {
+      "id": "lisf_201_ii_a",
+      "provision": "LISF art. 201 fr. II inciso a)",
+      "dof_page": 10,
+      "quote": "a) Contener las reglas de portabilidad, reconocimiento de antigüedad, periodos de espera cumplidos y condiciones de continuidad de beneficios entre productos equivalentes o análogos, así como las opciones de modificación para personas aseguradas de sesenta años o más, y",
+      "sha256": "2841ad58cfa40b3933223748d11fcf46793031a04b036d2affceac5d7c833877"
+    },
+    {
+      "id": "lisf_201_ii_b",
+      "provision": "LISF art. 201 fr. II inciso b)",
+      "dof_page": 10,
+      "quote": "b) Ser escrita en idioma español y con caracteres legibles a simple vista, de conformidad con lo que establezcan las disposiciones de carácter general a que se refiere el presente artículo, y",
+      "sha256": "bc5cb39cbd5848b5bcb58c33d78d5bd6c5c870089f8532bc18881425106a80ef"
+    },
+    {
+      "id": "lscs_203_quater_seniority",
+      "provision": "LSCS art. 203 Quater, último párrafo",
+      "dof_page": 8,
+      "quote": "La contratación de una póliza equivalente o análoga con otra institución no implicará, por sí misma, la pérdida de antigüedad, del derecho a renovación ni el reinicio de los periodos de espera cumplidos, en los términos de las disposiciones de carácter general que emita la Comisión Nacional de Seguros y Fianzas.",
+      "sha256": "8f3d64b27a5345780cf8d3d9c4a4ca56502109e662ca172d9471796084fd41f2"
+    },
+    {
+      "id": "lisf_200_vi_e",
+      "provision": "LISF art. 200 fr. VI inciso e)",
+      "dof_page": 9,
+      "quote": "e) Garantizar la disponibilidad y el funcionamiento de mecanismos gratuitos, ágiles y electrónicos de portabilidad entre Instituciones de Seguros. El reconocimiento de la antigüedad y de los periodos de espera cumplidos, así como la continuidad de beneficios en productos equivalentes o análogos, se regirán por el artículo 203 Quater de la Ley sobre el Contrato de Seguro y por las disposiciones de carácter general que emita la Comisión;",
+      "sha256": "1616a9070ddb370faa7de67cd1148aecdec2edab4a6cb4b62de8e18df2bc262d"
+    },
+    {
+      "id": "lisf_294_xxii",
+      "provision": "LISF art. 294 fr. XXII",
+      "dof_page": 12,
+      "quote": "XXII. En las operaciones a que se refiere la fracción II del artículo 25 y la fracción VI del artículo 200 de esta Ley, ejercer cualquier tipo de coacción, presión o inducción indebida sobre el asegurado para influir en la elección del médico tratante o del hospital.",
+      "sha256": "48967a0d2cbfbe524b5637ae03eab2f73f524b73876e5f7bcfb88be4439fb559"
+    },
+    {
+      "id": "lisf_208_quater_first",
+      "provision": "LISF art. 208 Quater, primer párrafo",
+      "dof_page": 11,
+      "quote": "ARTÍCULO 208 QUATER.- Las Instituciones de Seguros autorizadas para operar el ramo de gastos médicos deberán ofrecer, un producto o cobertura opcional destinado a contribuir al financiamiento de las primas del seguro para adultos mayores, mediante la constitución de un fondo individualizado que podrá retirarse en los términos de este artículo, asociado al contrato de seguro, incluyendo renovaciones.",
+      "sha256": "985e2675ce695d1380e442b7d20856689ae23c0429fb4b83b218a63875d5e1f6"
+    },
+    {
+      "id": "lisf_208_quinquies_first",
+      "provision": "LISF art. 208 Quinquies, primer párrafo",
+      "dof_page": 12,
+      "quote": "ARTÍCULO 208 QUINQUIES.- Las Instituciones de Seguros que operen el ramo de gastos médicos, deberán ofrecer productos individuales dirigidos a personas de sesenta años o más, a los que se refiere la fracción IV del artículo 208 de esta Ley, las cuales se sujetarán a las disposiciones de carácter general que para tal efecto emita la Comisión. Dichas disposiciones establecerán los elementos mínimos que las Instituciones de Seguros deberán considerar para cada uno de los productos a que se refiere este artículo, incluyendo, al menos, los siguientes:",
+      "sha256": "1dc03c3607ceae0e5e9156e2668dca967d033700e1610d47dd380ebde8e45751"
+    },
+    {
+      "id": "transitorio_primero",
+      "provision": "Transitorio Primero",
+      "dof_page": 17,
+      "quote": "Primero. El presente Decreto entrará en vigor el día siguiente al de su publicación en el Diario Oficial de la Federación.",
+      "sha256": "705525a1f3e1903cf4f12789f70500e1085e9c61533a0635226c49a2c960912a"
+    },
+    {
+      "id": "transitorio_segundo",
+      "provision": "Transitorio Segundo",
+      "dof_page": 17,
+      "quote": "Segundo. La Comisión Nacional de Seguros y Fianzas deberá expedir, dentro de los ciento ochenta días naturales siguientes a la entrada en vigor del presente Decreto, las disposiciones de carácter general relativas a la portabilidad de pólizas, contenido de la constancia de portabilidad, definiciones homogéneas para gastos médicos mayores y lineamientos de transparencia sobre comisiones.",
+      "sha256": "234309b92c761269178d23b636da90eb8a3ecbeaabb214a07f0faafb93acecef"
+    },
+    {
+      "id": "transitorio_tercero",
+      "provision": "Transitorio Tercero",
+      "dof_page": 17,
+      "quote": "Tercero. La Secretaría de Salud y las demás autoridades competentes deberán realizar, dentro de los ciento ochenta días naturales siguientes a la entrada en vigor del presente Decreto, las adecuaciones regulatorias y administrativas necesarias para la implementación de este Decreto.",
+      "sha256": "912a0a6acc7f14dd203f6db6b325480a66c8c6976de7ecfda1f64ef060283fa2"
+    },
+    {
+      "id": "transitorio_cuarto",
+      "provision": "Transitorio Cuarto",
+      "dof_page": 17,
+      "quote": "Cuarto. Las instituciones de seguros, hospitales privados y demás sujetos obligados contarán con un plazo de ciento ochenta días naturales, contados a partir de la entrada en vigor de las disposiciones secundarias que correspondan, para adecuar contratos, sistemas, comprobantes, plataformas y procedimientos internos a efecto de cumplir con el presente Decreto.",
+      "sha256": "3a1b1492b82d150dfabd8d36e715e78720ef151f6ccc10446434392ad0e739e7"
+    },
+    {
+      "id": "transitorio_septimo",
+      "provision": "Transitorio Séptimo",
+      "dof_page": 18,
+      "quote": "Séptimo. Los artículos 50 Ter y 94, fracción XV Ter, y el Título Noveno de la Ley de Protección y Defensa al Usuario de Servicios Financieros entrarán en vigor a los ciento ochenta días naturales siguientes a la publicación del presente Decreto en el Diario Oficial de la Federación. Durante ese plazo, la Comisión Nacional y las Instituciones de Seguros o Sociedades Mutualistas, en su caso, realizarán las adecuaciones necesarias para que los canales, mecanismos de notificación y procedimientos de seguimiento operen desde dicha fecha. Esta disposición será aplicable con independencia del plazo general de adecuación, previsto en el Transitorio Cuarto del presente Decreto.",
+      "sha256": "09c8769d6d3af00696d9f360280528d1c72deb60e61d6c19c246050aaf3953cc"
+    }
+  ],
+  "corpus_quotes": [
+    {
+      "id": "pre_lisf_201_ii_dictamen",
+      "law_id": "ley-de-instituciones-de-seguros-y-de-fianzas",
+      "unit_id": "article:201",
+      "edition_published_at": "2025-11-14",
+      "quote": "La documentación contractual de los productos de seguros deberá contar con un dictamen jurídico que certifique su apego a lo previsto en el presente artículo y en el artículo 200 de esta Ley, y que la misma no contiene estipulaciones que se opongan a lo dispuesto por las demás disposiciones legales, reglamentarias y administrativas que le sean aplicables y que no establece obligaciones o condiciones inequitativas o lesivas para contratantes, asegurados o beneficiarios de los seguros y otras operaciones a que se refieran. La Comisión, en las disposiciones de carácter general a que se refiere el presente artículo, establecerá los requisitos que deberán cumplir quienes suscriban dicho dictamen, y",
+      "sha256": "553dde702f77e6b270ef9daf560729fdca2b4d58aa09356b16d1a98ba7c8c067"
+    },
+    {
+      "id": "pre_lisf_201_iii",
+      "law_id": "ley-de-instituciones-de-seguros-y-de-fianzas",
+      "unit_id": "article:201",
+      "edition_published_at": "2025-11-14",
+      "quote": "Para los efectos de lo dispuesto en la fracción V del artículo 200 de la presente Ley, los productos de seguros deberán contar con un dictamen de congruencia entre la nota técnica y la documentación contractual, el cual deberá ser firmado por el actuario encargado de la elaboración de la nota técnica a que se refiere la fracción I de este precepto, así como por quien haya suscrito el dictamen jurídico del producto de seguros de que se trate conforme a lo dispuesto en la fracción II del presente artículo.",
+      "sha256": "c32f66436d9fa8f1618fb9f6b4e00f4e71b7937b692285c414588143988227f3"
+    }
+  ]
+}
