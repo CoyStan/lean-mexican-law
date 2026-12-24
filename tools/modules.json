@@ -28,6 +28,8 @@
     {"name": "ScjnInvalidaciones", "lean_module": "MxLaw.ScjnInvalidaciones", "category": "jurisprudence", "formal": true},
     {"name": "ReglamentosBrechas", "lean_module": "MxLaw.ReglamentosBrechas", "category": "audit", "formal": true},
     {"name": "ImpuestosCarbono", "lean_module": "MxLaw.ImpuestosCarbono", "category": "statutory", "formal": true},
-    {"name": "OptimizacionCarbono", "lean_module": "MxLaw.OptimizacionCarbono", "category": "patch", "formal": true}
+    {"name": "OptimizacionCarbono", "lean_module": "MxLaw.OptimizacionCarbono", "category": "patch", "formal": true},
+    {"name": "Sgmm2026", "lean_module": "MxLaw.Sgmm2026", "category": "statutory", "formal": true},
+    {"name": "ImssBienestar2026", "lean_module": "MxLaw.ImssBienestar2026", "category": "statutory", "formal": true}
   ]
 }

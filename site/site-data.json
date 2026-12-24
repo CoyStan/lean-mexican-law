@@ -35,11 +35,11 @@
     "defect_cards_repealed": 68,
     "defect_cards_missing": 33,
     "instruments_with_defects": 101,
-    "lean_modules_total": 851,
-    "hand_modules": 27,
-    "formal_modules": 24,
+    "lean_modules_total": 853,
+    "hand_modules": 29,
+    "formal_modules": 26,
     "mutation_tests": 8,
-    "audited_theorems": 154,
+    "audited_theorems": 181,
     "proposals_total": 25,
     "proposals_hygiene": 14,
     "proposals_alternatives": 11,
@@ -16331,6 +16331,195 @@
       "theorem": "normas_multiley_ancladas_en_corpus",
       "file": "MxLaw/OptimizacionCarbono.lean",
       "line": 616
+    },
+    {
+      "full_name": "MxLaw.Sgmm2026.lisf200_VI_inciso_c_absent_before_and_present_in_decree",
+      "module": "Sgmm2026",
+      "theorem": "lisf200_VI_inciso_c_absent_before_and_present_in_decree",
+      "file": "MxLaw/Sgmm2026.lean",
+      "line": 99
+    },
+    {
+      "full_name": "MxLaw.Sgmm2026.xvbis_readings_diverge_exactly_when_inciso_c_is_respected",
+      "module": "Sgmm2026",
+      "theorem": "xvbis_readings_diverge_exactly_when_inciso_c_is_respected",
+      "file": "MxLaw/Sgmm2026.lean",
+      "line": 144
+    },
+    {
+      "full_name": "MxLaw.Sgmm2026.inciso_c_two_disjoint_fine_bands",
+      "module": "Sgmm2026",
+      "theorem": "inciso_c_two_disjoint_fine_bands",
+      "file": "MxLaw/Sgmm2026.lean",
+      "line": 178
+    },
+    {
+      "full_name": "MxLaw.Sgmm2026.lisf201_III_cites_opinion_missing_from_printed_II",
+      "module": "Sgmm2026",
+      "theorem": "lisf201_III_cites_opinion_missing_from_printed_II",
+      "file": "MxLaw/Sgmm2026.lean",
+      "line": 249
+    },
+    {
+      "full_name": "MxLaw.Sgmm2026.transitorios_calendar_dates",
+      "module": "Sgmm2026",
+      "theorem": "transitorios_calendar_dates",
+      "file": "MxLaw/Sgmm2026.lean",
+      "line": 283
+    },
+    {
+      "full_name": "MxLaw.Sgmm2026.provisions_in_force_by_date",
+      "module": "Sgmm2026",
+      "theorem": "provisions_in_force_by_date",
+      "file": "MxLaw/Sgmm2026.lean",
+      "line": 398
+    },
+    {
+      "full_name": "MxLaw.Sgmm2026.rule_dependent_provisions_wait_for_rules_not_for_deadline",
+      "module": "Sgmm2026",
+      "theorem": "rule_dependent_provisions_wait_for_rules_not_for_deadline",
+      "file": "MxLaw/Sgmm2026.lean",
+      "line": 444
+    },
+    {
+      "full_name": "MxLaw.Sgmm2026.provisions_that_change_with_the_reading",
+      "module": "Sgmm2026",
+      "theorem": "provisions_that_change_with_the_reading",
+      "file": "MxLaw/Sgmm2026.lean",
+      "line": 470
+    },
+    {
+      "full_name": "MxLaw.Sgmm2026.dated_witnesses_2026_12_23_to_2027_12_20",
+      "module": "Sgmm2026",
+      "theorem": "dated_witnesses_2026_12_23_to_2027_12_20",
+      "file": "MxLaw/Sgmm2026.lean",
+      "line": 482
+    },
+    {
+      "full_name": "MxLaw.Sgmm2026.senior_products_not_named_in_transitorio_segundo",
+      "module": "Sgmm2026",
+      "theorem": "senior_products_not_named_in_transitorio_segundo",
+      "file": "MxLaw/Sgmm2026.lean",
+      "line": 526
+    },
+    {
+      "full_name": "MxLaw.Sgmm2026.added_articles_absent_before_decree",
+      "module": "Sgmm2026",
+      "theorem": "added_articles_absent_before_decree",
+      "file": "MxLaw/Sgmm2026.lean",
+      "line": 533
+    },
+    {
+      "full_name": "MxLaw.ImssBienestar2026.two_starting_dates_and_first_amount_deadline",
+      "module": "ImssBienestar2026",
+      "theorem": "two_starting_dates_and_first_amount_deadline",
+      "file": "MxLaw/ImssBienestar2026.lean",
+      "line": 114
+    },
+    {
+      "full_name": "MxLaw.ImssBienestar2026.art7_names_24_of_32_states",
+      "module": "ImssBienestar2026",
+      "theorem": "art7_names_24_of_32_states",
+      "file": "MxLaw/ImssBienestar2026.lean",
+      "line": 139
+    },
+    {
+      "full_name": "MxLaw.ImssBienestar2026.termination_requires_board_and_ten_year_transition",
+      "module": "ImssBienestar2026",
+      "theorem": "termination_requires_board_and_ten_year_transition",
+      "file": "MxLaw/ImssBienestar2026.lean",
+      "line": 300
+    },
+    {
+      "full_name": "MxLaw.ImssBienestar2026.no_exit_without_board_authorization",
+      "module": "ImssBienestar2026",
+      "theorem": "no_exit_without_board_authorization",
+      "file": "MxLaw/ImssBienestar2026.lean",
+      "line": 314
+    },
+    {
+      "full_name": "MxLaw.ImssBienestar2026.no_exit_completed_before_2036_12_23",
+      "module": "ImssBienestar2026",
+      "theorem": "no_exit_completed_before_2036_12_23",
+      "file": "MxLaw/ImssBienestar2026.lean",
+      "line": 322
+    },
+    {
+      "full_name": "MxLaw.ImssBienestar2026.ten_year_boundary_and_counterparty_answer",
+      "module": "ImssBienestar2026",
+      "theorem": "ten_year_boundary_and_counterparty_answer",
+      "file": "MxLaw/ImssBienestar2026.lean",
+      "line": 343
+    },
+    {
+      "full_name": "MxLaw.ImssBienestar2026.terms_before_plenary_add_up_to_180_business_days",
+      "module": "ImssBienestar2026",
+      "theorem": "terms_before_plenary_add_up_to_180_business_days",
+      "file": "MxLaw/ImssBienestar2026.lean",
+      "line": 365
+    },
+    {
+      "full_name": "MxLaw.ImssBienestar2026.notified_termination_moves_by_answer_or_by_filing",
+      "module": "ImssBienestar2026",
+      "theorem": "notified_termination_moves_by_answer_or_by_filing",
+      "file": "MxLaw/ImssBienestar2026.lean",
+      "line": 379
+    },
+    {
+      "full_name": "MxLaw.ImssBienestar2026.board_that_decides_exit_has_no_state_seat",
+      "module": "ImssBienestar2026",
+      "theorem": "board_that_decides_exit_has_no_state_seat",
+      "file": "MxLaw/ImssBienestar2026.lean",
+      "line": 417
+    },
+    {
+      "full_name": "MxLaw.ImssBienestar2026.proportion_implies_floor_unless_federal_falls",
+      "module": "ImssBienestar2026",
+      "theorem": "proportion_implies_floor_unless_federal_falls",
+      "file": "MxLaw/ImssBienestar2026.lean",
+      "line": 461
+    },
+    {
+      "full_name": "MxLaw.ImssBienestar2026.state_contribution_boundary_example",
+      "module": "ImssBienestar2026",
+      "theorem": "state_contribution_boundary_example",
+      "file": "MxLaw/ImssBienestar2026.lean",
+      "line": 489
+    },
+    {
+      "full_name": "MxLaw.ImssBienestar2026.fund_transfer_exceeds_11_percent_of_federal",
+      "module": "ImssBienestar2026",
+      "theorem": "fund_transfer_exceeds_11_percent_of_federal",
+      "file": "MxLaw/ImssBienestar2026.lean",
+      "line": 507
+    },
+    {
+      "full_name": "MxLaw.ImssBienestar2026.offset_bounds",
+      "module": "ImssBienestar2026",
+      "theorem": "offset_bounds",
+      "file": "MxLaw/ImssBienestar2026.lean",
+      "line": 541
+    },
+    {
+      "full_name": "MxLaw.ImssBienestar2026.offset_boundary_example",
+      "module": "ImssBienestar2026",
+      "theorem": "offset_boundary_example",
+      "file": "MxLaw/ImssBienestar2026.lean",
+      "line": 558
+    },
+    {
+      "full_name": "MxLaw.ImssBienestar2026.offset_readings_diverge_exactly_when_lcf_conditions_fail",
+      "module": "ImssBienestar2026",
+      "theorem": "offset_readings_diverge_exactly_when_lcf_conditions_fail",
+      "file": "MxLaw/ImssBienestar2026.lean",
+      "line": 609
+    },
+    {
+      "full_name": "MxLaw.ImssBienestar2026.lgs_anchors_before_decree",
+      "module": "ImssBienestar2026",
+      "theorem": "lgs_anchors_before_decree",
+      "file": "MxLaw/ImssBienestar2026.lean",
+      "line": 634
     }
   ],
   "editorial_scalars": {

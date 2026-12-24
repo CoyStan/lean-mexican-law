@@ -19,8 +19,8 @@ Generated deterministically from [site/site-data.json](site/site-data.json) by `
 | Confirmed gazette duplicate article keys | **39** across **20** state laws |
 | Active *salario mínimo* articles classified | **938** across **260** laws |
 | Verified legislative proposals (`hygiene` + `alternatives`) | **25** (14 + 11) |
-| Total Lean modules (`hand-written` + `per-law`) | **851** (27 + 824) |
-| Axiom-audited theorems (`Audit.lean`) | **154** (standard axioms only) |
+| Total Lean modules (`hand-written` + `per-law`) | **853** (29 + 824) |
+| Axiom-audited theorems (`Audit.lean`) | **181** (standard axioms only) |
 
 ## Key Machine-Checked Monetary & Structural Figures
 
@@ -33,7 +33,7 @@ Generated deterministically from [site/site-data.json](site/site-data.json) by `
 | CPEUM art. 54 coalition vs. party seats | [/#art54](https://radar-normativo.com.mx/#art54) | `334` seats vs. `310` cap (`+24`) |
 | CFF art. 82 orphan sanctions (repealed `2013`) | [/#cff](https://radar-normativo.com.mx/#cff) | `2` fines still updated in RMF `2026` |
 
-## Audited Lean Theorems (154)
+## Audited Lean Theorems (181)
 
 | # | Module | Theorem | Source |
 | ---: | --- | --- | --- |
@@ -191,5 +191,32 @@ Generated deterministically from [site/site-data.json](site/site-data.json) by `
 | 152 | `MxLaw.OptimizacionCarbono` | `tamaulipas_acantilado_2041_y_fraccionamiento` | [MxLaw/OptimizacionCarbono.lean#L490](MxLaw/OptimizacionCarbono.lean#L490) |
 | 153 | `MxLaw.OptimizacionCarbono` | `frontera_pareto_diseno_impuesto_carbono` | [MxLaw/OptimizacionCarbono.lean#L569](MxLaw/OptimizacionCarbono.lean#L569) |
 | 154 | `MxLaw.OptimizacionCarbono` | `normas_multiley_ancladas_en_corpus` | [MxLaw/OptimizacionCarbono.lean#L616](MxLaw/OptimizacionCarbono.lean#L616) |
+| 155 | `MxLaw.Sgmm2026` | `lisf200_VI_inciso_c_absent_before_and_present_in_decree` | [MxLaw/Sgmm2026.lean#L99](MxLaw/Sgmm2026.lean#L99) |
+| 156 | `MxLaw.Sgmm2026` | `xvbis_readings_diverge_exactly_when_inciso_c_is_respected` | [MxLaw/Sgmm2026.lean#L144](MxLaw/Sgmm2026.lean#L144) |
+| 157 | `MxLaw.Sgmm2026` | `inciso_c_two_disjoint_fine_bands` | [MxLaw/Sgmm2026.lean#L178](MxLaw/Sgmm2026.lean#L178) |
+| 158 | `MxLaw.Sgmm2026` | `lisf201_III_cites_opinion_missing_from_printed_II` | [MxLaw/Sgmm2026.lean#L249](MxLaw/Sgmm2026.lean#L249) |
+| 159 | `MxLaw.Sgmm2026` | `transitorios_calendar_dates` | [MxLaw/Sgmm2026.lean#L283](MxLaw/Sgmm2026.lean#L283) |
+| 160 | `MxLaw.Sgmm2026` | `provisions_in_force_by_date` | [MxLaw/Sgmm2026.lean#L398](MxLaw/Sgmm2026.lean#L398) |
+| 161 | `MxLaw.Sgmm2026` | `rule_dependent_provisions_wait_for_rules_not_for_deadline` | [MxLaw/Sgmm2026.lean#L444](MxLaw/Sgmm2026.lean#L444) |
+| 162 | `MxLaw.Sgmm2026` | `provisions_that_change_with_the_reading` | [MxLaw/Sgmm2026.lean#L470](MxLaw/Sgmm2026.lean#L470) |
+| 163 | `MxLaw.Sgmm2026` | `dated_witnesses_2026_12_23_to_2027_12_20` | [MxLaw/Sgmm2026.lean#L482](MxLaw/Sgmm2026.lean#L482) |
+| 164 | `MxLaw.Sgmm2026` | `senior_products_not_named_in_transitorio_segundo` | [MxLaw/Sgmm2026.lean#L526](MxLaw/Sgmm2026.lean#L526) |
+| 165 | `MxLaw.Sgmm2026` | `added_articles_absent_before_decree` | [MxLaw/Sgmm2026.lean#L533](MxLaw/Sgmm2026.lean#L533) |
+| 166 | `MxLaw.ImssBienestar2026` | `two_starting_dates_and_first_amount_deadline` | [MxLaw/ImssBienestar2026.lean#L114](MxLaw/ImssBienestar2026.lean#L114) |
+| 167 | `MxLaw.ImssBienestar2026` | `art7_names_24_of_32_states` | [MxLaw/ImssBienestar2026.lean#L139](MxLaw/ImssBienestar2026.lean#L139) |
+| 168 | `MxLaw.ImssBienestar2026` | `termination_requires_board_and_ten_year_transition` | [MxLaw/ImssBienestar2026.lean#L300](MxLaw/ImssBienestar2026.lean#L300) |
+| 169 | `MxLaw.ImssBienestar2026` | `no_exit_without_board_authorization` | [MxLaw/ImssBienestar2026.lean#L314](MxLaw/ImssBienestar2026.lean#L314) |
+| 170 | `MxLaw.ImssBienestar2026` | `no_exit_completed_before_2036_12_23` | [MxLaw/ImssBienestar2026.lean#L322](MxLaw/ImssBienestar2026.lean#L322) |
+| 171 | `MxLaw.ImssBienestar2026` | `ten_year_boundary_and_counterparty_answer` | [MxLaw/ImssBienestar2026.lean#L343](MxLaw/ImssBienestar2026.lean#L343) |
+| 172 | `MxLaw.ImssBienestar2026` | `terms_before_plenary_add_up_to_180_business_days` | [MxLaw/ImssBienestar2026.lean#L365](MxLaw/ImssBienestar2026.lean#L365) |
+| 173 | `MxLaw.ImssBienestar2026` | `notified_termination_moves_by_answer_or_by_filing` | [MxLaw/ImssBienestar2026.lean#L379](MxLaw/ImssBienestar2026.lean#L379) |
+| 174 | `MxLaw.ImssBienestar2026` | `board_that_decides_exit_has_no_state_seat` | [MxLaw/ImssBienestar2026.lean#L417](MxLaw/ImssBienestar2026.lean#L417) |
+| 175 | `MxLaw.ImssBienestar2026` | `proportion_implies_floor_unless_federal_falls` | [MxLaw/ImssBienestar2026.lean#L461](MxLaw/ImssBienestar2026.lean#L461) |
+| 176 | `MxLaw.ImssBienestar2026` | `state_contribution_boundary_example` | [MxLaw/ImssBienestar2026.lean#L489](MxLaw/ImssBienestar2026.lean#L489) |
+| 177 | `MxLaw.ImssBienestar2026` | `fund_transfer_exceeds_11_percent_of_federal` | [MxLaw/ImssBienestar2026.lean#L507](MxLaw/ImssBienestar2026.lean#L507) |
+| 178 | `MxLaw.ImssBienestar2026` | `offset_bounds` | [MxLaw/ImssBienestar2026.lean#L541](MxLaw/ImssBienestar2026.lean#L541) |
+| 179 | `MxLaw.ImssBienestar2026` | `offset_boundary_example` | [MxLaw/ImssBienestar2026.lean#L558](MxLaw/ImssBienestar2026.lean#L558) |
+| 180 | `MxLaw.ImssBienestar2026` | `offset_readings_diverge_exactly_when_lcf_conditions_fail` | [MxLaw/ImssBienestar2026.lean#L609](MxLaw/ImssBienestar2026.lean#L609) |
+| 181 | `MxLaw.ImssBienestar2026` | `lgs_anchors_before_decree` | [MxLaw/ImssBienestar2026.lean#L634](MxLaw/ImssBienestar2026.lean#L634) |
 
 > **Not legal advice:** Nothing in this repository constitutes legal, tax, labor, or compliance advice, nor an official determination of *vigencia*.

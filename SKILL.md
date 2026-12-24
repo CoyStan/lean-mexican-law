@@ -1,6 +1,6 @@
 ---
 name: mexican-law-lean-verifier
-description: Inspect, query, and formally verify Mexican federal and state legislation (824 laws, 154+ audited Lean theorems, SCJN invalidations, orphaned/mandated reglamentos, subnational carbon taxes & multi-law optimization, quarantined pre-vote bills, and comparative EU-vs-MX proofs) using CoyStan/lean-mexican-law.
+description: Inspect, query, and formally verify Mexican federal and state legislation (824 laws, 181+ audited Lean theorems, SCJN invalidations, orphaned/mandated reglamentos, subnational carbon taxes & multi-law optimization, quarantined pre-vote bills, and comparative EU-vs-MX proofs) using CoyStan/lean-mexican-law.
 ---
 
 # Mexican Law in Lean: Agent Skill
@@ -13,9 +13,9 @@ Never mix quarantined tracks into enacted-law counts (`MxLaw/`, `summary.json`, 
 
 | Path | Track | Contents | Audit Gate |
 | --- | --- | --- | --- |
-| `MxLaw/*.lean` + `MxLaw/Gen/L_*.lean` | **Enacted Law** | 27 hand-written modules (24 formal analyses + `Basic`, `Params`, `Mutation`) + 824 generated per-law modules (475 federal + 349 state) | `Audit.lean` (`154` theorems) |
-| `Iniciativas/*.lean` | **Quarantined Bills** | Pre-vote legislative proposals (e.g., Senate AI Bill `LXVI/3PPO-383/165643`). Never imported by `MxLaw.lean`. | `AuditIniciativas.lean` (`8` theorems) |
-| `Cases/*.lean` | **Quarantined Case Studies** | Reader-requested or topical multi-instrument analyses (e.g., `LeyAgraria_PueblosAfromexicanos`). Never imported by `MxLaw.lean`. | `AuditCases.lean` (`6` theorems) |
+| `MxLaw/*.lean` + `MxLaw/Gen/L_*.lean` | **Enacted Law** | 29 hand-written modules (26 formal analyses + `Basic`, `Params`, `Mutation`) + 824 generated per-law modules (475 federal + 349 state) | `Audit.lean` (`181` theorems) |
+| `Iniciativas/*.lean` | **Quarantined Bills** | Pre-vote legislative proposals (e.g., Senate AI Bill `LXVI/3PPO-383/165643`). Never imported by `MxLaw.lean`. | `AuditIniciativas.lean` (`15` theorems) |
+| `Cases/*.lean` | **Quarantined Case Studies** | Reader-requested or topical multi-instrument analyses (e.g., `LeyAgraria_PueblosAfromexicanos`). Never imported by `MxLaw.lean`. | `AuditCases.lean` (`33` theorems) |
 | `comparative/eu_mx_ai_act/` | **Comparative Bridge** | Standalone Lean package importing `ValentinStrach/eu-law-lean` alongside Mexico's AI Bill (`12` theorems, `34` `#guard` startup checks). | `AuditCompare.lean` |
 | `data/` | **Pinned Structural CSVs** | `laws.csv` (824), `units.csv` (304,132), `references.csv` (65,235), `definitions.csv` (7,042), `provenance.json`. | `tools/generate.py` |
 | `faults/` | **Kernel-Checked Faults** | `confirmed_defects.csv` (242 across 113 families), `unresolved.csv`, `repealed_targets.csv`, `repealed_fracciones.csv`, `missing_fracciones.csv`, `duplicate_keys.csv`, `relative_range_defects.csv`, `SCHEMA.md`. | `tools/export_faults.py` |
@@ -64,7 +64,7 @@ lake env lean AuditCompare.lean
 
 ## 3. Non-Negotiable Verification Rules
 
-1. **Zero trust escapes:** Never introduce `sorry`, `admit`, `native_decide`, custom `axiom`, `@[extern ...]`, or `implemented_by` anywhere in `MxLaw/`, `Iniciativas/`, `Cases/`, `tools/`, or `comparative/`. `tools/audit.sh` lexes all 863 tracked Lean files and checks `#print axioms` on `Audit.lean`, `AuditIniciativas.lean`, and `AuditCases.lean` (`comparative/eu_mx_ai_act/AuditCompare.lean` runs in its own CI job).
+1. **Zero trust escapes:** Never introduce `sorry`, `admit`, `native_decide`, custom `axiom`, `@[extern ...]`, or `implemented_by` anywhere in `MxLaw/`, `Iniciativas/`, `Cases/`, `tools/`, or `comparative/`. `tools/audit.sh` lexes all 869 tracked Lean files and checks `#print axioms` on `Audit.lean`, `AuditIniciativas.lean`, and `AuditCases.lean` (`comparative/eu_mx_ai_act/AuditCompare.lean` runs in its own CI job).
 2. **Anchor claims to pinned data:** Whenever writing a new formal proof about a Mexican statute, anchor to compiled `MxLaw.Gen.L_*` declarations (`id`, `edition`, `articles.length`, `refs`) and record exact official-source citations in `reviews/`.
 3. **Respect `legal_status` triage:** Never present `pending_vacatio_legis`, `resolved_by_transitorio`, `orphan_sanction_inapplicable`, `resolved_by_jurisprudence`, or `contested_interpretation` entries as unambiguous open defects. Model competing statutory readings explicitly when text is ambiguous.
 4. **Epistemic boundary:** Structural and formal proofs certify properties of the pinned statutory texts and encoded models. Never present outputs as legal advice, compliance determinations, or official statements of *vigencia*.

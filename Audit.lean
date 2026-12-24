@@ -25,6 +25,8 @@ import MxLaw.ScjnInvalidaciones
 import MxLaw.ReglamentosBrechas
 import MxLaw.ImpuestosCarbono
 import MxLaw.OptimizacionCarbono
+import MxLaw.Sgmm2026
+import MxLaw.ImssBienestar2026
 
 /-!
 # Audit.lean: Automated Axiom Audit for All Formal Lean Proof Modules
@@ -225,3 +227,34 @@ three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) appears.
 #print axioms MxLaw.OptimizacionCarbono.tamaulipas_acantilado_2041_y_fraccionamiento
 #print axioms MxLaw.OptimizacionCarbono.frontera_pareto_diseno_impuesto_carbono
 #print axioms MxLaw.OptimizacionCarbono.normas_multiley_ancladas_en_corpus
+
+-- 13. Medical-expense insurance decree (DOF 2026-12-23, nota 5808800)
+#print axioms MxLaw.Sgmm2026.lisf200_VI_inciso_c_absent_before_and_present_in_decree
+#print axioms MxLaw.Sgmm2026.xvbis_readings_diverge_exactly_when_inciso_c_is_respected
+#print axioms MxLaw.Sgmm2026.inciso_c_two_disjoint_fine_bands
+#print axioms MxLaw.Sgmm2026.lisf201_III_cites_opinion_missing_from_printed_II
+#print axioms MxLaw.Sgmm2026.transitorios_calendar_dates
+#print axioms MxLaw.Sgmm2026.provisions_in_force_by_date
+#print axioms MxLaw.Sgmm2026.rule_dependent_provisions_wait_for_rules_not_for_deadline
+#print axioms MxLaw.Sgmm2026.provisions_that_change_with_the_reading
+#print axioms MxLaw.Sgmm2026.dated_witnesses_2026_12_23_to_2027_12_20
+#print axioms MxLaw.Sgmm2026.senior_products_not_named_in_transitorio_segundo
+#print axioms MxLaw.Sgmm2026.added_articles_absent_before_decree
+
+-- 14. IMSS-Bienestar law (DOF 2026-12-22, nota 5808618)
+#print axioms MxLaw.ImssBienestar2026.two_starting_dates_and_first_amount_deadline
+#print axioms MxLaw.ImssBienestar2026.art7_names_24_of_32_states
+#print axioms MxLaw.ImssBienestar2026.termination_requires_board_and_ten_year_transition
+#print axioms MxLaw.ImssBienestar2026.no_exit_without_board_authorization
+#print axioms MxLaw.ImssBienestar2026.no_exit_completed_before_2036_12_23
+#print axioms MxLaw.ImssBienestar2026.ten_year_boundary_and_counterparty_answer
+#print axioms MxLaw.ImssBienestar2026.terms_before_plenary_add_up_to_180_business_days
+#print axioms MxLaw.ImssBienestar2026.notified_termination_moves_by_answer_or_by_filing
+#print axioms MxLaw.ImssBienestar2026.board_that_decides_exit_has_no_state_seat
+#print axioms MxLaw.ImssBienestar2026.proportion_implies_floor_unless_federal_falls
+#print axioms MxLaw.ImssBienestar2026.state_contribution_boundary_example
+#print axioms MxLaw.ImssBienestar2026.fund_transfer_exceeds_11_percent_of_federal
+#print axioms MxLaw.ImssBienestar2026.offset_bounds
+#print axioms MxLaw.ImssBienestar2026.offset_boundary_example
+#print axioms MxLaw.ImssBienestar2026.offset_readings_diverge_exactly_when_lcf_conditions_fail
+#print axioms MxLaw.ImssBienestar2026.lgs_anchors_before_decree
