@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "case_id": "navidad_mexicana_2026",
+  "case_date": "2026-12-24",
+  "base_commit": "b65fe23e98a32795f5c4cd345f1fa10a6f867fea",
+  "status": "quarantined_case_study",
+  "quarantine_note": "Strictly separate from core MxLaw/ enacted-corpus metrics and Iniciativas/ (unapproved bills).",
+  "evidence": "reviews/navidad_mexicana_2026_audit.json",
+  "parameters": "reviews/liquidacion_laboral/sources_manifest.json",
+  "lean_verification": {
+    "module": "Cases.NavidadMexicana",
+    "audit_file": "AuditCases.lean",
+    "theorems_count": 18,
+    "axioms_ceiling": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "theorems": [
+      "Cases.NavidadMexicana.corpus_navidad_verificado",
+      "Cases.NavidadMexicana.nochebuena_en_ninguna_lista_navidad_en_cinco_de_seis",
+      "Cases.NavidadMexicana.vencimiento_navidad_2026_pasa_al_lunes_28",
+      "Cases.NavidadMexicana.navidad_2026_amparo_y_ley_organica_divergen",
+      "Cases.NavidadMexicana.navidad_paga_triple_y_nochebuena_sencillo",
+      "Cases.NavidadMexicana.pago_navidad_2026_en_pesos",
+      "Cases.NavidadMexicana.navidad_con_horas_extra_llega_a_cuatro_salarios",
+      "Cases.NavidadMexicana.aguinaldo_lft_en_nochebuena_lleva_cinco_dias_de_retraso",
+      "Cases.NavidadMexicana.nochebuena_tres_regimenes_de_aguinaldo",
+      "Cases.NavidadMexicana.multa_por_aguinaldo_omitido_2026",
+      "Cases.NavidadMexicana.treinta_uma_no_cubren_ningun_aguinaldo_legal",
+      "Cases.NavidadMexicana.escudo_del_salario_minimo_es_la_fraccion_i",
+      "Cases.NavidadMexicana.un_peso_sobre_el_minimo_baja_el_aguinaldo",
+      "Cases.NavidadMexicana.zona_muerta_del_aguinaldo_2026",
+      "Cases.NavidadMexicana.lectura_literal_contra_uma",
+      "Cases.NavidadMexicana.brecha_aguinaldo_crece_en_enero_2027",
+      "Cases.NavidadMexicana.cohetes_hasta_diez_kilos_sin_permiso",
+      "Cases.NavidadMexicana.un_pino_basta_y_navidad_es_palabra_de_arboles"
+    ]
+  },
+  "question_es": "Qué dicen las leyes federales sobre el 24 y el 25 de diciembre: pago del día, aguinaldo y su impuesto, plazos, cohetes y árboles de Navidad.",
+  "limitations_es": [
+    "No es asesoría legal ni declaración de vigencia. Es una lectura de los textos fijados, comprobada con Lean.",
+    "Que una lista no incluya el 24 de diciembre no significa que las oficinas abran: las vacaciones generales y las suspensiones de labores se publican aparte.",
+    "El tope de 30 UMA para el aguinaldo es una lectura. El artículo 93, fracción XIV, de la LISR dice salario mínimo general. Se calculan ambas.",
+    "La exención del trabajador de salario mínimo se toma del artículo 93, fracción I, de la LISR y supone el aguinaldo mínimo de quince días calculado sobre ese salario.",
+    "La retención de 132.88 pesos es una estimación para quien solo recibe su sueldo y el aguinaldo en el mes. Resulta igual con el artículo 96 de la LISR y con la opción del artículo 174 de su Reglamento. Es un pago provisional, no el impuesto del año, y no incluye el efecto sobre el sueldo del mes.",
+    "Las horas extra en día festivo se suman al pago del día. Los artículos 66 y 75 de la LFT no dicen que un recargo multiplique al otro.",
+    "La multa del artículo 1002 de la LFT es la residual. Un aguinaldo mayor pactado en contrato colectivo se rige por el artículo 1000.",
+    "Las menciones de Navidad se cuentan en los 824 textos fijados, no en todo el derecho mexicano."
+  ]
+}

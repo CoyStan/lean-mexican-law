@@ -13,7 +13,10 @@ Fails closed if:
      `reviews/apologia_delito_33_audit.json` (every flag and penalty is derived again from the text).
   6. The kernels, the workweek tables or the 2026 monetary parameters drift from
      `reviews/kernel_2027_evidence.json`, the penal-code audit or the pinned source manifests.
-  7. `reviews/evidence_coverage.json` is not the manifest that this run computes. It states, for each
+  7. `Cases/NavidadMexicana.lean` drifts from the article texts pinned in
+     `reviews/navidad_mexicana_2026_audit.json` (lists of days, deadlines, fines and amounts are
+     derived again).
+  8. `reviews/evidence_coverage.json` is not the manifest that this run computes. It states, for each
      hand-written module, what kind of check ties it to its sources and how many were made.
 
 Usage: python3 tools/check_evidence_parity.py [--write-coverage]
@@ -1205,6 +1208,168 @@ def check_parameter_parity() -> None:
     print(f"[evidence parity] 2026 amounts: {len(lean)} indices, the 11-bracket tariff in two modules, the subsidy and {len(lean_2027)} wages of 2027 match the recorded values.")
 
 
+def check_navidad_parity() -> None:
+    """Cases.NavidadMexicana against the pinned text of each article: lists of days, deadlines, fines and amounts."""
+    from fractions import Fraction
+
+    source, module = "reviews/navidad_mexicana_2026_audit.json", "Cases.NavidadMexicana"
+    audit = json.loads((ROOT / source).read_text("utf8"))
+    src = (ROOT / "Cases/NavidadMexicana.lean").read_text("utf8")
+    assert audit["schema_version"] == 1 and audit["lean_module"] == module
+    sha = lambda text: hashlib.sha256(text.encode("utf8")).hexdigest()
+
+    # 1. Texts, quotes, editions and articles in force.
+    text = {}
+    with (ROOT / "data/laws.csv").open(encoding="utf8", newline="") as fh:
+        editions = {r["law_id"]: r["edition_published_at"] for r in csv.DictReader(fh)}
+    for a in audit["articles"]:
+        assert a["sha256"] == sha(a["text"]) and a["edition"] == editions[a["law_id"]], a["compiler_urn"]
+        assert a["compiler_urn"].endswith("!art" + a["unit_id"].removeprefix("article:")), a["compiler_urn"]
+        text[a["law_id"], a["unit_id"].removeprefix("article:")] = a["text"]
+    mentions = audit["scans"]["units_with_navidad"]
+    december = audit["scans"]["federal_units_with_december_25"]
+    wanted = set(text) | {(m["law_id"], m["unit_id"].removeprefix("article:")) for m in mentions + december}
+    with (ROOT / "data/units.csv").open(encoding="utf8", newline="") as fh:
+        in_force = {(r["law_id"], r["unit_id"].removeprefix("article:")) for r in csv.DictReader(fh) if r["is_repealed"] == "false"}
+    assert wanted <= in_force, wanted - in_force
+    for q in audit["quotes"]:
+        assert q["sha256"] == sha(q["quote"]) and q["quote"] in text[q["law_id"], q["unit_id"].removeprefix("article:")], q["id"]
+    cover(module, "verbatim_hash", len(audit["articles"]) + len(audit["quotes"]), source)
+
+    table = re.search(r"^def fuentes .*?:=\n(.*?)\n\n", src, re.M | re.S)[1]
+    cited = {(name, edition): re.findall(r'"([^"]+)"', arts)
+             for name, edition, arts in re.findall(r'\(Gen\.L_(\w+)\.law,\s*"([\d-]+)",\s*\[(.*?)\]\)', table, re.S)}
+    pinned = defaultdict(list)
+    for a in audit["articles"]:
+        pinned[a["law_id"].replace("-", "_"), a["edition"]].append(a["unit_id"].removeprefix("article:"))
+    assert cited == pinned
+
+    # 2. The six lists of days, read from the text.
+    months = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
+    words = {"uno": 1, "cinco": 5, "doce": 12, "catorce": 14, "dieciséis": 16, "veinte": 20, "veintiuno": 21, "veinticinco": 25}
+    which = {"primer": 1, "tercer": 3}
+    day = r"(?:\d{1,2}(?:o\.)?|" + "|".join(sorted(words, key=len, reverse=True)) + ")"
+    month = "|".join(months)
+    value = lambda token: words[token] if token in words else int(token.removesuffix("o."))
+
+    def days_of(passage: str) -> tuple:
+        passage = re.sub(rf"en conmemoración del {day} de (?:{month})", "", passage.lower())
+        mondays = [(months.index(m) + 1, which[w]) for w, m in re.findall(rf"(\w+) lunes de ({month})", passage)]
+        six = re.search(rf"({day}) de ({month}) de cada (?:6|seis) años", passage)
+        if six:
+            passage = passage.replace(six[0], "")
+        fixed = [(months.index(m) + 1, value(d)) for a, b, m in re.findall(rf"\b({day})(?: y ({day}))? de ({month})", passage) for d in (a, b) if d]
+        return fixed, mondays, (months.index(six[2]) + 1, value(six[1])) if six else None
+
+    pairs = lambda literal: [tuple(map(int, x)) for x in re.findall(r"\((\d+), (\d+)\)", literal or "")]
+    lean_lists = {}
+    for ctor, fields in re.findall(r"^  \| \.(\w+) => \{ (fijos.*?) \}$", src, re.M):
+        part = dict(re.findall(r"(\w+) := (\[.*?\]|some \(\d+, \d+\))", fields))
+        lean_lists[ctor] = (pairs(part["fijos"]), pairs(part.get("lunes")), next(iter(pairs(part.get("sexenal"))), None))
+    chemicals = "ley-federal-para-el-control-de-sustancias-quimicas-susceptibles-de-desvio-para-l"
+    passages = {
+        "lft74": text["reforma-laboral", "74"], "cff12": text["cff", "12"].split("\n")[0], "amparo19": text["lamp", "19"],
+        "lfpa28": text["lfpa", "28"].split("\n")[1], "lfcsq54": text[chemicals, "54"].split("\n")[0], "lopjf229": text["lopjf", "229"]}
+    assert lean_lists == {k: days_of(v) for k, v in passages.items()}
+    assert {k for k, v in lean_lists.items() if (12, 25) in v[0]} == set(passages) - {"lopjf229"}
+    # Every federal unit with the date is a modelled list, except the rest days of the Federal Police.
+    listed = {("reforma-laboral", "74"), ("cff", "12"), ("lamp", "19"), ("lfpa", "28"), (chemicals, "54"), ("reglamento-ley-policia-federal", "158")}
+    assert {(u["law_id"], u["unit_id"].removeprefix("article:")) for u in december} == listed
+    assert audit["scans"]["federal_units_with_december_24_without_year"] == []
+
+    # 3. Pay, deadlines and fines, read from the text.
+    numbers = {"dos": 2, "cuatro": 4, "diez": 10, "doce": 12, "quince": 15, "veinte": 20, "cuarenta": 40, "cien": 100, "quinientos": 500,
+               "tres mil": 3000, "cinco mil": 5000}
+    number = lambda token: numbers[token] if token in numbers else int(token)
+    quote = {q["id"]: q["quote"] for q in audit["quotes"]}
+    grab = lambda pattern, key: tuple(number(x) for x in re.search(pattern, quote[key]).groups())
+    assert "un salario doble por el servicio prestado" in quote["lft_75_salario_doble"] and "4 + (if enLista .lft74 f then 8 else 0)" in src
+    assert "veinticinco por ciento" in quote["lft_71_prima_dominical"] and "(if diaSemana f = 6 then 1 else 0)" in src
+    assert "un cien por ciento más" in quote["lft_66_horas_extra"] and "8 * cuartosDeSalario f + 8 * extra" in src
+    (shift,), (extra,) = grab(r"mayor a (\w+) horas", "lft_68_doce_horas"), grab(r"hasta (\w+) horas", "lft_66_cuatro_horas")
+    assert shift == 8 + extra and f"8 + extra ≤ {shift}" in src
+    before, days = grab(r"antes del día (\w+) de diciembre, equivalente a (\w+) días", "lft_87_aguinaldo")
+    assert f"diasMinimos := {days}, exhibiciones := [⟨100, ⟨y, 12, {before - 1}⟩⟩]" in src and f"aguinaldoMinimo (salario : Nat) : Nat := {days} * salario" in src
+    half, first, rest, second, state_days = grab(r"un (\d+) % antes del (\d+) de diciembre y el otro (\d+) % a más tardar el (\d+) de enero, .* a (\d+) días", "lftse_42_bis")
+    assert f"diasMinimos := {state_days}, exhibiciones := [⟨{half}, ⟨y, 12, {first - 1}⟩⟩, ⟨{rest}, ⟨y + 1, 1, {second}⟩⟩]" in src
+    bank_days, bank_before = grab(r"a (\w+) días .* antes del día (\d+) de diciembre", "banca_14_monto")
+    assert f"diasMinimos := {bank_days}, exhibiciones := [⟨100, ⟨y, 12, {bank_before - 1}⟩⟩]" in src
+    ranges = {
+        "multaArt1002": grab(r"de (\d+) a (\d+) veces", "lft_1002_multa"),
+        "multaVentaPirotecnia": grab(r"multa de (\w+) a (\w+) veces", "lfafe_87_pena"),
+        "multaTala": grab(r"multa de (\w+) a (\w+ mil) veces", "cpf_418_pena"),
+        "multaTalaConLucro": grab(r"multa de (\w+) a (\w+ mil) veces", "cpf_418_lucro")}
+    for name, (low, high) in ranges.items():
+        assert f"def {name} : RangoUma := {{ min := {low}, max := {high} }}" in src, name
+    named = re.findall(r'"([^"]+)"', re.search(r"def articulosEnArt994 .*?\[(.*?)\]", src)[1])
+    fine = text["reforma-laboral", "994"]
+    mentioned = re.findall(r"\b\d+(?: [A-Z]\b)?", " ".join(re.findall(r"artículos? (\d+(?: [A-Z]\b)?(?:(?:, | y )\d+)*)", fine)))
+    assert list(dict.fromkeys(mentioned)) == named and "87" not in named
+    (kilograms,) = grab(r"hasta (\w+) kilogramos", "rlfafe_88")
+    assert f"limitePirotecniaGramos : Nat := {kilograms * 1000}" in src
+    assert [(m["law_id"], m["unit_id"].removeprefix("article:"), m["trees"]) for m in mentions] == [
+        (a, b, c == "true") for a, b, c in re.findall(r'⟨"([^"]+)", "([^"]+)", (true|false)⟩', src)]
+    for m in mentions:
+        assert re.search(r"navidad|navideña", m["line"], re.I) and m["trees"] == ("árboles de navidad" in m["line"].lower())
+
+    # 4. Amounts, calculated here from the recorded parameters and not read from Lean.
+    recorded = {s["id"]: s.get("verified_values", {}) for s in json.loads(
+        (ROOT / "reviews/liquidacion_laboral/sources_manifest.json").read_text("utf8"))["external_sources"]}
+    uma = Fraction(recorded["dof_uma_2026"]["uma_daily_mxn"])
+    general, border = (Fraction(recorded["conasami_smg_2026"][k]) for k in ("smg_general_daily_mxn", "smg_zlfn_daily_mxn"))
+    general_2027, border_2027 = (Fraction(recorded["conasami_smg_2027"][k]) for k in ("smg_general_daily_mxn", "smg_zlfn_daily_mxn"))
+    bracket = next(b for b in recorded["dof_anexo8_rmf_2026_art96"]["tarifa_mensual_art96_centavos_bps"]
+                   if b["limite_inferior"] <= 30 * (general + 1) * 100 <= b["limite_superior"])
+    rate, cap = Fraction(bracket["tasa_bps"], 10000), 30 * uma
+    net = lambda wage: 15 * wage - (0 if wage == general else rate * (15 * wage - cap))
+    recovered = next(w for w in (general + Fraction(c, 100) for c in range(1, 5000)) if net(w) >= net(general))
+    calculated = {
+        "nochebuena_smg": general, "navidad_smg": 3 * general, "nochebuena_zlfn": border, "navidad_zlfn": 3 * border,
+        "navidad_domingo_smg": general * Fraction(13, 4), "navidad_mas_dos_horas_smg": 3 * general + 2 * 2 * general / 8,
+        "multa_1002_min": 50 * uma, "multa_1002_max": 5000 * uma, "multa_1002_min_10": 500 * uma, "tope_30_uma": cap,
+        "aguinaldo_smg": 15 * general, "aguinaldo_zlfn": 15 * border, "excedente_smg": 15 * general - cap, "excedente_zlfn": 15 * border - cap,
+        "gravado_smg_mas_un_peso": 15 * (general + 1) - cap, "retencion_smg_mas_un_peso": rate * (15 * (general + 1) - cap),
+        "perdida_neta_un_peso": net(general) - net(general + 1), "salario_recupera_neto": recovered,
+        "pirotecnia_min": 2 * uma, "pirotecnia_max": 100 * uma, "tala_min": 100 * uma, "tala_max": 3000 * uma}
+    calculated_2027 = {
+        "aguinaldo_smg": 15 * general_2027, "aguinaldo_zlfn": 15 * border_2027, "excedente_smg": 15 * general_2027 - cap,
+        "excedente_zlfn": 15 * border_2027 - cap, "uma_necesaria": general_2027 / 2}
+    for expected, amounts in ((calculated, audit["amounts_2026_mxn"]), (calculated_2027, audit["amounts_january_2027_mxn"])):
+        assert expected.keys() == amounts.keys()
+        for key, amount in expected.items():
+            assert Fraction(amounts[key]) == Fraction(round(amount * 100), 100), (key, amount)
+            shown = f"${Fraction(amounts[key]).__float__():,.2f}"
+            # Two results of 2027 are stated only as numbers in the theorem.
+            assert shown in src or str(round(amount * 100)) in src, (key, shown)
+    assert [y for y in range(2026, 2039) if date(y, 12, 25).weekday() == 6] == [2033]
+    assert [date(2026, 12, d).weekday() for d in (24, 25, 28)] == [3, 4, 0]
+    # Articles and editions; six lists; 3 pay rules, 2 hour limits, 3 bonus rules, 4 fines, Art. 994, kilograms; mentions; amounts.
+    cover(module, "deterministic_extraction", len(audit["articles"]) + 6 + 14 + len(mentions) + len(calculated) + len(calculated_2027),
+          source, "reviews/liquidacion_laboral/sources_manifest.json", "data/units.csv")
+
+    # 5. The manifest of the case lists the theorems of the module.
+    manifest = json.loads((ROOT / "reviews/cases/navidad_mexicana_2026.json").read_text("utf8"))["lean_verification"]
+    names = theorems(ROOT / "Cases/NavidadMexicana.lean")
+    assert manifest["theorems"] == names and manifest["theorems_count"] == len(names) == 18
+
+    # 6. Against the corpus, where it is available.
+    mode = "hash only, CI stdlib-only mode"
+    tables = ROOT.parent / "mx-law-compiler" / "build" / "tables"
+    if (tables / "unit_texts.parquet").exists():
+        try:
+            import polars as pl
+            bodies = {(r[0], r[1]): r[2] for r in pl.read_parquet(tables / "unit_texts.parquet").select("law_id", "unit_id", "body_text").iter_rows()}
+            for a in audit["articles"]:
+                assert bodies[a["law_id"], a["unit_id"]] == a["text"], a["compiler_urn"]
+            hits = {k for k, body in bodies.items() if re.search(r"\bnavid(?:ad|eñ)", body, re.I)}
+            assert hits == {(m["law_id"], m["unit_id"]) for m in mentions}
+            mode = "verbatim parquet"
+        except ImportError:
+            pass
+    print(f"[evidence parity] Navidad: {len(audit['articles'])} pinned articles and {len(audit['quotes'])} quotes ({mode}), 6 lists of days, "
+          f"{len(ranges)} fines, {len(calculated) + len(calculated_2027)} amounts and {len(names)} theorems verified.")
+
+
 def check_corpus_anchors() -> None:
     """Laws that a module imports from the corpus, and the editions it states for them."""
     with (ROOT / "data/laws.csv").open(encoding="utf8", newline="") as fh:
@@ -1254,7 +1419,7 @@ def coverage_manifest() -> dict:
         assert (base is None) == (name in WITHOUT_BASE_COMMIT), f"{name}: base_commit {base}"
         assert base is None or re.fullmatch(r"[0-9a-f]{40}", base), f"{name}: {base}"
         bundles.append({"path": name, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "base_commit": base})
-    base_of = {b["path"]: b["base_commit"] for b in bundles} | {"data/laws.csv": data_base}
+    base_of = {b["path"]: b["base_commit"] for b in bundles} | {"data/laws.csv": data_base, "data/units.csv": data_base}
     rows = []
     for module, path in modules.items():
         counts = {tier: COVERAGE[module][tier] for tier in TIERS if COVERAGE[module][tier]}
@@ -1298,6 +1463,7 @@ check_dof_december_2026_parity()
 check_apologia_delito_33_parity()
 check_kernel_parity()
 check_parameter_parity()
+check_navidad_parity()
 check_corpus_anchors()
 
 manifest = coverage_manifest()

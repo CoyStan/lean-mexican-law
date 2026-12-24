@@ -1,6 +1,7 @@
 import Cases.LeyAgraria_PueblosAfromexicanos
 import Cases.LiquidacionLaboral
 import Cases.JornadaLaboral2027
+import Cases.NavidadMexicana
 
 /-!
 # AuditCases.lean
@@ -45,3 +46,22 @@ Kept strictly separate from `Audit.lean` (core enacted-law metrics) and
 #print axioms Cases.JornadaLaboral2027.caso_quinto_dia_extra_banda_art68
 #print axioms Cases.JornadaLaboral2027.caso_semana_5dias_46h_convenio_divergencia
 #print axioms Cases.JornadaLaboral2027.caso_cuarta_hora_margen_sbc_isr_divergencia
+
+#print axioms Cases.NavidadMexicana.corpus_navidad_verificado
+#print axioms Cases.NavidadMexicana.nochebuena_en_ninguna_lista_navidad_en_cinco_de_seis
+#print axioms Cases.NavidadMexicana.vencimiento_navidad_2026_pasa_al_lunes_28
+#print axioms Cases.NavidadMexicana.navidad_2026_amparo_y_ley_organica_divergen
+#print axioms Cases.NavidadMexicana.navidad_paga_triple_y_nochebuena_sencillo
+#print axioms Cases.NavidadMexicana.pago_navidad_2026_en_pesos
+#print axioms Cases.NavidadMexicana.navidad_con_horas_extra_llega_a_cuatro_salarios
+#print axioms Cases.NavidadMexicana.aguinaldo_lft_en_nochebuena_lleva_cinco_dias_de_retraso
+#print axioms Cases.NavidadMexicana.nochebuena_tres_regimenes_de_aguinaldo
+#print axioms Cases.NavidadMexicana.multa_por_aguinaldo_omitido_2026
+#print axioms Cases.NavidadMexicana.treinta_uma_no_cubren_ningun_aguinaldo_legal
+#print axioms Cases.NavidadMexicana.escudo_del_salario_minimo_es_la_fraccion_i
+#print axioms Cases.NavidadMexicana.un_peso_sobre_el_minimo_baja_el_aguinaldo
+#print axioms Cases.NavidadMexicana.zona_muerta_del_aguinaldo_2026
+#print axioms Cases.NavidadMexicana.lectura_literal_contra_uma
+#print axioms Cases.NavidadMexicana.brecha_aguinaldo_crece_en_enero_2027
+#print axioms Cases.NavidadMexicana.cohetes_hasta_diez_kilos_sin_permiso
+#print axioms Cases.NavidadMexicana.un_pino_basta_y_navidad_es_palabra_de_arboles

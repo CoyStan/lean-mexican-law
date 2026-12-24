@@ -10,17 +10,17 @@
  },
  "corpus_base_commit": "b65fe23e98a32795f5c4cd345f1fa10a6f867fea",
  "totals": {
-  "modules": 46,
-  "explicit_theorems": 622,
-  "checks": 964,
+  "modules": 47,
+  "explicit_theorems": 640,
+  "checks": 1127,
   "modules_by_tier": {
-   "verbatim_hash": 9,
+   "verbatim_hash": 10,
    "deterministic_extraction": 9,
    "aggregate_check": 0,
    "human_classification": 22,
    "not_applicable": 6
   },
-  "evidence_files": 36,
+  "evidence_files": 38,
   "evidence_files_without_base_commit": 14
  },
  "modules": [
@@ -70,6 +70,34 @@
     {
      "path": "reviews/liquidacion_laboral/sources_manifest.json",
      "base_commit": null
+    }
+   ]
+  },
+  {
+   "lean_module": "Cases.NavidadMexicana",
+   "explicit_theorems": 18,
+   "assurance_tier": "verbatim_hash",
+   "check_count": 163,
+   "checks_by_tier": {
+    "verbatim_hash": 63,
+    "deterministic_extraction": 100
+   },
+   "evidence": [
+    {
+     "path": "data/laws.csv",
+     "base_commit": "b65fe23e98a32795f5c4cd345f1fa10a6f867fea"
+    },
+    {
+     "path": "data/units.csv",
+     "base_commit": "b65fe23e98a32795f5c4cd345f1fa10a6f867fea"
+    },
+    {
+     "path": "reviews/liquidacion_laboral/sources_manifest.json",
+     "base_commit": null
+    },
+    {
+     "path": "reviews/navidad_mexicana_2026_audit.json",
+     "base_commit": "b65fe23e98a32795f5c4cd345f1fa10a6f867fea"
     }
    ]
   },
@@ -622,6 +650,11 @@
    "base_commit": null
   },
   {
+   "path": "reviews/cases/navidad_mexicana_2026.json",
+   "sha256": "b264f73e19397a67bb3e9797fbd78b1284a9d800cffc85c767c6eaaa6d28950e",
+   "base_commit": "b65fe23e98a32795f5c4cd345f1fa10a6f867fea"
+  },
+  {
    "path": "reviews/cnpp_audit.json",
    "sha256": "d94fd24f6e048f51d86af642c018b60423b92806db8bff28d88e9216bb652b74",
    "base_commit": "a0ff5837f796c6f241fb40e164b31f0f5b206db9"
@@ -690,6 +723,11 @@
    "path": "reviews/liquidacion_laboral/sources_manifest.json",
    "sha256": "cebf1fb9dd855df8165a88a1bcdec99dd67a27066871775e87bd1236b2c99df4",
    "base_commit": null
+  },
+  {
+   "path": "reviews/navidad_mexicana_2026_audit.json",
+   "sha256": "227161649f6ec644691316783979d568284b7672e286b1c920fdb8f4edee3848",
+   "base_commit": "b65fe23e98a32795f5c4cd345f1fa10a6f867fea"
   },
   {
    "path": "reviews/official_verifications.json",
