@@ -20,7 +20,7 @@
    "human_classification": 22,
    "not_applicable": 6
   },
-  "evidence_files": 38,
+  "evidence_files": 39,
   "evidence_files_without_base_commit": 14
  },
  "modules": [
@@ -630,8 +630,13 @@
    "base_commit": "b65fe23e98a32795f5c4cd345f1fa10a6f867fea"
   },
   {
+   "path": "reviews/calendario_dof_2026_12.json",
+   "sha256": "2edb36eae1ff615fcc7feed5df7ab5de16212ac4848c923f435e3cbfe2e2a762",
+   "base_commit": "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8"
+  },
+  {
    "path": "reviews/calendario_reformas_2027.json",
-   "sha256": "f3dde1ca428c8bd7d91710bfe07081902f55fb6f987540b42a00b36f8b7847d0",
+   "sha256": "4fe609ab87efdce38b0d55e7dc8b8baff1d237dbadd40ee8cc51ff7d174309b5",
    "base_commit": "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8"
   },
   {
