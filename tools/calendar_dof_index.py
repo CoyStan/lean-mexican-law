@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
 """Inventory all three DOF editions, retain literal timing clauses, join to the reviewed calendar.
 
-python3 tools/calendar_dof_index.py --cache /tmp/dof --through 2026-12-24
+Full build:
+    python3 tools/calendar_dof_index.py --cache /tmp/dof --through 2026-12-24
+
+Incremental update (adds only days after the existing index's `through`, keeping past records byte-identical):
+    python3 tools/calendar_dof_index.py --cache /tmp/dof --append --through 2026-12-26
+    python3 tools/calendar_dof_index.py --cache /tmp/dof --existing reviews/calendario_dof_2026_12.json --through 2026-12-26 --out /tmp/out.json
+
 A missing page stops the run. The cache keeps the original bytes, including volatile navigation.
 For embedded documents save the iframe as CODE.embedded and its UTF-8 text as CODE.txt:
 for HTML wrap in <div id='DivDetalleNota'> before extract_dof_note.py, for PDF use PyMuPDF
@@ -16,6 +22,7 @@ import json
 import re
 import subprocess
 import sys
+import time
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -74,28 +81,36 @@ OFFSETS = {
 EMBEDDED = {"5804799", "5805734", "5805723", "5808803"}
 
 
+_NETWORK_FETCHES = 0
+
+
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def fetch(path, url):
+def fetch(path, url, delay=0.0):
+    global _NETWORK_FETCHES
     if not path.exists():
+        if _NETWORK_FETCHES > 0 and delay > 0:
+            time.sleep(delay)
         tmp = path.with_suffix(".part")
         subprocess.run(["curl", "-fsSL", "--retry", "3", "--max-time", "120", url, "-o", tmp], check=True)
         tmp.replace(path)
+        _NETWORK_FETCHES += 1
     return path.read_text("utf8")
 
 
-def read_note(cache, code, day):
+def read_note(cache, code, day, delay=0.0):
     url = f"https://dof.gob.mx/nota_detalle.php?codigo={code}&fecha={day:%d/%m/%Y}"
     page = cache / f"{code}.html"
     text = cache / f"{code}.txt"
-    body = fetch(page, url).split("id='DivDetalleNota'")[1].split("En el documento que usted")[0]
+    body = fetch(page, url, delay=delay).split("id='DivDetalleNota'")[1].split("En el documento que usted")[0]
     frame = re.search(r"""<iframe\b[^>]*?src=["']([^"']+)""", body, re.I)
     extra = {}
     if frame:
-        assert code in EMBEDDED and text.exists(), f"Review the embedded document {code}: {frame[1]}"
-        extra = {"embedded_url": html.unescape(frame[1]), "embedded_sha256": digest(cache / f"{code}.embedded")}
+        embedded = cache / f"{code}.embedded"
+        assert embedded.exists() and text.exists(), f"Review the embedded document {code}: {frame[1]}"
+        extra = {"embedded_url": html.unescape(frame[1]), "embedded_sha256": digest(embedded)}
     elif not text.exists():
         subprocess.run([sys.executable, ROOT / "tools/extract_dof_note.py", page, text], check=True)
     lines = [s.strip() for s in text.read_text("utf8").splitlines() if s.strip()]
@@ -188,34 +203,86 @@ def review(lines, code, title, day, entries, start):
                 clauses=clauses)
 
 
+DEFAULT_SCOPE = (
+    "Inventario de índices y cláusulas temporales. Las fechas detectadas son candidatas, incluidas referencias, "
+    "no vencimientos certificados. Se conservan plazos literales sin convertir días hábiles. Si no hay cláusula, "
+    "se cita el encabezado. Solo entries identifica las fichas seleccionadas."
+)
+
+
 def main():
+    global _NETWORK_FETCHES
+    _NETWORK_FETCHES = 0
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path, required=True)
-    parser.add_argument("--since", type=date.fromisoformat, default=date(2026, 11, 13))
+    parser.add_argument("--since", type=date.fromisoformat, default=None)
     parser.add_argument("--through", type=date.fromisoformat, required=True)
     parser.add_argument("--out", type=Path, default=ROOT / "reviews/calendario_dof_2026_12.json")
+    parser.add_argument("--existing", type=Path, default=None,
+                        help="Existing index JSON to extend; past days are kept byte-identical without downloading.")
+    parser.add_argument("--append", action="store_true",
+                        help="Extend --out in place without downloading or rewriting past days.")
+    parser.add_argument("--calendar", type=Path, default=ROOT / "reviews/calendario_reformas_2027.json")
+    parser.add_argument("--delay", type=float, default=1.0,
+                        help="Seconds to pause between network downloads (default: 1.0; ignored for cached files).")
     args = parser.parse_args()
-    args.cache.mkdir(exist_ok=True, parents=True)
-    calendar = json.loads((ROOT / "reviews/calendario_reformas_2027.json").read_text("utf8"))
-    notices, editions = [], []
-    for offset in range((args.through - args.since).days + 1):
-        day = args.since + timedelta(days=offset)
-        for edition in ("MAT", "VES", "EXT"):
-            url = f"https://dof.gob.mx/index.php?year={day:%Y}&month={day:%m}&day={day:%d}&edicion={edition}"
-            page = html.unescape(fetch(args.cache / f"{day:%Y%m%d}{edition}", url))
-            notes = {code: " ".join(re.sub("<[^>]+>", "", title).split()) for code, title in re.findall(
-                rf'nota_detalle.php\?codigo=(\d+)&fecha={day:%d/%m/%Y}[^>]*>(.*?)</a>', page, re.S)}
-            assert set(notes) == set(re.findall(r"nota_detalle.php\?codigo=(\d+)", page)), url
-            editions.append(dict(date=day.isoformat(), edition=edition, url=url, codes=list(notes)))
-            for code, title in notes.items():
-                lines, source = read_note(args.cache, code, day)
-                entries = [e for e in calendar["entries"] if e.get("dof_code") == code]
-                data = review(lines, code, title, day, entries, args.through + timedelta(days=1))
-                notices.append(dict(date=day.isoformat(), edition=edition, code=code, title=title, **source, **data))
+    if args.append:
+        if args.existing is not None and args.existing.resolve() != args.out.resolve():
+            raise SystemExit("--append cannot be combined with a different --existing path")
+        args.existing = args.out
+
+    calendar = json.loads(args.calendar.read_text("utf8"))
+    if args.existing is not None:
+        existing = json.loads(args.existing.read_text("utf8"))
+        since_day = date.fromisoformat(existing["since"])
+        prev_through = date.fromisoformat(existing["through"])
+        if args.since is not None and args.since != since_day:
+            raise SystemExit(f"--since ({args.since}) does not match existing index since ({since_day})")
+        if args.through < prev_through:
+            raise SystemExit(f"--through ({args.through}) is earlier than existing index through ({prev_through})")
+        editions = list(existing["editions"])
+        notices = list(existing["notices"])
+        if editions:
+            assert editions[-1]["date"] == existing["through"], "Existing index editions do not end on through"
+            assert all(ed["date"] <= existing["through"] for ed in editions), "Existing index has edition past through"
+        assert all(n["date"] <= existing["through"] for n in notices), "Existing index has notice past through"
+        seen_codes = {n["code"] for n in notices}
+        assert len(seen_codes) == len(notices), "Existing index has duplicate notice codes"
+        base_commit = existing["base_commit"]
+        scope = existing["scope"]
+        fetch_start = prev_through + timedelta(days=1)
+    else:
+        since_day = args.since or date(2026, 11, 13)
+        if args.through < since_day:
+            raise SystemExit(f"--through ({args.through}) is earlier than --since ({since_day})")
+        editions, notices = [], []
+        seen_codes = set()
+        base_commit = calendar["base_commit"]
+        scope = DEFAULT_SCOPE
+        fetch_start = since_day
+
+    if fetch_start <= args.through:
+        args.cache.mkdir(exist_ok=True, parents=True)
+        for offset in range((args.through - fetch_start).days + 1):
+            day = fetch_start + timedelta(days=offset)
+            for edition in ("MAT", "VES", "EXT"):
+                url = f"https://dof.gob.mx/index.php?year={day:%Y}&month={day:%m}&day={day:%d}&edicion={edition}"
+                page = html.unescape(fetch(args.cache / f"{day:%Y%m%d}{edition}", url, delay=args.delay))
+                notes = {code: " ".join(re.sub("<[^>]+>", "", title).split()) for code, title in re.findall(
+                    rf'nota_detalle.php\?codigo=(\d+)&fecha={day:%d/%m/%Y}[^>]*>(.*?)</a>', page, re.S)}
+                assert set(notes) == set(re.findall(r"nota_detalle.php\?codigo=(\d+)", page)), url
+                editions.append(dict(date=day.isoformat(), edition=edition, url=url, codes=list(notes)))
+                for code, title in notes.items():
+                    assert code not in seen_codes, f"Duplicate DOF code {code}"
+                    seen_codes.add(code)
+                    lines, source = read_note(args.cache, code, day, delay=args.delay)
+                    entries = [e for e in calendar["entries"] if e.get("dof_code") == code]
+                    data = review(lines, code, title, day, entries, args.through + timedelta(days=1))
+                    notices.append(dict(date=day.isoformat(), edition=edition, code=code, title=title, **source, **data))
     assert len(notices) == len({n["code"] for n in notices})
-    data = dict(base_commit=calendar["base_commit"], since=args.since.isoformat(), through=args.through.isoformat(),
-                scope="Inventario de índices y cláusulas temporales. Las fechas detectadas son candidatas, incluidas referencias, no vencimientos certificados. Se conservan plazos literales sin convertir días hábiles. Si no hay cláusula, se cita el encabezado. Solo entries identifica las fichas seleccionadas.",
-                editions=editions, notices=notices)
+    data = dict(base_commit=base_commit, since=since_day.isoformat(), through=args.through.isoformat(),
+                scope=scope, editions=editions, notices=notices)
+    args.out.parent.mkdir(exist_ok=True, parents=True)
     args.out.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", "utf8")
 
 
