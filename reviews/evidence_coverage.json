@@ -631,12 +631,12 @@
   },
   {
    "path": "reviews/calendario_dof_2026_12.json",
-   "sha256": "2edb36eae1ff615fcc7feed5df7ab5de16212ac4848c923f435e3cbfe2e2a762",
+   "sha256": "c84d1a7263786ada291025f1209caf09a05679940978fc08736842cbde5b0488",
    "base_commit": "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8"
   },
   {
    "path": "reviews/calendario_reformas_2027.json",
-   "sha256": "4fe609ab87efdce38b0d55e7dc8b8baff1d237dbadd40ee8cc51ff7d174309b5",
+   "sha256": "f5f949514a30e5064621fa2d962c3f085a1ee3d9b2f04658cba046b00d6fb6a0",
    "base_commit": "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8"
   },
   {

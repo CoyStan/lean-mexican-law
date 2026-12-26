@@ -40,6 +40,13 @@ EXCLUSIONS = [
     ("Código de conducta", r"código de conducta"),
 ]
 REASONS = {
+    "5806483": "Cambio territorial y traslado de expedientes de cuatro tribunales agrarios.",
+    "5807147": "Oposición al reconocimiento de una denominación de origen extranjera. Plazo de dos meses.",
+    "5807148": "Oposición al reconocimiento de una denominación de origen extranjera. Plazo de dos meses.",
+    "5807606": "Publicidad de las administradoras de ahorro para el retiro. Los plazos parten de un día hábil.",
+    "5808133": "Trámites de investigación clínica ante la COFEPRIS. Inicio a los treinta días hábiles.",
+    "5808287": "Bancos de importancia sistémica. El plazo depende de la publicación de la evaluación de abril.",
+    "5808923": "Plazo interno del FOVISSSTE que corre desde el día hábil siguiente a la publicación.",
     "5808110": "Registro de reaseguradoras extranjeras y grupos atómicos. No regula los seguros médicos del público.",
     "5808630": "Norma técnica para la distribución de petrolíferos para aeronaves en aeródromos.",
     "5807947": "Reporte regulatorio C-0441 de las sociedades financieras populares, incluidos créditos renovados.",
@@ -117,7 +124,8 @@ def review(lines, code, title, day, entries, start):
                 continue
             if value >= start:
                 found.append(value.isoformat())
-        if (found or (in_transitory and len(line) > 15) or
+        if (found or re.search(r"de dos mil veinti(?:siete|ocho|nueve)|plazo improrrogable de dos meses", line, re.I)
+                or (in_transitory and len(line) > 15) or
                 (TERM.search(line) and re.search(r"publicación|entrada en vigor|en vigor|20(?:2[7-9]|3\d)|"
                                                r"veintisiete|días naturales|días hábiles|meses|años", line, re.I))):
             if line not in clauses:
@@ -131,12 +139,23 @@ def review(lines, code, title, day, entries, start):
         reason_hint = "El plazo de comentarios corre desde la publicación en la plataforma tecnológica, no desde este aviso."
     else:
         reason_hint = None
+    if code == "5806483":
+        dates.update(["2027-01-04", "2027-01-08", "2027-01-11", "2027-01-22"])
+    if code == "5804626":
+        dates.add("2027-05-24")  # Six months from the day after publication.
+    if code in {"5807147", "5807148"}:
+        dates.add("2027-02-09")  # Two months from publication.
+    if code in {"5807950", "5808107", "5808108", "5808109"}:
+        start_day = day + timedelta(days=1)
+        dates.add(start_day.replace(year=start_day.year + 1).isoformat())
+        reason_hint = "Doce meses para las entidades que opten por microfilmación o grabación."
     if code == "5805253":
         dates.add("2029-05-24")  # Sixth transitory, two years from commencement.
     if code == "5808537":
         dates.discard("2026-12-31")  # Recital quoting the superseded provision.
+    dates = {value for value in dates if value >= start.isoformat()}
     for entry in entries:
-        if entry["ics_eligible"]:
+        if entry["ics_eligible"] and entry["effective_date"] >= start.isoformat():
             dates.add(entry["effective_date"])
     if entries:
         reason = "Calendario. " + " / ".join(e["title_es"] for e in entries)

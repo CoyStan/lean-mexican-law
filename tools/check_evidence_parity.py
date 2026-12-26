@@ -703,7 +703,7 @@ def check_calendario_2027_parity() -> None:
     assert isinstance(cal.get("limitations_es"), list) and len(cal["limitations_es"]) >= 5
 
     entries = cal["entries"]
-    assert len(entries) == cal["totals"]["total_entries"] == 101, len(entries)
+    assert len(entries) == cal["totals"]["total_entries"] == 102, len(entries)
     ids = [e["id"] for e in entries]
     titles = [e["title_es"] for e in entries]
     assert len(ids) == len(set(ids)), "Duplicate entry IDs in calendario_reformas_2027.json"

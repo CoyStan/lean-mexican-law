@@ -18,7 +18,7 @@
     "dof_index": "reviews/calendario_dof_2026_12.json"
   },
   "totals": {
-    "total_entries": 101,
+    "total_entries": 102,
     "distinct_laws": 38,
     "distinct_jurisdictions": 15,
     "ics_eligible_entries": 73,
@@ -27,11 +27,11 @@
       "horizonte_2028_2041": 27,
       "mandato_vencido": 3,
       "proxima_2027": 55,
-      "reloj_abierto": 12
+      "reloj_abierto": 13
     },
     "by_level": {
       "estatal": 36,
-      "federal": 65
+      "federal": 66
     },
     "by_materia": {
       "administrativo": 4,
@@ -40,13 +40,13 @@
       "constitucional_electoral": 21,
       "educacion_ciencia": 1,
       "fiscal": 21,
-      "laboral_seguridad_social": 16,
+      "laboral_seguridad_social": 17,
       "municipal": 5,
       "propiedad_industrial_cultura": 3,
       "seguridad_calidad": 4,
       "seguros_financiero": 6
     },
-    "distinct_instruments": 29
+    "distinct_instruments": 30
   },
   "jurisdictions": [
     "Aguascalientes",
@@ -2095,6 +2095,27 @@
       "source_ref": "Artículo tercero y transitorio único",
       "quote": "Artículo Tercero. Las cuotas para el periodo comprendido del 26 al 31 de diciembre de 2026, aplicables a los combustibles automotrices son las siguientes:",
       "quote_sha256": "b658af47b08d1d3194b5673a3c386e4f46fe30510cce4ef3d842e850495d7426",
+      "change": "nueva",
+      "anchor_quote": "ÚNICO.- El presente Acuerdo entrará en vigor al día siguiente de su publicación en el Diario Oficial de la Federación.",
+      "anchor_quote_sha256": "e48ce12e30a6cec850a18d2b4895f322a4fde60c06fa73c21ca173f92947e5a0"
+    },
+    {
+      "id": "fed_fovissste_tramites",
+      "status": "reloj_abierto",
+      "level": "federal",
+      "jurisdiction": "Federal",
+      "materia": "laboral_seguridad_social",
+      "source_kind": "dof_instrument",
+      "dof_code": "5808840",
+      "decree_date": "2026-12-23",
+      "effective_date": "business_days",
+      "date_precision": "business_days_estimate",
+      "ics_eligible": false,
+      "title_es": "Menos requisitos para pedir un crédito conyugal o de pensionado al FOVISSSTE",
+      "summary_es": "El FOVISSSTE reúne las dos solicitudes de crédito hipotecario y deja de pedir, entre otros documentos, el comprobante de domicilio y la constancia de situación fiscal. El cambio empieza 15 días hábiles después de la publicación. Las solicitudes anteriores a la publicación conservan sus requisitos.",
+      "source_ref": "Transitorios primero y segundo",
+      "quote": "PRIMERO. - El presente Acuerdo entrará en vigor a los 15 días hábiles siguientes a su publicación en el Diario Oficial de la Federación.",
+      "quote_sha256": "c53a372c76ba10e646536b2444a23c712f62f1baedb9bc8225aace8c30604f5f",
       "change": "nueva"
     }
   ],
@@ -2394,6 +2415,16 @@
       "html_sha256": "5d25dd4c0d16e021f1457de7a25174aa6a9e39b3b1333ae212339b4681dc0b2a",
       "text_path": "reviews/dof_2026_12/nota_5808905.txt",
       "text_sha256": "f3c6d2fbf9ea3556ef54e9268fee3d64f6f35ecf225de86191c3a87a854797df"
+    },
+    "5808840": {
+      "kind": "acuerdo",
+      "title": "Simplificación de trámites de crédito hipotecario del FOVISSSTE",
+      "publication_date": "2026-12-23",
+      "edition": "MAT",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5808840&fecha=23/12/2026",
+      "html_sha256": "81cc3de2a1eb196e9badcd18eb4365eb4385271a4b49f920f1c6fc9bc8c4b5a3",
+      "text_path": "reviews/dof_2026_12/nota_5808840.txt",
+      "text_sha256": "2c21029297f09e2160f5378e24d9f781512383ea2b502af26b3dbd1a87564131"
     }
   }
 }
