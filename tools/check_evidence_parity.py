@@ -33,7 +33,7 @@ import json
 import re
 import sys
 from collections import Counter, defaultdict
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -693,21 +693,32 @@ def check_calendario_2027_parity() -> None:
     import hashlib
     from collections import Counter
 
+    min_entries = 102
+    min_notices = 841
+    min_cutoff = "2026-12-24"
+    iso_re = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+    hex64_re = re.compile(r"^[a-f0-9]{64}$")
+
     cal = json.loads((ROOT / "reviews" / "calendario_reformas_2027.json").read_text(encoding="utf8"))
     assert cal["schema_version"] == 2, cal["schema_version"]
     assert cal["id"] == "calendario_reformas_2027"
-    assert cal["cutoff_date"] == "2026-12-24"
+    assert iso_re.match(cal["cutoff_date"]), cal["cutoff_date"]
+    cutoff = date.fromisoformat(cal["cutoff_date"])
+    assert cutoff >= date.fromisoformat(min_cutoff), cal["cutoff_date"]
     assert cal["state_cutoff"] == cal["previous_cutoff"] == "2026-12-14"
+    assert cal["cutoff_date"] > cal["previous_cutoff"], cal["cutoff_date"]
     assert cal["base_commit"] == "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8"
     assert cal["laws_scanned"] == 824
     assert isinstance(cal.get("limitations_es"), list) and len(cal["limitations_es"]) >= 5
 
     entries = cal["entries"]
-    assert len(entries) == cal["totals"]["total_entries"] == 102, len(entries)
+    assert len(entries) >= min_entries, len(entries)
+    assert len(entries) == cal["totals"]["total_entries"], (len(entries), cal["totals"]["total_entries"])
     ids = [e["id"] for e in entries]
     titles = [e["title_es"] for e in entries]
     assert len(ids) == len(set(ids)), "Duplicate entry IDs in calendario_reformas_2027.json"
     assert len(titles) == len(set(titles)), "Duplicate title_es in calendario_reformas_2027.json"
+    assert cal["jurisdictions"] == sorted({e["jurisdiction"] for e in entries}), "jurisdictions mismatch"
 
     gen_law_ids = {
         re.search(r'id := "([^"]+)"', p.read_text("utf8")).group(1)
@@ -762,42 +773,62 @@ def check_calendario_2027_parity() -> None:
     for code, doc in instruments.items():
         assert re.fullmatch(r"\d{7}", code)
         publication = date.fromisoformat(doc["publication_date"])
+        assert publication <= cutoff, (code, doc["publication_date"], cal["cutoff_date"])
         assert doc["url"] == f"https://dof.gob.mx/nota_detalle.php?codigo={code}&fecha={publication:%d/%m/%Y}"
         assert doc["text_path"] == f"reviews/dof_2026_12/nota_{code}.txt"
         raw = (ROOT / doc["text_path"]).read_bytes()
         assert hashlib.sha256(raw).hexdigest() == doc["text_sha256"], code
-        assert re.fullmatch(r"[a-f0-9]{64}", doc["html_sha256"])
+        assert hex64_re.match(doc["html_sha256"]), code
         texts[code] = " ".join(raw.decode().split())
     assert set(texts) == {e["dof_code"] for e in entries if e["source_kind"] == "dof_instrument"}
     assert cal["totals"]["distinct_instruments"] == len(texts)
 
     coverage = json.loads((ROOT / cal["pinned_sources"]["dof_index"]).read_text("utf8"))
+    assert coverage["base_commit"] == cal["base_commit"]
+    assert coverage["since"] == "2026-11-13"
     assert coverage["through"] == cal["cutoff_date"]
+    since_day = date.fromisoformat(coverage["since"])
+    through_day = date.fromisoformat(coverage["through"])
+    expected_editions = [
+        ((since_day + timedelta(days=offset)).isoformat(), edition)
+        for offset in range((through_day - since_day).days + 1)
+        for edition in ("MAT", "VES", "EXT")
+    ]
+    assert [(day["date"], day["edition"]) for day in coverage["editions"]] == expected_editions
+    assert coverage["editions"][-1]["date"] == coverage["through"] == cal["cutoff_date"]
+
     notices = coverage["notices"]
-    assert len(notices) == len({n["code"] for n in notices}) == 841
+    assert len(notices) == len({n["code"] for n in notices}), len(notices)
+    assert len(notices) >= min_notices, len(notices)
     assert sum(len(day["codes"]) for day in coverage["editions"]) == len(notices)
     assert {(day["date"], day["edition"], code) for day in coverage["editions"] for code in day["codes"]} == {
         (n["date"], n["edition"], n["code"]) for n in notices
     }
+    notice_codes = {n["code"] for n in notices}
     for note in notices:
         code = note["code"]
         assert note["title"] and note["quote"] and note["reason"], code
+        assert hex64_re.match(note["html_sha256"]), code
+        assert hex64_re.match(note["text_sha256"]), code
         assert note["entries"] == [e["id"] for e in entries if e.get("dof_code") == code], code
         if code in texts:
             assert note["text_sha256"] == instruments[code]["text_sha256"]
             assert note["date"] == instruments[code]["publication_date"]
             assert note["quote"] in texts[code], code
 
-    cutoff_ord = date.fromisoformat(cal["cutoff_date"]).toordinal()
-    iso_re = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+    cutoff_ord = cutoff.toordinal()
 
     for e in entries:
+        assert e["status"] in cal["status_labels_es"], e["id"]
+        assert e["materia"] in cal["materia_labels_es"], e["id"]
         if e["level"] == "federal":
             assert re.fullmatch(r"\d{7}", e["dof_code"]) and e["decree_date"]
         if e["source_kind"] == "dof_instrument":
             code = e["dof_code"]
             assert "law_id" not in e and "unit_id" not in e
             assert e["decree_date"] == instruments[code]["publication_date"]
+            if e["decree_date"] >= coverage["since"]:
+                assert code in notice_codes, e["id"]
             assert e["quote"] in texts[code], e["id"]
             if "anchor_quote" in e:
                 assert e["anchor_quote"] in texts[code], e["id"]
@@ -829,9 +860,21 @@ def check_calendario_2027_parity() -> None:
             assert any(norm_q in t for t in dof_norm_texts), f"Pinned DOF quote mismatch on {e['id']}"
 
     t = cal["totals"]
-    assert t["distinct_laws"] == len({e["law_id"] for e in entries if "law_id" in e}) == 38
-    assert t["distinct_jurisdictions"] == len({e["jurisdiction"] for e in entries}) == 15
-    assert t["ics_eligible_entries"] == sum(1 for e in entries if e["ics_eligible"]) == 73
+    assert set(t) == {
+        "total_entries",
+        "distinct_laws",
+        "distinct_jurisdictions",
+        "ics_eligible_entries",
+        "distinct_instruments",
+        "by_status",
+        "by_level",
+        "by_materia",
+    }
+    assert t["total_entries"] == len(entries)
+    assert t["distinct_laws"] == len({e["law_id"] for e in entries if "law_id" in e})
+    assert t["distinct_jurisdictions"] == len({e["jurisdiction"] for e in entries})
+    assert t["ics_eligible_entries"] == sum(1 for e in entries if e["ics_eligible"])
+    assert t["distinct_instruments"] == len(texts)
     assert t["by_status"] == dict(sorted(Counter(e["status"] for e in entries).items()))
     assert t["by_level"] == dict(sorted(Counter(e["level"] for e in entries).items()))
     assert t["by_materia"] == dict(sorted(Counter(e["materia"] for e in entries).items()))
@@ -842,7 +885,7 @@ def check_calendario_2027_parity() -> None:
     if dof_norm_texts is not None:
         modes.append("4 DOF HTML + LSS PNG")
     mode_note = f" + {' + '.join(modes)}" if modes else " (CI stdlib-only mode)"
-    print(f"[evidence parity] Calendario reformas 2027 v2: {len(entries)} entries / {t['distinct_laws']} laws / {t['distinct_jurisdictions']} jurisdictions / {t['ics_eligible_entries']} .ics dates{mode_note} verified.")
+    print(f"[evidence parity] Calendario reformas 2027 v2: {len(entries)} entries / {t['distinct_laws']} laws / {t['distinct_jurisdictions']} jurisdictions / {t['ics_eligible_entries']} .ics dates / {len(notices)} DOF notices{mode_note} verified.")
 
 
 def check_dof_december_2026_parity() -> None:
