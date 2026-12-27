@@ -18,30 +18,30 @@
     "dof_index": "reviews/calendario_dof_2026_12.json"
   },
   "totals": {
-    "total_entries": 102,
-    "distinct_laws": 38,
+    "total_entries": 101,
+    "distinct_laws": 35,
     "distinct_jurisdictions": 15,
-    "ics_eligible_entries": 73,
+    "ics_eligible_entries": 74,
     "by_status": {
       "diciembre_2026": 4,
-      "horizonte_2028_2041": 27,
+      "horizonte_2028_2041": 25,
       "mandato_vencido": 3,
-      "proxima_2027": 55,
-      "reloj_abierto": 13
+      "proxima_2027": 59,
+      "reloj_abierto": 10
     },
     "by_level": {
-      "estatal": 36,
+      "estatal": 35,
       "federal": 66
     },
     "by_materia": {
       "administrativo": 4,
       "ambiental_salud": 14,
-      "civil_familiar_registral": 6,
-      "constitucional_electoral": 21,
+      "civil_familiar_registral": 7,
+      "constitucional_electoral": 19,
       "educacion_ciencia": 1,
-      "fiscal": 21,
-      "laboral_seguridad_social": 17,
-      "municipal": 5,
+      "fiscal": 19,
+      "laboral_seguridad_social": 18,
+      "municipal": 6,
       "propiedad_industrial_cultura": 3,
       "seguridad_calidad": 4,
       "seguros_financiero": 6
@@ -86,10 +86,10 @@
     "administrativo": "Administrativo"
   },
   "limitations_es": [
-    "El corte federal es el 24 de diciembre de 2026. Se revisaron los índices del DOF del 13 de noviembre al 24 de diciembre y se seleccionaron fechas de interés general. Pueden publicarse más cambios del 28 al 31 de diciembre, entre ellos la Resolución Miscelánea Fiscal para 2027.",
-    "La revisión estatal sigue al 14 de diciembre de 2026. No se volvieron a consultar los periódicos oficiales estatales. La base sigue siendo la captura de 824 leyes (46852ba75a7f). Las nuevas publicaciones del DOF se cuentan por separado.",
-    "En los plazos en días naturales se toma como día uno el siguiente al hecho indicado. No se ajustan fines de semana ni días inhábiles. Si el texto solo dice «días», la fecha es orientativa. No se calculan vencimientos en días hábiles.",
-    "Solo las fechas exactas posteriores al corte permiten descargar un recordatorio. Cuando un plazo depende de otra publicación, se indica qué lo activa.",
+    "El corte federal es el 24 de diciembre de 2026 (del 25 al 27 de diciembre no hubo publicaciones en el DOF). Se revisaron los índices del DOF del 13 de noviembre al 24 de diciembre y se seleccionaron fechas de interés general. Pueden publicarse más cambios del 28 al 31 de diciembre, entre ellos la Resolución Miscelánea Fiscal para 2027.",
+    "La revisión completa de las 32 entidades sobre la captura SCJN sigue al 14 de diciembre de 2026 (824 leyes, 46852ba75a7f). El 27 de diciembre de 2026 se verificaron entradas estatales contra congresos y periódicos oficiales disponibles y se incorporó la Gaceta Oficial de la CDMX No. 2014 (21 de diciembre de 2026: Código Fiscal 2027, subsidio de tenencia y Ley de Rentas Justas). El resto de los paquetes fiscales estatales 2027 no está cubierto todavía.",
+    "En los plazos en días naturales se toma como día uno el siguiente al hecho indicado. No se ajustan fines de semana ni días inhábiles. Si el texto solo dice «días», la fecha es orientativa y no se incluye en las suscripciones de calendario. No se calculan vencimientos en días hábiles.",
+    "Solo las fechas exactas posteriores al corte generan recordatorios en el calendario (.ics) y avisos de fecha exacta. Cuando un plazo depende de otra publicación, se indica qué lo activa.",
     "En «Plazo para reglamentar vencido» se reportan leyes cuyo plazo legal para expedir reglamento ya venció y cuyo reglamento no figura entre las 824 normas de la captura. Esto no equivale a afirmar que jamás se haya publicado fuera de la captura.",
     "Este calendario no es asesoría legal ni certifica vigencia. Consulta el texto del Diario Oficial de la Federación o del periódico oficial estatal correspondiente."
   ],
@@ -113,7 +113,11 @@
       "source_ref": "DOF 2026-10-23 (Transitorio Quinto)",
       "quote": "Las Autoridades Catastrales y Registrales adoptarán e implementarán los Modelos para la Homologación de Trámites y Servicios Catastrales y Registrales, así como las Plataformas a más tardar el 31 de diciembre de 2026, a fin de que entren en operación el 1 de enero de 2027",
       "quote_sha256": "0b5443c9f0871b3d5fce31756f409b89e7c003807092dd266974959b64b3659f",
-      "dof_code": "5802078"
+      "dof_code": "5802078",
+      "sequence": 0,
+      "applies_to_es": "Autoridades catastrales y registrales estatales y municipales, y personas que realicen trámites inmobiliarios.",
+      "action_es": "Las autoridades catastrales y registrales deben adoptar los modelos y plataformas homologadas a más tardar el 31 de diciembre de 2026 para operar desde el 1 de enero de 2027.",
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5802078&fecha=23/10/2026"
     },
     {
       "id": "fed_lfd_reforma_2027",
@@ -134,7 +138,11 @@
       "source_ref": "DOF 2026-11-13 (código 5803759, Transitorio Primero; SHA-256 b55e497bf800)",
       "quote": "Primero. El presente Decreto entrará en vigor a partir del 1 de enero de 2027.",
       "quote_sha256": "6154078ede396e615bcf77d45e2a940c1b9148d777acd73fe5537ce621c65a09",
-      "dof_code": "5803759"
+      "dof_code": "5803759",
+      "sequence": 0,
+      "applies_to_es": "Personas físicas y empresas que pagan derechos federales por trámites, permisos, servicios públicos, Afores o uso de espectro.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5803759&fecha=13/11/2026"
     },
     {
       "id": "fed_lft_jornada_46h_2027",
@@ -155,7 +163,11 @@
       "source_ref": "DOF 2026-05-01 (código 5786537, Transitorios Segundo, Cuarto y Séptimo; SHA-256 74bc0f036e8c)",
       "quote": "Segundo. La duración de la jornada laboral a que se refiere el artículo 59 de la Ley Federal del Trabajo se alcanzará de manera gradual, a partir del 1 de enero del año que corresponda, conforme a lo siguiente: Año Jornada Laboral 2026 48 2027 46 2028 44 2029 42 2030 40",
       "quote_sha256": "539fde7658b40424195fca5be299e921680677d5696b5b15930f09276802df31",
-      "dof_code": "5786537"
+      "dof_code": "5786537",
+      "sequence": 0,
+      "applies_to_es": "Personas trabajadoras del sector privado bajo la Ley Federal del Trabajo y sus empleadores en todo el país.",
+      "action_es": "Los empleadores deben ajustar horarios al máximo de 46 horas semanales desde el 1 de enero de 2027, sin reducir sueldos, salarios ni prestaciones.",
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5786537&fecha=01/05/2026"
     },
     {
       "id": "fed_lisr_resico_5m_2027",
@@ -176,7 +188,11 @@
       "source_ref": "DOF 2026-11-13 (código 5803758, Transitorio Único; SHA-256 b910baea269d)",
       "quote": "Transitorio Único. El presente Decreto entrará en vigor el 1 de enero de 2027.",
       "quote_sha256": "c03399a88dec3c63d3e14ba16acdf5ba782bb04e1ba3c9129d8316aa3f0b8d37",
-      "dof_code": "5803758"
+      "dof_code": "5803758",
+      "sequence": 0,
+      "applies_to_es": "Personas físicas y morales contribuyentes del ISR, en especial quienes tributan o buscan tributar en el RESICO.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5803758&fecha=13/11/2026"
     },
     {
       "id": "fed_lss_ceav_escalon_2027",
@@ -197,7 +213,11 @@
       "source_ref": "DOF 2020-12-16 (código 5607729, Transitorio Segundo; HTML 7dd190fc8ad5, tabla PNG a4754c3db8e1)",
       "quote": "Segundo. La cuota patronal prevista en el artículo 168, fracción II, inciso a), de la Ley del Seguro Social será aplicable de manera gradual, a partir del 1 de enero de 2023, de conformidad con la siguiente tabla:",
       "quote_sha256": "1f1674c0301f703530dbecaa0514499f6fdfdf19f084ce8e5f7de5910441a155",
-      "dof_code": "5607729"
+      "dof_code": "5607729",
+      "sequence": 0,
+      "applies_to_es": "Patrones inscritos ante el IMSS que cubren cuotas de Cesantía en Edad Avanzada y Vejez (CEAV) y áreas de nómina.",
+      "action_es": "Los patrones deben aplicar la tabla 2027 de cuota patronal CEAV (hasta 8.603% desde 4.01 UMA) en el cálculo de cuotas del IMSS a partir del 1 de enero de 2027.",
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5607729&fecha=16/12/2020"
     },
     {
       "id": "fed_lss_semanas_900_2027",
@@ -218,7 +238,11 @@
       "source_ref": "DOF 2020-12-16 (código 5607729, Transitorio Cuarto; SHA-256 7dd190fc8ad5)",
       "quote": "Cuarto. En la fecha en que entre en vigor el presente Decreto las semanas de cotización que se requieren para obtener los beneficios señalados en los artículos 154 y 162 de la Ley, así como para el cálculo de la pensión garantizada prevista en el artículo 170 serán setecientas cincuenta, y se incrementarán anualmente veinticinco semanas hasta alcanzar en el año 2031, las establecidas en dichos preceptos.",
       "quote_sha256": "d55a7d4ff4cb79d5027ff29960b9d02c88e00fab595d6cf8684d14e1ebefaa98",
-      "dof_code": "5607729"
+      "dof_code": "5607729",
+      "sequence": 0,
+      "applies_to_es": "Personas trabajadoras afiliadas al IMSS bajo el régimen de la Ley del Seguro Social de 1997 próximas a solicitar pensión.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5607729&fecha=16/12/2020"
     },
     {
       "id": "vl_07_chiapas_ley_municipal_transitory_primero_12",
@@ -238,7 +262,11 @@
       "source_kind": "corpus_enacted",
       "source_ref": "P.O. Chiapas 2026-02-04 (transitory:primero#12)",
       "quote": "El presente Decreto entrará en vigor el día primero de enero del año 2027.",
-      "quote_sha256": "facbe084151ea28894a70aa7d191720427a8ea63bcf84193261a6b9949b8b560"
+      "quote_sha256": "facbe084151ea28894a70aa7d191720427a8ea63bcf84193261a6b9949b8b560",
+      "sequence": 0,
+      "applies_to_es": "Ayuntamientos y autoridades municipales del estado de Chiapas.",
+      "action_es": null,
+      "official_url": null
     },
     {
       "id": "vl_11_durango_ley_de_hacienda_municipal_transitory_primero_10",
@@ -258,7 +286,11 @@
       "source_kind": "corpus_enacted",
       "source_ref": "P.O. Durango 2026-06-07 (transitory:primero#10)",
       "quote": "El presente decreto entrará en vigor el 1 de enero de 2027 y será publicado en el Periódico Oficial del Gobierno del Estado de Durango.",
-      "quote_sha256": "161bfdfd83974491fb60389f54ac764aefe60763cb8eab90838f3c2642001aa0"
+      "quote_sha256": "161bfdfd83974491fb60389f54ac764aefe60763cb8eab90838f3c2642001aa0",
+      "sequence": 0,
+      "applies_to_es": "Ayuntamientos y contribuyentes municipales del estado de Durango.",
+      "action_es": null,
+      "official_url": null
     },
     {
       "id": "vl_12_durango_ley_de_hacienda_municipal_transitory_primero_11",
@@ -278,7 +310,11 @@
       "source_kind": "corpus_enacted",
       "source_ref": "P.O. Durango 2026-06-07 (transitory:primero#11)",
       "quote": "El presente decreto entrará en vigor el 1 de enero de 2027, el cual será publicado en el Periódico Oficial del Gobierno del Estado de Durango.",
-      "quote_sha256": "1044b252565941e3b9bb942e426932343d40b74e4b74cac57b66abc327f0d7f4"
+      "quote_sha256": "1044b252565941e3b9bb942e426932343d40b74e4b74cac57b66abc327f0d7f4",
+      "sequence": 0,
+      "applies_to_es": "Ayuntamientos y contribuyentes municipales del estado de Durango (estímulo por captación de agua de lluvia).",
+      "action_es": null,
+      "official_url": null
     },
     {
       "id": "vl_35_yucatan_ley_de_hacienda_transitory_primero_26",
@@ -298,7 +334,11 @@
       "source_kind": "corpus_enacted",
       "source_ref": "P.O. Yucatán 2024-12-31 (transitory:primero#26)",
       "quote": "en el artículo 47-AT, fracción II, inciso a), de la Ley General de Hacienda del Estado de Yucatán, que entrará en vigor hasta el 1 de enero de 2027.",
-      "quote_sha256": "96a0822770006cacb70e452fb75a541d007dd7e975a5f2c88691e70a81c3963a"
+      "quote_sha256": "96a0822770006cacb70e452fb75a541d007dd7e975a5f2c88691e70a81c3963a",
+      "sequence": 0,
+      "applies_to_es": "Contribuyentes y autoridades hacendarias del estado de Yucatán.",
+      "action_es": null,
+      "official_url": "https://www.congresoyucatan.gob.mx/legislacion/leyes"
     },
     {
       "id": "vl_37_yucatan_ley_municipal_transitory_primero_27",
@@ -313,12 +353,16 @@
       "effective_date": "2027-01-01",
       "date_precision": "exact_date",
       "ics_eligible": true,
-      "title_es": "Yucatán Ley Municipal: plataformas digitales y paridad en 2027",
-      "summary_es": "El decreto del D.O. 11 de mayo de 2026 entra en vigor el 1 de enero de 2027 para plataformas digitales y el 1 de septiembre de 2027 para paridad y unidades municipales.",
+      "title_es": "Yucatán Ley Municipal: plataformas digitales desde enero 2027",
+      "summary_es": "El Transitorio Primero del decreto del D.O. 11 de mayo de 2026 fija el 1 de enero de 2027 para las disposiciones sobre plataformas digitales municipales. El mismo decreto fija el 1 de septiembre de 2027 para paridad y unidades municipales (en entrada separada).",
       "source_kind": "corpus_enacted",
       "source_ref": "P.O. Yucatán 2026-05-11 (transitory:primero#27)",
       "quote": "el día 01 de enero del año 2027 respecto al uso de las plataformas digitales de los ayuntamientos.",
-      "quote_sha256": "eb7d6d4f26c59a8fd242880b40c0d27e770d7352c36c464c731a81fc23685bf7"
+      "quote_sha256": "eb7d6d4f26c59a8fd242880b40c0d27e770d7352c36c464c731a81fc23685bf7",
+      "sequence": 1,
+      "applies_to_es": "Ayuntamientos y ciudadanía usuaria de servicios digitales municipales en Yucatán.",
+      "action_es": null,
+      "official_url": "https://www.congresoyucatan.gob.mx/legislacion/leyes"
     },
     {
       "id": "vl_01_aguascalientes_codigo_civil_transitory_primero_24",
@@ -338,7 +382,11 @@
       "source_kind": "corpus_enacted",
       "source_ref": "P.O. Aguascalientes 2026-09-21 (transitory:primero#24)",
       "quote": "El presente Decreto entrará en vigor a los 120 días naturales siguientes, a su publicación en el Periódico Oficial del Estado de Aguascalientes.",
-      "quote_sha256": "2481846fbbbdd6a56cfd1c4b0c8429c17911235b5c4cb6886c69bc27babca9fa"
+      "quote_sha256": "2481846fbbbdd6a56cfd1c4b0c8429c17911235b5c4cb6886c69bc27babca9fa",
+      "sequence": 0,
+      "applies_to_es": "Habitantes, familias y autoridades judiciales o civiles del estado de Aguascalientes.",
+      "action_es": null,
+      "official_url": "https://congresoags.gob.mx/agenda_legislativa/leyes/descargarPdf/474"
     },
     {
       "id": "vl_19_hidalgo_ley_organica_municipal_transitory_primero_40",
@@ -358,7 +406,11 @@
       "source_kind": "corpus_enacted",
       "source_ref": "P.O. Hidalgo 2026-08-06 (transitory:primero#40)",
       "quote": "El presente Decreto entrará en vigor a los ciento ochenta días siguientes a su publicación en el Periódico Oficial del Estado de Hidalgo.",
-      "quote_sha256": "be5c86ba2989f2152bd541c11b2bd1114462bd2ad311c9f6ea1bb68385bb9123"
+      "quote_sha256": "be5c86ba2989f2152bd541c11b2bd1114462bd2ad311c9f6ea1bb68385bb9123",
+      "sequence": 0,
+      "applies_to_es": "Ayuntamientos y administraciones municipales del estado de Hidalgo.",
+      "action_es": null,
+      "official_url": "https://www.congreso-hidalgo.gob.mx/biblioteca_legislativa/leyes_cintillo/Ley%20Organica%20Municipal%20del%20Estado%20de%20Hidalgo.pdf"
     },
     {
       "id": "vl_38_codigo_nacional_de_procedimientos_civiles_y_familiares_transitory_segundo",
@@ -379,7 +431,11 @@
       "source_ref": "Código Nacional de Procedimientos Civiles y Familiares (transitory:segundo)",
       "quote": "La aplicación de lo dispuesto en el Código Nacional de Procedimientos Civiles y Familiares previsto en el presente Decreto, entrará en vigor gradualmente, como sigue: en el Orden Federal, de conformidad con la Declaratoria que indistinta y sucesivamente realicen las Cámaras de Diputados y Senadores que integran el Congreso de la Unión, previa solicitud del Poder Judicial de la Federación, sin que la misma pueda exceder del 1o. de abril de 2027.",
       "quote_sha256": "90f28779efac439055b64c84c197c24d361c1c83dbff89a351de9f402c8eed35",
-      "dof_code": "5691385"
+      "dof_code": "5691385",
+      "sequence": 0,
+      "applies_to_es": "Personas involucradas en juicios civiles o familiares, litigantes y poderes judiciales federal y estatales.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5691385&fecha=07/06/2023"
     },
     {
       "id": "fed_catastro_congresos_estatales_2027",
@@ -400,7 +456,11 @@
       "source_ref": "DOF 2026-10-23 (Transitorio Sexto; 180 días desde 2026-10-24)",
       "quote": "Los Poderes Legislativos de las Entidades Federativas deberán realizar las adecuaciones a su marco legal o emitir la legislación correspondiente con la finalidad de instrumentar el presente Decreto, a más tardar dentro de los ciento ochenta días posteriores a la entrada en vigor del mismo",
       "quote_sha256": "88d3dc504edc7fc6f782357a2067493f1b65f9b999989d17ac62ba7af6ce59f2",
-      "dof_code": "5802078"
+      "dof_code": "5802078",
+      "sequence": 0,
+      "applies_to_es": "Congresos locales de las 32 entidades federativas y autoridades catastrales y registrales.",
+      "action_es": "Los congresos estatales cuentan con 180 días (cerca del 22 de abril de 2027 en cómputo natural) para armonizar su legislación local.",
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5802078&fecha=23/10/2026"
     },
     {
       "id": "vl_05_baja_california_sur_constitucion_transitory_segundo_59",
@@ -420,7 +480,11 @@
       "source_kind": "corpus_enacted",
       "source_ref": "P.O. Baja California Sur 2026-06-04 (transitory:segundo#59)",
       "quote": "surtirán sus efectos a partir del día 01 de septiembre de 2027.",
-      "quote_sha256": "835aad2766dbeb55b816c1cf5b598e1c83092091bc7fc43bd506a75830fe1bb6"
+      "quote_sha256": "835aad2766dbeb55b816c1cf5b598e1c83092091bc7fc43bd506a75830fe1bb6",
+      "sequence": 0,
+      "applies_to_es": "Congreso del Estado de Baja California Sur y personas servidoras públicas legislativas (sin afectar a trabajadores de base).",
+      "action_es": null,
+      "official_url": "https://www.cbcs.gob.mx/LEYES-BCS/CPoliticaBCS-.doc"
     },
     {
       "id": "fed_calidad_reglas_12m_2027",
@@ -441,7 +505,11 @@
       "source_ref": "DOF 2026-09-04 (Transitorios Primero y Tercero)",
       "quote": "A falta de disposición expresa, el Reglamento Interior de la Comisión, lineamientos, reglas y demás disposiciones administrativas que tengan por objeto establecer o regular obligaciones a que se refieren la Ley y el presente Reglamento, deben ser emitidos en un plazo no mayor a doce meses posteriores a la entrada en vigor del presente Reglamento.",
       "quote_sha256": "68d1249bf5a6c977b4c27b6e4dee6b215584e92fa2de7fc48765791d88fda6a5",
-      "dof_code": "5797937"
+      "dof_code": "5797937",
+      "sequence": 0,
+      "applies_to_es": "Comisión Nacional de Infraestructura de la Calidad, organismos de acreditación y empresas sujetas a normas técnicas.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5797937&fecha=04/09/2026"
     },
     {
       "id": "vl_09_chihuahua_codigo_municipal_transitory_primero_52",
@@ -456,12 +524,16 @@
       "effective_date": "2027-09-08",
       "date_precision": "exact_date",
       "ics_eligible": true,
-      "title_es": "Chihuahua Código Municipal: nombramientos bajo art. 24 LOPE",
-      "summary_es": "El decreto del P.O. 28 de junio de 2023 dispone su entrada en vigor el 8 de septiembre de 2027 para nombramientos posteriores.",
+      "title_es": "Chihuahua Poder Ejecutivo: nombramientos bajo art. 24 LOPE",
+      "summary_es": "El decreto del P.O. 28 de junio de 2023 reforma el artículo 24 de la Ley Orgánica del Poder Ejecutivo del Estado de Chihuahua (recogido en el paquete del Código Municipal) y entra en vigor el 8 de septiembre de 2027 para nombramientos posteriores, respetando derechos laborales previos.",
       "source_kind": "corpus_enacted",
       "source_ref": "P.O. Chihuahua 2023-06-28 (transitory:primero#52)",
       "quote": "entrará en vigor el 8 de septiembre de 2027, siendo aplicable para los nombramientos que se realicen con posterioridad a su entrada en vigor",
-      "quote_sha256": "8a2897eb32b19480a684bdee08c0151b92fc9cc8951ad1b981dcaaba52e0c138"
+      "quote_sha256": "8a2897eb32b19480a684bdee08c0151b92fc9cc8951ad1b981dcaaba52e0c138",
+      "sequence": 1,
+      "applies_to_es": "Poder Ejecutivo del Estado de Chihuahua y personas nombradas a partir del 8 de septiembre de 2027 bajo el artículo 24 de la LOPE.",
+      "action_es": null,
+      "official_url": "https://www.congresochihuahua2.gob.mx/biblioteca/codigos/archivosCodigos/70.pdf"
     },
     {
       "id": "vl_10_chihuahua_constitucion_transitory_tercero_43",
@@ -481,7 +553,11 @@
       "source_kind": "corpus_enacted",
       "source_ref": "P.O. Chihuahua 2023-03-25 (transitory:tercero#43)",
       "quote": "Lo dispuesto en el segundo párrafo del artículo 94 entrará en vigor el 8 de septiembre de 2027",
-      "quote_sha256": "2a35f2d5a631dc42ffd2a0be11e62691c17b707cc4b62953340fe063346a5983"
+      "quote_sha256": "2a35f2d5a631dc42ffd2a0be11e62691c17b707cc4b62953340fe063346a5983",
+      "sequence": 0,
+      "applies_to_es": "Autoridades estatales del Poder Ejecutivo de Chihuahua.",
+      "action_es": null,
+      "official_url": "https://www.congresochihuahua2.gob.mx/biblioteca/constitucion/archivosConstitucion/actual.pdf"
     },
     {
       "id": "vl_04_baja_california_sur_constitucion_transitory_primero_64",
@@ -501,7 +577,11 @@
       "source_kind": "corpus_enacted",
       "source_ref": "P.O. Baja California Sur 2026-09-08 (transitory:primero#64)",
       "quote": "El presente Decreto entrará en vigor a partir del 1 de octubre del 2027 previa publicación en el Boletín Oficial del Gobierno del Estado de Baja California Sur.",
-      "quote_sha256": "cc0bb68393e23e5faee8839fef6dfd07eb5d504c726254c008cfc99bc4b6aa62"
+      "quote_sha256": "cc0bb68393e23e5faee8839fef6dfd07eb5d504c726254c008cfc99bc4b6aa62",
+      "sequence": 0,
+      "applies_to_es": "Autoridades estatales y ciudadanía de Baja California Sur.",
+      "action_es": null,
+      "official_url": "https://www.cbcs.gob.mx/LEYES-BCS/CPoliticaBCS-.doc"
     },
     {
       "id": "vl_29_veracruz_constitucion_transitory_tercero_43",
@@ -521,7 +601,11 @@
       "source_kind": "corpus_enacted",
       "source_ref": "P.O. Veracruz 2024-10-14 (transitory:tercero#43)",
       "quote": "el primer periodo de sesiones ordinarias de su primer año de ejercicio constitucional iniciará el cinco de noviembre de 2027",
-      "quote_sha256": "7ca6162feef467db464b00ebaf020332864b4b38509053fcc95ab7a92193648e"
+      "quote_sha256": "7ca6162feef467db464b00ebaf020332864b4b38509053fcc95ab7a92193648e",
+      "sequence": 0,
+      "applies_to_es": "Congreso del Estado de Veracruz (LXVIII Legislatura).",
+      "action_es": null,
+      "official_url": null
     },
     {
       "id": "vl_36_yucatan_ley_de_transparencia_transitory_primero",
@@ -541,7 +625,11 @@
       "source_kind": "corpus_enacted",
       "source_ref": "Ley de Transparencia y Acceso a la Información Pública del Estado de Yucatán (transitory:primero)",
       "quote": "Las disposiciones relativas al Órgano de Administración Judicial entrarán en vigor en el año 2027",
-      "quote_sha256": "390d4de3eb7f9ae4f0bbb7aad82b0c5d44c9d9abf48e6187922f6ee7599bacc7"
+      "quote_sha256": "390d4de3eb7f9ae4f0bbb7aad82b0c5d44c9d9abf48e6187922f6ee7599bacc7",
+      "sequence": 0,
+      "applies_to_es": "Poder Judicial del Estado de Yucatán y personas solicitantes de información pública judicial.",
+      "action_es": null,
+      "official_url": "https://www.congresoyucatan.gob.mx/legislacion/leyes"
     },
     {
       "id": "fed_armas_tramites_30_habiles",
@@ -562,7 +650,11 @@
       "source_ref": "DOF 2026-11-20 (Transitorios Cuarto y Quinto)",
       "quote": "A partir de la entrada en vigor del presente Decreto, se otorga un plazo de treinta días hábiles, para que las licencias y permisos que se encuentran en trámite, reúnan los requisitos establecidos en el presente reglamento.",
       "quote_sha256": "4d8b4b89e7dd0aea582dce9787f0cd068179412ae26bc39dfd648a7d48ca9e4d",
-      "dof_code": "5804497"
+      "dof_code": "5804497",
+      "sequence": 0,
+      "applies_to_es": "Personas físicas, clubes, museos y dependencias estatales con licencias o permisos de armas en trámite ante la Sedena.",
+      "action_es": "Quienes tengan licencias o permisos en trámite deben cumplir los nuevos requisitos en 30 días hábiles desde el 21 de noviembre de 2026; colecciones en exhibición pública tienen 60 días hábiles para retirarse.",
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5804497&fecha=20/11/2026"
     },
     {
       "id": "fed_cine_reglamento_180_habiles",
@@ -583,7 +675,11 @@
       "source_ref": "DOF 2026-05-22 (Transitorios Cuarto y Sexto)",
       "quote": "El Poder Ejecutivo Federal deberá expedir el Reglamento en un plazo no mayor de 180 días hábiles contados a partir del día de la entrada en vigor de la presente Ley.",
       "quote_sha256": "788cf2aad82ba9567d109638d76194d9e64012cfb357872d4ec4dfe0e74b7ebe",
-      "dof_code": "5788357"
+      "dof_code": "5788357",
+      "sequence": 0,
+      "applies_to_es": "Productores, distribuidores y exhibidores de cine en México, además del Ejecutivo Federal y la Segob.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5788357&fecha=22/05/2026"
     },
     {
       "id": "vl_40_reglamento_ley_federal_proteccion_propiedad_industrial_transitory_primero",
@@ -604,54 +700,18 @@
       "source_ref": "Reglamento de la Ley Federal de Protección a la Propiedad Industrial (transitory:primero)",
       "quote": "El procedimiento de declaración administrativa de infracción en línea a que se refiere el Capítulo VII del presente Reglamento, entrará en vigor al día",
       "quote_sha256": "7d71a7fd76cab15148c7f14759dfb4ec5425e24d084f3b67e185d4175807d97a",
-      "dof_code": "5786237"
-    },
-    {
-      "id": "vl_08_chihuahua_codigo_municipal_transitory_cuarto_11",
-      "status": "reloj_abierto",
-      "level": "estatal",
-      "jurisdiction": "Chihuahua",
-      "materia": "constitucional_electoral",
-      "law_id": "chihuahua-codigo-municipal",
-      "law_title": "Código Municipal para el Estado de Chihuahua",
-      "unit_id": "transitory:cuarto#11",
-      "decree_date": "2020-07-01",
-      "effective_date": "conditional",
-      "date_precision": "conditional",
-      "ics_eligible": false,
-      "title_es": "Chihuahua Código Municipal: regidurías directas (proceso 2026-2027)",
-      "summary_es": "El transitorio del P.O. 1 de julio de 2020 sujeta la entrada en vigor de regidurías directas al proceso electoral 2026 a 2027 conforme a la Ley Electoral estatal.",
-      "source_kind": "corpus_enacted",
-      "source_ref": "P.O. Chihuahua 2020-07-01 (transitory:cuarto#11)",
-      "quote": "entrará en vigor para el proceso electoral 2026- 2027, en los términos que establezca la Ley Electoral del Estado de Chihuahua.",
-      "quote_sha256": "d7c65728b4c80eebbd1eee40f0740748ea844b6769004ef5fb8f30445c83641c"
-    },
-    {
-      "id": "vl_13_durango_ley_organica_municipal_transitory_quinto",
-      "status": "reloj_abierto",
-      "level": "estatal",
-      "jurisdiction": "Durango",
-      "materia": "constitucional_electoral",
-      "law_id": "durango-ley-organica-municipal",
-      "law_title": "Ley Orgánica del Municipio Libre del Estado de Durango",
-      "unit_id": "transitory:quinto",
-      "decree_date": "2026-06-02",
-      "effective_date": "conditional",
-      "date_precision": "conditional",
-      "ics_eligible": false,
-      "title_es": "Durango Ley Municipal: alternancia de género tras proceso 2028",
-      "summary_es": "El decreto del P.O. 2 de junio de 2026 difiere la alternancia de género a la elección posterior al proceso de 2028 y encarga la regulación legal a la LXXI Legislatura.",
-      "source_kind": "corpus_enacted",
-      "source_ref": "P.O. Durango 2026-06-02 (transitory:quinto)",
-      "quote": "el cual entrará en vigor para la elección inmediata posterior del proceso electoral local a celebrarse en 2028.",
-      "quote_sha256": "1b3bfd42992bbd8b1c5c13a550763dae7886a063fd80f48a4cbbc939736eb39c"
+      "dof_code": "5786237",
+      "sequence": 0,
+      "applies_to_es": "Titulares de marcas, patentes o derechos industriales y personas con procedimientos ante el IMPI.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5786237&fecha=28/04/2026"
     },
     {
       "id": "vl_16_guanajuato_constitucion_transitory_unico_60",
       "status": "reloj_abierto",
       "level": "estatal",
       "jurisdiction": "Guanajuato",
-      "materia": "fiscal",
+      "materia": "constitucional_electoral",
       "law_id": "guanajuato-constitucion",
       "law_title": "Constitución Política del Estado Libre y Soberano de Guanajuato",
       "unit_id": "transitory:unico#60",
@@ -664,7 +724,11 @@
       "source_kind": "corpus_enacted",
       "source_ref": "P.O. Guanajuato 2026-05-27 (transitory:unico#60)",
       "quote": "respecto de la prohibición de nepotismo electoral, serán aplicables a partir del proceso electoral local a celebrarse en el año 2030.",
-      "quote_sha256": "4e641adda3083a25b1dce2d44029636e4edce9034ab2c11b8815a4af8d381216"
+      "quote_sha256": "4e641adda3083a25b1dce2d44029636e4edce9034ab2c11b8815a4af8d381216",
+      "sequence": 1,
+      "applies_to_es": "Personas servidoras públicas, partidos políticos y candidaturas en el estado de Guanajuato.",
+      "action_es": null,
+      "official_url": null
     },
     {
       "id": "vl_21_puebla_constitucion_transitory_decimo_5",
@@ -684,27 +748,11 @@
       "source_kind": "corpus_enacted",
       "source_ref": "P.O. Puebla 2025-03-15 (transitory:decimo#5)",
       "quote": "entrará en vigor con la instalación del segundo periodo ordinario de sesiones del Congreso del Estado correspondiente del año anterior al de la elección 2028.",
-      "quote_sha256": "11fefc37600eff3fc55a06422ce8c44d59da96d091520a9d7dc65678f9605c79"
-    },
-    {
-      "id": "vl_22_tamaulipas_codigo_municipal_transitory_segundo_38",
-      "status": "reloj_abierto",
-      "level": "estatal",
-      "jurisdiction": "Tamaulipas",
-      "materia": "constitucional_electoral",
-      "law_id": "tamaulipas-codigo-municipal",
-      "law_title": "Código Municipal para el Estado de Tamaulipas",
-      "unit_id": "transitory:segundo#38",
-      "decree_date": "2026-05-29",
-      "effective_date": "conditional",
-      "date_precision": "conditional",
-      "ics_eligible": false,
-      "title_es": "Tamaulipas Código Municipal: nepotismo (2026-2027) y no reelección (2030)",
-      "summary_es": "El decreto del P.O. 29 de mayo de 2026 escalona la entrada en vigor: nepotismo en el proceso electoral 2026 a 2027 y prohibición de reelección en el proceso de 2030.",
-      "source_kind": "corpus_enacted",
-      "source_ref": "P.O. Tamaulipas 2026-05-29 (transitory:segundo#38 y Transitorio Séptimo)",
-      "quote": "entrarán en vigor para el Proceso Electoral 2026-2027 y las relativas a la prohibición de reelección de las personas servidoras públicas en ellas mencionadas",
-      "quote_sha256": "d63d78409295a90bfda2dff775b025b68766a85b2ad72514e53d674f20c1034f"
+      "quote_sha256": "11fefc37600eff3fc55a06422ce8c44d59da96d091520a9d7dc65678f9605c79",
+      "sequence": 0,
+      "applies_to_es": "Poder Judicial, Congreso estatal y ciudadanía del estado de Puebla.",
+      "action_es": null,
+      "official_url": null
     },
     {
       "id": "vl_24_tamaulipas_constitucion_transitory_segundo_85",
@@ -724,7 +772,11 @@
       "source_kind": "corpus_enacted",
       "source_ref": "P.O. Tamaulipas 2026-05-29 (transitory:segundo#85 y Transitorio Séptimo)",
       "quote": "entrarán en vigor para el Proceso Electoral 2026-2027 y las relativas a la prohibición de reelección de las personas servidoras públicas en ellas mencionadas",
-      "quote_sha256": "d63d78409295a90bfda2dff775b025b68766a85b2ad72514e53d674f20c1034f"
+      "quote_sha256": "d63d78409295a90bfda2dff775b025b68766a85b2ad72514e53d674f20c1034f",
+      "sequence": 0,
+      "applies_to_es": "Personas servidoras públicas, partidos políticos y candidaturas a cargos locales en Tamaulipas.",
+      "action_es": null,
+      "official_url": null
     },
     {
       "id": "overdue_ley_reglamentaria_del_articulo_3_de_la_c",
@@ -740,13 +792,17 @@
       "date_precision": "overdue_deadline",
       "ics_eligible": false,
       "title_es": "Mejora Continua de la Educación: plazo para reglamento vencido",
-      "summary_es": "Publicada en el DOF el 2019-09-30 (vigor 2019-10-01), la ley ordenaba al Ejecutivo Federal expedir su reglamento a más tardar el 2020-01-29. Al 2026-12-24 han transcurrido 2521 días desde ese plazo y el reglamento no figura entre las 824 normas de la captura.",
+      "summary_es": "Publicada en el DOF el 2019-09-30 (vigor 2019-10-01), la ley ordenaba al Ejecutivo Federal expedir su reglamento a más tardar el 2020-01-29. Al 2026-12-24 han transcurrido 2521 días desde ese plazo y el reglamento no figura entre las 824 normas de la captura. La reforma constitucional del DOF 2024-12-20 derogó la fracción IX del art. 3o. y extinguió a MEJOREDU (sus funciones pasaron a la SEP), aunque la ley de 2019 sigue sin abrogarse formalmente.",
       "source_kind": "corpus_enacted",
       "source_ref": "DOF 2019-09-30 (transitory:tercero; plazo legal 2020-01-29)",
       "quote": "El Ejecutivo Federal deberá expedir el Reglamento de la presente Ley, dentro de los ciento veinte días siguientes a la entrada en vigor de la presente Ley.",
       "quote_sha256": "0c3df766a83dad6ef766548f962cef3a31fe26a13f50ae875f55041c4bb3c2a6",
       "overdue_days_at_cutoff": 2521,
-      "dof_code": "5573859"
+      "dof_code": "5573859",
+      "sequence": 1,
+      "applies_to_es": "Autoridades educativas federales (SEP) y comunidad educativa interesada en evaluación docente.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5573859&fecha=30/09/2019"
     },
     {
       "id": "overdue_ley_general_de_la_alimentacion_adecuada_",
@@ -768,7 +824,11 @@
       "quote": "Dentro de los 180 días naturales posteriores a la entrada en vigor del presente Decreto, la persona titular del Poder Ejecutivo Federal deberá emitir el Reglamento de la Ley que se expide.",
       "quote_sha256": "c73db33c0273073e1796fe57b5e76ef10ed9004a8f807c7b240369b0c045f0cd",
       "overdue_days_at_cutoff": 800,
-      "dof_code": "5723626"
+      "dof_code": "5723626",
+      "sequence": 0,
+      "applies_to_es": "Ejecutivo Federal, autoridades de salud y alimentación, y sectores obligados por la Ley General de la Alimentación Adecuada.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5723626&fecha=17/04/2024"
     },
     {
       "id": "overdue_ley_general_de_economia_circular",
@@ -790,7 +850,11 @@
       "quote": "El Ejecutivo Federal, dentro de los ciento ochenta días naturales posteriores a la entrada en vigor del presente Decreto, deberá expedir el o los reglamentos de la Ley General de Economía Circular.",
       "quote_sha256": "bc6efb80e23c1cd37e09b94793a690962dfc5d394bd85aaa2bf8e1e38f311740",
       "overdue_days_at_cutoff": 158,
-      "dof_code": "5778439"
+      "dof_code": "5778439",
+      "sequence": 0,
+      "applies_to_es": "Ejecutivo Federal, productores, importadores y sectores sujetos a obligaciones de economía circular.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5778439&fecha=19/01/2026"
     },
     {
       "id": "fed_lft_jornada_44h_2028",
@@ -811,7 +875,11 @@
       "source_ref": "DOF 2026-05-01 (código 5786537, Transitorios Segundo y Cuarto; SHA-256 74bc0f036e8c)",
       "quote": "Segundo. La duración de la jornada laboral a que se refiere el artículo 59 de la Ley Federal del Trabajo se alcanzará de manera gradual, a partir del 1 de enero del año que corresponda, conforme a lo siguiente: Año Jornada Laboral 2026 48 2027 46 2028 44 2029 42 2030 40",
       "quote_sha256": "539fde7658b40424195fca5be299e921680677d5696b5b15930f09276802df31",
-      "dof_code": "5786537"
+      "dof_code": "5786537",
+      "sequence": 0,
+      "applies_to_es": "Personas trabajadoras del sector privado bajo la Ley Federal del Trabajo y sus empleadores.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5786537&fecha=01/05/2026"
     },
     {
       "id": "vl_20_morelos_ley_organica_municipal_transitory_quinto_6",
@@ -827,11 +895,15 @@
       "date_precision": "exact_date",
       "ics_eligible": true,
       "title_es": "Morelos Ley Municipal: obligatoriedad del art. 75 inciso r)",
-      "summary_es": "El decreto del P.O. 18 de noviembre de 2026 establece que la obligatoriedad del inciso r) del artículo 75 entrará en vigor el 1 de enero de 2028.",
+      "summary_es": "La Disposición Transitoria Segunda del decreto publicado en el P.O. del 18 de noviembre de 2026 establece que la obligatoriedad del inciso r) del artículo 75 entrará en vigor el 1 de enero de 2028.",
       "source_kind": "corpus_enacted",
-      "source_ref": "P.O. Morelos 2026-11-18 (transitory:quinto#6)",
+      "source_ref": "P.O. Morelos 2026-11-18 (Disposición Transitoria Segunda)",
       "quote": "La obligatoriedad prevista en el inciso r) del artículo 75 de la Ley Orgánica Municipal del Estado de Morelos, objeto del presente decreto, entrará en vigor el primero de enero de 2028.",
-      "quote_sha256": "9ebe590c24c69b9c251859f5832040e4f4f48293d6dad54715b8a3b436a277bd"
+      "quote_sha256": "9ebe590c24c69b9c251859f5832040e4f4f48293d6dad54715b8a3b436a277bd",
+      "sequence": 1,
+      "applies_to_es": "Ayuntamientos y administraciones municipales del estado de Morelos.",
+      "action_es": null,
+      "official_url": null
     },
     {
       "id": "vl_17_hidalgo_constitucion_transitory_segundo_44",
@@ -851,7 +923,11 @@
       "source_kind": "corpus_enacted",
       "source_ref": "P.O. Hidalgo 2025-01-30 (transitory:segundo#44)",
       "quote": "El segundo párrafo del artículo 38 entrará en vigor el primero de septiembre de 2028",
-      "quote_sha256": "1b574135b6c3167079ac78f57cb555f2d528233cc0b7f2d5294be959dbedfdd9"
+      "quote_sha256": "1b574135b6c3167079ac78f57cb555f2d528233cc0b7f2d5294be959dbedfdd9",
+      "sequence": 0,
+      "applies_to_es": "Congreso y autoridades constitucionales del estado de Hidalgo.",
+      "action_es": null,
+      "official_url": "https://www.congreso-hidalgo.gob.mx/biblioteca_legislativa/leyes_cintillo/Constitucion%20Politica%20del%20Estado%20de%20Hidalgo.pdf"
     },
     {
       "id": "vl_14_durango_ley_organica_municipal_transitory_sexto",
@@ -871,7 +947,11 @@
       "source_kind": "corpus_enacted",
       "source_ref": "P.O. Durango 2026-06-02 (transitory:sexto)",
       "quote": "entrará en vigor para la integración de los Cabildos que resulten electos derivado del proceso electoral local 2027-2028.",
-      "quote_sha256": "1a8043d555b01628c28e197da76117c44b9760db44714269a6a19feb0f66eb0a"
+      "quote_sha256": "1a8043d555b01628c28e197da76117c44b9760db44714269a6a19feb0f66eb0a",
+      "sequence": 0,
+      "applies_to_es": "Ayuntamientos, partidos políticos y candidaturas municipales de Durango para el proceso electoral 2027-2028.",
+      "action_es": null,
+      "official_url": null
     },
     {
       "id": "fed_lft_jornada_42h_2029",
@@ -892,7 +972,11 @@
       "source_ref": "DOF 2026-05-01 (código 5786537, Transitorios Segundo y Cuarto; SHA-256 74bc0f036e8c)",
       "quote": "Segundo. La duración de la jornada laboral a que se refiere el artículo 59 de la Ley Federal del Trabajo se alcanzará de manera gradual, a partir del 1 de enero del año que corresponda, conforme a lo siguiente: Año Jornada Laboral 2026 48 2027 46 2028 44 2029 42 2030 40",
       "quote_sha256": "539fde7658b40424195fca5be299e921680677d5696b5b15930f09276802df31",
-      "dof_code": "5786537"
+      "dof_code": "5786537",
+      "sequence": 0,
+      "applies_to_es": "Personas trabajadoras del sector privado bajo la Ley Federal del Trabajo y sus empleadores.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5786537&fecha=01/05/2026"
     },
     {
       "id": "fed_calidad_renovacion_3y_2029",
@@ -913,7 +997,11 @@
       "source_ref": "DOF 2026-09-04 (Transitorios Sexto y Octavo)",
       "quote": "Las autorizaciones, acreditaciones y aprobaciones emitidas con anterioridad a la entrada en vigor de este Reglamento cuentan con un periodo de tres años para renovarse, conforme a las disposiciones contenidas en la Ley y el presente Reglamento. En caso de no atender lo dispuesto en este transitorio, se entienden como cancelados.",
       "quote_sha256": "49b09549e0a566038d5533c04f5a2ef3dda728a6b556f4a0d7d0b2d5839e1a9d",
-      "dof_code": "5797937"
+      "dof_code": "5797937",
+      "sequence": 0,
+      "applies_to_es": "Laboratorios, unidades de inspección, organismos de certificación y titulares de autorizaciones o acreditaciones técnicas.",
+      "action_es": "Renovar las autorizaciones, acreditaciones y aprobaciones previas al Reglamento DOF 2026-09-04 a más tardar el 7 de septiembre de 2029 para evitar su cancelación.",
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5797937&fecha=04/09/2026"
     },
     {
       "id": "vl_15_durango_ley_organica_municipal_transitory_tercero_15",
@@ -933,7 +1021,11 @@
       "source_kind": "corpus_enacted",
       "source_ref": "P.O. Durango 2026-06-02 (transitory:tercero#15)",
       "quote": "entrará en vigor previo al inicio del proceso electoral 2029-2030",
-      "quote_sha256": "134220cd9a13517a3212c17c577f2f1d418cd98cdc8b0b7b339a190b068cbd0e"
+      "quote_sha256": "134220cd9a13517a3212c17c577f2f1d418cd98cdc8b0b7b339a190b068cbd0e",
+      "sequence": 0,
+      "applies_to_es": "Ayuntamientos y autoridades municipales de Durango previo al proceso electoral 2029-2030.",
+      "action_es": null,
+      "official_url": null
     },
     {
       "id": "vl_32_yucatan_constitucion_transitory_segundo_113",
@@ -953,7 +1045,11 @@
       "source_kind": "corpus_enacted",
       "source_ref": "P.O. Yucatán 2026-11-05 (transitory:segundo#113)",
       "quote": "entrarán en vigor a partir del proceso electoral estatal correspondiente a 2029- 2030.",
-      "quote_sha256": "decad476f592afc2e41cb5bf6de8ba342314fe4607473304dd7371f9d0e71951"
+      "quote_sha256": "decad476f592afc2e41cb5bf6de8ba342314fe4607473304dd7371f9d0e71951",
+      "sequence": 0,
+      "applies_to_es": "Personas servidoras públicas de elección popular y partidos políticos en Yucatán.",
+      "action_es": null,
+      "official_url": null
     },
     {
       "id": "vl_33_yucatan_constitucion_transitory_tercero_55",
@@ -973,7 +1069,11 @@
       "source_kind": "corpus_enacted",
       "source_ref": "P.O. Yucatán 2026-11-05 (transitory:tercero#55)",
       "quote": "contenidas en este decreto entrarán en vigor para los procesos electorales estatales correspondientes a 2029 - 2030.",
-      "quote_sha256": "dbde0a81420e5f279d93387b22c30e183f466581fe3bd1816002527514aa8b48"
+      "quote_sha256": "dbde0a81420e5f279d93387b22c30e183f466581fe3bd1816002527514aa8b48",
+      "sequence": 0,
+      "applies_to_es": "Personas aspirantes a cargos de elección popular y partidos políticos en Yucatán.",
+      "action_es": null,
+      "official_url": null
     },
     {
       "id": "fed_lft_jornada_40h_2030",
@@ -994,7 +1094,11 @@
       "source_ref": "DOF 2026-05-01 (código 5786537, Transitorios Segundo y Cuarto; SHA-256 74bc0f036e8c)",
       "quote": "Segundo. La duración de la jornada laboral a que se refiere el artículo 59 de la Ley Federal del Trabajo se alcanzará de manera gradual, a partir del 1 de enero del año que corresponda, conforme a lo siguiente: Año Jornada Laboral 2026 48 2027 46 2028 44 2029 42 2030 40",
       "quote_sha256": "539fde7658b40424195fca5be299e921680677d5696b5b15930f09276802df31",
-      "dof_code": "5786537"
+      "dof_code": "5786537",
+      "sequence": 0,
+      "applies_to_es": "Personas trabajadoras del sector privado bajo la Ley Federal del Trabajo y sus empleadores.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5786537&fecha=01/05/2026"
     },
     {
       "id": "fed_lss_ceav_tasa_final_2030",
@@ -1015,27 +1119,35 @@
       "source_ref": "DOF 2020-12-16 (código 5607729, Transitorio Segundo; HTML 7dd190fc8ad5, tabla PNG a4754c3db8e1)",
       "quote": "Segundo. La cuota patronal prevista en el artículo 168, fracción II, inciso a), de la Ley del Seguro Social será aplicable de manera gradual, a partir del 1 de enero de 2023, de conformidad con la siguiente tabla:",
       "quote_sha256": "1f1674c0301f703530dbecaa0514499f6fdfdf19f084ce8e5f7de5910441a155",
-      "dof_code": "5607729"
+      "dof_code": "5607729",
+      "sequence": 0,
+      "applies_to_es": "Patrones registrados ante el IMSS y áreas de nómina.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5607729&fecha=16/12/2020"
     },
     {
       "id": "vl_06_cdmx_constitucion_transitory_tercero",
       "status": "horizonte_2028_2041",
       "level": "estatal",
       "jurisdiction": "Ciudad de México",
-      "materia": "fiscal",
+      "materia": "laboral_seguridad_social",
       "law_id": "cdmx-constitucion",
       "law_title": "Constitución Política de la Ciudad de México",
       "unit_id": "transitory:tercero",
-      "decree_date": null,
+      "decree_date": "2024-08-29",
       "effective_date": "2030-01-01",
       "date_precision": "exact_date",
       "ics_eligible": true,
       "title_es": "CDMX Constitución: derechos laborales en instituciones públicas (art. 10 C)",
-      "summary_es": "El transitorio dispone que las normas del artículo 10, apartado C, sobre derechos y relaciones laborales en instituciones públicas entrarán en vigor el 1 de enero de 2030.",
+      "summary_es": "El Transitorio Tercero (reformado en la G.O. CDMX el 29 de agosto de 2024) dispone que las normas del artículo 10, apartado C, sobre derechos y relaciones laborales en instituciones públicas locales entrarán en vigor el 1 de enero de 2030.",
       "source_kind": "corpus_enacted",
-      "source_ref": "Constitución Política de la Ciudad de México (transitory:tercero)",
+      "source_ref": "G.O. CDMX 2024-08-29 (Transitorio Tercero)",
       "quote": "Las disposiciones relativas a los derechos y las relaciones laborales entre las instituciones públicas de la Ciudad y sus trabajadores, establecidas en el artículo 10, apartado C y demás relativos de esta Constitución, entrarán en vigor el 1 de enero de 2030.",
-      "quote_sha256": "a582e9a6b7ccae11d90fe4cc633d5eda0781d1f73bc4fcc2bd7fd4b6cc1db897"
+      "quote_sha256": "a582e9a6b7ccae11d90fe4cc633d5eda0781d1f73bc4fcc2bd7fd4b6cc1db897",
+      "sequence": 1,
+      "applies_to_es": "Personas trabajadoras de instituciones públicas de la Ciudad de México y autoridades locales.",
+      "action_es": null,
+      "official_url": "https://www.congresocdmx.gob.mx/media/documentos/c48bc576a126f4149a01a85595605166039c19c8.pdf"
     },
     {
       "id": "vl_18_hidalgo_constitucion_transitory_tercero_20",
@@ -1055,47 +1167,11 @@
       "source_kind": "corpus_enacted",
       "source_ref": "P.O. Hidalgo 2025-01-30 (transitory:tercero#20)",
       "quote": "la reforma al artículo 36 entrará en vigor el primero de septiembre de 2030",
-      "quote_sha256": "ebef944eeab0c01307ff2cbb79c02b230646b38b0ddc6e9a491618353a7ecbe9"
-    },
-    {
-      "id": "vl_30_yucatan_codigo_civil_transitory_primero_13",
-      "status": "horizonte_2028_2041",
-      "level": "estatal",
-      "jurisdiction": "Yucatán",
-      "materia": "fiscal",
-      "law_id": "yucatan-codigo-civil",
-      "law_title": "Código Civil del Estado de Yucatán",
-      "unit_id": "transitory:primero#13",
-      "decree_date": "2022-06-07",
-      "effective_date": "2030-09-30",
-      "date_precision": "exact_date",
-      "ics_eligible": true,
-      "title_es": "Yucatán Código Civil: remisión diferida a arts. 63 y 65 de Hacienda",
-      "summary_es": "El decreto del D.O. 7 de junio de 2022 fija vigor a los 45 días, salvo los artículos 63 y 65 de la Ley General de Hacienda que entrarán en vigor el 30 de septiembre de 2030.",
-      "source_kind": "corpus_enacted",
-      "source_ref": "P.O. Yucatán 2022-06-07 (transitory:primero#13)",
-      "quote": "en la fracción VI del artículo 65 de la Ley General de Hacienda del Estado de Yucatán que lo hará el 30 de septiembre de 2030.",
-      "quote_sha256": "bc264fc97c706678cccd82e8446b7a2f44271b1bc66346da86cb5153831cec17"
-    },
-    {
-      "id": "vl_31_yucatan_codigo_de_familia_transitory_primero_10",
-      "status": "horizonte_2028_2041",
-      "level": "estatal",
-      "jurisdiction": "Yucatán",
-      "materia": "fiscal",
-      "law_id": "yucatan-codigo-de-familia",
-      "law_title": "Código de Familia para el Estado de Yucatán",
-      "unit_id": "transitory:primero#10",
-      "decree_date": "2022-06-07",
-      "effective_date": "2030-09-30",
-      "date_precision": "exact_date",
-      "ics_eligible": true,
-      "title_es": "Yucatán Código de Familia: remisión diferida a arts. 63 y 65 de Hacienda",
-      "summary_es": "El decreto del D.O. 7 de junio de 2022 fija vigor a los 45 días, salvo los artículos 63 y 65 de la Ley General de Hacienda que entrarán en vigor el 30 de septiembre de 2030.",
-      "source_kind": "corpus_enacted",
-      "source_ref": "P.O. Yucatán 2022-06-07 (transitory:primero#10)",
-      "quote": "en la fracción VI del artículo 65 de la Ley General de Hacienda del Estado de Yucatán que lo hará el 30 de septiembre de 2030.",
-      "quote_sha256": "bc264fc97c706678cccd82e8446b7a2f44271b1bc66346da86cb5153831cec17"
+      "quote_sha256": "ebef944eeab0c01307ff2cbb79c02b230646b38b0ddc6e9a491618353a7ecbe9",
+      "sequence": 0,
+      "applies_to_es": "Congreso y autoridades constitucionales del estado de Hidalgo.",
+      "action_es": null,
+      "official_url": "https://www.congreso-hidalgo.gob.mx/biblioteca_legislativa/leyes_cintillo/Constitucion%20Politica%20del%20Estado%20de%20Hidalgo.pdf"
     },
     {
       "id": "vl_34_yucatan_ley_de_hacienda_transitory_primero_23",
@@ -1111,11 +1187,15 @@
       "date_precision": "exact_date",
       "ics_eligible": true,
       "title_es": "Yucatán Ley de Hacienda: vigencia diferida de arts. 63 y 65",
-      "summary_es": "El decreto del D.O. 7 de junio de 2022 fija vigor a los 45 días, salvo los artículos 63 y 65 que entrarán en vigor el 30 de septiembre de 2030.",
+      "summary_es": "El Transitorio Primero del decreto D.O. 7 de junio de 2022 fija vigor a los 45 días, salvo el párrafo primero del artículo 63 y la fracción VI del artículo 65 de la Ley General de Hacienda del Estado de Yucatán, diferidos al 30 de septiembre de 2030 tras reforma posterior.",
       "source_kind": "corpus_enacted",
       "source_ref": "P.O. Yucatán 2022-06-07 (transitory:primero#23)",
       "quote": "en la fracción VI del artículo 65 de la Ley General de Hacienda del Estado de Yucatán que lo hará el 30 de septiembre de 2030.",
-      "quote_sha256": "bc264fc97c706678cccd82e8446b7a2f44271b1bc66346da86cb5153831cec17"
+      "quote_sha256": "bc264fc97c706678cccd82e8446b7a2f44271b1bc66346da86cb5153831cec17",
+      "sequence": 1,
+      "applies_to_es": "Contribuyentes y autoridades fiscales del estado de Yucatán sujetos a los artículos 63 y 65 de la Ley General de Hacienda.",
+      "action_es": null,
+      "official_url": "https://www.congresoyucatan.gob.mx/legislacion/leyes"
     },
     {
       "id": "vl_26_veracruz_constitucion_transitory_cuarto_23",
@@ -1135,7 +1215,11 @@
       "source_kind": "corpus_enacted",
       "source_ref": "P.O. Veracruz 2024-10-14 (transitory:cuarto#23)",
       "quote": "La reforma al artículo 44, párrafo primero, de esta Constitución entrará en vigor el primero de diciembre del año 2030",
-      "quote_sha256": "683065655bbbf30105c144973902f0261af929b050eb6a56149db1fe869c376f"
+      "quote_sha256": "683065655bbbf30105c144973902f0261af929b050eb6a56149db1fe869c376f",
+      "sequence": 0,
+      "applies_to_es": "Autoridades constitucionales del estado de Veracruz.",
+      "action_es": null,
+      "official_url": null
     },
     {
       "id": "vl_02_baja_california_constitucion_transitory_tercero_109",
@@ -1155,7 +1239,11 @@
       "source_kind": "corpus_enacted",
       "source_ref": "P.O. Baja California 2025-12-30 (transitory:tercero#109)",
       "quote": "Las presentes reformas entrarán en vigor el día (sic) inicio del proceso electoral 2029-2030 a celebrarse en 2030",
-      "quote_sha256": "fb9e3d54d5219953db1a3ddba835c5705f76917ebee287b59b45549f16dbef7b"
+      "quote_sha256": "fb9e3d54d5219953db1a3ddba835c5705f76917ebee287b59b45549f16dbef7b",
+      "sequence": 0,
+      "applies_to_es": "Partidos políticos, candidaturas y autoridades electorales de Baja California.",
+      "action_es": null,
+      "official_url": null
     },
     {
       "id": "vl_03_baja_california_ley_municipal_transitory_unico_16",
@@ -1175,7 +1263,11 @@
       "source_kind": "corpus_enacted",
       "source_ref": "P.O. Baja California 2025-12-30 (transitory:unico#16)",
       "quote": "La presente reforma entrará en vigor el día (sic) inicio del proceso electoral 2029-2030 a celebrarse en 2030",
-      "quote_sha256": "45c98cc9925a8d7bc47a5c6b1edd3f5a49165f0c88a190c6f6b617824b4fc200"
+      "quote_sha256": "45c98cc9925a8d7bc47a5c6b1edd3f5a49165f0c88a190c6f6b617824b4fc200",
+      "sequence": 0,
+      "applies_to_es": "Ayuntamientos, partidos políticos y candidaturas municipales de Baja California.",
+      "action_es": null,
+      "official_url": null
     },
     {
       "id": "vl_28_veracruz_constitucion_transitory_segundo_112",
@@ -1195,7 +1287,11 @@
       "source_kind": "corpus_enacted",
       "source_ref": "P.O. Veracruz 2024-10-14 (transitory:segundo#112)",
       "quote": "La reforma al artículo 21, párrafo segundo, de esta Constitución entrará en vigor noventa días antes del inicio del proceso electoral en que se elijan diputaciones al Congreso del Estado en el año 2030",
-      "quote_sha256": "e26190c0a8c5d5100ba9347305d52a57addd95bcc56cae7928508e34a0256e7f"
+      "quote_sha256": "e26190c0a8c5d5100ba9347305d52a57addd95bcc56cae7928508e34a0256e7f",
+      "sequence": 0,
+      "applies_to_es": "Autoridades electorales, partidos políticos y ciudadanía de Veracruz.",
+      "action_es": null,
+      "official_url": null
     },
     {
       "id": "vl_27_veracruz_constitucion_transitory_quinto_16",
@@ -1215,7 +1311,11 @@
       "source_kind": "corpus_enacted",
       "source_ref": "P.O. Veracruz 2024-10-14 (transitory:quinto#16)",
       "quote": "La reforma al artículo 49, fracción XXI, de esta Constitución iniciará su vigencia a partir del primero de septiembre de 2036.",
-      "quote_sha256": "2f671d79ef42321ed058ba887337d3415b9ca5b71bcb0ad6d1dd38bb5226bf4f"
+      "quote_sha256": "2f671d79ef42321ed058ba887337d3415b9ca5b71bcb0ad6d1dd38bb5226bf4f",
+      "sequence": 0,
+      "applies_to_es": "Poder Ejecutivo y autoridades constitucionales de Veracruz.",
+      "action_es": null,
+      "official_url": null
     },
     {
       "id": "est_tamaulipas_carbono_gas_2041",
@@ -1236,7 +1336,11 @@
       "source_ref": "Ley de Hacienda para el Estado de Tamaulipas, art. 52 Tertricies",
       "quote": "Ejercicio fiscal Porcentaje de reducción sobre el pago por las emisiones generadas con gas natural\n2024 90\n2025 90\n2026 85\n2027 85\n2028 80\n2029 80\n2030 75\n2031 75\n2032 70\n2033 70\n2034 65\n2035 65\n2036 60\n2037 60\n2038 55\n2039 55\n2040 50\n2041 0",
       "quote_sha256": "08c0a477fbe18b9a98c25707b896e331a5e6f13836c48e4c2a558d051d7ad797",
-      "radar_hash": "#carbono-descuentos"
+      "radar_hash": "#carbono-descuentos",
+      "sequence": 0,
+      "applies_to_es": "Empresas e instalaciones industriales que emiten gases de efecto invernadero usando gas natural en Tamaulipas.",
+      "action_es": null,
+      "official_url": null
     },
     {
       "id": "fed_salario_minimo_2027",
@@ -1255,7 +1359,11 @@
       "source_ref": "Resolutivos tercero y cuarto",
       "quote": "TERCERO.- Los salarios mínimos generales que tendrán vigencia a partir del 1º de enero de 2027, reflejan un incremento de la siguiente manera:",
       "quote_sha256": "d201fb1dab441edf5a45bcfc9e8f7ea45b370bf42d9bd37a91d0f380c3150db5",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Personas trabajadoras que perciben salario mínimo y empleadores en la zona general y en la Zona Libre de la Frontera Norte.",
+      "action_es": "Los empleadores deben actualizar los salarios mínimos y pagos vinculados al nuevo monto a partir del 1 de enero de 2027.",
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5808309&fecha=21/12/2026"
     },
     {
       "id": "fed_ieps_cuotas_2027",
@@ -1274,7 +1382,11 @@
       "source_ref": "Artículos primero a tercero y transitorio único",
       "quote": "ÚNICO.- El presente Acuerdo entrará en vigor el 1 de enero de 2027.",
       "quote_sha256": "1c1a9ed3efeb4ccff26b42711e5a16657628808cd47f3010f6cee4e5db04fe62",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Importadores, productores y distribuidores de combustibles y bebidas saborizadas, y consumidores en todo el país.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5808625&fecha=22/12/2026"
     },
     {
       "id": "fed_ieps_cigarros_2027",
@@ -1293,7 +1405,11 @@
       "source_ref": "Transitorio segundo",
       "quote": "Durante los ejercicios fiscales de 2026, 2027, 2028 y 2029, las cuotas aplicables serán las siguientes: Ejercicio Fiscal Cuota 2026 $0.8516 2027 $0.9197",
       "quote_sha256": "8eec38423acf6bc1b404887753c64832417e1a8d0ba32c0dd00322acacb484f5",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Productores, importadores y distribuidores de cigarros, así como consumidores.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5772359&fecha=07/11/2025"
     },
     {
       "id": "fed_lif_2027",
@@ -1312,7 +1428,11 @@
       "source_ref": "Artículo 11 y transitorio primero",
       "quote": "Primero.- La presente Ley entrará en vigor el 1 de enero de 2027",
       "quote_sha256": "ea5e64f9f8b84f463e86a58691edd38a12d4b957617b3abab02b5b8e32b48d1a",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Contribuyentes federales, en particular quienes soliciten prórrogas o pagos en parcialidades ante el SAT.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5803757&fecha=13/11/2026"
     },
     {
       "id": "fed_lif_combustibles_2027",
@@ -1331,7 +1451,11 @@
       "source_ref": "Artículo 25, fracción XIX y transitorio primero",
       "quote": "salvo lo dispuesto en el artículo 25, fracción XIX que entrará en vigor el 1 de julio de 2027.",
       "quote_sha256": "8551b73f9f772d31c3ba34a9aa92c183707b2a4cb9c8c7520a6c757411bb9c8a",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Personas físicas y empresas que comercializan o revenden gasolina y diésel sin ser fabricantes, productores ni importadores.",
+      "action_es": "Quienes revenden combustibles deben aplicar las cuotas de IEPS a la diferencia positiva mensual entre unidades vendidas y compradas a partir del 1 de julio de 2027.",
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5803757&fecha=13/11/2026"
     },
     {
       "id": "fed_lft_stps_registro_jornada_2027",
@@ -1350,7 +1474,11 @@
       "source_ref": "Transitorios primero y segundo y disposición quinta",
       "quote": "PRIMERO. - Las presentes disposiciones entrarán en vigor a partir del 1 de enero de 2027.",
       "quote_sha256": "20393e7458a26d84f7176fdeae657e3dd24bdb74e55728f59af097e803121204",
-      "change": "actualizada"
+      "change": "actualizada",
+      "sequence": 0,
+      "applies_to_es": "Empleadores y centros de trabajo del sector privado (quedan exentos los centros de 1 a 10 personas y excepciones por actividad).",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5807804&fecha=16/12/2026"
     },
     {
       "id": "fed_registro_jornada_2027",
@@ -1369,7 +1497,11 @@
       "source_ref": "Transitorio segundo, tabla de implementación",
       "quote": "1 de mayo de 2027 Grandes (a partir de 251 personas trabajadoras)",
       "quote_sha256": "2a8f0c3af73f7eda82e73e518187c2e5f4fc07d6398b4175f558ad5b03ec76ab",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Empresas y centros de trabajo con 251 o más personas trabajadoras (salvo excepciones por actividad).",
+      "action_es": "Iniciar el registro electrónico de la jornada laboral conforme a las disposiciones de la STPS a partir del 1 de mayo de 2027.",
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5807804&fecha=16/12/2026"
     },
     {
       "id": "fed_registro_jornada_2029",
@@ -1388,7 +1520,11 @@
       "source_ref": "Transitorio segundo, tabla de implementación",
       "quote": "1 de enero de 2029 Medianas (a partir de 51 a 250 personas trabajadoras)",
       "quote_sha256": "b769329cce0fea744092d622aab91fcf63abcddc90009cd4d288943fc3cf4148",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Empresas y centros de trabajo con 51 a 250 personas trabajadoras (salvo excepciones por actividad).",
+      "action_es": "Iniciar el registro electrónico de la jornada laboral a partir del 1 de enero de 2029.",
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5807804&fecha=16/12/2026"
     },
     {
       "id": "fed_registro_jornada_2030",
@@ -1407,7 +1543,11 @@
       "source_ref": "Transitorio segundo, tabla de implementación",
       "quote": "1 de enero de 2030 Pequeñas (a partir de 11 a 50 personas trabajadoras)",
       "quote_sha256": "3774b795e49500e42f8f12712ac616f02c1f7609a828242717c32e8fa419323a",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Empresas y centros de trabajo con 11 a 50 personas trabajadoras (salvo excepciones por actividad).",
+      "action_es": "Iniciar el registro electrónico de la jornada laboral a partir del 1 de enero de 2030.",
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5807804&fecha=16/12/2026"
     },
     {
       "id": "fed_imss_bienestar_2026",
@@ -1426,7 +1566,11 @@
       "source_ref": "Transitorios primero y segundo",
       "quote": "Primero. El presente Decreto entrará en vigor el día siguiente al de su publicación en el Diario Oficial de la Federación.",
       "quote_sha256": "705525a1f3e1903cf4f12789f70500e1085e9c61533a0635226c49a2c960912a",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Personas sin seguridad social usuarias de servicios públicos de salud y autoridades sanitarias federales y estatales.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5808618&fecha=22/12/2026"
     },
     {
       "id": "fed_imss_bienestar_financiamiento_2027",
@@ -1445,7 +1589,11 @@
       "source_ref": "Transitorio primero, segundo párrafo",
       "quote": "Las disposiciones relativas al financiamiento previstas en el presente Decreto entrarán en vigor el 01 de enero de 2027.",
       "quote_sha256": "75288da9bbe8fc00efc764a07471de6b3899f10520826a402bf6d78d488cea74",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Autoridades sanitarias federales y estatales, y el organismo público IMSS para el Bienestar.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5808618&fecha=22/12/2026"
     },
     {
       "id": "fed_animales_2027",
@@ -1464,7 +1612,11 @@
       "source_ref": "Transitorios primero y noveno",
       "quote": "Primero. El presente Decreto entrará en vigor a los 60 días naturales posteriores al día de su publicación en el Diario Oficial de la Federación.",
       "quote_sha256": "81d4274073c5f2d2a572e7eb749828f3c3a9c6fb88c3ec86d73f103e9a60ba1c",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Personas propietarias o responsables de animales, empresas con actividades reguladas y autoridades federales, estatales y municipales.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5808619&fecha=22/12/2026"
     },
     {
       "id": "fed_animales_reglamentos_2027",
@@ -1483,7 +1635,11 @@
       "source_ref": "Transitorio segundo",
       "quote": "Segundo. El Ejecutivo Federal deberá emitir las disposiciones reglamentarias de la Ley General en materia de Bienestar, Cuidado y Protección de los Animales; la actualización de los Reglamentos de la Ley Federal de Sanidad Animal; de la Ley General de Vida Silvestre; y de la Ley General de Protección Civil, en el término de 180 días naturales, a partir de la publicación del presente Decreto en el Diario Oficial de la Federación.",
       "quote_sha256": "4b468a23c268c63b8f45411d426909b45e6d473d420cf955a5688764e41c2a39",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Ejecutivo Federal y sectores regulados en sanidad animal, vida silvestre y protección civil.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5808619&fecha=22/12/2026"
     },
     {
       "id": "fed_animales_congresos_2028",
@@ -1504,7 +1660,11 @@
       "quote_sha256": "f17ee3aa8ec1e7161e178040bae72b312134002db38513a431b4b32c5a2969dc",
       "change": "nueva",
       "anchor_quote": "Primero. El presente Decreto entrará en vigor a los 60 días naturales posteriores al día de su publicación en el Diario Oficial de la Federación.",
-      "anchor_quote_sha256": "81d4274073c5f2d2a572e7eb749828f3c3a9c6fb88c3ec86d73f103e9a60ba1c"
+      "anchor_quote_sha256": "81d4274073c5f2d2a572e7eb749828f3c3a9c6fb88c3ec86d73f103e9a60ba1c",
+      "sequence": 0,
+      "applies_to_es": "Congresos de las 32 entidades federativas.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5808619&fecha=22/12/2026"
     },
     {
       "id": "fed_animales_personas",
@@ -1523,7 +1683,11 @@
       "source_ref": "Transitorio décimo primero",
       "quote": "Décimo Primero. Las personas físicas o morales que realicen actividades reguladas por la Ley General en materia de Bienestar, Cuidado y Protección de los Animales dispondrán de un plazo de 365 días naturales para cumplir con los requisitos, registros y condiciones establecidos en la misma.",
       "quote_sha256": "904d18ed9a53dca80f4252e8e4b3f55bb18075f27cacd214d586785fff257eca",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Personas físicas y empresas que realizan actividades reguladas con animales.",
+      "action_es": "Cumplir con los requisitos, registros y condiciones de la ley en el plazo de 365 días naturales señalado por el transitorio.",
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5808619&fecha=22/12/2026"
     },
     {
       "id": "fed_autor_internet_2027",
@@ -1542,7 +1706,11 @@
       "source_ref": "Artículos 114 Octies, 114 Nonies y 232 Septies y transitorio primero",
       "quote": "Primero.- El presente Decreto entrará en vigor a los ciento ochenta días naturales siguientes a su publicación en el Diario Oficial de la Federación.",
       "quote_sha256": "c3ca9d977c184074b4ddc7525a09b23bc0b93edcafd2b2acf4b3451f99e5cfd5",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Proveedores de servicios de internet, plataformas digitales y titulares de derechos de autor en México.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5808217&fecha=18/12/2026"
     },
     {
       "id": "fed_stps_descanso_2027",
@@ -1561,7 +1729,11 @@
       "source_ref": "Disposición quinta y transitorios primero y segundo",
       "quote": "PRIMERO. - Las presentes Disposiciones entrarán en vigor a los 90 días de su publicación en el Diario Oficial de la Federación.",
       "quote_sha256": "f44d02df4d48ff163605bef77080e7b5f522f07ce48751a230c03cfacd6863b1",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Personas que trabajan de pie en comercios, servicios y centros análogos, y sus empleadores.",
+      "action_es": "Los centros obligados deben contar con sillas con respaldo y respetar el límite de dos horas y media de pie con pausas de al menos diez minutos a partir de la entrada en vigor (alrededor del 3 de marzo de 2027).",
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5806460&fecha=03/12/2026"
     },
     {
       "id": "fed_sgmm_2026",
@@ -1580,7 +1752,11 @@
       "source_ref": "Transitorio primero",
       "quote": "Primero. El presente Decreto entrará en vigor el día siguiente al de su publicación en el Diario Oficial de la Federación.",
       "quote_sha256": "705525a1f3e1903cf4f12789f70500e1085e9c61533a0635226c49a2c960912a",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Personas aseguradas con pólizas de gastos médicos mayores, aseguradoras, mutualistas y hospitales privados.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5808800&fecha=23/12/2026"
     },
     {
       "id": "fed_sgmm_urgencias_180d",
@@ -1599,7 +1775,11 @@
       "source_ref": "Transitorio séptimo",
       "quote": "Los artículos 50 Ter y 94, fracción XV Ter, y el Título Noveno de la Ley de Protección y Defensa al Usuario de Servicios Financieros entrarán en vigor a los ciento ochenta días naturales siguientes a la publicación del presente Decreto en el Diario Oficial de la Federación.",
       "quote_sha256": "412fdea266831a3bfcca35246ca97e08b841d19e10b4effb35a416a94c5c3f74",
-      "change": "actualizada"
+      "change": "actualizada",
+      "sequence": 0,
+      "applies_to_es": "Aseguradoras y sociedades mutualistas de seguros de gastos médicos, y personas aseguradas.",
+      "action_es": "Las aseguradoras y mutualistas deben habilitar atención telefónica y electrónica de urgencias las 24 horas todos los días a partir del 21 de junio de 2027.",
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5808800&fecha=23/12/2026"
     },
     {
       "id": "fed_sgmm_reglas_2027",
@@ -1620,7 +1800,11 @@
       "quote_sha256": "28595c01119304bf6e7af3bfd21af19a9811ba3f9e097a86c141e9ddcca213fa",
       "change": "nueva",
       "anchor_quote": "Primero. El presente Decreto entrará en vigor el día siguiente al de su publicación en el Diario Oficial de la Federación.",
-      "anchor_quote_sha256": "705525a1f3e1903cf4f12789f70500e1085e9c61533a0635226c49a2c960912a"
+      "anchor_quote_sha256": "705525a1f3e1903cf4f12789f70500e1085e9c61533a0635226c49a2c960912a",
+      "sequence": 0,
+      "applies_to_es": "Comisión Nacional de Seguros y Fianzas, Secretaría de Salud, aseguradoras y personas usuarias de seguros médicos.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5808800&fecha=23/12/2026"
     },
     {
       "id": "fed_sgmm_adecuacion",
@@ -1639,7 +1823,11 @@
       "source_ref": "Transitorio cuarto",
       "quote": "Cuarto. Las instituciones de seguros, hospitales privados y demás sujetos obligados contarán con un plazo de ciento ochenta días naturales, contados a partir de la entrada en vigor de las disposiciones secundarias que correspondan, para adecuar contratos, sistemas, comprobantes, plataformas y procedimientos internos a efecto de cumplir con el presente Decreto.",
       "quote_sha256": "3a1b1492b82d150dfabd8d36e715e78720ef151f6ccc10446434392ad0e739e7",
-      "change": "actualizada"
+      "change": "actualizada",
+      "sequence": 0,
+      "applies_to_es": "Aseguradoras, hospitales privados y demás sujetos obligados por la reforma de seguros de gastos médicos.",
+      "action_es": "Adaptar contratos, sistemas y procedimientos dentro de los 180 días naturales posteriores a la entrada en vigor de las reglas secundarias.",
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5808800&fecha=23/12/2026"
     },
     {
       "id": "fed_inversion_extranjera_2027",
@@ -1658,7 +1846,11 @@
       "source_ref": "Artículo 30 Bis y transitorios primero y segundo",
       "quote": "Segundo. La resolución general mediante la cual la Comisión Nacional de Inversiones Extranjeras establezca el monto previsto en el artículo 30 BIS de la Ley de Inversión Extranjera, deberá ser emitida y publicada en el Diario Oficial de la Federación, en un plazo no mayor a ciento ochenta días naturales contado a partir del día siguiente a aquel en el que se publique en el Diario Oficial de la Federación el presente Decreto.",
       "quote_sha256": "01ba66cde1c120ed07c21b0c8b44d38245e25f070cc091a390e6f92329b8dbdd",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Empresas e inversionistas extranjeros con proyectos que superen el 49% del capital en actividades reguladas.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5804310&fecha=19/11/2026"
     },
     {
       "id": "fed_pef_2027",
@@ -1677,7 +1869,11 @@
       "source_ref": "Artículos 2 y 3 y transitorio primero",
       "quote": "Primero. El presente Decreto entra en vigor el 1 de enero de 2027.",
       "quote_sha256": "577c4d2220fe38a6617752e4cffe4cc8e7df6e852dd11ef56d14f185ccc13ca2",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Dependencias y entidades federales, estados, municipios y beneficiarios de programas públicos federales.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5805723&fecha=27/11/2026"
     },
     {
       "id": "fed_vehiculos_usados_2027",
@@ -1696,7 +1892,11 @@
       "source_ref": "Transitorio primero reformado",
       "quote": "PRIMERO.- El presente decreto entrará en vigor al día siguiente de su publicación en el Diario Oficial de la Federación y estará vigente hasta el 30 de noviembre de 2027.",
       "quote_sha256": "430e4370ccfa4918554e8ac44d749e9f6a607fef1dbd0f4f56a71d52631cf07e",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Personas físicas y empresas que importan definitivamente vehículos usados a México.",
+      "action_es": "Quienes planeen importar vehículos usados bajo este decreto deben concluir el trámite a más tardar el 30 de noviembre de 2027, salvo nueva prórroga.",
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5805725&fecha=27/11/2026"
     },
     {
       "id": "fed_leyenda_oficial_2027",
@@ -1715,7 +1915,11 @@
       "source_ref": "Artículo segundo y transitorio único",
       "quote": "Único.- El presente Decreto entrará en vigor el 1 de enero de 2027 y concluirá su vigencia el 31 de diciembre del mismo año.",
       "quote_sha256": "3ad5309f6f195b0ae2d452640f855d62fdef9b37dd4627722cb72e76f185ba92",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Dependencias y entidades de la Administración Pública Federal (y estados o municipios que se sumen).",
+      "action_es": "Incluir la leyenda oficial 2027 en la documentación oficial federal a partir del 1 de enero de 2027.",
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5808801&fecha=23/12/2026"
     },
     {
       "id": "fed_profeco_2027",
@@ -1734,7 +1938,11 @@
       "source_ref": "Puntos primero, cuarto y noveno y transitorio único",
       "quote": "ÚNICO.- El presente Acuerdo entrará en vigor a partir del 01 de enero de 2027.",
       "quote_sha256": "aa51830ad6cafcf16e497d781a9683467f7be11a83603b06347e44ed3fd5fb58",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Proveedores de bienes y servicios, comercios y personas consumidoras ante procedimientos de Profeco.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5808838&fecha=23/12/2026"
     },
     {
       "id": "fed_certificados_defuncion_2027",
@@ -1753,7 +1961,11 @@
       "source_ref": "Transitorios primero y segundo",
       "quote": "PRIMERO. El presente Acuerdo entrará en vigor a partir del 1º de enero de 2027.",
       "quote_sha256": "4488859fd9e9e7c5afc758b213bbb1cc369028fed413734a9dcd9ef8046d9e3c",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Establecimientos de salud, personal médico autorizado para certificar defunciones y oficinas del Registro Civil.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5808302&fecha=21/12/2026"
     },
     {
       "id": "fed_nom_045_2027",
@@ -1772,7 +1984,11 @@
       "source_ref": "Numerales 1.2 y 18.1",
       "quote": "18.1 Esta Norma entrará en vigor a los 180 días naturales posteriores al día de su publicación en el Diario Oficial de la Federación.",
       "quote_sha256": "cc5a33592bc914a77b773e4950c359a25e7201be17b86ee03740fc64442a875d",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Hospitales, clínicas y establecimientos de atención médica del Sistema Nacional de Salud.",
+      "action_es": "Aplicar los procedimientos de vigilancia, prevención y control de infecciones de la NOM-045-SSA-2026 desde el 16 de junio de 2027.",
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5808136&fecha=18/12/2026"
     },
     {
       "id": "fed_nom_059_2027",
@@ -1791,7 +2007,11 @@
       "source_ref": "Transitorio primero",
       "quote": "PRIMERO.- La presente Norma Oficial Mexicana entra en vigor a los ciento ochenta días naturales siguientes de su publicación en el Diario Oficial de la Federación.",
       "quote_sha256": "a8e97e70b97d1388a30674e4d17733191884fd68a5493ddb8db80f0fe2d0785c",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Autoridades ambientales, proyectos sujetos a impacto ambiental y manejadores de flora y fauna silvestre nativa.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5808289&fecha=21/12/2026"
     },
     {
       "id": "fed_nom_005_stps_2029",
@@ -1810,7 +2030,11 @@
       "source_ref": "Transitorios primero y segundo",
       "quote": "PRIMERO: La presente Norma Oficial Mexicana entrará en vigor a los tres años posteriores a su publicación en el Diario Oficial de la Federación.",
       "quote_sha256": "b460f658a1fa1f6d10332974064084f505ce30e320773f456897a11b423f9fae",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Centros de trabajo que manejan, transportan o almacenan sustancias químicas peligrosas y sus personas trabajadoras.",
+      "action_es": "Adecuar instalaciones y procedimientos a la NOM-005-STPS-2025 a más tardar el 24 de noviembre de 2029.",
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5804799&fecha=24/11/2026"
     },
     {
       "id": "fed_cat_2027",
@@ -1829,7 +2053,11 @@
       "source_ref": "Regla transitoria única",
       "quote": "ÚNICA.- Lo dispuesto en la presente Circular entrará en vigor el 16 de noviembre de 2027.",
       "quote_sha256": "6da6d52d8ea2c4f78973a07815355463a008ea35f7f060990e05350f710c926c",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Bancos, emisores de tarjetas de crédito, otorgantes de crédito y personas usuarias de servicios financieros.",
+      "action_es": "Incluir el CAT específico de cada oferta dirigida y la tasa ordinaria anual y comisión por administración en publicidad de tarjetas obligada, desde el 16 de noviembre de 2027.",
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5803779&fecha=13/11/2026"
     },
     {
       "id": "fed_manifestacion_temporal_2027",
@@ -1848,7 +2076,11 @@
       "source_ref": "Transitorio décimo primero, fracción V",
       "quote": "V. A partir del 1 de enero de 2027, quienes destinen mercancías al régimen aduanero de importación temporal.",
       "quote_sha256": "923609dbfe81c9c4424939481aeb202d383df607ee1c6340016e12831760e619",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Empresas importadoras y agentes aduanales que realizan operaciones de importación temporal.",
+      "action_es": "Transmitir la manifestación de valor conforme a la regla 1.5.1 en las operaciones de importación temporal a partir del 1 de enero de 2027.",
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5804604&fecha=23/11/2026"
     },
     {
       "id": "fed_manifestacion_definitiva_2027",
@@ -1867,7 +2099,11 @@
       "source_ref": "Transitorio décimo primero, fracción VI",
       "quote": "VI. A partir del 15 de enero de 2027, quienes destinen mercancías al régimen aduanero de importación definitiva.",
       "quote_sha256": "210d763c68a52f25286c0ce3049e768c2042d2dc41d206b3b19be728e7532f56",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Empresas importadoras y agentes aduanales que realizan operaciones de importación definitiva.",
+      "action_es": "Transmitir la manifestación de valor conforme a la regla 1.5.1 en las operaciones de importación definitiva a partir del 15 de enero de 2027.",
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5804604&fecha=23/11/2026"
     },
     {
       "id": "fed_fovissste_2027",
@@ -1886,7 +2122,11 @@
       "source_ref": "Transitorio primero",
       "quote": "PRIMERO. El Programa Anual de Esquemas de Financiamiento 2027 del FOVISSSTE entrará en vigor a partir del 1° de enero de 2027.",
       "quote_sha256": "8fc0fb247b8a551cd233dc547de597ffb3b761af38d27df0fa4e8e4f109a7abc",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Personas trabajadoras al servicio del Estado derechohabientes del FOVISSSTE.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5806134&fecha=01/12/2026"
     },
     {
       "id": "fed_pensionissste_2027",
@@ -1905,7 +2145,11 @@
       "source_ref": "Tabla de comisiones",
       "quote": "0.52% anual; vigente a partir del 1º de enero de 2027",
       "quote_sha256": "b9c5f3a8d2a5d40644a89f0184ac295a96074097068587c3e9b04c8d223d6b5e",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Personas trabajadoras cuya cuenta individual de retiro es administrada por PENSIONISSSTE.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5806924&fecha=08/12/2026"
     },
     {
       "id": "fed_imss_costos_2027",
@@ -1924,7 +2168,11 @@
       "source_ref": "Punto tercero y anexo 1",
       "quote": "Tercero.- El presente Acuerdo, así como los Costos Unitarios a que se refiere el punto Primero del mismo, entrarán en vigor a partir del 1° de enero de 2027",
       "quote_sha256": "ea8f38f3946637b208ab89ec6ec8221e29a3f365960f4031a61fa0451e18acfe",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Patrones sujetos a capitales constitutivos o inscripciones improcedentes y personas sin derechohabiencia atendidas en el IMSS.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5806926&fecha=08/12/2026"
     },
     {
       "id": "fed_sus_inicio_2027",
@@ -1943,7 +2191,11 @@
       "source_ref": "Transitorios cuarto y sexto",
       "quote": "CUARTO. Las instituciones deberán difundir el contenido de los presentes Lineamientos entre su personal y la población, antes del inicio de la primera etapa de implementación del SUS, prevista para el 1 de enero de 2027.",
       "quote_sha256": "25db5f4e74a63538068bafabba696773494d2a2bd9d72ccb1001e38ebda06ee3",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Personas usuarias de los servicios públicos de salud contempladas en la primera etapa del Servicio Universal de Salud.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5807501&fecha=11/12/2026"
     },
     {
       "id": "fed_clave_catastral_2027",
@@ -1962,7 +2214,11 @@
       "source_ref": "Transitorios cuarto y quinto",
       "quote": "CUARTO. A partir del 1 de enero de 2027, las Autoridades Catastrales deberán asignar la Clave Única Catastral a los predios y unidades inmobiliarias que se registren, dentro de sus respectivos ámbitos de competencia, de conformidad con lo establecido en el Modelo Nacional para la Integración de la Clave Única Catastral, así como los presentes Lineamientos y las disposiciones que de estos deriven.",
       "quote_sha256": "d5070e563ad99f309f89c3682d838c3c72449f3123eae3ceeb3cbc72d2c3d1b8",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Autoridades catastrales estatales y municipales, y personas que registren predios o unidades inmobiliarias.",
+      "action_es": "Las autoridades catastrales deben asignar la Clave Única Catastral a los inmuebles que se registren desde el 1 de enero de 2027.",
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5807503&fecha=11/12/2026"
     },
     {
       "id": "fed_clave_catastral_2028",
@@ -1981,7 +2237,11 @@
       "source_ref": "Transitorio quinto",
       "quote": "QUINTO. Dentro del plazo de un año a partir de 1 de enero de 2027, las Autoridades Catastrales deberán realizar la migración de las claves e identificadores catastrales que actualmente utilicen a la Clave Única Catastral, de conformidad con el Modelo Nacional para la Integración de la Clave Única Catastral.",
       "quote_sha256": "bef6fcca66cd2248f678dc7942a11f172dcf155a97515f303d5f7da90696110c",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Autoridades catastrales estatales y municipales.",
+      "action_es": "Concluir la migración de las claves catastrales existentes a la Clave Única Catastral a más tardar el 1 de enero de 2028.",
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5807503&fecha=11/12/2026"
     },
     {
       "id": "fed_almacenamiento_propio_2027",
@@ -2000,7 +2260,11 @@
       "source_ref": "Artículos 1 a 6",
       "quote": "Artículo 6. El periodo de inscripción al Registro inicia a partir de la entrada en vigor del presente Programa y concluye el 30 de abril de 2027.",
       "quote_sha256": "587ce6de0ca4f991e82ee3277a684dc86c0c8ffcc973faa32fa5337f76dbd89c",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Empresas e industrias que almacenan petrolíferos para consumo final en procesos industriales sin contar con permiso.",
+      "action_es": "Presentar el registro ante la Comisión Nacional de Energía dentro del programa temporal a más tardar el 30 de abril de 2027.",
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5807903&fecha=16/12/2026"
     },
     {
       "id": "fed_lif_solicitud_2027",
@@ -2019,7 +2283,11 @@
       "source_ref": "Transitorio vigésimo primero",
       "quote": "I. Deberá presentarse una solicitud a más tardar el 31 de octubre de 2027, ante el Servicio de Administración Tributaria, cumpliendo con los requisitos que establezca mediante reglas de carácter general.",
       "quote_sha256": "1fc0efc6b2512ccb6d4aca55e421056131bd4fc0b3aa5a253aa28e8b9d52f0bb",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Contribuyentes con créditos fiscales firmes que cumplan requisitos para el estímulo de la Ley de Ingresos 2027.",
+      "action_es": "Presentar la solicitud del estímulo ante el SAT a más tardar el 31 de octubre de 2027.",
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5803757&fecha=13/11/2026"
     },
     {
       "id": "fed_lif_pago_2027",
@@ -2038,7 +2306,11 @@
       "source_ref": "Transitorio vigésimo primero, fracción I",
       "quote": "I. Tengan a su cargo adeudos correspondientes al ejercicio fiscal 2025 o anteriores, siempre que presenten las declaraciones respectivas y realicen el pago de estos en una sola exhibición a más tardar el 31 de diciembre de 2027",
       "quote_sha256": "991ba2122a233591b3e5225c91bbb6159a2294fbc4a44def2efb20df5f8d832a",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Contribuyentes con adeudos fiscales del ejercicio 2025 o anteriores elegibles para el estímulo de la Ley de Ingresos 2027.",
+      "action_es": "Presentar las declaraciones correspondientes y pagar el adeudo en una sola exhibición a más tardar el 31 de diciembre de 2027.",
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5803757&fecha=13/11/2026"
     },
     {
       "id": "fed_traspaso_sar",
@@ -2057,7 +2329,11 @@
       "source_ref": "Transitorios primero y segundo",
       "quote": "PRIMERO. Las presentes Modificaciones y adiciones, entrarán en vigor a los 60 días hábiles siguientes al de su publicación en el Diario Oficial de la Federación.",
       "quote_sha256": "ce9a010f36bfdb6ed8deb03cc2ebfb30594bb0696d19779eca80c4cc1d270a2a",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Personas trabajadoras con cuenta Afore que soliciten traspaso de administradora y las propias Afores.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5806451&fecha=03/12/2026"
     },
     {
       "id": "fed_sus_instrumentos_2026",
@@ -2076,7 +2352,11 @@
       "source_ref": "Transitorio quinto",
       "quote": "QUINTO. Los instrumentos previstos en los presentes Lineamientos se emitirán a más tardar el 31 de diciembre de 2026",
       "quote_sha256": "cb09e943d96d4c977e992ff34d21b84a93f4eb69438b91f8941a0d01974bbb1b",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Autoridades sanitarias encargadas de emitir los instrumentos del Servicio Universal de Salud.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5807501&fecha=11/12/2026"
     },
     {
       "id": "fed_ieps_diciembre_2026",
@@ -2097,7 +2377,11 @@
       "quote_sha256": "b658af47b08d1d3194b5673a3c386e4f46fe30510cce4ef3d842e850495d7426",
       "change": "nueva",
       "anchor_quote": "ÚNICO.- El presente Acuerdo entrará en vigor al día siguiente de su publicación en el Diario Oficial de la Federación.",
-      "anchor_quote_sha256": "e48ce12e30a6cec850a18d2b4895f322a4fde60c06fa73c21ca173f92947e5a0"
+      "anchor_quote_sha256": "e48ce12e30a6cec850a18d2b4895f322a4fde60c06fa73c21ca173f92947e5a0",
+      "sequence": 0,
+      "applies_to_es": "Importadores, distribuidores y consumidores de gasolinas y diésel durante el cierre de diciembre de 2026.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5808905&fecha=24/12/2026"
     },
     {
       "id": "fed_fovissste_tramites",
@@ -2116,7 +2400,101 @@
       "source_ref": "Transitorios primero y segundo",
       "quote": "PRIMERO. - El presente Acuerdo entrará en vigor a los 15 días hábiles siguientes a su publicación en el Diario Oficial de la Federación.",
       "quote_sha256": "c53a372c76ba10e646536b2444a23c712f62f1baedb9bc8225aace8c30604f5f",
-      "change": "nueva"
+      "change": "nueva",
+      "sequence": 0,
+      "applies_to_es": "Personas derechohabientes y pensionadas del ISSSTE que soliciten crédito conyugal o de pensionado ante FOVISSSTE.",
+      "action_es": null,
+      "official_url": "https://dof.gob.mx/nota_detalle.php?codigo=5808840&fecha=23/12/2026"
+    },
+    {
+      "id": "cdmx_codigo_fiscal_predial_2027",
+      "status": "proxima_2027",
+      "level": "estatal",
+      "jurisdiction": "Ciudad de México",
+      "materia": "fiscal",
+      "decree_date": "2026-12-21",
+      "effective_date": "2027-01-01",
+      "date_precision": "exact_date",
+      "ics_eligible": true,
+      "title_es": "CDMX: cuotas del Código Fiscal, predial y subsidio habitacional 2027",
+      "summary_es": "El Decreto publicado en la Gaceta Oficial No. 2014 Tomo I del 21 de diciembre de 2026 actualiza las cuotas del Código Fiscal de la CDMX (incluidos los artículos 130 y 131 de predial), deroga el último párrafo del artículo 132 y prevé subsidios al predial habitacional desde el 1 de enero de 2027 (el programa general se expide a más tardar el 15 de enero).",
+      "applies_to_es": "Personas propietarias o poseedoras de inmuebles y contribuyentes de impuestos y derechos locales en la Ciudad de México.",
+      "action_es": null,
+      "source_kind": "state_instrument",
+      "state_instrument_id": "cdmx_gaceta_2014_codigo_fiscal_2027",
+      "source_ref": "G.O. CDMX No. 2014 Tomo I, 2026-12-21 (Transitorios Primero y Quinto)",
+      "official_url": "https://data.consejeria.cdmx.gob.mx/portal_old/uploads/gacetas/793f2f7df8f218179a917b3dd6eccf8f.pdf",
+      "quote": "PRIMERO.- El presente Decreto entrará en vigor el 1º de enero de 2027.",
+      "quote_sha256": "5e9ba77ec5857255bf6fc018218392ef4e1d6f794478de71ef110c8ba4c9482a",
+      "sequence": 0
+    },
+    {
+      "id": "cdmx_subsidio_tenencia_2027",
+      "status": "proxima_2027",
+      "level": "estatal",
+      "jurisdiction": "Ciudad de México",
+      "materia": "fiscal",
+      "decree_date": "2026-12-21",
+      "effective_date": "2027-03-31",
+      "date_precision": "exact_date",
+      "ics_eligible": true,
+      "title_es": "CDMX: último día para aplicar al subsidio de tenencia 2027",
+      "summary_es": "El Artículo Noveno Transitorio de la reforma al Código Fiscal de la CDMX (G.O. No. 2014 Tomo I, 21 de diciembre de 2026) ordena un subsidio de 100% en tenencia del 1 de enero al 31 de marzo de 2027 para personas físicas y morales sin fines de lucro con vehículos de hasta $638,000 con IVA (tabla $550,000) o motocicletas de hasta $250,000, al corriente y cubriendo el refrendo anual.",
+      "applies_to_es": "Personas físicas y morales sin fines de lucro propietarias o usuarias de vehículos o motocicletas emplacados en la Ciudad de México.",
+      "action_es": "Pagar el refrendo anual 2027 y estar al corriente en tenencia a más tardar el 31 de marzo de 2027 para acceder al subsidio de 100%.",
+      "source_kind": "state_instrument",
+      "state_instrument_id": "cdmx_gaceta_2014_codigo_fiscal_2027",
+      "source_ref": "G.O. CDMX No. 2014 Tomo I, 2026-12-21 (Transitorio Noveno)",
+      "official_url": "https://data.consejeria.cdmx.gob.mx/portal_old/uploads/gacetas/793f2f7df8f218179a917b3dd6eccf8f.pdf",
+      "quote": "Este subsidio se aplicará del 01 de enero al 31 de marzo de 2027.",
+      "quote_sha256": "8c5218a83e1b1b03a04780bdcf4bb5b4668eeaa8aa4718d763ef3b677d6cd214",
+      "sequence": 0
+    },
+    {
+      "id": "cdmx_ley_rentas_justas_2027",
+      "status": "proxima_2027",
+      "level": "estatal",
+      "jurisdiction": "Ciudad de México",
+      "materia": "civil_familiar_registral",
+      "decree_date": "2026-12-21",
+      "effective_date": "2027-06-19",
+      "date_precision": "natural_days_nominal",
+      "ics_eligible": false,
+      "title_es": "CDMX: Ley de Relaciones Inquilinarias y Rentas Justas",
+      "summary_es": "Publicada en la Gaceta Oficial No. 2014 del 21 de diciembre de 2026, el Transitorio Segundo fija su entrada en vigor a los 180 días siguientes de su publicación sin precisar si son naturales (19 de junio de 2027 es orientativa en días naturales). Los contratos previos se inscriben en el Registro Digital dentro de los 30 días posteriores a que este entre en operación.",
+      "applies_to_es": "Personas arrendadoras, inquilinas y administradores de vivienda en renta en la Ciudad de México.",
+      "action_es": "Los contratos vigentes deberán inscribirse en el Registro Digital dentro de los 30 días siguientes a que la ADIP ponga en operación dicho registro (plazo aún sin fecha fija).",
+      "source_kind": "state_instrument",
+      "state_instrument_id": "cdmx_gaceta_2014_rentas_justas",
+      "source_ref": "G.O. CDMX No. 2014, 2026-12-21 (Transitorios Segundo y Tercero)",
+      "official_url": "https://data.consejeria.cdmx.gob.mx/portal_old/uploads/gacetas/e446a55fae189bdac87293c8d565ffcf.pdf",
+      "quote": "SEGUNDO.- El presente Decreto entrará en vigor a los 180 días siguientes de su publicación.",
+      "quote_sha256": "f10463d3f651f04da27a7988409db72a2f0b12bf84dceceacf512765bae0a28b",
+      "sequence": 0
+    },
+    {
+      "id": "yucatan_ley_municipal_paridad_unidades_2027",
+      "status": "proxima_2027",
+      "level": "estatal",
+      "jurisdiction": "Yucatán",
+      "materia": "municipal",
+      "law_id": "yucatan-ley-municipal",
+      "law_title": "Ley de Gobierno de los Municipios del Estado de Yucatán",
+      "unit_id": "transitory:primero#27",
+      "decree_date": "2026-05-11",
+      "effective_date": "2027-09-01",
+      "date_precision": "exact_date",
+      "ics_eligible": true,
+      "title_es": "Yucatán Ley Municipal: paridad y unidades municipales en 2027",
+      "summary_es": "Segunda fecha de entrada en vigor del decreto del D.O. 11 de mayo de 2026 (Transitorio Primero): el 1 de septiembre de 2027 entran en vigor las disposiciones de paridad y las unidades municipales previstas en el decreto.",
+      "applies_to_es": "Ayuntamientos, autoridades auxiliares y ciudadanía de los municipios de Yucatán.",
+      "action_es": null,
+      "source_kind": "corpus_enacted",
+      "source_ref": "D.O. Yucatán 2026-05-11 (transitory:primero#27)",
+      "official_url": "https://www.congresoyucatan.gob.mx/legislacion/leyes",
+      "quote": "Se exceptúa de lo anterior lo relativo a las previsiones de paridad que deberán observarse en las elecciones de autoridades auxiliares; las unidades municipales de la Prevención Social de la Violencia y el Delito y Participación Ciudadana y; las unidades administrativas en materia de derechos de las niñas, niños y adolescentes, las cuales entrarán en vigor, previa su publicación en el Diario Oficial del Gobierno del Estado de Yucatán, el día 01 de septiembre del año 2027.",
+      "quote_sha256": "645aa8d43454fa2fba3800de4c50698113c787e35cbfd8e28471bafee09910f4",
+      "sequence": 0
     }
   ],
   "previous_cutoff": "2026-12-14",
@@ -2426,5 +2804,77 @@
       "text_path": "reviews/dof_2026_12/nota_5808840.txt",
       "text_sha256": "2c21029297f09e2160f5378e24d9f781512383ea2b502af26b3dbd1a87564131"
     }
-  }
+  },
+  "state_instruments": {
+    "cdmx_gaceta_2014_codigo_fiscal_2027": {
+      "jurisdiction": "Ciudad de México",
+      "title": "Decreto por el que se reforman, adicionan y derogan diversas disposiciones del Código Fiscal de la Ciudad de México",
+      "publication_date": "2026-12-21",
+      "url": "https://data.consejeria.cdmx.gob.mx/portal_old/uploads/gacetas/793f2f7df8f218179a917b3dd6eccf8f.pdf",
+      "text_path": "reviews/gaceta_cdmx_2026_12/gaceta_2014_codigo_fiscal_2027.txt",
+      "text_sha256": "78ca6e8fa290f94f9417025f013aace00e40e40ab9b58e8a84526e990e088ed0",
+      "pdf_sha256": "252fda80383037d7df1ce2f3fe28dc697330d686625e66f9fe7f00e5cca4825b"
+    },
+    "cdmx_gaceta_2014_rentas_justas": {
+      "jurisdiction": "Ciudad de México",
+      "title": "Decreto por el que se expide la Ley de Relaciones Inquilinarias, Rentas Justas, Razonables y Asequibles de la Ciudad de México",
+      "publication_date": "2026-12-21",
+      "url": "https://data.consejeria.cdmx.gob.mx/portal_old/uploads/gacetas/e446a55fae189bdac87293c8d565ffcf.pdf",
+      "text_path": "reviews/gaceta_cdmx_2026_12/gaceta_2014_rentas_justas.txt",
+      "text_sha256": "82aa84436b4d2ba58729e3428ddb3fed81cf1b5c435067e547860fff04bcfbd3",
+      "pdf_sha256": "1b07383e178c586bb20c8066c00195c810dcaac4a02c8ff09da7662b38596290"
+    }
+  },
+  "withdrawn_entries": [
+    {
+      "id": "vl_08_chihuahua_codigo_municipal_transitory_cuarto_11",
+      "title_es": "Chihuahua Código Municipal: regidurías directas (proceso 2026-2027)",
+      "withdrawn_date": "2026-12-27",
+      "reason_code": "repealed",
+      "reason_es": "Derogado expresamente por el Artículo Tercero del Decreto No. LXVIII/RFLYC/0558/2026 VIII P.E., publicado en el P.O.E. de Chihuahua No. 51 E.E. del 30 de junio de 2026.",
+      "source_url": "https://www.congresochihuahua2.gob.mx/biblioteca/codigos/archivosCodigos/70.pdf",
+      "source_sha256": "b768880685aee7ad1a883bf71a175a40ea75d9a4546f6042391105be222f0867",
+      "replaced_by": null
+    },
+    {
+      "id": "vl_13_durango_ley_organica_municipal_transitory_quinto",
+      "title_es": "Durango Ley Municipal: alternancia de género tras proceso 2028",
+      "withdrawn_date": "2026-12-27",
+      "reason_code": "invalidated_scjn",
+      "reason_es": "Invalidado por la SCJN el 28 de septiembre de 2026 en la Acción de Inconstitucionalidad 66/2026 y sus acumuladas 82/2026, 85/2026 y 87/2026, publicada en el P.O. de Durango No. 91 Bis el 12 de noviembre de 2026.",
+      "source_url": "https://periodicooficial.durango.gob.mx/periodicos/includes/detalle?uid=f40acaf6-2f25-4347-abaa-d720c83587cf",
+      "source_sha256": "02861f2272001d4c895fc6ac192656d619fa0aa88750cda0a2bfb564f247659e",
+      "replaced_by": null
+    },
+    {
+      "id": "vl_22_tamaulipas_codigo_municipal_transitory_segundo_38",
+      "title_es": "Tamaulipas Código Municipal: nepotismo (2026-2027) y no reelección (2030)",
+      "withdrawn_date": "2026-12-27",
+      "reason_code": "duplicate",
+      "reason_es": "Duplicado de vl_24_tamaulipas_constitucion_transitory_segundo_85: el Transitorio Segundo del decreto P.O. 29 mayo 2026 refiere a los artículos 25, 30, 79 y 130 de la Constitución estatal (no del Código Municipal).",
+      "source_url": null,
+      "source_sha256": null,
+      "replaced_by": "vl_24_tamaulipas_constitucion_transitory_segundo_85"
+    },
+    {
+      "id": "vl_30_yucatan_codigo_civil_transitory_primero_13",
+      "title_es": "Yucatán Código Civil: remisión diferida a arts. 63 y 65 de Hacienda",
+      "withdrawn_date": "2026-12-27",
+      "reason_code": "duplicate",
+      "reason_es": "Duplicado de vl_34_yucatan_ley_de_hacienda_transitory_primero_23: el decreto D.O. Yucatán 7 jun 2022 solo difiere al 30 sep 2030 el párrafo primero del art. 63 y la fracción VI del art. 65 de la Ley General de Hacienda; el Código Civil entró en vigor a los 45 días.",
+      "source_url": "https://www.congresoyucatan.gob.mx/legislacion/leyes",
+      "source_sha256": "2f95078249975f33ac377a6c116eefa6299886761f62f405e4121281d775d8a4",
+      "replaced_by": "vl_34_yucatan_ley_de_hacienda_transitory_primero_23"
+    },
+    {
+      "id": "vl_31_yucatan_codigo_de_familia_transitory_primero_10",
+      "title_es": "Yucatán Código de Familia: remisión diferida a arts. 63 y 65 de Hacienda",
+      "withdrawn_date": "2026-12-27",
+      "reason_code": "duplicate",
+      "reason_es": "Duplicado de vl_34_yucatan_ley_de_hacienda_transitory_primero_23: el decreto D.O. Yucatán 7 jun 2022 solo difiere al 30 sep 2030 los arts. 63 párr. 1 y 65 fr. VI de la Ley General de Hacienda; el Código de Familia entró en vigor a los 45 días.",
+      "source_url": "https://www.congresoyucatan.gob.mx/legislacion/leyes",
+      "source_sha256": "d266ef8d1fcf205991fa064ede3f8f118aac1083610d905275633b9c17381ea3",
+      "replaced_by": "vl_34_yucatan_ley_de_hacienda_transitory_primero_23"
+    }
+  ]
 }

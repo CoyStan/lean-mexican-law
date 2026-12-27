@@ -189,6 +189,9 @@ class CalendarioParityTests(unittest.TestCase):
             "ics_eligible": True,
             "title_es": "Acuerdo de prueba: inicio en febrero de 2027",
             "summary_es": "El acuerdo fija el 1 de febrero de 2027 como fecha de entrada en vigor.",
+            "applies_to_es": "Sujetos obligados por el acuerdo de prueba.",
+            "action_es": None,
+            "sequence": 0,
             "source_kind": "dof_instrument",
             "source_ref": "DOF 2026-12-25 (Transitorio Primero)",
             "quote": quote,
@@ -228,8 +231,40 @@ class CalendarioParityTests(unittest.TestCase):
         self.assertEqual(run_write.returncode, 0, run_write.stderr)
         run = self.run_parity()
         self.assertEqual(run.returncode, 0, run.stderr)
-        self.assertIn("103 entries", run.stdout)
+        self.assertIn("102 entries", run.stdout)
         self.assertIn("842 DOF notices", run.stdout)
+
+    def test_missing_email_fields_or_bad_state_quote_fails(self):
+        # 1. Missing applies_to_es fails.
+        cal = json.loads(self.orig_cal)
+        cal["entries"][0]["applies_to_es"] = ""
+        self.cal_path.write_text(json.dumps(cal, ensure_ascii=False, indent=2) + "\n", "utf8")
+        run = self.run_parity()
+        self.assertNotEqual(run.returncode, 0)
+        self.assertIn("applies_to_es", run.stderr)
+
+        # 2. State instrument with altered quote fails verbatim check.
+        cal = json.loads(self.orig_cal)
+        st_entry = next(e for e in cal["entries"] if e["source_kind"] == "state_instrument")
+        st_entry["quote"] = st_entry["quote"] + " (alterado)"
+        st_entry["quote_sha256"] = sha256_text(st_entry["quote"])
+        self.cal_path.write_text(json.dumps(cal, ensure_ascii=False, indent=2) + "\n", "utf8")
+        run = self.run_parity()
+        self.assertNotEqual(run.returncode, 0)
+        self.assertIn(st_entry["id"], run.stderr)
+
+    def test_audit_file_covers_all_original_and_active_entries(self):
+        cal = json.loads(self.orig_cal)
+        aud = json.loads((self.copy / "reviews" / "calendario_auditoria_2026_12.json").read_text("utf8"))
+        orig = [r for r in aud["entries"] if r["origin"] == "original_102"]
+        self.assertEqual(len(orig), 102)
+        s = aud["summary"]
+        self.assertEqual(s["correct"] + s["corrected"] + s["could_not_check"], 102)
+        active_ids = {e["id"] for e in cal["entries"]}
+        withdrawn_ids = {w["id"] for w in cal["withdrawn_entries"]}
+        aud_ids = {r["id"] for r in aud["entries"]}
+        self.assertEqual(active_ids | withdrawn_ids, aud_ids)
+        self.assertFalse(active_ids & withdrawn_ids)
 
 
 class CalendarDofIndexIncrementalTests(unittest.TestCase):
