@@ -693,7 +693,7 @@ def check_calendario_2027_parity() -> None:
     import hashlib
     from collections import Counter
 
-    min_entries = 102
+    min_entries = 101
     min_notices = 841
     min_cutoff = "2026-12-24"
     iso_re = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -783,6 +783,27 @@ def check_calendario_2027_parity() -> None:
     assert set(texts) == {e["dof_code"] for e in entries if e["source_kind"] == "dof_instrument"}
     assert cal["totals"]["distinct_instruments"] == len(texts)
 
+    state_instruments = cal.get("state_instruments", {})
+    state_texts = {}
+    for sid, doc in state_instruments.items():
+        assert re.fullmatch(r"[a-z0-9_]+", sid), sid
+        publication = date.fromisoformat(doc["publication_date"])
+        assert publication <= cutoff, (sid, doc["publication_date"], cal["cutoff_date"])
+        assert doc["url"].startswith("https://"), sid
+        raw = (ROOT / doc["text_path"]).read_bytes()
+        assert hashlib.sha256(raw).hexdigest() == doc["text_sha256"], sid
+        assert hex64_re.match(doc["pdf_sha256"]), sid
+        state_texts[sid] = " ".join(raw.decode("utf8").split())
+    assert set(state_texts) == {e["state_instrument_id"] for e in entries if e["source_kind"] == "state_instrument"}
+
+    withdrawn = cal.get("withdrawn_entries", [])
+    withdrawn_ids = [w["id"] for w in withdrawn]
+    assert len(withdrawn_ids) == len(set(withdrawn_ids)), "Duplicate withdrawn_entries IDs"
+    assert not (set(withdrawn_ids) & set(ids)), "Withdrawn entry still present in active entries"
+    for w in withdrawn:
+        assert w.get("reason_code") in ("repealed", "invalidated_scjn", "duplicate", "superseded"), w["id"]
+        assert w.get("reason_es") and iso_re.match(w.get("withdrawn_date", "")), w["id"]
+
     coverage = json.loads((ROOT / cal["pinned_sources"]["dof_index"]).read_text("utf8"))
     assert coverage["base_commit"] == cal["base_commit"]
     assert coverage["since"] == "2026-11-13"
@@ -833,6 +854,11 @@ def check_calendario_2027_parity() -> None:
             if "anchor_quote" in e:
                 assert e["anchor_quote"] in texts[code], e["id"]
                 assert hashlib.sha256(e["anchor_quote"].encode()).hexdigest() == e["anchor_quote_sha256"]
+        elif e["source_kind"] == "state_instrument":
+            sid = e["state_instrument_id"]
+            assert "law_id" not in e and "unit_id" not in e
+            assert e["decree_date"] == state_instruments[sid]["publication_date"]
+            assert e["quote"] in state_texts[sid], e["id"]
         else:
             assert e["source_kind"] in ("corpus_enacted", "dof_pinned_decree")
             assert e["law_id"] in gen_law_ids, e["id"]
@@ -840,7 +866,10 @@ def check_calendario_2027_parity() -> None:
         for aid in e.get("affected_law_ids", []):
             assert aid in gen_law_ids, f"Unknown affected_law_id {aid} on {e['id']}"
         assert 0 < len(e["title_es"]) <= 78 and "..." not in e["title_es"], e["title_es"]
-        for txt in (e["title_es"], e["summary_es"]):
+        assert e.get("applies_to_es") and isinstance(e["applies_to_es"], str), f"Missing applies_to_es on {e['id']}"
+        assert e.get("action_es") is None or (isinstance(e["action_es"], str) and e["action_es"].strip()), f"Bad action_es on {e['id']}"
+        assert isinstance(e.get("sequence", 0), int) and e.get("sequence", 0) >= 0, f"Bad sequence on {e['id']}"
+        for txt in (e["title_es"], e["summary_es"], e["applies_to_es"], e.get("action_es") or ""):
             assert "Lean 4" not in txt and "teorema" not in txt.lower() and "—" not in txt, e["id"]
         digest = hashlib.sha256(e["quote"].encode("utf8")).hexdigest()
         assert e["quote_sha256"] == digest, f"SHA-256 mismatch on {e['id']}"
