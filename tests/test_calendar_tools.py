@@ -8,10 +8,25 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+MONTHS_ES = (
+    "",
+    "enero",
+    "febrero",
+    "marzo",
+    "abril",
+    "mayo",
+    "junio",
+    "julio",
+    "agosto",
+    "septiembre",
+    "octubre",
+    "noviembre",
+    "diciembre",
+)
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -136,7 +151,7 @@ class CalendarioParityTests(unittest.TestCase):
 
     def test_cutoff_mismatch_with_index_fails(self):
         cal = json.loads(self.orig_cal)
-        cal["cutoff_date"] = "2026-12-25"
+        cal["cutoff_date"] = (date.fromisoformat(cal["cutoff_date"]) + timedelta(days=1)).isoformat()
         for e in cal["entries"]:
             if e["status"] == "mandato_vencido":
                 e["overdue_days_at_cutoff"] += 1
@@ -147,8 +162,16 @@ class CalendarioParityTests(unittest.TestCase):
     def test_valid_forward_update_passes(self):
         cal = json.loads(self.orig_cal)
         idx = json.loads(self.orig_idx)
-        new_cutoff = "2026-12-26"
-        new_cutoff_ord = date.fromisoformat(new_cutoff).toordinal()
+        orig_entry_count = len(cal["entries"])
+        orig_notice_count = len(idx["notices"])
+        base_cutoff = date.fromisoformat(cal["cutoff_date"])
+        day1 = base_cutoff + timedelta(days=1)
+        day2 = base_cutoff + timedelta(days=2)
+        day1_iso = day1.isoformat()
+        new_cutoff = day2.isoformat()
+        new_cutoff_ord = day2.toordinal()
+        eff_day = max(date(2027, 2, 1), day2 + timedelta(days=30))
+        eff_iso = eff_day.isoformat()
 
         # Advance calendar cutoff, overdue counters, and ics_eligible flags.
         cal["cutoff_date"] = new_cutoff
@@ -159,19 +182,22 @@ class CalendarioParityTests(unittest.TestCase):
             if e["ics_eligible"] and date.fromisoformat(e["effective_date"]).toordinal() <= new_cutoff_ord:
                 e["ics_eligible"] = False
 
-        # Add a synthetic valid DOF instrument on 2026-12-25.
+        # Add a synthetic valid DOF instrument on day1 (base_cutoff + 1 day).
         code = "5899999"
-        quote = "El presente Acuerdo entrará en vigor el 1 de febrero de 2027."
+        quote = (
+            f"El presente Acuerdo entrará en vigor el {eff_day.day} de "
+            f"{MONTHS_ES[eff_day.month]} de {eff_day.year}."
+        )
         note_text = f"ACUERDO de prueba para 2027.\nPRIMERO. {quote}\n"
         note_path = self.copy / "reviews" / "dof_2026_12" / f"nota_{code}.txt"
         note_path.write_text(note_text, "utf8")
         text_sha = sha256_bytes(note_path.read_bytes())
         html_sha = sha256_text("<html>prueba</html>")
-        url = f"https://dof.gob.mx/nota_detalle.php?codigo={code}&fecha=25/12/2026"
+        url = f"https://dof.gob.mx/nota_detalle.php?codigo={code}&fecha={day1:%d/%m/%Y}"
 
         cal["dof_instruments"][code] = {
             "title": "Acuerdo de prueba para 2027.",
-            "publication_date": "2026-12-25",
+            "publication_date": day1_iso,
             "url": url,
             "text_path": f"reviews/dof_2026_12/nota_{code}.txt",
             "text_sha256": text_sha,
@@ -183,17 +209,17 @@ class CalendarioParityTests(unittest.TestCase):
             "level": "federal",
             "jurisdiction": "Federal",
             "materia": "administrativo",
-            "decree_date": "2026-12-25",
-            "effective_date": "2027-02-01",
+            "decree_date": day1_iso,
+            "effective_date": eff_iso,
             "date_precision": "exact_date",
             "ics_eligible": True,
             "title_es": "Acuerdo de prueba: inicio en febrero de 2027",
-            "summary_es": "El acuerdo fija el 1 de febrero de 2027 como fecha de entrada en vigor.",
+            "summary_es": f"El acuerdo fija el {eff_day.day} de {MONTHS_ES[eff_day.month]} de {eff_day.year} como fecha de entrada en vigor.",
             "applies_to_es": "Sujetos obligados por el acuerdo de prueba.",
             "action_es": None,
             "sequence": 0,
             "source_kind": "dof_instrument",
-            "source_ref": "DOF 2026-12-25 (Transitorio Primero)",
+            "source_ref": f"DOF {day1_iso} (Transitorio Primero)",
             "quote": quote,
             "quote_sha256": sha256_text(quote),
             "dof_code": code,
@@ -202,16 +228,17 @@ class CalendarioParityTests(unittest.TestCase):
         cal["totals"] = recount_totals(cal)
 
         idx["through"] = new_cutoff
-        idx["editions"].extend([
-            {"date": "2026-12-25", "edition": "MAT", "url": "https://dof.gob.mx/index.php?year=2026&month=12&day=25&edicion=MAT", "codes": [code]},
-            {"date": "2026-12-25", "edition": "VES", "url": "https://dof.gob.mx/index.php?year=2026&month=12&day=25&edicion=VES", "codes": []},
-            {"date": "2026-12-25", "edition": "EXT", "url": "https://dof.gob.mx/index.php?year=2026&month=12&day=25&edicion=EXT", "codes": []},
-            {"date": "2026-12-26", "edition": "MAT", "url": "https://dof.gob.mx/index.php?year=2026&month=12&day=26&edicion=MAT", "codes": []},
-            {"date": "2026-12-26", "edition": "VES", "url": "https://dof.gob.mx/index.php?year=2026&month=12&day=26&edicion=VES", "codes": []},
-            {"date": "2026-12-26", "edition": "EXT", "url": "https://dof.gob.mx/index.php?year=2026&month=12&day=26&edicion=EXT", "codes": []},
-        ])
+        for d, mat_codes in ((day1, [code]), (day2, [])):
+            d_iso = d.isoformat()
+            for ed in ("MAT", "VES", "EXT"):
+                idx["editions"].append({
+                    "date": d_iso,
+                    "edition": ed,
+                    "url": f"https://dof.gob.mx/index.php?year={d:%Y}&month={d:%m}&day={d:%d}&edicion={ed}",
+                    "codes": mat_codes if ed == "MAT" else [],
+                })
         idx["notices"].append({
-            "date": "2026-12-25",
+            "date": day1_iso,
             "edition": "MAT",
             "code": code,
             "title": "Acuerdo de prueba para 2027.",
@@ -221,7 +248,7 @@ class CalendarioParityTests(unittest.TestCase):
             "entries": ["fed_acuerdo_prueba_2027"],
             "reason": "Calendario. Acuerdo de prueba: inicio en febrero de 2027",
             "quote": quote,
-            "dates_for_review": ["2027-02-01"],
+            "dates_for_review": [eff_iso],
             "clauses": [f"PRIMERO. {quote}"],
         })
 
@@ -231,8 +258,8 @@ class CalendarioParityTests(unittest.TestCase):
         self.assertEqual(run_write.returncode, 0, run_write.stderr)
         run = self.run_parity()
         self.assertEqual(run.returncode, 0, run.stderr)
-        self.assertIn("102 entries", run.stdout)
-        self.assertIn("842 DOF notices", run.stdout)
+        self.assertIn(f"{orig_entry_count + 1} entries", run.stdout)
+        self.assertIn(f"{orig_notice_count + 1} DOF notices", run.stdout)
 
     def test_missing_email_fields_or_bad_state_quote_fails(self):
         # 1. Missing applies_to_es fails.
@@ -263,7 +290,14 @@ class CalendarioParityTests(unittest.TestCase):
         active_ids = {e["id"] for e in cal["entries"]}
         withdrawn_ids = {w["id"] for w in cal["withdrawn_entries"]}
         aud_ids = {r["id"] for r in aud["entries"]}
-        self.assertEqual(active_ids | withdrawn_ids, aud_ids)
+        audit_date = aud["audit_date"]
+        # Every entry in the Dec 27 audit snapshot remains accounted for (either active or withdrawn).
+        self.assertTrue(aud_ids <= (active_ids | withdrawn_ids), aud_ids - (active_ids | withdrawn_ids))
+        # Every active entry published on or before the audit snapshot date (or without a decree_date) is covered.
+        pre_audit_active_ids = {
+            e["id"] for e in cal["entries"] if e.get("decree_date") is None or e["decree_date"] <= audit_date
+        }
+        self.assertTrue(pre_audit_active_ids <= aud_ids, pre_audit_active_ids - aud_ids)
         self.assertFalse(active_ids & withdrawn_ids)
 
 
@@ -275,24 +309,35 @@ class CalendarDofIndexIncrementalTests(unittest.TestCase):
         existing_raw = existing_path.read_text("utf8")
         existing = json.loads(existing_raw)
 
+        existing_through = date.fromisoformat(existing["through"])
+        day1 = existing_through + timedelta(days=1)
+        day2 = existing_through + timedelta(days=2)
+        day1_compact = day1.strftime("%Y%m%d")
+        day2_compact = day2.strftime("%Y%m%d")
+        day1_dmy = day1.strftime("%d/%m/%Y")
+        new_through = day2.isoformat()
+        earlier_through = (existing_through - timedelta(days=1)).isoformat()
+        review_day = day2 + timedelta(days=20)
+
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             cache = tmp_path / "cache"
             cache.mkdir()
-            # Provide cached pages ONLY for 2026-12-25 and 2026-12-26 (zero files for past days).
+            # Provide cached pages ONLY for day1 and day2 (zero files for past days).
             code = "5899998"
-            (cache / "20261225MAT").write_text(
-                f'<html><body><a href="nota_detalle.php?codigo={code}&fecha=25/12/2026">Acuerdo de prueba 2027</a></body></html>',
+            (cache / f"{day1_compact}MAT").write_text(
+                f'<html><body><a href="nota_detalle.php?codigo={code}&fecha={day1_dmy}">Acuerdo de prueba 2027</a></body></html>',
                 "utf8",
             )
-            (cache / "20261225VES").write_text("<html><body>Sin publicaciones</body></html>", "utf8")
-            (cache / "20261225EXT").write_text("<html><body>Sin publicaciones</body></html>", "utf8")
-            (cache / "20261226MAT").write_text("<html><body>Sin publicaciones</body></html>", "utf8")
-            (cache / "20261226VES").write_text("<html><body>Sin publicaciones</body></html>", "utf8")
-            (cache / "20261226EXT").write_text("<html><body>Sin publicaciones</body></html>", "utf8")
+            (cache / f"{day1_compact}VES").write_text("<html><body>Sin publicaciones</body></html>", "utf8")
+            (cache / f"{day1_compact}EXT").write_text("<html><body>Sin publicaciones</body></html>", "utf8")
+            (cache / f"{day2_compact}MAT").write_text("<html><body>Sin publicaciones</body></html>", "utf8")
+            (cache / f"{day2_compact}VES").write_text("<html><body>Sin publicaciones</body></html>", "utf8")
+            (cache / f"{day2_compact}EXT").write_text("<html><body>Sin publicaciones</body></html>", "utf8")
             (cache / f"{code}.html").write_text(
                 "<html><body><div id='DivDetalleNota'><p>ACUERDO de prueba 2027.</p>"
-                "<p>TRANSITORIOS</p><p>Primero. Entrará en vigor el 15 de enero de 2027.</p>"
+                f"<p>TRANSITORIOS</p><p>Primero. Entrará en vigor el {review_day.day} de "
+                f"{MONTHS_ES[review_day.month]} de {review_day.year}.</p>"
                 "</div>En el documento que usted</body></html>",
                 "utf8",
             )
@@ -312,7 +357,7 @@ class CalendarDofIndexIncrementalTests(unittest.TestCase):
                     str(ROOT / "tools" / "calendar_dof_index.py"),
                     "--cache", str(cache),
                     "--existing", str(existing_path),
-                    "--through", "2026-12-26",
+                    "--through", new_through,
                     "--out", str(out),
                     "--delay", "0",
                 ],
@@ -326,11 +371,11 @@ class CalendarDofIndexIncrementalTests(unittest.TestCase):
             updated_raw = out.read_text("utf8")
             updated = json.loads(updated_raw)
             self.assertEqual(updated["since"], existing["since"])
-            self.assertEqual(updated["through"], "2026-12-26")
+            self.assertEqual(updated["through"], new_through)
             self.assertEqual(len(updated["editions"]), len(existing["editions"]) + 6)
             self.assertEqual(len(updated["notices"]), len(existing["notices"]) + 1)
             self.assertEqual(updated["notices"][-1]["code"], code)
-            self.assertEqual(updated["notices"][-1]["dates_for_review"], ["2027-01-15"])
+            self.assertEqual(updated["notices"][-1]["dates_for_review"], [review_day.isoformat()])
 
             # Every past edition and past notice record must be byte-identical to the original JSON.
             old_editions_bytes = json.dumps(existing["editions"], ensure_ascii=False, indent=2).encode("utf8")
@@ -372,7 +417,7 @@ class CalendarDofIndexIncrementalTests(unittest.TestCase):
                     str(ROOT / "tools" / "calendar_dof_index.py"),
                     "--cache", str(empty_cache),
                     "--existing", str(existing_path),
-                    "--through", "2026-12-23",
+                    "--through", earlier_through,
                     "--out", str(tmp_path / "back.json"),
                 ],
                 cwd=ROOT,
