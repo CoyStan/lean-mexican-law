@@ -63,22 +63,25 @@ def primaCapDaily (z : WageZone) : Centavos :=
 def cappedPrimaDaily (z : WageZone) (dailyWage : Centavos) : Centavos :=
   min dailyWage (primaCapDaily z)
 
-/-- Statutory separation categories governed by LFT Art. 162 fr. III. -/
+/-- Statutory separation categories governed by LFT Arts. 50, 51, 52 and 162 fr. III. -/
 inductive SeparationKind where
   | voluntaryResignation
   | unjustifiedDismissal
   | justifiedDismissal
+  | rescisionImputablePatron
   deriving Repr, DecidableEq
 
 /-- LFT Art. 162 prima de antigüedad for `years` completed years of service.
     Voluntary resignation requires at least 15 completed years (fr. III); dismissals
-    (justified or unjustified) pay from year 1. -/
+    (justified or unjustified) and employer-attributable rescission (Arts. 51/52,
+    *separación por causa justificada*) pay from year 1. -/
 def primaAntiguedad (z : WageZone) (k : SeparationKind) (dailyWage : Centavos) (years : Nat) : Centavos :=
   match k with
   | .voluntaryResignation =>
     if years < 15 then 0 else 12 * years * cappedPrimaDaily z dailyWage
   | .unjustifiedDismissal => 12 * years * cappedPrimaDaily z dailyWage
   | .justifiedDismissal => 12 * years * cappedPrimaDaily z dailyWage
+  | .rescisionImputablePatron => 12 * years * cappedPrimaDaily z dailyWage
 
 /-- LFT Art. 48 / Art. 50 constitutional indemnity: 3 months (`90` days of integrated daily wage). -/
 def constitutionalIndemnity (dailyIntegratedWage : Centavos) : Centavos :=
@@ -144,12 +147,14 @@ theorem prima_antiguedad_cap_universal (z : WageZone) (k : SeparationKind) (w y 
         exact Nat.mul_le_mul_left (12 * y) hle
     | unjustifiedDismissal => exact Nat.mul_le_mul_left (12 * y) hle
     | justifiedDismissal => exact Nat.mul_le_mul_left (12 * y) hle
+    | rescisionImputablePatron => exact Nat.mul_le_mul_left (12 * y) hle
   · intro hw hk
     have hcap : cappedPrimaDaily z w = primaCapDaily z := Nat.min_eq_right hw
     cases k with
     | voluntaryResignation => exact absurd rfl hk
     | unjustifiedDismissal => simp [primaAntiguedad, hcap]
     | justifiedDismissal => simp [primaAntiguedad, hcap]
+    | rescisionImputablePatron => simp [primaAntiguedad, hcap]
 
 /-! ## 3. Border-Zone Tax Crossover (LFT Art. 486 vs. LISR Art. 93 fr. XIII) -/
 
@@ -235,5 +240,41 @@ theorem severance_uma_erosion_2026 :
     severanceExemptLiteral .zlfn 1 = 3967830 ∧
     severanceExemptLiteral .general 1 - severanceExemptUma 1 = 1779570 ∧
     severanceExemptLiteral .zlfn 1 - severanceExemptUma 1 = 2912040 := by decide
+
+/-! ## 6. Employer-Attributable Rescission (LFT Arts. 51, 52, 50 frs. II & III, 162 fr. III) -/
+
+/-- LFT Art. 50 fr. II indemnity for indefinite-term contracts: 20 days of integrated daily
+    salary per completed year of service. -/
+def indemnity20DaysPerYear (dailyIntegratedWage : Centavos) (years : Nat) : Centavos :=
+  20 * years * dailyIntegratedWage
+
+/-- Total statutory separation payout (indemnities + prima de antigüedad) under LFT Art. 52 ->
+    Art. 50 frs. II & III (indefinite contract) + Art. 162 fr. III (*separación por causa
+    justificada*, no 15-year minimum). -/
+def totalSeparationRescisionPatron (z : WageZone) (dailyWage dailyIntegratedWage : Centavos)
+    (years : Nat) : Centavos :=
+  constitutionalIndemnity dailyIntegratedWage +
+    indemnity20DaysPerYear dailyIntegratedWage years +
+    primaAntiguedad z .rescisionImputablePatron dailyWage years
+
+/-- Under LFT Arts. 51, 52, 50 frs. II & III, and 162 fr. III, employer-attributable rescission
+    on an indefinite-term contract yields at least `90` days SDI + `20` days/year SDI +
+    prima de antigüedad (with no 15-year minimum), strictly exceeding voluntary resignation
+    under 15 years (`$0.00`) for any positive integrated daily wage. -/
+theorem rescision_imputable_patron_exceeds_voluntary_under_15
+    (z : WageZone) (w sdi years : Nat) (hsdi : 0 < sdi) (hy : years < 15) :
+    primaAntiguedad z .voluntaryResignation w years = 0 ∧
+    totalSeparationRescisionPatron z w sdi years =
+      90 * sdi + 20 * years * sdi + primaAntiguedad z .rescisionImputablePatron w years ∧
+    90 * sdi + 20 * years * sdi ≤ totalSeparationRescisionPatron z w sdi years ∧
+    primaAntiguedad z .voluntaryResignation w years <
+      totalSeparationRescisionPatron z w sdi years := by
+  have hvol : primaAntiguedad z .voluntaryResignation w years = 0 := by
+    simp [primaAntiguedad, hy]
+  refine ⟨hvol, rfl, Nat.le_add_right _ _, ?_⟩
+  rw [hvol]
+  unfold totalSeparationRescisionPatron constitutionalIndemnity indemnity20DaysPerYear
+  have h90 : 0 < 90 * sdi := Nat.mul_pos (by decide) hsdi
+  exact Nat.lt_of_lt_of_le h90 (Nat.le_trans (Nat.le_add_right _ _) (Nat.le_add_right _ _))
 
 end MxLaw.LiquidacionLft

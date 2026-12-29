@@ -88,6 +88,7 @@ three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) appears.
 #print axioms MxLaw.LiquidacionLft.voluntary_resignation_15yr_cliff_general
 #print axioms MxLaw.LiquidacionLft.prima_antiguedad_general_exempt_vs_zlfn_taxable
 #print axioms MxLaw.LiquidacionLft.art48_backpay_cap_vs_uncapped
+#print axioms MxLaw.LiquidacionLft.rescision_imputable_patron_exceeds_voluntary_under_15
 
 #print axioms MxLaw.Art54Pluris.supermajority_exact_threshold
 #print axioms MxLaw.Art54Pluris.coalition_vs_party_supermajority_divergence

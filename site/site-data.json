@@ -39,7 +39,7 @@
     "hand_modules": 30,
     "formal_modules": 27,
     "mutation_tests": 8,
-    "audited_theorems": 201,
+    "audited_theorems": 202,
     "proposals_total": 25,
     "proposals_hygiene": 14,
     "proposals_alternatives": 11,
@@ -15525,21 +15525,28 @@
       "module": "LiquidacionLft",
       "theorem": "voluntary_resignation_15yr_cliff_general",
       "file": "MxLaw/LiquidacionLft.lean",
-      "line": 105
+      "line": 108
     },
     {
       "full_name": "MxLaw.LiquidacionLft.prima_antiguedad_general_exempt_vs_zlfn_taxable",
       "module": "LiquidacionLft",
       "theorem": "prima_antiguedad_general_exempt_vs_zlfn_taxable",
       "file": "MxLaw/LiquidacionLft.lean",
-      "line": 160
+      "line": 165
     },
     {
       "full_name": "MxLaw.LiquidacionLft.art48_backpay_cap_vs_uncapped",
       "module": "LiquidacionLft",
       "theorem": "art48_backpay_cap_vs_uncapped",
       "file": "MxLaw/LiquidacionLft.lean",
-      "line": 192
+      "line": 197
+    },
+    {
+      "full_name": "MxLaw.LiquidacionLft.rescision_imputable_patron_exceeds_voluntary_under_15",
+      "module": "LiquidacionLft",
+      "theorem": "rescision_imputable_patron_exceeds_voluntary_under_15",
+      "file": "MxLaw/LiquidacionLft.lean",
+      "line": 264
     },
     {
       "full_name": "MxLaw.Art54Pluris.supermajority_exact_threshold",

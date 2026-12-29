@@ -66,7 +66,8 @@ theorem totals_add_up (p : ParametrosLiquidacion) (e : EntradaLiquidacion) :
     let r := calcularLiquidacionCon p e
     r.totalBruto = r.finiquitoBruto + r.separacionBruto ∧
     r.finiquitoBruto =
-      r.salariosPendientes + r.aguinaldoProporcional + r.vacacionesTotal + r.primaVacacional ∧
+      r.salariosPendientes + r.aguinaldoProporcional + r.vacacionesTotal + r.primaVacacional +
+        r.fondoAhorro ∧
     r.separacionBruto =
       r.indemnizacion90Dias + r.indemnizacion20DiasMonto + r.primaAntiguedadMonto := by
   exact ⟨rfl, rfl, rfl⟩
