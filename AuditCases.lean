@@ -33,6 +33,12 @@ Kept strictly separate from `Audit.lean` (core enacted-law metrics) and
 #print axioms Cases.LiquidacionLaboral.prima_antiguedad_enero_2027_no_menor_2026
 #print axioms Cases.LiquidacionLaboral.casoDespido10Anios_comparacion_2026_vs_enero_2027
 #print axioms Cases.LiquidacionLaboral.casoZlfn10Anios_comparacion_2026_vs_enero_2027
+#print axioms Cases.LiquidacionLaboral.rescision_imputable_patron_supera_renuncia_menor_15
+#print axioms Cases.LiquidacionLaboral.prestaciones_ya_pagadas_anulan_renglones
+#print axioms Cases.LiquidacionLaboral.fondo_ahorro_exento_pasa_uno_a_uno_al_neto
+#print axioms Cases.LiquidacionLaboral.casoRescisionImputablePatron4Anios
+#print axioms Cases.LiquidacionLaboral.casoDespidoDiciembrePrestacionesPagadas
+#print axioms Cases.LiquidacionLaboral.casoRenunciaConFondoAhorroExento
 
 #print axioms Cases.JornadaLaboral2027.corpus_jornada_2027_verificado
 #print axioms Cases.JornadaLaboral2027.jornada_ordinaria_decreciente_2026_2030

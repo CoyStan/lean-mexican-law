@@ -14,7 +14,7 @@ finiquito, ISR withholding estimation, and labor prescription rules grounded in:
 - **Ley Federal del Trabajo (`reforma-laboral`, edition `2026-05-14`):**
   Arts. `48, 49, 50, 51, 52, 76, 80, 84, 87, 89, 162, 485, 486, 516, 518, 521, 522`.
 - **Ley del Impuesto sobre la Renta (`lisr`, edition `2026-11-13`):**
-  Arts. `93` (frs. XIII and XIV), `95`, `96`.
+  Arts. `27` (fr. XI), `93` (frs. XI, XIII and XIV), `95`, `96`.
 - **Official 2026 pinned external parameters** (recorded with exact URL, retrieval date, and
   SHA-256 in `reviews/liquidacion_laboral/sources_manifest.json`):
   - CONASAMI 2026 Salarios Minimos (`$315.04/day` General, `$440.87/day` ZLFN, eff. `2026-01-01`).
@@ -116,12 +116,12 @@ def lftKeyArticles : List String :=
   ["48", "49", "50", "51", "52", "76", "80", "84", "87", "89",
    "162", "485", "486", "516", "518", "521", "522"]
 
-/-- All 3 active LISR articles modeled by this formal engine. -/
+/-- All 4 active LISR articles modeled by this formal engine. -/
 def lisrKeyArticles : List String :=
-  ["93", "95", "96"]
+  ["27", "93", "95", "96"]
 
 /-- Theorem 1: Directly kernel-verified corpus anchoring for enacted LFT (`reforma-laboral`,
-    `2026-05-14`), LISR (`lisr`, `2026-11-13`), active presence and `Nodup` of all 20 cited
+    `2026-05-14`), LISR (`lisr`, `2026-11-13`), active presence and `Nodup` of all 21 cited
     articles, and pinned 2026 official monetary indices and Art. 96 tariff structure. -/
 theorem corpus_lft_lisr_y_parametros_2026_verificados :
     MxLaw.Gen.L_reforma_laboral.law.id = "reforma-laboral" ∧
@@ -335,6 +335,12 @@ def exencionAguinaldoIsr (aguinaldo : Centavos) : Centavos :=
 def exencionPrimaVacacionalIsr (primaVacacional : Centavos) : Centavos :=
   min primaVacacional (15 * uma2026)
 
+/-- LISR Arts. 93 fr. XI and 27 fr. XI: accumulated savings fund balance returned at separation
+    is 100% exempt when the plan meets social-welfare deductibility requirements (general, equal
+    employer/worker match, employer contribution <= 13% of salary and <= 1.3 annual UMA). -/
+def exencionFondoAhorroIsr (fondoAhorro : Centavos) (cumpleRequisitos : Bool) : Centavos :=
+  if cumpleRequisitos then fondoAhorro else 0
+
 /-- Evaluates the pinned 2026 monthly Art. 96 LISR tariff on a taxable monthly base in centavos. -/
 def isrMensualArt96Aux (base : Centavos) : List TramoArt96 → Centavos
   | [] => 0
@@ -385,6 +391,10 @@ structure EntradaLiquidacion where
   prestacionesDiariasFijas : Centavos := 0
   aplica20Dias             : Bool := false
   conciliacionPresentada   : Bool := false
+  aguinaldoYaPagado        : Bool := false
+  primaVacacionalYaPagada  : Bool := false
+  fondoAhorro              : Centavos := 0
+  fondoAhorroExento        : Bool := true
   deriving Repr, DecidableEq
 
 /-- Complete auditable output breakdown in exact integer centavos. -/
@@ -400,6 +410,7 @@ structure ResultadoLiquidacion where
   vacacionesTotal           : Centavos
   primaVacacional           : Centavos
   salariosPendientes        : Centavos
+  fondoAhorro               : Centavos
   finiquitoBruto            : Centavos
   indemnizacion90Dias       : Centavos
   indemnizacion20DiasMonto  : Centavos
@@ -408,6 +419,8 @@ structure ResultadoLiquidacion where
   totalBruto                : Centavos
   exencionAguinaldo         : Centavos
   exencionPrimaVacacional   : Centavos
+  exencionFondoAhorro       : Centavos
+  fondoAhorroGravado        : Centavos
   baseGravableFiniquito     : Centavos
   aniosServicioIsrAplicados : Nat
   exencionSeparacion        : Centavos
@@ -431,12 +444,17 @@ def calcularLiquidacion (e : EntradaLiquidacion) : ResultadoLiquidacion :=
     e.primaVacacionalBps e.prestacionesDiariasFijas
   let basePrima := salarioBasePrima e.zona e.salarioDiario
   let topeAplicado := e.salarioDiario > 2 * smgZona e.zona
-  let agProp := divRound (e.salarioDiario * e.diasAguinaldo * ant.diasAnioCalendario) 365
+  let agProp :=
+    if e.aguinaldoYaPagado then 0
+    else divRound (e.salarioDiario * e.diasAguinaldo * ant.diasAnioCalendario) 365
   let vacPend := e.salarioDiario * e.vacacionesPendientesDias
   let vacProp := divRound (e.salarioDiario * diasVacCurso * ant.diasFraccionAnio) 365
   let vacTotal := vacPend + vacProp
-  let primaVac := divRound (vacTotal * e.primaVacacionalBps) 10000
-  let finBruto := e.salariosPendientes + agProp + vacTotal + primaVac
+  let primaVac :=
+    if e.primaVacacionalYaPagada then 0
+    else divRound (vacTotal * e.primaVacacionalBps) 10000
+  let fondo := e.fondoAhorro
+  let finBruto := e.salariosPendientes + agProp + vacTotal + primaVac + fondo
   let ind90 := indemnizacionConstitucional e.tipo sdi
   let ind20 := indemnizacion20Dias e.tipo e.aplica20Dias sdi ant.aniosCompletos ant.diasFraccionAnio
   let pAnt := primaAntiguedad e.zona e.tipo e.salarioDiario ant.aniosCompletos ant.diasFraccionAnio
@@ -444,7 +462,9 @@ def calcularLiquidacion (e : EntradaLiquidacion) : ResultadoLiquidacion :=
   let totBruto := finBruto + sepBruto
   let exAg := exencionAguinaldoIsr agProp
   let exPv := exencionPrimaVacacionalIsr primaVac
-  let baseFin := e.salariosPendientes + vacTotal + (agProp - exAg) + (primaVac - exPv)
+  let exFondo := exencionFondoAhorroIsr fondo e.fondoAhorroExento
+  let fondoGrav := fondo - exFondo
+  let baseFin := e.salariosPendientes + vacTotal + (agProp - exAg) + (primaVac - exPv) + fondoGrav
   let aniosIsr := aniosServicioIsr ant.aniosCompletos ant.fraccionMayor6Meses
   let exSep := exencionSeparacionIsr sepBruto ant.aniosCompletos ant.fraccionMayor6Meses
   let baseSep := sepBruto - exSep
@@ -466,6 +486,7 @@ def calcularLiquidacion (e : EntradaLiquidacion) : ResultadoLiquidacion :=
   , vacacionesTotal := vacTotal
   , primaVacacional := primaVac
   , salariosPendientes := e.salariosPendientes
+  , fondoAhorro := fondo
   , finiquitoBruto := finBruto
   , indemnizacion90Dias := ind90
   , indemnizacion20DiasMonto := ind20
@@ -474,6 +495,8 @@ def calcularLiquidacion (e : EntradaLiquidacion) : ResultadoLiquidacion :=
   , totalBruto := totBruto
   , exencionAguinaldo := exAg
   , exencionPrimaVacacional := exPv
+  , exencionFondoAhorro := exFondo
+  , fondoAhorroGravado := fondoGrav
   , baseGravableFiniquito := baseFin
   , aniosServicioIsrAplicados := aniosIsr
   , exencionSeparacion := exSep
@@ -668,6 +691,10 @@ private theorem isrSeparacionArt95_le_base (base usmo : Centavos) :
         exact Nat.lt_of_le_of_lt (Nat.add_le_add_right hmul2 (10000 / 2)) (by omega)
       exact Nat.le_of_lt_succ hdiv2
 
+private theorem fin_base_le_bruto (s a ea v p ep f ef : Nat) :
+    s + v + (a - ea) + (p - ep) + (f - ef) ≤ s + a + v + p + f := by
+  omega
+
 /-- Theorem 7: For every valid input, estimated net payout after ISR never exceeds gross payout,
     and computed ISR withholding never exceeds total gross payout (`isrTotal <= totalBruto` and
     `netoEstimado + isrTotal = totalBruto`). -/
@@ -676,59 +703,12 @@ theorem neto_no_supera_bruto (e : EntradaLiquidacion) :
     (calcularLiquidacion e).isrTotal ≤ (calcularLiquidacion e).totalBruto ∧
     (calcularLiquidacion e).netoEstimado + (calcularLiquidacion e).isrTotal =
       (calcularLiquidacion e).totalBruto := by
-  dsimp only [calcularLiquidacion]
-  have hisrFin :
-      isrMensualArt96
-        (e.salariosPendientes +
-          (e.salarioDiario * e.vacacionesPendientesDias +
-            divRound (e.salarioDiario * vacacionesDignasDias ((antiguedadCalendario e.fechaIngreso e.fechaSeparacion).aniosCompletos + 1) * (antiguedadCalendario e.fechaIngreso e.fechaSeparacion).diasFraccionAnio) 365) +
-          (divRound (e.salarioDiario * e.diasAguinaldo * (antiguedadCalendario e.fechaIngreso e.fechaSeparacion).diasAnioCalendario) 365 -
-            exencionAguinaldoIsr (divRound (e.salarioDiario * e.diasAguinaldo * (antiguedadCalendario e.fechaIngreso e.fechaSeparacion).diasAnioCalendario) 365)) +
-          (divRound ((e.salarioDiario * e.vacacionesPendientesDias +
-            divRound (e.salarioDiario * vacacionesDignasDias ((antiguedadCalendario e.fechaIngreso e.fechaSeparacion).aniosCompletos + 1) * (antiguedadCalendario e.fechaIngreso e.fechaSeparacion).diasFraccionAnio) 365) * e.primaVacacionalBps) 10000 -
-            exencionPrimaVacacionalIsr (divRound ((e.salarioDiario * e.vacacionesPendientesDias +
-            divRound (e.salarioDiario * vacacionesDignasDias ((antiguedadCalendario e.fechaIngreso e.fechaSeparacion).aniosCompletos + 1) * (antiguedadCalendario e.fechaIngreso e.fechaSeparacion).diasFraccionAnio) 365) * e.primaVacacionalBps) 10000)))
-      ≤ e.salariosPendientes +
-        divRound (e.salarioDiario * e.diasAguinaldo * (antiguedadCalendario e.fechaIngreso e.fechaSeparacion).diasAnioCalendario) 365 +
-        (e.salarioDiario * e.vacacionesPendientesDias +
-          divRound (e.salarioDiario * vacacionesDignasDias ((antiguedadCalendario e.fechaIngreso e.fechaSeparacion).aniosCompletos + 1) * (antiguedadCalendario e.fechaIngreso e.fechaSeparacion).diasFraccionAnio) 365) +
-        divRound ((e.salarioDiario * e.vacacionesPendientesDias +
-          divRound (e.salarioDiario * vacacionesDignasDias ((antiguedadCalendario e.fechaIngreso e.fechaSeparacion).aniosCompletos + 1) * (antiguedadCalendario e.fechaIngreso e.fechaSeparacion).diasFraccionAnio) 365) * e.primaVacacionalBps) 10000 :=
-    Nat.le_trans (isrMensualArt96_le_base _) (by omega)
-  have hisrSep := Nat.le_trans
-    (isrSeparacionArt95_le_base
-      (indemnizacionConstitucional e.tipo
-        (sdiIntegracion e.salarioDiario e.diasAguinaldo
-          (vacacionesDignasDias ((antiguedadCalendario e.fechaIngreso e.fechaSeparacion).aniosCompletos + 1))
-          e.primaVacacionalBps e.prestacionesDiariasFijas) +
-        indemnizacion20Dias e.tipo e.aplica20Dias
-          (sdiIntegracion e.salarioDiario e.diasAguinaldo
-            (vacacionesDignasDias ((antiguedadCalendario e.fechaIngreso e.fechaSeparacion).aniosCompletos + 1))
-            e.primaVacacionalBps e.prestacionesDiariasFijas)
-          (antiguedadCalendario e.fechaIngreso e.fechaSeparacion).aniosCompletos
-          (antiguedadCalendario e.fechaIngreso e.fechaSeparacion).diasFraccionAnio +
-        primaAntiguedad e.zona e.tipo e.salarioDiario
-          (antiguedadCalendario e.fechaIngreso e.fechaSeparacion).aniosCompletos
-          (antiguedadCalendario e.fechaIngreso e.fechaSeparacion).diasFraccionAnio -
-        exencionSeparacionIsr
-          (indemnizacionConstitucional e.tipo
-            (sdiIntegracion e.salarioDiario e.diasAguinaldo
-              (vacacionesDignasDias ((antiguedadCalendario e.fechaIngreso e.fechaSeparacion).aniosCompletos + 1))
-              e.primaVacacionalBps e.prestacionesDiariasFijas) +
-            indemnizacion20Dias e.tipo e.aplica20Dias
-              (sdiIntegracion e.salarioDiario e.diasAguinaldo
-                (vacacionesDignasDias ((antiguedadCalendario e.fechaIngreso e.fechaSeparacion).aniosCompletos + 1))
-                e.primaVacacionalBps e.prestacionesDiariasFijas)
-              (antiguedadCalendario e.fechaIngreso e.fechaSeparacion).aniosCompletos
-              (antiguedadCalendario e.fechaIngreso e.fechaSeparacion).diasFraccionAnio +
-            primaAntiguedad e.zona e.tipo e.salarioDiario
-              (antiguedadCalendario e.fechaIngreso e.fechaSeparacion).aniosCompletos
-              (antiguedadCalendario e.fechaIngreso e.fechaSeparacion).diasFraccionAnio)
-          (antiguedadCalendario e.fechaIngreso e.fechaSeparacion).aniosCompletos
-          (antiguedadCalendario e.fechaIngreso e.fechaSeparacion).fraccionMayor6Meses)
-      (e.salarioDiario * 30))
-    (Nat.sub_le _ _)
-  have hisrTot := Nat.add_le_add hisrFin hisrSep
+  have hisrFin : (calcularLiquidacion e).isrFiniquito ≤ (calcularLiquidacion e).finiquitoBruto :=
+    Nat.le_trans (isrMensualArt96_le_base _) (fin_base_le_bruto _ _ _ _ _ _ _ _)
+  have hisrSep : (calcularLiquidacion e).isrSeparacion ≤ (calcularLiquidacion e).separacionBruto :=
+    Nat.le_trans (isrSeparacionArt95_le_base _ _) (Nat.sub_le _ _)
+  have hisrTot : (calcularLiquidacion e).isrTotal ≤ (calcularLiquidacion e).totalBruto :=
+    Nat.add_le_add hisrFin hisrSep
   exact ⟨Nat.sub_le _ _, hisrTot, Nat.sub_add_cancel hisrTot⟩
 
 /-- Theorem 8: LFT Arts. 518 and 522 calendar month-addition with month-end clamping across
@@ -1001,12 +981,17 @@ def calcularLiquidacionCon (p : ParametrosLiquidacion) (e : EntradaLiquidacion) 
     e.primaVacacionalBps e.prestacionesDiariasFijas
   let basePrima := salarioBasePrimaCon p e.zona e.salarioDiario
   let topeAplicado := e.salarioDiario > 2 * smgZonaCon p e.zona
-  let agProp := divRound (e.salarioDiario * e.diasAguinaldo * ant.diasAnioCalendario) 365
+  let agProp :=
+    if e.aguinaldoYaPagado then 0
+    else divRound (e.salarioDiario * e.diasAguinaldo * ant.diasAnioCalendario) 365
   let vacPend := e.salarioDiario * e.vacacionesPendientesDias
   let vacProp := divRound (e.salarioDiario * diasVacCurso * ant.diasFraccionAnio) 365
   let vacTotal := vacPend + vacProp
-  let primaVac := divRound (vacTotal * e.primaVacacionalBps) 10000
-  let finBruto := e.salariosPendientes + agProp + vacTotal + primaVac
+  let primaVac :=
+    if e.primaVacacionalYaPagada then 0
+    else divRound (vacTotal * e.primaVacacionalBps) 10000
+  let fondo := e.fondoAhorro
+  let finBruto := e.salariosPendientes + agProp + vacTotal + primaVac + fondo
   let ind90 := indemnizacionConstitucional e.tipo sdi
   let ind20 := indemnizacion20Dias e.tipo e.aplica20Dias sdi ant.aniosCompletos ant.diasFraccionAnio
   let pAnt := primaAntiguedadCon p e.zona e.tipo e.salarioDiario ant.aniosCompletos ant.diasFraccionAnio
@@ -1014,7 +999,9 @@ def calcularLiquidacionCon (p : ParametrosLiquidacion) (e : EntradaLiquidacion) 
   let totBruto := finBruto + sepBruto
   let exAg := exencionAguinaldoIsrCon p agProp
   let exPv := exencionPrimaVacacionalIsrCon p primaVac
-  let baseFin := e.salariosPendientes + vacTotal + (agProp - exAg) + (primaVac - exPv)
+  let exFondo := exencionFondoAhorroIsr fondo e.fondoAhorroExento
+  let fondoGrav := fondo - exFondo
+  let baseFin := e.salariosPendientes + vacTotal + (agProp - exAg) + (primaVac - exPv) + fondoGrav
   let aniosIsr := aniosServicioIsr ant.aniosCompletos ant.fraccionMayor6Meses
   let exSep := exencionSeparacionIsrCon p sepBruto ant.aniosCompletos ant.fraccionMayor6Meses
   let baseSep := sepBruto - exSep
@@ -1036,6 +1023,7 @@ def calcularLiquidacionCon (p : ParametrosLiquidacion) (e : EntradaLiquidacion) 
   , vacacionesTotal := vacTotal
   , primaVacacional := primaVac
   , salariosPendientes := e.salariosPendientes
+  , fondoAhorro := fondo
   , finiquitoBruto := finBruto
   , indemnizacion90Dias := ind90
   , indemnizacion20DiasMonto := ind20
@@ -1044,6 +1032,8 @@ def calcularLiquidacionCon (p : ParametrosLiquidacion) (e : EntradaLiquidacion) 
   , totalBruto := totBruto
   , exencionAguinaldo := exAg
   , exencionPrimaVacacional := exPv
+  , exencionFondoAhorro := exFondo
+  , fondoAhorroGravado := fondoGrav
   , baseGravableFiniquito := baseFin
   , aniosServicioIsrAplicados := aniosIsr
   , exencionSeparacion := exSep
@@ -1200,6 +1190,263 @@ theorem casoZlfn10Anios_comparacion_2026_vs_enero_2027 :
     r26.netoEstimado = 18664969 ∧
     r27.netoEstimado = 19114215 ∧
     r27.netoEstimado - r26.netoEstimado = 449246 := by
+  decide
+
+-- ===========================================================================
+-- 10. V2 COMMUNITY CASES: RESCISION PATRON, ALREADY-PAID BENEFITS & FONDO DE AHORRO
+-- ===========================================================================
+
+/-- Theorem 16: Employer-attributable rescission (LFT Arts. 51, 52, 50 frs. II & III, and 162 fr. III)
+    for an indefinite-term contract yields at least `90` days SDI + `20` days/year SDI +
+    prima de antiguedad (without the 15-year voluntary-resignation minimum), strictly exceeding
+    voluntary resignation under 15 years (`$0.00`) for every positive integrated daily salary. -/
+theorem rescision_imputable_patron_supera_renuncia_menor_15
+    (z : ZonaSalarial) (w sdi : Centavos) (anios frac : Nat)
+    (hsdi : 0 < sdi) (hlt : anios < 15) :
+    indemnizacionConstitucional .rescisionPatron sdi = 90 * sdi ∧
+    20 * anios * sdi ≤ indemnizacion20Dias .rescisionPatron true sdi anios frac ∧
+    12 * anios * smgZona z ≤ primaAntiguedad z .rescisionPatron w anios frac ∧
+    indemnizacionConstitucional .renunciaVoluntaria sdi +
+      indemnizacion20Dias .renunciaVoluntaria true sdi anios frac +
+      primaAntiguedad z .renunciaVoluntaria w anios frac <
+    indemnizacionConstitucional .rescisionPatron sdi +
+      indemnizacion20Dias .rescisionPatron true sdi anios frac +
+      primaAntiguedad z .rescisionPatron w anios frac := by
+  have hren := renuncia_menor_15_sin_prima_ni_indemnizacion z w sdi true anios frac hlt
+  have h20 : 20 * anios * sdi ≤ indemnizacion20Dias .rescisionPatron true sdi anios frac := by
+    unfold indemnizacion20Dias divRound
+    have h365 : (365 : Nat) ≠ 0 := by decide
+    simp only [h365, ↓reduceIte]
+    have hmul : 20 * anios * sdi * 365 ≤ sdi * 20 * (anios * 365 + frac) := by
+      have h1 : 20 * anios * sdi * 365 = sdi * 20 * (anios * 365) := by
+        rw [Nat.mul_right_comm 20 anios sdi, Nat.mul_comm 20 sdi, Nat.mul_assoc (sdi * 20) anios 365]
+      rw [h1]
+      exact Nat.mul_le_mul_left (sdi * 20) (Nat.le_add_right _ _)
+    exact (Nat.le_div_iff_mul_le (by decide)).mpr (Nat.le_trans hmul (Nat.le_add_right _ _))
+  have hpa : 12 * anios * smgZona z ≤ primaAntiguedad z .rescisionPatron w anios frac := by
+    unfold primaAntiguedad divRound
+    have h365 : (365 : Nat) ≠ 0 := by decide
+    simp only [h365, ↓reduceIte]
+    have hbase : smgZona z ≤ salarioBasePrima z w := (prima_antiguedad_topada_dos_smg z w).2
+    have hmul : 12 * anios * smgZona z * 365 ≤ salarioBasePrima z w * 12 * (anios * 365 + frac) := by
+      have h1 : 12 * anios * smgZona z * 365 = smgZona z * 12 * (anios * 365) := by
+        rw [Nat.mul_right_comm 12 anios (smgZona z), Nat.mul_comm 12 (smgZona z),
+          Nat.mul_assoc (smgZona z * 12) anios 365]
+      rw [h1]
+      exact Nat.mul_le_mul (Nat.mul_le_mul_right 12 hbase) (Nat.le_add_right _ _)
+    exact (Nat.le_div_iff_mul_le (by decide)).mpr (Nat.le_trans hmul (Nat.le_add_right _ _))
+  refine ⟨rfl, h20, hpa, ?_⟩
+  rw [hren.1, hren.2.1, hren.2.2]
+  change 0 + 0 + 0 < 90 * sdi + _ + _
+  have h90 : 0 < 90 * sdi := Nat.mul_pos (by decide) hsdi
+  exact Nat.lt_of_lt_of_le h90 (Nat.le_trans (Nat.le_add_right _ _) (Nat.le_add_right _ _))
+
+/-- Theorem 17: Marking aguinaldo (LFT Art. 87) or prima vacacional (LFT Art. 80) as already paid
+    zeros the corresponding payout and ISR exemption lines while preserving accrued vacations and
+    contractual SDI (LFT Arts. 84 and 89). -/
+theorem prestaciones_ya_pagadas_anulan_renglones (e : EntradaLiquidacion) :
+    (calcularLiquidacion { e with aguinaldoYaPagado := true }).aguinaldoProporcional = 0 ∧
+    (calcularLiquidacion { e with aguinaldoYaPagado := true }).exencionAguinaldo = 0 ∧
+    (calcularLiquidacion { e with primaVacacionalYaPagada := true }).primaVacacional = 0 ∧
+    (calcularLiquidacion { e with primaVacacionalYaPagada := true }).exencionPrimaVacacional = 0 ∧
+    (calcularLiquidacion { e with primaVacacionalYaPagada := true }).vacacionesTotal =
+      (calcularLiquidacion e).vacacionesTotal ∧
+    (calcularLiquidacion { e with aguinaldoYaPagado := true, primaVacacionalYaPagada := true }).sdi =
+      (calcularLiquidacion e).sdi := by
+  refine ⟨?_, ?_, ?_, ?_, rfl, rfl⟩ <;>
+    simp [calcularLiquidacion, exencionAguinaldoIsr, exencionPrimaVacacionalIsr]
+
+/-- Theorem 18: Under LISR Arts. 93 fr. XI and 27 fr. XI, an accumulated savings fund
+    (`fondoAhorro`) meeting social-welfare requirements (`fondoAhorroExento = true`) adds `$0.00`
+    additional ISR and passes 1:1 to `totalBruto` and `netoEstimado`. -/
+theorem fondo_ahorro_exento_pasa_uno_a_uno_al_neto (e : EntradaLiquidacion) (f : Centavos) :
+    let e0 := { e with fondoAhorro := 0, fondoAhorroExento := true }
+    let ef := { e with fondoAhorro := f, fondoAhorroExento := true }
+    (calcularLiquidacion ef).exencionFondoAhorro = f ∧
+    (calcularLiquidacion ef).fondoAhorroGravado = 0 ∧
+    (calcularLiquidacion ef).isrTotal = (calcularLiquidacion e0).isrTotal ∧
+    (calcularLiquidacion ef).totalBruto = (calcularLiquidacion e0).totalBruto + f ∧
+    (calcularLiquidacion ef).netoEstimado = (calcularLiquidacion e0).netoEstimado + f := by
+  intro e0 ef
+  have hle0 : (calcularLiquidacion e0).isrTotal ≤ (calcularLiquidacion e0).totalBruto :=
+    (neto_no_supera_bruto e0).2.1
+  have hisr : (calcularLiquidacion ef).isrTotal = (calcularLiquidacion e0).isrTotal := by
+    simp [ef, e0, calcularLiquidacion, exencionFondoAhorroIsr]
+  have hbruto : (calcularLiquidacion ef).totalBruto = (calcularLiquidacion e0).totalBruto + f := by
+    dsimp only [ef, e0, calcularLiquidacion]
+    simp only [Nat.add_zero]
+    exact Nat.add_right_comm _ f _
+  refine ⟨?_, ?_, hisr, hbruto, ?_⟩
+  · simp [ef, calcularLiquidacion, exencionFondoAhorroIsr]
+  · simp [ef, calcularLiquidacion, exencionFondoAhorroIsr]
+  · have hnetEf : (calcularLiquidacion ef).netoEstimado =
+        (calcularLiquidacion ef).totalBruto - (calcularLiquidacion ef).isrTotal := rfl
+    have hnetE0 : (calcularLiquidacion e0).netoEstimado =
+        (calcularLiquidacion e0).totalBruto - (calcularLiquidacion e0).isrTotal := rfl
+    rw [hnetEf, hnetE0, hbruto, hisr]
+    exact Nat.sub_add_comm hle0
+
+/-- Worked Case 4 (v2): Employer-attributable rescission (LFT Arts. 51, 52, 50 frs. II & III,
+    162 fr. III), `$24,000.00/mo` (`$800.00/day`), General zone, `2022-01-15` to `2026-04-15`
+    (4 years, 3 months). Pays 90 days SDI + 20 days/yr SDI + prima de antiguedad (no 15-year
+    minimum, capped at `2 * SMG General`), with 4 years of 90-UMA separation exemption. -/
+def entradaCaso4 : EntradaLiquidacion :=
+  { tipo := .rescisionPatron
+  , zona := .general
+  , salarioDiario := 80000
+  , fechaIngreso := ⟨2022, 1, 15⟩
+  , fechaSeparacion := ⟨2026, 4, 15⟩
+  , diasAguinaldo := 15
+  , primaVacacionalBps := 2500
+  , vacacionesPendientesDias := 0
+  , salariosPendientes := 0
+  , prestacionesDiariasFijas := 0
+  , aplica20Dias := true
+  , conciliacionPresentada := false }
+
+/-- Theorem 19: Exact centavo verification of Worked Case 4 (`casoRescisionImputablePatron4Anios`). -/
+theorem casoRescisionImputablePatron4Anios :
+    let r := calcularLiquidacion entradaCaso4
+    r.antiguedad.aniosCompletos = 4 ∧
+    r.antiguedad.mesesAdicionales = 3 ∧
+    r.antiguedad.diasAdicionales = 0 ∧
+    r.antiguedad.diasFraccionAnio = 90 ∧
+    r.antiguedad.diasAnioCalendario = 105 ∧
+    r.antiguedad.fraccionMayor6Meses = false ∧
+    r.diasVacacionesAnioCurso = 20 ∧
+    r.sdi = 84384 ∧
+    r.salarioBasePrimaDiario = 63008 ∧
+    r.topePrimaAplicado = true ∧
+    r.aguinaldoProporcional = 345205 ∧
+    r.vacacionesTotal = 394521 ∧
+    r.primaVacacional = 98630 ∧
+    r.fondoAhorro = 0 ∧
+    r.finiquitoBruto = 838356 ∧
+    r.indemnizacion90Dias = 7594560 ∧
+    r.indemnizacion20DiasMonto = 7166860 ∧
+    r.primaAntiguedadMonto = 3210819 ∧
+    r.separacionBruto = 17972239 ∧
+    r.totalBruto = 18810595 ∧
+    r.aniosServicioIsrAplicados = 4 ∧
+    r.exencionSeparacion = 4223160 ∧
+    r.baseGravableSeparacion = 13749079 ∧
+    r.usmo = 2400000 ∧
+    r.isrUsmo = 323805 ∧
+    r.tasaEfectivaBps = 1349 ∧
+    r.isrFiniquito = 21466 ∧
+    r.isrSeparacion = 1854751 ∧
+    r.isrTotal = 1876217 ∧
+    r.netoEstimado = 16934378 ∧
+    r.limitePrescripcionArt518 = ⟨2026, 6, 15⟩ ∧
+    r.limitePrescripcionArt516 = ⟨2027, 4, 15⟩ := by
+  decide
+
+/-- Worked Case 5 (v2): December unjustified dismissal where aguinaldo (LFT Art. 87) and prima
+    vacacional (LFT Art. 80) were already paid, `$18,000.00/mo` (`$600.00/day`, below 2x SMG),
+    General zone, `2023-03-01` to `2026-12-22` (3 years, 9 months, 21 days). Aguinaldo and
+    prima vacacional zero out while unused/proportional vacations and contractual SDI stay intact. -/
+def entradaCaso5 : EntradaLiquidacion :=
+  { tipo := .despidoInjustificado
+  , zona := .general
+  , salarioDiario := 60000
+  , fechaIngreso := ⟨2023, 3, 1⟩
+  , fechaSeparacion := ⟨2026, 12, 22⟩
+  , diasAguinaldo := 15
+  , primaVacacionalBps := 2500
+  , vacacionesPendientesDias := 0
+  , salariosPendientes := 0
+  , prestacionesDiariasFijas := 0
+  , aplica20Dias := false
+  , conciliacionPresentada := false
+  , aguinaldoYaPagado := true
+  , primaVacacionalYaPagada := true }
+
+/-- Theorem 20: Exact centavo verification of Worked Case 5 (`casoDespidoDiciembrePrestacionesPagadas`). -/
+theorem casoDespidoDiciembrePrestacionesPagadas :
+    let r := calcularLiquidacion entradaCaso5
+    r.antiguedad.aniosCompletos = 3 ∧
+    r.antiguedad.mesesAdicionales = 9 ∧
+    r.antiguedad.diasAdicionales = 21 ∧
+    r.antiguedad.diasFraccionAnio = 296 ∧
+    r.antiguedad.diasAnioCalendario = 356 ∧
+    r.antiguedad.fraccionMayor6Meses = true ∧
+    r.diasVacacionesAnioCurso = 18 ∧
+    r.sdi = 63205 ∧
+    r.salarioBasePrimaDiario = 60000 ∧
+    r.topePrimaAplicado = false ∧
+    r.aguinaldoProporcional = 0 ∧
+    r.vacacionesTotal = 875836 ∧
+    r.primaVacacional = 0 ∧
+    r.fondoAhorro = 0 ∧
+    r.finiquitoBruto = 875836 ∧
+    r.indemnizacion90Dias = 5688450 ∧
+    r.indemnizacion20DiasMonto = 0 ∧
+    r.primaAntiguedadMonto = 2743890 ∧
+    r.separacionBruto = 8432340 ∧
+    r.totalBruto = 9308176 ∧
+    r.exencionAguinaldo = 0 ∧
+    r.exencionPrimaVacacional = 0 ∧
+    r.baseGravableFiniquito = 875836 ∧
+    r.aniosServicioIsrAplicados = 4 ∧
+    r.exencionSeparacion = 4223160 ∧
+    r.baseGravableSeparacion = 4209180 ∧
+    r.isrFiniquito = 59392 ∧
+    r.isrSeparacion = 457538 ∧
+    r.isrTotal = 516930 ∧
+    r.netoEstimado = 8791246 ∧
+    r.limitePrescripcionArt518 = ⟨2027, 2, 22⟩ ∧
+    r.limitePrescripcionArt516 = ⟨2027, 12, 22⟩ := by
+  decide
+
+/-- Worked Case 6 (v2): Voluntary resignation with `$36,000.00 MXN` exempt accumulated savings fund
+    (LISR Arts. 93 fr. XI and 27 fr. XI), `$21,000.00/mo` (`$700.00/day`), General zone,
+    `2023-06-01` to `2026-08-15` (3 years, 2 months, 14 days). The full savings fund passes 1:1
+    to gross and net with `$0.00` additional ISR. -/
+def entradaCaso6 : EntradaLiquidacion :=
+  { tipo := .renunciaVoluntaria
+  , zona := .general
+  , salarioDiario := 70000
+  , fechaIngreso := ⟨2023, 6, 1⟩
+  , fechaSeparacion := ⟨2026, 8, 15⟩
+  , diasAguinaldo := 15
+  , primaVacacionalBps := 2500
+  , vacacionesPendientesDias := 0
+  , salariosPendientes := 0
+  , prestacionesDiariasFijas := 0
+  , aplica20Dias := false
+  , conciliacionPresentada := false
+  , fondoAhorro := 3600000
+  , fondoAhorroExento := true }
+
+/-- Theorem 21: Exact centavo verification of Worked Case 6 (`casoRenunciaConFondoAhorroExento`). -/
+theorem casoRenunciaConFondoAhorroExento :
+    let r := calcularLiquidacion entradaCaso6
+    r.antiguedad.aniosCompletos = 3 ∧
+    r.antiguedad.mesesAdicionales = 2 ∧
+    r.antiguedad.diasAdicionales = 14 ∧
+    r.antiguedad.diasFraccionAnio = 75 ∧
+    r.antiguedad.diasAnioCalendario = 227 ∧
+    r.antiguedad.fraccionMayor6Meses = false ∧
+    r.diasVacacionesAnioCurso = 18 ∧
+    r.sdi = 73740 ∧
+    r.aguinaldoProporcional = 653014 ∧
+    r.vacacionesTotal = 258904 ∧
+    r.primaVacacional = 64726 ∧
+    r.fondoAhorro = 3600000 ∧
+    r.finiquitoBruto = 4576644 ∧
+    r.separacionBruto = 0 ∧
+    r.totalBruto = 4576644 ∧
+    r.exencionAguinaldo = 351930 ∧
+    r.exencionPrimaVacacional = 64726 ∧
+    r.exencionFondoAhorro = 3600000 ∧
+    r.fondoAhorroGravado = 0 ∧
+    r.baseGravableFiniquito = 559988 ∧
+    r.isrFiniquito = 32056 ∧
+    r.isrSeparacion = 0 ∧
+    r.isrTotal = 32056 ∧
+    r.netoEstimado = 4544588 ∧
+    r.limitePrescripcionArt518 = ⟨2026, 10, 15⟩ ∧
+    r.limitePrescripcionArt516 = ⟨2027, 8, 15⟩ := by
   decide
 
 end Cases.LiquidacionLaboral

@@ -8,7 +8,7 @@
   "lean_verification": {
     "module": "Cases.LiquidacionLaboral",
     "audit_file": "AuditCases.lean",
-    "theorems_count": 15,
+    "theorems_count": 21,
     "axioms_ceiling": [
       "propext",
       "Classical.choice",
@@ -29,7 +29,13 @@
       "Cases.LiquidacionLaboral.parametros_enero_2027_verificados",
       "Cases.LiquidacionLaboral.prima_antiguedad_enero_2027_no_menor_2026",
       "Cases.LiquidacionLaboral.casoDespido10Anios_comparacion_2026_vs_enero_2027",
-      "Cases.LiquidacionLaboral.casoZlfn10Anios_comparacion_2026_vs_enero_2027"
+      "Cases.LiquidacionLaboral.casoZlfn10Anios_comparacion_2026_vs_enero_2027",
+      "Cases.LiquidacionLaboral.rescision_imputable_patron_supera_renuncia_menor_15",
+      "Cases.LiquidacionLaboral.prestaciones_ya_pagadas_anulan_renglones",
+      "Cases.LiquidacionLaboral.fondo_ahorro_exento_pasa_uno_a_uno_al_neto",
+      "Cases.LiquidacionLaboral.casoRescisionImputablePatron4Anios",
+      "Cases.LiquidacionLaboral.casoDespidoDiciembrePrestacionesPagadas",
+      "Cases.LiquidacionLaboral.casoRenunciaConFondoAhorroExento"
     ]
   },
   "question_es": "Formalizacion en aritmetica entera de centavos (Nat) del calculo de liquidacion, finiquito, retencion estimada de ISR y plazos de prescripcion laboral conforme a la LFT (reforma-laboral, edicion 2026-05-14), la LISR (lisr, edicion 2026-11-13) y los parametros oficiales vigentes en 2026 (CONASAMI SMG/SMZLFN, INEGI/DOF UMA y Anexo 8 RMF 2026).",
@@ -63,6 +69,30 @@
       "total_bruto_centavos": 18676926,
       "isr_total_centavos": 84738,
       "neto_estimado_centavos": 18592188
+    },
+    {
+      "id": "casoRescisionImputablePatron4Anios",
+      "label_es": "Rescision imputable al patron (4 anos 3 meses, $24,000/mes, Zona General)",
+      "lean_theorem": "Cases.LiquidacionLaboral.casoRescisionImputablePatron4Anios",
+      "total_bruto_centavos": 18810595,
+      "isr_total_centavos": 1876217,
+      "neto_estimado_centavos": 16934378
+    },
+    {
+      "id": "casoDespidoDiciembrePrestacionesPagadas",
+      "label_es": "Despido en diciembre con aguinaldo y prima ya pagados (3 anos 9 meses 21 dias, $18,000/mes)",
+      "lean_theorem": "Cases.LiquidacionLaboral.casoDespidoDiciembrePrestacionesPagadas",
+      "total_bruto_centavos": 9308176,
+      "isr_total_centavos": 516930,
+      "neto_estimado_centavos": 8791246
+    },
+    {
+      "id": "casoRenunciaConFondoAhorroExento",
+      "label_es": "Renuncia con fondo de ahorro acumulado exento ($36,000, 3 anos 2 meses 14 dias, $21,000/mes)",
+      "lean_theorem": "Cases.LiquidacionLaboral.casoRenunciaConFondoAhorroExento",
+      "total_bruto_centavos": 4576644,
+      "isr_total_centavos": 32056,
+      "neto_estimado_centavos": 4544588
     }
   ]
 }
