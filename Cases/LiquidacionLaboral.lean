@@ -12,7 +12,7 @@ Exact integer-centavo (`Centavos := Nat`, `$0.01 MXN = 1`) formalization of Mexi
 finiquito, ISR withholding estimation, and labor prescription rules grounded in:
 
 - **Ley Federal del Trabajo (`reforma-laboral`, edition `2026-05-14`):**
-  Arts. `48, 49, 50, 51, 52, 76, 80, 84, 87, 89, 162, 485, 486, 516, 518, 521, 522`.
+  Arts. `33, 48, 49, 50, 51, 52, 76, 80, 84, 87, 89, 90, 162, 485, 486, 516, 518, 521, 522`.
 - **Ley del Impuesto sobre la Renta (`lisr`, edition `2026-11-13`):**
   Arts. `27` (fr. XI), `93` (frs. XI, XIII and XIV), `95`, `96`.
 - **Official 2026 pinned external parameters** (recorded with exact URL, retrieval date, and
@@ -111,9 +111,9 @@ def tarifaMensualArt96_2026 : List TramoArt96 :=
 def hasActiveArticle (l : Law) (k : String) : Bool :=
   l.articles.any (fun u => u.key == k && !u.repealed)
 
-/-- All 17 active LFT articles modeled by this formal engine. -/
+/-- All 19 active LFT articles modeled by this formal engine. -/
 def lftKeyArticles : List String :=
-  ["48", "49", "50", "51", "52", "76", "80", "84", "87", "89",
+  ["33", "48", "49", "50", "51", "52", "76", "80", "84", "87", "89", "90",
    "162", "485", "486", "516", "518", "521", "522"]
 
 /-- All 4 active LISR articles modeled by this formal engine. -/
@@ -121,7 +121,7 @@ def lisrKeyArticles : List String :=
   ["27", "93", "95", "96"]
 
 /-- Theorem 1: Directly kernel-verified corpus anchoring for enacted LFT (`reforma-laboral`,
-    `2026-05-14`), LISR (`lisr`, `2026-11-13`), active presence and `Nodup` of all 21 cited
+    `2026-05-14`), LISR (`lisr`, `2026-11-13`), active presence and `Nodup` of all 23 cited
     articles, and pinned 2026 official monetary indices and Art. 96 tariff structure. -/
 theorem corpus_lft_lisr_y_parametros_2026_verificados :
     MxLaw.Gen.L_reforma_laboral.law.id = "reforma-laboral" ∧
@@ -357,6 +357,15 @@ def isrMensualArt96Aux (base : Centavos) : List TramoArt96 → Centavos
 def isrMensualArt96 (base : Centavos) : Centavos :=
   if base = 0 then 0 else isrMensualArt96Aux base tarifaMensualArt96_2026
 
+/-- Art. 96 LISR. Withhold only the increment on this month's ordinary taxable income.
+    Natural subtraction floors a possible one-cent decrease at a rounded bracket boundary. -/
+def isrFiniquitoMarginal (sueldoYaCobradoMes baseFin : Centavos) : Centavos :=
+  isrMensualArt96 (sueldoYaCobradoMes + baseFin) - isrMensualArt96 sueldoYaCobradoMes
+
+theorem isr_marginal_sin_sueldo_previo (f : Centavos) :
+    isrFiniquitoMarginal 0 f = isrMensualArt96 f := by
+  simp [isrFiniquitoMarginal, isrMensualArt96]
+
 /-- Effective withholding rate in basis points (`0..10000`) for Art. 95 / Art. 96 par. 6 LISR:
     `round(isrMensualArt96(usmo) * 10000 / usmo)`. -/
 def tasaEfectivaArt95Bps (usmo : Centavos) : Bps :=
@@ -395,6 +404,7 @@ structure EntradaLiquidacion where
   primaVacacionalYaPagada  : Bool := false
   fondoAhorro              : Centavos := 0
   fondoAhorroExento        : Bool := true
+  sueldoYaCobradoMes       : Centavos := 0
   deriving Repr, DecidableEq
 
 /-- Complete auditable output breakdown in exact integer centavos. -/
@@ -471,7 +481,7 @@ def calcularLiquidacion (e : EntradaLiquidacion) : ResultadoLiquidacion :=
   let usmo := e.salarioDiario * 30
   let isrU := isrMensualArt96 usmo
   let tasaBps := tasaEfectivaArt95Bps usmo
-  let isrFin := isrMensualArt96 baseFin
+  let isrFin := isrFiniquitoMarginal e.sueldoYaCobradoMes baseFin
   let isrSep := isrSeparacionArt95 baseSep usmo
   let isrTot := isrFin + isrSep
   let neto := totBruto - isrTot
@@ -649,6 +659,60 @@ private theorem isrMensualArt96_le_base (base : Nat) :
     split; · omega
     omega
 
+-- Check adjacent brackets at their common boundary. Within a bracket the rate
+-- is at most 100%, so one more centavo adds at most one centavo of tax.
+private def pasosValidos : List TramoArt96 → Bool
+  | [] => true
+  | t :: ts => decide (t.tasaBps ≤ 10000) &&
+    match t.limiteSuperior with
+    | none => true
+    | some sup => decide (isrMensualArt96Aux (sup + 1) ts ≤ isrMensualArt96Aux sup [t] + 1) &&
+        pasosValidos ts
+
+private theorem paso_tramo (n lo tasa cuota : Nat) (h : tasa ≤ 10000) :
+    cuota + divRound ((n + 1 - lo) * tasa) 10000 ≤
+      cuota + divRound ((n - lo) * tasa) 10000 + 1 := by
+  have hm := Nat.mul_le_mul_right tasa (show n + 1 - lo ≤ n - lo + 1 by omega)
+  rw [Nat.succ_mul] at hm
+  simp only [divRound, show (10000 : Nat) ≠ 0 by decide, ↓reduceIte, Nat.reduceDiv]
+  omega
+
+private theorem paso_tarifa (n : Nat) (ts : List TramoArt96) (h : pasosValidos ts = true) :
+    isrMensualArt96Aux (n + 1) ts ≤ isrMensualArt96Aux n ts + 1 := by
+  induction ts with
+  | nil => simp [isrMensualArt96Aux]
+  | cons t ts ih =>
+    simp only [pasosValidos, Bool.and_eq_true, decide_eq_true_eq] at h
+    have paso := paso_tramo n t.limiteInferior t.tasaBps t.cuotaFija h.1
+    cases hs : t.limiteSuperior with
+    | none => simpa only [isrMensualArt96Aux, hs] using paso
+    | some sup =>
+      simp only [hs, Bool.and_eq_true, decide_eq_true_eq] at h
+      by_cases hlt : n < sup
+      · simpa only [isrMensualArt96Aux, hs, show n + 1 ≤ sup from hlt, Nat.le_of_lt hlt, ↓reduceIte] using paso
+      by_cases he : n = sup
+      · subst n
+        simpa [isrMensualArt96Aux, hs, show ¬ sup + 1 ≤ sup from Nat.not_succ_le_self sup] using h.2.1
+      have hgt : ¬ n ≤ sup := by omega
+      simpa only [isrMensualArt96Aux, hs, hgt, show ¬ n + 1 ≤ sup from hlt, ↓reduceIte] using ih h.2.2
+
+private theorem isr_paso (n : Nat) :
+    isrMensualArt96 (n + 1) ≤ isrMensualArt96 n + 1 := by
+  by_cases hn : n = 0
+  · subst n
+    decide
+  simpa only [isrMensualArt96, Nat.succ_ne_zero, hn, ↓reduceIte] using
+    paso_tarifa n tarifaMensualArt96_2026 (by decide)
+
+theorem isr_marginal_acotado (previo f : Centavos) :
+    0 ≤ isrFiniquitoMarginal previo f ∧ isrFiniquitoMarginal previo f ≤ f := by
+  refine ⟨Nat.zero_le _, Nat.sub_le_iff_le_add.mpr ?_⟩
+  induction f with
+  | zero => simp
+  | succ f ih =>
+    rw [Nat.add_succ, Nat.succ_add]
+    exact Nat.le_trans (isr_paso _) (Nat.succ_le_succ ih)
+
 private theorem isrSeparacionArt95_le_base (base usmo : Centavos) :
     isrSeparacionArt95 base usmo ≤ base := by
   unfold isrSeparacionArt95
@@ -704,7 +768,7 @@ theorem neto_no_supera_bruto (e : EntradaLiquidacion) :
     (calcularLiquidacion e).netoEstimado + (calcularLiquidacion e).isrTotal =
       (calcularLiquidacion e).totalBruto := by
   have hisrFin : (calcularLiquidacion e).isrFiniquito ≤ (calcularLiquidacion e).finiquitoBruto :=
-    Nat.le_trans (isrMensualArt96_le_base _) (fin_base_le_bruto _ _ _ _ _ _ _ _)
+    Nat.le_trans (isr_marginal_acotado _ _).2 (fin_base_le_bruto _ _ _ _ _ _ _ _)
   have hisrSep : (calcularLiquidacion e).isrSeparacion ≤ (calcularLiquidacion e).separacionBruto :=
     Nat.le_trans (isrSeparacionArt95_le_base _ _) (Nat.sub_le _ _)
   have hisrTot : (calcularLiquidacion e).isrTotal ≤ (calcularLiquidacion e).totalBruto :=
@@ -959,6 +1023,10 @@ def exencionPrimaVacacionalIsrCon (p : ParametrosLiquidacion) (primaVacacional :
 def isrMensualArt96Con (p : ParametrosLiquidacion) (base : Centavos) : Centavos :=
   if base = 0 then 0 else isrMensualArt96Aux base p.tarifaMensualArt96
 
+/-- Increment in monthly withholding under the selected tariff. -/
+def isrFiniquitoMarginalCon (p : ParametrosLiquidacion) (previo baseFin : Centavos) : Centavos :=
+  isrMensualArt96Con p (previo + baseFin) - isrMensualArt96Con p previo
+
 /-- Effective withholding rate in basis points for Art. 95 / Art. 96 par. 6 LISR under `p`. -/
 def tasaEfectivaArt95BpsCon (p : ParametrosLiquidacion) (usmo : Centavos) : Bps :=
   if usmo = 0 then 0 else divRound (isrMensualArt96Con p usmo * 10000) usmo
@@ -1008,7 +1076,7 @@ def calcularLiquidacionCon (p : ParametrosLiquidacion) (e : EntradaLiquidacion) 
   let usmo := e.salarioDiario * 30
   let isrU := isrMensualArt96Con p usmo
   let tasaBps := tasaEfectivaArt95BpsCon p usmo
-  let isrFin := isrMensualArt96Con p baseFin
+  let isrFin := isrFiniquitoMarginalCon p e.sueldoYaCobradoMes baseFin
   let isrSep := isrSeparacionArt95Con p baseSep usmo
   let isrTot := isrFin + isrSep
   let neto := totBruto - isrTot
@@ -1447,6 +1515,65 @@ theorem casoRenunciaConFondoAhorroExento :
     r.netoEstimado = 4544588 ∧
     r.limitePrescripcionArt518 = ⟨2026, 10, 15⟩ ∧
     r.limitePrescripcionArt516 = ⟨2027, 8, 15⟩ := by
+  decide
+
+-- Illustrative comparisons only. Art. 33 LFT also protects indemnities. These
+-- fractions are not statutory rates or a determination that a waiver is valid.
+inductive Escenario where
+  | completo | tresCuartos | mitad
+  deriving Repr, DecidableEq
+
+def separacionEscenario (monto : Centavos) : Escenario → Centavos
+  | .completo => monto
+  | .tresCuartos => divRound (monto * 75) 100
+  | .mitad => divRound (monto * 50) 100
+
+structure Convenio where
+  finiquito : Centavos
+  separacion : Centavos
+  bruto : Centavos
+  isr : Centavos
+  neto : Centavos
+  deriving Repr, DecidableEq
+
+/-- Round once on indemnities plus seniority premium. Reapply the exemption
+    and the separation tariff, keeping the final pay and its ISR intact. -/
+def escenarioConciliacion (p : ParametrosLiquidacion) (r : ResultadoLiquidacion)
+    (escenario : Escenario) : Convenio :=
+  let sep := separacionEscenario r.separacionBruto escenario
+  let exento := exencionSeparacionIsrCon p sep r.antiguedad.aniosCompletos
+    r.antiguedad.fraccionMayor6Meses
+  let bruto := r.finiquitoBruto + sep
+  let isr := r.isrFiniquito + isrSeparacionArt95Con p (sep - exento) r.usmo
+  ⟨r.finiquitoBruto, sep, bruto, isr, bruto - isr⟩
+
+theorem convenio_conserva_finiquito (p : ParametrosLiquidacion) (r : ResultadoLiquidacion)
+    (e : Escenario) : (escenarioConciliacion p r e).finiquito = r.finiquitoBruto := rfl
+
+theorem convenio_bruto_monotono (p : ParametrosLiquidacion) (r : ResultadoLiquidacion) :
+    (escenarioConciliacion p r .mitad).bruto ≤ (escenarioConciliacion p r .tresCuartos).bruto ∧
+    (escenarioConciliacion p r .tresCuartos).bruto ≤ (escenarioConciliacion p r .completo).bruto := by
+  simp only [escenarioConciliacion, separacionEscenario, divRound, show (100 : Nat) ≠ 0 by decide,
+    ↓reduceIte, Nat.reduceDiv, Nat.add_le_add_iff_left]
+  constructor <;> omega
+
+theorem convenio_completo_coincide (p : ParametrosLiquidacion) (e : EntradaLiquidacion) :
+    let r := calcularLiquidacionCon p e
+    escenarioConciliacion p r .completo =
+      ⟨r.finiquitoBruto, r.separacionBruto, r.totalBruto, r.isrTotal, r.netoEstimado⟩ := rfl
+
+/-- Case 1 with a taxable fortnight already paid. The half scenario falls
+    below the last ordinary monthly salary and switches withholding branches. -/
+def entradaCaso7 : EntradaLiquidacion := { entradaCaso1 with sueldoYaCobradoMes := 1200000 }
+
+theorem casoConciliacionConSueldoPrevio :
+    let r := calcularLiquidacion entradaCaso7
+    let escenario := escenarioConciliacion params2026 r
+    r.baseGravableFiniquito = 869515 ∧ r.isrFiniquito = 158552 ∧
+    r.isrFiniquito - isrMensualArt96 r.baseGravableFiniquito = 99847 ∧
+    escenario .completo = ⟨1390685, 10292105, 11682790, 977253, 10705537⟩ ∧
+    escenario .tresCuartos = ⟨1390685, 7719079, 9109764, 630151, 8479613⟩ ∧
+    escenario .mitad = ⟨1390685, 5146053, 6536738, 223064, 6313674⟩ := by
   decide
 
 end Cases.LiquidacionLaboral

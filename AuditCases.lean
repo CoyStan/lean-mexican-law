@@ -39,6 +39,12 @@ Kept strictly separate from `Audit.lean` (core enacted-law metrics) and
 #print axioms Cases.LiquidacionLaboral.casoRescisionImputablePatron4Anios
 #print axioms Cases.LiquidacionLaboral.casoDespidoDiciembrePrestacionesPagadas
 #print axioms Cases.LiquidacionLaboral.casoRenunciaConFondoAhorroExento
+#print axioms Cases.LiquidacionLaboral.isr_marginal_sin_sueldo_previo
+#print axioms Cases.LiquidacionLaboral.isr_marginal_acotado
+#print axioms Cases.LiquidacionLaboral.convenio_conserva_finiquito
+#print axioms Cases.LiquidacionLaboral.convenio_bruto_monotono
+#print axioms Cases.LiquidacionLaboral.convenio_completo_coincide
+#print axioms Cases.LiquidacionLaboral.casoConciliacionConSueldoPrevio
 
 #print axioms Cases.JornadaLaboral2027.corpus_jornada_2027_verificado
 #print axioms Cases.JornadaLaboral2027.jornada_ordinaria_decreciente_2026_2030
