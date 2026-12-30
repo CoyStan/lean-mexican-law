@@ -1,3 +1,4 @@
+import Cases.Nomina2027
 import Cases.LeyAgraria_PueblosAfromexicanos
 import Cases.LiquidacionLaboral
 import Cases.JornadaLaboral2027
@@ -77,3 +78,19 @@ Kept strictly separate from `Audit.lean` (core enacted-law metrics) and
 #print axioms Cases.NavidadMexicana.brecha_aguinaldo_crece_en_enero_2027
 #print axioms Cases.NavidadMexicana.cohetes_hasta_diez_kilos_sin_permiso
 #print axioms Cases.NavidadMexicana.un_pino_basta_y_navidad_es_palabra_de_arboles
+
+#print axioms Cases.Nomina2027.sbc_limit
+#print axioms Cases.Nomina2027.credit_bounded
+#print axioms Cases.Nomina2027.cutoff
+#print axioms Cases.Nomina2027.january_quota
+#print axioms Cases.Nomina2027.cev_bands
+#print axioms Cases.Nomina2027.monthly_equivalents
+#print axioms Cases.Nomina2027.adjusted_rates
+#print axioms Cases.Nomina2027.calendar_2027
+#print axioms Cases.Nomina2027.minimum_calendar_pay
+#print axioms Cases.Nomina2027.minimum_basis_matters
+#print axioms Cases.Nomina2027.january_net_drop
+#print axioms Cases.Nomina2027.january_recovery_pair
+#print axioms Cases.Nomina2027.fortnight_cutoff
+#print axioms Cases.Nomina2027.fifth_week_cap
+#print axioms Cases.Nomina2027.tenth_day_adjustment

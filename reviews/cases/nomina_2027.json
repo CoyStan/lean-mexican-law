@@ -1,0 +1,529 @@
+{
+  "schema_version": 1,
+  "case_id": "nomina_2027",
+  "case_date": "2026-12-29",
+  "status": "quarantined_case_study",
+  "base_commit": "34203268c45f85b0064fb1bd2ad844220bc7d7b5",
+  "lean_verification": {
+    "module": "Cases.Nomina2027",
+    "audit_file": "AuditCases.lean",
+    "theorems_count": 15,
+    "theorems": [
+      "Cases.Nomina2027.sbc_limit",
+      "Cases.Nomina2027.credit_bounded",
+      "Cases.Nomina2027.cutoff",
+      "Cases.Nomina2027.january_quota",
+      "Cases.Nomina2027.cev_bands",
+      "Cases.Nomina2027.monthly_equivalents",
+      "Cases.Nomina2027.adjusted_rates",
+      "Cases.Nomina2027.calendar_2027",
+      "Cases.Nomina2027.minimum_calendar_pay",
+      "Cases.Nomina2027.minimum_basis_matters",
+      "Cases.Nomina2027.january_net_drop",
+      "Cases.Nomina2027.january_recovery_pair",
+      "Cases.Nomina2027.fortnight_cutoff",
+      "Cases.Nomina2027.fifth_week_cap",
+      "Cases.Nomina2027.tenth_day_adjustment"
+    ]
+  },
+  "assumptions": [
+    "Full calendar month, only fixed pay from one employer. Mode 0 converts monthly pay to daily pay via LSS 29 II. Exact unrounded minimum daily rate implies minimum-only pay within this restricted domain. Mode 1 pays the statutory daily minimum for each calendar day. Mode 2 illustrates that same daily contract using the annualized CONASAMI average, without an XML receipt.",
+    "2026 monthly and period ISR tariffs as references only. January uses UMA 2026. Other months require daily UMA and derive the monthly amount via LDVUMA 4 II. No annual reconciliation.",
+    "Minimum benefits by current service year, 15 days bonus and 25% premium. Round daily salary, integrated salary and each monthly branch to nearest cent. CEV exact minimum SBC first, then continuous upper bands.",
+    "User-provided risk premium and optional hypothetical local tax on gross. No credit repayments, annual accruals or state-specific exclusions.",
+    "Fixed contract alternative under RLISR 176, Anexo 8 RMF 2026 B.II-IV as reference. Nominal 7, 10 or 15 day payments. Allocate calendar IMSS equally by pay date. Reverse applied credit once at the first cumulative excess, with no monthly ISR true-up or cross-month carry."
+  ],
+  "sources": {
+    "basis": "reviews/liquidacion_laboral/sources_manifest.json",
+    "subsidio": {
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809124&fecha=28/12/2026",
+      "sha256": "e5e0ce1b8beedcb04c7026901d2ab95781a88d0fc804407937845d13bcdad4b2",
+      "articles": "Segundo, transitorios primero y segundo",
+      "limit_centavos": 1269939,
+      "january_bps": 1782,
+      "ordinary_bps": 1713
+    },
+    "uma": "https://www.inegi.org.mx/app/saladeprensa/noticia/10533",
+    "imss": "https://www.imss.gob.mx/sites/all/statics/pdf/estadisticas/ifa/ifa-2025.pdf#page=194",
+    "cev": [
+      "https://www.diputados.gob.mx/LeyesBiblio/ref/lss/LSS_ref25_16dic20.pdf#page=7",
+      "https://cronica.diputados.gob.mx/pdf/64/2021/feb/210217-6.pdf#page=9"
+    ],
+    "cev_2027_per_100000": [
+      3150,
+      3807,
+      5276,
+      6157,
+      6745,
+      7164,
+      7479,
+      8603
+    ],
+    "radar_units": {
+      "lss": {
+        "edition_published_at": "2026-01-15",
+        "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=853&tPub=1",
+        "last_checked_utc": "2026-12-29T14:45:21Z",
+        "units": {
+          "article:25": {
+            "url": "https://radar-normativo.com.mx/?view=leyes&law=lss&article=article%3A25",
+            "sha256": "83f90df68923220862d780805c8a384ae535585ae1080029159132fce6d42be9",
+            "status": "no_known_alerts"
+          },
+          "article:27": {
+            "url": "https://radar-normativo.com.mx/?view=leyes&law=lss&article=article%3A27",
+            "sha256": "dac74391201262ff473277ea3dadedb5c58ee85ac595e5fa6e626ededb19a96a",
+            "status": "no_known_alerts"
+          },
+          "article:28": {
+            "url": "https://radar-normativo.com.mx/?view=leyes&law=lss&article=article%3A28",
+            "sha256": "1ccdc3d62fac9a303123f9d5eebb85a40a6df3a7f7be64ee466337c3494aeb84",
+            "status": "no_known_alerts"
+          },
+          "article:29": {
+            "url": "https://radar-normativo.com.mx/?view=leyes&law=lss&article=article%3A29",
+            "sha256": "0908f6286d91ba0654d2141e7be80c391e3bdedd466d5152e6c8a8528f9de814",
+            "status": "no_known_alerts"
+          },
+          "article:30": {
+            "url": "https://radar-normativo.com.mx/?view=leyes&law=lss&article=article%3A30",
+            "sha256": "8797d5f87d9d485c76562a7e8b8dbc49dcb3a8b271a967ecf0922a0715285301",
+            "status": "no_known_alerts"
+          },
+          "article:36": {
+            "url": "https://radar-normativo.com.mx/?view=leyes&law=lss&article=article%3A36",
+            "sha256": "b6c24f81c4a48814772e94251b657aa4bc9af260e3caf013261b207aaf4c54e7",
+            "status": "no_known_alerts"
+          },
+          "article:71": {
+            "url": "https://radar-normativo.com.mx/?view=leyes&law=lss&article=article%3A71",
+            "sha256": "751c2df2959d0bdc446c22d17c8033a22a462fa456bc9faaf74f8d1a4f88a46b",
+            "status": "no_known_alerts"
+          },
+          "article:72": {
+            "url": "https://radar-normativo.com.mx/?view=leyes&law=lss&article=article%3A72",
+            "sha256": "d9f27e2bcb909c7e1fd7e76410d246a91a6a913993c015edbc53fafaa7b0eeae",
+            "status": "no_known_alerts"
+          },
+          "article:73": {
+            "url": "https://radar-normativo.com.mx/?view=leyes&law=lss&article=article%3A73",
+            "sha256": "d4831411f85eac065ae12c7ab7f4766ffe4beb93a862c6046acb3b0e1196b9fb",
+            "status": "no_known_alerts"
+          },
+          "article:106": {
+            "url": "https://radar-normativo.com.mx/?view=leyes&law=lss&article=article%3A106",
+            "sha256": "a03d88573d7d5894f91c94c975b0b8eb166936a4f5f3f840b73294bc28aa2ddf",
+            "status": "no_known_alerts"
+          },
+          "article:107": {
+            "url": "https://radar-normativo.com.mx/?view=leyes&law=lss&article=article%3A107",
+            "sha256": "7b3ec695650786f155fe6ceb9e687a54cb42ecb8c3ffd1592a14ef22148b5bd9",
+            "status": "no_known_alerts"
+          },
+          "article:147": {
+            "url": "https://radar-normativo.com.mx/?view=leyes&law=lss&article=article%3A147",
+            "sha256": "10c4ac41099a4d53a3d3908033b574330ac9fea42771e35b264b351d2ccd1ffb",
+            "status": "no_known_alerts"
+          },
+          "article:168": {
+            "url": "https://radar-normativo.com.mx/?view=leyes&law=lss&article=article%3A168",
+            "sha256": "d6c279bcce12d8064de7ea94595bb2c0f03decb0204ab81a934ef85bc9400b65",
+            "status": "phased"
+          },
+          "article:211": {
+            "url": "https://radar-normativo.com.mx/?view=leyes&law=lss&article=article%3A211",
+            "sha256": "422958287cd4bdcae198926dfd9aced8da1535cd4f083e82d0c72c566aee12f5",
+            "status": "no_known_alerts"
+          },
+          "article:74": {
+            "url": "https://radar-normativo.com.mx/?view=leyes&law=lss&article=article%3A74",
+            "sha256": "6d708e9a8ad613739d29ff65ff65f1efb81861fe24d6ab9d806b2fad717cb525",
+            "status": "no_known_alerts"
+          },
+          "article:212": {
+            "url": "https://radar-normativo.com.mx/?view=leyes&law=lss&article=article%3A212",
+            "sha256": "061091c41b2716515def569b2635f061a5fa1c7ba9cf0d20a7027f9371bc4c14",
+            "status": "no_known_alerts"
+          },
+          "transitory:decimo-noveno": {
+            "url": "https://radar-normativo.com.mx/?view=leyes&law=lss&article=transitory%3Adecimo-noveno",
+            "sha256": "3c4d17653bbfdf0f1720e6a8318aa6403dc844f50f253862881c557f003e4299",
+            "status": "no_known_alerts"
+          }
+        }
+      },
+      "reforma-laboral": {
+        "edition_published_at": "2026-05-14",
+        "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=410&tPub=1",
+        "last_checked_utc": "2026-12-29T14:45:21Z",
+        "units": {
+          "article:76": {
+            "url": "https://radar-normativo.com.mx/?view=leyes&law=reforma-laboral&article=article%3A76",
+            "sha256": "c259acb5756efe0bb0d7fe3db0b743fb77de923f891b88ae2b69c1200344bcae",
+            "status": "no_known_alerts"
+          },
+          "article:80": {
+            "url": "https://radar-normativo.com.mx/?view=leyes&law=reforma-laboral&article=article%3A80",
+            "sha256": "e8554c6d78ec90d0d49dd26c98494b95373d919243208c903e95e948a3a344c9",
+            "status": "no_known_alerts"
+          },
+          "article:82": {
+            "url": "https://radar-normativo.com.mx/?view=leyes&law=reforma-laboral&article=article%3A82",
+            "sha256": "da9548b85e68eaa7e19c26edbbf4e759b024feb54b4c855cae2e015e6ef65b11",
+            "status": "no_known_alerts"
+          },
+          "article:87": {
+            "url": "https://radar-normativo.com.mx/?view=leyes&law=reforma-laboral&article=article%3A87",
+            "sha256": "99d2d4c4893ed4db0d5456f13d3c7c270b6fef3a345139e0d9a4f9aeeb683bab",
+            "status": "no_known_alerts"
+          },
+          "article:90": {
+            "url": "https://radar-normativo.com.mx/?view=leyes&law=reforma-laboral&article=article%3A90",
+            "sha256": "7076ef34b2c30fa2422a9e9f80e7d51682ff57eea447c2d035b9dcb0610b7ba4",
+            "status": "no_known_alerts"
+          }
+        }
+      },
+      "lisr": {
+        "edition_published_at": "2026-11-13",
+        "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=96834&tPub=1",
+        "last_checked_utc": "2026-12-29T14:45:21Z",
+        "units": {
+          "article:96": {
+            "url": "https://radar-normativo.com.mx/?view=leyes&law=lisr&article=article%3A96",
+            "sha256": "a84a8ea3dea117414d69b79e080e7e1b3f402274c96b9663fb07feb008690719",
+            "status": "no_known_alerts"
+          },
+          "article:152": {
+            "url": "https://radar-normativo.com.mx/?view=leyes&law=lisr&article=article%3A152",
+            "sha256": "c87bcf72ed5889efe2284f5f9ca91db49b8c62e7136935bbc2943e1a5dc40c12",
+            "status": "no_known_alerts"
+          }
+        }
+      },
+      "ley-del-instituto-del-fondo-nacional-de-la-vivienda-para-los-trabajadores": {
+        "edition_published_at": "2025-02-21",
+        "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=534&tPub=1",
+        "last_checked_utc": "2026-12-29T14:45:21Z",
+        "units": {
+          "article:29": {
+            "url": "https://radar-normativo.com.mx/?view=leyes&law=ley-del-instituto-del-fondo-nacional-de-la-vivienda-para-los-trabajadores&article=article%3A29",
+            "sha256": "ad4b38949fa16c6792c024b136ad1b1f2b0eb4bd58f44785764f99703d8194e3",
+            "status": "no_known_alerts"
+          }
+        }
+      },
+      "ley-para-determinar-el-valor-de-la-unidad-de-medida-y-actualizacion": {
+        "edition_published_at": "2016-12-30",
+        "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=117744&tPub=1",
+        "last_checked_utc": "2026-12-29T14:45:21Z",
+        "units": {
+          "article:4": {
+            "url": "https://radar-normativo.com.mx/?view=leyes&law=ley-para-determinar-el-valor-de-la-unidad-de-medida-y-actualizacion&article=article%3A4",
+            "sha256": "fec353f8727977097ac09546260f87cf0f7bef14caa80a3666a2e2197b0808a4",
+            "status": "no_known_alerts"
+          },
+          "article:5": {
+            "url": "https://radar-normativo.com.mx/?view=leyes&law=ley-para-determinar-el-valor-de-la-unidad-de-medida-y-actualizacion&article=article%3A5",
+            "sha256": "16fe800bd94700d8a3913bc875273c69d98b3f5be80693b8e48a67c8d4926376",
+            "status": "no_known_alerts"
+          }
+        }
+      },
+      "rlisr": {
+        "edition_published_at": "2016-05-06",
+        "source_url": "https://legislacion.scjn.gob.mx/consulta/detalle-buscador?idOrd=110116&tPub=1",
+        "last_checked_utc": "2026-12-29T14:45:21Z",
+        "units": {
+          "article:176": {
+            "url": "https://radar-normativo.com.mx/?view=leyes&law=rlisr&article=article%3A176",
+            "sha256": "a4518b7c484b64e4b78bbd92fc567838b362bc4dcb64459636f2e1760bfb84d3",
+            "status": "no_known_alerts"
+          }
+        }
+      }
+    },
+    "radar_checked": "2026-12-29. No subsequent changes returned for these units in dof_live. LSS 168 is phased. LISR 96 and 152 exclude tables in the text extraction. See external captures. This is a documentary check, not certification.",
+    "official_captures": {
+      "conasami.html": {
+        "url": "https://dof.gob.mx/nota_detalle.php?codigo=5808309&fecha=21/12/2026",
+        "retrieved_at": "2026-12-29",
+        "sha256": "105da5c8deaaf44fe27b40733cc95f5c6f1347eec696b64b790655ca88879244"
+      },
+      "uma.html": {
+        "url": "https://dof.gob.mx/nota_detalle.php?codigo=5778072&fecha=09/01/2026",
+        "retrieved_at": "2026-12-29",
+        "sha256": "5f4a5e8d23fa250266a7612508877103d12fbc9db99d3484387d008beb66ad94"
+      },
+      "original.html": {
+        "url": "https://dof.gob.mx/nota_detalle.php?codigo=5725287&fecha=01/05/2024",
+        "retrieved_at": "2026-12-29",
+        "sha256": "9aa68ac2ce05ba7ff2533dfe3351d7230bb51298a30d0480500a3718b1d35469"
+      },
+      "cev.html": {
+        "url": "https://dof.gob.mx/nota_detalle.php?codigo=5607729&fecha=16/12/2020",
+        "retrieved_at": "2026-12-29",
+        "sha256": "a72a62a61bfde78523cc3c085b569c8361dce1442c44430b513d57ea5590e71c"
+      },
+      "858340.png": {
+        "url": "https://dof.gob.mx/imagenes_diarios/2020/12/16/MAT/shcp11_Cimg_858340.png",
+        "retrieved_at": "2026-12-29",
+        "sha256": "a4754c3db8e1b1a698508c4ad2f34c98156c6f4ee84fadd2768359cc076df320"
+      },
+      "isr2.html": {
+        "url": "https://dof.gob.mx/nota_detalle.php?codigo=5777219&fecha=28/12/2025",
+        "retrieved_at": "2026-12-29",
+        "sha256": "e54da8461ad76624f0ccb74ac968fd95d205ff05437b1c2746a0c4d6fe6e0ae6"
+      },
+      "SAT2026.html": {
+        "url": "https://sat.gob.mx/minisitio/NormatividadRMFyRGCE/normatividad_rmf_rgce2026.html",
+        "retrieved_at": "2026-12-29",
+        "sha256": "f3f152e3c6f9e25d34067d4890a67ad74f2d53732b63f0971d8ce90a15101d39"
+      }
+    },
+    "anexo8_2027": {
+      "status": "unconfirmed",
+      "checked_on": "2026-12-29",
+      "scope": "DOF publication headings for December 1-29 through the morning edition on the 29th and SAT RMF directory. Verified all 44 reference rows against sections B.II through B.V of Anexo 8 RMF 2026.",
+      "editions": [
+        "01/12/2026 - Edición Matutina",
+        "02/12/2026 - Edición Matutina",
+        "02/12/2026 - Edición Vespertina",
+        "03/12/2026 - Edición Matutina",
+        "04/12/2026 - Edición Matutina",
+        "04/12/2026 - Edición Vespertina",
+        "07/12/2026 - Edición Matutina",
+        "07/12/2026 - Edición Vespertina",
+        "08/12/2026 - Edición Matutina",
+        "09/12/2026 - Edición Matutina",
+        "10/12/2026 - Edición Matutina",
+        "10/12/2026 - Edición Vespertina",
+        "11/12/2026 - Edición Matutina",
+        "11/12/2026 - Edición Vespertina",
+        "14/12/2026 - Edición Matutina",
+        "15/12/2026 - Edición Matutina",
+        "15/12/2026 - Edición Vespertina",
+        "16/12/2026 - Edición Matutina",
+        "16/12/2026 - Edición Vespertina",
+        "17/12/2026 - Edición Matutina",
+        "18/12/2026 - Edición Matutina",
+        "18/12/2026 - Edición Vespertina",
+        "19/12/2026 - Edición Vespertina",
+        "21/12/2026 - Edición Matutina",
+        "22/12/2026 - Edición Matutina",
+        "22/12/2026 - Edición Vespertina",
+        "23/12/2026 - Edición Matutina",
+        "24/12/2026 - Edición Matutina",
+        "28/12/2026 - Edición Matutina",
+        "28/12/2026 - Edición Vespertina",
+        "29/12/2026 - Edición Matutina"
+      ]
+    },
+    "period_tariffs": {
+      "7": [
+        [
+          1,
+          19446,
+          0,
+          192
+        ],
+        [
+          19447,
+          165067,
+          371,
+          640
+        ],
+        [
+          165068,
+          290087,
+          9695,
+          1088
+        ],
+        [
+          290088,
+          337211,
+          23296,
+          1600
+        ],
+        [
+          337212,
+          403732,
+          30835,
+          1792
+        ],
+        [
+          403733,
+          814275,
+          42756,
+          2136
+        ],
+        [
+          814276,
+          1283408,
+          130445,
+          2352
+        ],
+        [
+          1283409,
+          2450245,
+          240786,
+          3000
+        ],
+        [
+          2450246,
+          3266991,
+          590835,
+          3200
+        ],
+        [
+          3266992,
+          9800966,
+          852194,
+          3400
+        ],
+        [
+          9800967,
+          null,
+          3073749,
+          3500
+        ]
+      ],
+      "10": [
+        [
+          1,
+          27780,
+          0,
+          192
+        ],
+        [
+          27781,
+          235810,
+          530,
+          640
+        ],
+        [
+          235811,
+          414410,
+          13850,
+          1088
+        ],
+        [
+          414411,
+          481730,
+          33280,
+          1600
+        ],
+        [
+          481731,
+          576760,
+          44050,
+          1792
+        ],
+        [
+          576761,
+          1163250,
+          61080,
+          2136
+        ],
+        [
+          1163251,
+          1833440,
+          186350,
+          2352
+        ],
+        [
+          1833441,
+          3500350,
+          343980,
+          3000
+        ],
+        [
+          3500351,
+          4667130,
+          844050,
+          3200
+        ],
+        [
+          4667131,
+          14001380,
+          1217420,
+          3400
+        ],
+        [
+          14001381,
+          null,
+          4391070,
+          3500
+        ]
+      ],
+      "15": [
+        [
+          1,
+          41670,
+          0,
+          192
+        ],
+        [
+          41671,
+          353715,
+          795,
+          640
+        ],
+        [
+          353716,
+          621615,
+          20775,
+          1088
+        ],
+        [
+          621616,
+          722595,
+          49920,
+          1600
+        ],
+        [
+          722596,
+          865140,
+          66075,
+          1792
+        ],
+        [
+          865141,
+          1744875,
+          91620,
+          2136
+        ],
+        [
+          1744876,
+          2750160,
+          279525,
+          2352
+        ],
+        [
+          2750161,
+          5250525,
+          515970,
+          3000
+        ],
+        [
+          5250526,
+          7000695,
+          1266075,
+          3200
+        ],
+        [
+          7000696,
+          21002070,
+          1826130,
+          3400
+        ],
+        [
+          21002071,
+          null,
+          6586605,
+          3500
+        ]
+      ]
+    }
+  }
+}
