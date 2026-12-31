@@ -95,6 +95,19 @@ Kept strictly separate from `Audit.lean` (core enacted-law metrics) and
 #print axioms Cases.Nomina2027.fortnight_cutoff
 #print axioms Cases.Nomina2027.fifth_week_cap
 #print axioms Cases.Nomina2027.tenth_day_adjustment
+#print axioms Cases.Nomina2027.no_extras_no_change
+#print axioms Cases.Nomina2027.no_extras_same_payment
+#print axioms Cases.Nomina2027.sunday_parts
+#print axioms Cases.Nomina2027.rest_parts
+#print axioms Cases.Nomina2027.sunday_premium_exempt
+#print axioms Cases.Nomina2027.minimum_rest_exempt
+#print axioms Cases.Nomina2027.rest_exempt_cap
+#print axioms Cases.Nomina2027.minimum_keeps_everything
+#print axioms Cases.Nomina2027.net_adds_up
+#print axioms Cases.Nomina2027.january_first_worked
+#print axioms Cases.Nomina2027.minimum_january_first
+#print axioms Cases.Nomina2027.both_caps_bind
+#print axioms Cases.Nomina2027.rest_day_passes_the_limit
 
 #print axioms Cases.Resico2027.break_even_exact
 #print axioms Cases.Resico2027.break_even_withheld
