@@ -146,23 +146,21 @@ Kept strictly separate from `Audit.lean` (core enacted-law metrics) and
 
 #print axioms Cases.Rmf2027Audit.coexistence
 #print axioms Cases.Rmf2027Audit.rmf_3_13_36_deduction_gap
+#print axioms Cases.Rmf2027Audit.rmf_3_13_36_provisional_overpayment
 #print axioms Cases.Rmf2027Audit.rmf_3_13_37_collides_cff_66a_vi_a
-#print axioms Cases.Rmf2027Audit.rmf_2_14_scoped_bars
+#print axioms Cases.Rmf2027Audit.one_missed_payment_113e_g
 #print axioms Cases.Rmf2027Audit.rmf_3_13_38_vs_3_13_35_intervening_months
 #print axioms Cases.Rmf2027Audit.rmf_3_13_29_global_cfdi
 #print axioms Cases.Rmf2027Audit.rmf_3_13_39_vs_lif_25_xviii_accounting
 #print axioms Cases.Rmf2027Audit.rmf_9_2_9_request_overlap
 #print axioms Cases.Rmf2027Audit.rmf_9_2_9_first_deadline
-#print axioms Cases.Rmf2027Audit.rmf_3_13_9_membership
-#print axioms Cases.Rmf2027Audit.rmf_3_13_7_annual_scope
+#print axioms Cases.Rmf2027Audit.rmf_9_2_9_november_cap
 #print axioms Cases.Rmf2027Audit.transitory_28_nicotine
 #print axioms Cases.Rmf2027Audit.rmf_2_8_1_17_reporting
 #print axioms Cases.Rmf2027Audit.transitory_18_credentials
-#print axioms Cases.Rmf2027Audit.rmf_12_2_10_foreign_deposit
 #print axioms Cases.Rmf2027Audit.rmf_2_7_5_1_payroll
 #print axioms Cases.Rmf2027Audit.rmf_3_13_26_withholding
 #print axioms Cases.Rmf2027Audit.annex_5_donations
 #print axioms Cases.Rmf2027Audit.rmf_3_3_1_21_footer
 #print axioms Cases.Rmf2027Audit.lif_25_xv_not_xix
-#print axioms Cases.Rmf2027Audit.entry_bridge
 #print axioms Cases.Rmf2027Audit.three_months_before_cure

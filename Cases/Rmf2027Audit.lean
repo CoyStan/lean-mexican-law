@@ -50,8 +50,21 @@ theorem rmf_3_13_36_deduction_gap (p : Period) (income prior quarter : Nat)
   unfold rule36 art211
   omega
 
-/-- Application month versus month the payment was due, not the accrual month.
-The RMF window reads "seis meses anteriores" as the six preceding calendar months. -/
+/-- Quarterly observations with the art. 211 credit for all earlier payments.
+No other adjustments. Art. 212 I annual credit is outside this cash-flow example. -/
+def provisional (base : Nat → Int) :=
+  ([1, 2, 3, 4].foldl (fun (paid, amounts) q =>
+    let payment := (base q).toNat * 30 / 100 - paid
+    (paid + payment, amounts ++ [payment])) (0, ([] : List Nat)))
+
+theorem rmf_3_13_36_provisional_overpayment :
+    let literal := provisional fun q => rule36 (100 * q) 60
+    let cumulative := provisional fun q => art211 (100 * q) (60 * (q - 1)) 60
+    literal = (102, [12, 30, 30, 30]) ∧ cumulative = (48, [12, 12, 12, 12]) ∧
+    literal.1 - cumulative.1 = 54 := by decide
+
+/-- Six preceding calendar months measured from application to due month. -/
+
 def rule37 (p : Period) (due count : Nat) : Prop :=
   due ≤ p.month ∧ (jan 2027 ≤ due ∨ p.month - due ≤ 6) ∧ 1 ≤ count ∧ count ≤ 12
 
@@ -73,16 +86,20 @@ theorem rmf_3_13_37_collides_cff_66a_vi_a (p : Period) (due : Nat) (past : due �
   · intro bar n low high
     exact ⟨past, by omega, low, high⟩
 
-/-- Cross-references to 66-A VI a are scoped. A request on form 171 alone
-does not establish either the unshifted-tax facts or a joint fine request. -/
-def generalBars (p : Period) (due : Nat) (unshifted jointFine : Bool) :=
-  (barred66a p due false ∧ unshifted = true) ∨
-  (barred66a p due false ∧ jointFine = true)
+/-- Monthly filer, after the 17th. A missed 113-G VI due date suffices for
+the 113-E third paragraph breach branch, before the separate 113-I count. -/
+def breach113G (activity cutoff : Nat) (filed : List Nat) :=
+  activity + 1 ≤ cutoff ∧ activity + 1 ∉ filed
 
-theorem rmf_2_14_scoped_bars (p : Period) (due : Nat)
-    (recent : barred66a p due false) :
-    generalBars p due true false ∧ generalBars p due false true ∧
-    ¬ generalBars p due false false := by simp [generalBars, recent]
+def exit113E (activities : List Nat) (cutoff : Nat) (filed : List Nat) :=
+  ∃ m ∈ activities, breach113G m cutoff filed
+
+theorem one_missed_payment_113e_g (p : Period) (m : Nat) (start : jan 2027 ≤ m)
+    (due : m + 1 ≤ p.month) (filed : List Nat) (miss : m + 1 ∉ filed) :
+    exit113E [m] p.month filed ∧ rule37 p (m + 1) 12 ∧
+    ¬ exit113E [m] p.month ((m + 1) :: filed) := by
+  refine ⟨⟨m, by simp, due, miss⟩, ⟨due, Or.inl (by omega), by decide, by decide⟩, ?_⟩
+  simp [exit113E, breach113G]
 
 /-- The month of a filing is one greater than the month of the activity.
 January of the next year stays distinct from January of this year. -/
@@ -91,6 +108,8 @@ def isrDeadlines := [jan 2027 + 3, jan 2027 + 6, jan 2027 + 9, jan 2028].map
   fun m => (m, 17)
 
 /-- Full-year PF or non-liquidating PM electing both options, if combined.
+d.1 - jan 2027 gives [1, 2, 4, 5, 7, 8, 10, 11], zero-based filing months
+Feb through Dec and one-based activity months Jan, Feb, Apr, May, Jul, Aug, Oct, Nov.
 Only the four quarterly ISR filings are matched, not actual portal functionality. -/
 theorem rmf_3_13_38_vs_3_13_35_intervening_months :
     ((ivaDeadlines.filter fun d => !isrDeadlines.contains d).map
@@ -115,15 +134,28 @@ inductive Task where
   | books | entry | documents | upload | diot
   deriving DecidableEq
 
-def lifRelief (individual : Bool) : List Task := if individual then [.books] else []
-def rule39Tasks : List Task := [.entry, .documents]
 def rule17Relief : List Task := [.upload, .diot]
 
-theorem rmf_3_13_39_vs_lif_25_xviii_accounting :
-    Task.books ∈ lifRelief true ∧ Task.books ∉ lifRelief false ∧
-    Task.entry ∈ rule39Tasks ∧ Task.documents ∈ rule39Tasks ∧
-    (rule39Tasks.filter fun t => (lifRelief true ++ rule17Relief).contains t) = [] := by
-  decide
+inductive PersonKind where | pf | pm
+inductive ActKind where | taxed7 | exempt | nonObject
+
+def relieved (person : PersonKind) (act : ActKind) : List Task :=
+  match person, act with
+  | .pf, .taxed7 => [.books]
+  | _, _ => []
+
+/-- Rule 39 requires a record and supporting documents in every case.
+CFF 28 I A includes accounting records. Test that classification independently. -/
+def accountingCollision (person : PersonKind) (act : ActKind)
+    (entryIncludedInAccounting : Bool) :=
+  let tasks := [Task.entry, Task.documents]
+  ∃ t ∈ tasks, (if t = .entry ∧ entryIncludedInAccounting then Task.books else t)
+    ∈ relieved person act
+
+theorem rmf_3_13_39_vs_lif_25_xviii_accounting (person : PersonKind) (act : ActKind) :
+    (accountingCollision person act true ↔ person = .pf ∧ act = .taxed7) ∧
+    ¬ accountingCollision person act false := by
+  cases person <;> cases act <;> simp [accountingCollision, relieved]
 
 /-- LIF transitory XXI, third paragraph III. Only requests, never grants. -/
 inductive Debt where
@@ -140,45 +172,47 @@ theorem rmf_9_2_9_request_overlap (n : Nat) (lo : 1 ≤ n) (hi : n ≤ 6) :
   simp [rule929, lo, hi, excludedC]
   <;> decide
 
-/-- Same day next month, if it exists. Compare only when the FCF amount
-and date of availability are the same in both readings. -/
-theorem rmf_9_2_9_first_deadline (monthLength day : Nat)
-    (length : 28 ≤ monthLength) (valid : day ≤ monthLength) :
-    (monthLength - day) + day > 15 := by omega
+/-- One-based 2027 months. December rolls to January 2028. -/
+def monthLen (m : Nat) :=
+  [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1]?.getD 0
 
-/-- A member of a Título III entity, on the membership ground alone. -/
-def memberBar (member related : Bool) := member || related
-def exceptionI (member receivesSurplus documented : Bool) :=
-  member && !receivesSurplus && documented
+def nextLen (m : Nat) := if m = 12 then 31 else monthLen (m + 1)
+def firstDelay (m day : Nat) : Option Nat :=
+  if day ≤ nextLen m then some (monthLen m - day + day) else none
 
-theorem rmf_3_13_9_membership (surplus filed : Bool) :
-    (memberBar true false && exceptionI true surplus filed) = true ↔
-      surplus = false ∧ filed = true := by cases surplus <;> cases filed <;> decide
+/-- Compare identical FCF availability and amount. No end-of-month fallback. -/
+theorem rmf_9_2_9_first_deadline (m day : Nat) (lo : 1 ≤ m) (hi : m ≤ 12)
+    (positive : 1 ≤ day) (valid : day ≤ monthLen m) :
+    1 ≤ day ∧ (firstDelay m day = none ↔ nextLen m < day) ∧
+    (day ≤ nextLen m → firstDelay m day = some (monthLen m) ∧ 15 < monthLen m) := by
+  have lengths : ∀ i : Fin 12, 28 ≤ monthLen (i.val + 1) := by decide
+  have h := lengths ⟨m - 1, by omega⟩
+  simp only [Nat.sub_add_cancel lo] at h
+  simp [firstDelay, Nat.sub_add_cancel valid]
+  <;> omega
 
-/-- Monthly final payments. Project the waiver on each income component,
-leaving unrelated annual filing duties outside its scope. -/
-inductive Income where
-  | resico | other
-  deriving DecidableEq
+/-- Latest nominal installment month, with November 30 inclusive. Missing
+calendar days can only reduce the number of available monthly slots. -/
+def byNovember (m n day : Nat) :=
+  m + n < 11 ∨ (m + n = 11 ∧ day ≤ 30)
 
-def annualScope (xs : List Income) := xs.filter fun x => x != .resico
+theorem rmf_9_2_9_november_cap (m n day : Nat) (late : 7 ≤ m) (oct : m ≤ 10)
+    (positive : 1 ≤ n) (cap : byNovember m n day) :
+    1 ≤ n ∧ n ≤ 11 - m ∧ n < 6 ∧ (day > 30 → n < 11 - m) := by
+  unfold byNovember at cap
+  omega
 
-theorem rmf_3_13_7_annual_scope (xs : List Income) :
-    Income.resico ∉ annualScope xs ∧ (Income.other ∈ annualScope xs ↔ Income.other ∈ xs) := by
-  simp [annualScope]
-
-/-- LIF 25 XV covers non-therapeutic other nicotine products throughout 2027.
-Transitory XXVIII separately allows six months of movement of pre-July stock. -/
+/-- Production can precede 2027. The code date and stock movement are distinct. -/
 def codeStart := jan 2027 + 6
 def oldStock (made sold : Nat) :=
   made < codeStart ∧ codeStart ≤ sold ∧ sold < codeStart + 6
 
-theorem transitory_28_nicotine (made sold : Period) (second : codeStart ≤ sold.month) :
-    (lif made.month ∧ oldStock made.month sold.month) ↔ made.month < jan 2027 + 6 := by
-  have a := made.inYear
-  have b := sold.inYear
-  unfold rmf jan at a b
-  unfold codeStart jan at second
+theorem transitory_28_nicotine (made : Nat) (sold : Period) :
+    ((lif sold.month ∧ ¬ (codeStart ≤ sold.month)) ↔
+      jan 2027 ≤ sold.month ∧ sold.month < jan 2027 + 6) ∧
+    (oldStock made sold.month ↔ made < jan 2027 + 6 ∧ jan 2027 + 6 ≤ sold.month) := by
+  have h := sold.inYear
+  unfold rmf jan at h
   simp [lif, oldStock, codeStart, jan]
   <;> omega
 
@@ -202,22 +236,7 @@ theorem transitory_18_credentials (notice : Period) :
   unfold jan at *
   omega
 
-/-- Platform depositing in a foreign account. The same withholding can coexist
-with two different documentation states. -/
-structure Deposit where
-  vat : Nat
-  foreignAccount : Bool
-  accountDeclared : Bool
-  countryDeclared : Bool
-
-def retainedIXc (d : Deposit) := if d.foreignAccount then d.vat else 0
-def statement (d : Deposit) := d.accountDeclared && d.countryDeclared
-
-theorem rmf_12_2_10_foreign_deposit (vat : Nat) (h : 0 < vat) :
-    let a : Deposit := ⟨vat, true, true, false⟩
-    let b := {a with countryDeclared := true}
-    retainedIXc a = retainedIXc b ∧ 0 < retainedIXc a ∧
-    statement a = false ∧ statement b = true := by exact ⟨rfl, h, rfl, rfl⟩
+/-- Staff count determines the business-day allowance. -/
 
 def payrollDays (n : Nat) :=
   if n = 0 then 0 else if n ≤ 50 then 3 else if n ≤ 100 then 5 else if n ≤ 300 then 7
@@ -225,21 +244,29 @@ def payrollDays (n : Nat) :=
 
 /-- Elapsed business days after payment. The deemed issue date remains payment day. -/
 theorem rmf_2_7_5_1_payroll (staff : Nat) (positive : 0 < staff) :
-    (∀ delta : Nat, 1 ≤ delta → delta ≤ 3 → delta ≤ payrollDays staff ∧ delta ≠ 0) ∧
+    (payrollDays staff = 3 ↔ 1 ≤ staff ∧ staff ≤ 50) ∧
+    (payrollDays staff = 5 ↔ 51 ≤ staff ∧ staff ≤ 100) ∧
+    (payrollDays staff = 7 ↔ 101 ≤ staff ∧ staff ≤ 300) ∧
+    (payrollDays staff = 9 ↔ 301 ≤ staff ∧ staff ≤ 500) ∧
     (payrollDays staff = 11 ↔ 500 < staff) := by
   unfold payrollDays
-  constructor
-  · intro delta lo hi
-    repeat' first | split | omega
-  · repeat' first | split | omega
+  repeat' first | split | omega
 
-/-- Withholding rate in basis points for a PM paying a qualifying primary producer.
-The CFDI legend and exemption are separate conditions. -/
-def agroRate (exempt legend : Bool) := if exempt && legend then 0 else 125
+/-- Exact (numerator, denominator) in pesos, before rounding. Assume
+the legend covers only the exempt portion. Exclude VAT from payments. -/
+def agroCap := 1_000_000
+def withholding (prior payment : Nat) (legend : Bool) :=
+  ((if legend then payment - (agroCap - prior) else payment) * 125, 10_000)
 
-theorem rmf_3_13_26_withholding (exempt legend : Bool) :
-    (agroRate exempt legend < 125 ↔ exempt = true ∧ legend = true) ∧
-    agroRate exempt false = 125 := by cases exempt <;> cases legend <;> decide
+theorem rmf_3_13_26_withholding (prior payment : Nat) :
+    (prior + payment ≤ agroCap → withholding prior payment true = (0, 10_000)) ∧
+    (agroCap < prior + payment → withholding prior payment true =
+      (((prior + payment - agroCap) - (prior - agroCap)) * 125, 10_000)) ∧
+    withholding prior payment false = (payment * 125, 10_000) := by
+  simp [withholding]
+  <;> omega
+
+/- Structural citation checks only. Parity reconstructs the lists from the sources. -/
 
 /-- Only the four LISR targets named by Annex 5 in CFF 84 IV c. -/
 def donorRefs := [79, 82, 83, 84]
@@ -273,35 +300,27 @@ theorem lif_25_xv_not_xix (p : Period) :
   simp [lif, codeStart]
   <;> omega
 
-/-- The set difference alone does not force a contradiction. A bridge from a
-required entry to the duty to keep books would change the result. -/
-theorem entry_bridge (required : Task → Prop)
-    (exempt : ¬ required .books) (record : required .entry) :
-    ¬ (∀ t, t ∈ rule39Tasks → required t → required .books) := by
-  intro bridge
-  exact exempt (bridge .entry (by decide) record)
+/-- Before cure, count both due-year and activity-year omissions. -/
 
-/-- Three distinct missed monthly due dates in the current calendar year.
-This is the count before regularization. It does not decide the effect of cure
-on exit (113-I) or CSD restriction upon detection (17-H Bis I). -/
 def monthlyTrigger (missed : List Nat) (p : Period) :=
   missed.Nodup ∧ 3 ≤ (missed.filter fun d => decide (jan 2027 ≤ d ∧ d ≤ p.month)).length
 
 theorem three_months_before_cure (p : Period) (a b c : Nat)
-    (start : jan 2027 ≤ a) (ab : a < b) (bc : b < c) (past : c ≤ p.month) :
+    (start : jan 2027 + 1 ≤ a) (ab : a < b) (bc : b < c) (past : c ≤ p.month) :
     monthlyTrigger [a, b, c] p ∧
-    ∀ d ∈ [a, b, c], rule37 p d 12 ∧ barred66a p d false := by
+    ∀ d ∈ [a, b, c], (jan 2027 ≤ d - 1 ∧ d - 1 < jan 2028) ∧ rule37 p d 12 ∧ barred66a p d false := by
   constructor
   · have ha : a ≤ p.month := by omega
     have hb : b ≤ p.month := by omega
     have sb : jan 2027 ≤ b := by omega
     have sc : jan 2027 ≤ c := by omega
-    simp [monthlyTrigger, start, ha, sb, hb, sc, past,
+    have sa : jan 2027 ≤ a := by omega
+    simp [monthlyTrigger, sa, ha, sb, hb, sc, past,
       Nat.ne_of_lt ab, Nat.ne_of_lt bc, Nat.ne_of_lt (Nat.lt_trans ab bc)]
   · intro d hd
     simp at hd
     have h := p.inYear.2
-    exact ⟨⟨by omega, Or.inl (by omega), by decide, by decide⟩,
+    exact ⟨⟨by omega, by omega⟩, ⟨by omega, Or.inl (by omega), by decide, by decide⟩,
       rfl, Or.inl ⟨by omega, by omega⟩⟩
 
 end Cases.Rmf2027Audit

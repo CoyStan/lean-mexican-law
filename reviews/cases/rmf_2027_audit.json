@@ -7,29 +7,27 @@
   "lean_verification": {
     "module": "Cases.Rmf2027Audit",
     "audit_file": "AuditCases.lean",
-    "theorems_count": 22,
+    "theorems_count": 20,
     "theorems": [
       "Cases.Rmf2027Audit.coexistence",
       "Cases.Rmf2027Audit.rmf_3_13_36_deduction_gap",
+      "Cases.Rmf2027Audit.rmf_3_13_36_provisional_overpayment",
       "Cases.Rmf2027Audit.rmf_3_13_37_collides_cff_66a_vi_a",
-      "Cases.Rmf2027Audit.rmf_2_14_scoped_bars",
+      "Cases.Rmf2027Audit.one_missed_payment_113e_g",
       "Cases.Rmf2027Audit.rmf_3_13_38_vs_3_13_35_intervening_months",
       "Cases.Rmf2027Audit.rmf_3_13_29_global_cfdi",
       "Cases.Rmf2027Audit.rmf_3_13_39_vs_lif_25_xviii_accounting",
       "Cases.Rmf2027Audit.rmf_9_2_9_request_overlap",
       "Cases.Rmf2027Audit.rmf_9_2_9_first_deadline",
-      "Cases.Rmf2027Audit.rmf_3_13_9_membership",
-      "Cases.Rmf2027Audit.rmf_3_13_7_annual_scope",
+      "Cases.Rmf2027Audit.rmf_9_2_9_november_cap",
       "Cases.Rmf2027Audit.transitory_28_nicotine",
       "Cases.Rmf2027Audit.rmf_2_8_1_17_reporting",
       "Cases.Rmf2027Audit.transitory_18_credentials",
-      "Cases.Rmf2027Audit.rmf_12_2_10_foreign_deposit",
       "Cases.Rmf2027Audit.rmf_2_7_5_1_payroll",
       "Cases.Rmf2027Audit.rmf_3_13_26_withholding",
       "Cases.Rmf2027Audit.annex_5_donations",
       "Cases.Rmf2027Audit.rmf_3_3_1_21_footer",
       "Cases.Rmf2027Audit.lif_25_xv_not_xix",
-      "Cases.Rmf2027Audit.entry_bridge",
       "Cases.Rmf2027Audit.three_months_before_cure"
     ]
   },
@@ -51,6 +49,24 @@
       "cff_33_9",
       "rmf_7040_7043",
       "lisr_211_1_2",
+      "lisr_9_1",
+      "lisr_212_1_3",
+      "rmf_6940_6942",
+      "rmf_7041_b5d5c3ec",
+      "lisr_211_1_a28e3e61"
+    ],
+    "rmf_3_13_36_provisional_overpayment": [
+      "rmf_10825",
+      "lif_9",
+      "lif_1033",
+      "reform_680",
+      "lisr_113_e_1",
+      "cff_33_9",
+      "rmf_7040_7043",
+      "lisr_211_1_2",
+      "lisr_9_1",
+      "lisr_212_1_3",
+      "rmf_6940_6942",
       "rmf_7041_b5d5c3ec",
       "lisr_211_1_a28e3e61"
     ],
@@ -82,35 +98,7 @@
       "cff_66_a_27",
       "cff_66_a_28"
     ],
-    "rmf_2_14_scoped_bars": [
-      "rmf_10825",
-      "lif_9",
-      "lif_1033",
-      "reform_680",
-      "lisr_113_e_1",
-      "cff_33_9",
-      "rmf_6896_6898",
-      "rmf_7046_7048",
-      "rmf_4021",
-      "rmf_4024",
-      "rmf_4029",
-      "rmf_4096",
-      "rmf_4103",
-      "cff_66_1",
-      "cff_66_9",
-      "cff_66_a_27_30",
-      "cff_20_1",
-      "cff_17_h_bis_1_3",
-      "lisr_113_e_3",
-      "lif_622_625",
-      "lisr_113_g_9",
-      "lisr_113_i_1",
-      "rmf_7046_1cd44cb1",
-      "rmf_7046_1e0b48c3",
-      "cff_66_a_27",
-      "cff_66_a_28"
-    ],
-    "three_months_before_cure": [
+    "one_missed_payment_113e_g": [
       "rmf_10825",
       "lif_9",
       "lif_1033",
@@ -170,58 +158,12 @@
       "rmf_7000",
       "lisr_113_g_6_7",
       "cff_29_a_38_40",
+      "rmf_1924",
+      "rmf_1931",
       "rmf_7000_21592cc4",
       "lisr_113_g_7_5a1664cf"
     ],
     "rmf_3_13_39_vs_lif_25_xviii_accounting": [
-      "rmf_10825",
-      "lif_9",
-      "lif_1033",
-      "reform_680",
-      "lisr_113_e_1",
-      "cff_33_9",
-      "rmf_7054_7055",
-      "rmf_6948_6950",
-      "rmf_3006_3008",
-      "rmf_8257_8258",
-      "lif_929",
-      "lif_934",
-      "lif_940",
-      "cff_28_2_3",
-      "cff_28_10",
-      "cff_30_2",
-      "liva_32_3",
-      "liva_32_15",
-      "rmf_7055_3ce33a3c",
-      "lif_934_82a365d7",
-      "cff_28_3_4e10ac2f",
-      "cff_30_2_60e95782"
-    ],
-    "rmf_2_8_1_17_reporting": [
-      "rmf_10825",
-      "lif_9",
-      "lif_1033",
-      "reform_680",
-      "lisr_113_e_1",
-      "cff_33_9",
-      "rmf_7054_7055",
-      "rmf_6948_6950",
-      "rmf_3006_3008",
-      "rmf_8257_8258",
-      "lif_929",
-      "lif_934",
-      "lif_940",
-      "cff_28_2_3",
-      "cff_28_10",
-      "cff_30_2",
-      "liva_32_3",
-      "liva_32_15",
-      "rmf_7055_3ce33a3c",
-      "lif_934_82a365d7",
-      "cff_28_3_4e10ac2f",
-      "cff_30_2_60e95782"
-    ],
-    "entry_bridge": [
       "rmf_10825",
       "lif_9",
       "lif_1033",
@@ -259,6 +201,8 @@
       "lif_1096",
       "cff_66_a_27",
       "cff_66_a_30",
+      "rmf_4011",
+      "rmf_4018",
       "rmf_9621_d5458f00",
       "lif_1081_d2564bd3"
     ],
@@ -276,37 +220,29 @@
       "lif_1096",
       "cff_66_a_27",
       "cff_66_a_30",
+      "rmf_4011",
+      "rmf_4018",
       "rmf_9621_d5458f00",
       "lif_1081_d2564bd3"
     ],
-    "rmf_3_13_9_membership": [
+    "rmf_9_2_9_november_cap": [
       "rmf_10825",
       "lif_9",
       "lif_1033",
       "reform_680",
       "lisr_113_e_1",
       "cff_33_9",
-      "rmf_6912_6918",
-      "lisr_113_e_15_16",
-      "rmf_6912_1ef85ea9",
-      "rmf_6913_c81e15c8",
-      "lisr_113_e_16"
-    ],
-    "rmf_3_13_7_annual_scope": [
-      "rmf_10825",
-      "lif_9",
-      "lif_1033",
-      "reform_680",
-      "lisr_113_e_1",
-      "cff_33_9",
-      "rmf_6903_6906",
-      "lisr_113_e_4",
-      "lisr_113_f_1",
-      "lisr_113_g_11",
-      "lisr_113_i_1",
-      "rmf_6905_ffc335db",
-      "rmf_6905_04474c01",
-      "lisr_113_f_1_1d13e3f9"
+      "rmf_9614_9617",
+      "rmf_9621_9623",
+      "lif_1072",
+      "lif_1078_1082",
+      "lif_1096",
+      "cff_66_a_27",
+      "cff_66_a_30",
+      "rmf_4011",
+      "rmf_4018",
+      "rmf_9621_d5458f00",
+      "lif_1081_d2564bd3"
     ],
     "transitory_28_nicotine": [
       "rmf_10825",
@@ -325,22 +261,29 @@
       "lif_900_b5535571",
       "lieps_19_38_d0ff8a48"
     ],
-    "lif_25_xv_not_xix": [
+    "rmf_2_8_1_17_reporting": [
       "rmf_10825",
       "lif_9",
       "lif_1033",
       "reform_680",
       "lisr_113_e_1",
       "cff_33_9",
-      "rmf_10895",
-      "rmf_10896_10898",
-      "lif_900_901",
-      "lieps_19_38",
-      "lieps_19_a_1",
-      "rmf_10897_3d5bd1b8",
-      "rmf_10898_f255c022",
-      "lif_900_b5535571",
-      "lieps_19_38_d0ff8a48"
+      "rmf_7054_7055",
+      "rmf_6948_6950",
+      "rmf_3006_3008",
+      "rmf_8257_8258",
+      "lif_929",
+      "lif_934",
+      "lif_940",
+      "cff_28_2_3",
+      "cff_28_10",
+      "cff_30_2",
+      "liva_32_3",
+      "liva_32_15",
+      "rmf_7055_3ce33a3c",
+      "lif_934_82a365d7",
+      "cff_28_3_4e10ac2f",
+      "cff_30_2_60e95782"
     ],
     "transitory_18_credentials": [
       "rmf_10825",
@@ -360,24 +303,6 @@
       "cff_86_d_2",
       "rmf_10865_4f240071",
       "cff_17_k_5_50dbf8e2"
-    ],
-    "rmf_12_2_10_foreign_deposit": [
-      "rmf_10825",
-      "lif_9",
-      "lif_1033",
-      "reform_680",
-      "lisr_113_e_1",
-      "cff_33_9",
-      "rmf_10722",
-      "rmf_10728_10729",
-      "rmf_10747",
-      "lif_886",
-      "lif_889_891",
-      "liva_18_j_11",
-      "liva_18_j_16",
-      "liva_18_j_19_20",
-      "rmf_10747_41997067",
-      "lif_889_abc015c6"
     ],
     "rmf_2_7_5_1_payroll": [
       "rmf_10825",
@@ -446,11 +371,57 @@
       "rmf_5736_52ec7b1f",
       "rmf_5720_6abffd14",
       "cff_49_bis_18_3b86b359"
+    ],
+    "lif_25_xv_not_xix": [
+      "rmf_10825",
+      "lif_9",
+      "lif_1033",
+      "reform_680",
+      "lisr_113_e_1",
+      "cff_33_9",
+      "rmf_10895",
+      "rmf_10896_10898",
+      "lif_900_901",
+      "lieps_19_38",
+      "lieps_19_a_1",
+      "rmf_10897_3d5bd1b8",
+      "rmf_10898_f255c022",
+      "lif_900_b5535571",
+      "lieps_19_38_d0ff8a48"
+    ],
+    "three_months_before_cure": [
+      "rmf_10825",
+      "lif_9",
+      "lif_1033",
+      "reform_680",
+      "lisr_113_e_1",
+      "cff_33_9",
+      "rmf_6896_6898",
+      "rmf_7046_7048",
+      "rmf_4021",
+      "rmf_4024",
+      "rmf_4029",
+      "rmf_4096",
+      "rmf_4103",
+      "cff_66_1",
+      "cff_66_9",
+      "cff_66_a_27_30",
+      "cff_20_1",
+      "cff_17_h_bis_1_3",
+      "lisr_113_e_3",
+      "lif_622_625",
+      "lisr_113_g_9",
+      "lisr_113_i_1",
+      "rmf_7046_1cd44cb1",
+      "rmf_7046_1e0b48c3",
+      "cff_66_a_27",
+      "cff_66_a_28"
     ]
   },
   "assumptions": [
     "2027 calendar months, nominal deadlines, cited editions assumed unchanged.",
-    "Comparisons isolate specified predicates and assume all other conditions. Only 25 XV and XVIII use the general LIF start here, XIX starts in July."
+    "Comparisons isolate specified predicates and assume all other conditions. Only 25 XV and XVIII use the general LIF start here, XIX starts in July.",
+    "Parity checks exact DOF files, embedded Radar text hashes and editions, selected numeric inputs and citation projections. Interpretation remains a human judgment."
   ],
   "exclusions": [
     "No determination of validity, legal precedence, actual SAT behavior or tax due.",
@@ -461,28 +432,33 @@
       "rank": 1,
       "category": "A",
       "title": "3.13.36 | ISR de personas morales, dos periodos de deducción",
-      "reading": "En un cierre posterior al primer trimestre, la regla acumula ingresos desde enero y nombra las deducciones del trimestre. El artículo 211 usa el mismo periodo para ambos. La diferencia entre esas dos restas es exactamente la deducción de trimestres previos. Se aíslan los términos antes de PTU, pérdidas, acreditamientos y tasa. La propia regla remite al 211 y excluye la liquidación. No se afirma un impuesto adicional.",
+      "reading": "Fuera de liquidación, la lectura literal de 3.13.36 acumula ingresos desde enero y resta sólo las deducciones del trimestre. La diferencia de bases antes de otros ajustes equivale a las deducciones previas. Con ingresos de 100 y deducciones de 60 cada trimestre, tasa de 30% (LISR 9) y crédito de pagos anteriores (LISR 211, párrafo 2), los cuatro pagos suman 102 (12 + 30 + 30 + 30) frente a 48 (12 + 12 + 12 + 12) al acumular también las deducciones. El exceso provisional de 54 en los cuatro periodos es acreditable en el cálculo anual conforme a LISR 212 I. No implica mayor impuesto anual. La frase «conforme al artículo 211» admite armonizar ambos periodos. La RMF 3.13.16 prevé la precarga de comprobantes y pagos previos en la declaración mensual, sin demostrar cómo operará la trimestral.",
       "theorems": [
-        "rmf_3_13_36_deduction_gap"
+        "rmf_3_13_36_deduction_gap",
+        "rmf_3_13_36_provisional_overpayment"
       ],
       "context": [
         "rmf_7040_7043",
-        "lisr_211_1_2"
+        "lisr_211_1_2",
+        "lisr_9_1",
+        "lisr_212_1_3",
+        "rmf_6940_6942"
       ],
       "excerpts": [
         "rmf_7041_b5d5c3ec",
         "lisr_211_1_a28e3e61"
-      ]
+      ],
+      "verification_type": "substantive_lean_theorem"
     },
     {
       "rank": 2,
       "category": "A",
       "title": "3.13.37 | Parcialidades de ISR reciente y CFF 66-A VI a)",
-      "reading": "Para una persona física con ISR propio omitido que presenta las declaraciones y sigue la ficha 171/CFF, la ventana coincide con la exclusión ordinaria si los seis meses se cuentan antes del mes de solicitud. Importa el vencimiento, no el devengo. Las reglas 2.14.2 III y 2.14.9 VI reproducen el límite en trámites distintos, con contribuciones no trasladadas o reducción conjunta de multas. La ficha y el pie que cita CFF 20 no establecen por sí solos identidad con la autorización ordinaria. Tres vencimientos mensuales omitidos del mismo año también alcanzan el umbral de salida del 113-I y el de restricción del CSD al detectarse la omisión. La 3.13.5 recoge la salida general. No se presupone que una regularización posterior borre esos efectos. La tasa de 1.42% sí concuerda con LIF 11 II.1.",
+      "reading": "Una sola omisión mensual después del día 17 encuadra en la causal de salida por incumplimiento de LISR 113-E, párrafo 3, y 113-G VI. La propia 3.13.37 abre citando ambos y permite permanecer al regularizarse. Tres omisiones con vencimientos de febrero a diciembre de 2027 alcanzan además los umbrales de LISR 113-I y CFF 17-H Bis I (restricción temporal del CSD al detectarse), tanto por año del periodo como por año del vencimiento. Se compara la situación previa a la regularización, sin decidir su efecto retroactivo. Para ISR propio, hasta 12 parcialidades por periodo coinciden con la exclusión ordinaria de CFF 66-A VI a) si los seis meses preceden al mes de solicitud. La tasa mensual de 1.42% de LIF 11 II.1 presupone autorización conforme al CFF. La ficha 171/CFF no demuestra identidad de procedimientos. El cotejo documental de 2.14.2 III y 2.14.9 VI ubica esa exclusión en trámites específicos de contribuciones no trasladadas y reducción conjunta de multas.",
       "theorems": [
         "rmf_3_13_37_collides_cff_66a_vi_a",
-        "rmf_2_14_scoped_bars",
-        "three_months_before_cure"
+        "three_months_before_cure",
+        "one_missed_payment_113e_g"
       ],
       "context": [
         "rmf_6896_6898",
@@ -507,7 +483,8 @@
         "rmf_7046_1e0b48c3",
         "cff_66_a_27",
         "cff_66_a_28"
-      ]
+      ],
+      "verification_type": "substantive_lean_theorem"
     },
     {
       "rank": 3,
@@ -534,35 +511,38 @@
         "rmf_7037_84d49947",
         "lif_930_3029e769",
         "liva_5_d_2_1c9d1943"
-      ]
+      ],
+      "verification_type": "substantive_lean_theorem"
     },
     {
       "rank": 4,
       "category": "A",
       "title": "3.13.29 | Cancelación del CFDI global de personas físicas",
-      "reading": "La LISR restringe expresamente el comprobante global al mes de emisión. La regla llega a abril del ejercicio siguiente. Incluso limitando la comparación a dos meses distintos de 2027 aparece la diferencia. CFF 29-A contiene el plazo general. La prueba aísla el tiempo y no decide la aceptación del receptor.",
+      "reading": "Clase A por el límite expreso «sólo podrá» de LISR 113-G V para cancelar el CFDI global en el mes de emisión. La delegación de «la forma y los medios» no menciona ampliar el plazo. La regla llega a abril del ejercicio siguiente. Dos meses distintos de 2027 bastan para mostrar la diferencia frente al límite especial, aun considerando el plazo general del CFF 29-A. La excepción de RMF 2.7.1.34 VII para operaciones con el público en general dispensa la aceptación del receptor, cuestión distinta del plazo.",
       "theorems": [
         "rmf_3_13_29_global_cfdi"
       ],
       "context": [
         "rmf_7000",
         "lisr_113_g_6_7",
-        "cff_29_a_38_40"
+        "cff_29_a_38_40",
+        "rmf_1924",
+        "rmf_1931"
       ],
       "excerpts": [
         "rmf_7000_21592cc4",
         "lisr_113_g_7_5a1664cf"
-      ]
+      ],
+      "verification_type": "substantive_lean_theorem"
     },
     {
       "rank": 5,
       "category": "A",
       "title": "3.13.39 | Registro individual y dispensa contable del IVA al 7%",
-      "reading": "La dispensa de LIF 25 XVIII se limita a personas físicas y actos de la opción. El registro forma parte de la contabilidad en CFF 28 I A. Conservar documentos subsiste por CFF 30. La exigencia de registro merece aclaración, sin equipararla automáticamente a llevar toda la contabilidad. Las dispensas de envío y DIOT de 3.13.17 y 2.8.1.17 son distintas. Esta última alcanza también a ciertos contribuyentes fuera de RESICO hasta cuatro millones de pesos.",
+      "reading": "La RMF exige registro y comprobantes en todos los casos. Si el registro integra la contabilidad como indica CFF 28 I A, la exigencia se cruza con la dispensa de LIF 25 XVIII exclusivamente para personas físicas por actos gravados al 7%. Quedan fuera los actos exentos, los no objeto y las personas morales. Si se entiende como registro aislado ajeno al deber de llevar contabilidad, ambas reglas son compatibles. Subsiste la conservación documental de CFF 30. El envío y la DIOT tienen dispensas distintas en 3.13.17 y 2.8.1.17, esta última también para ciertas personas físicas fuera de RESICO hasta cuatro millones de pesos.",
       "theorems": [
         "rmf_3_13_39_vs_lif_25_xviii_accounting",
-        "rmf_2_8_1_17_reporting",
-        "entry_bridge"
+        "rmf_2_8_1_17_reporting"
       ],
       "context": [
         "rmf_7054_7055",
@@ -583,16 +563,18 @@
         "lif_934_82a365d7",
         "cff_28_3_4e10ac2f",
         "cff_30_2_60e95782"
-      ]
+      ],
+      "verification_type": "substantive_lean_theorem"
     },
     {
       "rank": 6,
       "category": "A",
       "title": "9.2.9 | Créditos firmes, retenciones y traslados",
-      "reading": "En el supuesto III del transitorio XXI de la LIF, la solicitud abarca dos categorías excluidas de la autorización ordinaria por CFF 66-A VI c). La regla permite hasta seis parcialidades con tope al 30 de noviembre. El mismo día del mes siguiente dista más de 15 días naturales, si existe. Ese contraste con la LIF requiere idéntica fecha de disposición e importe del formulario. 9.2.8 III distingue los formularios de cada parcialidad. Solicitar no asegura obtener autorización.",
+      "reading": "El transitorio XXI de la LIF incluye expresamente contribuciones «retenidas o trasladadas» en el estímulo y faculta al SAT para emitir reglas, sin autorizar expresamente parcialidades. La solicitud vence el 31 de octubre de 2027. Para el supuesto III, la RMF permite solicitar hasta seis pagos, incluyendo categorías excluidas de la autorización ordinaria por CFF 66-A VI c). La 2.14.1 ya contempla una vía específica para retenciones no cobradas ni descontadas que se cubren con patrimonio propio. Solicitar no garantiza autorización. Con igual importe y fecha de disposición, el mismo día del mes siguiente, si existe, queda después de los 15 días naturales de la LIF. Vencido ese plazo sin pago, el formulario queda sin efectos y procede requerir el total (L1082). La 9.2.8 III distingue los formularios de cada parcialidad. Con tope al 30 de noviembre de 2027, la disponibilidad en julio, agosto, septiembre u octubre deja como máximo 4, 3, 2 o 1 mensualidades respectivamente, antes de ajustes por días inhábiles.",
       "theorems": [
         "rmf_9_2_9_request_overlap",
-        "rmf_9_2_9_first_deadline"
+        "rmf_9_2_9_first_deadline",
+        "rmf_9_2_9_november_cap"
       ],
       "context": [
         "rmf_9614_9617",
@@ -601,22 +583,23 @@
         "lif_1078_1082",
         "lif_1096",
         "cff_66_a_27",
-        "cff_66_a_30"
+        "cff_66_a_30",
+        "rmf_4011",
+        "rmf_4018"
       ],
       "excerpts": [
         "rmf_9621_d5458f00",
         "cff_66_a_30",
         "lif_1081_d2564bd3"
-      ]
+      ],
+      "verification_type": "substantive_lean_theorem"
     },
     {
       "rank": 7,
       "category": "D",
       "title": "3.13.9 | Excepciones al impedimento por ser socio",
-      "reading": "La regla enumera cuatro supuestos. La prueba se limita a la fracción I, integrante de una persona moral del Título III sin remanente distribuible, con aclaración y documentación. Se aísla este impedimento y se mantienen los demás requisitos.",
-      "theorems": [
-        "rmf_3_13_9_membership"
-      ],
+      "reading": "La regla enumera cuatro supuestos. El cotejo documental se limita a la fracción I, integrante de una persona moral del Título III sin remanente distribuible, con aclaración y documentación. Se aísla este impedimento y se mantienen los demás requisitos.",
+      "theorems": [],
       "context": [
         "rmf_6912_6918",
         "lisr_113_e_15_16"
@@ -625,16 +608,15 @@
         "rmf_6912_1ef85ea9",
         "rmf_6913_c81e15c8",
         "lisr_113_e_16"
-      ]
+      ],
+      "verification_type": "sha256_textual_comparison"
     },
     {
       "rank": 8,
       "category": "D",
       "title": "3.13.7 | Pagos mensuales definitivos y declaración anual",
       "reading": "La LISR prevé declaración anual en abril. La dispensa se limita a ingresos RESICO en el esquema mensual. No resuelve otras obligaciones, PTU ni la opción específica para copropietarios. El artículo 113-I explica la importancia del alcance de la dispensa.",
-      "theorems": [
-        "rmf_3_13_7_annual_scope"
-      ],
+      "theorems": [],
       "context": [
         "rmf_6903_6906",
         "lisr_113_e_4",
@@ -646,13 +628,14 @@
         "rmf_6905_ffc335db",
         "rmf_6905_04474c01",
         "lisr_113_f_1_1d13e3f9"
-      ]
+      ],
+      "verification_type": "sha256_textual_comparison"
     },
     {
       "rank": 9,
       "category": "D",
       "title": "Transitorio XXVIII | Otros productos con nicotina",
-      "reading": "La LIF extiende el código de seguridad a otros productos con nicotina, con excepción terapéutica. Su transitorio primero aplaza sólo la fracción XIX, no la XV. La RMF señala julio para cumplir bajo las reglas enumeradas y concede seis meses adicionales para existencias producidas antes de julio. Se distingue comercialización de inventario de producción nueva.",
+      "reading": "La LIF 25 XV exige el código desde el 1 de enero de 2027. Su transitorio primero aplaza sólo la fracción XIX. La excepción terapéutica exige uso en terapia de reemplazo de nicotina y registro sanitario como medicamento. El transitorio XXVIII de la RMF fija el cumplimiento bajo las reglas enumeradas desde el 1 de julio, con un desfase de enero a junio. El plazo adicional de seis meses para comercializar existencias producidas antes de julio incluye producción anterior a 2027.",
       "theorems": [
         "transitory_28_nicotine",
         "lif_25_xv_not_xix"
@@ -670,7 +653,8 @@
         "rmf_10898_f255c022",
         "lif_900_b5535571",
         "lieps_19_38_d0ff8a48"
-      ]
+      ],
+      "verification_type": "substantive_lean_theorem"
     },
     {
       "rank": 10,
@@ -695,16 +679,15 @@
         "rmf_10865_4f240071",
         "lisr_113_g_3",
         "cff_17_k_5_50dbf8e2"
-      ]
+      ],
+      "verification_type": "substantive_lean_theorem"
     },
     {
       "rank": 11,
       "category": "A",
       "title": "12.2.10 | Depósitos de plataformas en el extranjero",
       "reading": "La LIF vincula la retención del 100% a la cuenta extranjera. La regla pide obtener una manifestación que también indique el país. LIVA 18-J III e) ya contempla datos bancarios. Una misma retención puede acompañarse de información distinta. Es una precisión documental, sin concluir que cambie la tasa o infrinja el CFF.",
-      "theorems": [
-        "rmf_12_2_10_foreign_deposit"
-      ],
+      "theorems": [],
       "context": [
         "rmf_10722",
         "rmf_10728_10729",
@@ -719,7 +702,8 @@
         "rmf_10747_41997067",
         "lif_889_abc015c6",
         "liva_18_j_16"
-      ]
+      ],
+      "verification_type": "sha256_textual_comparison"
     },
     {
       "rank": 12,
@@ -738,13 +722,14 @@
         "rmf_2664_3c4a1153",
         "rmf_2678",
         "lisr_99_4_4ff22360"
-      ]
+      ],
+      "verification_type": "substantive_lean_theorem"
     },
     {
       "rank": 13,
       "category": "D",
       "title": "3.13.26 | Retención agropecuaria del 1.25%",
-      "reading": "Para operaciones de las actividades primarias exclusivas cubiertas, la regla releva a la persona moral si hay exención y leyenda en el CFDI. Se compara la retención y no el ISR final. El millón de pesos coincide con el texto reformado. El cobro sólo sobre excedente ya tiene apoyo en la LIF.",
+      "reading": "Para actividades primarias exclusivas, con leyenda en el CFDI y cobros acumulados de hasta $1,000,000, la retención es cero. El modelo aplica 1.25% (125/10000) a la parte del pago que incrementa el excedente anual, sin IVA ni redondeo. Sin leyenda aplica la tasa al pago completo. Es una hipótesis de reparto para pagos mixtos. LISR 113-E y LIF 25 II delimitan la exención y el ISR sobre el excedente, sin resolver por sí solos la mecánica de retención de LISR 113-J.",
       "theorems": [
         "rmf_3_13_26_withholding"
       ],
@@ -762,7 +747,8 @@
       "excerpts": [
         "rmf_6990_99fb93ed",
         "lisr_113_j_1_15a257ef"
-      ]
+      ],
+      "verification_type": "substantive_lean_theorem"
     },
     {
       "rank": 14,
@@ -785,7 +771,8 @@
         "rmf_17698_8bd0f9a9",
         "cff_84_11_8bd0f9a9",
         "lisr_84_1"
-      ]
+      ],
+      "verification_type": "structural_citation_check"
     },
     {
       "rank": 15,
@@ -808,7 +795,8 @@
         "rmf_5736_52ec7b1f",
         "rmf_5720_6abffd14",
         "cff_49_bis_18_3b86b359"
-      ]
+      ],
+      "verification_type": "structural_citation_check"
     }
   ],
   "quotes": [
@@ -2003,6 +1991,62 @@
       "end_line": 18,
       "text": "se consideran falsos con efectos generales",
       "sha256": "3b86b359e07ed8fd09483855e75443fe55ef41e96378d80013a3525efc2e600f"
+    },
+    {
+      "id": "lisr_9_1",
+      "source": "lisr_9",
+      "line": 1,
+      "end_line": 1,
+      "text": "Las personas morales deberán calcular el impuesto sobre la renta, aplicando al resultado fiscal obtenido en el ejercicio la tasa del 30%.",
+      "sha256": "9f50b7eb252da2e6119b80e9d656b248f358f3333368d03fbe387b89c80310a6"
+    },
+    {
+      "id": "lisr_212_1_3",
+      "source": "lisr_212",
+      "line": 1,
+      "end_line": 3,
+      "text": "Los contribuyentes a que se refiere este Capítulo deberán calcular el impuesto del ejercicio a su cargo en los términos del artículo 9 de esta Ley.\nContra el impuesto anual podrán efectuar los siguientes acreditamientos:\nI. El importe de los pagos provisionales efectuados durante el año de calendario.",
+      "sha256": "eb35fae8954c094f07160e05abca82e1b497e4511ab72fc7be4665703cce90b4"
+    },
+    {
+      "id": "rmf_6940_6942",
+      "source": "rmf",
+      "line": 6940,
+      "end_line": 6942,
+      "text": "3.13.16. Para los efectos del artículo 211 de la Ley del ISR, las personas morales del Régimen Simplificado de Confianza, deberán presentar los pagos provisionales mensuales a cuenta del impuesto del ejercicio a través de la presentación de la declaración \"ISR de confianza. Personas Morales\", a más tardar el día 17 del mes inmediato siguiente al que corresponda el pago, conforme a lo establecido en la regla 2.8.3.1.\nDicha declaración estará prellenada con la información de los comprobantes fiscales de tipo ingreso, egreso y pago emitidos y recibidos por las personas morales en el periodo de pago.\nAsimismo, se precargará la información correspondiente a los pagos provisionales efectuados con anterioridad y con información de la declaración anual del ejercicio inmediato anterior.",
+      "sha256": "91a84a9dbbb149e7d5bd4efdb46afc1dc2995cb08b6abe173cf5e54eddb0ab79"
+    },
+    {
+      "id": "rmf_1924",
+      "source": "rmf",
+      "line": 1924,
+      "end_line": 1924,
+      "text": "2.7.1.34. Para los efectos de los artículos 29-A, cuarto, quinto y sexto párrafos del CFF y Sexto, fracción I de las Disposiciones Transitorias del CFF del \"Decreto por el que se reforman, adicionan y derogan diversas disposiciones de la Ley del Impuesto sobre la Renta, de la Ley del Impuesto al Valor Agregado, del Código Fiscal de la Federación y de la Ley Federal del Impuesto Sobre Automóviles Nuevos\", publicado en el DOF el 30 de noviembre de 2016, los contribuyentes podrán cancelar un CFDI sin que se requiera la aceptación del receptor en los siguientes supuestos:",
+      "sha256": "4d504a5410d7777155c826d7b18d897268b31eac4eeee08d17a982c2d23308f2"
+    },
+    {
+      "id": "rmf_1931",
+      "source": "rmf",
+      "line": 1931,
+      "end_line": 1931,
+      "text": "VII. Expedidos en operaciones realizadas con el público en general de conformidad con la regla 2.7.1.21.",
+      "sha256": "8596cf8a7d748a082c851795f8c2910628053a91741dd44516e034fb6321d7f9"
+    },
+    {
+      "id": "rmf_4011",
+      "source": "rmf",
+      "line": 4011,
+      "end_line": 4011,
+      "text": "2.14.1. Para los efectos de los artículos 66, 66-A, fracción VI, inciso c), y 70-A, primer párrafo del CFF, los contribuyentes que soliciten pagar a plazos, ya sea en parcialidades o en forma diferida, o la reducción de multas y aplicación de recargos por prórroga de las contribuciones retenidas que hayan omitido más su actualización, recargos y demás accesorios, deberán cumplir con los siguientes requisitos:",
+      "sha256": "7e1ce276045d7d317ebfdc400437f5a49baff07c984429b906ad8b3e27d3bfca"
+    },
+    {
+      "id": "rmf_4018",
+      "source": "rmf",
+      "line": 4018,
+      "end_line": 4018,
+      "text": "VI. La autoridad verificará que las contribuciones retenidas de las que se solicita la autorización para pagar a plazos, no fueron cobradas o descontadas al sujeto obligado y serán pagadas directamente con el patrimonio del contribuyente solicitante, en términos del artículo 20, primero y séptimo párrafos del CFF.",
+      "sha256": "689e1d6c604d819ea688fef83dc2daefac0ca7536af53d8207b4fbcd7a322274"
     }
   ],
   "sources": {
@@ -2022,7 +2066,8 @@
       "dof_code": "5803758",
       "url": "https://dof.gob.mx/nota_detalle.php?codigo=5803758&fecha=13/11/2026",
       "text_sha256": "edd86a7d4369ed6488a4a0e99c16f6f12df0b73b01ef7d2cf6029f4e77c662f8",
-      "extraction": "text field in 5803758.json.gz, splitlines without normalization"
+      "extraction": "text field in 5803758.json.gz, splitlines without normalization",
+      "path": "reviews/dof_2026_12/nota_5803758.txt"
     },
     "lisr_113-e": {
       "law_id": "lisr",
@@ -2509,6 +2554,38 @@
       "edition": "2026-04-09",
       "status": "no_known_alerts",
       "marked_text": "La autoridad fiscal podrá presumir que se efectuó la transmisión indebida del derecho a disminuir pérdidas fiscales, cuando del análisis de la información con que cuenta en sus bases de datos, identifique que el contribuyente que cuente con ese derecho fue parte de una reestructuración, escisión o fusión de sociedades, o bien, de un cambio de accionistas y, como consecuencia de ello, dicho contribuyente deje de formar parte del grupo al que perteneció.\nLa presunción señalada en el párrafo anterior podrá llevarse a cabo por la autoridad, siempre que advierta que el contribuyente que obtuvo o declaró pérdidas fiscales, haya actualizado cualquiera de los siguientes supuestos:\nI. Obtenga pérdidas fiscales en alguno de los tres ejercicios fiscales siguientes al de su constitución en un monto mayor al de sus activos y que más de la mitad de sus deducciones derivaron de operaciones realizadas con partes relacionadas.\nII. Obtenga pérdidas fiscales con posterioridad a los tres ejercicios fiscales declarados siguientes al de su constitución, derivadas de que más de la mitad de sus deducciones son resultado de operaciones entre partes relacionadas y las mismas se hubieren incrementado en más de un 50 por ciento respecto de las incurridas en el ejercicio inmediato anterior.\nIII. Disminuya en más del 50 por ciento su capacidad material para llevar a cabo su actividad preponderante, en ejercicios posteriores a aquél en el que declaró la pérdida fiscal, como consecuencia de la transmisión de la totalidad o parte de sus activos a través de reestructuración, escisión o fusión de sociedades, o porque dichos activos se hubieren enajenado a partes relacionadas.\nIV. Obtenga pérdidas fiscales y se advierta la existencia de enajenación de bienes en la que se involucre la segregación de los derechos sobre su propiedad sin considerar dicha segregación al determinar el costo comprobado de adquisición.\nV. Obtenga pérdidas fiscales y se advierta la modificación en el tratamiento de la deducción de inversiones previsto en la Ley del Impuesto sobre la Renta, antes de que se haya realizado al menos el 50 por ciento de la deducción.\nVI. Obtenga pérdidas fiscales y se adviertan deducciones cuya contraprestación esté amparada con la suscripción de títulos de crédito o cualquier otra figura jurídica, y la obligación adquirida se extinga mediante una forma de pago distinta a las previstas para efectos de las deducciones en la Ley del Impuesto sobre la Renta.\nPara efectos de lo dispuesto en este artículo, se entenderá por grupo, lo que al efecto establezca la Ley del Impuesto sobre la Renta, y por actividad preponderante, lo que al efecto establezca el Reglamento de este Código.\nPara efectos de lo dispuesto en el primer párrafo de este artículo, la autoridad fiscal notificará al contribuyente que obtuvo la pérdida fiscal a través de su buzón tributario, con objeto de que en un plazo de veinte días manifieste lo que a su derecho convenga y aporte la documentación e información que considere pertinente para desvirtuar los hechos que llevaron a la autoridad a notificarlo. Cuando el contribuyente realice las manifestaciones a que se refiere el presente párrafo, señalará la finalidad que tuvieron los actos jurídicos que dieron origen a la transmisión del derecho a la disminución de las pérdidas fiscales; a efecto de que la autoridad se encuentre en posibilidad de determinar que esa transmisión tuvo como objeto preponderante el desarrollo de su actividad empresarial y no la de obtener un beneficio fiscal.\nLos contribuyentes podrán solicitar a través de buzón tributario, por única ocasión, una prórroga de diez días al plazo previsto en el cuarto párrafo de este artículo para aportar la información y documentación a que se refiere el citado párrafo, siempre y cuando la solicitud de prórroga se efectúe dentro del plazo inicial de veinte días.\nTratándose de contribuyentes que cuyo registro federal de contribuyentes se encuentre cancelado, la notificación se llevará a cabo con el contribuyente que sea titular de los derechos y obligaciones de la sociedad. En caso de que los derechos y obligaciones a su vez se encuentren transmitidos a otro contribuyente, la notificación se hará con el último titular de tales derechos y obligaciones.\nLa autoridad fiscal valorará las pruebas y defensas hechas valer por el contribuyente en un plazo que no excederá de seis meses, contado a partir de que venza el plazo a que se refiere el cuarto párrafo del presente artículo o, en su caso, el plazo de prórroga solicitado y notificará a través de buzón tributario la resolución mediante la cual se señale si el contribuyente desvirtuó o no, los hechos que llevaron a la autoridad a notificarlo. La autoridad fiscal dentro de los primeros diez días del mencionado plazo de seis meses podrá requerir información adicional al contribuyente a fin de que se le proporcione a más tardar dentro de los diez días siguientes a aquel en que surta efectos la notificación del requerimiento de información.\nEn contra de la resolución que emita la autoridad fiscal de conformidad con este artículo procederá recurso de revocación.\nLa autoridad publicará en la página de Internet del Servicio de Administración Tributaria y en el Diario Oficial de la Federación, un listado de los contribuyentes que no hayan desvirtuado los hechos que se les imputan y que por tanto, se encuentran definitivamente en la situación a que se refiere el primer párrafo de este artículo. En ningún caso se publicará este listado antes de los treinta días posteriores a la notificación de la resolución a que se refiere este artículo.\nLa publicación a que se refiere el párrafo anterior, tiene como efecto confirmar la transmisión indebida de las pérdidas fiscales obtenidas por el contribuyente que las generó, así como la improcedencia de su disminución por el contribuyente que corresponda.\nCuando los contribuyentes que hubieren disminuido indebidamente pérdidas fiscales corrijan su situación fiscal dentro de los treinta días siguientes a la publicación del listado a que se refiere este artículo, podrán aplicar las tasas de recargos por prórroga determinada conforme a la Ley de Ingresos de la Federación por el plazo que corresponda.\nTranscurrido el plazo a que se refiere el párrafo anterior, cuando el contribuyente no hubiere corregido su situación fiscal, la autoridad estará en posibilidad de ejercer sus facultades de comprobación en términos del artículo 42, fracción IX de este Código. Lo anterior, sin perjuicio de las sanciones que en su caso procedan en términos de este Código, así como de considerar que la transmisión del derecho a la disminución de la pérdida fiscal en términos del presente artículo es un acto simulado para efecto de los delitos previstos en este Código."
+    },
+    "lisr_9": {
+      "law_id": "lisr",
+      "unit_id": "article:9",
+      "compiler_urn": "urn:lex:mx:federal:ley:2013-12-11;ley.impuesto.renta!art9",
+      "radar_url": "https://radar-normativo.com.mx/?view=leyes&law=lisr&article=article%3A9",
+      "release": "v2026.12.23-registry",
+      "dof_live": {
+        "available": true,
+        "last_checked_utc": "2026-12-31T03:45:22Z",
+        "changes": []
+      },
+      "edition": "2026-11-13",
+      "status": "no_known_alerts",
+      "marked_text": "Las personas morales deberán calcular el impuesto sobre la renta, aplicando al resultado fiscal obtenido en el ejercicio la tasa del 30%.\nEl resultado fiscal del ejercicio se determinará como sigue:\nI. Se obtendrá la utilidad fiscal disminuyendo de la totalidad de los ingresos acumulables obtenidos en el ejercicio, las deducciones autorizadas por este Título y la participación de los trabajadores en las utilidades de las empresas pagada en el ejercicio, en los términos del artículo 123 de la Constitución Política de los Estados Unidos Mexicanos.\nII. A la utilidad fiscal del ejercicio se le disminuirán, en su caso, las pérdidas fiscales pendientes de aplicar de ejercicios anteriores.\nEl impuesto del ejercicio se pagará mediante declaración que presentarán ante las oficinas autorizadas, dentro de los tres meses siguientes a la fecha en la que termine el ejercicio fiscal.\nPara determinar la renta gravable a que se refiere el inciso e) de la fracción IX del artículo 123, apartado A de la Constitución Política de los Estados Unidos Mexicanos, no se disminuirá la participación de los trabajadores en las utilidades de las empresas pagada en el ejercicio ni las pérdidas fiscales pendientes de aplicar de ejercicios anteriores.\nPara la determinación de la renta gravable en materia de participación de los trabajadores en las utilidades de las empresas, los contribuyentes deberán disminuir de los ingresos acumulables las cantidades que no hubiesen sido deducibles en los términos de la fracción XXX del artículo 28 de esta Ley.",
+      "marked_text_sha256": "de6630efbc224be23a7c22b93c4eaf3a939d2262e288f73b9ff9192b8bf9a18f"
+    },
+    "lisr_212": {
+      "law_id": "lisr",
+      "unit_id": "article:212",
+      "compiler_urn": "urn:lex:mx:federal:ley:2013-12-11;ley.impuesto.renta!art212",
+      "radar_url": "https://radar-normativo.com.mx/?view=leyes&law=lisr&article=article%3A212",
+      "release": "v2026.12.23-registry",
+      "dof_live": {
+        "available": true,
+        "last_checked_utc": "2026-12-31T03:45:22Z",
+        "changes": []
+      },
+      "edition": "2026-11-13",
+      "status": "no_known_alerts",
+      "marked_text": "Los contribuyentes a que se refiere este Capítulo deberán calcular el impuesto del ejercicio a su cargo en los términos del artículo 9 de esta Ley.\nContra el impuesto anual podrán efectuar los siguientes acreditamientos:\nI. El importe de los pagos provisionales efectuados durante el año de calendario.\nII. El impuesto acreditable en términos de los artículos 5 y 10 de esta ley.\nPara los efectos de este capítulo, para la participación de los trabajadores en las utilidades de las empresas, la renta gravable a que se refieren los artículos 123, fracción IX, inciso e) de la Constitución Política de los Estados Unidos Mexicanos y 120 y 127, fracción III de la Ley Federal del Trabajo, será la utilidad fiscal que resulte de conformidad a lo señalado en el artículo 9 de esta Ley.\nLa pérdida fiscal se obtendrá cuando los ingresos a que se refiere este capítulo, obtenidos en el ejercicio, sean menores a las deducciones autorizadas en el mismo. Al resultado obtenido se le adicionará la participación de los trabajadores en las utilidades pagada en el ejercicio a que se refiere el párrafo anterior. En este caso se estará a lo establecido en el Capítulo V del Título II de esta Ley.\nCuando las personas morales que tributen en los términos de este Capítulo distribuyan a sus socios, accionistas o integrantes dividendos o utilidades, estarán a lo dispuesto en el artículo 140 de esta Ley.",
+      "marked_text_sha256": "0367278438ae4151190bd9507f4339bbf565496149880f0d68a795f6753aa25c"
     }
   }
 }
