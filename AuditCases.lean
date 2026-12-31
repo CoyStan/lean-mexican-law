@@ -3,6 +3,7 @@ import Cases.LeyAgraria_PueblosAfromexicanos
 import Cases.LiquidacionLaboral
 import Cases.JornadaLaboral2027
 import Cases.NavidadMexicana
+import Cases.Resico2027
 
 /-!
 # AuditCases.lean
@@ -107,3 +108,37 @@ Kept strictly separate from `Audit.lean` (core enacted-law metrics) and
 #print axioms Cases.Nomina2027.minimum_january_first
 #print axioms Cases.Nomina2027.both_caps_bind
 #print axioms Cases.Nomina2027.rest_day_passes_the_limit
+
+#print axioms Cases.Resico2027.break_even_exact
+#print axioms Cases.Resico2027.break_even_withheld
+#print axioms Cases.Resico2027.break_even_all_withheld
+#print axioms Cases.Resico2027.eval_ops
+#print axioms Cases.Resico2027.iva_fields
+#print axioms Cases.Resico2027.program_break_even
+#print axioms Cases.Resico2027.program_break_even_all_withheld
+#print axioms Cases.Resico2027.equality_at_nine_sixteenths
+#print axioms Cases.Resico2027.expenses_favor_ordinary
+#print axioms Cases.Resico2027.conservation
+#print axioms Cases.Resico2027.zero_rate_never_wins
+#print axioms Cases.Resico2027.zero_sales_hurt_option
+#print axioms Cases.Resico2027.isr_ignores_expenses
+#print axioms Cases.Resico2027.recovered_balance
+#print axioms Cases.Resico2027.isr_withheld_shares
+#print axioms Cases.Resico2027.equal_shares_on_total
+#print axioms Cases.Resico2027.iva_ignores_other_share
+#print axioms Cases.Resico2027.single_rate_ignores_other_share
+#print axioms Cases.Resico2027.monthly_brackets
+#print axioms Cases.Resico2027.quarterly_brackets
+#print axioms Cases.Resico2027.steady_income_same_rate
+#print axioms Cases.Resico2027.uneven_quarter
+#print axioms Cases.Resico2027.first_step
+#print axioms Cases.Resico2027.annual_cap
+#print axioms Cases.Resico2027.months_until_cap
+#print axioms Cases.Resico2027.case_freelance
+#print axioms Cases.Resico2027.case_agency
+#print axioms Cases.Resico2027.case_shop
+#print axioms Cases.Resico2027.case_withheld
+#print axioms Cases.Resico2027.case_withheld_reverses
+#print axioms Cases.Resico2027.case_mixed_shares
+#print axioms Cases.Resico2027.case_break_even
+#print axioms Cases.Resico2027.case_grocer

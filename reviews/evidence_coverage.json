@@ -10,17 +10,17 @@
  },
  "corpus_base_commit": "b65fe23e98a32795f5c4cd345f1fa10a6f867fea",
  "totals": {
-  "modules": 48,
-  "explicit_theorems": 707,
+  "modules": 49,
+  "explicit_theorems": 740,
   "checks": 1127,
   "modules_by_tier": {
    "verbatim_hash": 10,
    "deterministic_extraction": 9,
    "aggregate_check": 0,
-   "human_classification": 23,
+   "human_classification": 24,
    "not_applicable": 6
   },
-  "evidence_files": 41,
+  "evidence_files": 42,
   "evidence_files_without_base_commit": 14
  },
  "modules": [
@@ -104,6 +104,14 @@
   {
    "lean_module": "Cases.Nomina2027",
    "explicit_theorems": 50,
+   "assurance_tier": "human_classification",
+   "check_count": 0,
+   "checks_by_tier": {},
+   "evidence": []
+  },
+  {
+   "lean_module": "Cases.Resico2027",
+   "explicit_theorems": 33,
    "assurance_tier": "human_classification",
    "check_count": 0,
    "checks_by_tier": {},
@@ -676,6 +684,11 @@
    "path": "reviews/cases/nomina_2027.json",
    "sha256": "30a7979c6c84098f48315c79dcf452ff7fc1a95b013a323da1876414f0f3ce28",
    "base_commit": "34203268c45f85b0064fb1bd2ad844220bc7d7b5"
+  },
+  {
+   "path": "reviews/cases/resico_2027.json",
+   "sha256": "a27fbee5a3402ebb2f97407f9d0ee51d17b0ffa9f8879e98eb6e93b1290b6463",
+   "base_commit": "54dce8c92e177603c2fda598c5c6dd80eb08b58a"
   },
   {
    "path": "reviews/cnpp_audit.json",
