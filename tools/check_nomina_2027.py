@@ -19,14 +19,14 @@ def nearest(x):
     return int(D(x).quantize(D("1"), rounding=ROUND_HALF_UP))
 
 
-def reference(monthly, years, border, month, umaDay, risk, stateRate, payMode):
+def reference(monthly, years, border, month, umaDay, risk, stateRate, payMode, sundays, restDays):
     days = calendar.monthrange(2027, month)[1]
     zone = "zlfn" if border else "general"
     minimum = params["conasami_smg_2027"]["smg_" + zone + "_daily_centavos"]
     equivalent = int(D(params["conasami_prensa_2027"]["smg_" + zone + "_monthly_equiv_mxn"]) * 100)
     gross = [monthly, minimum * days, equivalent][payMode]
     daily_contract = D(minimum) if payMode else D(monthly) / 30
-    minimumDaily = minimumOnly = int(daily_contract == minimum)
+    minimumDaily = int(daily_contract == minimum)
     daily = nearest(daily_contract)
     vacation = [12, 14, 16, 18, 20][years] if years < 5 else 20 + 2 * (years // 5)
     integrated = nearest(daily * (1 + (15 + D("0.25") * vacation) / 365))
@@ -35,14 +35,25 @@ def reference(monthly, years, border, month, umaDay, risk, stateRate, payMode):
     sbc = min(integrated, 25 * uma)
     base = sbc * days
     excess = max(0, base - 3 * uma * days)
-    t = next(t for t in reversed(tariff) if t["limite_inferior"] <= gross)
+    # LFT 71 and 75, LISR 93 I and XIV. One day at a time, from the text of each article.
+    sundayPay = nearest(sum(D(daily) * 25 / 100 for _ in range(sundays)))
+    sundayExempt = min(sundayPay, uma * sundays)
+    sundayTaxed = sundayPay - sundayExempt
+    restPay = sum(daily + daily for _ in range(restDays))
+    restExempt = restPay if minimumDaily else sum(min(daily, 5 * uma) for _ in range(restDays))
+    restTaxed = restPay - restExempt
+    taxable = gross + sundayTaxed + restTaxed
+    total = gross + sundayPay + restPay
+    # LISR 96 exempts whoever earns only the minimum: nothing taxed on top of it.
+    minimumOnly = int(minimumDaily and taxable == gross)
+    t = next(t for t in reversed(tariff) if t["limite_inferior"] <= taxable)
     lower, fee, marginal = t["limite_inferior"], t["cuota_fija"], t["tasa_bps"]
-    tariffTax = nearest(fee + (gross - lower) * D(marginal) / 10000)
+    tariffTax = nearest(fee + (taxable - lower) * D(marginal) / 10000)
     tax = 0 if minimumOnly else tariffTax
     decree = record["subsidio"]
     subRate = decree["january_bps" if month == 1 else "ordinary_bps"]
     quota = nearest(umaM * D(subRate) / 10000)
-    available = 0 if gross > decree["limit_centavos"] else quota
+    available = 0 if taxable > decree["limit_centavos"] else quota
     isr = max(0, tax - available)
     credit = tax - isr
     wExcess = nearest(excess * D("0.004"))
@@ -50,7 +61,7 @@ def reference(monthly, years, border, month, umaDay, risk, stateRate, payMode):
     worker = wExcess + wCash + wMedical + wLife + wCev
     imss = 0 if minimumDaily else worker
     absorbed = worker - imss
-    net = gross - (isr + imss)
+    net = total - (isr + imss)
     fixed = nearest(uma * days * D("0.204"))
     pExcess = nearest(excess * D("0.011"))
     pCash, pMedical, pLife, daycare, retirement, housing = [
@@ -61,35 +72,40 @@ def reference(monthly, years, border, month, umaDay, risk, stateRate, payMode):
     cevRate = record["cev_2027_per_100000"][band]
     pCev = nearest(base * D(cevRate) / 100000)
     employer = sum((fixed, pExcess, pCash, pMedical, pLife, daycare, retirement, occupational, pCev, absorbed))
-    state = nearest(gross * D(stateRate) / 10000)
-    cost = gross + housing + state + employer
+    state = nearest(total * D(stateRate) / 10000)
+    cost = total + housing + state + employer
     return locals()
 
 
 def verify_periods(data):
     names = [name for name, _ in data["rules"]]
-    total = 0
-    for (contract, month, span, weekday), ledger in data["cases"]:
-        receipt = reference(contract, 0, 0, month, 12200, 54355, 0, 0)
+    payments = 0
+    for (contract, month, span, weekday, sundays, restDays), ledger in data["cases"]:
+        receipt = reference(contract, 0, 0, month, 12200, 54355, 0, 0, sundays, restDays)
         dates = calendar.Calendar().itermonthdates(2027, month)
         count = (sum(d.month == month and d.isoweekday() == weekday for d in dates)
                  if span == 7 else 30 // span)
         if count != len(ledger):
             raise ValueError("Wrong number of payments")
         monthly = D(receipt["umaM"]) * receipt["subRate"] / 10000
-        accGross = accIsr = accCredit = accQuota = allocated = 0
+        accGross = accIsr = accCredit = accQuota = allocated = accPaid = 0
         for index, (_, actual) in enumerate(ledger, 1):
             gross = (nearest(D(contract) * 7 / 30) if span == 7 else
-                     nearest(D(contract) * index / count) - accGross)
-            accGross += gross
+                     nearest(D(contract) * index / count) - accPaid)
+            accPaid += gross
+            # Sundays and rest days are settled in the last payment of the month.
+            closes = index == count
+            taxable = gross + closes * (receipt["sundayTaxed"] + receipt["restTaxed"])
+            total = gross + closes * (receipt["sundayPay"] + receipt["restPay"])
+            accGross += taxable
             imss = nearest(D(receipt["imss"]) * index / count) - allocated
             allocated += imss
             lower, _, fee, marginal = next(
                 row for row in record["period_tariffs"][str(span)]
-                if row[0] <= gross and (row[1] is None or gross <= row[1])
+                if row[0] <= taxable and (row[1] is None or taxable <= row[1])
             )
             tax = (0 if receipt["minimumOnly"] else
-                   nearest(fee + D(gross - lower) * marginal / 10000))
+                   nearest(fee + D(taxable - lower) * marginal / 10000))
             prorated = nearest(monthly / D("30.4") * span)
             eligible = accGross <= record["subsidio"]["limit_centavos"]
             quota = min(nearest(monthly) - accQuota, prorated) if eligible else 0
@@ -99,22 +115,22 @@ def verify_periods(data):
             accCredit = accCredit + credit if eligible else 0
             isr = tax + reversal - credit
             accIsr += isr
-            net = gross - imss - isr
+            net = total - imss - isr
             expected = locals().copy()
             for key, value in zip(names, actual, strict=True):
                 if value != expected[key]:
                     raise ValueError(f"{contract} {month} {span} {index} {key}: {value} != {expected[key]}")
-            total += 1
-    if len(set(names)) != 16 or total < 738:
+            payments += 1
+    if len(set(names)) != 18 or payments < 1098:
         raise ValueError("Incomplete period export")
-    print(f"Decimal comparison passed for {total} payments x {len(names)} fields")
+    print(f"Decimal comparison passed for {payments} payments x {len(names)} fields")
 
 
 def main():
     data = json.load(sys.stdin)
     verify_periods(data["periods"])
     keys = [name for name, _ in data["rules"]]
-    if len(set(keys)) != 47 or len(data["cases"]) < 323:
+    if len(set(keys)) != 55 or len(data["cases"]) < 437:
         raise ValueError("Incomplete payroll export")
     for args, row in data["cases"]:
         expected = reference(**dict(zip(data["inputs"], args, strict=True)))
