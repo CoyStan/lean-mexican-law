@@ -16,7 +16,8 @@ Fails closed if:
   7. `Cases/NavidadMexicana.lean` drifts from the article texts pinned in
      `reviews/navidad_mexicana_2026_audit.json` (lists of days, deadlines, fines and amounts are
      derived again).
-  8. `reviews/evidence_coverage.json` is not the manifest that this run computes. It states, for each
+  8. `Cases/Rmf2027Audit.lean` drifts from its quote register or statutory citation projections.
+  9. `reviews/evidence_coverage.json` is not the manifest that this run computes. It states, for each
      hand-written module, what kind of check ties it to its sources and how many were made.
 
 Usage: python3 tools/check_evidence_parity.py [--write-coverage]
@@ -1481,6 +1482,91 @@ def check_navidad_parity() -> None:
           f"{len(ranges)} fines, {len(calculated) + len(calculated_2027)} amounts and {len(names)} theorems verified.")
 
 
+def check_rmf_2027() -> None:
+    """Check verbatim lines, rendered Radar units and both citation projections."""
+    path = "reviews/cases/rmf_2027_audit.json"
+    case = json.loads((ROOT / path).read_text("utf8"))
+    module = "Cases.Rmf2027Audit"
+    lean = ROOT / "Cases/Rmf2027Audit.lean"
+    manifest = case["lean_verification"]
+    names = theorems(lean)
+    assert manifest["module"] == module and names == manifest["theorems"]
+    assert len(names) == manifest["theorems_count"]
+    audit = (ROOT / manifest["audit_file"]).read_text("utf8")
+    assert f"import {module}\n" in audit
+    assert re.findall(r"^#print axioms (Cases\.Rmf2027Audit\.\w+)$", audit, re.M) == names
+    basis = case["theorem_basis"]
+    assert {module + "." + n for n in basis} == set(names)
+    findings = case["findings"]
+    assert [f["rank"] for f in findings] == list(range(1, len(findings) + 1))
+    assert {n for f in findings for n in f["theorems"]} == set(basis) - {"coexistence"}
+    for f in findings:
+        for n in f["theorems"]:
+            assert set(f["context"] + f["excerpts"]) <= set(basis[n]), n
+
+    def digest(s: str) -> str:
+        return hashlib.sha256(s.encode("utf8")).hexdigest()
+
+    with (ROOT / "data/laws.csv").open(encoding="utf8") as fh:
+        editions = {r["law_id"]: r["edition_published_at"] for r in csv.DictReader(fh)}
+    sources = case["sources"]
+    lines = {}
+    for key, source in sources.items():
+        if key == "reform":
+            continue
+        if key in ("rmf", "lif"):
+            raw = (ROOT / source["path"]).read_bytes()
+            assert hashlib.sha256(raw).hexdigest() == source["text_sha256"], key
+            lines[key] = raw.decode("utf8").splitlines()
+        else:
+            assert source["edition"] == editions[source["law_id"]], key
+            body = source["marked_text"]
+            assert digest(body) == source["marked_text_sha256"], key
+            lines[key] = body.splitlines()
+
+    # The decree is an external extraction. Independently compare its three
+    # quotations with the rendered article and Radar's transition record.
+    reform = sources["lisr_113-e"]
+    assert reform["reform_event"]["effective_date"] == "2027-01-01"
+    quotes = {q["id"]: q for q in case["quotes"]}
+    assert len(quotes) == len(case["quotes"])
+    assert set(quotes) == {k for ids in basis.values() for k in ids}
+    for key, q in quotes.items():
+        value = q["text"]
+        assert value and digest(value) == q["sha256"], key
+        if q["source"] == "reform":
+            if q["line"] == 680:
+                assert value == "Único. " + reform["reform_event"]["quote"]
+            else:
+                assert value.removeprefix("Artículo 113-E. ") in lines["lisr_113-e"], key
+        else:
+            text = lines[q["source"]]
+            first, last = q["line"], q["end_line"]
+            assert 1 <= first <= last <= len(text)
+            assert value in "\n".join(text[first - 1:last]), key
+    cover(module, "verbatim_hash", len(quotes), path)
+
+    with (ROOT / "data/units.csv").open(encoding="utf8") as fh:
+        units = {(r["law_id"], r["article_key"]): r["is_repealed"] == "true"
+                 for r in csv.DictReader(fh) if r["law_id"] in {"lisr", "cff"} and r["unit_kind"] == "article"}
+    src = lean.read_text("utf8")
+    donor = re.search(r"artículos ([\d, y]+) de la Ley", lines["rmf"][17698 - 1])[1]
+    numbers = [int(x) for x in re.findall(r"\d+", donor)]
+    repealed = [x for x in numbers if units["lisr", str(x)]]
+    assert f"def donorRefs := {numbers}" in src and f"def repealedDonorRefs := {repealed}" in src
+    footer = lines["rmf"][5736 - 1].split(", RMF ")[0]
+    assert footer.startswith("LISR 27, ")
+    keys = [x.lower().replace(" ", "-") for x in footer.split(", ")[1:]]
+    assert "def disputed := " + json.dumps(keys) in src
+    projected = [(law, k) for law in ("cff", "lisr") for k in keys
+                 if (law, k) in units and not units[law, k]]
+    assert ("lisr", "27") in units
+    assert projected + [("lisr", "27")] == re.findall(r'\(\.(cff|lisr), "([^"]+)"\)', src)
+    assert all(("lisr", k) not in units for k in keys)
+    cover(module, "deterministic_extraction", 4, path, "data/units.csv")
+    print(f"[evidence parity] RMF 2027: {len(quotes)} quotes, {len(findings)} comparisons, {len(names)} theorems.")
+
+
 def check_corpus_anchors() -> None:
     """Laws that a module imports from the corpus, and the editions it states for them."""
     with (ROOT / "data/laws.csv").open(encoding="utf8", newline="") as fh:
@@ -1575,6 +1661,7 @@ check_apologia_delito_33_parity()
 check_kernel_parity()
 check_parameter_parity()
 check_navidad_parity()
+check_rmf_2027()
 check_corpus_anchors()
 
 manifest = coverage_manifest()
