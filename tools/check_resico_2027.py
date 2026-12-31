@@ -44,7 +44,7 @@ CAP = YEAR[-1][0]
 OPTION = percent("lif_25_xviii_p1", r"tasa del (\d+) por ciento")
 GENERAL = percent("liva_1o", r"tasa del (\d+)%")
 ISR_WITHHELD = percent("lisr_113j", r"tasa del ([\d.]+)%")
-if "dos terceras partes" not in text("rliva_3_i") or "cinco millones de pesos" not in text("lisr_113e_p3"):
+if "dos terceras partes" not in text("rliva_3_i") or "actividad empresarial" not in text("liva_14_ultimo") or "cinco millones de pesos" not in text("lisr_113e_p3"):
     raise ValueError("Unexpected rule")
 
 
@@ -52,9 +52,9 @@ def rate(rows, income):
     return next(r for bound, r in rows if income <= bound)
 
 
-def reference(income, expenses, pm, services, zero, exempt):
+def reference(income, expenses, pm, services, zero, exempt, pmOther):
     income, expenses, zero, exempt = (D(x) / 100 for x in (income, expenses, zero, exempt))
-    share = D(pm) / 10000
+    share, shareOther = D(pm) / 10000, D(pmOther) / 10000
     taxed, total = income + zero, income + zero + exempt
     # Simulate the year: the regime applies to a month unless the cap was exceeded before it.
     months = sum(total * before <= CAP for before in range(12))
@@ -67,11 +67,14 @@ def reference(income, expenses, pm, services, zero, exempt):
     due7, excess7 = max(charged7 - withheld, D(0)), max(withheld - charged7, D(0))
     gain = balance - due7
     save7, save16 = max(gain, D(0)), max(-gain, D(0))
+    # The comparison if the IVA withheld above the 7% were recovered: each tax before any withholding.
+    recovered = charged16 - credit - charged7
+    recover7, recover16 = max(recovered, D(0)), max(-recovered, D(0))
     save7Year, save16Year = save7 * months, save16 * months
     breakEven = nearest(max(charged16 - withheld - due7, D(0)) / GENERAL)
     monthly = rate(MONTH, total)
     isr = nearest(total * monthly / 100)
-    isrWithheld = nearest(nearest(total * share) * ISR_WITHHELD)
+    isrWithheld = nearest(nearest(income * share + (zero + exempt) * shareOther) * ISR_WITHHELD)
     isrDue, isrFavor = max(isr - isrWithheld, D(0)), max(isrWithheld - isr, D(0))
     # A quarter over five million is already outside the table. The last bracket stands in for it.
     quarterly = rate(QUARTER, min(total * 3, CAP))
@@ -85,7 +88,7 @@ def reference(income, expenses, pm, services, zero, exempt):
 def main():
     data = json.load(sys.stdin)
     keys = [name for name, _ in data["rules"]]
-    if len(set(keys)) != 25 or len(data["cases"]) < 500 or data["limit"] != CAP * 100:
+    if len(set(keys)) != 27 or len(data["cases"]) < 590 or data["limit"] != CAP * 100:
         raise ValueError("Incomplete RESICO export")
     for args, row in data["cases"]:
         expected = reference(**dict(zip(data["inputs"], args, strict=True)))

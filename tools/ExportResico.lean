@@ -14,6 +14,7 @@ def tokens : Cases.Nomina2027.Term → List String
 
 /-- Every bracket edge and its neighbours, the edges of the yearly cap, and the worked cases. -/
 def examples : List (List Nat) := Id.run do
+  -- One share for every collection, then the cases that split it.
   let mut rows := [[4000000,600000,0,1,0,0], [12000000,5400000,0,1,0,0], [18000000,13500000,0,0,0,0],
     [4000000,600000,10000,1,0,0], [4000000,1600000,10000,1,0,0], [8000000,4500000,0,1,0,0],
     [6000000,4500000,0,0,12000000,0], [0,0,0,0,0,0], [0,100000,0,0,5000000,0], [0,0,10000,1,0,3000000]]
@@ -26,7 +27,15 @@ def examples : List (List Nat) := Id.run do
     for (atZero, exempt) in [(0,1), (999999,0), (12345678,7654321)] do
       for (pm, services) in [(0,1), (4999,1), (10000,0)] do
         rows := [i,i/3,pm,services,atZero,exempt] :: rows
-  return rows
+  let split := Id.run do
+    let mut more := [[4000000,1600000,10000,1,0,4000000,0], [700000,0,0,0,900000,0,10000]]
+    for i in [4,4000000,7654321] do
+      for (atZero, exempt) in [(1000000,0), (0,4000000), (2345678,1234567)] do
+        for (pm, other) in [(0,10000), (10000,0), (5000,2500), (6563,3333)] do
+          for services in [0,1] do
+            more := [i,2*i/5,pm,services,atZero,exempt,other] :: more
+    return more
+  return split ++ rows.map fun row => row ++ [row[2]!]
 
 def main : IO Unit := do
   let results := examples.map fun args => (args, ((resico args).take rules.length).reverse.map Prod.snd)

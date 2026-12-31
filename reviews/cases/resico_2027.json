@@ -7,7 +7,7 @@
   "lean_verification": {
     "module": "Cases.Resico2027",
     "audit_file": "AuditCases.lean",
-    "theorems_count": 26,
+    "theorems_count": 33,
     "theorems": [
       "Cases.Resico2027.break_even_exact",
       "Cases.Resico2027.break_even_withheld",
@@ -15,12 +15,18 @@
       "Cases.Resico2027.eval_ops",
       "Cases.Resico2027.iva_fields",
       "Cases.Resico2027.program_break_even",
+      "Cases.Resico2027.program_break_even_all_withheld",
       "Cases.Resico2027.equality_at_nine_sixteenths",
       "Cases.Resico2027.expenses_favor_ordinary",
       "Cases.Resico2027.conservation",
       "Cases.Resico2027.zero_rate_never_wins",
       "Cases.Resico2027.zero_sales_hurt_option",
       "Cases.Resico2027.isr_ignores_expenses",
+      "Cases.Resico2027.recovered_balance",
+      "Cases.Resico2027.isr_withheld_shares",
+      "Cases.Resico2027.equal_shares_on_total",
+      "Cases.Resico2027.iva_ignores_other_share",
+      "Cases.Resico2027.single_rate_ignores_other_share",
       "Cases.Resico2027.monthly_brackets",
       "Cases.Resico2027.quarterly_brackets",
       "Cases.Resico2027.steady_income_same_rate",
@@ -33,6 +39,7 @@
       "Cases.Resico2027.case_shop",
       "Cases.Resico2027.case_withheld",
       "Cases.Resico2027.case_withheld_reverses",
+      "Cases.Resico2027.case_mixed_shares",
       "Cases.Resico2027.case_break_even",
       "Cases.Resico2027.case_grocer"
     ]
@@ -77,19 +84,47 @@
     "case_withheld": [
       "lif_25_xviii_p4",
       "rliva_3_i",
-      "lisr_113j"
+      "lisr_113j",
+      "cff_22_p1",
+      "liva_6o"
     ],
     "case_withheld_reverses": [
       "lif_25_xviii_p4",
+      "cff_22_p1",
       "liva_6o",
       "rliva_3_i"
+    ],
+    "program_break_even_all_withheld": [
+      "lif_25_xviii_p4",
+      "rliva_3_i"
+    ],
+    "recovered_balance": [
+      "lif_25_xviii_p4",
+      "cff_22_p1",
+      "liva_6o"
+    ],
+    "isr_withheld_shares": [
+      "lisr_113j"
+    ],
+    "iva_ignores_other_share": [
+      "liva_1oa_ii_a",
+      "rliva_3_i"
+    ],
+    "case_mixed_shares": [
+      "liva_1oa_ii_a",
+      "rliva_3_i",
+      "lisr_113j"
+    ],
+    "equal_shares_on_total": [
+      "lisr_113j"
     ]
   },
   "assumptions": [
     "One individual in RESICO for a full calendar month of 2027, cash basis. Annual figures repeat the same month while the regime applies: LISR 113-E ends it from the month after collections pass five million pesos, and LIF 25 XVIII ends the option with it.",
     "The base of the option is every collected consideration taxed by the LIVA, without IVA. LIVA 2o-A treats 0% sales as taxed, and rule 3.13.39 only allows exempt or non-object amounts to be removed, so 0% sales pay 7%. This is a literal reading. No criterion of SAT or a court on it was found.",
-    "Withheld IVA only reduces the tax of the month under the option. Neither LIF 25 XVIII nor chapter 3.13 of the RMF 2027 grants a balance, a carry-forward or a refund for the remainder. It is reported apart and not counted as a saving. Under the ordinary regime a balance is worth its face value (LIVA 6o).",
-    "Withholding of two thirds applies to services, commissions and leases billed to legal entities. The share from legal entities is taken as equal in the 16%, 0% and exempt collections when computing the 1.25% of ISR.",
+    "Under the option the fourth paragraph of LIF 25 XVIII says that the taxpayer only (\"únicamente\") subtracts the IVA withheld in the month. Whether the part withheld above the 7% can be recovered or refunded is an unsettled legal question: CFF 22, first paragraph, orders the refund of what is due under the tax laws and, for withheld taxes, to the person from whom they were withheld, and LIVA 6o governs balances in favor. No published criterion of SAT or of a court on this was found. The model takes the cautious side: it reports the amount apart, does not count it as a saving, and shows what the difference would be if it were recovered. Under the ordinary regime a balance is worth its face value (LIVA 6o).",
+    "Withholding of two thirds applies to independent personal services, commissions and leases billed to legal entities (LIVA 1o-A fr. II a) and d), RLIVA 3 fr. I). Services of an entrepreneurial nature are not personal under LIVA 14, last paragraph, and are entered with goods, without withholding. Whether a given service is entrepreneurial is for the reader to decide.",
+    "The share from legal entities is asked twice: over the 16% collections, for the IVA and ISR withheld, and over the 0% and exempt collections, for the ISR withheld only.",
     "Expenses are those whose 16% IVA is creditable under LIVA 5o: deductible, paid, with CFDI, and tied only to taxed activities.",
     "Quarterly ISR is optional under RMF rule 3.13.35, not under the LISR. IVA stays monthly in both regimes (LIVA 5o-D, LIF 25 XVIII second paragraph).",
     "Each amount rounds half up to the centavo. The adjustment to the peso of CFF 20 at payment is left out."
@@ -97,10 +132,10 @@
   "exclusions": [
     "Imports of goods and services",
     "8% of the border stimulus",
-    "4% withholding on freight and other withholdings",
+    "4% withholding on freight (LIVA 1o-A fr. II c), scrap (LIVA 1o-A fr. II b) and other withholdings",
     "Expenses at a rate other than 16% and proportional credit",
     "Legal entities of LISR 206: the IVA comparison is the same without withholding, the ISR is not",
-    "Exempt primary-sector income of LISR 113-E",
+    "Primary-sector income, exempt from ISR up to one million pesos a year (LISR 113-E, RMF 3.13.26)",
     "IEPS, prior balances, inflation updates and surcharges",
     "Whether the person may use RESICO"
   ],
@@ -234,6 +269,14 @@
       "used_for": "Monthly rates"
     },
     {
+      "id": "lisr_113e_primario",
+      "cite": "LISR, art. 113-E, sector primario",
+      "source": "lisr_2026",
+      "text": "Las personas físicas que se dediquen exclusivamente a las actividades agrícolas, ganaderas, silvícolas o pesqueras, cuyos ingresos en el ejercicio no excedan de un millón de pesos efectivamente cobrados, no pagarán el impuesto sobre la renta por los ingresos provenientes de dichas actividades. En caso de que los referidos ingresos excedan dicho monto, a partir de la declaración mensual correspondiente se deberá pagar el impuesto conforme al Título IV, Capítulo II, Sección IV, de esta Ley, en los términos que se determine mediante reglas de carácter general que al efecto emita el Servicio de Administración Tributaria.",
+      "sha256": "4ba9add41e9107eb2183994cb822c15cd65f99c4cdf826debaa28fc64fafd025",
+      "used_for": "Exempt primary-sector income. Excluded"
+    },
+    {
       "id": "lisr_113f_tabla",
       "cite": "LISR, art. 113-F, párrafo primero, tabla anual",
       "source": "lisr_2026",
@@ -266,12 +309,20 @@
       "used_for": "Credit outside the option"
     },
     {
+      "id": "rmf_3_13_26",
+      "cite": "RMF 2027, regla 3.13.26.",
+      "source": "rmf_2027",
+      "text": "3.13.26. Para los efectos del artículo 113-J de la Ley del ISR, cuando las personas físicas que se dediquen exclusivamente a las actividades agrícolas, ganaderas, silvícolas o pesqueras, realicen operaciones derivadas de estas actividades con personas morales, estas últimas quedarán relevadas de efectuar la retención del 1.25% por los pagos realizados a las citadas personas físicas. Lo anterior, siempre que dichos ingresos se encuentren exentos en términos de lo establecido por el artículo 113-E, noveno párrafo de la citada Ley y en el CFDI que ampare la operación, las personas físicas señalen en el campo \"Descripcion\", lo siguiente: \"Los ingresos que ampara este comprobante se encuentran en el supuesto de exención a que se refiere el artículo 113-E, noveno párrafo de la Ley del ISR\".",
+      "sha256": "9175df477e0e93b06b0a369bc788a3a3a22fccd4d1559d137add9e99fccf4586",
+      "used_for": "No ISR withheld on exempt primary-sector income. Excluded"
+    },
+    {
       "id": "rmf_3_13_33",
       "cite": "RMF 2027, regla 3.13.33.",
       "source": "rmf_2027",
       "text": "3.13.33. Para los efectos del artículo 113-E de la LISR y de la regla 3.13.7., los contribuyentes que tributen conforme al Régimen Simplificado de Confianza, podrán solicitar la devolución del saldo a favor que hayan manifestado en la declaración mensual definitiva, en el mes inmediato siguiente, u optar por solicitar en devolución de manera conjunta, siempre que dicha solicitud sea sobre la suma total de los saldos a favor que les hayan resultado en el ejercicio y se soliciten a partir del día 17 de enero del ejercicio inmediato posterior al que correspondan dichos saldos, debiendo para ello utilizar el FED, disponible en el portal del SAT, acompañando la documentación que señale la ficha de trámite 70/CFF \"Solicitud de Devolución de saldos a favor y pagos de lo indebido Auditoría Fiscal Federal o Auditoría de Comercio Exterior\", contenida en el Anexo 2.",
       "sha256": "0eb41e59b4b077834596e86ef036a19e9148c5b19ceab40ae14b257ad7a128a0",
-      "used_for": "Refund of ISR balances. No equivalent for IVA under the option"
+      "used_for": "Refund of ISR balances. It does not mention the IVA of the option"
     },
     {
       "id": "rmf_3_13_35",
@@ -327,7 +378,23 @@
       "source": "radar",
       "text": "a) Reciban servicios personales independientes, o usen o gocen temporalmente bienes, prestados u otorgados por personas físicas, respectivamente.",
       "sha256": "5aba2f061933b0b9089c19a3a8cc12ded791501c824f6d822b7b7a5bafda9b37",
-      "used_for": "Who withholds"
+      "used_for": "Who withholds on independent personal services and leases"
+    },
+    {
+      "id": "liva_1oa_ii_b",
+      "cite": "LIVA, art. 1o.-A, fr. II, inciso b)",
+      "source": "radar",
+      "text": "b) Adquieran desperdicios para ser utilizados como insumo de su actividad industrial o para su comercialización.",
+      "sha256": "03556f2e53d390e8024ac636a48d54becfa9aa172faf6d21692e4d4cc570b8be",
+      "used_for": "Scrap. Excluded"
+    },
+    {
+      "id": "liva_1oa_ii_d",
+      "cite": "LIVA, art. 1o.-A, fr. II, inciso d)",
+      "source": "radar",
+      "text": "d) Reciban servicios prestados por comisionistas, cuando éstos sean personas físicas.",
+      "sha256": "a644a87ca234088ccd7ac9eaa8c61fccb58171adc6d2dd7c688499477db336c7",
+      "used_for": "Who withholds on commissions"
     },
     {
       "id": "liva_2oa_ultimo",
@@ -367,7 +434,15 @@
       "source": "radar",
       "text": "Cuando en la declaración de pago resulte saldo a favor, el contribuyente únicamente podrá acreditarlo contra el impuesto a su cargo que le corresponda en los meses siguientes hasta agotarlo o solicitar su devolución. Cuando se solicite la devolución deberá ser sobre el total del saldo a favor.",
       "sha256": "ddb12a44808f2c8e45ad0efd9a87ef62ab493dfdd1d77b6739b7daa7c7e2a818",
-      "used_for": "Balance in favor of the ordinary regime"
+      "used_for": "Balance in favor of the ordinary regime. Its reach over the option is unsettled"
+    },
+    {
+      "id": "liva_14_ultimo",
+      "cite": "LIVA, art. 14, último párrafo",
+      "source": "radar",
+      "text": "Se entenderá que la prestación de servicios independientes tiene la característica de personal, cuando se trate de las actividades señaladas en este artículo que no tengan la naturaleza de actividad empresarial.",
+      "sha256": "d77b0c6120979da28a8e60de9e5a857b1625b18be9787430d535d1b98e54904e",
+      "used_for": "Entrepreneurial services are not personal, so no two-thirds withholding"
     },
     {
       "id": "rliva_3_i",
@@ -384,6 +459,14 @@
       "text": "Para determinar las contribuciones se considerarán, inclusive, las fracciones del peso. No obstante lo anterior, para efectuar su pago, el monto se ajustará para que las que contengan cantidades que incluyan de 1 hasta 50 centavos se ajusten a la unidad inmediata anterior y las que contengan cantidades de 51 a 99 centavos, se ajusten a la unidad inmediata superior.",
       "sha256": "7d00a74e3d2097ae0a5a65329d6a3e764abcba811468e18ef3ebe28561caec01",
       "used_for": "Payments are adjusted to the peso. The model keeps centavos"
+    },
+    {
+      "id": "cff_22_p1",
+      "cite": "CFF, art. 22, párrafo primero",
+      "source": "radar",
+      "text": "Las autoridades fiscales devolverán las cantidades pagadas indebidamente y las que procedan conforme a las leyes fiscales. En el caso de contribuciones que se hubieran retenido, la devolución se efectuará a los contribuyentes a quienes se les hubiera retenido la contribución de que se trate. Tratándose de los impuestos indirectos, la devolución por pago de lo indebido se efectuará a las personas que hubieran pagado el impuesto trasladado a quien lo causó, siempre que no lo hayan acreditado; por lo tanto, quien trasladó el impuesto, ya sea en forma expresa y por separado o incluido en el precio, no tendrá derecho a solicitar su devolución. Tratándose de los impuestos indirectos pagados en la importación, procederá la devolución al contribuyente siempre y cuando la cantidad pagada no se hubiere acreditado.",
+      "sha256": "dabae94deaf55b7cc4b207aea4d9feeb901b6e83ae6f489a39ff5e17177bd07e",
+      "used_for": "Refund of withheld taxes. Its reach over the option is unsettled"
     }
   ],
   "sources": {
@@ -474,6 +557,13 @@
           "url": "https://radar-normativo.com.mx/?view=leyes&law=liva&article=article%3A6o"
         },
         {
+          "law_id": "liva",
+          "unit_id": "article:14",
+          "body_sha256": "6148682cccc0e707be81550673bb98f62ca66d7eebe1829c777413f0ed3006bd",
+          "edition_published_at": "2021-11-12",
+          "url": "https://radar-normativo.com.mx/?view=leyes&law=liva&article=article%3A14"
+        },
+        {
           "law_id": "rliva",
           "unit_id": "article:3",
           "body_sha256": "28a1509bdd2417fd61d21159ea9d3003256cb76fe34b429c93f047bba33a08ff",
@@ -486,6 +576,13 @@
           "body_sha256": "2c2c97fe7a73202c3da9fca9bdea3db6d43943267a008daf2a85a1458d6c7dda",
           "edition_published_at": "2026-04-09",
           "url": "https://radar-normativo.com.mx/?view=leyes&law=cff&article=article%3A20"
+        },
+        {
+          "law_id": "cff",
+          "unit_id": "article:22",
+          "body_sha256": "b334f079682a8f517da192abcda4769b16782bd2b0d5be87dbd31f5e0ed7bd53",
+          "edition_published_at": "2026-04-09",
+          "url": "https://radar-normativo.com.mx/?view=leyes&law=cff&article=article%3A22"
         }
       ]
     }
