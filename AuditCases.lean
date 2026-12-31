@@ -3,6 +3,7 @@ import Cases.LeyAgraria_PueblosAfromexicanos
 import Cases.LiquidacionLaboral
 import Cases.JornadaLaboral2027
 import Cases.NavidadMexicana
+import Cases.Resico2027
 
 /-!
 # AuditCases.lean
