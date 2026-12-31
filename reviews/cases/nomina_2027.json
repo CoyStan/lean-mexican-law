@@ -7,7 +7,7 @@
   "lean_verification": {
     "module": "Cases.Nomina2027",
     "audit_file": "AuditCases.lean",
-    "theorems_count": 15,
+    "theorems_count": 28,
     "theorems": [
       "Cases.Nomina2027.sbc_limit",
       "Cases.Nomina2027.credit_bounded",
@@ -23,15 +23,33 @@
       "Cases.Nomina2027.january_recovery_pair",
       "Cases.Nomina2027.fortnight_cutoff",
       "Cases.Nomina2027.fifth_week_cap",
-      "Cases.Nomina2027.tenth_day_adjustment"
+      "Cases.Nomina2027.tenth_day_adjustment",
+      "Cases.Nomina2027.no_extras_no_change",
+      "Cases.Nomina2027.no_extras_same_payment",
+      "Cases.Nomina2027.sunday_parts",
+      "Cases.Nomina2027.rest_parts",
+      "Cases.Nomina2027.sunday_premium_exempt",
+      "Cases.Nomina2027.minimum_rest_exempt",
+      "Cases.Nomina2027.rest_exempt_cap",
+      "Cases.Nomina2027.minimum_keeps_everything",
+      "Cases.Nomina2027.net_adds_up",
+      "Cases.Nomina2027.january_first_worked",
+      "Cases.Nomina2027.minimum_january_first",
+      "Cases.Nomina2027.both_caps_bind",
+      "Cases.Nomina2027.rest_day_passes_the_limit"
     ]
   },
   "assumptions": [
-    "Full calendar month, only fixed pay from one employer. Mode 0 converts monthly pay to daily pay via LSS 29 II. Exact unrounded minimum daily rate implies minimum-only pay within this restricted domain. Mode 1 pays the statutory daily minimum for each calendar day. Mode 2 illustrates that same daily contract using the annualized CONASAMI average, without an XML receipt.",
+    "Full calendar month, fixed pay from one employer, plus the Sundays and mandatory rest days worked in the month. Mode 0 converts monthly pay to daily pay via LSS 29 II. Exact unrounded minimum daily rate implies minimum-only pay within this restricted domain. Mode 1 pays the statutory daily minimum for each calendar day. Mode 2 illustrates that same daily contract using the annualized CONASAMI average, without an XML receipt.",
     "2026 monthly and period ISR tariffs as references only. January uses UMA 2026. Other months require daily UMA and derive the monthly amount via LDVUMA 4 II. No annual reconciliation.",
     "Minimum benefits by current service year, 15 days bonus and 25% premium. Round daily salary, integrated salary and each monthly branch to nearest cent. CEV exact minimum SBC first, then continuous upper bands.",
     "User-provided risk premium and optional hypothetical local tax on gross. No credit repayments, annual accruals or state-specific exclusions.",
-    "Fixed contract alternative under RLISR 176, Anexo 8 RMF 2026 B.II-IV as reference. Nominal 7, 10 or 15 day payments. Allocate calendar IMSS equally by pay date. Reverse applied credit once at the first cumulative excess, with no monthly ISR true-up or cross-month carry."
+    "Fixed contract alternative under RLISR 176, Anexo 8 RMF 2026 B.II-IV as reference. Nominal 7, 10 or 15 day payments. Allocate calendar IMSS equally by pay date. Reverse applied credit once at the first cumulative excess, with no monthly ISR true-up or cross-month carry.",
+    "Sundays (LFT 71) add 25% of the ordinary daily wage, the statutory minimum. A mandatory rest day worked (LFT 74 and 75) adds twice the daily wage to the day already in the salary. The amounts use the daily wage rounded to the cent.",
+    "LISR 93, I and XIV, state their caps in minimum wages. They are read in UMA under the third transitory of the 2016 decree on the Constitution: one UMA for each Sunday, and half of the rest day pay up to five UMA a week. Each rest day of LFT 74 falls in its own week and has a cap of its own. Overtime of the same week would share that cap and is outside the model. For a minimum wage worker the rest day pay is exempt in full.",
+    "Only the taxed part of the extras enters the LISR 96 tariff and the subsidy limit. LISR 96 spares who earns only the minimum. The model keeps that treatment while the extras are fully exempt and ends it when a cent of them is taxed. The alternative of RLISR 174 for the Sunday premium is not modeled.",
+    "The contribution base stays on the fixed salary. LSS 30, II and III, would add the average of variable pay of the two earlier months, which is not an input. The hypothetical local tax applies to the whole pay, extras included.",
+    "With payments of 7, 10 or 15 days, the exporter and the website settle the extras of the month in its last payment. Each Sunday and rest day carries its own exemption, so the taxed amount does not depend on that choice. The withholding of each payment does."
   ],
   "sources": {
     "basis": "reviews/liquidacion_laboral/sources_manifest.json",
@@ -181,6 +199,21 @@
             "url": "https://radar-normativo.com.mx/?view=leyes&law=reforma-laboral&article=article%3A90",
             "sha256": "7076ef34b2c30fa2422a9e9f80e7d51682ff57eea447c2d035b9dcb0610b7ba4",
             "status": "no_known_alerts"
+          },
+          "article:71": {
+            "url": "https://radar-normativo.com.mx/?view=leyes&law=reforma-laboral&article=article%3A71",
+            "sha256": "2a7ff752bcd7d8b71289d08e72e229ae8967eaa61daffad4a6d23159e34d2333",
+            "status": "no_known_alerts"
+          },
+          "article:74": {
+            "url": "https://radar-normativo.com.mx/?view=leyes&law=reforma-laboral&article=article%3A74",
+            "sha256": "eacfb7c9db62965908d0442ba032cee6573ca862e312a109a117ee1b3cc38048",
+            "status": "no_known_alerts"
+          },
+          "article:75": {
+            "url": "https://radar-normativo.com.mx/?view=leyes&law=reforma-laboral&article=article%3A75",
+            "sha256": "2787d6dff8b4724e63a87c7b717cb17b09515302e6d59b96727c490937f2ca13",
+            "status": "no_known_alerts"
           }
         }
       },
@@ -197,6 +230,11 @@
           "article:152": {
             "url": "https://radar-normativo.com.mx/?view=leyes&law=lisr&article=article%3A152",
             "sha256": "c87bcf72ed5889efe2284f5f9ca91db49b8c62e7136935bbc2943e1a5dc40c12",
+            "status": "no_known_alerts"
+          },
+          "article:93": {
+            "url": "https://radar-normativo.com.mx/?view=leyes&law=lisr&article=article%3A93",
+            "sha256": "11584ae35418247bacfa9673ca93a0b1b81567d48eade483b9e8f291fb27cab3",
             "status": "no_known_alerts"
           }
         }
@@ -238,6 +276,11 @@
           "article:176": {
             "url": "https://radar-normativo.com.mx/?view=leyes&law=rlisr&article=article%3A176",
             "sha256": "a4518b7c484b64e4b78bbd92fc567838b362bc4dcb64459636f2e1760bfb84d3",
+            "status": "no_known_alerts"
+          },
+          "article:174": {
+            "url": "https://radar-normativo.com.mx/?view=leyes&law=rlisr&article=article%3A174",
+            "sha256": "0e1d9f9140dcf124bf13f47f7b11969dd725966b88ad889cff35b90c4937b693",
             "status": "no_known_alerts"
           }
         }
@@ -524,6 +567,12 @@
           3500
         ]
       ]
+    },
+    "sundays_and_rest_days": {
+      "checked_on": "2026-12-31",
+      "radar_last_checked_utc": "2026-12-31T03:45:22Z",
+      "scope": "LFT 71, 74 and 75, LISR 93 and RLISR 174 read in full, with no later changes in dof_live. LSS 27, 30 and 36 and LISR 96 keep the hashes recorded above.",
+      "uma_reading": "https://www.dof.gob.mx/nota_detalle.php?codigo=5423663&fecha=27/01/2016"
     }
   }
 }
