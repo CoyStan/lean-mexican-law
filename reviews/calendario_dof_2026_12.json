@@ -1,7 +1,7 @@
 {
   "base_commit": "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8",
   "since": "2026-11-13",
-  "through": "2026-12-29",
+  "through": "2026-12-30",
   "scope": "Inventario de índices y cláusulas temporales. Las fechas detectadas son candidatas, incluidas referencias, no vencimientos certificados. Se conservan plazos literales sin convertir días hábiles. Si no hay cláusula, se cita el encabezado. Solo entries identifica las fichas seleccionadas.",
   "editions": [
     {
@@ -1830,6 +1830,70 @@
       "date": "2026-12-29",
       "edition": "EXT",
       "url": "https://dof.gob.mx/index.php?year=2026&month=12&day=29&edicion=EXT",
+      "codes": []
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "url": "https://dof.gob.mx/index.php?year=2026&month=12&day=30&edicion=MAT",
+      "codes": [
+        "5809896",
+        "5809897",
+        "5809898",
+        "5809899",
+        "5809900",
+        "5809901",
+        "5809902",
+        "5809903",
+        "5809904",
+        "5809905",
+        "5809906",
+        "5809907",
+        "5809909",
+        "5809910",
+        "5809911",
+        "5809912",
+        "5809914",
+        "5809916",
+        "5809917",
+        "5809918",
+        "5809919",
+        "5809920",
+        "5809921",
+        "5809922",
+        "5809923",
+        "5809925",
+        "5809926",
+        "5809927",
+        "5809928",
+        "5809929",
+        "5809930",
+        "5809932",
+        "5809934",
+        "5809936",
+        "5809937",
+        "5809939",
+        "5809941",
+        "5809943",
+        "5809945",
+        "5809946",
+        "5809947"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "VES",
+      "url": "https://dof.gob.mx/index.php?year=2026&month=12&day=30&edicion=VES",
+      "codes": [
+        "5809977",
+        "5809979",
+        "5809980"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "EXT",
+      "url": "https://dof.gob.mx/index.php?year=2026&month=12&day=30&edicion=EXT",
       "codes": []
     }
   ],
@@ -40253,6 +40317,642 @@
         "El artículo 6o. de la Ley del IVA dispone que cuando resulte saldo a favor, el contribuyente podrá acreditarlo contra el impuesto a cargo que le corresponda en los meses siguientes hasta agotarlo, solicitar su devolución o llevar a cabo su compensación contra otros impuestos en términos de lo que dispone el artículo 23 del CFF.",
         "De conformidad con las cuotas establecidas en el artículo 55 de la LISH y conforme a la regla 10.14., se dan a conocer las cuotas actualizadas del IAEEH, aplicables a partir del 1 de enero de 2027."
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809896",
+      "title": "Decreto por el que se expide la Ley de la Universidad de Defensa Nacional.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809896&fecha=30/12/2026",
+      "html_sha256": "ed16eb64003de82ed1c59c72cb5119b37e174b67c639a3376d615b75204cc716",
+      "text_sha256": "18a313d08f550a6b9f2ebd94c412754bedd1510241b7b3f288119605be46ab00",
+      "entries": [],
+      "reason": "Reorganización interna de educación militar (Universidad de Defensa Nacional), sin obligaciones generales para particulares.",
+      "quote": "Primero. El presente Decreto entrará en vigor al día siguiente de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809897",
+      "title": "Decreto por el que se adicionan un cuarto y quinto párrafos al artículo 60 de la Ley de Ascensos y Recompensas del Ejército, Fuerza Aérea y Guardia Nacional.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809897&fecha=30/12/2026",
+      "html_sha256": "c609f593ec7eb2b53f8a371366c3a789fcd8d5bf3a49af8b046b31be3b137f0e",
+      "text_sha256": "cd9946f2d2e065774bec0dc0adacfc06ba53496f0141f45d1c02d57429921168",
+      "entries": [],
+      "reason": "Reforma de ascensos y haberes de retiro del personal de Fuerzas Armadas y Guardia Nacional, de alcance sectorial.",
+      "quote": "Primero. El presente Decreto entrará en vigor al día siguiente de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809898",
+      "title": "Decreto por el que se reforman y adicionan diversas disposiciones de la Ley General de Vida Silvestre, en materia de reproducción, repoblación, reintroducción y traslocación de vida silvestre en áreas naturales protegidas participativas.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809898&fecha=30/12/2026",
+      "html_sha256": "8031982895146dd8a067b75d4357c668e06c5cc5c6bae8a0fa9fa331fc856946",
+      "text_sha256": "f65b0eb427dbb15f57030a014f4eb686e25a17fc22b2e503797e22364bb7c63b",
+      "entries": [],
+      "reason": "Facultades de coordinación entre SEMARNAT y entidades federativas en áreas naturales protegidas y centros de vida silvestre, sin obligaciones directas para particulares.",
+      "quote": "Primero. El presente Decreto entrará en vigor el día siguiente al de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809899",
+      "title": "Decreto por el que se reforman diversas disposiciones de la Ley Orgánica de la Administración Pública Federal y se adicionan diversas disposiciones a la Ley General de Desarrollo Forestal Sustentable.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809899&fecha=30/12/2026",
+      "html_sha256": "17877cb3e7954db94ff16636f4bb5eb35fbdc2a253c1a34fd56df0377d13a2b3",
+      "text_sha256": "72bf6a1697013a58b77a0fc1beeb2944017ee8446188596e79e41a70ff22ffe6",
+      "entries": [],
+      "reason": "Atribución administrativa a SEMARNAT y entidades para expedir certificados de libre de deforestación; las reglas operativas quedan pendientes a 60 días naturales.",
+      "quote": "Primero. El presente Decreto entrará en vigor el día siguiente al de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809900",
+      "title": "Decreto por el que se expide la Ley General de Protección Ecológica y Justicia Ambiental, y se abroga la Ley General del Equilibrio Ecológico y la Protección al Ambiente.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809900&fecha=30/12/2026",
+      "html_sha256": "57aaf85af2fb42850e046e13b8faecab100540c4ed86d8a692f668d4ad5f8624",
+      "text_sha256": "26ec4a9a3793965208936fb5f14ee4353a790f22c3ab8e520df478eedd702dbc",
+      "entries": [
+        "fed_lgpeja_2026",
+        "fed_lgpeja_multas_2027",
+        "fed_lgpeja_congresos_2027",
+        "fed_lgpeja_registro_infractores_2028"
+      ],
+      "reason": "Calendario. Entra en vigor la Ley General de Protección Ecológica y Justicia Ambiental / Entran en vigor las nuevas multas ambientales de 80 a 2,000,000 UMA / Plazo para que congresos estatales armonicen leyes ambientales / Plazo máximo para implementar el Registro de Infractores Ambientales",
+      "quote": "Primero. La presente Ley General de Protección Ecológica y Justicia Ambiental, que se expide con este decreto, entra en vigor el día siguiente al de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809901",
+      "title": "Decreto por el que se reforman y adicionan diversas disposiciones de la Ley de Organizaciones Ganaderas.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809901&fecha=30/12/2026",
+      "html_sha256": "ae649292de7aef44476dd88270847f4a89028968aa9a1e26e4c4f98b3ca422f2",
+      "text_sha256": "4f15b12773111d6ac8c2b197ddc0e4d7b7c6f0bc7d5fd7aa9c0a068575a642c0",
+      "entries": [],
+      "reason": "Ajuste sectorial de denominación y asesoría en la Ley de Organizaciones Ganaderas; plazo reglamentario en días sin especificar naturales.",
+      "quote": "Primero. El presente Decreto entrará en vigor el día siguiente al de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809902",
+      "title": "Decreto por el que se reforma la fracción XVI del artículo 30 de la Ley General de Educación, en materia de educación ambiental.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809902&fecha=30/12/2026",
+      "html_sha256": "e5077fc9e479e064ac6ca883dbc31a4ec50445f2cf0d8ff1a5956c8a792fb774",
+      "text_sha256": "da3b7af6986a9d6d164a7ee818c3138800cfd20b04d4136fc34333526545db5d",
+      "entries": [
+        "fed_lge_educacion_ambiental_2026"
+      ],
+      "reason": "Calendario. Educación ambiental obligatoria en primaria, secundaria y media superior",
+      "quote": "Primero.- El presente Decreto entrará en vigor el día siguiente al de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809903",
+      "title": "Decreto por el que se reforman y adicionan diversas disposiciones de la Ley Federal sobre Monumentos y Zonas Arqueológicos, Artísticos e Históricos.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809903&fecha=30/12/2026",
+      "html_sha256": "bd4fe84ed9cc50853079bc2a44cf7398a058aa5d5bcb7a713e27ae4d69227d84",
+      "text_sha256": "7cfbd1730475115ad0cbb6034a62f6c37380a2f7406d75d037e5241bac5ced26",
+      "entries": [
+        "fed_monumentos_reforma_2026"
+      ],
+      "reason": "Calendario. Reforma sobre monumentos, sitios de Patrimonio Mundial y multas en UMA",
+      "quote": "Primero. El presente Decreto entrará en vigor el día siguiente al de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809904",
+      "title": "Decreto por el que se reforman y adicionan diversas disposiciones del Código Nacional de Procedimientos Penales, en materia de protección procesal a víctimas de violencia sexual y violencia de género.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809904&fecha=30/12/2026",
+      "html_sha256": "515ec7bcfed9e2d7e085ac0fe790402aa0889c456ca186ededbdc691e9e71563",
+      "text_sha256": "309e83087fe19e872a9f5f29896f6a15e4e0cd7fcf32d16013fd4cb70c2c4b11",
+      "entries": [
+        "fed_cnpp_victimas_violencia_2027"
+      ],
+      "reason": "Calendario. Protección procesal penal a víctimas de violencia sexual y de género",
+      "quote": "Primero. El presente Decreto entrará en vigor a los noventa días naturales siguientes a su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809905",
+      "title": "Decreto por el que se concede autorización a la Presidenta de los Estados Unidos Mexicanos para permitir la salida de los límites del país de 34 elementos de la Armada de México, para participar en el Evento No. SOF 2 \"Capacitación de las Fuerzas de Operaciones Especiales Mexicanas en los Estados Unidos Continentales (CONUS)\", que se llevará a cabo del 9 de enero al 6 de marzo de 2027 en las instalaciones del Camp Shelby Joint Forces Training Center, en Mississippi, Estados Unidos de América.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809905&fecha=30/12/2026",
+      "html_sha256": "f20b91ec50d3061e278df4edaa585972a4f3cdaa01c37e249f0718481166afa1",
+      "text_sha256": "210c76652f191037a70762de4a51014ce42b90694b7d0c94095f2c3b17bee7ee",
+      "entries": [],
+      "reason": "Autorización individual del Senado para salida de elementos de la Armada de México al extranjero.",
+      "quote": "Primero.- El presente Decreto entrará en vigor al momento de su aprobación por la Cámara de Senadores.",
+      "dates_for_review": [
+        "2027-01-09",
+        "2027-03-06"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809906",
+      "title": "Decreto por el que se concede autorización a la Titular del Poder Ejecutivo Federal para que permita la salida del territorio nacional de diez elementos militares pertenecientes al Cuerpo de Fuerzas Especiales de la Compañía de Alto Rendimiento para Competencias Internacionales de la Secretaría de la Defensa Nacional, a efecto de que participen en la Competencia Internacional \"Reto SWAT 2027\", que se realizará del 23 al 27 de enero de 2027, en el Complejo de la Policía de Dubái, Emiratos Árabes Unidos.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809906&fecha=30/12/2026",
+      "html_sha256": "aa8da98ea930cd9310f28e008ada17708cdd1efce0dcacbf9fe223d3882b9538",
+      "text_sha256": "041d2158bf6262d3a48297c3fac27e64d6bb618c18704b43716f8b458a62de87",
+      "entries": [],
+      "reason": "Autorización individual del Senado para salida de elementos militares al extranjero.",
+      "quote": "Único.- El presente Decreto entrará en vigor el día de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": [
+        "2027-01-13",
+        "2027-01-27",
+        "2027-01-29"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809907",
+      "title": "Acuerdo por el que se otorga el Premio Nacional de Artes y Literatura 2026.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809907&fecha=30/12/2026",
+      "html_sha256": "f0f80c0ae800efef0f393a6ec9d7a92309a620fb03f7ca98dc628ff00766cfa4",
+      "text_sha256": "a4f8a257495d73624a9723329ba3288b81efba0a5e1fada4b1a0aa66dbe1571f",
+      "entries": [],
+      "reason": "Acuerdo de otorgamiento del Premio Nacional de Artes y Literatura 2026; entra en vigor el mismo día de su publicación.",
+      "quote": "PRIMERO.- El presente Acuerdo entra en vigor el día de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809909",
+      "title": "Aviso por el que se da a conocer el extracto de la solicitud de registro constitutivo como asociación religiosa que presentó el C. Amador Gutiérrez Francisco y firmantes de la agrupación denominada Águila Blanca.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809909&fecha=30/12/2026",
+      "html_sha256": "447f23fe09c61caaa84dae534c1dd99c6d74e6295cfe657b04f05a2d1f44e9f7",
+      "text_sha256": "a6159b6037aa7a973e8fa21d7b1a9adb062722cfd5180d6cd2de6965af096468",
+      "entries": [],
+      "reason": "Extracto individual de solicitud de registro constitutivo como asociación religiosa.",
+      "quote": "ÚNICO. El presente Aviso entrará en vigor el mismo día de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809910",
+      "title": "Aviso por el que se da a conocer el extracto de la solicitud de registro constitutivo como asociación religiosa de una entidad interna de Diócesis de Celaya, A.R., denominada Parroquia Santo Niño Jesús de los Milagros, El Chinaco, Villagrán, Gto.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809910&fecha=30/12/2026",
+      "html_sha256": "24de821aa7461f6826eedbcc135ec690d811ea9423153bbc4f650b821043d5c9",
+      "text_sha256": "c0a9b5d30ddb1b14b265f79e0bab90ec410ce03d9f2a11bdc32534bec6ff856d",
+      "entries": [],
+      "reason": "Extracto individual de solicitud de registro constitutivo como asociación religiosa.",
+      "quote": "ÚNICO. El presente Aviso entrará en vigor el mismo día de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809911",
+      "title": "Aviso por el que se da a conocer el extracto de la solicitud de registro constitutivo como asociación religiosa que presentó el C. Arturo Javier Muñoz Núñez y firmantes de la agrupación denominada Iglesia Cristiana Bautista de Puebla.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809911&fecha=30/12/2026",
+      "html_sha256": "965cf5bb1acd9301c96ed5001fe47e85b7da5d1ac301477d844489e70cf0b9b9",
+      "text_sha256": "870948224c4b54fe8c74e79ace1031587140fd437503b7204ecc55eb4b4f4a14",
+      "entries": [],
+      "reason": "Extracto individual de solicitud de registro constitutivo como asociación religiosa.",
+      "quote": "ÚNICO. El presente Aviso entrará en vigor el mismo día de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809912",
+      "title": "Aviso por el que se da a conocer el extracto de la solicitud de registro constitutivo como asociación religiosa que presentó el C. Víctor Eduardo García Barzola y firmantes de la agrupación denominada Casa de Reyes.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809912&fecha=30/12/2026",
+      "html_sha256": "cde603a327dc1d699dc95d28da6026c22aaeb9f8a9f40b8e4c6b66434fee122e",
+      "text_sha256": "b0cbb6e497c55657e1f35dd2da00ccd493d9bb2914161747b6227d4671d47f83",
+      "entries": [],
+      "reason": "Extracto individual de solicitud de registro constitutivo como asociación religiosa.",
+      "quote": "ÚNICO. El presente Aviso entrará en vigor el mismo día de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809914",
+      "title": "Calendario de presupuesto autorizado a las unidades administrativas responsables que forman parte del Ramo 05 Relaciones Exteriores, para el ejercicio fiscal 2027.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809914&fecha=30/12/2026",
+      "html_sha256": "f92891c8130c3dcb2704c5baad8c1ff0f125ae1f4f79728c2e88aab99ee35441",
+      "text_sha256": "35698bc9fbacb6923ae0f34c8ec8ab8865a66316b2e2c301c184b2dc2514464f",
+      "entries": [],
+      "reason": "Calendario presupuestario del Ramo 05 Relaciones Exteriores. Fuera del alcance de la revisión de reformas.",
+      "quote": "CALENDARIO de presupuesto autorizado a las unidades administrativas responsables que forman parte del Ramo 05 Relaciones Exteriores, para el ejercicio fiscal 2027.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809916",
+      "title": "Anexo 1 de la Resolución Miscelánea Fiscal para 2027, publicada el 29 de diciembre de 2026 en edición vespertina.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809916&fecha=30/12/2026",
+      "html_sha256": "9ff1ddec231d3a8bd6e097512306e242fcd9a2ba26570494d1cbb0379e658f11",
+      "text_sha256": "4556818604baede873909bc394c37adf4766beb95ae3511fcddaebe5154ac959",
+      "entries": [],
+      "reason": "Anexo 1 (formas oficiales) de la Resolución Miscelánea Fiscal 2027 (ya incluida con código 5809324); documento adjunto PDF sin cláusula independiente de vigencia.",
+      "quote": "152",
+      "dates_for_review": [
+        "2026-12-30"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809917",
+      "title": "Resolución que modifica las Disposiciones de carácter general aplicables a las instituciones de crédito.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809917&fecha=30/12/2026",
+      "html_sha256": "4583b79052b95ef6078d04c49a68249343b0a2ccce9d8c6df11bceda8564af6a",
+      "text_sha256": "f87f395ed616371f71f518e90fb689d7935d3535f28ad4729d43805848e226d0",
+      "entries": [
+        "fed_cnbv_bancos_sostenibilidad_2026"
+      ],
+      "reason": "Calendario. Bancos deberán presentar informe anual de sostenibilidad (NIIF S1 y S2)",
+      "quote": "PRIMERO. - La presente Resolución entrará en vigor al día siguiente de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809918",
+      "title": "Resolución que modifica las Disposiciones de carácter general aplicables a las emisoras de valores y a otros participantes del mercado de valores.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809918&fecha=30/12/2026",
+      "html_sha256": "3ba02bb20d238d2d05765883ee1b0890563109f933b2a293b6e07c25152d32a2",
+      "text_sha256": "e34422ce0f07a098ce1fc3cc8f7f3bebc50472642654cbb7ff033525cb19e065",
+      "entries": [
+        "fed_cnbv_emisoras_sostenibilidad_2026"
+      ],
+      "reason": "Calendario. Nuevas reglas y plazos de informes de sostenibilidad para emisoras",
+      "quote": "PRIMERO.- La presente Resolución entrará en vigor al día siguiente al de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809919",
+      "title": "Resolución modificatoria de la Resolución que modifica las Disposiciones de carácter general aplicables a las actividades de las sociedades cooperativas de ahorro y préstamo, publicada el 9 de abril de 2024.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809919&fecha=30/12/2026",
+      "html_sha256": "33c0e05dd0ed90daf68543efe237a0714f58c1b181f5381faed8abb0add29374",
+      "text_sha256": "1846d64740abe5521d5f11fd0a0ba508e627cc215197542e532004e71dbceaab",
+      "entries": [],
+      "reason": "Ajuste técnico de formato y firma electrónica para solicitudes de criterios contables especiales de sociedades cooperativas de ahorro y préstamo.",
+      "quote": "Que, a efecto de hacer consistentes las diversas reformas realizadas al marco jurídico en materia de criterios contables especiales, tanto aquellas que se encuentran vigentes, como aquellas que entrarán en vigor el 1 de enero de 2027, se ha resuelto expedir la siguiente:",
+      "dates_for_review": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809920",
+      "title": "Resolución modificatoria de la Resolución que modifica las Disposiciones de carácter general aplicables a los almacenes generales de depósito, casas de cambio, uniones de crédito y sociedades financieras de objeto múltiple reguladas, publicada el 25 de abril de 2024.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809920&fecha=30/12/2026",
+      "html_sha256": "7d2db0680436326c50a74db7ee5b0a1d18fc7ecab6d5534b92d808138688e9f6",
+      "text_sha256": "8ce2fca0fbe64867b267272f749d584d04e956d84cca1ee98e03cda4ccf5a048",
+      "entries": [],
+      "reason": "Ajuste técnico de formato y firma electrónica para solicitudes de criterios contables especiales de uniones de crédito y auxiliares de crédito.",
+      "quote": "Que, a efecto de hacer consistentes las diversas reformas realizadas al marco jurídico en materia de criterios contables especiales y registros contables especiales, tanto aquellas que se encuentran vigentes, como aquellas que entrarán en vigor el 1 de enero de 2027, se ha resuelto expedir la siguiente:",
+      "dates_for_review": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809921",
+      "title": "Resolución que reforma y adiciona la diversa que expide el formato oficial para el reporte de operaciones relevantes, inusuales y preocupantes contemplado en las Disposiciones de carácter general que se indican, así como el instructivo para su llenado.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809921&fecha=30/12/2026",
+      "html_sha256": "167fe0ae17d7106cb2caed8b45451c7e5e04c3a02d4efed8e30749318eba3503",
+      "text_sha256": "46b5dab0c85239d55e95802c8fcd614d66f5e2bbb394219fe4075b366fb4d28b",
+      "entries": [
+        "fed_uif_formatos_entidades_2027"
+      ],
+      "reason": "Calendario. Nuevo formato de la UIF para reportes de bancos, aseguradoras y Afores",
+      "quote": "PRIMERO. - La presente Resolución entrará en vigor el 1 de diciembre del 2027.",
+      "dates_for_review": [
+        "2027-12-01"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809922",
+      "title": "Resolución que reforma y adiciona la diversa que expide los formatos oficiales para informar la designación del oficial de cumplimiento, la integración del Comité de Comunicación y Control y para reportar operaciones relevantes, inusuales e internas preocupantes, en términos de los artículos 48, 53, 66, 69 y 75 de las Disposiciones de carácter general a que se refiere el artículo 58 de la Ley para Regular las Instituciones de Tecnología Financiera, y se da a conocer el medio electrónico para el envío de dichos formatos.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809922&fecha=30/12/2026",
+      "html_sha256": "2429d1c71ff55d4dd8f107bfdf5207a23c9df5a7b9553f648f43cfa7e9c2b20f",
+      "text_sha256": "38034a2a8fc64b198f0262424ac6cd82d01ca7f20d139085b01d2307f029ca8c",
+      "entries": [
+        "fed_uif_formatos_fintech_2027"
+      ],
+      "reason": "Calendario. Nuevos formatos de la UIF para reportes de instituciones fintech (ITF)",
+      "quote": "PRIMERO. - La presente Resolución entrará en vigor el 1 de diciembre del 2027.",
+      "dates_for_review": [
+        "2027-12-01"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809923",
+      "title": "Resolución que reforma y adiciona la diversa que expide el formato oficial para el reporte de operaciones relevantes, inusuales e internas preocupantes contemplado en las Disposiciones de carácter general a que se refieren los artículos 115 de la Ley de Instituciones de Crédito en relación con el 87-D de la Ley General de Organizaciones y Actividades Auxiliares del Crédito y 95 Bis de este último ordenamiento, aplicables a las sociedades financieras de objeto múltiple, respecto de las sociedades financieras de objeto múltiple no reguladas y para el reporte de operaciones inusuales e internas preocupantes contemplado en las Disposiciones de carácter general a que se refiere el artículo 226 Bis de la Ley del Mercado de Valores, aplicables a los asesores en inversiones, así como el instructivo para su llenado.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809923&fecha=30/12/2026",
+      "html_sha256": "53000a014dd825bb2a47fb37d2ce5f9d815d9ac6618496314d96bdc7ba53ab61",
+      "text_sha256": "02de2f84d1c59325511612f987be190d53d3691a6fa9faed99e51aaedf7b0529",
+      "entries": [
+        "fed_uif_formatos_sofom_asesores_2027"
+      ],
+      "reason": "Calendario. Nuevo formato de la UIF para sofomes no reguladas y asesores en inversiones",
+      "quote": "PRIMERO. - La presente Resolución entrará en vigor el 1 de diciembre del 2027.",
+      "dates_for_review": [
+        "2027-12-01"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809925",
+      "title": "Acuerdo que modifica el diverso por el que la Secretaría de Economía emite Reglas y criterios de carácter general en materia de comercio exterior, publicado el 9 de mayo de 2022.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809925&fecha=30/12/2026",
+      "html_sha256": "8797efcb0b6e97117e62b07826bdd023e64f4fe28f43af73e14eb4cab3dd9f8d",
+      "text_sha256": "1e7edeef5a71c49656071eed8b7d4cbf380b7509e690febf7db9fc8a43be45ba",
+      "entries": [
+        "fed_se_nom251_acero_aduana_2026"
+      ],
+      "reason": "Calendario. Verificación aduanera obligatoria de la NOM-251 en acero de construcción",
+      "quote": "PRIMERO.- El presente Acuerdo entrará en vigor el día siguiente al de su publicación en el Diario Oficial de la Federación, con excepción de las disposiciones del numeral 5 del Anexo 2.4.1 relativas a la acreditación del cumplimiento de la Norma Oficial Mexicana de Emergencia NOM-EM-023-SE-2026, Industria del cemento-Cementos hidráulicos-Especificaciones de calidad, métodos de prueba e información comercial en el punto de entrada al país, las cuales serán aplicables una vez que la Secretaría de Economía emita el pronunciamiento sobre la suficiencia de Organismos de Evaluación de la Conformidad acreditados y aprobados, previsto en el transitorio primero de dicha Norma, mismo que se difundirá a través de la Plataforma Tecnológica Integral de la Infraestructura de la Calidad.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809926",
+      "title": "Aviso de consulta pública del Proyecto de Norma Oficial Mexicana PROY-NOM-048-SE-2026, Instrumentos de medición-Equipos registradores de tiempo-Requisitos de control metrológico, especificaciones metrológicas y métodos de prueba (cancelará a la NOM-048-SCFI- 1997).",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809926&fecha=30/12/2026",
+      "html_sha256": "24b06401474f7bdd6e3689485c2817b039c392121bd6e3fae8026fd595a214ab",
+      "text_sha256": "7faaaa394f1fd0a658f3f8b97a33baef433fd21e5e0f9e4ca74904c685ac242a",
+      "entries": [],
+      "reason": "Consulta pública sobre un proyecto de norma oficial mexicana (PROY-NOM-048-SE-2026). Plazo para comentarios, sin norma definitiva.",
+      "quote": "De conformidad con lo establecido en los artículos 35, fracción V y 38 de la Ley de Infraestructura de la Calidad, el presente Aviso de Consulta Pública se publica a efecto de que las personas interesadas, dentro de los 60 días naturales contados a partir de la fecha de publicación de este aviso en el Diario Oficial de la Federación, emitan sus comentarios ante el Comité Consultivo Nacional de Normalización de la Secretaría de Economía, ubicado en Calle Pachuca 189, Colonia Condesa, C.P. 06140, Demarcación Territorial Cuauhtémoc, Ciudad de México o a través del correo electrónico controlgestio",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809927",
+      "title": "Aviso de consulta pública del Proyecto de Norma Oficial Mexicana PROY-NOM-071-SE-2026, Prácticas comerciales-Atención médica por cobro directo (cancelará a la NOM- 071-SCFI-2008).",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809927&fecha=30/12/2026",
+      "html_sha256": "b8818bb7c907977bdb65fe09a9640ea51cc94b00b47c699cb54268304f4adf62",
+      "text_sha256": "961a82ca6c15a498678e9a087732019a7e3f3b689221bac4140dec4efe8ce45c",
+      "entries": [],
+      "reason": "Consulta pública sobre un proyecto de norma oficial mexicana (PROY-NOM-071-SE-2026). Plazo para comentarios, sin norma definitiva.",
+      "quote": "De conformidad con lo establecido en los artículos 35, fracción V y 38 de la Ley de Infraestructura de la Calidad, el presente Aviso de Consulta Pública se publica a efecto de que las personas interesadas, dentro de los 60 días naturales contados a partir de la fecha de publicación de este aviso en el Diario Oficial de la Federación, emitan sus comentarios ante el Comité Consultivo Nacional de Normalización de la Secretaría de Economía, ubicado en Calle Pachuca 189, Colonia Condesa, C.P. 06140, Demarcación Territorial Cuauhtémoc, Ciudad de México o a través del correo electrónico controlgestio",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809928",
+      "title": "Aviso de consulta pública del Proyecto de Norma Oficial Mexicana PROY-NOM-122-SE-2026, Prácticas comerciales-Elementos normativos para la comercialización y/o consignación de vehículos usados (cancela a la NOM-122-SCFI-2010).",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809928&fecha=30/12/2026",
+      "html_sha256": "4958e354e273401db567d7499af68938db531997fa050a307025ec34d2c75e20",
+      "text_sha256": "c591a7598bf3cd820682041aa63ec62b49eacecc3c884f1c5147a5b0d7eda351",
+      "entries": [],
+      "reason": "Consulta pública sobre un proyecto de norma oficial mexicana (PROY-NOM-122-SE-2026). Plazo para comentarios, sin norma definitiva.",
+      "quote": "De conformidad con lo establecido en los artículos 35, fracción V y 38 de la Ley de Infraestructura de la Calidad, el presente Aviso de Consulta Pública se publica a efecto de que las personas interesadas, dentro de los 60 días naturales contados a partir de la fecha de publicación de este aviso en el Diario Oficial de la Federación, emitan sus comentarios ante el Comité Consultivo Nacional de Normalización de la Secretaría de Economía, ubicado en Calle Pachuca 189, Colonia Condesa, C.P. 06140, Demarcación Territorial Cuauhtémoc, Ciudad de México o a través del correo electrónico controlgestio",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809929",
+      "title": "Aviso de consulta pública del Proyecto de Norma Oficial Mexicana PROY-NOM-268-SE-2026, Electromovilidad-Vehículos eléctricos de baja y mediana velocidad-Requisitos de seguridad: especificaciones técnicas y dispositivos de seguridad.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809929&fecha=30/12/2026",
+      "html_sha256": "e2c56c954b4c8e19ccccee3e2bd2b105d21f6221765bab514601e2e3a079be33",
+      "text_sha256": "021fe81de633f6a83aeba6b97680005983a59d2171da4b14fb5ac30892ba3d6e",
+      "entries": [],
+      "reason": "Consulta pública sobre proyecto de norma (PROY-NOM-268-SE-2026); el plazo de comentarios corre desde su publicación en la plataforma tecnológica.",
+      "quote": "De conformidad con lo establecido en los artículos 35, fracción V y 38 de la Ley de Infraestructura de la Calidad, el presente Aviso de Consulta Pública se publica a efecto de que las personas interesadas, dentro de los 60 días naturales contados a partir de la fecha de publicación del proyecto en la Plataforma Tecnológica Integral de Infraestructura de la Calidad, de conformidad con el artículo 72 del Reglamento de la Ley de Infraestructura de la Calidad, presenten sus comentarios en idioma español, de manera pacífica y respetuosa, por escrito o por medios electrónicos, en el formato correspo",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809930",
+      "title": "Aviso de consulta pública del Proyecto de Norma Oficial Mexicana PROY-NOM-269-SE-2026, Instrumentos de medición-Sistema para medición y despacho de gasolina y otros combustibles líquidos con un gasto volumétrico máximo de 250 L/min-Especificaciones, métodos de prueba, inspección y verificación (cancela al PROY-NOM-005-SE-2020 y cancela a la NOM-005-SCFI- 2017).",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809930&fecha=30/12/2026",
+      "html_sha256": "7e034e3ddb202f7fe6e8d40834f443729f948ba713973c6133ad63463742f8f8",
+      "text_sha256": "635788d04c4794b6fe5802a88398ea2102b99abd92d3e8849d4b8a26740de9f1",
+      "entries": [],
+      "reason": "Consulta pública sobre proyecto de norma (PROY-NOM-269-SE-2026); el plazo de comentarios corre desde su publicación en la plataforma tecnológica.",
+      "quote": "De conformidad con lo establecido en los artículos 35, fracción V y 38 de la Ley de Infraestructura de la Calidad, el presente Aviso de Consulta Pública se publica a efecto de que las personas interesadas, dentro de los 60 días naturales contados a partir de la fecha de publicación del proyecto en la Plataforma Tecnológica Integral de Infraestructura de la Calidad (PLATIICA), de conformidad con el artículo 72 del Reglamento de la Ley de Infraestructura de la Calidad, presenten sus comentarios en idioma español, de manera pacífica y respetuosa, por escrito o por medios electrónicos, en el forma",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809932",
+      "title": "Acuerdo número 17/12/26 por el que se emiten las Reglas de Operación del Programa La Escuela es Nuestra para el ejercicio fiscal 2027.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809932&fecha=30/12/2026",
+      "html_sha256": "5bd8c4f5d230e29d0f9f37548c177fc35a113f08be309d9600cb0a0adf9481be",
+      "text_sha256": "9b3e15f21870ca8d8a4c2779df099ce8814d37c65e79c05c9053c2928b67eb99",
+      "entries": [],
+      "reason": "Reglas de Operación anuales de programa presupuestario (La Escuela es Nuestra 2027, anexo PDF). Acto sectorial de subsidio, sin obligación general.",
+      "quote": "ÚNICO.- El presente Acuerdo entrará en vigor el 1 de enero de 2027.",
+      "dates_for_review": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809934",
+      "title": "Aviso por el que se da a conocer la liga de acceso en la que puede ser consultado el Código de Conducta del Centro de Investigaciones Biológicas del Noroeste, S.C., (CIBNOR).",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809934&fecha=30/12/2026",
+      "html_sha256": "47bd243d8c2088b604b6312edcab83b9c99eea7c3df6e8648e4cfab5558217ea",
+      "text_sha256": "63e9fa5dda7d0b3119b3137c2f4b7b199078a1b201bc68fd79bea923356c15f2",
+      "entries": [],
+      "reason": "Código de conducta institucional (CIBNOR). Fuera del alcance de la revisión de reformas.",
+      "quote": "ÚNICO.- El presente Aviso, así como la actualización del Código de Conducta del CIBNOR, entrarán en vigor al día siguiente de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809936",
+      "title": "Reglas de Operación del Programa de Apoyo al Empleo.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809936&fecha=30/12/2026",
+      "html_sha256": "200406f98203e6863030e7988f4c2de3805ab7a10af87ec619b5160e1be814c2",
+      "text_sha256": "177298f1969ff229f13b5176fe17684b1010fe079b4583d00ddfedcf88d968a6",
+      "entries": [
+        "fed_stps_programa_apoyo_empleo_2026"
+      ],
+      "reason": "Calendario. Nuevas Reglas de Operación del Programa de Apoyo al Empleo",
+      "quote": "PRIMERO. Las presentes Reglas entrarán en vigor al día siguiente de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809937",
+      "title": "Aviso General mediante el cual se da a conocer la página electrónica donde se encuentra disponible el Código de Conducta de las Personas Servidoras Públicas de la Secretaría del Trabajo y Previsión Social.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809937&fecha=30/12/2026",
+      "html_sha256": "2450919570145adedb2f3c649b7e235c3602880b6bd5179b1004ac9810b9d85a",
+      "text_sha256": "b7298e44a575c80de0b2f3744acbb4200c18abc2c1a968679e00ec61b2835458",
+      "entries": [],
+      "reason": "Código de conducta institucional (STPS). Fuera del alcance de la revisión de reformas.",
+      "quote": "PRIMERO. El presente Código de Conducta de las Personas Servidoras Públicas de la Secretaría del Trabajo y Previsión Social, entrará en vigor a partir del día siguiente de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809939",
+      "title": "Nota Aclaratoria al Acuerdo por el que se emiten las Reglas de Operación del Programa de Atención Integral para el Bienestar de las Mujeres (PAIBIM), para el ejercicio fiscal 2027.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809939&fecha=30/12/2026",
+      "html_sha256": "d62f661dbea23110df9d75712bd5ce11220a39cee5a9330120364860af9a83d4",
+      "text_sha256": "8e6e6d200bbdebbae053ec73df2da5c6abc18456313c90805ab72fcb184c793e",
+      "entries": [],
+      "reason": "Nota aclaratoria al modelo de convenio de las Reglas de Operación del PAIBIM 2027 (programa no incluido en el calendario), sin cambio de vigencia.",
+      "quote": "NOTA Aclaratoria al Acuerdo por el que se emiten las Reglas de Operación del Programa de Atención Integral para el Bienestar de las Mujeres (PAIBIM), para el ejercicio fiscal 2027.",
+      "dates_for_review": [
+        "2027-12-31"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809941",
+      "title": "Convenio de Coordinación que celebran el Consejo de Salubridad General y el Estado de Durango, que tiene por objeto establecer las bases, mecanismos y compromisos para postular a personas candidatas a integrarse al padrón de personas auditoras del Modelo de Certificación y Estandarización de Buenas Prácticas en Atención de Servicios de Salud.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809941&fecha=30/12/2026",
+      "html_sha256": "2b1b211716bf725f747124d1d5d33fd5a2f50f7bc9fb552a74d44edad931f233",
+      "text_sha256": "88959930d895836ac1801753d64a597f44145c147e1ac03d4a541c3bf2be251e",
+      "entries": [],
+      "reason": "Convenio de coordinación bilateral entre el Consejo de Salubridad General y el Estado de Durango, sin plazo general para particulares.",
+      "quote": "El presente Convenio entrará en vigor a partir de la fecha de su firma, se encontrará vigente hasta el 30 de septiembre de 2030 y podrá prorrogarse de común acuerdo mediante convenio de ampliación de vigencia suscrito por \"LAS PARTES\", sin perjuicio de la posibilidad de terminación anticipada prevista en la Cláusula SÉPTIMA del presente instrumento.",
+      "dates_for_review": [
+        "2030-09-30"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809943",
+      "title": "Acuerdo 5.02.E.2026 por el que se aprueban las Reglas de Operación del Programa de Vivienda para el Bienestar del FOVISSSTE.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809943&fecha=30/12/2026",
+      "html_sha256": "2f076d7734a0f8580392808eab9b563e02481e87ec6f501c5fce650ab56c7c42",
+      "text_sha256": "9d89c268e0b0b2e783eb78cc8cd5a5c239bfbbc2eb976cbc7c579c759b4e2267",
+      "entries": [
+        "fed_fovissste_vivienda_bienestar"
+      ],
+      "reason": "Calendario. Reglas del Programa de Vivienda para el Bienestar del FOVISSSTE",
+      "quote": "Primero. Las presentes Reglas de Operación entrarán en vigor a partir del día hábil siguiente al de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809945",
+      "title": "Tipo de cambio para solventar obligaciones denominadas en moneda extranjera pagaderas en la República Mexicana.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809945&fecha=30/12/2026",
+      "html_sha256": "89cd9e98aea39b9927b59a0e76973692894c7bddb583e3f2cfd785647785c992",
+      "text_sha256": "023922dd351d672ac942026eb55765db4d3e771faa11d109fabfef802a47e941",
+      "entries": [],
+      "reason": "Tipo de cambio. Fuera del alcance de la revisión de reformas.",
+      "quote": "TIPO de cambio para solventar obligaciones denominadas en moneda extranjera pagaderas en la República Mexicana.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809946",
+      "title": "Tasas de interés interbancarias de equilibrio.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809946&fecha=30/12/2026",
+      "html_sha256": "f0e5f0930bff771b79030b2ae6f8ec2fa4ff477450220c721dc8c8f5a03b6203",
+      "text_sha256": "3e13580b1111ca2a9874a177e14b64bab200bb994888c681ec0cd83ea6bb5bf4",
+      "entries": [],
+      "reason": "Indicador financiero periódico, sin reforma.",
+      "quote": "TASAS de interés interbancarias de equilibrio.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "MAT",
+      "code": "5809947",
+      "title": "Tasa de interés interbancaria de equilibrio de fondeo a un día hábil bancario.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809947&fecha=30/12/2026",
+      "html_sha256": "e85f964857978d6533f4413f7104c27c18e6a84e2991acc72ef93f7b5c4df69d",
+      "text_sha256": "dccf7db6e8e596486405319e9be8c19c4e19ea3f2a6b87179bb48201307137a4",
+      "entries": [],
+      "reason": "Indicador financiero periódico, sin reforma.",
+      "quote": "TASA de interés interbancaria de equilibrio de fondeo a un día hábil bancario.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "VES",
+      "code": "5809977",
+      "title": "Anexo 2 de la Resolución Miscelánea Fiscal para 2027, publicada el 29 de diciembre de 2026 en edición vespertina.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809977&fecha=30/12/2026",
+      "html_sha256": "df75b416f56c6bb54f40d79a1865924212873b6e944dc435eafd7ee2441c4503",
+      "text_sha256": "5fc0060baf880e71d96be21841ba89ff6ad1f80304789468d6ca7d6aa278cdb0",
+      "entries": [],
+      "reason": "Anexo 2 (trámites fiscales) de la Resolución Miscelánea Fiscal 2027 (ya incluida con código 5809324); documento adjunto PDF sin cláusula independiente de vigencia.",
+      "quote": "VISOR-DOF",
+      "dates_for_review": [
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-15",
+        "2027-01-29",
+        "2027-02-15",
+        "2027-02-16",
+        "2027-03-17",
+        "2027-10-31"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "VES",
+      "code": "5809979",
+      "title": "Acuerdo por el que se modifican las Reglas de Operación del Programa para el Bienestar Integral de los Pueblos Indígenas a cargo del Instituto Nacional de los Pueblos Indígenas, para el ejercicio fiscal 2027.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809979&fecha=30/12/2026",
+      "html_sha256": "1b888e448e5a18dac5f7306b735caf224bb31236f2bb32b75a9ecb36fe1cb8c0",
+      "text_sha256": "18456eb3e948f23a7d9b3806da4438845790290fe04dcec626fbf9c8e238ba87",
+      "entries": [],
+      "reason": "Reglas de Operación anuales de programa presupuestario (PROBIPI 2027 del INPI). Acto sectorial de subsidio, sin obligación general.",
+      "quote": "PRIMERO.- El presente Acuerdo entrará en vigor al día siguiente de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": [
+        "2027-12-31"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "edition": "VES",
+      "code": "5809980",
+      "title": "Acuerdo por el que se modifican las Reglas de Operación del Programa de Apoyo a la Educación Indígena a cargo del Instituto Nacional de los Pueblos Indígenas, para el ejercicio fiscal 2027.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809980&fecha=30/12/2026",
+      "html_sha256": "daba3089940dc46dee1f95db5cf62224a53afbb304bfa1fe61448dee22ea0e4a",
+      "text_sha256": "557a3ccea5efe8a3f245bcc649d559472ee56e2be26fa6c903d852092213d403",
+      "entries": [],
+      "reason": "Reglas de Operación anuales de programa presupuestario (PAEI 2027 del INPI); además entra en vigor el mismo día de su publicación.",
+      "quote": "PRIMERO . El presente acuerdo entrará en vigor el día de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": []
     }
   ]
 }
