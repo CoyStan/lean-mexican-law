@@ -1,7 +1,7 @@
 {
   "base_commit": "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8",
   "since": "2026-11-13",
-  "through": "2026-12-30",
+  "through": "2026-12-31",
   "scope": "Inventario de índices y cláusulas temporales. Las fechas detectadas son candidatas, incluidas referencias, no vencimientos certificados. Se conservan plazos literales sin convertir días hábiles. Si no hay cláusula, se cita el encabezado. Solo entries identifica las fichas seleccionadas.",
   "editions": [
     {
@@ -1894,6 +1894,66 @@
       "date": "2026-12-30",
       "edition": "EXT",
       "url": "https://dof.gob.mx/index.php?year=2026&month=12&day=30&edicion=EXT",
+      "codes": []
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "MAT",
+      "url": "https://dof.gob.mx/index.php?year=2026&month=12&day=31&edicion=MAT",
+      "codes": [
+        "5809982",
+        "5809984",
+        "5809986",
+        "5809987",
+        "5809988",
+        "5809989",
+        "5809990",
+        "5809992",
+        "5809994",
+        "5809995",
+        "5809996",
+        "5809998",
+        "5809999",
+        "5810000",
+        "5810001",
+        "5810003",
+        "5810005",
+        "5810007",
+        "5810008",
+        "5810009",
+        "5810010",
+        "5810012",
+        "5810014",
+        "5810016",
+        "5810018",
+        "5810020",
+        "5810021",
+        "5810022",
+        "5810025"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "VES",
+      "url": "https://dof.gob.mx/index.php?year=2026&month=12&day=31&edicion=VES",
+      "codes": [
+        "5810077",
+        "5810078",
+        "5810079",
+        "5810081",
+        "5810082",
+        "5810084",
+        "5810086",
+        "5810088",
+        "5810090",
+        "5810092",
+        "5810094"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "EXT",
+      "url": "https://dof.gob.mx/index.php?year=2026&month=12&day=31&edicion=EXT",
       "codes": []
     }
   ],
@@ -40953,6 +41013,621 @@
       "reason": "Reglas de Operación anuales de programa presupuestario (PAEI 2027 del INPI); además entra en vigor el mismo día de su publicación.",
       "quote": "PRIMERO . El presente acuerdo entrará en vigor el día de su publicación en el Diario Oficial de la Federación.",
       "dates_for_review": []
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "MAT",
+      "code": "5809982",
+      "title": "ACUERDO por el que se establecen los Lineamientos Generales para el registro y autorización de las Estrategias y Programas de Comunicación Social, así como de Promoción y Publicidad, a cargo de las dependencias y entidades de la Administración Pública Federal, para el ejercicio fiscal 2027.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809982&fecha=31/12/2026",
+      "html_sha256": "40b9744e80bd7220903f587410c22f4a798fb1ff77df7f3de973b5e2a697d0f5",
+      "text_sha256": "6521ffd032766607f880ce0c094f6494153cbc08e47d0cdb5944d9d405b13c65",
+      "entries": [],
+      "reason": "Lineamientos internos de comunicación social, promoción y publicidad para dependencias y entidades de la Administración Pública Federal.",
+      "quote": "SEGUNDO. Los presentes Lineamientos Generales entrarán en vigor el día siguiente al de su publicación.",
+      "dates_for_review": [
+        "2027-01-08",
+        "2027-01-15",
+        "2027-12-31"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "MAT",
+      "code": "5809984",
+      "title": "ACUERDOS del Consejo Nacional de Seguridad Pública, aprobados en su Quincuagésima Tercera Sesión Ordinaria, celebrada el 9 de diciembre de 2026.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809984&fecha=31/12/2026",
+      "html_sha256": "cf6e5ab9e27281df8ff30d0779950e70eb86e3b64cc71d848ddc18e9e29b2e8e",
+      "text_sha256": "2268f2c523c4908a59ce8d5da35938c45c856a88495bf3513076185280cd4325",
+      "entries": [],
+      "reason": "Acuerdos de coordinación interinstitucional del Consejo Nacional de Seguridad Pública (FASP/FORTAMUN 2027 en vigor el día de su publicación y metodología policial interna).",
+      "quote": "La actualización de la metodología entrará en vigor a partir del 1 de enero de 2027.",
+      "dates_for_review": [
+        "2027-01-01",
+        "2027-01-15",
+        "2027-01-22",
+        "2027-01-29",
+        "2027-03-01",
+        "2027-03-22",
+        "2027-04-15",
+        "2027-07-30",
+        "2027-09-30",
+        "2027-12-03",
+        "2027-12-31",
+        "2028-04-28"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "MAT",
+      "code": "5809986",
+      "title": "ACUERDO por el que se dan a conocer los porcentajes, los montos del estímulo fiscal y las cuotas disminuidas del impuesto especial sobre producción y servicios, así como las cantidades por litro aplicables a los combustibles que se indican, correspondientes al periodo que se especifica.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809986&fecha=31/12/2026",
+      "html_sha256": "384fd73378142c189fba09ffab887f2cbbefd498304f1d861245110e6cadc932",
+      "text_sha256": "1bd1afb3df700c04b7d4acd1c3a1d787ec1e3525b3737dd857108b01fdd99496",
+      "entries": [
+        "fed_ieps_enero_2027"
+      ],
+      "reason": "Calendario. Cuotas del IEPS en combustibles para el inicio de enero de 2027",
+      "quote": "Artículo Tercero. Las cuotas para el periodo comprendido del 01 al 08 de enero de 2027, aplicables a los combustibles automotrices son las siguientes:",
+      "dates_for_review": [
+        "2027-01-08"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "MAT",
+      "code": "5809987",
+      "title": "ACUERDO por el cual se dan a conocer los montos de los estímulos fiscales aplicables a la enajenación de gasolinas en la región fronteriza con los Estados Unidos de América, correspondientes al periodo que se especifica.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809987&fecha=31/12/2026",
+      "html_sha256": "99f87999ccc5b5931f28832bf50e309fe300ba8772398071e571e6ab444f9fdb",
+      "text_sha256": "f24dbb27f795b529ec33efdd309eabe08a20880c31d3b99d5a6ff0935a6e887d",
+      "entries": [],
+      "reason": "Estímulo fiscal semanal por zona fronteriza norte (1 al 8 de enero de 2027), sin cambio al régimen general del IEPS.",
+      "quote": "ÚNICO.- El presente Acuerdo entrará en vigor al día siguiente de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": [
+        "2027-01-08"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "MAT",
+      "code": "5809988",
+      "title": "ACUERDO por el cual se dan a conocer los montos de los estímulos fiscales aplicables a la enajenación de gasolinas en la región fronteriza con Guatemala, correspondientes al periodo que se especifica.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809988&fecha=31/12/2026",
+      "html_sha256": "0329cf2214027c12c366a94a217b0e0179df4418e2131c68b1de2354920958fb",
+      "text_sha256": "4fae8992bff2f7f7f4adaf8a7c69bb446f4733cf6c4869b015196edc60d6a288",
+      "entries": [],
+      "reason": "Estímulo fiscal semanal por zona fronteriza sur con Guatemala (1 al 8 de enero de 2027), sin cambio al régimen general del IEPS.",
+      "quote": "ÚNICO.- El presente Acuerdo entrará en vigor al día siguiente de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": [
+        "2027-01-08"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "MAT",
+      "code": "5809989",
+      "title": "PRIMERA Resolución de Modificaciones a las Reglas Generales de Comercio Exterior para 2027.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809989&fecha=31/12/2026",
+      "html_sha256": "c696f98ed7954459ee51f8af93a4cccc20d58743cc8b20e371c47af5feaf7641",
+      "text_sha256": "0c02959c9d82e83af3acc663ac5e4ad73faf0796e44c81d22238e0fcf2ce994b",
+      "entries": [
+        "fed_rgce_2027_mod1_embargo"
+      ],
+      "reason": "Calendario. Primera modificación a las RGCE 2027: embargo precautorio por subvaluación",
+      "quote": "Único. La presente Resolución entrará en vigor el 1o de enero de 2027.",
+      "dates_for_review": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "MAT",
+      "code": "5809990",
+      "title": "ACUERDO por el que se dan a conocer al público en general los días inhábiles del año 2027, para efectos de los actos y procedimientos administrativos que se tramiten ante el Instituto de Administración y Avalúos de Bienes Nacionales.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809990&fecha=31/12/2026",
+      "html_sha256": "9e7d2ff461e1a88700ab03ebdd9ae40cdcdc063df8178c06946bee6458b1dbbd",
+      "text_sha256": "834eda3bcb636f3a21f6b55679cfbe76b09dfa2388c35672966ee0bb61301fb3",
+      "entries": [],
+      "reason": "Calendario de días inhábiles 2027 del INDAABIN; además entra en vigor el día de su publicación.",
+      "quote": "ÚNICO.- El presente acuerdo entrará en vigor el día de su publicación en el Diario Oficial de la Federación",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "MAT",
+      "code": "5809992",
+      "title": "RESOLUCIÓN final del procedimiento administrativo de examen de vigencia de la cuota compensatoria impuesta a las importaciones de sosa cáustica líquida originarias de los Estados Unidos de América, independientemente del país de procedencia.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809992&fecha=31/12/2026",
+      "html_sha256": "392841abc529da60abe95635554b4a022781d181feae14cee29f9cdb656968ce",
+      "text_sha256": "9f8714410913808db53b205494fa3226b9a1ce78d38f066b19146cd649892d29",
+      "entries": [
+        "fed_se_cuota_sosa_caustica_2027"
+      ],
+      "reason": "Calendario. Se prorroga la cuota compensatoria a sosa cáustica líquida de EE. UU.",
+      "quote": "525. La presente Resolución entrará en vigor el día siguiente de su publicación en el DOF.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "MAT",
+      "code": "5809994",
+      "title": "ACUERDO por el que se dan a conocer las Reglas de Operación del Programa de Fertilizantes para el Bienestar de la Secretaría de Agricultura y Desarrollo Rural para el ejercicio fiscal 2027.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809994&fecha=31/12/2026",
+      "html_sha256": "f97f22de4ca7dc9e24616cce20a07443fdac00d13160944dc8adf6a22f188bcc",
+      "text_sha256": "eab7fa301d5a7a877c9ad749b4ab2b3340f36aa9cb7ca4478e34f38c1b1fe3b0",
+      "entries": [],
+      "reason": "Reglas de Operación anuales de programa presupuestario (Fertilizantes para el Bienestar 2027, SADER). Acto sectorial de subsidio, sin obligación general.",
+      "quote": "PRIMERO. - Las presentes Reglas de Operación entrarán en vigor el 01 de enero del 2027.",
+      "dates_for_review": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "MAT",
+      "code": "5809995",
+      "title": "ACUERDO por el que se dan a conocer las Reglas de Operación del Programa Producción para el Bienestar de la Secretaría de Agricultura y Desarrollo Rural para el ejercicio fiscal 2027.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809995&fecha=31/12/2026",
+      "html_sha256": "661be3301ec42cc804c9087e181994cd64a35fde17beb2f325927ac0b55b0bd1",
+      "text_sha256": "1b7b1cb30dec2e50cd43086d84d2ffbfd2a8b997ed53ffe6ffd4a3b16f5d7c95",
+      "entries": [],
+      "reason": "Reglas de Operación anuales de programa presupuestario (Producción para el Bienestar 2027, SADER). Acto sectorial de subsidio, sin obligación general.",
+      "quote": "PRIMERO. - El presente Acuerdo entrará en vigor el 01 de enero de 2027.",
+      "dates_for_review": [
+        "2027-01-01",
+        "2027-12-31"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "MAT",
+      "code": "5809996",
+      "title": "ACUERDO por el que se dan a conocer las Reglas de Operación del Programa de Sanidad e Inocuidad Agroalimentaria de la Secretaría de Agricultura y Desarrollo Rural, para el ejercicio fiscal 2027.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809996&fecha=31/12/2026",
+      "html_sha256": "8a739723a93afd2fcb380d430cc79665aa2f5a4569b44a7fa2fcb977e08e960e",
+      "text_sha256": "58ce8aad51dc3d2b5dd485af6ba20c1f7c37b1911eb5b5b46b7ea4e90b61e718",
+      "entries": [],
+      "reason": "Reglas de Operación anuales de programa presupuestario (Sanidad e Inocuidad Agroalimentaria 2027, SADER). Acto sectorial de subsidio, sin obligación general.",
+      "quote": "PRIMERO. - El presente Acuerdo entrará en vigor el 1 de enero de 2027.",
+      "dates_for_review": [
+        "2027-01-01",
+        "2027-10-15",
+        "2027-12-10",
+        "2027-12-31",
+        "2028-01-31",
+        "2028-03-12",
+        "2028-03-15",
+        "2028-03-31"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "MAT",
+      "code": "5809998",
+      "title": "OFICIO Circular con el que se dará a conocer a las dependencias, entidades y órganos administrativos desconcentrados de la Administración Pública Federal, y a la Fiscalía General de la República, sujetos a la cobertura de los Tratados de Libre Comercio que se indican, la conversión a moneda nacional de los umbrales determinados y actualizados conforme a los respectivos capítulos de compras del sector público, que tendrán vigencia a partir del 1 de enero al 30 de junio de 2027.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809998&fecha=31/12/2026",
+      "html_sha256": "e0f62a24fe394ade7df2631c0ec0985f7808c38aee6023fa1f84a755a6411f6e",
+      "text_sha256": "bd0887ded452601f2bbc853300849b867af8f771f2e8384e5f47f26449e78349",
+      "entries": [
+        "fed_umbrales_compras_tlc_2027"
+      ],
+      "reason": "Calendario. Vencen los umbrales en pesos de compras públicas bajo TLCs (1er semestre)",
+      "quote": "De esta manera, los valores en moneda nacional de los umbrales aplicables a los capítulos de compras del sector público de los Tratados de Libre Comercio que nos ocupan, que deberán observarse a partir de su publicación en el Diario Oficial de la Federación al 30 de junio de 2027, son los siguientes:",
+      "dates_for_review": [
+        "2027-06-30",
+        "2027-12-31"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "MAT",
+      "code": "5809999",
+      "title": "OFICIO Circular con el que se dan a conocer los montos de los umbrales aplicables al Tratado de Libre Comercio entre los Estados Unidos Mexicanos y la República de Colombia, correspondientes al período comprendido del 1 de enero de 2027 al 31 de diciembre de 2028.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5809999&fecha=31/12/2026",
+      "html_sha256": "94ad266671b0d832ba5a1db7b23181ed99709c5abd0ca412b23b8fd5dd708425",
+      "text_sha256": "9efbc6aa90c0d6fbb74dc43055758ba0a34dc88a22ab5ef7ddf5e8d2d804104c",
+      "entries": [
+        "fed_umbrales_compras_colombia_2027"
+      ],
+      "reason": "Calendario. Nuevos umbrales de compras públicas del TLC México-Colombia (2027-2028)",
+      "quote": "4. Con base en lo dispuesto por los numerales precedentes, los valores modificatorios de los umbrales aplicables al Capítulo de Compras al Sector Público para el referido Tratado de Libre Comercio, para el periodo comprendido del 1° de enero de 2027 al 31 de diciembre de 2028, que fueron proporcionados por la Secretaría de Economía son:",
+      "dates_for_review": [
+        "2027-01-01",
+        "2028-12-31"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "MAT",
+      "code": "5810000",
+      "title": "CIRCULAR por la que se comunica a las dependencias y entidades de la Administración Pública Federal, entidades federativas, municipios, demarcaciones territoriales de la Ciudad de México, así como entes públicos de unas y otros, que deberán abstenerse de aceptar propuestas y/o celebrar contratos con la empresa denominada Bell-Krom, S.A. de C.V.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5810000&fecha=31/12/2026",
+      "html_sha256": "65796dec527351b80b1a3bd4919b334f7b520af30427e2e21b25eccdced87951",
+      "text_sha256": "d2cca1d9cf7ebb5c621218ca2451fdcbce1733a6a85ff11a3c5051e880942985",
+      "entries": [],
+      "reason": "Circular sancionatoria individual de inhabilitación a empresa particular (BELL-KROM, S.A. de C.V.).",
+      "quote": "CIRCULAR por la que se comunica a las dependencias y entidades de la Administración Pública Federal, entidades federativas, municipios, demarcaciones territoriales de la Ciudad de México, así como entes públicos de unas y otros, que deberán abstenerse de aceptar propuestas y/o celebrar contratos con la empresa denominada Bell-Krom, S.A. de C.V.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "MAT",
+      "code": "5810001",
+      "title": "CIRCULAR por la que se comunica a las dependencias y entidades de la Administración Pública Federal, empresas públicas del Estado, a la Fiscalía General de la República, a las entidades federativas y sus municipios, así como a las demarcaciones territoriales de la Ciudad de México, el cumplimiento a la suspensión definitiva, decretada por la Primera Sala Regional en el Estado de México I del Tribunal Federal de Justicia Administrativa, en el juicio de nulidad 508/26-11-01-4, interpuesto por la representación legal de la empresa Genesis Healthcare Advisers, S.A. de C.V., en donde se controvierte la resolución de catorce de enero de dos mil veintiséis, en la que impuso a dicha moral las sanciones administrativas consistentes en inhabilitación por el plazo de 1 (un) año 3 (tres) meses, así como una multa económica por la cantidad de $672,150.00 (seiscientos setenta y dos mil ciento cincuenta pesos 00/100 M.N.).",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5810001&fecha=31/12/2026",
+      "html_sha256": "88a03a2325c05a3276062dcfc2b99743df49533da0da8d16249bba5049ac6241",
+      "text_sha256": "13d4143c2cfc2592f0b194d2210f9e59e1fd1c23e86e8af4ecb47f5294361ae4",
+      "entries": [],
+      "reason": "Circular individual que deja sin efectos inhabilitación de empresa particular en cumplimiento de sentencia del TFJA.",
+      "quote": "CIRCULAR por la que se comunica a las dependencias y entidades de la Administración Pública Federal, empresas públicas del Estado, a la Fiscalía General de la República, a las entidades federativas y sus municipios, así como a las demarcaciones territoriales de la Ciudad de México, el cumplimiento a la suspensión definitiva, decretada por la Primera Sala Regional en el Estado de México I del Tribunal Federal de Justicia Administrativa, en el juicio de nulidad 508/26-11-01-4, interpuesto por la representación legal de la empresa Genesis Healthcare Advisers, S.A. de C.V., en donde se controvierte la resolución de catorce de enero de dos mil veintiséis, en la que impuso a dicha moral las sanciones administrativas consistentes en inhabilitación por el plazo de 1 (un) año 3 (tres) meses, así como una multa económica por la cantidad de $672,150.00 (seiscientos setenta y dos mil ciento cincuenta pesos 00/100 M.N.).",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "MAT",
+      "code": "5810003",
+      "title": "AVISO de consulta pública del Código de Conducta del Instituto Nacional de Ciencias Médicas y Nutrición Salvador Zubirán.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5810003&fecha=31/12/2026",
+      "html_sha256": "3ac4753e7194f88fe4423c2e5d5a11770a6ab28a791c6bf1396dae564f995a41",
+      "text_sha256": "1b618044bd067e47e9772588ae196d55697511e8cfb62387657e4578455d3ca1",
+      "entries": [],
+      "reason": "Aviso de consulta pública del Código de Conducta institucional del INCMNSZ. Fuera del alcance de reformas generales.",
+      "quote": "AVISO de consulta pública del Código de Conducta del Instituto Nacional de Ciencias Médicas y Nutrición Salvador Zubirán.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "MAT",
+      "code": "5810005",
+      "title": "REGLAS de Operación del Programa Jóvenes Construyendo el Futuro.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5810005&fecha=31/12/2026",
+      "html_sha256": "0684f73e2b261826308cc7b3b9b1836c0fac89e91511a683582ecbbad9cf5b6a",
+      "text_sha256": "1983023329f04ab0969dc4245e75dc1c85a8f1b01254d9ba13ae409e5d9e0183",
+      "entries": [
+        "fed_stps_jovenes_construyendo_2027"
+      ],
+      "reason": "Calendario. Nuevas reglas y beca de $10,588.65 de Jóvenes Construyendo el Futuro",
+      "quote": "PRIMERO. Las presentes Reglas de Operación entrarán en vigor el día siguiente de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "MAT",
+      "code": "5810007",
+      "title": "ACUERDO por el que se emiten las Reglas de Operación del Programa Nacional de Becas Artísticas y Culturales S303 para el ejercicio fiscal 2027.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5810007&fecha=31/12/2026",
+      "html_sha256": "13f2b1b441265a8a0d516d01c7e60370c4a5e0826e0056902e66129ba7e95874",
+      "text_sha256": "307cf8f57a80efaa703b75ffeebda9d00ff15ea90a5e0ab3953c0be3f760e01a",
+      "entries": [],
+      "reason": "Reglas de Operación anuales de programa presupuestario (Programa Nacional de Becas Artísticas y Culturales S303 2027, Cultura). Acto sectorial de subsidio.",
+      "quote": "ÚNICO.- Las presentes Reglas de Operación entrarán en vigor el día siguiente de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "MAT",
+      "code": "5810008",
+      "title": "ACUERDO por el que se emiten las Reglas de Operación del Programa de Apoyos a la Cultura S268 para el ejercicio fiscal 2027.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5810008&fecha=31/12/2026",
+      "html_sha256": "98591d91f098dc2f50a55e98a505f55f3da68cf62e624bde0977dc53f5e21ef1",
+      "text_sha256": "6c1520617f6ee70d6ac5d0ecb24b7bbbe491510dcac3637db93892d2c3de3688",
+      "entries": [],
+      "reason": "Reglas de Operación anuales de programa presupuestario (Programa de Apoyos a la Cultura S268 2027, Cultura). Acto sectorial de subsidio.",
+      "quote": "ÚNICO.- Las presentes Reglas de Operación entrarán en vigor el día siguiente de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "MAT",
+      "code": "5810009",
+      "title": "ACUERDO por el que se emiten las Reglas de Operación del Programa Presupuestario S320 \"Estímulos a la Creación Artística, Reconocimientos a las Trayectorias y Apoyo al Desarrollo de Proyectos Culturales\" para el ejercicio fiscal 2027.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5810009&fecha=31/12/2026",
+      "html_sha256": "1547b6a1c57a82e76288a7a39121a0ebc39387c3ce81f22e4d35266c6c73d4b7",
+      "text_sha256": "0739316b872be977aafe2cb6b33d1c449b3d786c5efc6217f456b9ecf59a4a16",
+      "entries": [],
+      "reason": "Reglas de Operación anuales de programa presupuestario (Estímulos a la Creación Artística S320 2027, Cultura). Acto sectorial de subsidio.",
+      "quote": "ÚNICO.- Las presentes Reglas de Operación entrarán en vigor el día siguiente de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "MAT",
+      "code": "5810010",
+      "title": "ACUERDO por el que se emiten las Reglas de Operación del Programa S057 denominado Programas del Fondo Nacional de Fomento a las Artesanías para el ejercicio fiscal 2027.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5810010&fecha=31/12/2026",
+      "html_sha256": "6c8be6b4d952cbb51c27b8eef82f32ab8dbf9592219c76558e53f61517167c40",
+      "text_sha256": "af3fe532adcfebe98bfcb803f23c241184e723ddd7ddf9f9d3d168e4874d29ca",
+      "entries": [],
+      "reason": "Reglas de Operación anuales de programa presupuestario (Programas del FONART S057 2027, Cultura). Acto sectorial de subsidio.",
+      "quote": "ÚNICO.- Las presentes Reglas de Operación entrarán en vigor el día siguiente de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "MAT",
+      "code": "5810012",
+      "title": "ACUERDO por el que se da a conocer el cambio de domicilio de la Oficina de Defensa del Consumidor, Zona Acapulco-Lázaro Cárdenas, de la Procuraduría Federal del Consumidor y se suspenden labores con motivo del traslado.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5810012&fecha=31/12/2026",
+      "html_sha256": "012a2684402527f9757e67bbdbb7561fc345e4b9bbef06c913a0973062259686",
+      "text_sha256": "32ac6e2189317ef26360ba6630a78867d31dfb27e2356810e2f082f38c39dce2",
+      "entries": [],
+      "reason": "Cambio de domicilio y suspensión de labores de oficina regional de PROFECO (Acapulco-Lázaro Cárdenas); entra en vigor el día de su publicación.",
+      "quote": "ÚNICO.- El presente Acuerdo entrará en vigor el día de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": [
+        "2027-01-01",
+        "2027-01-15",
+        "2027-01-18"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "MAT",
+      "code": "5810014",
+      "title": "ACUERDO 8.1396.2026 por el que la Junta Directiva del Instituto de Seguridad y Servicios Sociales de los Trabajadores del Estado, autoriza a que el Instituto, durante el ejercicio de 2027, podrá reducir, hasta el 100 por ciento del monto correspondiente a intereses moratorios, actualización y recargos previstos en el artículo 22 de la Ley del Instituto de Seguridad y Servicios Sociales de los Trabajadores del Estado, derivado de lo dispuesto en el artículo Vigésimo Quinto Transitorio de la Ley de Ingresos de la Federación para el ejercicio fiscal 2027.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5810014&fecha=31/12/2026",
+      "html_sha256": "cca18ee914b40a8022c726c6568ba6636c068b57179db16949e8ea3ad46c300b",
+      "text_sha256": "e189d5a7768a0af9d692294cf03898daefc52935e07e92f54cedc4b23867ccfb",
+      "entries": [
+        "fed_issste_reduccion_adeudos_2027"
+      ],
+      "reason": "Calendario. Reducción de hasta 100% en recargos e intereses de adeudos ante el ISSSTE",
+      "quote": "PRIMERO. El presente acuerdo para la autorización de los términos y condiciones bajo los cuales, durante el ejercicio fiscal de 2027, el Instituto, podrá reducir, hasta el 100 por ciento del monto correspondiente a intereses moratorios, actualización y recargos previstos en el artículo 22 de la Ley del Instituto de Seguridad y Servicios Sociales de los Trabajadores del Estado, entrará en vigor a partir del día siguiente de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "MAT",
+      "code": "5810016",
+      "title": "ACUERDO número ACDO.AS2.HCT.151226/379.P.DIR, dictado por el H. Consejo Técnico del Instituto Mexicano del Seguro Social en sesión ordinaria celebrada el 15 de diciembre de 2026, por el que se aprueban las Reglas de Carácter General para la aplicación del Decreto por el que se otorgan beneficios fiscales a los patrones del campo y trabajadores eventuales del campo, publicado el 24 de julio de 2007.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5810016&fecha=31/12/2026",
+      "html_sha256": "4f1d85b15709ed83087d83d6e51ef0a37458ce154e96ff4c974b876f8e5f0d4e",
+      "text_sha256": "0abbd94951f0d4488af82172b2802bb9906ced60753b010d7138baa784b0b71a",
+      "entries": [
+        "fed_imss_reglas_campo_2027"
+      ],
+      "reason": "Calendario. Reglas del IMSS para beneficios fiscales de patrones y eventuales del campo",
+      "quote": "Sexto.- El presente Acuerdo y su Anexo Único entrarán en vigor el 01 de enero de 2027",
+      "dates_for_review": [
+        "2027-01-01",
+        "2027-02-28",
+        "2028-02-29"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "MAT",
+      "code": "5810018",
+      "title": "ACUERDO del Pleno de la Autoridad Garante del Tribunal Electoral, del Tribunal de Disciplina Judicial y del Órgano de Administración Judicial del Poder Judicial de la Federación, referente a los procedimientos en trámite de la extinta Autoridad Garante del entonces Consejo de la Judicatura Federal, así como de la reanudación de plazos de los procedimientos de acceso a la información y protección de datos personales respecto del Órgano de Administración Judicial, así como los procedimientos competencia de esta Autoridad Garante.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5810018&fecha=31/12/2026",
+      "html_sha256": "746aa8ccdb2ccbb85148f80f41bfc300a13275ce1f53560d7c0976cc3a0e3858",
+      "text_sha256": "6d5e3ab08a6e64559046f4999285b4cb753f38a5c4fa64cebc5fd19ab0c66714",
+      "entries": [
+        "fed_pjf_transparencia_reanudacion_2027"
+      ],
+      "reason": "Calendario. Se reanudan plazos de transparencia y datos personales ante el PJF",
+      "quote": "Cuarto. Los plazos previstos en la Ley General de Transparencia y Acceso a la Información Pública y la Ley General de Protección de Datos Personales en Posesión de Sujetos Obligados, referentes a los procedimientos en materia de acceso a la información y protección de datos personales competencia de la Autoridad Garante del Tribunal Electoral, del Tribunal de Disciplina Judicial y del Órgano de Administración Judicial del Poder Judicial de la Federación, incluidos los que fueron interrumpidos y presentados durante la suspensión de plazos emitida por la extinta Autoridad Garante del entonces Consejo de la Judicatura Federal, se reanudarán a partir del 4 de enero de 2027.",
+      "dates_for_review": [
+        "2027-01-04"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "MAT",
+      "code": "5810020",
+      "title": "TIPO de cambio para solventar obligaciones denominadas en moneda extranjera pagaderas en la República Mexicana.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5810020&fecha=31/12/2026",
+      "html_sha256": "cc25eef5f8b782e786785ab7bce500b408b30d95ed122df3184b4cc127ceff59",
+      "text_sha256": "e8414b7c725e377a5102eb783252c3a0ee6aa10dd14a6e7427668c90cf599ac7",
+      "entries": [],
+      "reason": "Tipo de cambio diario publicado por Banco de México. Excluido por criterio general.",
+      "quote": "TIPO de cambio para solventar obligaciones denominadas en moneda extranjera pagaderas en la República Mexicana.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "MAT",
+      "code": "5810021",
+      "title": "TASAS de interés interbancarias de equilibrio.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5810021&fecha=31/12/2026",
+      "html_sha256": "24f3951051f3ef99b6e15685eb3193d75d5d920883adefa1ed480bb682e30f64",
+      "text_sha256": "685437a2faf6351a4cfe6772b022f6100ffd2ce9a68d36efba772e30924b8975",
+      "entries": [],
+      "reason": "Tasas de interés interbancarias de equilibrio (TIIE) diarias de Banco de México. Excluidas por criterio general.",
+      "quote": "TASAS de interés interbancarias de equilibrio.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "MAT",
+      "code": "5810022",
+      "title": "TASA de interés interbancaria de equilibrio de fondeo a un día hábil bancario.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5810022&fecha=31/12/2026",
+      "html_sha256": "bda8e3eaa52d39424972fd5831a34b03a5d0350fafce46e15f8f7cdc866876f8",
+      "text_sha256": "ba21485273cda986fb4377f816085b34d674f6c1bb4d9817f9099481a8ac2b3a",
+      "entries": [],
+      "reason": "Tasa de interés interbancaria de equilibrio de fondeo (TIIE de fondeo) diaria de Banco de México. Excluida por criterio general.",
+      "quote": "TASA de interés interbancaria de equilibrio de fondeo a un día hábil bancario.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "MAT",
+      "code": "5810025",
+      "title": "ACUERDO por el que se determina Información de Interés Nacional a la Información Estadística de los Trabajadores Afiliados al Instituto de Seguridad y Servicios Sociales de los Trabajadores del Estado y sus Plazas.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5810025&fecha=31/12/2026",
+      "html_sha256": "8785b04743dc98ddfc6364e4fab2a3ecb153d89d5128d3d793803a193a4e4ecb",
+      "text_sha256": "52336214d57e3316386d6fc613d113a53d7a86a19cee6551524f1c52a3928a42",
+      "entries": [],
+      "reason": "Determinación estadística interna del INEGI (Información de Interés Nacional sobre trabajadores afiliados al ISSSTE y sus plazas).",
+      "quote": "ÚNICO.- El presente Acuerdo entrará en vigor el día hábil siguiente de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "VES",
+      "code": "5810077",
+      "title": "DECRETO por el que se modifica el diverso por el que se otorga un estímulo fiscal a la producción cinematográfica y audiovisual.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5810077&fecha=31/12/2026",
+      "html_sha256": "f7a2dedf1b1515d3710d8d7777d8c7b98c82b6546e7724bf3a2f5c8dc3b2752e",
+      "text_sha256": "a18c2e90db5cd7ca67d5ccaeb1a1930c87552d68fe41f70c4bf70f4c34c919ae",
+      "entries": [
+        "fed_estimulo_cine_audiovisual_2027",
+        "fed_estimulo_cine_audiovisual_2030"
+      ],
+      "reason": "Calendario. Cambios al estímulo fiscal para producción cinematográfica y audiovisual; Termina la vigencia del estímulo fiscal a la producción cinematográfica",
+      "quote": "PRIMERO. El presente decreto entrará en vigor al día siguiente de su publicación en el Diario Oficial de la Federación, con excepción de lo señalado en el artículo Sexto, primer párrafo, fracción IX, que entrará en vigor a partir del 1 de enero de 2027, y estará vigente hasta el 30 de septiembre de 2030.",
+      "dates_for_review": [
+        "2027-01-01",
+        "2030-09-30"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "VES",
+      "code": "5810078",
+      "title": "DECRETO por el que se expropia por causa de utilidad pública la superficie de 00-00-38 hectáreas del ejido \"N.C.P.A. Chacón\", municipio de Mineral de la Reforma, Estado de Hidalgo, a favor de la Secretaría de Infraestructura, Comunicaciones y Transportes.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5810078&fecha=31/12/2026",
+      "html_sha256": "5826b044bee011f9d42ee448e61683a27d46ad9d2d6ad68d25f52cedd6559e68",
+      "text_sha256": "c1fe55b34fe00254f8785b80b1cf940dabe8ff563b905b405ee793a6b2f28fcf",
+      "entries": [],
+      "reason": "Decreto de expropiación individual de superficie ejidal; además entra en vigor el día de su publicación.",
+      "quote": "SEGUNDO. El presente decreto en vigor y surte efectos el día de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "VES",
+      "code": "5810079",
+      "title": "DECRETO por el que se declara de utilidad pública y se ordena la ocupación temporal de 16,858.485 m² (dieciséis mil ochocientos cincuenta y ocho punto cuatrocientos ochenta y cinco metros cuadrados), correspondientes a 1 (un) inmueble de propiedad privada, en el municipio de General Escobedo, en el estado de Nuevo León.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5810079&fecha=31/12/2026",
+      "html_sha256": "348554a3f01f48b811bd136711f6abe8f410e7c503483e624d6b50bcbe55a385",
+      "text_sha256": "dab1748fa340a985aca829657cd57ed1f77b388623c8a62a366713fb636f3292",
+      "entries": [],
+      "reason": "Decreto individual de ocupación temporal de predio; además entra en vigor el día de su publicación.",
+      "quote": "SEGUNDO. El presente decreto entrará en vigor y surtirá efectos el día de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "VES",
+      "code": "5810081",
+      "title": "RESOLUCIÓN por la que se autoriza la constitución de una Empresa de Participación Estatal Mayoritaria, denominada \"Industria Naval Nacional de México\", S.A.P.I. de C.V., agrupada en el sector coordinado por la Secretaría de Marina.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5810081&fecha=31/12/2026",
+      "html_sha256": "075d1a8b1c8da22149ca43f6fabf198902734a9c36a2b74b84c56cce12def00d",
+      "text_sha256": "425877f071e5e30c9df877998de76e62a667c515d3c0ffec29bff09ab804daec",
+      "entries": [],
+      "reason": "Resolución administrativa que autoriza constituir la empresa paraestatal Industria Naval Nacional de México; entra en vigor el día de su publicación.",
+      "quote": "DÉCIMO. - La presente Resolución entrará en vigor el día de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "VES",
+      "code": "5810082",
+      "title": "ACUERDO por el que se emiten las Disposiciones de carácter general para la aplicación de los artículos 151, fracción VII y 154, párrafo segundo, fracciones I y II, a que hace referencia el artículo segundo Transitorio de la Ley Aduanera.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5810082&fecha=31/12/2026",
+      "html_sha256": "a60569f6bfece3554ef0222e6b2f579c6e60c5d5cb7e10f9626a7262609c384e",
+      "text_sha256": "5d680e83cf03506aa0facf26c95d5f2cfa88c2889733289184a5667086ac6338",
+      "entries": [
+        "fed_anam_subvaluacion_2027"
+      ],
+      "reason": "Calendario. Reglas de la ANAM sobre subvaluación aduanera y regularización voluntaria",
+      "quote": "Primero. El presente Acuerdo entrará en vigor el 1 de enero de 2027.",
+      "dates_for_review": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "VES",
+      "code": "5810084",
+      "title": "ACUERDO de la Comisión Nacional de Energía por el que se expiden las disposiciones administrativas de carácter general que regulan las condiciones, requisitos y obligaciones de operación para la recepción de los medios de pago digitales y electrónicos en la actividad de expendio al público de gasolinas y diésel.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5810084&fecha=31/12/2026",
+      "html_sha256": "7c1e464aedc22bbb91ddf37ff0df02146c7d7d52f0c0e752176f3f4521826b3b",
+      "text_sha256": "ef93a1dc6a40b2a2cfa9ac5e46e096c3f7410fb4bd02d087f1965faebac89ec6",
+      "entries": [
+        "fed_cne_pagos_digitales_gasolineras"
+      ],
+      "reason": "Calendario. Reglas de la CNE para pagos digitales y electrónicos en gasolineras",
+      "quote": "PRIMERO. Las presentes Disposiciones entran en vigor al día hábil siguiente de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "VES",
+      "code": "5810086",
+      "title": "ACUERDO por el que se da a conocer el Programa Institucional de la Productora de Semillas para el Bienestar \"PROSEBIEN\" 2026-2030, entidad de la Administración Pública Paraestatal sectorizada a la Secretaría de Agricultura y Desarrollo Rural.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5810086&fecha=31/12/2026",
+      "html_sha256": "c8e1916418410c4610c5a030b0d3a4601b08f8abb5ef9dd464833483026d6030",
+      "text_sha256": "509846acb1527450f7d0b261c99c45e081824a65ee49b69de9ad84321418c4bc",
+      "entries": [],
+      "reason": "Programa Institucional PROSEBIEN 2026-2030 de entidad paraestatal sectorizada a SADER. Instrumento interno de planeación.",
+      "quote": "ÚNICO: El presente Acuerdo entrará en vigor al día siguiente de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "VES",
+      "code": "5810088",
+      "title": "ACUERDO por el que se emiten las Disposiciones Administrativas de Carácter General que establecen las condiciones y requisitos de operación para la implementación de cobro de peaje a través de medios de pago digitales y electrónicos, en caminos y puentes federales concesionados.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5810088&fecha=31/12/2026",
+      "html_sha256": "24351fbae2d4863335d39c056b9bd55e986d3268957ee0c9cda520e097ce0875",
+      "text_sha256": "a4b0ef088dc153154fe9dcfbbc09fd2b49b521fc87a37476623c18de20ac733f",
+      "entries": [
+        "fed_sict_peaje_pagos_digitales"
+      ],
+      "reason": "Calendario. Reglas de la SICT para cobro de peaje por medios digitales en autopistas",
+      "quote": "PRIMERO. El presente Acuerdo entrará en vigor al día hábil siguiente de su publicación en el Diario Oficial de la Federación.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "VES",
+      "code": "5810090",
+      "title": "ACUERDO número 18/12/26 por el que se emiten las Reglas de Operación del Programa de Becas Elisa Acuña, para el ejercicio fiscal 2027.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5810090&fecha=31/12/2026",
+      "html_sha256": "eac56b9da35438277ef1dd41543a58fde59ce7fbb5f42e28eeff7518bd169cf9",
+      "text_sha256": "3e1b52c3eb34990b8587cd5a4f1044964bd39cbb44b9126316131085ba57c4c3",
+      "entries": [],
+      "reason": "Reglas de Operación anuales de programa presupuestario (Becas Elisa Acuña 2027, SEP, anexo PDF). Acto sectorial de subsidio, sin obligación general.",
+      "quote": "ÚNICO.- El presente Acuerdo entrará en vigor el 1 de enero de 2027.",
+      "dates_for_review": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "VES",
+      "code": "5810092",
+      "title": "ACUERDO por el que se emiten las Reglas de Operación del Programa de Atención a Personas con Discapacidad, para el ejercicio fiscal 2027.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5810092&fecha=31/12/2026",
+      "html_sha256": "79a2c8fa8e33c9c4ea4d9fa675bcc01291b02b901c858f6ccd4c75ec8fa0e6aa",
+      "text_sha256": "ff9577a158518b34e732ff0908b83baf0cf8aa8ea05c0a23ecb03b71c4c56d04",
+      "entries": [],
+      "reason": "Reglas de Operación anuales de programa presupuestario (Programa de Atención a Personas con Discapacidad 2027, Salud, anexo PDF). Acto sectorial de subsidio.",
+      "quote": "ÚNICO.- El presente Acuerdo entrará en vigor el primero de enero de dos mil veintisiete.",
+      "dates_for_review": []
+    },
+    {
+      "date": "2026-12-31",
+      "edition": "VES",
+      "code": "5810094",
+      "title": "AVISO mediante el cual se dan a conocer los montos actualizados de la aportación estatal que deberán cubrir las entidades federativas con servicios federalizados para el ejercicio fiscal 2027 para financiar de manera conjunta la prestación gratuita de servicios de salud, medicamentos y demás insumos asociados a las personas sin seguridad social a que refiere el artículo 77 Bis 13 de la Ley General de Salud y 65 de la Ley de Servicios de Salud del Instituto Mexicano del Seguro Social para el Bienestar.",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5810094&fecha=31/12/2026",
+      "html_sha256": "9208cf43f2d6a7ffdd09604ea48dd56aa4ccff443519e39571ad8644f066aecb",
+      "text_sha256": "bf9a922272d083c91f9ded5cf682e55bd5e6a0881a90e3a321f85fdfb5ba1ba2",
+      "entries": [
+        "fed_imss_bienestar_aportacion_2027"
+      ],
+      "reason": "Calendario. Montos actualizados de la aportación estatal al IMSS-BIENESTAR en 2027",
+      "quote": "SÉPTIMO. Publicación y vigencia. El presente Aviso se publicará en el Diario Oficial de la Federación y surtirá efectos a partir del 1o. de enero de 2027.",
+      "dates_for_review": [
+        "2027-01-01"
+      ]
     }
   ]
 }
