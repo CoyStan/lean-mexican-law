@@ -1,7 +1,7 @@
 {
   "base_commit": "46852ba75a7f9726650eefe7ed6dc04ad3d8cfa8",
   "since": "2026-11-13",
-  "through": "2026-12-31",
+  "through": "2027-01-01",
   "scope": "Inventario de índices y cláusulas temporales. Las fechas detectadas son candidatas, incluidas referencias, no vencimientos certificados. Se conservan plazos literales sin convertir días hábiles. Si no hay cláusula, se cita el encabezado. Solo entries identifica las fichas seleccionadas.",
   "editions": [
     {
@@ -1954,6 +1954,24 @@
       "date": "2026-12-31",
       "edition": "EXT",
       "url": "https://dof.gob.mx/index.php?year=2026&month=12&day=31&edicion=EXT",
+      "codes": []
+    },
+    {
+      "date": "2027-01-01",
+      "edition": "MAT",
+      "url": "https://dof.gob.mx/index.php?year=2027&month=01&day=01&edicion=MAT",
+      "codes": []
+    },
+    {
+      "date": "2027-01-01",
+      "edition": "VES",
+      "url": "https://dof.gob.mx/index.php?year=2027&month=01&day=01&edicion=VES",
+      "codes": []
+    },
+    {
+      "date": "2027-01-01",
+      "edition": "EXT",
+      "url": "https://dof.gob.mx/index.php?year=2027&month=01&day=01&edicion=EXT",
       "codes": []
     }
   ],
